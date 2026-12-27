@@ -43,6 +43,5 @@
 - نرم‌افزار اجرای Agency Agents و orchestration رایگان کدام است؟
 - ساختار جدید معماری، persistence و آزمون‌ها چگونه باشد؟
 
-## Immediate next decisions
-1. تأیید یا اصلاح محدوده پیشنهادی MVP در MVP.md.
-2. پس از آن، ارزیابی گزینه‌های رایگان اجرای Agency Agents.
+## Next step
+- ارزیابی گزینه‌های رایگان اجرای Agency Agents و گردش‌کار orchestration با توجه به محدودیت بودجه، GitHub و دسترسی از Android/Termux؛ بدون انتخاب یا نصب زودهنگام ابزار.
