@@ -23,11 +23,30 @@ Purpose: record the user's current Windows development-machine constraints for A
 | Python launcher | `C:\Windows\py.exe` |
 | Node.js | v24; executable: `C:\Users\amoon\AppData\Local\Programs\node-v24.24.0\node.exe` |
 | npm | command resolved at `C:\Users\amoon\AppData\Local\Programs\node-v24.24.0\npm.ps1` |
-| OpenCode | command resolved at `C:\Users\amoon\.opencode\bin\opencode.exe` |
+| OpenCode | v2.6.7; executable: `C:\Users\amoon\.opencode\bin\opencode.exe` |
 | VS Code | command resolved at `C:\Users\amoon\AppData\Local\Programs\Microsoft VS Code\bin\code.cmd`; installation status not independently confirmed |
 | Git | Windows uninstall registry reports install root `D:\AFTER_ZERO_TOOLS\Git\`; executable path not yet located; `git` is not currently resolved in PowerShell PATH |
 | GitHub Desktop | shortcut found at `C:\Users\amoon\Desktop\GitHub Desktop.lnk`; application record reports `C:\Users\amoon\AppData\Local\GitHubDesktop` |
 | Godot | User reports the application/shortcut is on the desktop, but automated shortcut search did not find a Godot-named `.lnk`; executable path not verified and Godot is not resolved in PATH |
+
+## OpenCode configuration status (2026-12-27)
+
+- OpenCode v2.6.7 is installed; its executable is preserved at the path above.
+- The user reset OpenCode application data/configuration while preserving the executable.
+- `opencode auth list` reported no authenticated integrations; `opencode mcp list` reported no configured MCP servers.
+- `opencode models` displayed the following free catalog entries. These are catalog entries, not evidence of locally installed models or active authentication:
+  - `opencode/big-pickle`
+  - `opencode/deepseek-v4.1-flash-free`
+  - `opencode/flint-v1.1-free`
+  - `opencode/hy4-flash-free`
+  - `opencode/iceman-free`
+  - `opencode/mimo-v2.6-flash-free`
+  - `opencode/muse-ember-1.1-free`
+  - `opencode/nemotron-3.5-lightning-free`
+  - `opencode/nemotron-3.5-super-vl-free`
+  - `opencode/subq-savant-1.4-free`
+- User requested that these ten catalog entries be hidden from model selection. This is a local tooling configuration request, not a game/product decision. It has **not yet been applied or verified**. Prefer per-model `disabled: true` configuration so other free models are not unintentionally hidden.
+- No model provider or paid subscription has been selected. Do not assume OpenCode calls are free or that a free model will remain available.
 
 ## Planning constraints
 
