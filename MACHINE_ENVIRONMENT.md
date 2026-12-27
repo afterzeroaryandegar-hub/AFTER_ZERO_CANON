@@ -45,7 +45,7 @@ Purpose: record the user's current Windows development-machine constraints for A
   - `opencode/nemotron-3.5-lightning-free`
   - `opencode/nemotron-3.5-super-vl-free`
   - `opencode/subq-savant-1.4-free`
-- User requested that these ten catalog entries be hidden from model selection. This is a local tooling configuration request, not a game/product decision. It has **not yet been applied or verified**. Prefer per-model `disabled: true` configuration so other free models are not unintentionally hidden.
+- User requested that these ten catalog entries be hidden from model selection. This is a local tooling configuration request, not a game/product decision. A per-model `disabled: true` configuration was created at `C:\Users\amoon\.config\opencode\opencode.json`, JSON validation passed, and the OpenCode background service restarted successfully. Immediately afterward, `opencode models` returned an empty catalog. This confirms the previously listed ten entries are no longer visible; it does not prove that other providers/models are configured or available. No model provider or paid subscription has been selected.
 - No model provider or paid subscription has been selected. Do not assume OpenCode calls are free or that a free model will remain available.
 
 ## Planning constraints
