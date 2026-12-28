@@ -199,7 +199,7 @@ Player (CharacterBody3D)
 
 ### P0-08 — Target-machine performance protocol
 **Depends on:** P0-03, P0-04, P0-07  
-**Status:** IN PROGRESS — an isolated benchmark scene, per-frame CSV/JSON sampler, and PowerShell launcher are committed; no target-machine measurements have been collected yet.
+**Status:** COMPLETE for the current P0 blockout benchmark — three 60-second uncapped runs were captured on the target laptop at 1366×768, all on the same commit and with matching viewport. All three runs exceeded the 50 FPS preferred target by a wide margin. This result applies only to the current minimal P0 test scene, not production content or future gameplay loads.
 
 Fixed measurement procedure:
 - Test resolution: fullscreen 1366×768; the benchmark records the actual viewport and flags a mismatch.
@@ -207,6 +207,7 @@ Fixed measurement procedure:
 - Scene: the current authored P0 neighborhood and player, with no additional content or debug overlays.
 - Route: deterministic repeating square movement using the existing WASD actions (one second per side).
 - Per run: 10-second warm-up, 2-second camera-settle period, then 60 seconds of measurement.
+- Frame pacing for the uncapped headroom diagnostic: VSync disabled and `Engine.max_fps = 0`; this measures available rendering headroom, not final VSync presentation behavior.
 - Repetitions: three consecutive runs from the same commit and machine conditions.
 - CSV records per-frame delta/frame time, instantaneous FPS, process/physics time monitors, static memory, object count, draw calls, rendered objects/primitives, and player position.
 - JSON summary records Godot version, commit, OS/CPU, viewport, renderer, average FPS, average frame time, P99 frame time, P99-derived 1% low estimate, average process/physics time, peak static memory, and average render counters.
@@ -220,6 +221,7 @@ Fixed measurement procedure:
 - The target is met only if all repeated runs support the claim; report average and worst-run values rather than cherry-picking.
 - No performance claim is made before evidence exists.
 - Benchmark execution occurs only after the first runnable P0 deliverable exists.
+- The 40 FPS minimum and 50 FPS preferred targets are met for the current minimal P0 blockout when all three uncapped runs exceed those thresholds; this is not a guarantee for production content, denser scenes, or final VSync presentation.
 
 ### P0-09 — P0 integration and reality review
 **Depends on:** P0-01 through P0-08
@@ -306,11 +308,13 @@ Specialist findings were adapted to AFTER ZERO's Canon, Godot 4.8, MVP boundary,
 - P0 execution plan: defined in this document.
 - Project/code repository: `https://github.com/afterzeroaryandegar-hub/AFTER_ZERO_GAME` (private, `main`, write access verified); P0-00 complete.
 - Project files: P0-01 bootstrap **COMPLETE** after clean-clone Godot 4.8 headless validation. P0-02 main-scene startup and interactive scene launch are confirmed; deterministic teardown/lifecycle remains unverified. P0-03 authored neighborhood **COMPLETE** based on the Product Owner's interactive confirmation that building collision blocks the player. P0-04 player/camera proof **COMPLETE** based on the Product Owner's confirmation of player visibility, WASD movement, and elevated-oblique camera following. P0-05 input configuration **COMPLETE** based on confirmation that WASD works in the running game. P0-06 module contracts are documented; full code review remains pending. P0-07 validation harness **COMPLETE** after successful headless import/parse and main-scene startup.
-- Reality Checker review (sequential handoff; source: `testing/testing-reality-checker.md`, Agency Agents revision `589a1bbd907d7f78dcd80a4a623fc637fedd67ff`): **NEEDS WORK** for full P0 integration — headless parse/startup is evidenced; the Product Owner has also reported successful interactive visibility, WASD movement, camera following, and building collision. Independent visual capture, deterministic teardown verification, full code review, and target-machine performance evidence remain outstanding.
+- Reality Checker review (sequential handoff; source: `testing/testing-reality-checker.md`, Agency Agents revision `589a1bbd907d7f78dcd80a4a623fc637fedd67ff`; source instructions reviewed at revision `e534cfbd20d3115d5265387f19db7d3b25649421`): **NEEDS WORK** for full P0 integration. P0-08 now has three matching uncapped target-machine measurements and passes the current blockout's 40/50 FPS thresholds. Full P0 still lacks deterministic teardown/lifecycle verification and full source review; no independent visual capture/recording was supplied. Browser-specific screenshot commands in the generic agent instructions do not apply to this Godot project and were not run.
 - Godot validation evidence: Godot `4.8.stable.official.6b1d9928d`; tested commit `e58125b58e1e24b6d49d07d97133f0fb14b28246`; clean clone at `C:\\Projects\\AFTER_ZERO\\Game`; headless editor import/parse completed; main-scene startup completed; script output `PASS: headless import/parse and main-scene startup checks completed.`; PowerShell validation exit code `0`.
 - Interactive user-reported checks: player/environment visible; WASD movement works; elevated-oblique camera follows the player; building collision blocks movement. No frame-rate or frame-time measurements were collected during this check.
-- P0-08 harness: committed as `scenes/benchmarks/p0_performance_benchmark.tscn`, `scripts/benchmarks/p0_performance_benchmark.gd`, and `tools/run_p0_benchmark.ps1`; three-run measurement not yet executed.
-- Target-machine FPS benchmark: not run.
+- P0-08 benchmark: **COMPLETE for the current minimal P0 blockout**. Three uncapped 60-second runs were captured on Godot `4.8.stable.official.6b1d9928d`, Compatibility renderer, Windows target laptop (Intel Core i3-1005G1 / Intel UHD), viewport 1366×768, tested Game commit `1ca039c0fec40f53081e837b03e66af332f7798f`. VSync was disabled and `Engine.max_fps = 0` for the diagnostic.
+- P0-08 results (runs 1/2/3): average FPS **395.76 / 399.66 / 395.82**; average frame time **2.527 / 2.502 / 2.526 ms**; P99 frame time **3.030 / 2.778 / 3.126 ms**; P99-derived 1% low estimate **330.00 / 360.00 / 319.94 FPS**; average process monitor **5.057 / 5.657 / 4.914 ms**; average physics monitor **1.423 / 1.586 / 1.340 ms**; peak static memory **57.32 MB** in every run. All three JSON summaries reported `resolution_match: true`, approximately 60 seconds measured, and `PASS_DATA_CAPTURED`.
+- Aggregate interpretation: mean of the three run-average FPS values is approximately **397.08 FPS**; worst run average is **395.76 FPS**; worst P99 frame time is **3.126 ms**. Both 40 FPS minimum and 50 FPS preferred thresholds are exceeded in all three runs for this blockout only.
+- Benchmark limitations remain: P99-derived 1% low is an estimate; no GPU frame-time/utilization, thermal, or power telemetry was captured. The scene is extremely small (about 5.94 average draw calls/render objects and 3,515 average primitives); do not extrapolate this result to production assets or full MVP gameplay.
 - P0 completion: not claimed.
 
 
@@ -343,9 +347,11 @@ Specialist findings were adapted to AFTER ZERO's Canon, Godot 4.8, MVP boundary,
   - `scripts/benchmarks/p0_performance_benchmark.gd`
   - `tools/run_p0_benchmark.ps1`
 - The benchmark is isolated from the normal main scene and does not alter gameplay scripts or project defaults.
-- Default launcher behavior: three fullscreen runs at the current display resolution; expected viewport 1366×768.
+- Default launcher behavior: three fullscreen runs at expected viewport 1366×768; current recorded run verified the exact viewport in all three summaries.
+- The benchmark script disables VSync and the engine FPS cap for an uncapped headroom diagnostic; the ordinary game project defaults are unchanged.
 - Per run: 10 s warm-up, 2 s settle, 60 s capture; automated square movement route.
 - Outputs: per-frame CSV and summary JSON in the Godot user data directory. Exact paths are printed by the benchmark.
 - Metrics: average FPS, average frame time, P99 frame time, P99-derived 1% low estimate, process/physics time, static memory, object count, draw calls, rendered objects/primitives.
-- Limitations: no GPU frame-time, GPU utilization, thermal, or power telemetry. P99-derived 1% low is an estimate. Results must be collected on the target laptop before any performance target is marked met.
-- Code review handoffs (sequential, not independently spawned): Godot Gameplay Scripter reviewed typed GDScript/scene composition; Technical Artist reviewed performance metrics and budget observability; Reality Checker retains NEEDS WORK until actual three-run data is reviewed.
+- Recorded evidence (Game commit `1ca039c0fec40f53081e837b03e66af332f7798f`): three 60-second runs at 1366×768, uncapped, produced average FPS of 395.76, 399.66, and 395.82; P99 frame times of 3.030, 2.778, and 3.126 ms; all three summaries confirmed `resolution_match: true`. The 40/50 FPS thresholds pass for the current blockout only.
+- Limitations: no GPU frame-time, GPU utilization, thermal, or power telemetry. P99-derived 1% low is an estimate. The blockout's very low render complexity means this measurement must not be generalized to production content.
+- Code review handoffs (sequential, not independently spawned): Godot Gameplay Scripter reviewed typed GDScript/scene composition; Technical Artist reviewed performance metrics and budget observability; Reality Checker reviewed the run evidence against P0-08 acceptance. Full P0 remains NEEDS WORK pending lifecycle verification and full source review.
