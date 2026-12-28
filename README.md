@@ -35,6 +35,7 @@
 - [MVP Scope](MVP.md)
 - [Decision Log](DECISIONS.md)
 - [Technical Architecture](TECHNICAL_ARCHITECTURE.md)
+- [P0 Execution Plan](P0_EXECUTION_PLAN.md)
 - [Roadmap](ROADMAP.md)
 - [Open Questions](OPEN_QUESTIONS.md)
 - [Machine Environment](MACHINE_ENVIRONMENT.md)
@@ -45,4 +46,5 @@
 - تصمیم D-012: تصویب محدوده MVP؛ این تصمیم موتور، فناوری یا ابزار اجرایی را انتخاب نمی‌کند.
 - فناوری تولید: **Godot 4.8 Stable + Compatibility Renderer + GDScript**؛ **Approved** در 2026-12-28 طبق D-013، برای Windows PC و محدوده MVP/P0.
 - معماری فنی P0: **Approved under delegated technical authority** در 2026-12-28؛ جزئیات در TECHNICAL_ARCHITECTURE.md ثبت شده‌اند. تصویب معماری به معنی پیاده‌سازی یا اعتبارسنجی نیست.
+- برنامه اجرایی P0: در [P0_EXECUTION_PLAN.md](P0_EXECUTION_PLAN.md) ثبت شده است؛ مقصد مخزن کد هنوز مشخص نشده و هیچ پروژه‌ای ساخته نشده است.
 - Benchmark واقعی سخت‌افزار و ابزار orchestration: همچنان باز هستند.
