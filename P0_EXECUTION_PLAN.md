@@ -120,7 +120,8 @@ Main (Node)
 - Scene complexity remains bounded and inspectable.
 
 ### P0-04 — Player movement and camera proof
-**Depends on:** P0-02, P0-03
+**Depends on:** P0-02, P0-03  
+**Status:** IN PROGRESS — placeholder CharacterBody3D scene, camera-relative WASD movement, and configurable elevated-oblique camera rig committed; runtime/readability/collision validation remains pending.
 
 Target Player scene:
 
@@ -148,7 +149,8 @@ Player (CharacterBody3D)
 - Visual identity remains elevated third-person oblique; no first-person or over-the-shoulder substitution.
 
 ### P0-05 — Input and project configuration
-**Depends on:** P0-01
+**Depends on:** P0-01  
+**Status:** IN PROGRESS — four movement actions (WASD physical keys) and 1280×720 window defaults are configured; Godot input/runtime validation remains pending.
 
 - Define only the actions required by the foundation test (movement, optional camera zoom, and exit/pause test action if needed).
 - Keep input action names stable and documented.
@@ -294,7 +296,7 @@ Specialist findings were adapted to AFTER ZERO's Canon, Godot 4.8, MVP boundary,
 - Architecture baseline: recorded in TECHNICAL_ARCHITECTURE.md.
 - P0 execution plan: defined in this document.
 - Project/code repository: `https://github.com/afterzeroaryandegar-hub/AFTER_ZERO_GAME` (private, `main`, write access verified); P0-00 complete.
-- Project files: P0-01 bootstrap committed; P0-01 remains in progress pending clean-checkout Godot validation. P0-02 composition root committed (`Main`, `SessionController`, `WorldRoot`, `ActorRoot`, `UIRoot`, `SaveCoordinator`); P0-02 remains in progress pending runtime validation. P0-03 authored neighborhood blockout committed and mounted under WorldRoot; collision/runtime validation remains pending.
+- Project files: P0-01 bootstrap committed; P0-01 remains in progress pending clean-checkout Godot validation. P0-02 composition root committed (`Main`, `SessionController`, `WorldRoot`, `ActorRoot`, `UIRoot`, `SaveCoordinator`); P0-02 remains in progress pending runtime validation. P0-03 authored neighborhood blockout committed and mounted under WorldRoot; collision/runtime validation remains pending. P0-04 player/camera proof committed with camera-relative WASD movement and configurable elevated-oblique camera; runtime validation remains pending. P0-05 movement input map and 1280×720 window defaults committed; runtime validation remains pending.
 - Godot runtime tests: not run.
 - Target-machine FPS benchmark: not run.
 - P0 completion: not claimed.
