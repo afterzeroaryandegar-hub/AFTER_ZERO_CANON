@@ -254,7 +254,7 @@ The exact detailed sequence must be reconciled with the approved roadmap as impl
 | Camera/projection choice affects readability and performance | Rework or poor player navigation | Keep camera parameters configurable; compare only after a runnable scene exists |
 | P0 scope expands into all MVP systems | Delayed first deliverable | Enforce phase boundary and later-stage dependency map |
 | Save replacement semantics differ on Windows | Save corruption risk | Test generation write/rename/recovery behavior before production reliability claim |
-| No code repository destination yet | Cannot safely create source project | Resolve P0-00 before any project files are created |
+| Code repository destination | Resolved: private `AFTER_ZERO_GAME` repository confirmed and writable | P0-00 complete; source bootstrap may proceed |
 | Benchmark target may not be achieved | Visual/performance trade-offs | Measure early with fixed protocol; report actual results, tune within Compatibility renderer |
 
 ## 7. P0 completion gate
@@ -291,8 +291,8 @@ Specialist findings were adapted to AFTER ZERO's Canon, Godot 4.8, MVP boundary,
 
 - Architecture baseline: recorded in TECHNICAL_ARCHITECTURE.md.
 - P0 execution plan: defined in this document.
-- Project/code repository: unresolved; P0-00 blocked.
-- Project files: not created.
+- Project/code repository: `https://github.com/afterzeroaryandegar-hub/AFTER_ZERO_GAME` (private, `main`, write access verified); P0-00 complete.
+- Project files: initial P0-01 bootstrap committed (`project.godot`, `scenes/app/main.tscn`, `.gitignore`, `README.md`); P0-01 remains in progress pending clean-checkout Godot validation.
 - Godot runtime tests: not run.
 - Target-machine FPS benchmark: not run.
 - P0 completion: not claimed.
