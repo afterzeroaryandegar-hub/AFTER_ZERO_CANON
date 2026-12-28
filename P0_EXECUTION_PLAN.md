@@ -76,7 +76,7 @@ Each task should be small enough to implement and review independently. A task i
 
 ### P0-02 — Main composition root and lifecycle
 **Depends on:** P0-01  
-**Status:** IN PROGRESS — main-scene startup is validated by the headless smoke check; deterministic session teardown/lifecycle behavior remains unverified.
+**Status:** IN PROGRESS — headless startup and interactive scene launch are confirmed; deterministic session teardown/lifecycle behavior remains unverified.
 
 Target tree:
 
@@ -105,7 +105,7 @@ Main (Node)
 
 ### P0-03 — Authored neighborhood test space
 **Depends on:** P0-01, P0-02  
-**Status:** IN PROGRESS — compact authored blockout with a ground plane and four static building volumes committed and mounted under WorldRoot; runtime collision validation remains pending.
+**Status:** COMPLETE — compact authored blockout is mounted under WorldRoot; the Product Owner reported a successful interactive check confirming the player collides with building geometry and does not pass through it.
 
 - Build one compact, connected 3D blockout scene.
 - Use simple static collision geometry and clear walkable routes.
@@ -121,7 +121,7 @@ Main (Node)
 
 ### P0-04 — Player movement and camera proof
 **Depends on:** P0-02, P0-03  
-**Status:** IN PROGRESS — placeholder CharacterBody3D scene, camera-relative WASD movement, and configurable elevated-oblique camera rig committed; runtime/readability/collision validation remains pending.
+**Status:** COMPLETE — the Product Owner confirmed in an interactive run that the player is visible, responds to WASD, and is followed by the elevated-oblique camera with the intended angled view. Building collision is separately confirmed under P0-03.
 
 Target Player scene:
 
@@ -150,7 +150,7 @@ Player (CharacterBody3D)
 
 ### P0-05 — Input and project configuration
 **Depends on:** P0-01  
-**Status:** IN PROGRESS — four movement actions (WASD physical keys) and 1280×720 window defaults are configured; Godot input/runtime validation remains pending.
+**Status:** COMPLETE — the four configured WASD movement actions were confirmed working in the interactive run; the 1280×720 window defaults remain configured.
 
 - Define only the actions required by the foundation test (movement, optional camera zoom, and exit/pause test action if needed).
 - Keep input action names stable and documented.
@@ -298,9 +298,10 @@ Specialist findings were adapted to AFTER ZERO's Canon, Godot 4.8, MVP boundary,
 - Architecture baseline: recorded in TECHNICAL_ARCHITECTURE.md.
 - P0 execution plan: defined in this document.
 - Project/code repository: `https://github.com/afterzeroaryandegar-hub/AFTER_ZERO_GAME` (private, `main`, write access verified); P0-00 complete.
-- Project files: P0-01 bootstrap **COMPLETE** after clean-clone Godot 4.8 headless validation. P0-02 composition root starts successfully, but teardown/lifecycle validation remains pending. P0-03 authored neighborhood blockout is committed and mounted under WorldRoot; static collision behavior remains unverified. P0-04 player/camera proof is committed with camera-relative WASD movement and configurable elevated-oblique camera; interactive movement and camera readability remain unverified. P0-05 movement input map and 1280×720 defaults are committed; actual input behavior remains unverified. P0-06 module contracts are documented; full code review remains pending. P0-07 validation harness **COMPLETE** after successful headless import/parse and main-scene startup.
-- Reality Checker review (sequential handoff; source: `testing/testing-reality-checker.md`, Agency Agents revision `589a1bbd907d7f78dcd80a4a623fc637fedd67ff`): **NEEDS WORK** for full P0 integration — headless parse/startup evidence now exists, but visual evidence, physics collision, interactive movement, camera readability, and target-machine performance evidence are still absent.
+- Project files: P0-01 bootstrap **COMPLETE** after clean-clone Godot 4.8 headless validation. P0-02 main-scene startup and interactive scene launch are confirmed; deterministic teardown/lifecycle remains unverified. P0-03 authored neighborhood **COMPLETE** based on the Product Owner's interactive confirmation that building collision blocks the player. P0-04 player/camera proof **COMPLETE** based on the Product Owner's confirmation of player visibility, WASD movement, and elevated-oblique camera following. P0-05 input configuration **COMPLETE** based on confirmation that WASD works in the running game. P0-06 module contracts are documented; full code review remains pending. P0-07 validation harness **COMPLETE** after successful headless import/parse and main-scene startup.
+- Reality Checker review (sequential handoff; source: `testing/testing-reality-checker.md`, Agency Agents revision `589a1bbd907d7f78dcd80a4a623fc637fedd67ff`): **NEEDS WORK** for full P0 integration — headless parse/startup is evidenced; the Product Owner has also reported successful interactive visibility, WASD movement, camera following, and building collision. Independent visual capture, deterministic teardown verification, full code review, and target-machine performance evidence remain outstanding.
 - Godot validation evidence: Godot `4.8.stable.official.6b1d9928d`; tested commit `e58125b58e1e24b6d49d07d97133f0fb14b28246`; clean clone at `C:\\Projects\\AFTER_ZERO\\Game`; headless editor import/parse completed; main-scene startup completed; script output `PASS: headless import/parse and main-scene startup checks completed.`; PowerShell validation exit code `0`.
+- Interactive user-reported checks: player/environment visible; WASD movement works; elevated-oblique camera follows the player; building collision blocks movement. No frame-rate or frame-time measurements were collected during this check.
 - Target-machine FPS benchmark: not run.
 - P0 completion: not claimed.
 
@@ -314,4 +315,14 @@ Specialist findings were adapted to AFTER ZERO's Canon, Godot 4.8, MVP boundary,
 - Checks: headless editor import/parse; headless main-scene startup
 - Output: `PASS: headless import/parse and main-scene startup checks completed.`
 - Exit code: `0`
-- Limitations: this run does not validate interactive movement, physics collision, camera readability, visual quality, session teardown, or frame rate.
+- Limitations: this headless run does not validate interactive behavior, session teardown, visual quality, or frame rate. Interactive movement, camera following, and building collision were separately confirmed by the Product Owner in a manual run.
+
+
+## 11. Interactive foundation check (Product Owner report)
+
+- Result: **PASS — user-reported interactive check**
+- Machine: target Windows 10 laptop (Intel Core i3-1005G1, 4 GB RAM, Intel UHD Graphics, 1366×768 display)
+- Game repo commit launched: `e58125b58e1e24b6d49d07d97133f0fb14b28246`
+- Confirmed: player and environment visible; WASD movement works; elevated-oblique camera follows the player; player collides with building geometry and does not pass through it.
+- Evidence type: direct Product Owner report in conversation; no screenshot, recording, or numeric telemetry supplied.
+- Not measured: FPS, frame time/1% lows, CPU/GPU utilization, memory usage, long-session stability, or deterministic session teardown.
