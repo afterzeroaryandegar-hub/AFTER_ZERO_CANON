@@ -75,7 +75,8 @@ Each task should be small enough to implement and review independently. A task i
 - No external runtime dependency, network service, or paid tool is required.
 
 ### P0-02 — Main composition root and lifecycle
-**Depends on:** P0-01
+**Depends on:** P0-01  
+**Status:** IN PROGRESS — composition scene and typed session lifecycle scripts committed; Godot runtime validation remains pending.
 
 Target tree:
 
@@ -292,7 +293,7 @@ Specialist findings were adapted to AFTER ZERO's Canon, Godot 4.8, MVP boundary,
 - Architecture baseline: recorded in TECHNICAL_ARCHITECTURE.md.
 - P0 execution plan: defined in this document.
 - Project/code repository: `https://github.com/afterzeroaryandegar-hub/AFTER_ZERO_GAME` (private, `main`, write access verified); P0-00 complete.
-- Project files: initial P0-01 bootstrap committed (`project.godot`, `scenes/app/main.tscn`, `.gitignore`, `README.md`); P0-01 remains in progress pending clean-checkout Godot validation.
+- Project files: P0-01 bootstrap committed; P0-01 remains in progress pending clean-checkout Godot validation. P0-02 composition root committed (`Main`, `SessionController`, `WorldRoot`, `ActorRoot`, `UIRoot`, `SaveCoordinator`); P0-02 remains in progress pending runtime validation.
 - Godot runtime tests: not run.
 - Target-machine FPS benchmark: not run.
 - P0 completion: not claimed.
