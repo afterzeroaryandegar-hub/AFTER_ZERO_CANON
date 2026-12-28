@@ -385,7 +385,7 @@ Specialist findings were adapted to AFTER ZERO's Canon, Godot 4.8, MVP boundary,
   - Agency Agents revision: `589a1bbd907d7f78dcd80a4a623fc637fedd67ff`.
 - Findings: current scene composition, typed script declarations, module boundaries, dependency direction, and P0 scope guardrails are consistent with the approved technical architecture. No architectural rewrite is indicated by the reviewed source.
 - Non-blocking hardening observations: `SessionController.configure()` has no explicit configured-state flag; `CameraRig` assumes its authored Camera3D child exists. Neither is an observed failure in the current authored Main/Player scenes.
-- Runtime coverage gap: the existing lifecycle test does not prove Player can initialize outside Main. A new test `tools/p0_scene_isolation_test.gd` was added to the Game repository in commit `223060671689df6edb9c136d0343d73065b2c0f3`. It remains **PENDING** until run on the target laptop.
+- Runtime isolation: the focused test `tools/p0_scene_isolation_test.gd` was added in Game commit `223060671689df6edb9c136d0343d73065b2c0f3` and subsequently **PASSED** on the target laptop under Godot 4.8 headless; the observed output and final reconciliation are recorded in Section 15.
 - P0-06 static source audit is complete. P0-09 is **COMPLETE — PASS** after target-machine Player isolation test and final evidence reconciliation (Section 15).
 
 
