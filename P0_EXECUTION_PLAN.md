@@ -163,7 +163,8 @@ Player (CharacterBody3D)
 - Default run resolution and window behavior are documented.
 
 ### P0-06 — Typed code and module contracts
-**Depends on:** P0-02 through P0-05
+**Depends on:** P0-02 through P0-05  
+**Status:** IN PROGRESS — typed foundation scripts and future module ownership/interaction/persistence boundaries documented; full codebase review remains pending.
 
 - Use typed GDScript for production scripts, typed signal parameters, and typed collections.
 - Prefer composition and shallow scene trees over inheritance hierarchies.
@@ -182,7 +183,8 @@ Player (CharacterBody3D)
 - Future systems can be added without reversing dependency direction or moving gameplay rules into UI.
 
 ### P0-07 — Lightweight validation harness
-**Depends on:** P0-01 through P0-05
+**Depends on:** P0-01 through P0-05  
+**Status:** IN PROGRESS — lightweight PowerShell headless import/parse and main-scene startup script committed; execution evidence is pending.
 
 - Add a minimal headless project parse/startup check using the installed Godot 4.8 executable.
 - Keep checks deterministic and short; do not install a heavy test framework in P0.
@@ -296,7 +298,7 @@ Specialist findings were adapted to AFTER ZERO's Canon, Godot 4.8, MVP boundary,
 - Architecture baseline: recorded in TECHNICAL_ARCHITECTURE.md.
 - P0 execution plan: defined in this document.
 - Project/code repository: `https://github.com/afterzeroaryandegar-hub/AFTER_ZERO_GAME` (private, `main`, write access verified); P0-00 complete.
-- Project files: P0-01 bootstrap committed; P0-01 remains in progress pending clean-checkout Godot validation. P0-02 composition root committed (`Main`, `SessionController`, `WorldRoot`, `ActorRoot`, `UIRoot`, `SaveCoordinator`); P0-02 remains in progress pending runtime validation. P0-03 authored neighborhood blockout committed and mounted under WorldRoot; collision/runtime validation remains pending. P0-04 player/camera proof committed with camera-relative WASD movement and configurable elevated-oblique camera; runtime validation remains pending. P0-05 movement input map and 1280×720 window defaults committed; runtime validation remains pending.
+- Project files: P0-01 bootstrap committed; P0-01 remains in progress pending clean-checkout Godot validation. P0-02 composition root committed (`Main`, `SessionController`, `WorldRoot`, `ActorRoot`, `UIRoot`, `SaveCoordinator`); P0-02 remains in progress pending runtime validation. P0-03 authored neighborhood blockout committed and mounted under WorldRoot; collision/runtime validation remains pending. P0-04 player/camera proof committed with camera-relative WASD movement and configurable elevated-oblique camera; runtime validation remains pending. P0-05 movement input map and 1280×720 window defaults committed; runtime validation remains pending. P0-06 module contracts documented and typed foundation scripts committed; code review remains pending. P0-07 lightweight headless validation script committed; no validation run has been executed yet.
 - Godot runtime tests: not run.
 - Target-machine FPS benchmark: not run.
 - P0 completion: not claimed.
