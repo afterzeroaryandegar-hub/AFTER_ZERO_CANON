@@ -47,7 +47,7 @@ Each task should be small enough to implement and review independently. A task i
 
 ### P0-00 — Code repository destination
 **Depends on:** none  
-**Status:** BLOCKED — Product Owner input required
+**Status:** COMPLETE — `afterzeroaryandegar-hub/AFTER_ZERO_GAME` confirmed as the private game-code repository on `main`; write access verified.
 
 - Confirm an existing code repository or explicitly authorize creation of a new one.
 - Confirm the intended owner/name and visibility if a new repository is requested.
@@ -59,7 +59,8 @@ Each task should be small enough to implement and review independently. A task i
 - No source files are written to the Canon repository.
 
 ### P0-01 — Project bootstrap
-**Depends on:** P0-00
+**Depends on:** P0-00  
+**Status:** IN PROGRESS — initial Godot project configuration and main-scene entry point committed; clean-checkout Godot validation remains pending.
 
 - Create the Godot 4.8 project in the approved code repository.
 - Set Compatibility renderer and Windows PC project defaults.
