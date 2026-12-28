@@ -1,0 +1,297 @@
+# AFTER ZERO — P0 Execution Plan
+
+- Date: 2026-12-28
+- Status: **Technical execution baseline**
+- Scope: P0 — Foundation only
+- Product baseline: MVP 0.1 (D-012)
+- Technology baseline: D-013 — Godot 4.8 Stable, Compatibility Renderer, GDScript
+- Architecture baseline: TECHNICAL_ARCHITECTURE.md
+- Target machine: Windows 10 Pro, Intel Core i3-1005G1, 4 GB RAM, Intel UHD Graphics, 1366×768
+- This plan does not claim implementation or test completion.
+
+## 1. Purpose and boundary
+
+P0 establishes a small, reproducible Godot project foundation and proves that the approved technology and core scene composition can run on the target machine.
+
+P0 is **not** the full MVP implementation. It must not pull the following gameplay systems forward into the foundation phase: full survival rules, inventory gameplay, zombie AI/combat, full interaction content, or production Save/Load. P0 may define their interfaces and dependencies, but implementation belongs to the later roadmap stages.
+
+P0 deliverable: a cleanly reproducible Godot project that opens and runs a small 3D neighborhood test scene, presents the approved elevated-oblique camera, and allows a placeholder player body to move and collide in the test space. It must include a lightweight automated startup/parse check and a documented target-machine performance measurement protocol. Placeholder geometry is technical blockout only, not the final art direction.
+
+No project/repository is to be created until the Product Owner identifies or authorizes the code-repository destination. The Canon repository remains documentation-only.
+
+## 2. Scope guardrails
+
+### Included in P0
+- Godot project bootstrap and reproducible project settings.
+- Main composition root and explicit ownership/lifecycle.
+- Small authored 3D test neighborhood with static collision.
+- Placeholder CharacterBody3D movement and elevated-oblique camera proof.
+- Input actions required by the test scene.
+- Typed GDScript conventions and module boundaries.
+- Lightweight smoke validation and evidence capture.
+- Performance test protocol suitable for the target laptop.
+- Interface and dependency notes for later MVP systems.
+
+### Excluded from P0 implementation
+- Health, Hunger, Thirst, injury, death, consumption, and rest rules.
+- Production inventory, item catalog, scavenging, loot economy.
+- Zombie perception, navigation, state machine, combat, stealth, and escape gameplay.
+- Full doors/containers/Safehouse interactions.
+- Production save slots, generation recovery, migrations, and complete restore.
+- HUD, inventory UI, pause menu, audio content, final character/environment art.
+- Procedural generation, streaming, multiplayer, online services, paid APIs, or Android support.
+
+## 3. Dependency-ordered work packages
+
+Each task should be small enough to implement and review independently. A task is complete only when its acceptance criteria and evidence are recorded.
+
+### P0-00 — Code repository destination
+**Depends on:** none  
+**Status:** BLOCKED — Product Owner input required
+
+- Confirm an existing code repository or explicitly authorize creation of a new one.
+- Confirm the intended owner/name and visibility if a new repository is requested.
+- Keep the Canon repository separate from game source.
+
+**Acceptance**
+- One explicit repository URL and target branch are recorded.
+- The repository is confirmed as the game-code destination.
+- No source files are written to the Canon repository.
+
+### P0-01 — Project bootstrap
+**Depends on:** P0-00
+
+- Create the Godot 4.8 project in the approved code repository.
+- Set Compatibility renderer and Windows PC project defaults.
+- Configure the initial main scene and conservative display settings.
+- Add only directories needed by the first real files; do not create empty scaffolding.
+- Record the exact Godot version and project configuration.
+
+**Acceptance**
+- A clean checkout opens in Godot 4.8 Stable without missing-resource or parse errors.
+- Renderer is Compatibility.
+- Main scene path resolves.
+- No external runtime dependency, network service, or paid tool is required.
+
+### P0-02 — Main composition root and lifecycle
+**Depends on:** P0-01
+
+Target tree:
+
+```text
+Main (Node)
+├── SessionController (Node)
+├── WorldRoot (Node3D)
+├── ActorRoot (Node3D)
+├── UIRoot (CanvasLayer)
+└── SaveCoordinator (Node)
+```
+
+- Main owns composition and session lifetime.
+- WorldRoot owns the active neighborhood instance.
+- ActorRoot owns runtime actors.
+- UIRoot owns presentation only.
+- SaveCoordinator is a future persistence boundary; do not implement production saving in P0.
+- Pass dependencies through explicit setup methods, exported references, or typed signals.
+- No Autoload or global EventBus in the initial project.
+
+**Acceptance**
+- Main starts and tears down the test session deterministically.
+- Child scenes do not rely on arbitrary parent/sibling paths.
+- No gameplay rule is placed in UI or composition-root code.
+- No unnecessary singleton/global state exists.
+
+### P0-03 — Authored neighborhood test space
+**Depends on:** P0-01, P0-02
+
+- Build one compact, connected 3D blockout scene.
+- Use simple static collision geometry and clear walkable routes.
+- Keep the test scene deliberately small to reduce editor/runtime memory pressure.
+- Do not implement streaming, procedural generation, building interiors, or world simulation.
+- Navigation baking is deferred until the zombie navigation task requires it.
+
+**Acceptance**
+- The neighborhood scene instantiates under WorldRoot.
+- Static geometry has collision where required.
+- The player cannot pass through blocking geometry or fall through the test floor.
+- Scene complexity remains bounded and inspectable.
+
+### P0-04 — Player movement and camera proof
+**Depends on:** P0-02, P0-03
+
+Target Player scene:
+
+```text
+Player (CharacterBody3D)
+├── CollisionShape3D
+├── VisualRoot (Node3D)
+├── MovementController (Node)
+└── CameraRig (Node3D)
+    └── Camera3D
+```
+
+- Use a temporary primitive visual and simple collision shape.
+- Implement camera-relative horizontal movement using typed GDScript.
+- Rotate the visual toward movement/action direction without rotating the camera around the player.
+- Use an elevated-oblique Camera3D baseline with tunable distance, elevation, smoothing, and projection.
+- Keep projection/framing parameters configurable so perspective and orthogonal presentation can be compared without restructuring Player.
+- Do not treat placeholder geometry as final art.
+
+**Acceptance**
+- Movement is controllable with the configured input map.
+- Camera framing keeps the player and nearby navigation space readable.
+- Player collision behaves consistently against the test blockout.
+- No camera or player behavior depends on a specific arbitrary parent path.
+- Visual identity remains elevated third-person oblique; no first-person or over-the-shoulder substitution.
+
+### P0-05 — Input and project configuration
+**Depends on:** P0-01
+
+- Define only the actions required by the foundation test (movement, optional camera zoom, and exit/pause test action if needed).
+- Keep input action names stable and documented.
+- Use conservative window/render settings appropriate to the target hardware.
+- Do not add remapping UI in P0.
+
+**Acceptance**
+- Input actions are present in project settings and work in the test scene.
+- No unrelated or unused actions are added.
+- Default run resolution and window behavior are documented.
+
+### P0-06 — Typed code and module contracts
+**Depends on:** P0-02 through P0-05
+
+- Use typed GDScript for production scripts, typed signal parameters, and typed collections.
+- Prefer composition and shallow scene trees over inheritance hierarchies.
+- Keep static definitions separate from mutable runtime state.
+- Do not add empty scripts or speculative frameworks.
+- Record future contracts without implementing the full systems:
+  - Interactable: `can_interact(actor)`, `get_interaction_prompt(actor)`, `interact(actor)`.
+  - Player components: movement, health, needs, inventory, and interaction remain separate responsibilities.
+  - Zombie: one actor scene with a small state controller in its later implementation stage.
+  - Save boundary: systems expose explicit capture/validate/restore data; SaveCoordinator owns file orchestration, not gameplay rules.
+  - UI reads state and sends commands; it does not own gameplay rules.
+
+**Acceptance**
+- Public methods/signals have explicit types and documented ownership.
+- No generic EventBus, ECS, dependency-injection container, or plugin framework is introduced.
+- Future systems can be added without reversing dependency direction or moving gameplay rules into UI.
+
+### P0-07 — Lightweight validation harness
+**Depends on:** P0-01 through P0-05
+
+- Add a minimal headless project parse/startup check using the installed Godot 4.8 executable.
+- Keep checks deterministic and short; do not install a heavy test framework in P0.
+- Capture exit code, stdout/stderr, Godot version, and tested commit.
+- Add richer unit/integration tests alongside the systems they validate in later phases.
+
+**Acceptance**
+- Clean checkout passes the headless parse/startup check.
+- Main scene can be launched without script errors.
+- The test command and expected output are documented.
+- A passing smoke check is not represented as proof of visual quality or FPS.
+
+### P0-08 — Target-machine performance protocol
+**Depends on:** P0-03, P0-04, P0-07
+
+Define, but do not claim results until actually measured:
+- Test resolution: 1366×768.
+- Renderer: Compatibility.
+- Fixed test scene, player movement path, camera settings, and duration.
+- Warm-up period and repeated measurement runs.
+- Report average FPS plus 1% low/frame-time observations where available, CPU/GPU/memory observations, and test conditions.
+- Compare conservative settings first; avoid expensive visual effects.
+- Treat 40 FPS as the minimum design target and 50 FPS as preferred, not guaranteed.
+
+**Acceptance**
+- Another run can reproduce the same scene, settings, and measurement route.
+- Results include machine, Godot version, commit, renderer, resolution, and measurement method.
+- No performance claim is made before evidence exists.
+- Benchmark execution occurs only after the first runnable P0 deliverable exists.
+
+### P0-09 — P0 integration and reality review
+**Depends on:** P0-01 through P0-08
+
+- Review the clean-checkout path, scene composition, movement/camera proof, smoke test, and benchmark evidence.
+- Verify claims against repository files and captured outputs.
+- Separate pass/fail findings from deferred items.
+- Default to NEEDS WORK when evidence is missing.
+
+**Acceptance**
+- P0 checklist is reviewed against the actual implementation.
+- Any failure has a named task and corrective action.
+- P0 is not marked complete solely because project files exist.
+
+## 4. Later-stage dependency map
+
+| System / deliverable | Planned stage | P0 responsibility |
+|---|---|---|
+| Project bootstrap, composition root, player/camera technical proof | P0 | Implement and validate |
+| Health, Hunger, Thirst, injury, death, game-time rules | P1 | Define ownership boundaries only |
+| Inventory rules, item definitions, scavenging gameplay | P1 / MVP integration | Define data/runtime separation only |
+| Persistent neighborhood/interactable state and production Save/Load | P2 | Define stable IDs and persistence boundary only |
+| Zombie perception, navigation, state machine, combat/stealth/escape | P3 | Reserve actor ownership and integration point only |
+| Survivor community, legacy, advanced world simulation | P4–P5 | Explicitly out of P0 and MVP |
+| Final art/content and broad integration/release | P6–P8 | No production content in P0 |
+
+The exact detailed sequence must be reconciled with the approved roadmap as implementation evidence accumulates. This table does not expand the MVP.
+
+## 5. Cross-system contracts to preserve
+
+- **Ownership:** Main composes; SessionController coordinates; WorldRoot and ActorRoot own instances; components own local rules.
+- **Dependency direction:** gameplay rules do not depend on UI; UI issues commands and presents state.
+- **Communication:** direct typed references/signals for local relationships; no global event bus until a demonstrated cross-scene lifetime requirement exists.
+- **Data:** authored Resource definitions are immutable at runtime; mutable state belongs to runtime components/records.
+- **Identity:** authored interactables and items receive stable IDs before persistence is implemented.
+- **Persistence:** save JSON primitives, validate fully before mutating a live session, and retain a previous known-good generation. Windows rename/recovery behavior requires tests before reliability is claimed.
+- **Performance:** profile the actual target machine before adding pools, threads, custom render paths, or broad optimization frameworks.
+
+## 6. Risks and mitigations
+
+| Risk | Impact | Mitigation |
+|---|---|---|
+| 4 GB RAM and Intel UHD limit editor/runtime headroom | Slow editor, memory pressure, unstable iteration | Small scenes, low-cost blockout assets, close unrelated apps, avoid heavy editor plugins, validate headless where useful |
+| Camera/projection choice affects readability and performance | Rework or poor player navigation | Keep camera parameters configurable; compare only after a runnable scene exists |
+| P0 scope expands into all MVP systems | Delayed first deliverable | Enforce phase boundary and later-stage dependency map |
+| Save replacement semantics differ on Windows | Save corruption risk | Test generation write/rename/recovery behavior before production reliability claim |
+| No code repository destination yet | Cannot safely create source project | Resolve P0-00 before any project files are created |
+| Benchmark target may not be achieved | Visual/performance trade-offs | Measure early with fixed protocol; report actual results, tune within Compatibility renderer |
+
+## 7. P0 completion gate
+
+P0 can be considered complete only when all are evidenced:
+
+1. Approved code repository contains the project and can be cleanly cloned.
+2. Godot 4.8 Stable opens the project with Compatibility renderer.
+3. Main scene starts and owns the session through the defined composition root.
+4. The authored test neighborhood loads with working static collision.
+5. Placeholder player movement and elevated-oblique camera are usable and readable.
+6. Lightweight headless validation passes on the recorded commit.
+7. Target-machine performance is measured and reported honestly, or the unmet measurement is explicitly carried as an open blocker.
+8. Reality review confirms the evidence and reports remaining work.
+
+P0 completion does not mean the MVP is complete. MVP acceptance remains governed by MVP.md.
+
+## 8. Specialist instruction sources used
+
+Sequential specialist review in this conversation; no independent agent sessions were spawned.
+
+Repository: https://github.com/msitarzewski/agency-agents  
+Revision: `589a1bbd907d7f78dcd80a4a623fc637fedd67ff`
+
+- Studio Producer — `project-management/project-management-studio-producer.md`
+- Senior Project Manager — `project-management/project-manager-senior.md`
+- Software Architect — `engineering/engineering-software-architect.md`
+- Godot Gameplay Scripter — `game-development/godot/godot-gameplay-scripter.md`
+- Reality Checker — `testing/testing-reality-checker.md`
+
+Specialist findings were adapted to AFTER ZERO's Canon, Godot 4.8, MVP boundary, and target hardware. Generic web-stack, multiplayer, C#, Autoload/EventBus, or screenshot instructions from those source files were not adopted where they conflict with the approved project baseline.
+
+## 9. Current status
+
+- Architecture baseline: recorded in TECHNICAL_ARCHITECTURE.md.
+- P0 execution plan: defined in this document.
+- Project/code repository: unresolved; P0-00 blocked.
+- Project files: not created.
+- Godot runtime tests: not run.
+- Target-machine FPS benchmark: not run.
+- P0 completion: not claimed.
