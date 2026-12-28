@@ -104,7 +104,8 @@ Main (Node)
 - No unnecessary singleton/global state exists.
 
 ### P0-03 — Authored neighborhood test space
-**Depends on:** P0-01, P0-02
+**Depends on:** P0-01, P0-02  
+**Status:** IN PROGRESS — compact authored blockout with a ground plane and four static building volumes committed and mounted under WorldRoot; runtime collision validation remains pending.
 
 - Build one compact, connected 3D blockout scene.
 - Use simple static collision geometry and clear walkable routes.
@@ -293,7 +294,7 @@ Specialist findings were adapted to AFTER ZERO's Canon, Godot 4.8, MVP boundary,
 - Architecture baseline: recorded in TECHNICAL_ARCHITECTURE.md.
 - P0 execution plan: defined in this document.
 - Project/code repository: `https://github.com/afterzeroaryandegar-hub/AFTER_ZERO_GAME` (private, `main`, write access verified); P0-00 complete.
-- Project files: P0-01 bootstrap committed; P0-01 remains in progress pending clean-checkout Godot validation. P0-02 composition root committed (`Main`, `SessionController`, `WorldRoot`, `ActorRoot`, `UIRoot`, `SaveCoordinator`); P0-02 remains in progress pending runtime validation.
+- Project files: P0-01 bootstrap committed; P0-01 remains in progress pending clean-checkout Godot validation. P0-02 composition root committed (`Main`, `SessionController`, `WorldRoot`, `ActorRoot`, `UIRoot`, `SaveCoordinator`); P0-02 remains in progress pending runtime validation. P0-03 authored neighborhood blockout committed and mounted under WorldRoot; collision/runtime validation remains pending.
 - Godot runtime tests: not run.
 - Target-machine FPS benchmark: not run.
 - P0 completion: not claimed.
