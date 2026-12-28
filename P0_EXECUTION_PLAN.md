@@ -60,7 +60,7 @@ Each task should be small enough to implement and review independently. A task i
 
 ### P0-01 — Project bootstrap
 **Depends on:** P0-00  
-**Status:** IN PROGRESS — initial Godot project configuration and main-scene entry point committed; clean-checkout Godot validation remains pending.
+**Status:** COMPLETE — clean clone at `e58125b58e1e24b6d49d07d97133f0fb14b28246` passed Godot 4.8 headless editor import/parse and main-scene startup checks (exit code 0); Compatibility renderer and main-scene resolution are confirmed by the committed project configuration and successful startup.
 
 - Create the Godot 4.8 project in the approved code repository.
 - Set Compatibility renderer and Windows PC project defaults.
@@ -76,7 +76,7 @@ Each task should be small enough to implement and review independently. A task i
 
 ### P0-02 — Main composition root and lifecycle
 **Depends on:** P0-01  
-**Status:** IN PROGRESS — composition scene and typed session lifecycle scripts committed; Godot runtime validation remains pending.
+**Status:** IN PROGRESS — main-scene startup is validated by the headless smoke check; deterministic session teardown/lifecycle behavior remains unverified.
 
 Target tree:
 
@@ -184,7 +184,7 @@ Player (CharacterBody3D)
 
 ### P0-07 — Lightweight validation harness
 **Depends on:** P0-01 through P0-05  
-**Status:** IN PROGRESS — lightweight PowerShell headless import/parse and main-scene startup script committed; execution evidence is pending.
+**Status:** COMPLETE — `tools/validate_godot.ps1` passed on a clean clone using Godot `4.8.stable.official.6b1d9928d`; both headless editor import/parse and main-scene startup checks completed with exit code 0. Exact run evidence is recorded below.
 
 - Add a minimal headless project parse/startup check using the installed Godot 4.8 executable.
 - Keep checks deterministic and short; do not install a heavy test framework in P0.
@@ -298,8 +298,20 @@ Specialist findings were adapted to AFTER ZERO's Canon, Godot 4.8, MVP boundary,
 - Architecture baseline: recorded in TECHNICAL_ARCHITECTURE.md.
 - P0 execution plan: defined in this document.
 - Project/code repository: `https://github.com/afterzeroaryandegar-hub/AFTER_ZERO_GAME` (private, `main`, write access verified); P0-00 complete.
-- Project files: P0-01 bootstrap committed; P0-01 remains in progress pending clean-checkout Godot validation. P0-02 composition root committed (`Main`, `SessionController`, `WorldRoot`, `ActorRoot`, `UIRoot`, `SaveCoordinator`); P0-02 remains in progress pending runtime validation. P0-03 authored neighborhood blockout committed and mounted under WorldRoot; collision/runtime validation remains pending. P0-04 player/camera proof committed with camera-relative WASD movement and configurable elevated-oblique camera; runtime validation remains pending. P0-05 movement input map and 1280×720 window defaults committed; runtime validation remains pending. P0-06 module contracts documented and typed foundation scripts committed; code review remains pending. P0-07 lightweight headless validation script committed; no validation run has been executed yet.
-- Source-only Reality Checker review: NEEDS WORK — scene references and project structure are consistent on inspection, but no Godot parse/startup, physics collision, movement, or camera runtime evidence exists; no commit status checks were reported.
-- Godot runtime tests: not run.
+- Project files: P0-01 bootstrap **COMPLETE** after clean-clone Godot 4.8 headless validation. P0-02 composition root starts successfully, but teardown/lifecycle validation remains pending. P0-03 authored neighborhood blockout is committed and mounted under WorldRoot; static collision behavior remains unverified. P0-04 player/camera proof is committed with camera-relative WASD movement and configurable elevated-oblique camera; interactive movement and camera readability remain unverified. P0-05 movement input map and 1280×720 defaults are committed; actual input behavior remains unverified. P0-06 module contracts are documented; full code review remains pending. P0-07 validation harness **COMPLETE** after successful headless import/parse and main-scene startup.
+- Reality Checker review (sequential handoff; source: `testing/testing-reality-checker.md`, Agency Agents revision `589a1bbd907d7f78dcd80a4a623fc637fedd67ff`): **NEEDS WORK** for full P0 integration — headless parse/startup evidence now exists, but visual evidence, physics collision, interactive movement, camera readability, and target-machine performance evidence are still absent.
+- Godot validation evidence: Godot `4.8.stable.official.6b1d9928d`; tested commit `e58125b58e1e24b6d49d07d97133f0fb14b28246`; clean clone at `C:\\Projects\\AFTER_ZERO\\Game`; headless editor import/parse completed; main-scene startup completed; script output `PASS: headless import/parse and main-scene startup checks completed.`; PowerShell validation exit code `0`.
 - Target-machine FPS benchmark: not run.
 - P0 completion: not claimed.
+
+
+## 10. Recorded validation run
+
+- Result: **PASS** (smoke validation only)
+- Godot: `4.8.stable.official.6b1d9928d`
+- Tested commit: `e58125b58e1e24b6d49d07d97133f0fb14b28246`
+- Checkout path: `C:\\Projects\\AFTER_ZERO\\Game`
+- Checks: headless editor import/parse; headless main-scene startup
+- Output: `PASS: headless import/parse and main-scene startup checks completed.`
+- Exit code: `0`
+- Limitations: this run does not validate interactive movement, physics collision, camera readability, visual quality, session teardown, or frame rate.
