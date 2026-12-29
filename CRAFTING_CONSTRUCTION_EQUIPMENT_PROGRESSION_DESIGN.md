@@ -201,6 +201,25 @@ Keep the default release to four practical facility types:
 
 Construction happens at the validated site and does not require a separate workstation. Agriculture happens at eligible plots and does not require a dedicated farm building. A specialized mechanical/fabrication station is deferred unless the vehicle/repair prototype demonstrates a distinct need.
 
+### 7.2 Compact default recipe shortlist — Proposed
+
+The first full-game content set should begin with these eight practical recipes/procedures. They are not a mandate to build a large crafting tree.
+
+| Recipe ID | Result | Inputs (category-level) | Work location |
+|---|---|---|---|
+| `recipe.water.boil_small_batch` | Safe water from a small untreated-water batch | Untreated water, suitable container, fuel/heat | Food preparation point or valid field heat source |
+| `recipe.food.simple_meal` | One prepared meal | Compatible edible ingredients | Food preparation point |
+| `recipe.shelter.window_barricade` | One secured window opening | Processed wood, fasteners | Hand work at the target opening |
+| `recipe.shelter.door_reinforcement` | Improved door resistance | Processed wood, metal component, fasteners | Hand work at the target door |
+| `recipe.storage.simple_crate` | Basic storage container | Processed wood, fasteners | General workbench |
+| `recipe.repair.clothing_patch` | Partial restoration of compatible clothing | Fabric, fastening/sewing tool | General workbench or valid field work surface |
+| `recipe.repair.hand_tool` | Partial restoration of a compatible hand tool | Metal component or compatible repair material | General workbench |
+| `recipe.utility.rain_collector` | Small rainwater collection module | Suitable container, weather-resistant sheet, fasteners | Valid construction site |
+
+**Hard exclusions from the initial recipe set:** player-crafted firearms, ammunition manufacture, specialist infection medicine, advanced pharmaceuticals, explosives, complex electronics, vehicle engine rebuilding, automated factories and large-scale industrial chains. Weapon maintenance and ordinary equipment repair remain separate bounded procedures.
+
+Recipe quantities, work durations and condition gains are balancing parameters. Every recipe must still declare exact inputs, substitutes, tool condition, output capacity, interruption behavior and transaction rules in its data record before implementation.
+
 ## 8. Repair, maintenance, and condition
 
 ### 8.1 Repair principles
@@ -644,19 +663,21 @@ Only the narrowest implementation necessary to support already-approved MVP inte
 
 ## 23. Open design questions
 
-- What is the final equipment category and recipe catalog?
-- Which actions are hand-crafted and which require a station?
-- What is the smallest useful set of workstations?
-- Which equipment categories need condition tracking?
-- How many upgrade choices create meaningful decisions without excessive complexity?
-- What is the final bounded construction placement model?
-- Which safehouse capabilities are core, optional, or mutually exclusive?
-- How much skill influence is desirable?
-- Which construction and repair jobs can continue off-screen?
-- What are the tested costs, times, and durability values?
-- Which systems belong to the first full release versus later updates?
+The default-scenario production recommendations are now bounded:
+- Eight practical recipe/procedure candidates are listed in section 7.2.
+- Four facility types are defined in section 7.1; no dedicated station is required for every recipe.
+- Equipment condition uses descriptive bands and only applies where degradation changes function or safety.
+- Construction uses validated, bounded placement with reusable modules; it is not unrestricted freeform building.
+- Safehouse capabilities are organized around rest, storage, treatment, repair/crafting, food/water, communication, defense and work coordination.
+- The six player-facing skill domains are defined in `PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md`.
 
-No proposed answer in this document is an approved product decision.
+Remaining work is prototype and content-data validation:
+- Set exact recipe quantities, durations, tool thresholds and durability effects from playtests.
+- Validate work-order interruption, reservation release, cancellation and save/load.
+- Confirm which construction modules create meaningful choices without blocking exits or navigation.
+- Measure delegated work and off-screen production cost on target hardware.
+
+Do not expand the recipe count or add a new production station unless a distinct tested gameplay need justifies it. These recommendations do not expand MVP 0.1.
 
 ## 24. Change governance
 
