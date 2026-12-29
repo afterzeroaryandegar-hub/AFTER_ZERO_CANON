@@ -412,12 +412,20 @@ These rules keep the default scenario legible. They do not prevent alternate sce
 - Claim:
 - Originating Faction / Character:
 - Audience:
-- Truth Status: CANON / FALSE / PARTIAL / UNKNOWN
+- Truth Ledger Reference: optional `TR-###` ID; current truth status is read from Truth Ledger and is not written by the faction.
 - Evidence:
 - Motivation to Share:
 - Motivation to Hide:
 - Player Discoverability:
 - Revision History:
+
+### 12.2 شناسه و مالکیت دانش نهادی — Proposed
+
+- `know.org.<faction_id>.<domain>.<sequence>` شناسه رکورد دانش نهادی است؛ `claim.org.<faction_id>.<domain>.<sequence>` شناسه ادعا/باور نهادی است.
+- هر رکورد حداقل شامل owner faction ID، subject ID، source type/source ID، زمان ثبت در SimulationClock، محل/دامنه، confidence band، last verified time، access/share policy، staleness rule و optional `truth_reference_id` است.
+- `FAC_RUMOR_###` شناسه قالب/محتوای شایعه است؛ نمونه واقعی شایعه در جهان شناسه runtime مستقل دارد.
+- گروه فقط اطلاعاتی را می‌داند که از سند، مشاهده ثبت‌شده، گزارش عضو یا تبادل رسمی وارد مخزن نهادی شده باشد. دانش شخصی عضو به‌صورت خودکار دانش گروه نیست؛ انتقال/گزارش باید ثبت شود.
+- ادعا یا شایعه، حقیقت جهان را تغییر نمی‌دهد. وضعیت CANON/FALSE/PARTIAL/UNKNOWN فقط از Truth Ledger خوانده می‌شود و هرگز توسط Faction/Dialogue بازنویسی نمی‌شود.
 
 ## 13. الگوی پرونده شخصیت رهبر
 
