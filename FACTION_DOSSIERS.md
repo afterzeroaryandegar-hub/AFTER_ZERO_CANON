@@ -441,13 +441,13 @@ These rules keep the default scenario legible. They do not prevent alternate sce
 | FAC_MED_003 — Lifeline | `knowledge.infection.bite_case_correlation` | Medium | گزارش موارد مشاهده‌شده با منبع و تاریخ | هم‌بستگی موارد، نه منشأ یا درمان؛ confidence هرگز خودکار High نمی‌شود |
 | FAC_WORK_004 — The Works | `knowledge.utility.local_pump_maintenance` | High | سوابق نگهداری پمپ و تجربه اعضای واجد صلاحیت | فقط همان سایت/پیکربندی؛ تغییر ساختاری نیازمند بازرسی تازه است |
 | FAC_WORK_004 — The Works | `knowledge.utility.generator_isolation` | High | دستورالعمل ایمنی و سوابق کار | فقط افراد آموزش‌دیده؛ تغییر سیم‌کشی/ژنراتور رکورد را stale می‌کند |
-| FAC_LOG_002 — Relay Network | `knowledge.route.old_bridge_last_seen` | High at observation time | گزارش کوریر با زمان/مسیر/منبع مشخص | گزارش با تاریخ و confidence منتقل می‌شود؛ نقشه زنده یا passability قطعی نیست |
+| FAC_LOG_002 — Relay Network (شبکه کوریر غیرمتمرکز، نه جامعه با عضویت رسمی) | `knowledge.route.old_bridge_last_seen` | High at observation time | گزارش کوریر با زمان/مسیر/منبع مشخص | گزارش با تاریخ و confidence منتقل می‌شود؛ نقشه زنده یا passability قطعی نیست |
 | FAC_LOG_002 — Relay Network | `knowledge.route.alternate_crossing_last_seen` | High at observation time | گزارش کوریر با زمان/مسیر/منبع مشخص | پس از 2 روز درون‌بازی stale مگر دوباره بررسی شود |
 
 **محدودیت‌های seed**
 - این چهار مخزن نهادی در سه سناریوی آغازین فعال‌اند؛ FAC_SEC_005 (Watchline) و FAC_FIELD_006 (Greenbelt) در baseline پیش‌فرض دانش نهادی تضمین‌شده ندارند و فقط در صورت حضور واقعی/محتوای سناریو seed می‌شوند.
 - هر رکورد نهادی با `know.org.<faction_id>.<domain>.<sequence>` ساخته می‌شود و باید `knowledge_definition_id`, source ID, زمان ثبت، confidence، last verified و access/share policy داشته باشد.
-- دانش کوریر فقط پس از گزارش/ثبت به Relay Network منتقل می‌شود؛ مشاهده شخصی Nia یا هر کوریر به‌تنهایی دانش سازمانی نیست.
+- Relay Network یک شبکه کوریر غیرمتمرکز است، نه جامعه رسمی یا آرشیو مرکزی؛ دانش مشترک آن فقط مجموعه گزارش‌های صریحاً منتقل‌شده و دارای منبع است. مشاهده شخصی Nia یا هر کوریر به‌تنهایی دانش شبکه نیست.
 - هیچ گروهی در آغاز پاسخ منشأ عفونت، علت فروپاشی، مکان داروی ویژه یا حقیقت پنهان Truth Ledger را نمی‌داند مگر سند معتبر و مسیر دسترسی صریح وجود داشته باشد.
 - تغییر موجودی، ظرفیت درمان، وضعیت پل یا شرایط پمپ از سیستم مالک خوانده می‌شود؛ دانش نهادی snapshot/باور است و جایگزین وضعیت زنده جهان نیست.
 ## 13. الگوی پرونده شخصیت رهبر
