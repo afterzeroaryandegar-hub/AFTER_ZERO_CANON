@@ -31,7 +31,7 @@ The following are treated as approved product constraints, not new proposals:
 1. AFTER ZERO is a 3D, single-player, fully offline survival game for Windows PC in the current production scope.
 2. The visual identity is Stylized Realistic 3D; generic low-poly, voxel, pixel-art or 2D identity is not the target.
 3. The primary camera is Elevated Third-Person Oblique with isometric readability, smart following, free 360-degree rotation and adjustable distance.
-4. The city is large and continuous in the full product direction, with varied districts and meaningful routes.
+4. The city is fictional, compact and continuous in the full product direction, with a limited number of connected functional areas and meaningful routes.
 5. Most important buildings should be enterable; not every decorative or distant structure needs a full interior.
 6. Destruction is partial and purposeful, not universal physics destruction of every component.
 7. Indoor camera obstruction must be handled through fading, transparency, hiding or another readable presentation method without changing world collision or gameplay truth.
@@ -40,7 +40,7 @@ The following are treated as approved product constraints, not new proposals:
 ### 2.2 Non-goals
 
 This document does not:
-- approve a real city, country, architectural period, named building roster or exact district count;
+- approve a real city or country, a fixed architectural period, named building roster or exact district count;
 - mandate procedural generation of complete buildings;
 - authorize fully destructible buildings, voxel destruction, structural collapse simulation or arbitrary physics debris;
 - change the camera model, player movement, combat rules or zombie identity;
