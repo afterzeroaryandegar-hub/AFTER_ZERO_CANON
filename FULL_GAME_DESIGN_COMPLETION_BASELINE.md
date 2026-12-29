@@ -355,7 +355,7 @@ The following is a scope-control recommendation for the first complete commercia
 |---|---|
 | World | One continuous fictional town; five broad areas; one main river; one compact route network |
 | Major landmarks | 6–8 useful landmarks, each serving at least two gameplay purposes |
-| Building families | 8–12 reusable exterior/interior archetypes, with authored interiors reserved for high-value locations |
+| Building families | Ten selected default archetypes: small home, low-rise apartment, corner shop, grocery, pharmacy, local clinic, workshop/garage, small warehouse, limited security station, farm residence/barn |
 | Named central survivors | Around five central characters; additional survivors are mostly systemic or role-based |
 | Active communities | Three substantial communities (Common Ground, Lifeline, The Works) plus Relay Network as a loose courier network; Watchline and Greenbelt reserved for optional contacts or alternate scenarios |
 | Human population | Proposed default scenario envelope: roughly 25–40 persistent survivors across communities and independent contacts; only a small nearby subset receives full active simulation, with distant populations aggregated |
