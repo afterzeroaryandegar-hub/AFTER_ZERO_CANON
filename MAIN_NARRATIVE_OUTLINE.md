@@ -585,6 +585,26 @@ For each scenario, production must specify:
 
 Scenario variants may change the player's starting knowledge and opportunities. They must not quietly establish contradictory historical facts.
 
+### 14.1 Recommended launch scenario set — Proposed
+
+Launch with three authored starts in the same compact town. They change initial conditions, not the city's geography, player identity or core rules.
+
+| Scenario ID | Working title | Start conditions | Main distinction |
+|---|---|---|---|
+| SCN-01 | First Quiet Morning | North Homes ordinary home; day 12 of early autumn; approximately 17°C, dry, partly cloudy morning; around four months after collapse | Default balanced introduction; limited supplies, no prepared base |
+| SCN-02 | Cold Shelter | North Homes alternate home; day 48 of winter; approximately 2°C; several additional months after collapse | Cold-weather clothing and shelter planning matter immediately; food and safe water remain limited |
+| SCN-03 | Above the Market | Small apartment above a Market Ward shop; day 35 of spring; approximately 22°C; several months after collapse | Denser routes and more nearby commercial salvage, but less secure shelter and greater sound exposure |
+
+**Shared scenario rules**
+- The player remains an ordinary, customizable survivor with no mandatory biography, special immunity or assigned faction.
+- No start grants a firearm, special infection medicine or a prepared permanent base.
+- Starting supplies differ by scenario but remain modest and are recorded in the scenario manifest; no guaranteed high-tier loot.
+- Common Ground, Lifeline, The Works and Relay Network may be present, delayed or known only through evidence according to the scenario. No alliance is forced.
+- The same five district identities, landmark topology, zombie identity, infection rules and world-persistence rules apply in all three starts.
+- No scenario may contradict the Truth Ledger. Different starting knowledge is not a different objective history.
+
+Three starts are sufficient for the initial full-game content envelope. Do not add more starts until each of these has a distinct, tested gameplay identity.
+
 ## 15. Mission and quest production pipeline
 
 Each authored main-story mission must have:
