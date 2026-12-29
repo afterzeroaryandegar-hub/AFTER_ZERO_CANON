@@ -818,14 +818,14 @@ Yield bands assume suitable soil, adequate water, timely labor and no severe dis
 
 ### Animal group baselines (optional, community-tier only)
 
-| Group archetype | Default group | Daily feed | Daily clean water | Expected output | Care workload |
+| Group archetype | Default group | Daily feed (baseline; normal range) | Daily clean water (baseline; normal range) | Expected output | Care workload |
 |---|---:|---:|---:|---|---:|
-| Poultry | 4 laying hens | 0.50 kg poultry feed | 1.0 L | 1–3 eggs/day per group, averaged over a 7-day window | 10–15 min/day |
-| Goats | 2 adult goats; milk output only for a lactating doe | 2.40 kg hay/feed | 6.0 L | 0.5–1.0 L milk/day per lactating doe, before processing | 20–30 min/day |
+| Poultry | 4 laying hens | 0.50 kg poultry feed (0.45–0.55 kg) | 1.0 L (0.8–1.2 L) | 1–3 eggs/day per group, averaged over a 7-day window | 10–15 min/day |
+| Goats | 2 adult goats; milk output only for a lactating doe | 2.40 kg hay/feed (2.0–2.8 kg) | 6.0 L (5–8 L) | 0.5–1.0 L milk/day per lactating doe, before processing | 20–30 min/day |
 
 Animal outputs are not guaranteed every day.
 
-Feed quantities are simple gameplay ration units, not a detailed nutritional simulation. Weather/stress may move daily feed and water demand within the previously defined ±10–20% range, but must not create additional species-specific micronutrient meters. Feed/water shortfall, illness, stress, age and production stage reduce or stop output. No reproduction is included in the first baseline; population changes require an explicit authored acquisition event. Slaughter/meat production is a deliberate authored task and not automatic group output. If feed cannot be sourced sustainably, animal husbandry must remain a net cost rather than a free-food exploit.
+Feed quantities are simple gameplay ration units, not a detailed nutritional simulation. Weather/stress may move daily feed and water demand only within the normal ranges shown in the table; it must not create additional species-specific micronutrient meters. Feed/water shortfall, illness, stress, age and production stage reduce or stop output. No reproduction is included in the first baseline; population changes require an explicit authored acquisition event. Slaughter/meat production is a deliberate authored task and not automatic group output. If feed cannot be sourced sustainably, animal husbandry must remain a net cost rather than a free-food exploit.
 
 ### Food safety and production transaction defaults
 
