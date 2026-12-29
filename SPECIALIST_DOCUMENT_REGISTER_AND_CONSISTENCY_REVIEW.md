@@ -308,4 +308,12 @@ Additional targeted cross-document closure in the current pass:
 - Scenario/narrative: three scenario start-state envelopes now define core player state, guaranteed support, relative stock/threat constraints and hard exclusions; the default quest catalog now has an explicit dependency graph, world-fact convergence rule for MQ-14 and scenario availability manifest schema.
 - Economy/UX: local scarcity bands have proposed coverage-day thresholds; English/Persian language fallback and locale-specific numeral rules are defined as Proposed defaults.
 
+Further delegated details closed in the same pass:
+- Water/crafting: the small rain collector is bounded to 20 L, installs one rigid 20 L container as a consumed structural component, and stores untreated water until a valid treatment transaction. Duplicate treated-water and reusable-container IDs were retired.
+- Calendar/persistence: scenario time now has one explicit `world_year_index` + `world_day_of_year` + `days_since_collapse` contract under SimulationClock ownership. The three scenario pairs (192/120, 318/246, next-year 35/323) now share one implied collapse anchor at year 0, day 72.
+- Progression: six player-facing skills use five proposed bands on a hidden 0–100 scale; the neutral player starts at 25/100 in each skill, with no class or specialization. Skill-derived efficiency and waste effects have proposed caps.
+- Community scale: the 25–40 unique survivor budget is allocated across three communities and unaffiliated residents; Relay Network contacts and five core cast members are counted within that population, not added twice.
+- World/UX: the compact town has a 6–9 minute edge-to-edge walking blockout target; English is the proposed source language, Persian the first-class initial localization, with locale-aware numerals and OS-locale fallback.
+- Economy: local scarcity bands have explicit Proposed coverage-day thresholds and exclude reserved/in-transit stock.
+
 These are proposed production defaults, not new approved Canon. MVP.md, DECISIONS.md and GDD-approved anchors were not changed. The design package is more fully specified at the content-contract level, but the remaining work is exact per-container and per-event data authoring, a complete line-by-line ID/persistence audit, prototypes, usability, performance and release evidence.
