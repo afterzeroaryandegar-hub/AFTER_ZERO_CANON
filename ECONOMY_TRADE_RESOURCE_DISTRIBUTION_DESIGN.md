@@ -7,7 +7,7 @@
 - MVP authority: `MVP.md`
 - Related design references: `WORLD_DISTRICT_BIBLE.md`, `WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md`, `FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md`, `FACTION_DOSSIERS.md`, `CHARACTER_BIBLE.md`, `MAIN_QUEST_CATALOG.md`
 
-> This document proposes the full-game economy and resource-distribution model. It does not approve a currency, exact prices, item quantities, production rates, named suppliers, real-world locations, faction identities, or any new Canon. It does not expand MVP 0.1. All numerical examples, thresholds, and mechanics are illustrative until tested and approved.
+> This document proposes the full-game economy and resource-distribution model. The current default-release recommendation is direct barter and recorded obligations without a universal currency; this remains Proposed, not approved Canon. Exact prices, item quantities, production rates, named suppliers, real-world locations, faction identities and all numerical examples remain subject to content definition and prototype validation. This document does not expand MVP 0.1.
 
 ---
 
@@ -56,7 +56,7 @@ This document proposes:
 - economic event records and anti-exploit controls;
 - player-facing trade and community economy interfaces.
 
-Exact resource catalog, item values, currency conventions, faction specializations, production yields, and market rules remain open.
+Exact resource catalog, item values, faction specializations, production yields, local exchange conventions and market rules remain open. The default recommendation is no universal currency in the first full-game release; any later currency proposal requires a demonstrated gameplay need and explicit scope review.
 
 ### 2.3 Explicit unknowns
 
