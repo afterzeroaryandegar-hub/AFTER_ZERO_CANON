@@ -466,13 +466,13 @@ MVP طبق `MVP.md` یک Vertical Slice کوچک از حلقه بقاست و ش�
 
 ## 18. خروجی‌های بعدی و وابستگی‌ها
 
-پس از بازبینی این سند، خروجی‌های پیشنهادی:
-1. **Named Character Proposals:** نامزدهای مشخص شخصیت‌های کلیدی با برچسب PROPOSED.
-2. **Character Relationship Matrix:** ماتریس پیوندها و تعارض‌ها.
-3. **Leader Succession Sheets:** سازوکار جانشینی رهبران گروه‌ها.
-4. **Main Narrative Outline:** جایگاه شخصیت‌ها در خط اصلی و پایان‌ها.
-5. **Dialogue & Voice Pack:** پروفایل گفتار، دیالوگ نمونه و اتصال به Audio Bible.
-6. **MVP Character Pack:** فهرست حداقلی شخصیت‌های لازم برای Vertical Slice.
+خروجی‌های وابسته اکنون در بسته طراحی به‌صورت پیشنهادی موجودند:
+1. **Named Character Proposals:** پنج نامزد محوری در بخش 19، با شناسه‌های پایدار و وضعیت PROPOSED.
+2. **Character Relationship Matrix:** اصول و روابط آغازین در بخش 9 و 19.1؛ جزئیات هر رابطه همچنان باید با رخدادها و provenance پر شود.
+3. **Leader Succession Sheets:** قواعد عمومی در بخش‌های 8 و 11؛ پرونده هر رهبر سناریو‌محور و مشروط به حضور واقعی اوست.
+4. **Main Narrative Outline:** سند `MAIN_NARRATIVE_OUTLINE.md` و نقش‌های متصل به شناسه‌های Character.
+5. **Dialogue & Voice Pack:** چارچوب گفتار در `DIALOGUE_CONVERSATION_BIBLE.md` و اتصال به Audio Bible؛ دیالوگ نهایی و ضبط صدا، تولید محتوا هستند.
+6. **MVP Character Pack:** مرز حداقلی در بخش 16 و `MVP.md`؛ فقط شخصیت‌های ضروری Vertical Slice مجازند.
 
 این خروجی‌ها باید از Truth Ledger و Faction Dossiers تبعیت کنند و هیچ‌کدام به‌صورت خودکار تصمیم Canon جدید ایجاد نمی‌کنند.
 
