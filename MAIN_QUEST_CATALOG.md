@@ -423,7 +423,7 @@ Do not implement a single global quest chain. The main narrative should behave a
 - Ending evaluation reads durable world facts and player priorities, not a single linear completion percentage.
 - The system must distinguish “not encountered,” “unavailable in this scenario,” “refused,” “failed,” and “completed.”
 
-### 4.4 Default-scenario dependency graph — Proposed
+### 4.3 Default-scenario dependency graph — Proposed
 
 The selected default-scenario cards are opportunities, not a mandatory campaign chain. The following graph is the authoritative production rule for their dependencies:
 
@@ -451,7 +451,7 @@ The selected default-scenario cards are opportunities, not a mandatory campaign 
 - MQ-16 is an always-valid player choice and does not write a false “campaign completed” state.
 - A fact may contribute to more than one ending family, but it is recorded once with provenance and must not be double-counted as multiple independent facts.
 
-### 4.5 Scenario availability manifest — Required production record
+### 4.4 Scenario availability manifest — Required production record
 
 Each scenario version must author a manifest before quest implementation. Every quest entry must resolve to exactly one of: `eligible`, `delayed`, `replaced`, `unavailable`, or `player_choice_only`. The manifest must include:
 - quest ID and content version;
@@ -465,7 +465,7 @@ Each scenario version must author a manifest before quest implementation. Every 
 
 A manifest may not mark an actor as present merely because a quest needs them. If no credible replacement exists, mark the quest unavailable. The runtime must preserve the difference between not encountered, delayed, unavailable, refused, failed and completed. Authored named cast references use the Character Bible's `CHR_NPC_###` IDs; generated survivors use their persistent runtime entity IDs. Display names are localization data and must never be quest keys. Location references use stable `district.def.*`, `building.def.*`/`building.inst.*` and `landmark.def.*`/`landmark.inst.*` IDs; district and landmark labels are never persistent quest keys. `CHR_PLAYER_001` is a player template ID, not the runtime player entity ID.
 
-### 4.6 Ending-family and continuity-overlay contribution map
+### 4.5 Ending-family and continuity-overlay contribution map
 
 | Outcome family / overlay | Potential contributing facts (not fixed thresholds) |
 |---|---|
