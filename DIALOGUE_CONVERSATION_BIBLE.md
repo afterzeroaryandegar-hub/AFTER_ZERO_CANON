@@ -169,6 +169,20 @@ The proposed faction dossiers may inform institutional vocabulary and group comm
 
 ---
 
+### 3.4 Default-scenario core cast voice anchors — Proposed
+
+These anchors distinguish the five proposed recurring characters before full dialogue production. They are not catchphrase lists and do not authorize knowledge beyond each character's actual sources.
+
+| Character | Voice and vocabulary | Under pressure | Knowledge boundary |
+|---|---|---|---|
+| **Mara Voss** | Measured, concise, specific questions; uses practical medical language without unnecessary jargon or false reassurance. | Becomes shorter and more directive while remaining controlled. | Knows what she observed, treated, studied or was credibly told; cannot diagnose unknown causes by intuition. |
+| **Elias Ward** | Concrete, practical, cause-and-effect phrasing; occasional dry humor; explains limits in tools, materials and time. | Focuses on the immediate repair/safety problem and drops small talk. | Knows systems he maintained or inspected; does not know the state of unseen infrastructure. |
+| **Nia Cole** | Quick, observant, location- and route-specific; qualifies uncertain reports and distinguishes sighting from inference. | Becomes quiet, economical and decisive. | Knows routes she travelled and reports with traceable sources; her information can be stale or incomplete. |
+| **Tomas Bell** | Measured, inclusive phrasing; asks who bears a cost and who is accountable; avoids grand speeches. | More directive when a decision is urgent, but states the reason and limits. | Knows local needs, agreements and public decisions; cannot read private motives or distant events. |
+| **June Mercer** | Direct, curious, candid; asks practical questions and repeats instructions when learning; never written as a childish caricature. | May become quiet or withdraw briefly, then asks for concrete next steps. | Knows what she witnessed, was taught or independently discovered; learning does not equal instant mastery. |
+
+**Voice separation rule:** in a scene with no names or speaker labels, each character should remain identifiable through priorities, vocabulary, information provenance and conversational behavior. If two voices blur, revise their motivations or knowledge—not by adding exaggerated accents or repeated catchphrases.
+
 ## 4. Conversation types and interaction modes
 
 ### 4.1 Conversation categories
