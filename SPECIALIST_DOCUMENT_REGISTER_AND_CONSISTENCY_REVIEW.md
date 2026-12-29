@@ -40,7 +40,7 @@ Rules:
 
 ## 2. Current specialist document register
 
-The current root inventory contains 41 files. The following 30 are specialist design documents:
+The current root inventory contains 42 files. The following 31 are specialist design documents:
 
 | # | Document | Primary coverage | Status / boundary |
 |---:|---|---|---|
@@ -222,7 +222,7 @@ This review checks the main boundaries represented in the current documents. It 
 
 ### 4.14 Content catalog and building brief overlap
 
-The repository contains a primary Proposed item/resource catalog plus a supporting Proposed catalog framework. They are not separate approvals. Use the detailed catalog as the candidate content register and retain the framework only as supporting schema guidance unless a consolidation removes duplication. Do not allow duplicate IDs or conflicting content rosters.
+The repository contains a detailed Proposed item/resource catalog plus a supporting Proposed catalog framework. They are not separate approvals. Use the detailed catalog as the candidate content register and retain the framework only as supporting schema guidance unless a consolidation removes duplication. The repository also contains two overlapping Proposed persistence specifications; use the newer cross-system compatibility specification as the primary review target and reconcile the earlier design before implementation. Do not allow duplicate IDs, save rules or conflicting content rosters.
 
 ### 4.15 QA and release governance
 
@@ -328,3 +328,6 @@ No new product decision is approved by this register. MVP 0.1 remains unchanged.
 
 | 29 | `PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md` | Player/survivor competencies, skills, knowledge, training, specialization and succession | Proposed; no MVP skill tree, XP or level system |
 | 30 | `BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md` | Building/interior/landmark archetypes, room grammars and level briefs | Proposed; overlaps with row 31; consolidate before production |
+
+
+| 31 | `SAVE_PERSISTENCE_CONTENT_VERSIONING_COMPATIBILITY_SPEC.md` | Cross-system persistence ownership, save boundaries, restore, compatibility and recovery | Proposed; broader consolidated specification; MVP architecture unchanged |
