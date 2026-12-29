@@ -72,6 +72,9 @@
 - [Agriculture, Food Production & Animal Husbandry](AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md)
 - [Vehicle, Driving & Transportation](VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md)
 
+### معماری و یکپارچگی
+- [Cross-System State Ownership & Compatibility Matrix](CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md)
+
 ### محتوای نسخه‌دار
 - [Item, Resource & Content Catalog](ITEM_RESOURCE_CONTENT_CATALOG.md)
 - [Item, Resource & Content Catalog Framework](ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md)
