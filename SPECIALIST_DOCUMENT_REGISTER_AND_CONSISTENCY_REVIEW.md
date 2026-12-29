@@ -315,5 +315,6 @@ Further delegated details closed in the same pass:
 - Community scale: the 25–40 unique survivor budget is allocated across three communities and unaffiliated residents; Relay Network contacts and five core cast members are counted within that population, not added twice.
 - World/UX: the compact town has a 6–9 minute edge-to-edge walking blockout target; English is the proposed source language, Persian the first-class initial localization, with locale-aware numerals and OS-locale fallback.
 - Economy: local scarcity bands have explicit Proposed coverage-day thresholds and exclude reserved/in-transit stock.
+- Quest content: the eight selected side quests now have explicit default resource/transaction contracts mapped to catalog IDs and owning systems; no quest may create free stock, bypass treatment capacity, or invent a generic repair cost.
 
 These are proposed production defaults, not new approved Canon. MVP.md, DECISIONS.md and GDD-approved anchors were not changed. The design package is more fully specified at the content-contract level, but the remaining work is exact per-container and per-event data authoring, a complete line-by-line ID/persistence audit, prototypes, usability, performance and release evidence.
