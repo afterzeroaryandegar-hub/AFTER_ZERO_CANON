@@ -50,8 +50,9 @@ The following are controlling:
 ### 2.2 Explicitly unresolved
 
 Do not assume:
-- the exact city, country, climate or starting season;
-- a fixed calendar or season duration beyond the authoritative world-time design;
+- the country or real-world coordinates of the fictional town;
+- climate and default opening-season direction, which are proposed in `WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md`;
+- exact crop-specific planting windows until the compact crop roster is selected and tested;
 - exact crop, livestock, fish or wild food species;
 - crop yields, growth durations, spoilage rates or nutrition values;
 - guaranteed fertile land, reliable irrigation or safe water;
