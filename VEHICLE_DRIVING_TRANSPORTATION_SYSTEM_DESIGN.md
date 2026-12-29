@@ -10,7 +10,7 @@
 
 ## 1. Purpose and Design Pillars
 
-Vehicles extend the player's practical reach through a large, connected city. They create meaningful choices around distance, load, time, noise, access, risk, and maintenance. They must not replace the core survival experience or turn the game into a detailed automotive simulator.
+Vehicles extend the player's practical reach across a compact, connected fictional town. Journeys should feel meaningful without requiring excessive travel distances. They create meaningful choices around distance, load, time, noise, access, risk, and maintenance. They must not replace the core survival experience or turn the game into a detailed automotive simulator.
 
 Pillars:
 1. **Useful mobility:** vehicles make longer journeys and heavy transport practical, but do not make every journey safe or effortless.
