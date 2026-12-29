@@ -150,7 +150,7 @@ These should influence the quality or options of an interaction only when the re
 Keep the player's visible skill set to six broad competencies:
 1. **Fieldcraft:** scavenging efficiency, route reading, practical stealth and safe field handling.
 2. **Medical Care:** diagnosis and ordinary injury care; it never bypasses the approved zombie-infection treatment rules.
-3. **Melee:** handling, spacing, stamina efficiency and safe use of close-range weapons.
+3. **Melee:** handling, spacing, consistent action recovery and safe use of close-range weapons.
 4. **Firearms:** handling, recoil control and reload discipline; it never guarantees hits or removes ammunition/noise costs.
 5. **Repair & Fabrication:** practical tool use, equipment repair and simple workshop procedures.
 6. **Food Production:** cultivation, harvest, food processing and optional basic animal care.
