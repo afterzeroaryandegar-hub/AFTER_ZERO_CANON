@@ -106,7 +106,7 @@ These rules keep the default scenario legible. They do not prevent alternate sce
 | FAC_SEC_005 — Watchline | No default faction anchor | Not seeded as a substantial organization in the default scenarios; a credible independent lookout may exist. |
 | FAC_FIELD_006 — Greenbelt | `landmark.inst.<world_id>.south_edge_allotment` | Not seeded as a substantial organization in the default scenarios; an independent grower or small plot may exist without implying a formal faction. |
 
-The seed builder resolves each `<world_id>` key against the seven Landmark/Route definitions in WORLD_DISTRICT_BIBLE.md. If an anchor instance is unavailable or damaged, the faction must use an authored valid alternate or have its service reduced/unavailable; it must not teleport, respawn or create a free replacement site. Population counts remain unique across the four active roles; Relay contacts are not additional survivors.
+The seed builder resolves each `<world_id>` key against the seven landmark anchors and six route definitions in WORLD_DISTRICT_BIBLE.md. If an anchor instance is unavailable or damaged, the faction must use an authored valid alternate or have its service reduced/unavailable; it must not teleport, respawn or create a free replacement site. Population counts remain unique across the four active roles; Relay contacts are not additional survivors.
 
 
 ---
