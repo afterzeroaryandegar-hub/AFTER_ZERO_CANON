@@ -351,7 +351,7 @@ The following is a scope-control recommendation for the first complete commercia
 | Main story | 12 selected IDs from the existing 16 main-quest concepts for the default scenario; the remaining four stay optional/alternate or are folded into other beats |
 | Side stories | 8 selected candidates from the existing 16 side-quest concepts; the remaining eight stay optional/alternate content |
 | Dynamic events | 8 selected event families with strict concurrency/cooldown limits |
-| Farming | A small garden/allotment loop with a short crop list; livestock is optional and limited |
+| Farming | Four default crops (potato, cabbage, carrot, dry bean); wheat is an optional South Edge crop. Chickens/goats are optional community content, not mandatory player systems |
 | Endings | Four primary outcome families (END-A to END-D); END-E is a succession/legacy overlay and END-F is an open-continuation state, not a fifth/sixth mandatory campaign ending |
 
 ### 12.1 Default-scenario content shortlist
