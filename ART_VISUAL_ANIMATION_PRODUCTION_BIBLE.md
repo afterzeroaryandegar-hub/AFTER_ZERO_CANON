@@ -126,7 +126,7 @@ Proposed palette families:
 - threat readability: controlled contrast for infected silhouettes and critical interactions;
 - rebuilding cues: repaired, maintained or repurposed areas that contrast with neglected surroundings.
 
-Exact hue families and color scripts remain open until the city geography, climate and art prototype are established.
+**Recommended palette baseline — Proposed:** cool concrete and plaster neutrals; weathered brick and dark asphalt; muted foliage and soil greens/browns; restrained oxidized-metal/rust accents; warm amber interior light; and limited emergency red/blue accents reserved for functional signage or warnings. Keep saturation restrained and preserve readable value separation. This is a production palette direction, not a locked color-token table; exact hues and color scripts require an art prototype under the approved camera.
 
 ### 6.2 Value hierarchy
 
