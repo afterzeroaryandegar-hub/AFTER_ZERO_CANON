@@ -94,9 +94,19 @@ All three starts use the same player identity rules and initial core-state envel
 
 | Scenario | Start facts | Guaranteed scenario-specific support | Local supply/threat envelope | Exclusions |
 |---|---|---|---|---|
-| SCN-01 — First Quiet Morning | North Homes ordinary home; year-index 0, year-day 192 (day 12 autumn); 120 days after collapse; 17°C dry partly-cloudy morning | Default carry manifest only; one ordinary home with limited searchable containers | 1–2 additional ordinary food units and 1–3 L of water across home containers, mixed safe/untreated only when the item record identifies its safety state; one nearby credible threat cue and at least one viable exit/scavenge route | No guaranteed firearm, ammunition, special infection medicine, prepared base or faction contact |
+| SCN-01 — First Quiet Morning | North Homes ordinary home; year-index 0, year-day 192 (day 12 autumn); 120 days after collapse; 17°C dry partly-cloudy morning | Default carry manifest only; one ordinary home with limited searchable containers | one additional sealed packaged meal and 1 L of untreated water in home containers; one nearby credible threat cue and at least one viable exit/scavenge route | No guaranteed firearm, ammunition, special infection medicine, prepared base or faction contact |
 | SCN-02 — Cold Shelter | North Homes alternate home; year-index 0, year-day 318 (day 48 winter); 246 days after collapse; approximately 2°C | One usable warm layer is available inside the starting home before the player must enter exposed outdoor space | Food and safe water remain limited; a nearby route offers a recoverable supply opportunity; cold is a meaningful planning pressure but not unavoidable opening damage | No forced outdoor exposure before the player can access the warm layer; no automatic illness or injury |
 | SCN-03 — Above the Market | Market Ward apartment above a shop; year-index 1, day 35 of spring; 323 days after collapse; approximately 22°C | Default carry manifest; apartment provides a short-term defensible interior but limited secure storage | More nearby commercial salvage than SCN-01, balanced by denser routes, greater sound exposure and less secure shelter; no guarantee that the shop is intact or stocked | No high-tier loot guarantee, no free vehicle and no forced merchant/faction interaction |
+
+### 2.6 SCN-01 opening-home stock manifest — Proposed
+
+The default First Quiet Morning home contains exactly:
+- Pantry: `item.food.packaged.meal` ×1, sealed and within its 180-day shelf-life window.
+- Water storage: `item.water.untreated` ×1 L, with safety explicitly marked unresolved/unsafe until treated by a valid process.
+- No guaranteed additional food, safe water, medicine, ammunition, firearm, fuel or repair materials beyond the carried manifest and these two stock entries.
+- Ordinary household furniture/containers may exist as scenery, but they do not imply hidden loot or additional inventory stock.
+
+This produces a deliberately short opening buffer: one carried ration plus one home meal, and one carried safe-water unit plus one untreated liter. The untreated water is a future opportunity, not a free safe drink. The opening must remain completable without assuming the player can boil it immediately.
 
 **Scenario consistency rules**
 - SCN-01's additional food/water quantities are an authored stock budget, not a guarantee of specific brands, recipes or high-quality items. All container contents must use catalog IDs and explicit safety/freshness states.
