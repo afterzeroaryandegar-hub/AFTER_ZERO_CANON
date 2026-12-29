@@ -125,7 +125,7 @@ An individual antagonist may be proposed for a specific story arc, but must not 
 
 ## 5. Full-game macro structure
 
-The following five movements are a proposed organizing model, not mandatory chapters, a linear mission list or locked progression gates. Their content can overlap and their order can vary with the player's actions.
+The following five movements are sub-phases within the four-stage narrative structure proposed in GDD 1.1. They are not five separate acts, mandatory chapters, a linear mission list or locked progression gates. Mapping: Movement I = Stage 1 (Initial Survival); Movement II = Stage 2 (Meeting Survivors); Movement III = Stage 3 (Community Links and Conflict); Movements IV and V together = Stage 4 (Building the Future and Legacy). Their content can overlap and their order can vary with the player's actions.
 
 ### Movement I — The First Safe Place
 
@@ -420,9 +420,9 @@ Not every decision should affect every dimension. Consequences must be proportio
 - Some losses may be irreversible, but their causes must be understandable in retrospect.
 - Failure and refusal should create world states, not simply block the story.
 
-## 11. Narrative endings — proposed structure
+## 11. Four narrative ending families and continuation states — Proposed
 
-The GDD approves multiple endings shaped by the player's route, important decisions, relationships and community/world state. The categories below are proposed narrative families, not a fixed number of endings or a morality ranking.
+GDD 1.1 defines four proposed ending families: END-A through END-D below. END-E is not a fifth ending family; it describes generational continuation after the player character's death when a qualified successor exists. END-F is not a separate ending family; it describes an open-world continuation state when the player chooses not to resolve the main narrative. Multiple concrete outcomes may exist inside the four families, but the product should not multiply independent ending categories without a clear need.
 
 ### END-A — A Connected Future
 
@@ -456,21 +456,17 @@ The player preserves some people, places or knowledge, but the wider network rem
 
 Possible conditions: major losses, broken agreements, unstable regional conditions or partial completion of key threads.
 
-### END-E — A Future Rebuilt by Others
+### Continuation State — Generational Succession (not a fifth ending family)
 
 **Theme:** Legacy beyond the player character.
 
-The player character dies or leaves the central role, but a qualified successor and the surviving community continue. The new protagonist inherits a changed world and a partial legacy, not a guaranteed victory.
+If the player character dies and a qualified successor exists, the game continues with that new person. The successor is a distinct character who inherits only the eligible shared legacy; personal skills and relationships are not copied wholesale. This is continued gameplay, not a narrative ending. If no qualified successor exists, the approved no-successor rule applies: the playable run ends with a summary of the surviving community and legacy; no artificial successor is generated.
 
-Possible conditions: successor eligibility, persistent community capacity and enough continuity to support play. If no qualified successor exists, use the approved alternative path or a community-ending state.
+### Continuation State — Open-World Play (not a separate ending family)
 
-### END-F — The Unfinished World
+**Theme:** The main narrative remains unresolved by choice.
 
-**Theme:** No final resolution.
-
-The player reaches a meaningful stopping point without resolving the central network or long-term questions. The world remains dangerous and active. This can be a valid narrative conclusion for a player who prioritizes exploration, independence or ongoing survival.
-
-Possible conditions: the player elects not to pursue further main-story commitments, or the world reaches a stable enough state for continuation without a formal resolution.
+The player may decline further main-story commitments and continue survival, exploration, community development or independent activity. This is a valid open-world state, not a fifth ending family and not a forced narrative conclusion. The world remains active and the player may choose to re-engage with narrative threads later.
 
 ### 11.1 Ending evaluation
 
