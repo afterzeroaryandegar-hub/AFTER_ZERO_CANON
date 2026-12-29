@@ -338,6 +338,38 @@ The product direction requires keyboard/mouse and common controllers. MVP archit
 - Disconnect/reconnect must not cause accidental confirmation or loss of the current task.
 - Do not assume a specific controller vendor or platform certification in this document.
 
+### 9.6 Default full-game control map — Proposed
+
+Use the following as the initial PC control profile. Every gameplay action remains semantically bound and remappable; these are defaults for the first control prototype, not hard-coded implementation assumptions.
+
+| Action | Keyboard / mouse default | Controller default |
+|---|---|---|
+| Move | WASD | Left stick |
+| Aim / facing | Mouse pointer | Right stick while aim modifier is held; otherwise camera control |
+| Primary attack / use equipped tool | Left mouse button | Right trigger |
+| Aim / guard / precision interaction | Right mouse button | Left trigger |
+| Contextual interact / enter / exit / talk | E | A |
+| Scavenge / open focused container | F | X |
+| Evade / dodge | Space | B |
+| Sprint | Left Shift | Left-stick click |
+| Crouch / quiet movement | Left Ctrl | Left bumper |
+| Reload | R | Right bumper |
+| Rotate camera | Middle-mouse drag; Z/C for discrete left/right steps | Right stick when aim modifier is not held |
+| Zoom camera | Mouse wheel | D-pad up/down |
+| Inventory / equipment | Tab | Y |
+| Map (full game) | M | View / Back |
+| Journal / objectives (full game) | J | View / Back, with a context list |
+| Pause / settings | Esc | Menu / Start |
+
+**Input rules**
+- The same semantic action may have context-specific behavior, but must not silently perform two irreversible actions from one press.
+- E and F remain distinct: E addresses the current world interaction; F opens/searches a valid container or scavenge target.
+- The primary attack input must never trigger an attack while a UI control has focus.
+- Controller aim modifier changes right-stick behavior predictably; releasing it restores camera rotation without changing the selected target unexpectedly.
+- No jump, weapon wheel, dedicated prone state, manual transmission or multi-key combat chord is required by the current design.
+- Device switching updates glyphs only; it must not change the current target, inventory selection or focused UI element.
+- These defaults must pass remapping, controller disconnect/reconnect, left-handed accessibility and combat-interruption tests before release.
+
 ### 9.5 Input switching
 
 - Detect meaningful recent input rather than a single incidental mouse movement.
