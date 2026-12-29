@@ -101,7 +101,7 @@ All three starts use the same player identity rules and initial core-state envel
 ### 2.6 SCN-01 opening-home stock manifest — Proposed
 
 The default First Quiet Morning home contains exactly:
-- Pantry: `item.food.packaged.meal` ×1, sealed and within its 180-day shelf-life window.
+- Pantry: `item.food.basic.ration` ×1, sealed and within its 180-day shelf-life window.
 - Water storage: `item.water.untreated` ×1 L, with safety explicitly marked unresolved/unsafe until treated by a valid process.
 - No guaranteed additional food, safe water, medicine, ammunition, firearm, fuel or repair materials beyond the carried manifest and these two stock entries.
 - Ordinary household furniture/containers may exist as scenery, but they do not imply hidden loot or additional inventory stock.
@@ -110,7 +110,7 @@ This produces a deliberately short opening buffer: one carried ration plus one h
 
 ### 2.7 Alternate-scenario opening-home stock manifests — Proposed
 
-- **SCN-02 — Cold Shelter:** the home provides one sealed `item.food.preserved` batch with an authored age of 7 days, one liter of `item.water.untreated`, and one accessible `item.gear.weather.layer` at condition 100. The warm layer is available before the player must enter exposed outdoor space. No firearm, ammunition, special infection medicine or extra safe-water unit is guaranteed.
+- **SCN-02 — Cold Shelter:** the home provides one sealed `item.food.basic.ration` batch with an authored age of 7 days, one liter of `item.water.untreated`, and one accessible `item.gear.weather.layer` at condition 100. The warm layer is available before the player must enter exposed outdoor space. No firearm, ammunition, special infection medicine or extra safe-water unit is guaranteed.
 - **SCN-03 — Above the Market:** the apartment provides no guaranteed additional food or water beyond the shared carried manifest. The nearby shop uses finite commercial salvage stock and may be partly or wholly depleted; the commercial advantage is a higher number of plausible search opportunities, not guaranteed edible goods or high-tier loot.
 
 All three scenario manifests must use exact item IDs, batch age/freshness, safety state and custody owner. No container may refill or duplicate its stock on reload.
