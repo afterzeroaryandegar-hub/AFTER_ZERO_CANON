@@ -106,7 +106,7 @@ These values are product decisions. This document does not change them.
 - New diseases, temperature thresholds, or exposure rules not approved in the GDD.
 - New zombie senses or environmental vulnerabilities beyond approved behavior.
 - Fully simulated weather at every distant world coordinate every frame.
-- A fixed real-world city, country, climate, or opening season.
+- A fixed real-world city or country; the proposed fictional climate and default opening season are scenario baselines, not real-world geography.
 - Expanding MVP 0.1.
 
 ## 4. System Architecture and Ownership
@@ -665,20 +665,24 @@ Any proposed MVP scope change requires a separate review and explicit Product Ow
 
 ## 20. Open Design and Engineering Work
 
-The following work is delegated for future full-game planning:
-1. Define the world climate and regional environmental identity after the setting is approved.
-2. Propose a calendar and season model without assuming the opening season.
-3. Prototype weather transitions and local/regional state representation.
-4. Validate the environment snapshot contract and ownership boundaries.
-5. Integrate temperature/exposure inputs with the existing player health design.
-6. Integrate visibility and sound masking with zombie perception.
-7. Define supported surface conditions and test movement/vehicle handling.
-8. Coordinate seasonal agriculture rules with the dedicated agriculture design.
-9. Define environmental UI, forecast policy, and accessibility options.
-10. Validate time-sliced regional simulation and persistence.
-11. Benchmark active weather presentation and simulation on target hardware.
+The default environmental design baseline is proposed and recorded in section 2.5:
+- Temperate continental climate with four recognizable seasons.
+- A 360-day internal year divided into four 90-day seasons.
+- Default start on day 12 of early autumn, approximately 17°C, partly cloudy, light wind, dry and in morning daylight.
+- Existing GDD temperature danger boundaries remain unchanged; no new weather hazard or disease is introduced by this recommendation.
 
-Escalate to the Product Owner before fixing the real-world setting, climate, starting season, calendar, new temperature thresholds, new weather hazards, or any expansion of MVP 0.1.
+Remaining work is evidence-driven:
+1. Prototype weather transitions and local/regional state representation.
+2. Validate the environment snapshot contract and ownership boundaries.
+3. Integrate temperature/exposure inputs with the existing player health design.
+4. Integrate visibility and sound masking with zombie perception.
+5. Define only the surface conditions supported by the movement/vehicle prototype and test their handling.
+6. Coordinate crop-specific seasonal suitability with the Agriculture design.
+7. Validate the concise environmental UI, forecast information policy and accessibility options.
+8. Validate time-sliced regional simulation and persistence.
+9. Benchmark active weather presentation and simulation on target hardware.
+
+These are prototype, integration and performance gates. Escalate only if a future proposal changes approved temperature boundaries, introduces a new hazard/disease, fixes a real-world city/country, or expands MVP 0.1.
 
 ## 21. Definition of Done
 
