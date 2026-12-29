@@ -73,7 +73,7 @@ Each landmark must serve at least two purposes among navigation, story, resource
 
 ### 2.4 Opening scenario
 
-The default opening begins in an ordinary home in North Homes, several months after societal collapse, consistent with the GDD. The player starts alone, with limited supplies and no prepared base. The first playable goals are to assess immediate safety, search nearby rooms, identify a short scavenging route, encounter a credible local threat, and return to a defensible shelter.
+The default opening begins in an ordinary home in North Homes, approximately four months after the initial collapse, consistent with the GDD. The player starts alone, with limited supplies and no prepared base. The first playable goals are to assess immediate safety, search nearby rooms, identify a short scavenging route, encounter a credible local threat, and return to a defensible shelter.
 
 The opening should not require a cinematic exposition dump, a faction assignment, a forced combat tutorial, or a definitive explanation of the outbreak. The recommended default opening is early autumn, day 12 of a four-season, 360-day fictional calendar, at approximately 17°C under partly cloudy skies and light wind. This is a director-set scenario recommendation; alternate starts may vary conditions without changing the approved temperature rules. No real-world date or country is assigned.
 
