@@ -181,6 +181,22 @@ Proposed player-facing bands:
 
 Bands should be based on accessible stock relative to expected demand and replenishment confidence. Exact thresholds are balancing parameters, not Canon facts. A band must not imply certainty when the simulation has incomplete information.
 
+**Proposed first-pass coverage thresholds:** calculate `coverage_days = accessible_usable_stock / average_daily_demand` over the relevant local demand horizon. Reservations and restricted stock are excluded; incoming and in-transit stock are excluded until delivery completes. Use these starting bands for goods with measurable daily demand:
+
+| Availability band | Proposed coverage |
+|---|---:|
+| Abundant | 14 or more days |
+| Available | 7 to less than 14 days |
+| Tight | 3 to less than 7 days |
+| Scarce | 1 to less than 3 days |
+| Critical | More than 0 but less than 1 day |
+| Unavailable | 0 usable units |
+
+If demand is zero or cannot be estimated credibly, show `Not evaluated` rather than Abundant. For non-consumable materials and services, use the next valid work-order demand horizon and show the horizon in the detail view; do not compare unlike resources through one universal unit. A low-confidence demand estimate must display a confidence qualifier and may not upgrade a band based on speculative replenishment.
+
+These thresholds are initial UI/economy tuning defaults only. They do not create fixed prices, guarantee stock or override community reserve policy. Prototype scenarios must include a 1-person survivor, the proposed 25–40-person town population, and a short disruption to verify that bands communicate shortages early without flooding the player with warnings.
+
+
 ### 5.4 Local scarcity
 
 Scarcity is local and contextual. A resource may be plentiful in one district and unavailable in another because of:
