@@ -463,7 +463,7 @@ Each scenario version must author a manifest before quest implementation. Every 
 - affected world-state facts and idempotent delta IDs;
 - localization and accessibility payload version.
 
-A manifest may not mark an actor as present merely because a quest needs them. If no credible replacement exists, mark the quest unavailable. The runtime must preserve the difference between not encountered, delayed, unavailable, refused, failed and completed. Authored named cast references use the Character Bible's `CHR_NPC_###` IDs; generated survivors use their persistent runtime entity IDs. Display names are localization data and must never be quest keys. Location references use stable `district.def.*`, `building.def.*`/`building.inst.*` and `landmark.def.*`/`landmark.inst.*` IDs; district and landmark labels are never persistent quest keys. `CHR_PLAYER_001` is a player template ID, not the runtime player entity ID.
+A manifest may not mark an actor as present merely because a quest needs them. If no credible replacement exists, mark the quest unavailable. The runtime must preserve the difference between not encountered, delayed, unavailable, refused, failed and completed. Authored named cast references use the Character Bible's `CHR_NPC_###` IDs; generated survivors use their persistent runtime entity IDs. Display names are localization data and must never be quest keys. Location references use stable `district.def.*`, `building.def.*`/`building.inst.*`, `landmark.def.*`/`landmark.inst.*` and `route.def.*`/`route.inst.*` IDs; district, landmark and route labels are never persistent quest keys. `CHR_PLAYER_001` is a player template ID, not the runtime player entity ID.
 
 ### 4.5 Ending-family and continuity-overlay contribution map
 
