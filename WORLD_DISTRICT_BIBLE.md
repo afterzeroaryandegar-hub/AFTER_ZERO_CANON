@@ -114,6 +114,9 @@ World & District Bible مرجع مشترک World Design، Level Design، Environ
 
 این گراف حداقل اتصال لازم را مشخص می‌کند؛ کوچه‌ها و میان‌بُرهای محلی درون هر ناحیه هستند و به تعداد نواحی یا شبکه بزرگراهی اضافه منجر نمی‌شوند.
 
+**Travel-scale blockout target — Proposed:** the shortest practical foot route between the farthest two town edges should take approximately 6–9 minutes at the baseline walk pace, excluding scavenging, combat and pauses. Adjacent district anchors should generally be 1–2.5 minutes apart. These are first-blockout pacing targets, not map dimensions or Canon distances. If the blockout exceeds them, reduce spacing or remove empty travel corridors before considering faster movement or additional transport systems. The river and alternate crossing should create a readable route choice, not force a long detour across a large map.
+
+
 ### 4.3 شبکه مسیر
 
 فقط پنج نوع مسیر لازم است:
