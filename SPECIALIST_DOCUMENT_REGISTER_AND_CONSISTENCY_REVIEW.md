@@ -222,7 +222,7 @@ This review checks the main boundaries represented in the current documents. It 
 
 ### 4.14 Content catalog and building brief overlap
 
-The repository currently contains parallel Proposed building/landmark catalog documents and more than one Proposed item catalog/framework. They are not separate approvals. Before production data authoring, compare schemas, choose one primary source per domain, merge useful unique material and mark superseded drafts clearly. Do not allow duplicate IDs or conflicting content rosters.
+The repository contains a primary Proposed item/resource catalog plus a supporting Proposed catalog framework. They are not separate approvals. Use the detailed catalog as the candidate content register and retain the framework only as supporting schema guidance unless a consolidation removes duplication. Do not allow duplicate IDs or conflicting content rosters.
 
 ### 4.15 QA and release governance
 
