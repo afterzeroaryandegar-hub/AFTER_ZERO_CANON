@@ -814,7 +814,7 @@ Calendar convention: 360-day year; spring days 1–90, summer 91–180, autumn 1
 | Potato | Spring days 20–75 | 95 days | 18–28 kg | 35–55 L/week | 3–5 h per cycle |
 | Cabbage | Spring days 10–55; late summer days 125–155 | 65–80 days | 10–16 heads | 30–50 L/week | 3–4 h per cycle |
 | Carrot | Spring days 15–65; late summer days 130–160 | 75–90 days | 12–20 kg | 25–45 L/week | 2.5–4 h per cycle |
-| Dry bean | Spring days 35–80 | 85–100 days | 1.5–2.5 kg dried beans | 20–35 L/week | 3–4.5 h per cycle |
+| Dry bean | Spring days 35–80 | 85–100 days | 2–3 kg dried beans | 20–35 L/week | 3–4.5 h per cycle |
 
 Yield bands assume suitable soil, adequate water, timely labor and no severe disturbance. Poor conditions reduce yield or delay maturity; they do not trigger an unexplained random crop wipe. The first prototype should test a 10 m² small plot and a 40 m² community plot; output scales by usable planted area only after labor and water capacity are satisfied. Do not infer exact world map acreage from these values.
 
