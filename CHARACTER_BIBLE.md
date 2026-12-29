@@ -609,13 +609,13 @@ MVP طبق `MVP.md` یک Vertical Slice کوچک از حلقه بقاست و ش�
 
 برای جلوگیری از پرسش‌های تکراری درباره محل و دسترس‌پذیری شخصیت‌های محوری، سه سناریوی فعلی از یک roster پایه استفاده می‌کنند. این جدول تضمین ملاقات یا حضور در صحنه آغاز نیست؛ فقط وضعیت seed و نقطه اتکای اولیه هر شخصیت را مشخص می‌کند.
 
-| Character ID | SCN-01 First Quiet Morning | SCN-02 Cold Shelter | SCN-03 Above the Market | نقطه اتکای مکانی / شرط تماس |
+| Character ID | SCN-01 First Quiet Morning | SCN-02 Cold Shelter | SCN-03 Above the Market | Anchor location ID / contact condition |
 |---|---|---|---|---|
-| CHR_NPC_001 — Mara | Alive / in-town / unknown to player | Same | Same | Local medical campus; contact requires a credible medical need, referral or direct discovery |
-| CHR_NPC_002 — Elias | Alive / in-town / unknown to player | Same | Same | Riverside depot/workshop; contact requires a real repair, utility or equipment need |
-| CHR_NPC_003 — Nia | Alive / mobile / unknown to player | Alive / mobile / unknown to player; route may shift for weather | Alive / mobile / unknown to player; may use a commercial route | Route graph and courier network; location knowledge is time-stamped and never omniscient |
-| CHR_NPC_004 — Tomas | Alive / in-town / unknown to player | Same | Same | Town-square/civic-hall community anchor; contact requires an actual local agreement, resource or community issue |
-| CHR_NPC_005 — June | Alive / in-town / unknown to player | Same | Same | North Homes school/community building; contact requires a credible local encounter or shared activity |
+| CHR_NPC_001 — Mara | Alive / in-town / unknown to player | Same | Same | `landmark.inst.<world_id>.local_clinic`; contact requires a credible medical need, referral or direct discovery |
+| CHR_NPC_002 — Elias | Alive / in-town / unknown to player | Same | Same | `landmark.inst.<world_id>.riverside_depot_workshop`; contact requires a real repair, utility or equipment need |
+| CHR_NPC_003 — Nia | Alive / mobile / unknown to player | Alive / mobile / unknown to player; route may shift for weather | Alive / mobile / unknown to player; may use a commercial route | `route.inst.<world_id>.old_bridge` or `route.inst.<world_id>.south_edge_alternate_crossing`; current location must be independently resolved |
+| CHR_NPC_004 — Tomas | Alive / in-town / unknown to player | Same | Same | `landmark.inst.<world_id>.town_square_civic_hall`; contact requires an actual local agreement, resource or community issue |
+| CHR_NPC_005 — June | Alive / in-town / unknown to player | Same | Same | `landmark.inst.<world_id>.north_homes_school`; contact requires a credible local encounter or shared activity |
 
 **Rules**
 - These five characters are initialized alive in the three default scenario seeds, but may be away from their anchor, unavailable, injured or later killed through causal world events. No one has plot armor after scenario start.
@@ -641,6 +641,8 @@ MVP طبق `MVP.md` یک Vertical Slice کوچک از حلقه بقاست و ش�
 | CHR_NPC_004 — Tomas | `knowledge.community.active_agreements` | RecordedDocument | High | با انجام، نقض، انقضا یا اصلاح توافق فوراً بازبینی می‌شود |
 | CHR_NPC_005 — June | `knowledge.shelter.school_layout` | DirectObservation | High | فقط تا وقتی ساختار/دسترسی ساختمان تغییر نکرده معتبر است |
 | CHR_NPC_005 — June | `knowledge.repair.basic_tool_safety` | DirectInstruction | Medium | یادگیری پایه؛ به معنی مهارت تعمیر پیشرفته یا صلاحیت مستقل نیست |
+
+**Stable source/location seed mapping — Proposed:** the anchor IDs above resolve from the shared World District Bible. Personal knowledge acquired through direct experience uses the owning `CHR_NPC_###` as `source_id`; institutional knowledge uses the relevant `FAC_*` owner and must also reference its actual agreement/log/document record where applicable. Route observations use the exact `route.inst.<world_id>.*` instance as `location_id`. No location label, display name or district name may be substituted for an instance ID. The world-seed builder resolves `<world_id>` and the stable placement key once; all character, quest, event and knowledge references reuse that exact instance.
 
 **قواعد تولید seed**
 - هر سناریو برای هر رکورد، `source_id`, `location_id`, `observed_world_time`, `last_verified_world_time` و `share_policy` را با شناسه واقعی همان world seed تکمیل می‌کند؛ هیچ timestamp یا مختصات فرضی در تعریف دانش hard-code نمی‌شود.
