@@ -88,6 +88,26 @@ The opening should not require a cinematic exposition dump, a faction assignment
 
 These starting values create a short but non-emergency preparation window. They are proposed and must be tuned through an opening-session playtest.
 
+### 2.5 Scenario start-state manifest — Proposed
+
+All three starts use the same player identity rules and initial core-state envelope: Health 100, no injury, no Zombie Infection, Hunger 80, Thirst 80, Fatigue 85 and Exposure 0. The default carried-item manifest in section 2.4 applies to all starts unless a scenario row explicitly substitutes a weather garment. A scenario may not grant a hidden skill, faction allegiance, special immunity or unique leadership status.
+
+| Scenario | Start facts | Guaranteed scenario-specific support | Local supply/threat envelope | Exclusions |
+|---|---|---|---|---|
+| SCN-01 — First Quiet Morning | North Homes ordinary home; year-day 192 (day 12 autumn); 120 days after collapse; 17°C dry partly-cloudy morning | Default carry manifest only; one ordinary home with limited searchable containers | 1–2 additional ordinary food units and 1–3 L of water across home containers, mixed safe/untreated only when the item record identifies its safety state; one nearby credible threat cue and at least one viable exit/scavenge route | No guaranteed firearm, ammunition, special infection medicine, prepared base or faction contact |
+| SCN-02 — Cold Shelter | North Homes alternate home; year-day 318 (day 48 winter); 245 days after collapse; approximately 2°C | One usable warm layer is available inside the starting home before the player must enter exposed outdoor space | Food and safe water remain limited; a nearby route offers a recoverable supply opportunity; cold is a meaningful planning pressure but not unavoidable opening damage | No forced outdoor exposure before the player can access the warm layer; no automatic illness or injury |
+| SCN-03 — Above the Market | Market Ward apartment above a shop; next calendar year day 35 of spring; 320 days after collapse; approximately 22°C | Default carry manifest; apartment provides a short-term defensible interior but limited secure storage | More nearby commercial salvage than SCN-01, balanced by denser routes, greater sound exposure and less secure shelter; no guarantee that the shop is intact or stocked | No high-tier loot guarantee, no free vehicle and no forced merchant/faction interaction |
+
+**Scenario consistency rules**
+- SCN-01's additional food/water quantities are an authored stock budget, not a guarantee of specific brands, recipes or high-quality items. All container contents must use catalog IDs and explicit safety/freshness states.
+- SCN-02's warm layer is a guaranteed accessible item, not a permanent temperature immunity. It must use the ordinary clothing/exposure system and can be lost, damaged or replaced through normal rules.
+- SCN-03's commercial advantage is relative opportunity, not infinite or guaranteed stock. Loot remains finite and provenance-tracked.
+- A local threat cue may be visual, audible or environmental; the opening must not require a combat kill. The player can avoid, distract, block or retreat.
+- Scenario seed validation must reject any start that places the player in unavoidable immediate damage, creates inaccessible mandatory resources, or grants duplicate starting inventory after save/load.
+- Exact container itemization, placements and loot-table weights are content authoring tasks; the ranges above define the permitted design envelope.
+
+
+
 ## 3. History, infection and truth management
 
 ### 3.1 Collapse history
