@@ -73,6 +73,7 @@ The current root inventory contains 42 files. The following 31 are specialist de
 | 27 | `ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md` | Shared schema, taxonomy, stack/weight/condition rules, ownership, distribution and validation framework | Proposed framework; no final roster or numeric balance approved |
 | 28 | `ITEM_RESOURCE_CONTENT_CATALOG.md` | Candidate item/resource roster, domain profiles, effects, provenance, integration and MVP candidate subset | Proposed; entries and IDs are not approved content |
 | 29 | `BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md` | Building/interior/landmark archetypes, room types, points of interest and candidate level briefs | Proposed; no city geography or final location roster approved |
+| 30 | `CHARACTER_SKILLS_LEARNING_PROGRESSION_DESIGN.md` | Player/survivor capabilities, skill learning, teaching, role suitability and generational knowledge | Proposed; no MVP skill tree or XP progression |
 
 ## 3. Core and operational document register
 
@@ -275,7 +276,7 @@ The following remain open or unknown in the current reference set; this register
 
 ## 6. Coverage assessment and remaining document work
 
-The current set covers the major specialist output categories explicitly called for by GDD section 19, including dedicated building/interior, persistence, and versioned item/resource design contracts:
+The current set covers the major specialist output categories explicitly called for by GDD section 19, including dedicated building/interior, persistence, item/resource, and character progression design contracts:
 - narrative and content;
 - timeline and world knowledge;
 - city, districts and faction/character design;
