@@ -18,7 +18,7 @@ These are intentional mysteries or flexible content variables, not missing desig
 - The definitive cause or single responsible party behind societal collapse.
 - Conflicting accounts, rumors and incomplete personal memories.
 - Scenario-specific named characters, leaders, exact relationships and survivor presence.
-- Exact opening date and weather where a scenario variant requires them.
+- Exact real-world calendar date, country and coordinates; the default in-game season/day and opening weather are proposed in the environment and narrative baselines. Scenario variants may intentionally differ.
 
 The Truth Ledger remains authoritative for the distinction between Canon fact, belief, claim, rumor, unknown and contradiction. Do not invent a definitive answer merely to fill a blank.
 
