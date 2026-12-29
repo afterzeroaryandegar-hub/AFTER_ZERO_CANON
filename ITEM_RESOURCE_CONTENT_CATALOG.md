@@ -319,7 +319,7 @@ MVP implementation must use the smallest set of actual items needed to satisfy `
 | `item.medical.dressing` | Wound dressing | Injury system owns treatment effect |
 | `item.medical.general` | General medicine | Never cures Zombie Infection |
 | `item.medical.special.infection` | Special infection treatment | Only the approved special medicine rules may consume it; each world Seed must place at least one reachable guaranteed source among eligible medical/emergency caches |
-| `item.tool.medical.kit` | Reusable or consumable medical tool kit, depending on approved profile | Avoid duplicate charges for tool and consumed supplies |
+| `item.tool.medical.kit` | Reusable, condition-based medical tool kit; never consumed | Medical supplies such as dressings/medicine are separate consumed item IDs |
 
 ### 6.3 Materials and repair candidate entries
 
