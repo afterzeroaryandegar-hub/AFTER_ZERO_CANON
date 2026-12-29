@@ -434,8 +434,8 @@ The selected default-scenario cards are opportunities, not a mandatory campaign 
 | MQ-04 | A credible human contact exists and can be approached safely enough to communicate | World-state / optional | May create an agreement or obligation used by MQ-06–09; refusal creates no campaign lock |
 | MQ-05 | A traceable message, courier record, notice or relay attempt exists | Evidence availability | May follow MQ-03 or an independent discovery; no functioning citywide radio/network is required |
 | MQ-06 | A route, crossing or service connection matters to an actual player/world need | World-state | May use information from MQ-04/MQ-05; may also be discovered independently |
-| MQ-07 | A real care need and a capable provider or improvised care option coexist | World-state | May follow contact in MQ-04, but does not require Lifeline or Mara |
-| MQ-08 | A repairable item/site and a feasible repair path exist | World-state | May follow contact in MQ-04, but does not require The Works or Elias |
+| MQ-07 | A real care need and a capable provider or improvised care option coexist | World-state | May follow contact in MQ-04, but does not require Lifeline or Mara (`CHR_NPC_001`) |
+| MQ-08 | A repairable item/site and a feasible repair path exist | World-state | May follow contact in MQ-04, but does not require The Works or Elias (`CHR_NPC_002`) |
 | MQ-09 | A food continuity problem and at least one credible supply/production option exist | World-state | May follow MQ-04 or MQ-06, but must also support scavenging, gathering or independent alternatives |
 | MQ-11 | At least two traceable records/witness accounts can be compared, or one record can be preserved | Evidence availability | Independent of faction trust and all other quest completions |
 | MQ-12 | A real collective decision exceeds one person's capacity and the player has enough context to participate or decline | World-state | May be informed by MQ-04/MQ-07/MQ-08/MQ-09; no leadership role is required of the player |
