@@ -284,7 +284,7 @@ The current proposed catalogs define these namespaces. This register consolidate
 - Unknown required IDs fail closed. Optional retired content may be skipped only under an explicit owner-defined fallback.
 - A future validator should emit missing reference, duplicate definition, stale version, illegal namespace and dangling instance errors with file/line provenance.
 
-The namespace forms above are specified at the design-contract level. A static reference audit has been run across all 44 Markdown files in this repository, covering 22 ID families and reporting zero unresolved literal references at the time of the audit. This verifies document-level spelling/namespace coverage only; per-world instance resolution, runtime content loading and save compatibility still require production validation. No migration or save schema change is authorized.
+The namespace forms above are specified at the design-contract level. A static reference audit has been run across all 45 Markdown files in this repository, covering 22 ID families and reporting zero unresolved literal references at the time of the audit. This verifies document-level spelling/namespace coverage only; per-world instance resolution, runtime content loading and save compatibility still require production validation. No migration or save schema change is authorized.
 
 ### 8.3 Missing or retired content
 
