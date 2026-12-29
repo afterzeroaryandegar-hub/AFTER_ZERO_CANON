@@ -485,6 +485,8 @@ A design topic is complete when:
 
 A balance topic is **not validated** until a prototype has been tested. A performance target is **not met** until benchmark evidence exists. A release plan is **not approval to release**.
 
+**GDD 100% design-completion rule:** the package may be called design-complete only when every in-scope system has an authoritative owner, stable identities, inputs/outputs, state transitions, default rules and exceptions, player feedback, persistence boundaries, cross-system dependencies and testable acceptance criteria; all remaining open items must be explicitly classified as content-production or evidence gates. Proposed defaults may close a design gap without becoming Approved Canon. Final dialogue lines, localized text assets, exact authored placements and art/audio files are production outputs, not missing system rules, provided their data contracts and ownership are complete.
+
 ## 14. Explicitly deferred or excluded
 
 Do not add to current production without a separate scope decision:
@@ -505,4 +507,4 @@ This document consolidates the Project Director's recommended design choices to 
 
 **Completion standard:** the design package should be internally coherent and implementation-ready at the contract level. Prototype-dependent values, target-machine performance, usability findings, and final release commitments remain evidence gates—not unanswered design questions for the Product Owner.
 
-**Handoff status:** all product-level design decisions delegated for this pass are closed at the contract level. The remaining items in `OPEN_QUESTIONS.md` are content authoring, record-by-record data population, prototype/QA evidence, performance validation and release/business gates. This status does not mean the game is implemented, balanced, benchmarked, or ready to ship.
+**Handoff status:** the delegated design pass now also includes the stable ID register, targeted 15-document cross-reference audit, single-writer persistence reconciliation, proposed food profiles, carry capacity, regional simulation cadence, zombie perception envelope, injury taxonomy alignment, named-character dossiers/availability, dialogue and control defaults, event payload contracts, and the 720p performance validation profile. The remaining items in `OPEN_QUESTIONS.md` are the full repository-wide record audit, exact per-instance content population, final dialogue/localization/asset authoring, prototype/QA evidence, measured balance/performance and release/business gates. This status does not mean the game is implemented, balanced, benchmarked, or ready to ship.
