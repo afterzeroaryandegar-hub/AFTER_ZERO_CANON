@@ -50,8 +50,8 @@ The following are controlling:
 ### 2.2 Explicitly unresolved
 
 Do not assume:
-- the exact city, country, climate or starting season;
-- a fixed calendar or season duration beyond the authoritative world-time design;
+- a real-world city or country; the setting is a fictional compact city;
+- the exact fictional climate or starting season; GDD 1.1 proposes four seasons and 90 in-game days per season, but this calendar remains Proposed rather than Canon;
 - exact crop, livestock, fish or wild food species;
 - crop yields, growth durations, spoilage rates or nutrition values;
 - guaranteed fertile land, reliable irrigation or safe water;
@@ -553,7 +553,7 @@ Rules:
 - The water/resource system owns water stock and quality.
 - Agriculture applies only crop-specific environmental suitability rules.
 - The same environmental condition must not be applied twice through both a global multiplier and a local plot modifier.
-- No exact starting season or climate is inferred from the current design.
+- No exact starting season or climate is inferred from the current design; the proposed four-season/90-day calendar does not define crop-specific planting dates or suitability.
 - The approved temperature boundaries for human survival are not automatically crop thresholds.
 
 ### 13.1 Weather events
