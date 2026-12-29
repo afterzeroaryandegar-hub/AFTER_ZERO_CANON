@@ -421,14 +421,14 @@ Do not apply every possible penalty to every injury. Each injury should have a c
 
 ### 10.3 Bleeding and wound care
 
-Bleeding may be used for selected injuries when it creates a meaningful time-sensitive decision. If included:
+**Proposed initial baseline:** do not add a standalone Bleeding meter or universal per-second bleeding tick. A named wound may carry a bounded bleeding flag only when the wound type and visible cause justify a meaningful treatment decision. If a prototype retains such a case:
 - Severity and urgency must be legible.
-- Basic stabilization should be understandable.
-- Treatment should consume appropriate supplies and/or time.
-- Repeated hidden damage ticks should not overwhelm the player.
-- Wound state must persist consistently through save/load.
+- Basic stabilization must be understandable and use the appropriate dressing/treatment transaction.
+- Any health loss must be bounded, source-specific and owned by Survival/Health.
+- The same wound cannot apply duplicate health, injury and bleeding penalties.
+- Wound state and any committed treatment must persist consistently through save/load.
 
-The final decision to include specific bleeding subtypes and numerical rates requires prototype evidence.
+The first combat prototype should omit persistent bleeding unless a controlled playtest proves it adds a distinct decision without creating survival-stat micromanagement.
 
 ### 10.4 Recovery
 
