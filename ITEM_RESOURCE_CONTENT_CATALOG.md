@@ -739,7 +739,7 @@ The following is the first coherent authoring baseline for the selected full-gam
 
 **Catalog rules for this baseline**
 - The values above are Proposed authoring defaults, not approved balance or real-world simulation claims. Adjust only through a versioned content change and a recorded reason.
-- “Cool” means a defined protected storage profile; it is not a hidden refrigerator. Ambient values apply only when the item has no valid protected storage.
+- “Cool” storage means a sustained 0–10°C, dry and protected location; it may be a functioning refrigerator or a naturally cool room only when the Storage/Environment owner verifies the actual temperature. It is not a hidden refrigerator. “Ambient” is 10–30°C in a dry, shaded location; above 30°C uses the authored hot-exposure spoilage modifier. Below 0°C is a separate frozen state and does not automatically preserve every item.
 - Spoilage changes freshness/quality first. It must not silently turn every expired item into instant poison; food safety is a separate explicit state.
 - Unopened sealed shelf-life, opened shelf-life and contaminated status are separate fields. The economy/storage owner runs the only spoilage clock.
 - Liquids use liters for recipe quantities; inventory weight uses the listed mass conversion. Do not count both liters and kilograms as two separate carried quantities. Fuel and other process liquids may use fractional quantities in 0.05 L increments even though 1 L is the reference unit; stack limits remain volume-based and mass is derived from the stored volume. Player-facing fuel quantity may be rounded to 0.1 L, but transaction records retain the exact 0.05 L quantum.
