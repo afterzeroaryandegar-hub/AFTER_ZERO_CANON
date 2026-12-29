@@ -690,7 +690,7 @@ The following is the first coherent authoring baseline for the selected full-gam
 | `item.gear.protective.head` | 1 item / 1.20 kg | 1 | condition 0–100; protection profile explicit |
 | `item.gear.carry.pack` | 1 pack / 1.00 kg | 1 | condition 0–100; modifies capacity only through Inventory owner |
 | `item.utility.battery` | 1 battery / 0.25 kg | 10 | charge state only if a supported device consumes it |
-| `item.utility.light.source` | 1 light / 0.40 kg | 1 | reusable condition; battery use only for defined models |
+| `item.utility.light.source` | 1 light / 0.40 kg | 1 | default hand-crank model; reusable condition 0–100; battery use only for explicitly defined variants |
 | `item.utility.key` | 1 key / 0.02 kg | 1 | persistent access identity; non-stackable |
 | `item.document.field.note` | 1 document / 0.05 kg | 10 | custody separate from learned knowledge |
 | `item.weapon.melee.club.improvised` | 1 weapon / 1.20 kg | 1 | condition 0–100 |
