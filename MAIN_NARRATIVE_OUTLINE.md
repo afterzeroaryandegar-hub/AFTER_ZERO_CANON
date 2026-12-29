@@ -323,7 +323,7 @@ The following threads are proposed content families. They can be represented by 
 
 ## 8. Character arcs and role mapping
 
-No named character is established by this outline. The roles below are placeholders to be assigned to approved or proposed characters in Character Bible revisions.
+`CHARACTER_BIBLE.md` now defines a small proposed cast for the default scenario. These assignments are recommended production mappings, not Canon guarantees; scenario variants may omit a character.
 
 | Role ID | Narrative function | Arc pressure | Possible outcomes |
 |---|---|---|---|
@@ -335,9 +335,22 @@ No named character is established by this outline. The roles below are placehold
 | ROLE-06: The Builder | Represents long-term investment | Future capacity versus immediate survival | Sustainable project, pragmatic compromise or project failure |
 | ROLE-07: The Leader | Embodies the cost of collective responsibility | Legitimacy versus urgent action | Delegation, reform, concentration of authority or succession |
 
+### 8.1 Default-scenario role assignment — Proposed
+
+| Role | Character assignment | Notes |
+|---|---|---|
+| ROLE-01: The Specialist | Mara Voss | Medical care and triage; capacity is limited. |
+| ROLE-03: The Watcher | Nia Cole | Route knowledge and observation; information may be incomplete. |
+| ROLE-04: The Mediator | Tomas Bell | Community disputes, obligations and rationing. |
+| ROLE-05: The Newcomer | June Mercer | Learning, integration and possible independent future. |
+| ROLE-06: The Builder | Elias Ward | Repair, utilities and practical long-term capacity. |
+| ROLE-07: The Leader | Tomas Bell (situational) | Community organizer, not an unquestioned or permanent ruler. |
+
+ROLE-02: The Caregiver may be represented by Mara in specific stories or by another scenario character; it is not a sixth mandatory core cast member.
+
 Each role must be assigned an individual identity, limitations, knowledge boundaries, relationships and independent motivation. A role is not a personality template to be copied unchanged across multiple NPCs.
 
-### 8.1 Character death and absence
+### 8.2 Character death and absence
 
 Every major thread must be checked against the relevant character states:
 - Alive and available.
@@ -350,7 +363,7 @@ The narrative should allow the world to continue with consequences. A replacemen
 
 ## 9. Faction and community integration
 
-The six faction dossiers are proposed design families, not approved final organizations. Their use in this outline is optional and may be revised after Product Owner review.
+The six faction dossiers are proposed design families, not mandatory large organizations. In the default scenario, emphasize Common Ground, Lifeline and The Works; Relay Network may operate as a loose courier network rather than a fully staffed faction. Watchline and Greenbelt can be represented by minor contacts/outposts or omitted. Scenario variants may change this composition.
 
 | Faction reference | Potential narrative pressure | Possible contribution to the central story |
 |---|---|---|
