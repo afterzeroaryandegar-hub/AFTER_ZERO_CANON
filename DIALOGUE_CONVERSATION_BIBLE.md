@@ -822,6 +822,23 @@ Required metadata:
 - Reviewer status.
 - Screenshot or scene context for final QA.
 
+### 13.2.1 Stable localization-key format — Proposed
+
+Use `LOC_<DOMAIN>_<OWNER_ID>_<CONTENT_ID>_<FIELD>` for authored player-facing strings. Examples:
+- `LOC_DIALOGUE_CHR_NPC_001_LINE_001_TEXT`
+- `LOC_QUEST_MQ_07_OBJECTIVE_01_TITLE`
+- `LOC_ITEM_FOOD_BASIC_RATION_DISPLAY_NAME`
+- `LOC_UI_INVENTORY_WEIGHT_LABEL`
+
+Rules:
+- Keys are authored in the content record; they are never generated at runtime from display names or source text.
+- One semantic string has one key. If tone, speaker, context or meaning changes, create a new key rather than reusing a misleading translation.
+- Variables use named placeholders with declared type/format; translators receive the complete context and plural/gender rules.
+- Every release records source language, content version and translation status per key. Missing non-critical translation falls back to the authoritative English source; missing critical safety/cost/objective text blocks release rather than rendering blank.
+- Persian remains a first-class localization with full RTL/bidi and mixed numeral validation; key IDs themselves remain language-neutral.
+
+
+
 ### 13.3 Text expansion and layout
 
 UI must tolerate translation expansion and contraction. Do not hard-code text boxes to source-language length.
