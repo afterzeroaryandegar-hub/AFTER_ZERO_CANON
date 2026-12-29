@@ -798,6 +798,30 @@ The eight selected side quests use the following default resource rules. These r
 
 Every transaction must use the shared Item Catalog IDs and the owning system's idempotency contract. A quest may request a transfer or work order; it cannot write inventory, medical, route, weather or service state directly. The above are Proposed defaults and do not authorize any of these systems in MVP 0.1.
 
+### 15.4 Selected dynamic-event payload contracts — Proposed
+
+The eight selected event families use these minimum payloads. The event system coordinates presentation and lifecycle; the listed owner remains authoritative for the underlying world fact.
+
+| Event | Causal trigger and owner | Required payload | Valid resolution/expiry |
+|---|---|---|---|
+| DE-001 — Local Shelter Distress | Existing shelter enters its authored `at_risk` state or a credible distress report is received; Shelter/Building owner | shelter ID/version, actual hazard, affected occupant IDs/presence, source/confidence, available exits | Inspect, repair, reinforce, relocate, decline; expire when the hazard is resolved, shelter is lost, or the report is disproved |
+| DE-002 — Route Disruption | A real obstruction, weather state or threat changes a route segment; Navigation/Environment/Zombie owner according to cause | route-segment ID/version, cause ID, observed condition, confidence, known alternatives, affected travel mode | Clear, detour, wait, mark unsafe, decline; expire only when the route state changes or the report is invalidated |
+| DE-004 — Local Zombie Pressure | Existing zombies accumulate/migrate or respond to real stimuli and local pressure crosses its authored warning band; Zombie/Regional Simulation owner | region/route ID, source stimulus or movement cause, observed pressure band, observation time, confidence, current safe exits | Avoid, redirect, secure, observe, leave; never spawn a wave; expire when pressure leaves or credible evidence becomes stale |
+| DE-005 — Weather Window | Current/forecast environment creates a temporary viable opportunity for a supported activity; Environment owner | weather-window ID/version, affected location/activity, start/end game time, environmental basis, confidence | Use, prepare, postpone, ignore; expire at the window end or when the environment invalidates it |
+| DE-006 — Resource Shortfall | Accessible usable stock enters Scarce/Critical/Unavailable coverage; Economy owner | resource ID, accessible stock, reservations, demand horizon, coverage band, replenishment confidence, affected service/people | Find substitute, trade, reduce demand, redistribute, defer, ignore; expire when coverage recovers or the demand/commitment ends |
+| DE-008 — Medical Capacity Pressure | Valid care demand exceeds available provider/station capacity; Medical owner | patient/case IDs, urgency basis, provider/station capacity, queue position, required items, consent and known alternatives | Triage, refer, supply, wait, decline; expire when the case/queue/capacity changes; no automatic death or guaranteed cure |
+| DE-011 — Internal Disagreement | Two or more actors hold incompatible claims on a real decision with a concrete stake; Community/Dialogue owner | actor IDs, claim IDs, decision ID, evidence/provenance, affected resource/access, authority and consent state | Mediate, choose, defer, document, withdraw; expire when the decision is resolved or the stake no longer exists |
+| DE-016 — Consequence Comes Due | A previously recorded agreement, repair, warning, delegation or obligation reaches its declared check condition; originating owner | source decision/event ID, original terms, due condition/time, parties, current evidence, already-applied effect keys | Fulfil, renegotiate, release, breach, invalidate; apply only the predeclared bounded consequence and expire when resolved/invalidated |
+
+**Shared event lifecycle rules**
+- Every event instance has one immutable causal source ID and one idempotency/effect key. Re-evaluation may update eligibility or presentation but cannot create a second instance for the same unresolved cause.
+- A notification is not the event itself. Player awareness, notification state and objective world state are separate records.
+- Events with no credible player action may still resolve off-screen, but the player is informed only through a plausible knowledge path.
+- Event evaluation and concurrency caps remain scheduler/profiling parameters. Until measured, use cause-based coalescing and quiet-period suppression rather than arbitrary global event quotas.
+- A failed or expired event never manufactures a harsher consequence after the fact. Its outcome is bounded by the causal record and the owner system's state.
+
+
+
 
 
 ## 16. Definition of done
