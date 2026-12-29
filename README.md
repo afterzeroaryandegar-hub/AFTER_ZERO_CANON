@@ -69,6 +69,9 @@
 - [Agriculture, Food Production & Animal Husbandry](AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md)
 - [Vehicle, Driving & Transportation](VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md)
 
+### محتوای نسخه‌دار
+- [Versioned Item & Resource Content Catalog](VERSIONED_ITEM_RESOURCE_CONTENT_CATALOG.md)
+
 ### ارائه، تجربه و تولید
 - [UX, UI, Accessibility & Localization](UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md)
 - [Audio, Music & Soundscape Bible](AUDIO_MUSIC_SOUNDscape_BIBLE.md)
