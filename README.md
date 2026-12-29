@@ -48,7 +48,7 @@
 - [Narrative & Content Bible](NARRATIVE_CONTENT_BIBLE.md)
 - [World Timeline & Truth Ledger](WORLD_TIMELINE_TRUTH_LEDGER.md)
 - [Character Bible](CHARACTER_BIBLE.md)
-- [Character Skills, Learning & Progression](CHARACTER_SKILLS_LEARNING_PROGRESSION_DESIGN.md)
+- [Player Progression, Skills & Knowledge](PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md)
 - [Faction Dossiers](FACTION_DOSSIERS.md)
 - [Main Narrative Outline](MAIN_NARRATIVE_OUTLINE.md)
 - [Main Quest Catalog](MAIN_QUEST_CATALOG.md)
