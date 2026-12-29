@@ -263,6 +263,26 @@ World & District Bible مرجع مشترک World Design، Level Design، Environ
 - غارت‌شدن مکان‌های مهم باید در وضعیت پایدار جهان ثبت شود.
 - منابع گروه‌ها و موجودی فروشگاه‌ها باید با زنجیره تدارکات و فعالیت جهان سازگار باشند.
 
+### 8.1.1 کاتالوگ منابع پیشنهادی پنج ناحیه — Proposed
+
+این جدول، poolهای محتوایی هر ناحیه را به شناسه‌های واقعی کاتالوگ وصل می‌کند. این‌ها گزینه‌های مجاز برای authoring هستند، نه تضمین وجود همه اقلام یا مقدار ثابت در هر Seed. تعداد، محل دقیق و وضعیت هر batch در Loot/Scenario manifest تعیین می‌شود.
+
+| ناحیه | pool اصلی | pool ثانویه/محدود | محدودیت تولید |
+|---|---|---|---|
+| North Homes | `item.food.basic.ration`, `item.food.packaged.meal`, `item.food.preserved`, `item.food.fresh.ingredient`, `item.water.safe.drink`, `item.water.untreated`, `item.gear.clothing.base.outfit`, `item.gear.weather.layer` | `item.tool.cutting`, `item.tool.cooking.vessel`, `item.utility.light.source`, `item.document.field.note` | موجودی خانگی محدود و متنوع؛ خانه شروع فقط از manifest دقیق SCN-01/02/03 پیروی می‌کند و این pool آن را گسترش نمی‌دهد. |
+| Old Centre | `item.medical.dressing`, `item.medical.general`, `item.tool.medical.kit`, `item.document.field.note` | `item.medical.special.infection`, `item.water.safe.drink`, `item.food.packaged.meal` | داروی خاص فقط از قاعده seed-validation سیستم Survival پیروی می‌کند؛ حضور درمانگاه به معنی stock نامحدود یا دسترسی رایگان نیست. |
+| Market Ward | `item.food.packaged.meal`, `item.food.preserved`, `item.food.fresh.ingredient`, `item.water.safe.drink`, `item.water.untreated`, `item.utility.battery` | `item.tool.cutting`, `item.tool.fastening`, `item.material.fabric`, `item.material.fastener`, `item.utility.key` | کالاهای تجاری finite و قابل‌غارت‌اند؛ فروشگاه سالم/پر موجودی تضمین نمی‌شود و restock خودکار وجود ندارد. |
+| Riverside Works | `item.material.wood.raw`, `item.material.wood.processed`, `item.material.metal.scrap`, `item.material.metal.component`, `item.material.fastener`, `item.tool.hand.tool.set` | `item.material.electrical`, `item.material.mechanical`, `item.material.fuel`, `item.material.lubricant` | قطعات تخصصی و سوخت محدود و وابسته به ساختمان/کارکرد واقعی‌اند؛ هیچ vehicle یا تعمیر کامل از یک container تضمین نمی‌شود. |
+| South Edge | `item.agriculture.seed.potato`, `item.agriculture.seed.cabbage`, `item.agriculture.seed.carrot`, `item.agriculture.seed.dry_bean`, `item.agriculture.compost`, `item.agriculture.feed.poultry`, `item.agriculture.feed.hay` | `item.food.crop.potato`, `item.food.crop.cabbage`, `item.food.crop.carrot`, `item.food.crop.dry_bean`, `item.material.wood.raw`, `item.water.untreated` | وجود زمین کشت یا مزرعه به معنی محصول آماده، حیوان زنده یا ذخیره خوراک تضمین‌شده نیست؛ تولید فقط با plot/group و ورودی معتبر انجام می‌شود. |
+
+**قواعد مشترک poolها**
+- هیچ item ID فقط به‌دلیل قرارگرفتن در pool یک ناحیه spawn نمی‌شود؛ Building/Container archetype، Scenario manifest، seed و وضعیت واقعی جهان باید آن را مجاز کنند.
+- هر batch باید quantity، condition، freshness/safety، provenance و custody مشخص داشته باشد. شناسه‌های دسته‌ای و وضعیت‌های کیفی با هم stack نمی‌شوند.
+- هر نیاز حیاتی باید بیش از یک مسیر بالقوه تأمین داشته باشد؛ این به معنی تضمین چند محل ثابت یا پاداش بدون ریسک نیست.
+- `item.medical.special.infection` باید طبق قاعده Survival در هر Seed حداقل یک فرصت واقعی و قابل‌دسترسی داشته باشد؛ محل آن می‌تواند از میان siteهای معتبر درمانی/امدادی انتخاب شود و نباید به یک مأموریت، شخصیت یا عضویت گروه وابسته باشد.
+- Poolهای این جدول در SCN-01/02/03 با manifestهای شروع هم‌پوشانی دارند اما آن‌ها را override نمی‌کنند. Start-stock دقیق همیشه بر pool عمومی اولویت دارد.
+- این crosswalk هویت و منطق توزیع را کامل می‌کند؛ exact per-container quantities، placement و loot-table weights همچنان داده تولیدی seed-specific هستند و باید پیش از content freeze تولید و اعتبارسنجی شوند.
+
 ### 8.2 تهدید زامبی و جغرافیا
 
 - تراکم زامبی باید با تراکم انسانی پیشین، نقاط جذب صدا، مسیرهای عبور و وضعیت کنونی منطقه سازگار باشد.
