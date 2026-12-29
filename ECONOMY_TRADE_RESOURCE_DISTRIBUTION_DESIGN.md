@@ -64,9 +64,9 @@ Do not assume:
 - a universal currency or fixed monetary economy;
 - that all communities accept the same exchange medium;
 - that any specific faction controls a particular supply chain;
-- exact city geography or district placement;
+- exact authored city layout or district placement; the city itself is fictional and compact;
 - exact stock levels, population sizes, or daily consumption values;
-- a guaranteed source of fuel, medicine, ammunition, food, or clean water;
+- a guaranteed source of fuel, ordinary medicine, ammunition, food, or clean water. The special Zombie Infection medicine is the exception: Survival/Medical requires one valid, discoverable access path per valid World Seed, with a non-duplicating fallback rule;
 - that pre-collapse commercial prices remain meaningful after collapse.
 
 ## 3. Economy architecture: five connected layers
