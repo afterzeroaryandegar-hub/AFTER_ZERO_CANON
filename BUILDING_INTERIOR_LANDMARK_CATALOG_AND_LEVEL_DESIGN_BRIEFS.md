@@ -6,7 +6,7 @@
 - Purpose: translate the district and building design framework into a reusable candidate content taxonomy, authoring briefs and validation templates.
 - Scope: building archetypes, interior archetypes, landmarks, points of interest, room grammars, level-design briefs, content tiers, stable IDs, resource/route roles and production handoff.
 - MVP boundary: no new content is added to MVP 0.1. The MVP uses only its approved small neighborhood, one home/safehouse and a few limited buildings.
-- All IDs, archetypes, example briefs and placements in this document are proposed. No city, country, district count, named landmark, exact building count or final loot placement is approved here.
+- The city identity is fictional and compact per GDD 1.1; no real city or country is required. All IDs, archetypes, example briefs and placements in this document are Proposed. Exact district layout, named landmarks, building count and final loot placement remain content-production details.
 
 ## 1. Purpose
 
@@ -24,14 +24,14 @@ The catalog is a content planning reference, not a procedural-generation mandate
 
 ## 2. Content authority and invariants
 
-1. Six district families remain the approved high-level taxonomy: Residential, Commercial, Industrial, Medical, Military/Security and Outskirts.
+1. Residential, Commercial, Industrial/Service, Medical and Outskirts are functional area families; they may be combined within a compact city. Military/Security is an optional site function, not a mandatory full district.
 2. Buildings are selected according to district logic, local history, access and gameplay purpose.
 3. Most important buildings should be enterable; not every exterior needs a full interior.
 4. The city should feel continuous and learnable, with readable streets and meaningful routes.
 5. Destruction is partial and purposeful, not universal physics simulation.
 6. Building identity and state use stable, versioned IDs.
 7. Resource placement is contextual and deterministic where required; no district guarantees a specific item.
-8. The city geography, country, real-world architectural reference, exact city scale and named districts remain unresolved.
+8. The city is fictional and compact; exact authored area layout, named locations and landmark placement remain Proposed. No real-world geography or country is needed.
 9. This document cannot alter MVP 0.1 or approve new gameplay systems.
 10. All candidate content remains Proposed until approved through the project governance process.
 
