@@ -312,6 +312,29 @@ Each weapon definition should provide, at minimum:
 
 Content identity and save compatibility must follow the project's versioned catalog and persistence rules. Renaming or removing a content ID must not silently invalidate saved equipment.
 
+### 8.7 Initial combat prototype data envelope — Proposed
+
+The roster is bounded to seven roles. The following values define first-playtest starting envelopes only; they are not final damage balance, real-world weapon specifications or permission to expand the roster.
+
+| Weapon role | Reach / effective range | Action cadence target | Stamina / ammunition rule | Durability test target |
+|---|---|---|---|---|
+| Improvised club | 1.3–1.6 m | 0.9–1.3 s committed swing cycle | moderate stamina; no ammunition | 20–35 meaningful hits |
+| Crowbar | 1.2–1.5 m | 1.0–1.4 s | moderate-high stamina; utility and combat share wear | 35–55 hits |
+| Hatchet | 0.9–1.2 m | 0.9–1.3 s | moderate stamina; stronger single-target role | 25–40 hits |
+| Kitchen knife | 0.5–0.8 m | 0.55–0.85 s | low stamina; very high close-contact exposure | 15–25 hits |
+| Compact handgun | 8–20 m practical encounter range | semi-automatic; deliberate aim/recovery | handgun family; small carried reserve | condition-based misfire only at severe wear; no random jam |
+| Pump shotgun | 5–15 m practical encounter range | deliberate pump/reload cycle | shotgun shell family; slow reload | condition-based failure only at severe wear |
+| Semi-automatic carbine | 12–30 m practical encounter range | controlled semi-auto | carbine family; scarce reserve | condition-based failure only at severe wear |
+
+**Shared prototype constraints**
+- Melee hit validation must use animation-aligned active windows, not the entire animation duration. Initial wind-up/active/recovery timings are to be tuned per weapon while preserving readable commitment.
+- Firearm accuracy is a cone/dispersion model affected by movement, aim time, injury and weapon condition. Do not use per-shot random accuracy penalties unrelated to a visible cause.
+- Ammunition is stored as countable compatible units. Reloading reserves and consumes exact counts atomically; interruption returns unspent rounds to the same custody owner.
+- Noise is a separate authored sound event with intensity/duration and propagation profile. Do not equate damage with noise.
+- Durability loss occurs on valid use/impact events, never per rendered frame. Tool and combat condition for the crowbar/hatchet remain one shared state.
+- Damage, attack windows, hit reactions, zombie health and perception thresholds remain prototype-tuned. The first test matrix must compare one zombie, a small group, open street and confined interior, and healthy/injured player states.
+- The prototype passes its design gate only when the player can reliably read reach, commitment, hit confirmation, recovery, noise consequence and a viable escape option. Numeric symmetry is not an acceptance criterion.
+
 ## 9. Damage Model
 
 ### 9.1 Design approach
