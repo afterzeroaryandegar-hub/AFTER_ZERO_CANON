@@ -499,16 +499,20 @@ If a test requires a deterministic player action, use a fixed baseline rather th
 
 ## 18. Open design work
 
-- Validate the proposed six player-facing competencies and the separation of social/NPC competencies during representative gameplay prototypes.
-- Define proficiency band names and tested thresholds.
-- Determine how practice, instruction and knowledge discovery should be paced.
-- Establish how much capability can be shared across a community.
-- Define a small number of meaningful specialist roles without fixed classes.
-- Reconcile personal skill loss, shared knowledge and succession with legacy narrative.
-- Validate UI readability and avoid unnecessary progression notifications.
-- Measure CPU and save-data costs for large survivor populations.
+The proposed player-facing progression model is defined:
+- Six competencies: Fieldcraft, Medical Care, Melee, Firearms, Repair & Fabrication, and Food Production.
+- Five descriptive proficiency bands: Unfamiliar, Basic, Practiced, Competent and Specialized.
+- No character level, XP bar, class selection, attribute point allocation or large skill tree.
+- Social/leadership/logistics competencies remain contextual NPC capabilities, not player-facing Charisma stats.
+- Personal skill is not automatically inherited. Knowledge may transfer only through teaching, records or direct experience; shared community capability belongs to institutions and available people.
 
-These are production-design tasks. Product Owner escalation is required only if a proposal changes the ordinary-survivor premise, mandatory class freedom, legacy/succession rules or MVP scope.
+Remaining validation work:
+- Tune practice/teaching pace and proficiency thresholds through representative playtests.
+- Validate that low proficiency remains usable and that specialization creates options rather than mandatory power.
+- Validate UI readability and notification frequency.
+- Measure CPU and save-data costs for the intended survivor population.
+
+These are prototype/evidence gates, not unresolved Product Owner questions. Escalate only if a proposal changes the ordinary-survivor premise, removes class freedom, changes approved legacy/succession rules or expands MVP scope.
 
 ## 19. Change governance
 
