@@ -135,13 +135,13 @@ These are overlapping narrative movements, not mandatory linear chapters or lock
 
 ### 4.3 Ending families
 
-Use four outcome families, not a morality score:
-- **Reconnection:** several communities establish a workable, imperfect network.
-- **Local Resilience:** the player prioritizes a smaller, more self-reliant community.
-- **Fragmented Survival:** communities remain divided; some survive through isolation, trade or uneasy boundaries.
-- **Personal Continuity:** the player prioritizes a household, chosen people, knowledge or a successor over regional recovery.
+Use the four primary outcome families defined by the narrative outline; do not create a second naming scheme:
+- **END-A — A Connected Future:** several communities/services maintain a workable but imperfect network.
+- **END-B — Strongholds and Boundaries:** the player prioritizes a smaller number of defensible, locally resilient places.
+- **END-C — An Independent Path:** the player sustains a mobile or self-reliant life without deep institutional commitment.
+- **END-D — A Fractured Inheritance:** meaningful people, places or knowledge survive, but wider connections remain divided or damaged.
 
-Each ending is evaluated from a small set of transparent world-state facts: community survival/capability, key service availability, relationship/obligation state, preserved knowledge, regional route reliability, and successor readiness. No single faction allegiance or morality value determines the ending. The world continues after the ending where the approved succession rules permit it.
+Household protection, personal relationships and preserved knowledge are evaluated as contributing facts or epilogue variants, not as a fifth primary ending family. END-E remains the succession/legacy overlay when the player character dies or leaves the central role; END-F remains the non-mandatory open-continuation state. Each outcome is evaluated from transparent world-state facts: community/service viability, relationship and obligation state, route reliability, surviving people, preserved resources/knowledge and successor readiness. No single faction allegiance or morality value determines the outcome.
 
 ### 4.4 Story content scale
 
@@ -354,7 +354,7 @@ The following is a scope-control recommendation for the first complete commercia
 | Human population | Proposed default scenario envelope: roughly 25–40 persistent survivors across communities and independent contacts; only a small nearby subset receives full active simulation, with distant populations aggregated |
 | Zombie roster | One primary infected archetype; variation comes from condition, damage and context |
 | Weapons | A compact role-based roster; avoid near-duplicate variants and loot-tier inflation |
-| Vehicles | Three primary utility roles: small car, utility van/pickup, heavier service vehicle |
+| Vehicles | Three primary utility roles: compact passenger car, light utility van, rare heavy service vehicle; one shared fuel class |
 | Main story | 12 selected IDs from the existing 16 main-quest concepts for the default scenario; the remaining four stay optional/alternate or are folded into other beats |
 | Side stories | 8 selected candidates from the existing 16 side-quest concepts; the remaining eight stay optional/alternate content |
 | Dynamic events | 8 selected event families with strict concurrency/cooldown limits |
