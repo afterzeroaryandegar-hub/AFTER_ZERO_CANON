@@ -725,7 +725,7 @@ The following is the first coherent authoring baseline for the selected full-gam
 - Liquids use liters for recipe quantities; inventory weight uses the listed mass conversion. Do not count both liters and kilograms as two separate carried quantities.
 - Stack limits are per homogeneous batch. Different freshness, contamination or condition states split stacks.
 - The generic agriculture/animal fallback IDs are category references, not recipe inputs where a crop- or product-specific ID exists.
-- Recipe references are normalized as follows: simple meal uses `item.food.fresh.ingredient` + `item.food.staple.basic` and produces `item.food.prepared.meal`; boiling uses `item.water.untreated` and produces the single canonical safe-drinking-water ID `item.water.safe.drink`; rain collector construction uses `item.material.fabric.sheet`. Do not create a second `item.water.treated` output ID. Reusable cooking vessel is a required tool profile, not a consumed input.
+- Recipe references are normalized as follows: simple meal uses `item.food.fresh.ingredient` + `item.food.staple.basic` and produces `item.food.prepared.meal`; boiling uses `item.water.untreated` and produces the single canonical safe-drinking-water ID `item.water.safe.drink`; rain collector construction uses `item.material.fabric.sheet` plus one installed `item.material.container.rigid` structural component. Do not create a second `item.water.treated` output ID. Reusable cooking vessel is a required tool profile, not a consumed input. The rigid container is consumed into the structure and may be recovered only through explicit dismantling.
 
 ## 17. MVP 0.1 boundary
 
