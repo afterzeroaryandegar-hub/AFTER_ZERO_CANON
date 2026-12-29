@@ -134,7 +134,7 @@ Invariant: neither effect nor item consumption can occur twice if the event is r
 
 ### 5.4 Crafting, repair, harvest and construction
 
-**Owner:** Crafting/Production owns work orders; Economy owns stock; Construction owns placed modules; Agriculture owns crop/animal process state.
+**Owners by fact:** Crafting owns craft/repair work-order progress; Construction owns construction-site work-order progress; Agriculture owns crop/animal process state; Economy owns stock and material reservations; Building alone commits installed modules and final structural state.
 
 - Validate inputs, tools, site, labor, time and output destination before starting.
 - Reserve inputs under a stable work-order ID.
