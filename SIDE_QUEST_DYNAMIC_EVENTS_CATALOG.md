@@ -744,6 +744,25 @@ Selection means eligible content, not guaranteed simultaneous activation. A side
 
 These are content authoring, prototype, performance and QA gates. Escalate only if a proposal changes player freedom, objective historical truth, mandatory faction/leadership participation, generational/succession rules or MVP scope.
 
+### 15.3 Selected side-quest resource and transaction contract — Proposed
+
+The eight selected side quests use the following default resource rules. These rules deliberately avoid fixed payments where the story's actual need should determine the transaction.
+
+| Quest | Resource/transaction contract | Prohibited shortcut |
+|---|---|---|
+| SQ-001 — A Place to Sleep | No mandatory payment. If the chosen solution is a window barricade, use `recipe.shelter.window_barricade`; for door reinforcement use `recipe.shelter.door_reinforcement`. A relocation/negotiation solution consumes only the goods explicitly recorded in its agreement. | Do not require both recipes for one shelter or guarantee every material is nearby. |
+| SQ-002 — The Missing Load | Recover only the item IDs and quantities recorded in the source shipment manifest; partial recovery is valid and custody transfers once. | Do not spawn replacement cargo, duplicate a recovered stack or invent a reward crate. |
+| SQ-003 — A Clear Passage | The obstruction record defines the required tool, labor and any consumed material. A detour/marking solution may require no item. Update only the affected route segment. | Do not use a generic “clear route” resource cost or mark an entire district safe. |
+| SQ-004 — The Quiet Generator | Fuel uses `item.material.fuel` in liters. Device condition, output capacity and consumption rate belong to the generator's own definition; the quest cannot invent a second fuel type or free power. | Do not run the generator without fuel/valid condition or create an unbounded service radius. |
+| SQ-005 — A Patient's Choice | Care uses the authoritative Medical/Health treatment job and its valid provider, station and item requirements. Dressings/general medicine may be consumed only when the treatment record calls for them; special infection medicine is never a generic injury reward. | Do not promise a cure, bypass capacity or consume supplies twice. |
+| SQ-007 — Terms of Exchange | Every agreement records both parties, exact item IDs/quantities, service terms, delivery stages, deadlines and breach/renegotiation rules. Barter/obligations are the default; no universal currency is assumed. | Do not create value from a hidden reputation score or silently transfer unowned stock. |
+| SQ-011 — The Workbench Ledger | A hand-tool repair uses `recipe.repair.hand_tool` (1 metal component + 1 fastener, 90 min, +15 condition) when that is the actual target. Other targets require an existing compatible recipe/work order. | Do not repair beyond the recipe cap or grant free parts/condition. |
+| SQ-013 — The Last Safe Crossing | No mandatory item cost. Any required protective gear or route preparation must be justified by the current environment/route state and recorded as an ordinary inventory or work transaction. | Do not create bespoke weather hazards, guarantee a safe crossing or make the alternative route secretly impossible. |
+
+Every transaction must use the shared Item Catalog IDs and the owning system's idempotency contract. A quest may request a transfer or work order; it cannot write inventory, medical, route, weather or service state directly. The above are Proposed defaults and do not authorize any of these systems in MVP 0.1.
+
+
+
 ## 16. Definition of done
 
 This catalog is ready for a production planning review when:
