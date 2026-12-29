@@ -149,7 +149,7 @@ The following values and rules are taken from the approved GDD and are reproduce
 - Active warnings: stage start, 6 hours remaining, 1 hour remaining.
 - Critical warnings: stage start, 24 hours remaining, 6 hours remaining, 1 hour remaining.
 - Each warning is shown only once.
-- Special medicine is rare, but every valid World Seed must provide at least one genuine opportunity to find it. Distribution algorithm remains open.
+- Special medicine is rare, but every valid World Seed must provide at least one genuine, discoverable access path. The proposed deterministic placement and fallback rule is specified in section 9.6; it is not a fixed guaranteed loot drop at the player's starting location.
 
 ## 4. System Architecture and Ownership
 
@@ -429,7 +429,9 @@ The Critical state must remain distinct from Critical physical injury and Critic
 
 ### 9.6 Special medicine
 
-Special medicine is rare. Every valid World Seed must provide at least one genuine opportunity to find it. The distribution algorithm remains open and must be validated across generated or authored starting conditions.
+Special medicine is rare. Every valid World Seed must provide at least one genuine, discoverable access path. At world initialization, a deterministic selection based on the world seed chooses one primary eligible source from the authored candidate pool (for example, a medical stockroom, an emergency cache, or a controlled community supply). A second eligible source is retained as a fallback reservation. The item is not placed in the starting home or guaranteed to be safely accessible; reaching it may require exploration, negotiation, risk, or a cost.
+
+If the primary source becomes permanently inaccessible or is destroyed before the player has had a fair opportunity to reach it, the fallback reservation becomes available through a coherent in-world source. The system must never create duplicate doses: the primary/fallback state is one logical guaranteed-access entitlement, and transfer or activation is atomic. At least one clue or information path must make the existence of a possible source discoverable without revealing its exact location automatically. The guarantee is about a valid opportunity, not guaranteed survival or an easy route.
 
 Special medicine:
 - Is the only effective treatment during Critical Zombie Infection.
@@ -438,7 +440,7 @@ Special medicine:
 - Does not become a general medicine item.
 - Must not be consumed if the treatment transaction fails validation.
 
-The item catalog and world-generation system must coordinate guaranteed opportunity without making the medicine trivially available or requiring a single mandatory route.
+The item catalog, authored world locations and scenario initialization must coordinate this rule. A valid scenario must preserve at least one reachable path to the medicine; no scenario or difficulty multiplier may reduce the opportunity to zero. The primary and fallback sources must be validated for reachability, discoverability, custody and save/load integrity. This rule does not require procedural map generation; the candidate pool may be a fixed set of authored locations with deterministic seed-based selection.
 
 ### 9.7 Warnings
 
