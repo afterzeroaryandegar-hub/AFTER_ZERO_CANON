@@ -27,11 +27,12 @@ The Truth Ledger remains authoritative for the distinction between Canon fact, b
 The Project Director's consolidated recommendation covers:
 - A compact fictional town and five broad district identities.
 - A coherent geography and a limited landmark roster.
+- Three authored starting scenarios that share the same town, identity and world rules.
 - The collapse timeline framework and narrative structure.
 - Main-story movements, ending families and player-route freedom.
 - Community roles and reusable character functions.
 - Survival, infection, zombie, combat, inventory, crafting, economy, agriculture, vehicle, community, legacy and world-simulation direction.
-- HUD/menu priorities, localization, art, audio and performance constraints.
+- Minimal full-product HUD/navigation, English/Persian localization, restrained visual/audio production direction and performance constraints.
 - Content production priorities, balancing policy and design completion criteria.
 
 See `FULL_GAME_DESIGN_COMPLETION_BASELINE.md` for the integrated recommendation set. Existing specialist documents remain the detailed references for their respective systems.
