@@ -191,6 +191,16 @@ Each station definition may specify:
 
 Avoid a separate station for every recipe. Prefer a small number of versatile stations with clear capability boundaries.
 
+### 7.1 Recommended first-release facility set — Proposed
+
+Keep the default release to four practical facility types:
+1. **Hand work:** no station; simple field actions and basic assembly.
+2. **General workbench:** common tool repair, simple equipment repair and a limited set of fabrication recipes.
+3. **Food preparation point:** cooking, safe-water handling and basic preservation where the relevant food system supports it.
+4. **Medical treatment area:** treatment capacity owned by the health system; it is not a general crafting station.
+
+Construction happens at the validated site and does not require a separate workstation. Agriculture happens at eligible plots and does not require a dedicated farm building. A specialized mechanical/fabrication station is deferred unless the vehicle/repair prototype demonstrates a distinct need.
+
 ## 8. Repair, maintenance, and condition
 
 ### 8.1 Repair principles
