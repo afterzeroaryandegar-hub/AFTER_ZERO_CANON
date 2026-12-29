@@ -344,7 +344,7 @@ The following is a scope-control recommendation for the first complete commercia
 | Major landmarks | 6–8 useful landmarks, each serving at least two gameplay purposes |
 | Building families | 8–12 reusable exterior/interior archetypes, with authored interiors reserved for high-value locations |
 | Named central survivors | Around five central characters; additional survivors are mostly systemic or role-based |
-| Active communities | 3–4 substantial groups in the default scenario; other candidate groups may be absent, small or represented by contacts |
+| Active communities | Three substantial communities (Common Ground, Lifeline, The Works) plus Relay Network as a loose courier network; Watchline and Greenbelt reserved for optional contacts or alternate scenarios |
 | Zombie roster | One primary infected archetype; variation comes from condition, damage and context |
 | Weapons | A compact role-based roster; avoid near-duplicate variants and loot-tier inflation |
 | Vehicles | Three primary utility roles: small car, utility van/pickup, heavier service vehicle |
