@@ -89,6 +89,32 @@ World & District Bible مرجع مشترک World Design، Level Design، Environ
 4. **Riverside Works — کارگاه‌ها و ساحل رودخانه:** پل قدیمی، انبار، بارانداز کوچک، مسیر ریلی فرعی، تعمیرگاه و تأسیسات آب/برق. این محدوده صنعتی سبک است، نه بندر بزرگ یا منطقه کارخانه‌ای عظیم.
 5. **South Edge — حاشیه جنوبی:** خانه‌های کم‌تراکم، زمین‌های کشت کوچک، باغچه‌ها، چند مزرعه محدود و خدمات کنار جاده.
 
+**شناسه‌های ناحیه — Proposed:** این شناسه‌ها پایدار و مستقل از نام نمایشی‌اند؛ تغییر ترجمه/نام کاری نباید Save یا مأموریت را بشکند.
+
+| District ID | نام کاری | نقش |
+|---|---|---|
+| `district.def.old_centre` | Old Centre | مرکز مدنی و خدماتی |
+| `district.def.north_homes` | North Homes | محله مسکونی و شروع پیش‌فرض |
+| `district.def.market_ward` | Market Ward | کاربری تجاری/مختلط |
+| `district.def.riverside_works` | Riverside Works | کارگاه، انبار و تأسیسات |
+| `district.def.south_edge` | South Edge | حاشیه کم‌تراکم و کشت |
+
+هر ناحیه در یک World از طریق `district.inst.<world_id>.<stable_placement_key>` نمونه‌سازی می‌شود. پنج تعریف بالا، پنج ناحیه پیوسته یک شهرند؛ نه پنج نقشه یا منطقه عظیم مستقل.
+
+**Landmark instance keys — Proposed:** حداکثر هفت نقطه شاخص زیر برای نسخه پایه کافی‌اند. از نقش‌های تعریف‌شده در Building/Landmark Catalog استفاده شود؛ کلیدهای نمونه‌سازی به نام واقعی یا مختصات وابسته نیستند.
+
+| Landmark instance key | نقش/تعریف | ناحیه اصلی |
+|---|---|---|
+| `landmark.inst.<world_id>.old_river_bridge` | `landmark.def.elevated.route` | اتصال Old Centre ↔ Riverside Works |
+| `landmark.inst.<world_id>.town_square_civic_hall` | `landmark.def.civic.node` | Old Centre |
+| `landmark.inst.<world_id>.local_clinic` | `landmark.def.medical.anchor` | Old Centre |
+| `landmark.inst.<world_id>.north_homes_school` | `landmark.def.civic.node` | North Homes |
+| `landmark.inst.<world_id>.riverside_depot_workshop` | `landmark.def.industrial.mass` | Riverside Works |
+| `landmark.inst.<world_id>.water_power_utility` | `landmark.def.industrial.mass` | Riverside Works |
+| `landmark.inst.<world_id>.south_edge_allotment` | `landmark.def.green.edge` | South Edge |
+
+
+
 این پنج ناحیه خانواده‌های کاربری مصوب را پوشش می‌دهند. Medical در Old Centre، Military/Security در حد یک نقطه امنیتی کوچک یا تأسیسات محدود، و Outskirts در South Edge قرار می‌گیرد؛ لازم نیست برای هر کدام منطقه ششم یا هفتم ساخته شود.
 
 ### 4.2 منطق جغرافیا و همسایگی
