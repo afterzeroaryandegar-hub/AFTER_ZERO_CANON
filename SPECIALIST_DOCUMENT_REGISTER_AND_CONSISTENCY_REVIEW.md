@@ -40,7 +40,7 @@ Rules:
 
 ## 2. Current specialist document register
 
-The current root inventory contains 34 files. The following 25 are specialist design documents:
+The current root inventory contains 34 files. The following 26 are specialist design documents:
 
 | # | Document | Primary coverage | Status / boundary |
 |---:|---|---|---|
@@ -70,6 +70,7 @@ The current root inventory contains 34 files. The following 25 are specialist de
 | 24 | `PRODUCTION_RELEASE_AND_LAUNCH_PLAN.md` | Demo, Early Access, 1.0, offline packaging, monetization and mod scope | Proposed; no release authorization |
 | 25 | `VERSIONED_ITEM_RESOURCE_CONTENT_CATALOG.md` | Stable item/resource IDs, immutable definitions, runtime stock separation, ownership, catalog versioning and validation | Proposed; starter entries are candidates, not approved content |
 | 25 | `SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md` | Save ownership, transactions, recovery, content versions and compatibility | Proposed; MVP architecture unchanged |
+| 26 | `ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md` | Stable item/resource IDs, shared schema, taxonomy, distribution and validation | Proposed framework; no final roster or numeric balance approved |
 
 ## 3. Core and operational document register
 
@@ -175,7 +176,18 @@ This review checks the main boundaries represented in the current documents. It 
 
 **Risk to watch:** visual animation showing a hit or destruction that gameplay did not validate.
 
-### 4.10 Persistence and content compatibility
+### 4.10 Content catalog and persistence compatibility
+
+**Consistency rule:**
+- Static item definitions are separate from mutable runtime inventory/stock.
+- Stable IDs and content versions are language-independent and do not depend on display names.
+- Inventory remains weight/capacity-based; no slot-grid model is introduced.
+- Economy/storage owns stock quantity, custody and spoilage; producers request transactions.
+- The approved MVP save envelope remains unchanged.
+
+**Risk to watch:** item IDs or balance fields copied independently into recipes, loot tables, UI and save records.
+
+### 4.11 Persistence and content compatibility
 
 **Consistency rule:**
 - TECHNICAL_ARCHITECTURE.md remains the approved MVP save baseline.
@@ -186,7 +198,7 @@ This review checks the main boundaries represented in the current documents. It 
 
 **Risk to watch:** a system document inventing its own save clock, duplicate stock field or restore side effect.
 
-### 4.11 QA and release governance
+### 4.12 QA and release governance
 
 **Consistency rule:**
 - QA evidence is separate from design readiness.
