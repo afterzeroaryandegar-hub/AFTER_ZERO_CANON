@@ -207,14 +207,14 @@ The first full-game content set should begin with these eight practical recipes/
 
 | Recipe ID | Result | Exact proposed inputs | Work time | Work location |
 |---|---|---|---:|---|
-| `recipe.water.boil_small_batch` | 2 L of safe water | 2 L untreated water + 0.25 L fuel; reusable cooking vessel is required but not consumed | 30 min | Food preparation point or valid field heat source |
-| `recipe.food.simple_meal` | 1 prepared meal | 1 fresh-produce unit + 1 compatible staple unit + 0.25 L fuel; reusable cooking vessel required | 25 min | Food preparation point |
-| `recipe.shelter.window_barricade` | 1 secured window opening | 3 processed-wood units + 6 fasteners | 60 min | Hand work at target opening |
-| `recipe.shelter.door_reinforcement` | 1 reinforced door | 4 processed-wood units + 1 metal component + 8 fasteners | 120 min | Hand work at target door |
-| `recipe.storage.simple_crate` | 1 basic storage crate | 5 processed-wood units + 8 fasteners | 60 min | General workbench |
-| `recipe.repair.clothing_patch` | Restore 15 condition points to compatible clothing, capped at its maximum | 1 fabric unit + 1 fastener; sewing/fastening tool required and not consumed | 30 min | General workbench or valid field work surface |
-| `recipe.repair.hand_tool` | Restore 15 condition points to a compatible hand tool, capped at its maximum | 1 metal component + 1 fastener; general hand-tool set required and not consumed | 90 min | General workbench |
-| `recipe.utility.rain_collector` | 1 small rainwater collector module | 3 processed-wood units + 1 reusable container + 2 fabric-sheet units + 8 fasteners | 120 min | Valid construction site |
+| `recipe.water.boil_small_batch` | `item.water.treated` × 2 L | `item.water.untreated` × 2 L + `item.material.fuel` × 0.25 L; reusable cooking-vessel tool profile required, not consumed | 30 min | Food preparation point or valid field heat source |
+| `recipe.food.simple_meal` | `item.food.prepared.meal` × 1 | `item.food.fresh.ingredient` × 1 + `item.food.staple.basic` × 1 + `item.material.fuel` × 0.25 L; reusable cooking-vessel tool profile required, not consumed | 25 min | Food preparation point |
+| `recipe.shelter.window_barricade` | 1 secured window opening | `item.material.wood.processed` × 3 + `item.material.fastener` × 6 | 60 min | Hand work at target opening |
+| `recipe.shelter.door_reinforcement` | 1 reinforced door | `item.material.wood.processed` × 4 + `item.material.metal.component` × 1 + `item.material.fastener` × 8 | 120 min | Hand work at target door |
+| `recipe.storage.simple_crate` | 1 basic storage crate | `item.material.wood.processed` × 5 + `item.material.fastener` × 8 | 60 min | General workbench |
+| `recipe.repair.clothing_patch` | Restore 15 condition points to compatible clothing, capped at its maximum | `item.material.fabric` × 1 + `item.material.fastener` × 1; `item.tool.fastening` required and not consumed | 30 min | General workbench or valid field work surface |
+| `recipe.repair.hand_tool` | Restore 15 condition points to a compatible hand tool, capped at its maximum | `item.material.metal.component` × 1 + `item.material.fastener` × 1; `item.tool.hand.tool.set` required and not consumed | 90 min | General workbench |
+| `recipe.utility.rain_collector` | 1 small rainwater collector module | `item.material.wood.processed` × 3 + `item.utility.container` × 1 (reusable, not consumed) + `item.material.fabric.sheet` × 2 + `item.material.fastener` × 8 | 120 min | Valid construction site |
 
 **Hard exclusions from the initial recipe set:** player-crafted firearms, ammunition manufacture, specialist infection medicine, advanced pharmaceuticals, explosives, complex electronics, vehicle engine rebuilding, automated factories and large-scale industrial chains. Weapon maintenance and ordinary equipment repair remain separate bounded procedures.
 
