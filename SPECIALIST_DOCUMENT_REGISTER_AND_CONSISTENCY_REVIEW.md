@@ -4,7 +4,7 @@
 - Review date: 2026-12-29
 - Repository: `afterzeroaryandegar-hub/AFTER_ZERO_CANON`
 - Branch: `main`
-- Root inventory at review: 42 files (31 specialist documents and 11 core/operational documents).
+- Root inventory at review: 43 files (32 specialist documents and 11 core/operational documents).
 - Purpose: maintain the authoritative document map, identify coverage and duplication, record cross-system invariants and separate design readiness from implementation evidence.
 - This register does not approve Proposed documents, change product decisions or expand MVP 0.1.
 
@@ -245,3 +245,4 @@ A deeper review should inspect all numeric rules, stable IDs, content references
 The repository has a product authority layer, approved MVP and P0 technical baseline, and a broad Proposed specialist design set. Specialist documents remain distinct from implementation, balance validation, runtime tests and release approval.
 
 No new product decision is approved by this register. **MVP 0.1 remains unchanged.**
+| 32 | `MVP_VERTICAL_SLICE_LEVEL_DESIGN_BRIEF.md` | Compact MVP neighborhood topology, Safehouse, building/POI composition, zombie encounter routes and acceptance mapping | Proposed level brief; no MVP scope expansion |
