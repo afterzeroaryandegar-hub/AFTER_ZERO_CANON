@@ -35,7 +35,7 @@ The player camera is Elevated Third-Person Oblique / Isometric-readable, with fr
 - Elevated Third-Person Oblique / Isometric-readable camera.
 - Smart camera follow, free 360-degree rotation and adjustable distance.
 - Indoor readability through controlled fading, transparency or hiding of obstructing geometry.
-- A large, connected city in the full product, with distinct regional families.
+- One compact, connected fictional town with five readable district identities; content reuse and camera readability take priority over map scale.
 - Most buildings should be enterable, but not every building needs a complete interior.
 - Partial, purposeful destruction rather than full physical collapse of every structure.
 - Character customization includes gender, face, hair and base clothing, with later appearance changes through clothing/equipment.
@@ -45,6 +45,19 @@ The player camera is Elevated Third-Person Oblique / Isometric-readable, with fr
 ### 2.2 Proposed details
 
 Palette, color scripts, material response, geometry density, character proportions, animation style, camera parameters, VFX, asset budgets and production tiers in this document are proposals.
+
+### 2.3 Compact-town visual production baseline — Proposed
+
+- **Palette:** restrained, weathered natural colors—muted brick, concrete, asphalt, aged timber, dark metal and desaturated vegetation. Use warm practical interior lights and a limited set of high-contrast civic/signage accents for navigation. Reserve critical warning colors for actual gameplay warnings.
+- **Materials:** prioritize readable roughness and wear over high-frequency surface detail. Reuse a small material family across the town; age and damage are state-driven variations, not dozens of unique textures.
+- **Architecture:** use the ten selected building archetypes from `BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md`; unique authored interiors are reserved for the clinic, workshop and a small number of story-critical spaces.
+- **Characters:** grounded human proportions, practical layered clothing and recognizable silhouettes. Survivor visual variation should communicate role and condition without uniforms that imply military or heroic archetypes by default.
+- **Zombies:** one primary classic infected visual identity; variation comes from clothing, body build, decay and supported damage states—not fantasy mutations or boss silhouettes.
+- **Lighting:** readable natural daylight, believable practical interior lighting and restrained night visibility. Darkness may create risk, but critical interaction and navigation information must remain legible.
+- **Effects:** dust, rain, fog, smoke, blood and debris are used only where supported by environment/gameplay state; avoid expensive persistent particle systems.
+- **Asset tiers:** high detail near the player, simplified mid-distance assets and inexpensive distant silhouettes. Exact geometry/texture budgets are set by measured target-machine benchmarks.
+
+These defaults preserve the approved Stylized Realistic 3D identity while controlling asset count and rendering cost.
 
 ## 3. Visual pillars
 
