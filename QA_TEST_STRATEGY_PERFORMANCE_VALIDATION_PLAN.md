@@ -1,0 +1,812 @@
+# AFTER ZERO — QA, Test Strategy & Performance Validation Plan
+
+- Status: **WORKING DRAFT — PROPOSED; NOT CANON**
+- Authority: GDD.md, MVP.md, DECISIONS.md, TECHNICAL_ARCHITECTURE.md and P0_EXECUTION_PLAN.md.
+- Scope: full-product quality strategy with an explicit MVP 0.1 test boundary and target-machine validation protocol.
+- Target: Windows 10 PC, fully offline; Godot 4.8 Stable, Compatibility Renderer, GDScript.
+- This plan defines verification methods and evidence. It does not claim that any unexecuted test has passed or expand MVP scope.
+
+## 1. Purpose
+
+This plan establishes how AFTER ZERO requirements are translated into reproducible tests, how evidence is recorded, how defects are prioritized, and how release readiness is evaluated.
+
+QA must verify not only that features work in isolation, but that:
+- player-facing behavior matches approved product decisions;
+- systems have clear ownership and do not duplicate state;
+- world and player state survive save/load correctly;
+- simulation remains causal and bounded;
+- controls, UI, localization and accessibility are usable;
+- the game runs within the practical limits of the target machine;
+- the complete experience remains fully offline;
+- content and third-party assets have valid rights and provenance.
+
+A design document, source file, successful parse, isolated test or prototype screenshot is not evidence that the full game is complete.
+
+## 2. Authority and scope
+
+### 2.1 Controlling sources
+
+- GDD.md defines product behavior and final-product acceptance direction.
+- MVP.md defines the approved MVP 0.1 scope and ten acceptance criteria.
+- DECISIONS.md defines approved decisions and governance.
+- TECHNICAL_ARCHITECTURE.md defines the approved P0/MVP technical architecture.
+- P0_EXECUTION_PLAN.md defines P0 work packages and recorded P0 evidence.
+- Specialist system specifications define proposed testable behavior but do not supersede approved sources.
+
+### 2.2 Test scope classes
+
+Every test must be labeled:
+- **MVP 0.1:** required for the approved vertical slice.
+- **Full product:** required later, outside MVP 0.1.
+- **Technical foundation:** P0 architecture, startup, lifecycle and project validation.
+- **Exploratory:** investigation or prototype evidence; not a release gate.
+- **Regression:** protects previously accepted behavior.
+
+### 2.3 Evidence status vocabulary
+
+Use only:
+- Not Run
+- Blocked
+- In Progress
+- Pass
+- Fail
+- Not Applicable
+- Superseded
+
+A test cannot be Pass without a recorded result and evidence. A test cannot be Not Applicable without a documented scope reason. A source-code inspection alone cannot prove a runtime behavior unless the requirement is explicitly static.
+
+## 3. Quality principles
+
+1. **Traceability:** every acceptance requirement maps to one or more tests.
+2. **Risk-based coverage:** test irreversible, persistent, security-sensitive and high-impact behavior first.
+3. **Repeatability:** test cases have controlled setup, steps, expected results and environment records.
+4. **Single source of truth:** tests verify ownership boundaries and prevent duplicated state.
+5. **Fail closed:** invalid saves, unknown IDs and incompatible content must not partially corrupt a live session.
+6. **Target-hardware realism:** performance is measured on the actual baseline laptop, not inferred from a stronger machine.
+7. **Offline proof:** no required gameplay path may depend on network availability.
+8. **Scope discipline:** tests for full-game systems do not become MVP implementation commitments.
+9. **Player-centered quality:** usability, clarity, fairness and accessibility are tested alongside code correctness.
+10. **Honest reporting:** test coverage, pass rates and performance claims include limitations.
+
+## 4. Quality model
+
+Quality is evaluated across these dimensions:
+
+| Dimension | Primary question |
+|---|---|
+| Functional correctness | Does the feature produce the approved result? |
+| Integration correctness | Do connected systems agree on state and ownership? |
+| Persistence integrity | Does saved state restore exactly once and safely? |
+| Determinism | Do controlled inputs and seeds produce reproducible outcomes where required? |
+| Performance | Does the game remain responsive within target constraints? |
+| Stability | Does it avoid crashes, hangs, runaway memory or unrecoverable states? |
+| Usability | Can players understand and operate the experience? |
+| Accessibility | Are essential cues and controls usable through supported alternatives? |
+| Localization | Do text, layout, fonts and RTL behave correctly? |
+| Content quality | Are assets, narrative and world rules coherent and licensed? |
+| Offline integrity | Does the full intended session function without network access? |
+
+## 5. Test architecture and levels
+
+### 5.1 Static validation
+
+Use automated checks for:
+- project structure and required configuration;
+- GDScript parse/static errors where supported;
+- stable ID uniqueness;
+- content schema validity;
+- localization key completeness;
+- asset reference integrity;
+- prohibited dependencies or accidental network calls;
+- formatting and documentation consistency.
+
+Static validation does not prove gameplay behavior or performance.
+
+### 5.2 Unit tests
+
+Test pure rules and bounded components independently:
+- health and need calculations;
+- inventory stack and capacity rules;
+- interaction eligibility;
+- item consumption;
+- zombie perception thresholds and stimulus classification;
+- deterministic random streams;
+- transaction idempotency;
+- save-envelope validation;
+- version and content ID checks;
+- time-step and pause rules.
+
+Unit tests should avoid requiring a full scene unless the behavior fundamentally depends on engine objects.
+
+### 5.3 Integration tests
+
+Test system contracts:
+- Player movement with camera and collision;
+- interaction controller with doors, containers and Safehouse;
+- inventory with scavenging and consumption;
+- combat hit validation with health and zombie state;
+- world time with needs and rest;
+- SaveCoordinator with all registered snapshot providers;
+- UI state updates from authoritative gameplay signals;
+- sound stimulus production with zombie perception;
+- economy/storage with production and transport in later phases.
+
+### 5.4 Scene/runtime tests
+
+Validate:
+- clean project import;
+- main-scene startup;
+- scene-tree entry and teardown;
+- actor instantiation and dependencies;
+- collision and navigation in representative geometry;
+- focus loss/minimize pause behavior;
+- input and camera behavior;
+- repeated scene/session start and stop.
+
+### 5.5 End-to-end tests
+
+An end-to-end test executes a meaningful player journey from initial state to outcome. MVP requires at least one complete approved loop:
+start → explore → scavenge → encounter threat → choose combat/stealth/escape → manage Hunger/Thirst → return to Safehouse → save → reload → continue.
+
+The test must verify state at each boundary, not merely reach the final screen.
+
+### 5.6 Exploratory and usability tests
+
+Use structured play sessions to identify:
+- confusing prompts;
+- unreadable threats;
+- poor camera framing;
+- unclear resource consequences;
+- unfair perception behavior;
+- excessive UI friction;
+- unclear failure feedback;
+- repetitive or exhausting survival pressure.
+
+Record observations separately from reproducible defects. A subjective preference is not automatically a bug.
+
+## 6. Requirements traceability
+
+Maintain a traceability register with:
+- requirement ID;
+- source document and exact section;
+- authority status (Approved/Proposed);
+- scope class;
+- owning system;
+- test case IDs;
+- latest status;
+- evidence reference;
+- known limitation;
+- approving reviewer.
+
+### 6.1 Traceability rules
+
+- Approved requirements must have test coverage before release acceptance.
+- Proposed requirements may have exploratory tests, but cannot be treated as release obligations until approved.
+- One test may cover multiple requirements only if each result is explicitly asserted.
+- A test that merely starts the game does not cover all gameplay requirements.
+- Any requirement change must update linked tests and expected results.
+- Orphan tests without a requirement or investigation purpose should be reviewed for removal.
+
+## 7. MVP 0.1 acceptance test suite
+
+The following suite maps directly to MVP.md. It is the required vertical-slice acceptance baseline; detailed implementation tests may be added without expanding scope.
+
+### MVP-AT-01 — Complete session start and finish
+
+**Setup:** clean approved MVP build and valid new-session state.
+
+**Steps:**
+1. Launch the game offline.
+2. Start a new session.
+3. Enter the authored neighborhood.
+4. Complete the core loop.
+5. Reach a valid session end/return state.
+
+**Expected:**
+- session initializes without required network access;
+- player and world are instantiated correctly;
+- no critical blocker prevents completion;
+- session teardown is clean.
+
+### MVP-AT-02 — Movement and camera
+
+**Steps:**
+1. Move in each configured direction.
+2. Change movement direction.
+3. rotate and adjust camera using implemented controls;
+4. move near static geometry and through the test neighborhood.
+
+**Expected:**
+- movement is controllable and camera-relative as designed;
+- player collision is consistent;
+- camera remains elevated-oblique and readable;
+- no unintended wall/floor penetration occurs.
+
+### MVP-AT-03 — Building entry and scavenging
+
+**Steps:**
+1. Approach a valid building/interactable.
+2. enter and exit through an available route;
+3. interact with a loot container;
+4. collect a supported item.
+
+**Expected:**
+- interaction prompts and eligibility are correct;
+- building entry/exit is spatially coherent;
+- collected item appears once in inventory;
+- invalid interaction does not mutate state.
+
+### MVP-AT-04 — Inventory and consumption
+
+**Steps:**
+1. Collect supported food/water items.
+2. inspect inventory quantity;
+3. consume one supported item;
+4. attempt an invalid or unavailable consumption if supported.
+
+**Expected:**
+- quantities and item identity are correct;
+- consumption applies the correct survival change once;
+- item count changes only after success;
+- failure preserves the item and explains the known reason.
+
+### MVP-AT-05 — Zombie perception, pursuit and attack
+
+**Steps:**
+1. Start from a controlled encounter setup.
+2. remain outside perception;
+3. enter visual or auditory detection conditions;
+4. break line of sight or move away;
+5. allow search/pursuit behavior;
+6. receive or avoid a validated attack.
+
+**Expected:**
+- zombie detects only through supported perception;
+- pursuit follows traversable geometry;
+- last-known location behavior is bounded and causal;
+- attack damage occurs only after valid contact;
+- no wall vision, teleportation or unsupported senses occur.
+
+### MVP-AT-06 — Combat, stealth and escape choice
+
+**Steps:** execute one representative route for each supported response.
+
+**Expected:**
+- at least one defense/combat method works;
+- stealth can avoid or reduce detection under valid conditions;
+- escape and route change remain viable;
+- combat is not the only valid path.
+
+### MVP-AT-07 — Hunger and Thirst
+
+**Steps:**
+1. advance authoritative game time;
+2. observe Hunger and Thirst state;
+3. consume food/water;
+4. compare state before and after consumption.
+
+**Expected:**
+- both needs progress according to approved MVP rules;
+- player receives understandable feedback;
+- consumption updates the authoritative state;
+- pause and rest behavior do not create independent clocks.
+
+### MVP-AT-08 — Safehouse return and rest
+
+**Steps:**
+1. reach Safehouse;
+2. interact using the approved contract;
+3. execute supported rest behavior;
+4. return to gameplay.
+
+**Expected:**
+- Safehouse interaction is valid and contextual;
+- rest advances the authoritative clock using the approved rule;
+- session lifecycle and pause behavior remain consistent.
+
+### MVP-AT-09 — Save/Load reliability
+
+**Steps:**
+1. create a session with known player, needs, inventory, world and zombie state;
+2. save;
+3. change state;
+4. load the saved generation;
+5. compare all required values;
+6. repeat with a damaged newest generation.
+
+**Expected:**
+- restored state matches the validated snapshot;
+- no duplicate or lost items;
+- invalid snapshots do not partially mutate the session;
+- fallback behavior uses a valid prior generation where available;
+- unknown versions fail safely.
+
+### MVP-AT-10 — Vertical-slice value
+
+This is a structured product review, not a code assertion.
+
+Reviewers assess:
+- whether the loop creates meaningful choices;
+- whether controls and camera support the intended experience;
+- whether threat behavior is understandable and fair;
+- whether survival pressure is meaningful without excessive micromanagement;
+- whether the slice demonstrates a credible foundation for later expansion.
+
+Record reviewer, build, play duration, observations, blockers and decision. Do not convert subjective review into a fabricated numeric score.
+
+## 8. Persistence and recovery test strategy
+
+Save/load is a high-risk system because it can corrupt long-running play or duplicate resources.
+
+### 8.1 Required save cases
+
+- save with a new session and minimal state;
+- save after item pickup and consumption;
+- save with doors and containers changed;
+- save during a zombie encounter;
+- save after damage and recovery;
+- save after rest/time advancement;
+- save with multiple generations present;
+- save when disk write or validation fails;
+- load with a truncated envelope;
+- load with checksum mismatch;
+- load with missing required field;
+- load with invalid ID/range;
+- load with unknown schema/content version;
+- load after an interrupted write;
+- load after the newest generation is damaged.
+
+### 8.2 Atomicity and idempotency
+
+- A transaction either commits fully or does not commit.
+- A retry cannot duplicate a committed pickup, consumption or state transition.
+- Save snapshot validation occurs before mutating the active session.
+- Restore order is explicit and deterministic.
+- The last known-good generation is not deleted before a new generation is validated.
+- Corrupt data produces a controlled error, not a partial world.
+
+### 8.3 Future content compatibility
+
+For full-product content:
+- stable IDs and content versions must be validated;
+- removed content must have an explicit policy;
+- migrations require authored, tested migration code;
+- unknown content must not be silently replaced by a different item or entity;
+- version compatibility must be declared, not inferred.
+
+No schema migration is authorized merely because a future design document proposes one.
+
+## 9. Simulation and determinism tests
+
+### 9.1 Time
+
+- fixed-step progression remains bounded;
+- pause stops gameplay time where approved;
+- focus loss/minimize/suspend pauses and does not auto-resume;
+- frame drops do not cause runaway catch-up;
+- sleep/rest uses the approved time multiplier;
+- systems share the authoritative clock.
+
+### 9.2 Randomness
+
+Where deterministic behavior is required:
+- use independent subsystem RNG streams;
+- record seed and relevant version;
+- ensure unrelated systems do not consume another subsystem's random sequence;
+- verify reproducibility from the same inputs and versions;
+- treat content/generator version changes as compatibility-relevant.
+
+### 9.3 Regional simulation
+
+Full-product tests should compare active, near and distant simulation outcomes for equivalent elapsed time. Aggregated simulation may simplify detail but must preserve the meaningful cause and result. It must not create resources, teleport actors or resolve events without a valid rule.
+
+### 9.4 Event queues
+
+- events execute once;
+- ordering is deterministic where required;
+- expired events are removed safely;
+- duplicate scheduling is rejected or coalesced;
+- save/load does not replay committed events;
+- event storms are bounded and observable.
+
+## 10. AI, combat and fairness QA
+
+### 10.1 Perception
+
+Test:
+- visual range and field of view;
+- line-of-sight obstruction;
+- hearing by stimulus class and strength;
+- environmental masking;
+- stale clue expiration;
+- multiple stimuli priority;
+- no omniscient tracking;
+- no detection through unsupported geometry.
+
+### 10.2 Navigation and movement
+
+Test:
+- reachable and unreachable destinations;
+- narrow passages and door states;
+- obstacle collision;
+- crowd pressure only where implemented;
+- movement on slopes and uneven surfaces;
+- no pathing through solid obstacles;
+- bounded recovery from navigation failure.
+
+### 10.3 Combat
+
+Test:
+- attack anticipation, active window and recovery;
+- contact validation;
+- hit location rules;
+- damage application exactly once;
+- interruption and knockdown;
+- player damage and death;
+- weapon durability only for supported equipment;
+- ammunition and noise stimulus for supported firearms.
+
+### 10.4 Fairness review
+
+A valid encounter should allow the player to infer:
+- what caused detection;
+- where the last known threat direction/source is, when reasonably observable;
+- why an attack succeeded or failed;
+- which escape or defensive options remain.
+
+Do not reveal hidden information solely to make tests easier.
+
+## 11. UI, input and accessibility QA
+
+Use the UX/UI specification as the detailed source for screen behavior.
+
+Test:
+- all MVP controls and prompts;
+- keyboard/mouse navigation;
+- controller focus behavior when implemented;
+- active-device switching;
+- focus retention after modal close;
+- no accidental action on disconnect;
+- UI scaling and supported resolutions;
+- color-independent status cues;
+- subtitle behavior where present;
+- audio category controls where present;
+- Persian RTL strings and mixed-direction content;
+- missing localization fallback;
+- no raw localization keys in production;
+- no clipped or inaccessible critical controls.
+
+Accessibility testing must distinguish a presentation accommodation from a gameplay rule change.
+
+## 12. Audio QA
+
+Use the Audio Bible for detailed audio event requirements.
+
+Test:
+- gameplay stimulus independent of audio volume;
+- mute settings do not alter zombie hearing;
+- missing sound assets do not block simulation;
+- one gameplay event produces one stimulus;
+- critical cues remain distinct in the mix;
+- repeated voices and effects are bounded;
+- persistent alarms resume without duplicate stimuli;
+- weather ambience agrees with authoritative environment state;
+- subtitles or visual cues do not reveal unfair hidden information;
+- all shipped assets have documented commercial-use rights.
+
+## 13. Content and world QA
+
+Full-product content tests should cover:
+- district family identity and navigation;
+- building exterior/interior consistency;
+- stable landmark and building IDs;
+- loot/resource distribution and no unlimited restocking;
+- persistent destruction and changed interactables;
+- authored vs generated content constraints;
+- world-seed reproducibility;
+- no mandatory single resource source without a valid alternative;
+- narrative knowledge, rumor and truth separation;
+- faction and character continuity;
+- asset license and provenance records.
+
+Content review includes both automated validation and human inspection.
+
+## 14. Offline and platform QA
+
+The product is single-player and fully offline.
+
+Required checks:
+- launch with network disabled;
+- start a new session offline;
+- complete the MVP loop offline;
+- save and load offline;
+- verify no gameplay feature waits on an external API;
+- verify no login/account/cloud dependency;
+- verify missing network does not block launch or session continuation;
+- identify any engine/editor first-run behavior that is not a runtime requirement;
+- verify the shipped build includes required assets and runtime dependencies.
+
+No online service, cloud save, telemetry backend or multiplayer dependency may be introduced without a separate approved product decision.
+
+## 15. Performance validation strategy
+
+### 15.1 Target hardware baseline
+
+- Windows 10 Pro 64-bit.
+- Intel Core i3-1005G1, 2 cores / 4 threads.
+- Approximately 4 GB RAM.
+- Intel UHD integrated graphics.
+- Current design target: 40 FPS minimum and 50 FPS preferred.
+- 1080p is not mandatory; actual tested resolution must be recorded.
+
+The target is a validation baseline, not a guarantee. No test on a different machine substitutes for the actual target laptop.
+
+### 15.2 Measurement rules
+
+Record:
+- exact hardware and OS;
+- Godot version and renderer;
+- build commit/hash;
+- resolution and window mode;
+- graphics settings;
+- scene and actor counts;
+- test route and duration;
+- warm/cold run state;
+- average FPS and frame-time distribution;
+- 1% low or equivalent percentile if reliable;
+- peak and steady-state memory;
+- CPU/GPU observations available from the test environment;
+- background workload and power mode;
+- thermal/throttling observations where available.
+
+Do not report only an average FPS value. Stutter and memory pressure matter.
+
+### 15.3 Test scenes
+
+Use a progression of representative scenes:
+1. minimal startup scene;
+2. small neighborhood blockout;
+3. player movement with collision;
+4. representative building/interior;
+5. zombie encounter;
+6. scavenging and UI interaction;
+7. complete MVP loop;
+8. later full-product stress scenes only when those systems exist.
+
+A lightweight P0 scene passing does not prove MVP or full-game performance.
+
+### 15.4 Performance gates
+
+Proposed gate logic:
+- **P0 gate:** startup, movement and camera remain stable on target machine; exact evidence is recorded in P0 plan.
+- **MVP gate:** representative full loop meets the approved target under documented settings, with no severe recurring stalls or memory exhaustion.
+- **Full-product gate:** representative dense world, AI, UI, audio, save and regional simulation workloads are profiled independently and together.
+
+The exact resolution/settings combination for the 40/50 FPS target must be explicitly stated before a release performance claim. Do not change the target silently to make a benchmark pass.
+
+### 15.5 Frame-time analysis
+
+Use frame time as the primary diagnostic:
+- 40 FPS corresponds to a 25 ms frame budget;
+- 50 FPS corresponds to a 20 ms frame budget.
+
+These are arithmetic equivalents, not evidence that the build meets either target. Identify CPU, rendering, physics, scripting, asset streaming, audio and garbage/memory pressure where measurable.
+
+### 15.6 Memory and stability
+
+- Monitor startup and steady-state memory.
+- Test repeated scene/session transitions.
+- Test long sessions and repeated save/load.
+- Test repeated inventory/panel opening and closing.
+- Watch for resource leaks, unbounded arrays, retained scene references and asset duplication.
+- Record process memory and any available engine memory metrics.
+- No full-product memory target is invented here; set a budget after representative profiling.
+
+## 16. Compatibility and regression matrix
+
+At minimum, maintain test dimensions for:
+- clean install vs updated build;
+- new save vs existing supported save;
+- keyboard/mouse vs supported controller;
+- windowed vs supported fullscreen mode;
+- supported display resolutions and UI scales;
+- audio device present vs unavailable;
+- English/source language vs supported localized language;
+- network connected vs disabled;
+- normal exit vs forced/interrupted exit;
+- default settings vs modified preferences.
+
+Do not claim broad compatibility from a single configuration.
+
+## 17. Defect management
+
+### 17.1 Severity
+
+Proposed severity levels:
+
+- **S0 — Critical:** data corruption, unrecoverable save loss, security/privacy breach, release-blocking crash or inability to launch.
+- **S1 — High:** core MVP loop blocked, repeated crash, severe exploit/duplication, major unfair gameplay failure.
+- **S2 — Medium:** feature works inconsistently, significant UX defect, non-critical state mismatch or reproducible performance issue.
+- **S3 — Low:** cosmetic, minor clarity or low-impact content issue.
+- **S4 — Trivial:** polish suggestion or non-blocking presentation inconsistency.
+
+Severity is based on player/system impact, not developer effort.
+
+### 17.2 Defect report template
+
+Every reproducible defect should include:
+- defect ID and title;
+- severity and priority;
+- affected build/commit;
+- source requirement and test case;
+- machine/OS/settings;
+- preconditions;
+- exact reproduction steps;
+- expected result;
+- actual result;
+- reproduction rate;
+- logs, screenshot or recording where useful;
+- suspected subsystem, if known;
+- workaround, if any;
+- fix commit;
+- retest result;
+- regression coverage.
+
+### 17.3 Triage
+
+- S0/S1 defects block relevant acceptance.
+- S2 defects require explicit impact review and may block release depending on affected flow.
+- S3/S4 may be deferred with documented rationale.
+- No defect is closed solely because code was changed; retest evidence is required.
+- A defect that cannot be reproduced should remain unresolved/investigating, not silently marked fixed.
+
+## 18. Release quality gates
+
+### Gate A — Build integrity
+- clean checkout/build;
+- no missing required assets;
+- startup and shutdown pass;
+- offline launch passes.
+
+### Gate B — Core functionality
+- all applicable MVP acceptance tests pass;
+- no open S0/S1 defect;
+- required interactions and session loop work.
+
+### Gate C — Persistence
+- save/load and recovery tests pass;
+- no known item duplication or state loss;
+- version incompatibility fails safely.
+
+### Gate D — Performance
+- target-machine benchmark completed;
+- resolution/settings documented;
+- frame-time and memory evidence reviewed;
+- no unresolved severe recurring stall or exhaustion.
+
+### Gate E — Usability and accessibility
+- core controls discoverable;
+- critical UI readable;
+- supported input paths pass;
+- required localization and accessibility checks pass for the release scope.
+
+### Gate F — Content and rights
+- critical content complete;
+- no placeholder assets misrepresented as final;
+- all shipped third-party/commissioned assets have verified rights;
+- localization and narrative content reviewed.
+
+### Gate G — Offline release
+- no network/account/cloud dependency;
+- clean installation and first launch tested offline;
+- save location and recovery behavior documented.
+
+A gate can be Passed, Failed, Blocked or Not Applicable with a reason. Do not average gates into a misleading overall score.
+
+## 19. Test evidence and reporting
+
+### 19.1 Evidence record
+
+Each test run should record:
+- test run ID;
+- date/time and timezone;
+- tester/agent;
+- build commit and package hash;
+- Godot version and renderer;
+- machine specification;
+- test case ID and requirement;
+- result;
+- exact steps and observed output;
+- logs or artifacts;
+- known limitations;
+- reviewer sign-off where required.
+
+### 19.2 Reporting rules
+
+- Separate design readiness from implementation readiness.
+- Separate static checks from runtime tests.
+- Separate P0 evidence from MVP evidence.
+- Separate test coverage from pass rate.
+- Never infer completion from number of files or commits.
+- Any progress percentage must use a defined scope denominator and verified acceptance evidence.
+- If a test was run on a different machine, label it and do not present it as target-machine validation.
+
+### 19.3 Automated test stability
+
+- Tests must be deterministic where possible.
+- Avoid arbitrary sleeps; wait for explicit state or bounded timeout.
+- Keep fixtures isolated and disposable.
+- Tests must not mutate production saves or user data.
+- A failing test should preserve enough logs to diagnose the cause.
+- Flaky tests are defects in the test suite and must not be counted as reliable passes.
+
+## 20. Full-product test domains
+
+The following domains require dedicated suites as systems are implemented:
+- player survival, injury, infection and medical treatment;
+- combat, weapons, equipment and damage;
+- zombie perception, navigation, crowd behavior and environmental response;
+- world time, weather and seasons;
+- districts, buildings, streaming and persistence;
+- inventory, economy, trade, crafting and construction;
+- agriculture, food production and animal husbandry;
+- vehicles, transportation and logistics;
+- survivor AI, community management, faction relations and leadership;
+- narrative, quests, dialogue, dynamic events and succession;
+- UI, controls, accessibility, audio and localization;
+- mod support, demo, Early Access and full release packaging.
+
+Each domain's test plan must define its own requirements and evidence. Listing a domain here does not imply it exists or is approved for MVP.
+
+## 21. Risks and mitigations
+
+| Risk | Impact | Mitigation |
+|---|---|---|
+| Startup smoke test mistaken for gameplay acceptance | False completion claim | Separate test levels and gates |
+| Average FPS hides stutter | Poor real experience | Frame-time distribution and repeatable route |
+| Save/load tested only on valid saves | Data loss/duplication | Corruption and interruption matrix |
+| Proposed docs treated as approved | Scope drift | Authority labels and traceability |
+| Strong PC used as target evidence | Invalid performance claim | Actual target laptop required |
+| Offline mode not tested | Release dependency failure | Network-disabled end-to-end run |
+| Tests depend on arbitrary delays | Flakiness | Explicit state waits and timeouts |
+| UI/audio tests ignored | Inaccessible or unclear experience | Dedicated acceptance domains |
+| Asset rights undocumented | Legal/release risk | Rights gate and provenance register |
+| Progress inferred from commits | Misleading reporting | Evidence-based scope denominator |
+
+## 22. Open QA and production tasks
+
+Delegated tasks:
+- create a requirements-to-test traceability register;
+- convert MVP.md acceptance criteria into executable test IDs;
+- maintain unit/integration/scene/end-to-end test suites;
+- define save corruption and recovery fixtures;
+- define target-machine benchmark scene and capture procedure;
+- maintain defect triage and regression records;
+- create localization and RTL test fixtures;
+- establish audio, art and asset-rights QA checklists;
+- define release build and offline-install validation;
+- maintain an evidence-backed production status report.
+
+Product Owner review is required only for a proposed change to approved acceptance criteria, product scope, quality target or release promise.
+
+## 23. MVP protection and change control
+
+- This plan does not add features to MVP 0.1.
+- MVP acceptance remains exactly as defined in MVP.md and D-012.
+- Full-product test domains become applicable only when their systems are separately scheduled and authorized.
+- A test suite cannot create a product requirement by asserting an unapproved feature.
+- Technical architecture and QA implementation may be refined within delegated authority, but changes affecting product behavior or scope require the appropriate approval.
+- A passed P0 test is not a passed MVP acceptance test.
+
+## 24. Definition of completion
+
+This plan is ready for production use when:
+- all MVP acceptance criteria have linked executable or structured tests;
+- each critical system has explicit ownership and integration tests;
+- persistence and failure recovery cases are covered;
+- target-machine benchmark protocol is repeatable;
+- defect severity and evidence standards are in use;
+- offline, accessibility, localization and rights gates are included;
+- release gates have named evidence sources and reviewers.
+
+Document completion is not test execution, QA sign-off, performance certification or release approval.
