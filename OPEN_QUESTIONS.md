@@ -25,9 +25,10 @@
 - تدوین Narrative & Content Bible و ارائه پیشنهادهای منسجم برای بازبینی مالک محصول در نقاط تصمیم‌گیری واقعی.
 
 ### جهان و شهر
-- تعیین مقیاس، تراکم، مناطق، مسیرها، نقاط شاخص و خانواده‌های ساختمان با نمونه قابل‌بازی و ارزیابی عملکرد.
-- طراحی نسبت محتوای authored به جزئیات تکرارشونده/procedural و کاتالوگ منابع و آیتم‌ها.
-- طراحی توزیع منصفانه و قابل‌آزمون داروی خاص در Seedهای معتبر.
+- تعیین مقیاس، تراکم، مناطق، مسیرها، نقاط شاخص و خانواده‌های ساختمان با نمونه قابل‌بازی و ارزیابی عملکرد؛ جغرافیا و هویت شهر هنوز مشخص نشده‌اند.
+- تبدیل [کاتالوگ ساختمان‌ها، Landmarkها و Level Briefs](BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md) به roster مکانی مشخص پس از تعیین جغرافیا و ظرفیت تولید.
+- تبدیل [کاتالوگ آیتم و منابع](ITEM_RESOURCE_CONTENT_CATALOG.md) و [چارچوب داده‌ای آن](ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md) به roster تأییدشده برای هر milestone؛ شناسه‌ها و نمونه‌های فعلی Proposed هستند.
+- طراحی توزیع منصفانه و قابل‌آزمون داروی خاص در Seedهای معتبر؛ الگوریتم و شواهد تضمین فرصت هنوز باز است.
 
 ### سیستم‌ها و بالانس
 - تکمیل اعداد و منحنی‌های بقا، جراحت، درمان، عفونت، زامبی‌ها، مبارزه، Inventory، اقتصاد و Crafting.
@@ -36,7 +37,7 @@
 - جزئیات باید با prototype، آزمون بازی و داده‌های قابل‌بررسی تنظیم شوند.
 
 ### جامعه و میراث
-- تکمیل قواعد اجرایی جذب، مهارت‌ها، نیازها، وظایف، روابط، اعتماد، خودمختاری و شبیه‌سازی جمعیت.
+- تکمیل قواعد اجرایی جذب، مهارت‌ها، نیازها، وظایف، روابط، اعتماد، خودمختاری و شبیه‌سازی جمعیت؛ [سند Progression/Skills/Knowledge](PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md) تدوین شده اما هنوز Proposed است.
 - تعیین معیارهای دقیق واجدشرایط‌بودن جانشین و قواعد انتقال نقش‌ها و میراث، بدون تغییر اصل جانشینی و مرگ دائمی مصوب.
 
 ### ارائه، انتشار و کیفیت
@@ -49,7 +50,8 @@
 - روایت و جهان: Narrative & Content Bible، Timeline/Truth Ledger، District Bible، Faction Dossiers، Character Bible، Narrative Outline، Quest Catalogs و Dialogue Bible.
 - سیستم‌ها: Survival/Medical، Zombie AI، Combat، Economy/Trade، Crafting/Construction، Community/Faction، Regional Simulation، Environment/Weather و Vehicle.
 - تولید و یکپارچه‌سازی: [Building/Interior/Destruction](BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md)، [Building/Interior/Landmark Level Briefs](BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md)، [Item/Resource Catalog](ITEM_RESOURCE_CONTENT_CATALOG.md)، [Agriculture/Food Production](AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md)، [Progression/Skills/Knowledge](PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md)، [Save/Load/Persistence](SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md)، UX/UI، Audio، Art/Animation، QA و Production/Release.
-- فهرست و بررسی وابستگی‌های میان اسناد در [Specialist Document Register](SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md) نگهداری می‌شود.
+- فهرست و بررسی وابستگی‌های میان اسناد در [Specialist Document Register](SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md) و [Cross-System State Ownership & Compatibility Matrix](CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md) نگهداری می‌شود.
+- [چارچوب Item/Resource Catalog](ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md) قرارداد داده و اعتبارسنجی را پوشش می‌دهد؛ کاتالوگ تفصیلی، نمونه‌های محتوا را به‌صورت Proposed ثبت می‌کند.
 
 این اسناد خروجی طراحی Proposed هستند؛ ثبت آن‌ها به معنی تأیید Canon، پیاده‌سازی یا اعتبارسنجی نیست. مرجع تفصیلی دامنه همچنان **GDD.md، بخش ۱۹** است.
 
@@ -77,6 +79,7 @@
 
 ## 5. گام بعدی
 
-1. شکاف‌های باقیمانده به کاتالوگ‌های داده‌ای قابل‌اجرا، level briefs و قراردادهای نسخه‌دار تبدیل شوند؛ از تولید سند تکراری پرهیز شود.
-2. اسناد Proposed از نظر هم‌پوشانی و تعارض با GDD/MVP بازبینی و در صورت نیاز ادغام شوند؛ تصمیم‌های محصولی فقط در نقاط واقعی به مالک محصول ارجاع شوند.
-3. پس از وجود build قابل‌اندازه‌گیری، تست‌های QA و benchmark واقعی اجرا و شواهد در اسناد وضعیت ثبت شوند.
+1. کاتالوگ‌ها و level briefهای Proposed به محتوای مشخص و قابل‌ارزیابی برای milestone بعدی تبدیل شوند؛ این مرحله به جغرافیا، build و ظرفیت واقعی تولید وابسته است.
+2. تعارض‌های شناسه، نسخه، مالکیت state و transaction میان اسناد با ماتریس یکپارچگی و قراردادهای فنی حل شوند؛ هیچ migration یا تغییر MVP بدون مجوز انجام نشود.
+3. اسناد Proposed از نظر هم‌پوشانی و تعارض با GDD/MVP بازبینی شوند؛ تصمیم‌های محصولی فقط در نقاط واقعی و با گزینه‌های مشخص به مالک محصول ارجاع شوند.
+4. پس از وجود build قابل‌اندازه‌گیری، تست‌های QA و benchmark واقعی اجرا و شواهد در اسناد وضعیت ثبت شوند.
