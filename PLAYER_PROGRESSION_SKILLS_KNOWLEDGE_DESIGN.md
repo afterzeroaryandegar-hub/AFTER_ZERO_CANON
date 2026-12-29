@@ -145,6 +145,20 @@ Potential competencies:
 
 These should influence the quality or options of an interaction only when the relevant system has a clear, testable contract. A high social skill must not mind-control NPCs or guarantee agreement.
 
+### 4.7 Recommended player-facing skill set — Proposed
+
+Keep the player's visible skill set to six broad competencies:
+1. **Fieldcraft:** scavenging efficiency, route reading, practical stealth and safe field handling.
+2. **Medical Care:** diagnosis and ordinary injury care; it never bypasses the approved zombie-infection treatment rules.
+3. **Melee:** handling, spacing, stamina efficiency and safe use of close-range weapons.
+4. **Firearms:** handling, recoil control and reload discipline; it never guarantees hits or removes ammunition/noise costs.
+5. **Repair & Fabrication:** practical tool use, equipment repair and simple workshop procedures.
+6. **Food Production:** cultivation, harvest, food processing and optional basic animal care.
+
+Keep negotiation, leadership, teaching and logistics primarily as contextual character/NPC competencies and relationship outcomes—not a player-facing Charisma or leadership stat. Dialogue choices, evidence, commitments and prior behavior determine trust and cooperation.
+
+Do not add a character level, XP bar, class selection, attribute point allocation or large skill tree. The five proficiency bands in section 5.1 are sufficient for player communication; sub-competencies may remain internal to survivor simulation.
+
 ## 5. Skill representation
 
 ### 5.1 Proposed abstract proficiency bands
@@ -485,8 +499,7 @@ If a test requires a deterministic player action, use a fixed baseline rather th
 
 ## 18. Open design work
 
-- Determine the smallest useful skill taxonomy after representative gameplay prototypes.
-- Decide which skills are truly player-facing and which should remain internal competencies.
+- Validate the proposed six player-facing competencies and the separation of social/NPC competencies during representative gameplay prototypes.
 - Define proficiency band names and tested thresholds.
 - Determine how practice, instruction and knowledge discovery should be paced.
 - Establish how much capability can be shared across a community.
