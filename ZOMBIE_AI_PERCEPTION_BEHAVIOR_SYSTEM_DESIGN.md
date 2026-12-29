@@ -132,6 +132,8 @@ Candidate inputs:
 - Field-of-view inclusion.
 - Clear line of sight or partial occlusion.
 - Lighting and visibility conditions.
+- A bright light source or sudden illumination may attract nearby zombies' attention toward its source, as defined by GDD.md. This is a bounded orientation/approach stimulus; it does not reveal a survivor's exact position or create a new sensory capability.
+- Keep illumination's two roles distinct: it changes visual detection conditions, and a salient light source may independently attract attention.
 - Target posture and movement.
 - Environmental cover, including vegetation and building openings.
 - Transparent, translucent, opaque, or perforated surfaces.
@@ -275,7 +277,7 @@ The following state model is proposed for implementation and tuning. It does not
 |---|---|---|---|
 | Idle / Roam | Ordinary local movement or low-activity behavior | No actionable target clue | Valid sight or sound |
 | Orient | Turn toward a credible stimulus | New visual or audible event | Route/approach selected; clue invalidated |
-| Approach Stimulus | Move toward a sound or other non-visual clue | Audible event with valid source | Visual contact, source reached, clue superseded/expired |
+| Approach Stimulus | Move toward an audible source or another explicitly supported stimulus, including a salient light source | Audible event or validated light-source stimulus with a known source | Visual contact, source reached, clue superseded/expired |
 | Pursue | Move toward currently visible survivor | Direct visual contact | Sight lost, route blocked, attack range reached |
 | Investigate Last Location | Search bounded last-known location | Direct contact lost with valid memory | New stimulus, search completion, expiry, incapacity |
 | Attack | Execute a committed close-range attack | Valid range, facing, path/contact conditions | Hit/miss resolution and recovery |
