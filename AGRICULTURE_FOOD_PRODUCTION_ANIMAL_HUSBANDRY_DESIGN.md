@@ -788,6 +788,21 @@ Record target hardware, active plots, animal group count, settlements, scheduled
 
 This is the initial data-authoring baseline for the selected compact food-production envelope. All values are Proposed and must be tuned through seasonal simulation; they do not alter the approved Hunger/Thirst rates or authorize agriculture in MVP 0.1.
 
+### Content identity crosswalk — Proposed
+
+Use stable domain IDs for crop plots and animal groups, and the shared Item Catalog IDs for physical inputs/outputs. Do not create parallel food items inside the Agriculture system.
+
+| Production entity | Domain ID | Seed/feed input | Physical output item |
+|---|---|---|---|
+| Potato plot | `crop.potato` | `item.agriculture.seed.potato` | `item.food.crop.potato` |
+| Cabbage plot | `crop.cabbage` | `item.agriculture.seed.cabbage` | `item.food.crop.cabbage` |
+| Carrot plot | `crop.carrot` | `item.agriculture.seed.carrot` | `item.food.crop.carrot` |
+| Dry-bean plot | `crop.dry_bean` | `item.agriculture.seed.dry_bean` | `item.food.crop.dry_bean` |
+| Poultry group | `animal.group.poultry` | Feed resource profile; exact ration mix is authored per scenario | `item.food.animal.egg` |
+| Goat group | `animal.group.goats` | Forage/feed resource profile; exact ration mix is authored per scenario | `item.food.animal.milk`; meat only through an explicit slaughter/processing transaction as `item.food.animal.meat` |
+
+Harvest and animal production commit through one Inventory/Storage transaction. Crop plots and animal groups do not own duplicate physical output stock. If the destination cannot accept the output, the production event remains pending or uses an explicitly authored overflow destination; it must never delete or duplicate output.
+
 ### Crop baselines
 
 Calendar convention: 360-day year; spring days 1–90, summer 91–180, autumn 181–270, winter 271–360. The default scenario's “day 12 of early autumn” means year-day 192. Crop windows are approximate eligibility windows, not guarantees of harvest.
