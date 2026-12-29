@@ -312,6 +312,22 @@ Each weapon definition should provide, at minimum:
 
 Content identity and save compatibility must follow the project's versioned catalog and persistence rules. Renaming or removing a content ID must not silently invalidate saved equipment.
 
+### 8.6.1 Stable content identity crosswalk — Proposed
+
+The default seven-role shortlist maps to the shared Item Catalog as follows. These IDs are stable content references; localized names, meshes, sounds and balance values remain separate data.
+
+| Weapon role | Item ID | Compatible ammunition |
+|---|---|---|
+| Improvised club | `item.weapon.melee.club.improvised` | None |
+| Crowbar | `item.weapon.melee.crowbar` | None |
+| Hatchet | `item.weapon.melee.hatchet` | None |
+| Kitchen knife | `item.weapon.melee.knife.kitchen` | None |
+| Compact handgun | `item.weapon.firearm.handgun.compact` | `item.ammo.handgun` |
+| Pump shotgun | `item.weapon.firearm.shotgun.pump` | `item.ammo.shotgun.shell` |
+| Semi-automatic carbine | `item.weapon.firearm.carbine.semi_auto` | `item.ammo.carbine` |
+
+Compatibility is one-to-one for the initial roster. No cross-family ammunition conversion, caliber subtypes, crafting recipe or attachment slot is implied. A missing or deprecated item ID must fail content validation; the runtime must not silently substitute a different weapon or ammunition family.
+
 ### 8.7 Initial combat prototype data envelope — Proposed
 
 The roster is bounded to seven roles. The following values define first-playtest starting envelopes only; they are not final damage balance, real-world weapon specifications or permission to expand the roster.
