@@ -537,17 +537,27 @@ Any proposed MVP narrative addition must be checked against `MVP.md` and escalat
 
 ## 9. Open production questions (delegated unless Canon/scope changes)
 
-These are not blockers for this first-pass catalog:
+### 9.1 Default-scenario selection and production disposition
 
-- Which of the 16 concepts should be merged, split, or removed after narrative and production review?
-- Which scenarios support each card without requiring a fixed cast?
-- Which quests need bespoke locations versus reusable authored anchors?
-- Which world-state consequences can be simulated cheaply and readably?
-- Which character roles should recur, and which should be replaced across scenarios?
-- What is the minimum evidence needed before an ending family can be evaluated transparently?
-- Which cards should be repeatable world events rather than authored one-off quests?
+The integrated baseline selects these 12 cards for the default scenario: MQ-01, MQ-03, MQ-04, MQ-05, MQ-06, MQ-07, MQ-08, MQ-09, MQ-11, MQ-12, MQ-14 and MQ-15.
 
-Escalate to the Product Owner only if a proposal changes approved player identity or freedom, introduces a new historical fact, changes the ending/succession model, creates a mandatory faction/leader path, or expands MVP scope. Other implementation detail belongs to the narrative, quest, world, systems, and QA teams.
+- MQ-02 routine tutorial beats are folded into MQ-01; do not create a second mandatory tutorial quest.
+- MQ-10 and MQ-13 remain optional/alternate content and may be used only when their local actors, needs and locations are credible.
+- MQ-16 is a non-mandatory continuation state, not a required campaign card.
+- “Selected” means eligible for authored production, not guaranteed to appear in every playthrough.
+- Reuse existing district anchors and the five proposed recurring character roles; do not add bespoke locations or named characters unless a quest cannot work without them.
+- Prefer durable world facts (route, service, resource, agreement, actor status, knowledge provenance) over opaque quest-completion flags.
+- Repeatable systemic occurrences belong in the dynamic-event catalog; authored one-off discoveries remain quest cards.
+
+### 9.2 Remaining production gates
+
+- Complete final quest dialogue, staging, objective wording, scene dependencies and localization.
+- Convert each selected card's category-level inputs and consequences into exact data records before implementation.
+- Build scenario-specific actor/quest availability manifests; absent, dead, unknown and not-yet-encountered remain distinct states.
+- Validate every card's refusal, expiry, failure, abandonment, save/load and alternate-source path in playable builds.
+- Confirm ending evaluation from visible durable world facts; no hidden campaign score or mandatory quest count.
+
+These are content authoring and QA gates. Escalate only for a change to player identity/freedom, objective historical truth, ending/succession model, mandatory faction/leader path or MVP scope.
 
 ---
 
