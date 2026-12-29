@@ -180,7 +180,7 @@ Only items whose condition materially changes gameplay should track it. Avoid co
 - Equipped items may still contribute to carried weight unless a later approved rule states otherwise.
 - UI may group items for readability without changing storage semantics.
 
-Exact weights are balancing data and remain unset in this document.
+Proposed starting mass and stack values are listed in section 16.4 for cross-system authoring. They are not approved balance values; final carry-capacity thresholds and overload penalties remain prototype/UX parameters. Do not describe the metadata table as empty or unset.
 
 ## 5. Taxonomy
 
@@ -409,11 +409,11 @@ A consumable definition references a profile owned by the relevant gameplay syst
 
 ### 7.1 Food
 
-The Survival specification's approved basic-food restoration value must remain authoritative. The catalog must not create an alternative value or stack a second effect on top of it. Other food values require balancing and approval through the relevant process.
+The canonical `item.food.basic.ration` uses the approved basic-food profile of +35 Hunger. This is the only food-item mapping fixed by the current approved anchor. Packaged meals, preserved food, fresh ingredients, prepared meals, crop outputs and animal products require explicit item-specific food profiles before implementation; their values must be bounded by the approved Hunger model and tuned through testing. No item may stack multiple nourishment effects from one consumption transaction.
 
 ### 7.2 Water
 
-Safe water must use the approved safe-water restoration value from the Survival specification. Untreated or contaminated water must not inherit that profile. The UI must communicate safety only when the character has legitimate knowledge.
+The canonical `item.water.safe.drink` uses the approved safe-water profile of +40 Thirst per 1 L unit. Untreated or contaminated water must not inherit that profile. The UI must communicate safety only when the character has legitimate knowledge. One successful 1 L consumption transaction applies the profile once and removes exactly 1 L.
 
 ### 7.3 Medicine
 
