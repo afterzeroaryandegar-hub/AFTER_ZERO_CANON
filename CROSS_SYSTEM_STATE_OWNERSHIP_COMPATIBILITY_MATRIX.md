@@ -255,6 +255,7 @@ The current proposed catalogs define these namespaces. This register consolidate
 | Player competencies | `skill.fieldcraft`, `skill.medical_care`, `skill.melee`, `skill.firearms`, `skill.repair_fabrication`, `skill.food_production` | PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md; display names/localization do not alter identity |
 | Named proposed cast | `CHR_NPC_001`–`CHR_NPC_005` | CHARACTER_BIBLE.md; display names are not persistent keys; generated survivors use persistent world-scoped runtime IDs |
 | Generated survivors | `survivor.inst.<world_id>.<stable_spawn_key>` | Community/World Identity; stable across reloads and fidelity transitions; never derive identity from display name or array order |
+| Community and social records | `community.inst.<world_id>.<stable_key>`, `agreement.inst.<world_id>.<stable_key>`, `relationship.inst.<world_id>.<source_id>.<target_id>`, `claim.inst.<world_id>.<stable_key>`, `service.inst.<world_id>.<stable_key>`, `leadership.inst.<world_id>.<stable_key>` | FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md; record IDs are owned by the social domain and are not actor/faction IDs |
 | Faction/community | `FAC_COMM_001`, `FAC_LOG_002`, `FAC_MED_003`, `FAC_WORK_004`, `FAC_SEC_005`, `FAC_FIELD_006` | FACTION_DOSSIERS.md; relation/event/rumor/leader/asset records use their declared FAC_* record families |
 | Main quests | `MQ-##` | MAIN_QUEST_CATALOG.md; card ID is stable across scenario substitutions |
 | Side quests | `SQ-###` | SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md; card ID is stable across scenario substitutions |
