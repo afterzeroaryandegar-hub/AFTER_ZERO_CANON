@@ -264,7 +264,7 @@ The prior sections 5–9 document the state before the delegated design-completi
 - Fictional setting: compact town of Greybridge (working name), unnamed country, one river, five broad areas and a limited landmark roster.
 - Default scenario: temperate four-season climate; proposed early-autumn day 12 opening in North Homes, mild dry morning and limited supplies; internal calendar is 360 days.
 - World scale: continuous, readable and intentionally bounded; no GTA-scale metropolitan sprawl.
-- Narrative: five broad movements, a fragile local human network, six proposed ending families and player freedom to refuse involvement.
+- Narrative: five broad movements, a fragile local human network, four primary ending families plus succession and open-continuation overlays and player freedom to refuse involvement.
 - History: concise collapse timeline; infection origin and definitive collapse cause remain intentional unknowns.
 - Communities and cast: six reusable community concepts, a five-person proposed core cast with relationship/arc alternatives, and a default scenario with three substantial communities plus a loose courier network.
 - Default content shortlist: 12 main-quest IDs, 8 side-quest candidates and 8 dynamic-event families selected from the existing proposed catalogs; remaining cards stay optional/alternate content.
