@@ -584,6 +584,21 @@ Proposed gate logic:
 
 The exact resolution/settings combination for the 40/50 FPS target must be explicitly stated before a release performance claim. Do not change the target silently to make a benchmark pass.
 
+### 15.4.1 Primary target validation profile — Proposed
+
+Use this reproducible baseline for the first performance gate on the known low-spec Windows laptop:
+
+- Resolution: 1280×720.
+- Window mode: windowed 1280×720 for the baseline; fullscreen/borderless is a separate comparison, not a substitute.
+- Renderer: Godot 4.8 Compatibility.
+- Graphics preset: Low; record every non-default override.
+- VSync: disabled for raw performance measurement; separately verify that normal presentation does not introduce tearing unacceptable to the player.
+- Power/test state: AC power, Windows Balanced power profile, no unrelated heavy workload, and a recorded warm-up period.
+- Test duration: three repeatable 10-minute runs through the same representative route after one warm-up run.
+- Required report: average FPS, 1% low, p95/p99 frame time, peak/steady memory, scene/actor counts, build hash and exact settings.
+
+**Proposed acceptance interpretation:** average must remain at or above 40 FPS across the representative loop; 50 FPS is the preferred result. The 1% low should remain at or above 30 FPS and p95 frame time should remain at or below 33.3 ms. Repeated frame stalls above 100 ms during ordinary traversal fail the gate unless they are an explicitly measured one-time loading boundary. These are proposed test thresholds, not a performance claim; the actual laptop must produce the evidence. 1080p is optional and is not a required target.
+
 ### 15.5 Frame-time analysis
 
 Use frame time as the primary diagnostic:
