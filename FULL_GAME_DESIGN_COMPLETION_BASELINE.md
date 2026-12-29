@@ -77,6 +77,8 @@ The default opening begins in an ordinary home in North Homes, approximately fou
 
 The opening should not require a cinematic exposition dump, a faction assignment, a forced combat tutorial, or a definitive explanation of the outbreak. The recommended default opening is early autumn, day 12 of a four-season, 360-day fictional calendar, at approximately 17°C under partly cloudy skies and light wind. This is a director-set scenario recommendation; alternate starts may vary conditions without changing the approved temperature rules. No real-world date or country is assigned.
 
+**Recommended launch scenario count:** three authored starts in the same town: the default early-autumn North Homes start, a cold winter North Homes start, and a spring Market Ward apartment start. They vary local supplies, shelter, threat and initial knowledge without generating a different city or assigning a faction.
+
 **Recommended initial player state — Proposed tuning baseline:**
 - Health: 100/100; no active physical injury and no Zombie Infection.
 - Hunger: 80/100; Thirst: 80/100; Fatigue: 85/100; Exposure: 0/100.
