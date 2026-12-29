@@ -151,14 +151,13 @@ A scenario may feature three or four as substantial groups, with the others repr
 ### 5.2 Character roster
 
 Build the cast around reusable narrative functions rather than a huge named cast:
-- A practical neighbor who knows the opening area.
-- A medical worker with limited supplies and difficult triage choices.
-- A repair specialist who understands local infrastructure.
-- A cautious route observer/courier.
-- A community organizer with legitimacy problems.
-- A younger or inexperienced survivor whose future depends on support and learning.
+- **Mara Voss:** former emergency nurse managing a small clinic and difficult triage choices.
+- **Elias Ward:** former municipal maintenance worker responsible for practical repairs and limited infrastructure.
+- **Nia Cole:** independent courier/scout whose route knowledge is useful but incomplete.
+- **Tomas Bell:** neighborhood organizer facing legitimacy and rationing pressure.
+- **June Mercer:** young survivor learning practical skills; not a guaranteed successor.
 
-These are roles, not fixed biographies or compulsory survivors. Names, ages, relationships and outcomes should be scenario-authored and must not become global facts by accident.
+These five are proposed default-scenario characters, not guaranteed survivors or mandatory quest givers. Their full profiles, relationships and alternative outcomes are in `CHARACTER_BIBLE.md`; scenario variants may omit or replace them without changing the player's ordinary-survivor identity.
 
 ### 5.3 Relationship model
 
