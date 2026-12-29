@@ -267,6 +267,7 @@ The prior sections 5–9 document the state before the delegated design-completi
 - Narrative: five broad movements, a fragile local human network, six proposed ending families and player freedom to refuse involvement.
 - History: concise collapse timeline; infection origin and definitive collapse cause remain intentional unknowns.
 - Communities and cast: six reusable community concepts, a five-person proposed core cast with relationship/arc alternatives, and a default scenario with three substantial communities plus a loose courier network.
+- Default content shortlist: 12 main-quest IDs, 8 side-quest candidates and 8 dynamic-event families selected from the existing proposed catalogs; remaining cards stay optional/alternate content.
 - Gameplay: integrated direction for survival, infection, zombie behavior, combat, inventory, crafting, trade, agriculture, vehicles, community, legacy and regional simulation.
 - Presentation: minimal HUD, small primary screen set, early English/Persian localization planning, readable stylized-realistic art and gameplay-led sound.
 - Production: content priorities, balancing classifications, performance constraints and design-completion gates.
