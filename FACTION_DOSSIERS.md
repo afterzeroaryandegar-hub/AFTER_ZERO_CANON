@@ -408,16 +408,18 @@ These rules keep the default scenario legible. They do not prevent alternate sce
 
 ### 12.1 قالب Rumor Record
 
-- Rumor ID:
-- Claim:
-- Originating Faction / Character:
-- Audience:
-- Truth Ledger Reference: optional `TR-###` ID; current truth status is read from Truth Ledger and is not written by the faction.
-- Evidence:
-- Motivation to Share:
-- Motivation to Hide:
-- Player Discoverability:
-- Revision History:
+- Rumor Template ID: `FAC_RUMOR_###`;
+- Rumor Instance ID: unique runtime identity;
+- Claim ID: `claim.org.<faction_id>.<domain>.<sequence>` or a character-owned claim ID;
+- Claim Content/Localization Key;
+- Originating Faction ID / Character ID;
+- Audience Faction/Character IDs and access policy;
+- Truth Ledger Reference: optional `TR-###` ID; current truth status is read from Truth Ledger and is not written by the faction;
+- Evidence Source IDs and provenance;
+- Confidence Band and last verification time;
+- Motivation to Share / Motivation to Hide;
+- Player Discoverability and valid knowledge path;
+- Revision History / superseded-by reference.
 
 ### 12.2 شناسه و مالکیت دانش نهادی — Proposed
 
