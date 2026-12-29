@@ -82,7 +82,7 @@ The opening should not require a cinematic exposition dump, a faction assignment
 **Recommended initial player state — Proposed tuning baseline:**
 - Health: 100/100; no active physical injury and no Zombie Infection.
 - Hunger: 80/100; Thirst: 80/100; Fatigue: 85/100; Exposure: 0/100.
-- Carry: ordinary clothing; `item.gear.carry.pack` (1.00 kg, condition 100); one sealed `item.food.basic.ration` (0.45 kg, +35 Hunger; carried batch age 7 days at scenario start); one `item.water.safe.drink` unit (1 L / 1.00 kg, +40 Thirst); and one `item.utility.light.source` hand-crank light (0.40 kg, condition 100; no separate battery required). No spare ammunition, battery or second ration is guaranteed.
+- Carry: `item.gear.clothing.base.outfit` (1.50 kg, condition 100; ordinary shirt, trousers, footwear and basic underlayer as one equipped item); `item.gear.carry.pack` (1.00 kg, condition 100); one sealed `item.food.basic.ration` (0.45 kg, +35 Hunger; carried batch age 7 days at scenario start); one `item.water.safe.drink` unit (1 L / 1.00 kg, +40 Thirst); and one `item.utility.light.source` hand-crank light (0.40 kg, condition 100; no separate battery required). Starting carried mass is 4.35 kg before any scenario-specific weather layer. No spare ammunition, battery or second ration is guaranteed.
 - No guaranteed firearm, special infection medicine or purpose-built combat weapon. A household object may serve as an improvised defensive option if present in the authored home.
 - Home containers contain a small, scenario-seeded selection of ordinary supplies; no guaranteed high-tier loot.
 
