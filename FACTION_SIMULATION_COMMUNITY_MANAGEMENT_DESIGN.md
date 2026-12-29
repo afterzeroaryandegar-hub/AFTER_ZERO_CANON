@@ -112,6 +112,8 @@ A community's practical capability is not a simple function of headcount. Track 
 
 Population size alone must not guarantee military strength, productivity, or political influence.
 
+**Recommended default-scenario population envelope — Proposed:** begin with approximately 25–40 persistent human survivors across the three substantial communities, the loose Relay Network and a small number of independent contacts. Only a nearby subset should receive full actor simulation at once; distant residents remain in aggregate records until relevant. The exact active-actor cap is a benchmark parameter, not a promise of a fixed NPC count or a measured performance result.
+
 ## 4. Leadership, governance, and decision authority
 
 ### 4.1 Leadership models
