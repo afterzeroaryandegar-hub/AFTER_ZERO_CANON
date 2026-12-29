@@ -111,6 +111,8 @@ Invariant: after success, the item exists in player custody exactly once; after 
 
 **Owner:** Inventory transaction plus Survival effect resolution.
 
+For the Proposed special-medicine guarantee, the selected primary source and reserved fallback represent one logical access entitlement, not two independent guaranteed doses. The fallback may activate only if the primary becomes permanently inaccessible before a fair access opportunity. Activation, transfer and consumption must use stable transaction IDs and remain idempotent across save/load.
+
 1. Validate the item definition and use profile.
 2. Validate player state and use eligibility.
 3. Reserve quantity and unique use event ID.
@@ -241,15 +243,17 @@ Keep separate:
 
 One version number must not be overloaded to represent all content and persistence compatibility.
 
-### 8.2 Conflicts requiring resolution before implementation
+### 8.2 Remaining integration checks before implementation
 
-- ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md and ITEM_RESOURCE_CONTENT_CATALOG.md currently align on lowercase ASCII dotted item IDs. Validate every candidate ID against that grammar and reject duplicates before authoring code or persistent references.
+- ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md and ITEM_RESOURCE_CONTENT_CATALOG.md align on lowercase ASCII dotted item IDs. A static review of the current candidate set found 43 unique item IDs with no malformed IDs; the framework's example now references an ID present in the catalog. A build-time validator must still reject future malformed or duplicate IDs before content is locked.
 - BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md now proposes a shared lowercase dotted namespace for building/landmark/POI definitions and deterministic world-scoped instance IDs; BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md supplies the definition/instance/room/portal identity fields. Reconcile exact local-key/version rules before persistent implementation.
 - Character progression and community simulation must distinguish personal skills from collective knowledge and role assignments.
 - Narrative facts, character knowledge, beliefs and rumors must remain separate.
 - Vehicle cargo, economy stock and regional transit must share one custody state model.
 - Agriculture harvests, food processing and storage must share one item/stock transaction boundary.
 - Weather/time and survival exposure must not create parallel clocks or duplicate modifiers.
+
+A static review also found 27 unique proposed building definition IDs with no unresolved references in the current catalog; exact instance/room/portal local-key and version rules still require reconciliation before persistence implementation.
 
 These are design integration issues, not Product Owner decisions unless they alter approved product rules. A delegated technical/content owner may propose a resolution; product-level changes remain with the Product Owner.
 
