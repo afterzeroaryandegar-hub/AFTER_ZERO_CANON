@@ -393,7 +393,7 @@ On load, resolve dependencies against current world state. Never resurrect a dea
 - **Approaches:** Continue free play; settle one remaining obligation; leave a region; remain independent; hand over a role; stop pursuing a thread.
 - **Objectives:** Primary: record the player's chosen direction and preserve the current world. Optional: create a practical continuity plan.
 - **Resolution:** Success: a meaningful continuation state or epilogue is recorded. Partial: selected threads remain unresolved by choice. Failure: only if continuity itself becomes impossible under the approved game rules. Refusal: player rejects a formal conclusion and continues ordinary play. Abandonment: unresolved tasks remain in the ledger. Expiry: not applicable unless a separate world event has its own deadline. Invalidation: a planned continuation path is unavailable; offer a truthful alternative.
-- **Consequences:** Ending-family evaluation may blend END-A through END-F; no morality ranking. Post-ending world simulation continues only within approved game systems.
+- **Consequences:** Ending-family evaluation may blend END-A through END-D; generational succession and open-world continuation remain separate continuation states, not additional ending families. No morality ranking. Post-ending world simulation continues only within approved game systems.
 - **Death / absence:** If the player character dies, apply MQ-15 continuity rules or the approved no-successor alternative.
 - **Save / persistence:** Ending/continuation record, unresolved threads, current world snapshot, character state, and successor state if any.
 - **Dependencies:** Ending evaluation, epilogue presentation, post-ending simulation, save integrity.
