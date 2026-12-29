@@ -157,7 +157,7 @@ Retain the six existing faction concepts as **candidate roles**, but avoid requi
 - Watchline — local security and patrols.
 - Greenbelt — food growing and rural supply.
 
-A scenario may feature three or four as substantial groups, with the others represented by small outposts, contacts, or absent/unknown records. Their names, leaders, territories and histories remain Proposed until deliberately canonized. Groups must have practical limitations and internal disagreement; none should be uniformly good or evil.
+The default scenario uses three substantial communities (Common Ground, Lifeline and The Works) plus Relay Network as a loose courier network. Watchline and Greenbelt remain optional/alternate-scenario concepts; they may appear only as limited contacts if needed. Their names, leaders, territories and histories remain Proposed until deliberately canonized. Groups must have practical limitations and internal disagreement; none should be uniformly good or evil.
 
 ### 5.2 Character roster
 
@@ -208,12 +208,7 @@ Exact sight ranges, hearing radii, search durations, attack timings and crowd ca
 
 Combat must be consequential, readable and avoidable. The core loop is observe → choose approach → commit to an action → resolve hit/defense → manage consequence → disengage or continue.
 
-Use a compact initial weapon taxonomy:
-- Improvised blunt melee.
-- Reliable utility melee.
-- Limited-purpose heavy melee.
-- A small set of civilian firearms.
-- Basic defensive clothing/equipment.
+Use the seven-role proposed first-release roster: improvised club, crowbar, hatchet, kitchen knife, compact handgun, pump shotgun and semi-automatic carbine. Ammunition uses only three broad compatibility families (handgun, shotgun, carbine). Do not add caliber variants, attachments or cosmetic-stat duplicates to the initial roster. Defensive clothing/equipment remains a small utility category.
 
 Every weapon must have a clear role and trade-off across reach, speed, stamina cost, noise, reliability, durability and availability. Avoid dozens of near-identical weapons. Firearms are powerful but scarce and attract threats. Melee is quieter but exposes the player to contact and injury. Do not turn combat into a loot-driven power curve.
 
@@ -254,7 +249,7 @@ No infinite vendor restocking. Resource sources must be finite, renewable, or ex
 
 ### 6.7 Agriculture and food production
 
-Treat farming as a medium/long-term community option, not a mandatory second job for the player. Start with a small garden/allotment model and a short crop roster suited to the chosen climate scenario. Use a simple planting → care → growth → harvest cycle. Animal husbandry is optional later content and should be limited to a few useful species only if production capacity allows.
+Treat farming as a medium/long-term community option, not a mandatory second job for the player. The proposed default crop roster is potato, cabbage, carrot and dry bean; wheat is optional South Edge community content. Use a simple planting → care → growth → harvest cycle. Chickens and goats are optional later/community content, not mandatory player systems.
 
 Do not simulate soil chemistry, dozens of crop varieties, genetics, complex veterinary medicine or large livestock economies in the first full-game content plan.
 
