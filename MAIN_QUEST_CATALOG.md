@@ -423,6 +423,48 @@ Do not implement a single global quest chain. The main narrative should behave a
 - Ending evaluation reads durable world facts and player priorities, not a single linear completion percentage.
 - The system must distinguish “not encountered,” “unavailable in this scenario,” “refused,” “failed,” and “completed.”
 
+### 4.4 Default-scenario dependency graph — Proposed
+
+The selected default-scenario cards are opportunities, not a mandatory campaign chain. The following graph is the authoritative production rule for their dependencies:
+
+| Quest | Eligibility condition | Dependency class | Permitted relationship |
+|---|---|---|---|
+| MQ-01 | Opening scenario has a viable immediate survival problem | Scenario hard condition | Opens from the scenario start; no faction or named NPC required |
+| MQ-03 | Player explores beyond the immediate opening area or finds a credible trace | World-state | May reveal a source relevant to MQ-05; neither quest requires the other |
+| MQ-04 | A credible human contact exists and can be approached safely enough to communicate | World-state / optional | May create an agreement or obligation used by MQ-06–09; refusal creates no campaign lock |
+| MQ-05 | A traceable message, courier record, notice or relay attempt exists | Evidence availability | May follow MQ-03 or an independent discovery; no functioning citywide radio/network is required |
+| MQ-06 | A route, crossing or service connection matters to an actual player/world need | World-state | May use information from MQ-04/MQ-05; may also be discovered independently |
+| MQ-07 | A real care need and a capable provider or improvised care option coexist | World-state | May follow contact in MQ-04, but does not require Lifeline or Mara |
+| MQ-08 | A repairable item/site and a feasible repair path exist | World-state | May follow contact in MQ-04, but does not require The Works or Elias |
+| MQ-09 | A food continuity problem and at least one credible supply/production option exist | World-state | May follow MQ-04 or MQ-06, but must also support scavenging, gathering or independent alternatives |
+| MQ-11 | At least two traceable records/witness accounts can be compared, or one record can be preserved | Evidence availability | Independent of faction trust and all other quest completions |
+| MQ-12 | A real collective decision exceeds one person's capacity and the player has enough context to participate or decline | World-state | May be informed by MQ-04/MQ-07/MQ-08/MQ-09; no leadership role is required of the player |
+| MQ-14 | At least two durable facts from at least two distinct domains exist (e.g. route, service, resource, community willingness, asset condition, major loss) and a local decision is actually pending | World-state convergence | Never unlocked by a quest-count threshold; the facts may come from quests, systemic simulation or player actions |
+| MQ-15 | Player-character death, voluntary handover, or another explicitly authored role transition occurs | Lifecycle event | Evaluated independently of campaign completion; no successor is guaranteed |
+| MQ-16 | Player chooses to stop pursuing a thread, continue ordinary play, or record an unresolved state | Player choice | Always available as a non-final continuation option; never blocks free play |
+
+**Graph invariants**
+- There are no mandatory quest-to-quest hard edges in the default campaign. A quest may use another quest's durable outcome as context, but its underlying world-state eligibility must remain independently evaluable.
+- The only hard gates are the card's own causal world conditions, scenario availability and actual actor/location capability. A missing optional quest never blocks another selected quest.
+- MQ-14 requires at least two durable facts from at least two domains, not two completed quests. Repeated facts from one system do not satisfy the two-domain rule.
+- MQ-15 is triggered by a real continuity event, not by reaching a late campaign chapter or completing MQ-14.
+- MQ-16 is an always-valid player choice and does not write a false “campaign completed” state.
+- A fact may contribute to more than one ending family, but it is recorded once with provenance and must not be double-counted as multiple independent facts.
+
+### 4.5 Scenario availability manifest — Required production record
+
+Each scenario version must author a manifest before quest implementation. Every quest entry must resolve to exactly one of: `eligible`, `delayed`, `replaced`, `unavailable`, or `player_choice_only`. The manifest must include:
+- quest ID and content version;
+- actor IDs and role/capability requirements, including explicit absent/dead/unknown states;
+- location IDs and required access conditions;
+- trigger facts and evidence provenance;
+- replacement source and equivalence rationale, if replaced;
+- expiry/invalidation basis, if applicable;
+- affected world-state facts and idempotent delta IDs;
+- localization and accessibility payload version.
+
+A manifest may not mark an actor as present merely because a quest needs them. If no credible replacement exists, mark the quest unavailable. The runtime must preserve the difference between not encountered, delayed, unavailable, refused, failed and completed.
+
 ### 4.3 Ending-family contribution map
 
 | Ending family | Potential contributing facts (not fixed thresholds) |
