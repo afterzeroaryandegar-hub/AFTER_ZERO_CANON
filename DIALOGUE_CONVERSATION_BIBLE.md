@@ -803,7 +803,7 @@ Source text must be:
 - Stored separately from code and stable IDs.
 - Reviewed for meaning, tone, character voice, and continuity.
 
-The final source language is a production decision if not already recorded in DECISIONS.md; this bible does not choose it.
+**Proposed source-language default:** author the authoritative narrative/dialogue source in English, with Persian as the first-class initial localization. This keeps one source of truth for IDs, editorial review and downstream translation while preserving full Persian RTL support. A release may add further languages without changing the source record. This is a production default, not Canon or a restriction on the Product Owner's future language decision.
 
 ### 13.2 Translation keys
 
@@ -1062,7 +1062,7 @@ The GDD's multilingual and Persian RTL direction remains a product requirement f
 ## 19. Open production questions (not Canon blockers)
 
 The following may be resolved by the relevant production teams unless they change approved product identity or scope:
-- Which source language will be authoritative for each content release?
+- Validate the proposed English source / Persian localization pipeline with real dialogue assets and RTL review; revisit only if production evidence or a product decision requires a different source language.
 - Which conversations receive voice-over versus text/subtitles only?
 - What is the final conversation UI pattern?
 - Which memory events deserve durable records?
