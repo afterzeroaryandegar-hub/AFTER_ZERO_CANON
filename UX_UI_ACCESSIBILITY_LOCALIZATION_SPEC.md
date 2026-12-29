@@ -624,9 +624,6 @@ Remaining work is visual implementation and usability evidence, not unresolved p
 
 These are rendering, implementation and QA gates. The proposed initial languages remain English and Persian; accessibility defaults remain remappable controls, text/UI scaling, subtitles, independent audio levels, non-color-only cues and reduced camera motion.
 
-
-
-**Localization defaults — Proposed:** English and Persian are the initial language pair. In Persian locale, use Persian numerals for player-facing numeric prose and labels; in English locale, use Latin numerals. Stable IDs, debug labels and technical identifiers remain ASCII in every locale. Persian requires full bidirectional layout, correct shaping, punctuation and mixed-script QA; text alignment alone is not sufficient.
 ## 21. MVP protection and change control
 
 - This document does not add map, journal, dialogue, community management, trade, full settings, full accessibility or controller certification to MVP 0.1.
