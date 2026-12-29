@@ -52,8 +52,8 @@ The following are controlling:
 Do not assume:
 - the country or real-world coordinates of the fictional town;
 - climate and default opening-season direction, which are proposed in `WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md`;
-- exact crop-specific planting windows until the compact crop roster is selected and tested;
-- exact crop-specific yields and planting windows; fish and wild-food species remain unselected. The recommended crop and optional livestock candidate lists are in sections 6.4 and 8.2;
+- final crop-specific planting windows and yields as approved balance; the compact proposed crop roster and initial seasonal windows are recorded in section 20.1 and remain prototype-tuned;
+- fish and wild-food species, exact yields and nutrition values remain unselected. The proposed crop and optional livestock roster is in sections 6.4, 8.2 and 20.1;
 - crop yields, growth durations, spoilage rates or nutrition values;
 - guaranteed fertile land, reliable irrigation or safe water;
 - that all communities can farm or keep animals;
@@ -817,7 +817,7 @@ Animal outputs are not guaranteed every day. Feed/water shortfall, illness, stre
 - Water consumed by crops is charged to the water system in liters. The water system owns stock and quality; agriculture only requests a valid quantity.
 - Missed routine care creates visible delay/stress before crop failure. Severe weather, contamination or intrusion requires a causal event record.
 - Use group-level animal simulation and scheduled daily production. No per-animal AI or per-frame crop updates in distant regions.
-- The first full-game content envelope does not require hunting, fishing, wheat production or additional livestock species.
+- This initial crop/livestock authoring baseline does not add fishing, wheat production or additional livestock species. It does not remove the broader approved food-supply routes: hunting and gathering remain valid world activities, with their species, yields and depletion records authored separately when those activity catalogs are completed.
 
 ## 21. Open production tasks
 
