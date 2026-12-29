@@ -171,11 +171,21 @@ Use a small number of human-readable bands rather than a long numeric ladder:
 - **Competent:** can handle common complications and work more independently.
 - **Specialized:** can perform selected advanced procedures or teach basic methods.
 
-These are descriptive bands. Their final names, count, thresholds and gameplay effects remain proposed.
+These are descriptive bands. Retain exactly five bands. For a hidden normalized internal skill value of 0–100, use these Proposed thresholds: Unfamiliar 0–19; Basic 20–39; Practiced 40–59; Competent 60–79; Specialized 80–100. The player-facing UI shows only the band and relevant practical feedback, never a numeric XP bar.
 
 ### 5.2 Optional internal representation
 
-If implementation requires numeric storage, use a bounded internal value mapped to the bands. Do not expose a false precision scale to the player. Numeric ranges and thresholds must be established through testing, not invented in this document.
+Use a bounded internal value from 0 to 100 mapped to the Proposed bands above. The neutral default-scenario player begins at 25 (Basic) in all six visible competencies; no starting specialization or biography is implied. Character-specific NPC profiles may differ according to authored history and observed capability. Numeric thresholds and the neutral start value remain Proposed tuning defaults and may be adjusted only from repeatable progression tests.
+
+### 5.2.1 Starting-state and progression safeguards — Proposed
+
+- All six player-facing competencies start at the same neutral Basic baseline in the default scenario; the player does not receive a hidden class, profession or special destiny.
+- A competency cannot unlock a recipe, medical treatment or combat action unless its owning system explicitly declares that requirement.
+- Skill may modify only the specific task fields declared by that system. Do not apply a global all-actions speed bonus.
+- Initial prototype ceiling for any one skill-derived efficiency bonus is 15%; initial prototype ceiling for skill-derived material waste reduction is 10%. These are aggregate caps across skill and related passive modifiers, not additive bonuses per sub-skill.
+- Skill cannot override missing tools, missing materials, unavailable staff, unsafe conditions, invalid knowledge, route access, infection deadlines or player input.
+- Training and teaching require a capable instructor, time, a valid learning method and the learner's availability. Reading a manual may grant procedural knowledge without automatically granting high practical proficiency.
+- Repeating a zero-risk action cannot generate progress. Progress requires meaningful participation, a non-trivial outcome and a per-activity learning cooldown; exact gain and cooldown are prototype-tuned.
 
 ### 5.3 Skill effects
 
