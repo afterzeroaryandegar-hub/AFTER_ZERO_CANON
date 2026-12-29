@@ -87,7 +87,8 @@ Every persistent system must publish a persistence contract.
 | World identity | world ID, seed, generator/content compatibility | mutable district stock |
 | World/buildings | stable building IDs, changed interactables, destruction state | player inventory |
 | Player | transform, identity/customization and player-owned state | community stock |
-| Survival/health | needs, health, injuries, infection/treatment state when implemented | UI meter values |
+| Survival/health | needs, health, injury, general-illness and infection case state when implemented | UI meter values; treatment-job scheduling state || Treatment Coordinator | treatment job identity, schedule/progress, required facility or staff reservations, completion status and idempotency reference | underlying health, injury, illness or infection case truth |
+
 | Inventory | item stacks, quantity, condition, custody | recipe definitions |
 | Zombie AI | active encounter state and bounded memory where needed | audio playback voices |
 | Survivor | stable identity, attributes, skills, needs, relationships/memory as scoped | faction-wide duplicate copies |
