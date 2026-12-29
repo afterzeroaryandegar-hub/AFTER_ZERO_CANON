@@ -592,7 +592,7 @@ Launch with three authored starts in the same compact town. They change initial 
 | Scenario ID | Working title | Start conditions | Main distinction |
 |---|---|---|---|
 | SCN-01 | First Quiet Morning | North Homes ordinary home; day 12 of early autumn; approximately 17°C, dry, partly cloudy morning; around four months after collapse | Default balanced introduction; limited supplies, no prepared base |
-| SCN-02 | Cold Shelter | North Homes alternate home; day 48 of winter; approximately 2°C; several additional months after collapse | Cold-weather clothing and shelter planning matter immediately; food and safe water remain limited |
+| SCN-02 | Cold Shelter | North Homes alternate home; day 48 of winter; approximately 2°C; several additional months after collapse | Cold-weather clothing and shelter planning matter immediately; food and safe water remain limited. One usable warm layer is available in the starting home so cold is a meaningful choice, not unavoidable opening damage |
 | SCN-03 | Above the Market | Small apartment above a Market Ward shop; day 35 of spring; approximately 22°C; several months after collapse | Denser routes and more nearby commercial salvage, but less secure shelter and greater sound exposure |
 
 **Shared scenario rules**
