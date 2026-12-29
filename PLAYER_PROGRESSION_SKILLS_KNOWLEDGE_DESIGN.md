@@ -268,6 +268,8 @@ Knowledge sources may include:
 - mission or world discoveries;
 - community records.
 
+Use the Proposed stable ID form `knowledge.<domain>.<topic>` for reusable knowledge definitions; a character's acquisition is a separate character-scoped record referencing that definition. Do not use a character display name or localized topic label as the persistent key.
+
 A knowledge record should declare:
 - stable knowledge ID and version;
 - topic/domain;
