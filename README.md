@@ -57,7 +57,7 @@
 ### جهان و شبیه‌سازی
 - [World & District Bible](WORLD_DISTRICT_BIBLE.md)
 - [Building, Interior Access & Partial Destruction](BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md)
-- [Building & Landmark Content Catalog / Level Briefs](BUILDING_LANDMARK_CONTENT_CATALOG_AND_LEVEL_BRIEFS.md)
+- [Building, Interior & Landmark Catalog / Level Design Briefs](BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md)
 - [World Simulation & Regional Activity](WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md)
 - [World Environment, Weather & Seasonal System](WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md)
 
@@ -72,7 +72,8 @@
 - [Vehicle, Driving & Transportation](VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md)
 
 ### محتوای نسخه‌دار
-- [Versioned Item & Resource Content Catalog](VERSIONED_ITEM_RESOURCE_CONTENT_CATALOG.md)
+- [Item, Resource & Content Catalog](ITEM_RESOURCE_CONTENT_CATALOG.md)
+- [Item, Resource & Content Catalog Framework](ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md)
 
 ### ارائه، تجربه و تولید
 - [UX, UI, Accessibility & Localization](UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md)
