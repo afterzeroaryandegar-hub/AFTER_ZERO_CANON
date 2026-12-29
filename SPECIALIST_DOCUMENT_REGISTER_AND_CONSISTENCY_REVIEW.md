@@ -162,7 +162,7 @@ This is a document-level review of authority boundaries and major system interfa
 ### 4.11 Persistence and content compatibility
 - TECHNICAL_ARCHITECTURE.md remains the approved MVP/P0 save authority.
 - SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md is the existing Proposed full-product cross-system persistence design.
-- No additional persistence specification is needed at present; the duplicate created during this continuation was removed.
+- No additional persistence specification is needed at present; the existing design and ownership matrix cover the document-level persistence contract.
 - Every persistent field must have one authoritative owner; snapshots must occur at consistent transaction boundaries.
 - Unknown schema/content versions fail safely; migrations are explicit, version-specific and tested.
 - No schema or migration is authorized by a Proposed document.
