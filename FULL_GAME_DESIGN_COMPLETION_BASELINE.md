@@ -352,7 +352,7 @@ The following is a scope-control recommendation for the first complete commercia
 | Side stories | Select roughly 8–12 of the existing 16 side-quest concepts; do not require completion of all |
 | Dynamic events | Start with 6–8 event families with strict concurrency/cooldown limits |
 | Farming | A small garden/allotment loop with a short crop list; livestock is optional and limited |
-| Endings | Four outcome families already defined; results derive from world state, not a morality score |
+| Endings | Six proposed ending families in the narrative outline; use a compact subset for the default release if production requires, with outcomes derived from world state rather than a morality score |
 
 ### 12.1 Content selection rules
 
