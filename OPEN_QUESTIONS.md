@@ -43,9 +43,11 @@ These items cannot be truthfully closed by writing more design text:
 1. Prototype-dependent balance: measure survival pacing, combat readability, zombie perception/search, economy rates and community workload in repeatable scenarios.
 2. Target-machine performance: benchmark real Windows builds on the representative low-end machine; record resolution, graphics settings, scene composition, build and results. The 40 FPS minimum / 50 FPS preferred target remains unverified until measured.
 3. Persistence: execute save/load, interruption, recovery, compatibility and succession tests against real builds.
-4. UX/accessibility: conduct usability checks for mouse/keyboard, controller, text scaling, subtitles, RTL and language switching.
-5. Content integrity: validate IDs, references, item definitions, quest dependencies, event contracts and localization keys before content freeze.
+4. UX/accessibility: conduct usability checks for mouse/keyboard, controller, text scaling, subtitles, RTL and language switching; visual layout and Persian font fallback remain prototype-dependent.
+5. Content integrity: complete a line-by-line audit of stable IDs, item definitions, quest dependencies, event contracts, character knowledge provenance, localization keys and persistence ownership before content freeze. The current branch has completed a first targeted consistency pass, not this full audit.
 6. Release readiness: Demo, Early Access, 1.0 timing, store details and pricing require a real build, QA evidence, production capacity and later business decisions.
+7. Content authoring: final dialogue, complete item quantities/weights/condition metadata, recipe quantities/times, crop yields/growth values, vehicle capacities/range, building layouts and exact event payloads are production data tasks. The current design baseline bounds their scope and ownership but does not pretend these data tables are already authored.
+8. Balance-only parameters: exposure coefficients, treatment queue timings under load, weapon damage/attack windows, zombie perception curves, economic scarcity bands and regional simulation cadence require repeatable prototypes; retain proposed defaults and record measured changes.
 
 ## 5. Governance
 
