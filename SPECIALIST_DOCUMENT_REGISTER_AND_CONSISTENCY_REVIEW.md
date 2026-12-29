@@ -40,7 +40,7 @@ Rules:
 
 ## 2. Current specialist document register
 
-The current root inventory contains 34 files. The following 24 are specialist design documents:
+The current root inventory contains 34 files. The following 25 are specialist design documents:
 
 | # | Document | Primary coverage | Status / boundary |
 |---:|---|---|---|
@@ -68,6 +68,7 @@ The current root inventory contains 34 files. The following 24 are specialist de
 | 22 | `ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md` | Visual identity, environment/character art, animation, VFX and asset pipeline | Proposed; MVP/P0 placeholders remain bounded |
 | 23 | `QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md` | Test levels, MVP traceability, performance, release quality gates | Proposed process; actual test evidence remains separate |
 | 24 | `PRODUCTION_RELEASE_AND_LAUNCH_PLAN.md` | Demo, Early Access, 1.0, offline packaging, monetization and mod scope | Proposed; no release authorization |
+| 25 | `SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md` | Save ownership, transactions, recovery, content versions and compatibility | Proposed; MVP architecture unchanged |
 
 ## 3. Core and operational document register
 
@@ -173,7 +174,18 @@ This review checks the main boundaries represented in the current documents. It 
 
 **Risk to watch:** visual animation showing a hit or destruction that gameplay did not validate.
 
-### 4.9 QA and release governance
+### 4.10 Persistence and content compatibility
+
+**Consistency rule:**
+- TECHNICAL_ARCHITECTURE.md remains the approved MVP save baseline.
+- Full-game persistence proposals cannot add schema fields or migrations to MVP by implication.
+- Every persistent field has one authoritative owner; snapshots occur at consistent transaction boundaries.
+- Unknown versions fail safely; migration is explicit, version-specific and non-destructive.
+- Preferences and gameplay saves remain separate.
+
+**Risk to watch:** a system document inventing its own save clock, duplicate stock field or restore side effect.
+
+### 4.11 QA and release governance
 
 **Consistency rule:**
 - QA evidence is separate from design readiness.
@@ -243,7 +255,7 @@ The next deliverables should focus on:
 1. a versioned item/resource/content catalog with stable IDs and ownership;
 2. a building/interior/landmark catalog and level-design briefs;
 3. a compact player progression/skills specification if the full-game design confirms it adds value beyond the existing character and crafting documents;
-4. a save/content schema and compatibility policy that reconciles all proposed system state with the approved MVP save architecture;
+4. detailed save/content schemas and compatibility policy that reconcile proposed system state with the approved MVP save architecture (a cross-system persistence design baseline now exists);
 5. executable test traceability and real target-machine benchmark evidence;
 6. milestone-specific Demo/EA/1.0 scope baselines after playable builds exist.
 
