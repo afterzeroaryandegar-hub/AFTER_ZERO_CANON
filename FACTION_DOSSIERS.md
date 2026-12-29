@@ -429,6 +429,27 @@ These rules keep the default scenario legible. They do not prevent alternate sce
 - گروه فقط اطلاعاتی را می‌داند که از سند، مشاهده ثبت‌شده، گزارش عضو یا تبادل رسمی وارد مخزن نهادی شده باشد. دانش شخصی عضو به‌صورت خودکار دانش گروه نیست؛ انتقال/گزارش باید ثبت شود.
 - ادعا یا شایعه، حقیقت جهان را تغییر نمی‌دهد. وضعیت CANON/FALSE/PARTIAL/UNKNOWN فقط از Truth Ledger خوانده می‌شود و هرگز توسط Faction/Dialogue بازنویسی نمی‌شود.
 
+### 12.3 بذر دانش نهادی آغازین — Proposed
+
+این ماتریس فقط دانش ثبت‌شده در مخزن نهادی را تعیین می‌کند؛ دانش خصوصی اعضا، حقیقت جهان و موجودی واقعی سه رکورد جدا هستند.
+
+| Faction ID | Knowledge definition | Initial confidence | Source / scope | Sharing boundary |
+|---|---|---|---|---|
+| FAC_COMM_001 — Common Ground | `knowledge.community.public_needs` | High | صورت‌جلسه/ثبت نیازهای عمومی؛ فقط اعضا و افراد دارای مسیر دسترسی معتبر | خلاصه عمومی قابل‌اشتراک؛ جزئیات خصوصی افراد پنهان می‌ماند |
+| FAC_COMM_001 — Common Ground | `knowledge.community.active_agreements` | High | دفتر توافق‌ها و تعهدهای ثبت‌شده | فقط طرف‌های توافق و مسئولان مجاز؛ وضعیت از رکورد Agreement خوانده می‌شود |
+| FAC_MED_003 — Lifeline | `knowledge.medical.basic_triage` | High | رویه‌های آموزشی/بالینی ثبت‌شده | آموزش فقط توسط فرد واجد صلاحیت؛ هیچ رکوردی درمان عفونت ویژه را تضمین نمی‌کند |
+| FAC_MED_003 — Lifeline | `knowledge.infection.bite_case_correlation` | Medium | گزارش موارد مشاهده‌شده با منبع و تاریخ | هم‌بستگی موارد، نه منشأ یا درمان؛ confidence هرگز خودکار High نمی‌شود |
+| FAC_WORK_004 — The Works | `knowledge.utility.local_pump_maintenance` | High | سوابق نگهداری پمپ و تجربه اعضای واجد صلاحیت | فقط همان سایت/پیکربندی؛ تغییر ساختاری نیازمند بازرسی تازه است |
+| FAC_WORK_004 — The Works | `knowledge.utility.generator_isolation` | High | دستورالعمل ایمنی و سوابق کار | فقط افراد آموزش‌دیده؛ تغییر سیم‌کشی/ژنراتور رکورد را stale می‌کند |
+| FAC_LOG_002 — Relay Network | `knowledge.route.old_bridge_last_seen` | High at observation time | گزارش کوریر با زمان/مسیر/منبع مشخص | گزارش با تاریخ و confidence منتقل می‌شود؛ نقشه زنده یا passability قطعی نیست |
+| FAC_LOG_002 — Relay Network | `knowledge.route.alternate_crossing_last_seen` | High at observation time | گزارش کوریر با زمان/مسیر/منبع مشخص | پس از 2 روز درون‌بازی stale مگر دوباره بررسی شود |
+
+**محدودیت‌های seed**
+- این چهار مخزن نهادی در سه سناریوی آغازین فعال‌اند؛ FAC_SEC_005 (Watchline) و FAC_FIELD_006 (Greenbelt) در baseline پیش‌فرض دانش نهادی تضمین‌شده ندارند و فقط در صورت حضور واقعی/محتوای سناریو seed می‌شوند.
+- هر رکورد نهادی با `know.org.<faction_id>.<domain>.<sequence>` ساخته می‌شود و باید `knowledge_definition_id`, source ID, زمان ثبت، confidence، last verified و access/share policy داشته باشد.
+- دانش کوریر فقط پس از گزارش/ثبت به Relay Network منتقل می‌شود؛ مشاهده شخصی Nia یا هر کوریر به‌تنهایی دانش سازمانی نیست.
+- هیچ گروهی در آغاز پاسخ منشأ عفونت، علت فروپاشی، مکان داروی ویژه یا حقیقت پنهان Truth Ledger را نمی‌داند مگر سند معتبر و مسیر دسترسی صریح وجود داشته باشد.
+- تغییر موجودی، ظرفیت درمان، وضعیت پل یا شرایط پمپ از سیستم مالک خوانده می‌شود؛ دانش نهادی snapshot/باور است و جایگزین وضعیت زنده جهان نیست.
 ## 13. الگوی پرونده شخصیت رهبر
 
 رهبر هر گروه باید شخصیت مستقل باشد، نه صرفاً نماینده ایدئولوژی گروه:
