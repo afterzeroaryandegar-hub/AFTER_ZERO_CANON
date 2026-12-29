@@ -315,7 +315,6 @@ MVP implementation must use the smallest set of actual items needed to satisfy `
 | `item.food.preserved` | Preserved food | Spoilage and preparation only if meaningful and implemented |
 | `item.food.fresh.ingredient` | Ingredient for later processing | Not directly consumable unless an explicit use profile exists |
 | `item.water.untreated` | Water with unresolved or unsafe status | Never silently treated as safe |
-| `item.water.treated` | Processed water | Safety profile must be authoritative |
 | `item.medical.dressing` | Wound dressing | Injury system owns treatment effect |
 | `item.medical.general` | General medicine | Never cures Zombie Infection |
 | `item.medical.special.infection` | Special infection treatment | Only the approved special medicine rules may consume it; each world Seed must place at least one reachable guaranteed source among eligible medical/emergency caches |
@@ -684,7 +683,6 @@ The following is the first coherent authoring baseline for the selected full-gam
 | `item.material.lubricant` | 0.25 L / 0.23 kg | 8 units | sealed; condition not tracked |
 | `item.tool.hand.tool.set` | 1 set / 3.00 kg | 1 | reusable condition 0–100 |
 | `item.tool.cooking.vessel` | 1 vessel / 1.20 kg | 1 | reusable condition 0–100; valid for food/water preparation |
-| `item.tool.reusable.container` | 1 container / 1.50 kg | 1 | reusable condition 0–100; valid as rain collector component; contents tracked separately |
 | `item.tool.cutting` | 1 tool / 0.90 kg | 1 | reusable condition 0–100 |
 | `item.tool.fastening` | 1 tool / 0.60 kg | 1 | reusable condition 0–100 |
 | `item.gear.weather.layer` | 1 garment / 0.70 kg | 1 | condition 0–100; exposure profile explicit |
@@ -725,7 +723,7 @@ The following is the first coherent authoring baseline for the selected full-gam
 - Liquids use liters for recipe quantities; inventory weight uses the listed mass conversion. Do not count both liters and kilograms as two separate carried quantities.
 - Stack limits are per homogeneous batch. Different freshness, contamination or condition states split stacks.
 - The generic agriculture/animal fallback IDs are category references, not recipe inputs where a crop- or product-specific ID exists.
-- Recipe references are normalized as follows: simple meal uses `item.food.fresh.ingredient` + `item.food.staple.basic` and produces `item.food.prepared.meal`; boiling uses `item.water.untreated` and produces the single canonical safe-drinking-water ID `item.water.safe.drink`; rain collector construction uses `item.material.fabric.sheet` plus one installed `item.material.container.rigid` structural component. Do not create a second `item.water.treated` output ID. Reusable cooking vessel is a required tool profile, not a consumed input. The rigid container is consumed into the structure and may be recovered only through explicit dismantling.
+- Recipe references are normalized as follows: simple meal uses `item.food.fresh.ingredient` + `item.food.staple.basic` and produces `item.food.prepared.meal`; boiling uses `item.water.untreated` and produces the single canonical safe-drinking-water ID `item.water.safe.drink`; rain collector construction uses `item.material.fabric.sheet` plus one installed `item.material.container.rigid` structural component. Do not create a separate treated-water output ID. Reusable cooking vessel is a required tool profile, not a consumed input. The rigid container is consumed into the structure and may be recovered only through explicit dismantling.
 
 ## 17. MVP 0.1 boundary
 
