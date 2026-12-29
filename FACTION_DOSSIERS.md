@@ -74,6 +74,17 @@ Watchline و Greenbelt در سناریوی پیش‌فرض به‌عنوان گ�
 
 **اصل اتصال روایی:** Mara Voss با Lifeline، Elias Ward با The Works، Nia Cole با Relay Network، و Tomas Bell و June Mercer با Common Ground پیوند اولیه دارند. این پیوندها نقش اجتماعی‌اند، نه تضمین وفاداری یا مصونیت از مرگ.
 
+### 3.2 Default-scenario governance and membership rules — Proposed
+
+- **Common Ground:** small council/representative meeting; routine work is delegated to named role-holders. Admission, emergency relocation and use of critical shared reserves require broader agreement.
+- **Lifeline:** a clinical lead owns treatment decisions. Scarce care is prioritized by medical urgency, realistic benefit and available capacity—not faction status, wealth or personal popularity. Community representatives may review resource policy but cannot overrule clinical safety.
+- **The Works:** a workshop foreperson assigns jobs. Priority order is immediate safety, essential water/power/medical infrastructure, then agreed community work and private requests. Hazardous work can be refused when minimum safety conditions are absent.
+- **Relay Network:** route coordinators operate independent local nodes. No single central commander owns the whole network; route information is time-stamped and may be incomplete.
+- **Membership:** each survivor has at most one formal primary community at a time, or is unaffiliated. Visiting, trading, working under contract or maintaining relationships with another group does not create dual membership. The player may remain independent, join, or leave; membership never grants automatic command over other communities.
+- **Default-scenario scale:** retain approximately 25–40 persistent survivors across the whole town, including unaffiliated residents and network contacts. This is a population budget, not a promise that every person is continuously simulated at full fidelity.
+
+These rules keep the default scenario legible. They do not prevent alternate scenarios from using other dossiers or different local governance, provided the same ownership, fairness and persistence principles are respected.
+
 ---
 
 ## 4. پرونده گروه FAC_COMM_001 — Common Ground
