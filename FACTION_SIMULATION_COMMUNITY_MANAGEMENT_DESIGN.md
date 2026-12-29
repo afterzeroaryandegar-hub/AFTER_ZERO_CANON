@@ -231,7 +231,7 @@ Production requires:
 - a valid production task;
 - exposure to interruption, damage, or failure where appropriate.
 
-Do not simulate every work motion. Resolve production in meaningful batches or scheduled work periods. Output is bounded by capacity and inputs. Consumption should be based on actual population present, activity, and the approved needs model. Avoid precise per-person simulation at distant scales if it provides no gameplay value.
+Do not simulate every work motion. Resolve production in meaningful batches or scheduled work periods. Output is bounded by capacity and inputs. Consumption should be based on actual population present, activity, and the needs model. GDD 1.1 proposes an abstract starting baseline of 1 food unit and 1 clean-water unit per adult per in-game day; this remains Proposed and is a settlement-level planning unit, not a calorie/volume simulation. Avoid precise per-person simulation at distant scales if it provides no gameplay value.
 
 ### 5.5 Reserves and rationing
 
