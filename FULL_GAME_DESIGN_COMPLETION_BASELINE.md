@@ -388,6 +388,8 @@ To prevent the default scenario from becoming a checklist of every proposed cont
 
 MQ-02's routine tutorial beats are folded into MQ-01; MQ-10 and MQ-13 remain optional/alternate content; MQ-16 is the non-mandatory continuation path, not a required campaign mission. Quest cards retain their existing branching and failure handling.
 
+**Activation rule for the shortlist:** “Selected” means authored and eligible for the default scenario, not a mandatory linear checklist. MQ-01 is the only required opening card. The other main-quest cards are offered through discovered information, local conditions, player commitments or world-state opportunities; the player may refuse, miss or abandon them without a global campaign soft-lock. MQ-14 is offered only when enough relevant local conditions exist. MQ-15 is conditional on death, handover or a genuine continuity transition. The quest catalog's hard/soft prerequisite and absent-actor rules remain authoritative.
+
 **Side stories — 8 initial candidates**
 - SQ-001 — A Place to Sleep
 - SQ-002 — The Missing Load
@@ -398,7 +400,7 @@ MQ-02's routine tutorial beats are folded into MQ-01; MQ-10 and MQ-13 remain opt
 - SQ-011 — The Workbench Ledger
 - SQ-013 — The Last Safe Crossing
 
-The other side-quest cards remain optional content for alternate scenarios or later production selection.
+The other side-quest cards remain optional content for alternate scenarios or later production selection. The eight candidates are an eligible content pool, not eight guaranteed simultaneous questlines; scenario state, location availability, character survival and pacing determine which can appear.
 
 **Dynamic events — 8 initial event families**
 - DE-001 — Local Shelter Distress
@@ -410,7 +412,7 @@ The other side-quest cards remain optional content for alternate scenarios or la
 - DE-011 — Internal Disagreement
 - DE-016 — Consequence Comes Due
 
-The remaining event families are available as optional content patterns, not simultaneous mandatory systems. Event concurrency and cooldowns must prevent the town from feeling like a constant alert feed.
+The remaining event families are available as optional content patterns, not simultaneous mandatory systems. The eight selected families are trigger-eligible patterns, not guaranteed events; they must arise from valid local causes and event concurrency/cooldowns must prevent the town from feeling like a constant alert feed.
 
 ### 12.2 Content selection rules
 
