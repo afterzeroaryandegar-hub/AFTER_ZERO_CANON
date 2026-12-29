@@ -523,6 +523,7 @@ Distant simulation may update seasonal context, regional weather summaries, and 
 ### 16.1 Persistent state
 The exact schema is an engineering decision, but the environment authority may need to persist:
 - World-time reference and calendar basis.
+- Calendar projection from the authoritative SimulationClock: `world_year_index`, `world_day_of_year` (1–360) and `days_since_collapse`. These are derived/validated together; Environment must not maintain an independent clock.
 - Current season/phase identifier.
 - Regional weather state.
 - Active transition and its start/target/time basis.
