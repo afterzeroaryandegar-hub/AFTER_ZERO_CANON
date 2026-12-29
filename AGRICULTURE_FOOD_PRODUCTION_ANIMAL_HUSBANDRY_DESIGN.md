@@ -234,11 +234,11 @@ A crop definition should include:
 No species or exact value is approved by this template.
 
 **Recommended compact crop roster for the temperate four-season town:**
-- **Potato:** dependable calorie crop; suitable for storage and community-scale plots.
-- **Cabbage:** cool-season crop with useful fresh-food role.
-- **Carrot:** root crop with practical storage value.
-- **Dry bean:** protein source with storable dried output.
-- **Wheat:** optional South Edge field crop for later community production; not a requirement for the player's first safehouse.
+- **Potato:** dependable calorie crop; plant in spring and harvest in late summer/early autumn; suitable for storage and community-scale plots.
+- **Cabbage:** cool-season crop; use spring and late-summer planting windows for fresh harvests across the year.
+- **Carrot:** root crop with practical storage value; use spring or late-summer planting windows.
+- **Dry bean:** protein source with storable dried output; plant after the main spring cold period and harvest in early autumn.
+- **Wheat:** optional South Edge field crop for later community production; not a requirement for the player's first safehouse. It is not part of the default player-facing crop loop.
 
 This is a deliberately short roster. Do not add many near-identical vegetables. Crop-specific planting windows and yields remain tuning data; all crops must be able to fail or produce less when water, weather, labor or plot conditions are inadequate.
 
@@ -786,20 +786,21 @@ Record target hardware, active plots, animal group count, settlements, scheduled
 
 ## 21. Open production tasks
 
-Delegated tasks:
-- define a compact crop roster consistent with the eventual world climate and geography;
-- define food resource categories and processing outputs;
-- prototype one small plot and one community-scale production site;
-- define the minimal animal husbandry scope, if it offers enough value to justify cost;
-- define water supply and quality integration;
-- establish yield, growth, labor and demand balance through simulation;
-- design wild gathering/hunting resource depletion and recovery;
-- connect food production to settlement labor and economy;
-- define storage and spoilage policy in one authoritative system;
-- create UI prototypes and task-based usability tests;
-- establish persistence schemas and deterministic distant progression.
+The default-scenario content recommendations are now bounded:
+- Four player/community crops: potato, cabbage, carrot and dry bean, with qualitative planting windows in section 6.4.
+- Wheat is optional community-scale South Edge content.
+- Chickens and goats are optional later/community content; no breeding genetics or large livestock economy.
+- Crop growth uses the existing bounded stage model; exact yields, growth durations and labor requirements remain prototype tuning.
+- Storage/spoilage remains owned by the item/economy system; agriculture does not create a second decay clock.
 
-Product Owner review is required only if a proposal changes approved survival pressure, makes farming mandatory, materially changes the intended realism/complexity, or expands MVP scope.
+Remaining validation work:
+- Prototype one small plot and one community-scale production site.
+- Integrate water supply/quality, labor and settlement demand.
+- Tune yield, growth, labor, crop failure and food preservation through repeatable seasonal scenarios.
+- Validate the UI, persistence and deterministic distant progression.
+- Wild hunting/fishing and a broad wild-animal ecosystem are excluded from the default first-release content envelope; do not add them as hidden dependencies.
+
+Product Owner review is required only if a proposal makes farming mandatory, changes approved survival pressure/realism, or expands MVP scope.
 
 ## 22. MVP protection and change control
 
