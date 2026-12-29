@@ -157,6 +157,13 @@ Potential future indicators include:
 
 Each candidate must pass a necessity test: does it change an immediate decision, and can it be communicated more effectively in a contextual panel? If not, keep it out of the persistent HUD.
 
+**Recommended full-product HUD baseline — Proposed:**
+- Persistent: health state, current action/weapon state when relevant, contextual interaction prompt, and only the highest-priority current alert.
+- Contextual/on-demand: Hunger, Thirst, Fatigue, Exposure, infection stage, detailed injury and medical information in the survival/character panel; surface a concise warning only when a threshold changes the immediate decision.
+- No permanent minimap, full-screen status dashboard, or continuously visible meter for every survival variable.
+- Community alerts appear only when they require a timely player decision; routine status remains in the community panel.
+- Map and journal are opened manually. The map displays known information and freshness, not automatic omniscient GPS or hidden-resource markers.
+
 ### 5.4 Alerts and notifications
 
 Alerts are classified by urgency:
@@ -604,20 +611,18 @@ Record test build, machine, resolution, input device, language, settings, reprod
 
 ## 20. Explicitly unresolved design details
 
-These are delegated design/production tasks unless they conflict with approved decisions:
-- exact HUD layout, typography, spacing and icon language;
-- exact Health/Hunger/Thirst visualization and warning thresholds;
-- final interaction prompt placement and animation;
-- detailed inventory list layout and capacity presentation;
-- final controller glyph set and device detection behavior;
-- exact accessibility setting list and supported ranges;
-- final font family and exact Persian font fallback after rendering tests;
-- exact subtitle typography/timing and controller glyph artwork;
-- exact audio bus implementation and mix settings after Godot integration.
-- full map, journal, community and faction navigation model;
-- target resolution matrix and final UI scale presets.
+The player-facing information hierarchy and full-product navigation model are defined in sections 4–11. The recommended full HUD is deliberately minimal; detailed survival and community information is on demand.
 
-No item above is a blocker to the current MVP definition unless prototype evidence shows that an approved MVP acceptance criterion cannot be met.
+Remaining work is visual implementation and usability evidence, not unresolved product direction:
+- Tune exact HUD positions, typography, spacing, icon language and warning animation in the camera-scale prototype.
+- Tune list layout, weight/capacity presentation, controller glyph artwork and device switching.
+- Select the final Persian font fallback after shaping, mixed-script and RTL rendering tests.
+- Tune subtitle typography/timing and the exact accessibility control ranges.
+- Set final target-resolution and UI-scale presets after testing on the supported display range.
+- Integrate audio buses and visual feedback with actual gameplay events.
+- Validate map/journal/community navigation with task-based usability sessions.
+
+These are rendering, implementation and QA gates. The proposed initial languages remain English and Persian; accessibility defaults remain remappable controls, text/UI scaling, subtitles, independent audio levels, non-color-only cues and reduced camera motion.
 
 
 
