@@ -658,7 +658,7 @@ The following is the first coherent authoring baseline for the selected full-gam
 |---|---:|---:|---|
 | `item.food.basic.ration` | 1 ration / 0.45 kg | 10 | sealed; 180 days unopened |
 | `item.food.packaged.meal` | 1 meal / 0.45 kg | 10 | sealed; 180 days unopened |
-| `item.food.preserved` | 1 portion / 0.30 kg | 20 | preserved; 90 days after opening/handling |
+| `item.food.preserved` | 1 portion / 0.30 kg | 20 | 90 days sealed; 3 days opened ambient or 7 days in cool storage |
 | `item.food.fresh.ingredient` | 1 unit / 0.25 kg | 20 | freshness batch; 5 days ambient, 10 days cool |
 | `item.food.staple.basic` | 1 unit / 0.50 kg | 20 | dry sealed staple; 180 days |
 | `item.food.prepared.meal` | 1 meal / 0.50 kg | 10 | freshness batch; 1 day ambient, 3 days cool |
