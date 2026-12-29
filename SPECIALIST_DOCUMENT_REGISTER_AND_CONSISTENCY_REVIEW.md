@@ -70,8 +70,8 @@ The current root inventory contains 39 files. The following 28 are specialist de
 | 24 | `PRODUCTION_RELEASE_AND_LAUNCH_PLAN.md` | Demo, Early Access, 1.0, offline packaging, monetization and mod scope | Proposed; no release authorization |
 | 25 | `SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md` | Save ownership, transactions, recovery, content versions and compatibility | Proposed; MVP architecture unchanged |
 | 26 | `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md` | Building identity, interior tiers, access, occlusion, partial destruction, persistence and level-design handoff | Proposed; MVP remains a small authored neighborhood |
-| 28 | `VERSIONED_ITEM_RESOURCE_CONTENT_CATALOG.md` | Stable item/resource IDs, immutable definitions, runtime stock separation, ownership, catalog versioning and validation | Proposed; starter entries are candidates, not approved content |
 | 27 | `ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md` | Stable item/resource IDs, shared schema, taxonomy, distribution and validation | Proposed framework; no final roster or numeric balance approved |
+| 28 | `VERSIONED_ITEM_RESOURCE_CONTENT_CATALOG.md` | Stable item/resource IDs, immutable definitions, runtime stock separation, ownership, catalog versioning and validation | Proposed; starter entries are candidates, not approved content |
 
 ## 3. Core and operational document register
 
@@ -199,7 +199,18 @@ This review checks the main boundaries represented in the current documents. It 
 
 **Risk to watch:** a system document inventing its own save clock, duplicate stock field or restore side effect.
 
-### 4.12 QA and release governance
+### 4.12 Building, interior access and destruction
+
+**Consistency rule:**
+- Building identity and authored layout are content; access, collision, navigation, visibility, audio and destruction remain separate owned concerns.
+- Visual fading/transparency never changes collision, line of sight or gameplay access.
+- Door state, interaction, sound, collision and persistence must resolve to one authoritative state.
+- Partial destruction is bounded and purposeful; no universal collapse simulation is implied.
+- MVP remains limited to the small authored neighborhood and approved entry/exit interactions.
+
+**Risk to watch:** a visual-only wall fade being mistaken for a gameplay opening, or a destructible component invalidating a required route.
+
+### 4.13 QA and release governance
 
 **Consistency rule:**
 - QA evidence is separate from design readiness.
