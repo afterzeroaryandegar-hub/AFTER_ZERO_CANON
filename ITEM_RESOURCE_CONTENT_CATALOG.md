@@ -430,6 +430,29 @@ The canonical `item.food.basic.ration` uses the approved basic-food profile of +
 
 Food batches must pass the owning Economy/Storage batch-quality check before consumption or preparation; Inventory holds the stack and custody reference but does not maintain a second freshness or safety clock. Food-group conversion is explicit: one `fresh_ingredient` recipe unit is 0.25 kg nominal (four eggs at 0.06 kg each count as one unit within a 0.01 kg tolerance; milk uses 0.25 L; bulk crops/meat use 0.25 kg). One `staple` unit is 0.50 kg (including 0.50 kg dry beans). Measured bulk food/liquid stacks support 0.05 kg/L quantity increments; discrete items such as eggs remain whole-count only. Freshness, contamination and safety are separate fields. Cooking can make a valid raw ingredient safe for consumption, but it does not remove arbitrary chemical contamination or make a spoiled/invalid batch safe. At the end of the authored freshness window, quality degrades; beyond the hard-spoilage limit the item is unusable. Do not add an automatic food-poisoning disease in this baseline. No item may stack multiple nourishment effects from one consumption transaction.
 
+### 7.1.1 Food restoration profiles — Proposed
+
+Use the existing Hunger 0–100 model only; do not add calories, protein, vitamins, food-poisoning meters or a separate nutrition simulation.
+
+| Food ID / portion | Hunger restoration | Direct-use condition |
+|---|---:|---|
+| `item.food.basic.ration` — 1 ration | +35 | Approved profile; consume once per ration |
+| `item.food.packaged.meal` — 1 meal | +40 | Sealed/valid batch; consume once |
+| `item.food.preserved` — 1 portion | +25 | Valid sealed/opened batch; consume once |
+| `item.food.prepared.meal` — 1 meal | +35 | Valid prepared batch; consume once |
+| `item.food.fresh.ingredient` — 0.25 kg unit | +10 | Only when the batch is explicitly marked ready-to-eat and safe; otherwise preparation required |
+
+**Ingredient conversion and preparation**
+- One fresh-ingredient unit is 0.25 kg nominal. Four eggs (0.24 kg within the existing 0.01 kg tolerance), 0.25 L milk, or 0.25 kg edible crop/meat count as one unit for recipe conversion.
+- One staple unit is 0.50 kg nominal, including 0.50 kg dry beans. Staple and dry-bean units are recipe inputs, not direct-use food items in the default baseline.
+- Raw meat, raw milk, eggs requiring preparation, and dry beans are not directly consumable. A valid cooking/preparation transaction may make a non-spoiled, valid raw batch safe; it cannot make a spoiled or chemically contaminated batch safe.
+- The existing simple-meal recipe consumes one fresh-ingredient unit, one staple unit and 0.25 L fuel to produce one prepared meal (+35 Hunger). Ingredient substitutions must preserve the same unit conversions; no free output or duplicated nourishment.
+- Bulk produce and animal products may be split only at the 0.25 kg/L conversion quantum; eggs remain whole-count. Remaining fractions stay in the source stack.
+- Freshness and safety are separate. An item may be fresh but unsafe, or safe but spoiled. Only the owning Economy/Storage batch record may authorize consumption/preparation.
+- No food profile restores Health directly, cures illness or changes infection. No food effect grants Thirst unless a future beverage item explicitly declares it; safe water remains the approved +40 Thirst / 1 L profile.
+
+All values other than the approved ration profile are Proposed starting values. Tune only through repeatable survival/economy tests while preserving the simple one-bar Hunger model.
+
 ### 7.2 Water
 
 The canonical `item.water.safe.drink` uses the approved safe-water profile of +40 Thirst per 1 L unit. Untreated or contaminated water must not inherit that profile. The UI must communicate safety only when the character has legitimate knowledge. One successful 1 L consumption transaction applies the profile once and removes exactly 1 L.
