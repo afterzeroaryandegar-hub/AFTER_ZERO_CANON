@@ -85,6 +85,7 @@
 - [Audio, Music & Soundscape Bible](AUDIO_MUSIC_SOUNDscape_BIBLE.md)
 - [Art, Visual Identity & Animation Production Bible](ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md)
 - [Save/Load, Persistence & Content Versioning](SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md)
+- [Cross-System State Ownership & Compatibility Matrix](CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md)
 - [QA, Test Strategy & Performance Validation](QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md)
 - [Production, Demo, Early Access & Release Plan](PRODUCTION_RELEASE_AND_LAUNCH_PLAN.md)
 
