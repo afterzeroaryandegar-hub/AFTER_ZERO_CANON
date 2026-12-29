@@ -232,7 +232,7 @@ Room archetypes are semantic starting points. A final room must be composed and 
 | `landmark.def.elevated.route` | Bridge/overpass/raised route | vertical navigation and chokepoint |
 | `landmark.def.perimeter` | Wall/fence/perimeter structure | communicates controlled or restricted space |
 
-These are reusable landmark roles. The current recommended town baseline includes one main river, an old bridge, a short rail/industrial spur and a local medical facility; exact placement and final building form remain production choices. A hospital tower is not required.
+These are reusable landmark roles. The current recommended town baseline includes one main river, an old bridge, a short rail/industrial spur and a local medical facility; exact placement and final building form remain production choices. A hospital tower is not required. The North Homes school/community site is a single authored civic landmark that reuses the small civic/community interior grammar; it does not add an eleventh reusable building archetype or require a large school campus.
 
 ### 8.2 POI roles
 
