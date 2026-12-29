@@ -413,7 +413,7 @@ NPCهای مهم باید در نبود بازیکن نیز بر اساس اطل
 ### 14.1 شناسه و قرارداد رکورد دانش/باور — Proposed
 
 - `know.<character_id>.<domain>.<sequence>` شناسه یک رکورد دانش شخصی است؛ `belief.<character_id>.<domain>.<sequence>` شناسه یک باور/برداشت شخصی است. این دو هرگز جایگزین شناسه حقیقت در Truth Ledger نمی‌شوند.
-- هر رکورد حداقل این فیلدها را دارد: `record_id`, `owner_character_id`, `subject_id`, `source_type`, `source_id`, `observed_world_time`, `location_id`, `confidence_band` (High/Medium/Low), `last_verified_world_time`, `share_policy`, `stale_after_world_days` (nullable), و `truth_reference_id` (optional).
+- هر رکورد حداقل این فیلدها را دارد: `record_id`, `owner_character_id`, `knowledge_definition_id` (برای رکورد `know` الزامی؛ برای `belief` می‌تواند null باشد), `subject_id`, `source_type`, `source_id`, `observed_world_time`, `location_id`, `confidence_band` (High/Medium/Low), `last_verified_world_time`, `share_policy`, `stale_after_world_days` (nullable), و `truth_reference_id` (optional). `knowledge_definition_id` باید به یک تعریف معتبر `knowledge.<domain>.<topic>` اشاره کند.
 - `source_type` فقط یکی از این مقادیر است: DirectObservation، DirectParticipation، RecordedDocument، NamedWitness، Hearsay یا Inference. Inference و Hearsay به‌طور پیش‌فرض Low/Medium هستند و هرگز خودکار به Truth تبدیل نمی‌شوند.
 - `subject_id` و `source_id` باید به شناسه پایدار شخصیت، مکان، شیء، رخداد، سند یا Truth Ledger اشاره کنند؛ نام نمایشی و متن آزاد به‌تنهایی مرجع داده نیست.
 - دانش شخصی فقط با مشاهده، مشارکت، سند یا انتقال/گفت‌وگوی ثبت‌شده تغییر می‌کند. مرگ/غیبت شخصیت دانش او را به دیگران منتقل نمی‌کند؛ انتقال فیزیکی سند یا اشتراک صریح یک رکورد لازم است.
