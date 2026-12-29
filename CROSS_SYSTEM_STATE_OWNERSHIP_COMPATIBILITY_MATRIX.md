@@ -270,7 +270,10 @@ The current proposed catalogs define these namespaces. This register consolidate
 | Landmarks / POIs | `landmark.def.<archetype>`, `landmark.inst.<world_id>.<stable_placement_key>`; `poi.def.<type>.<archetype>`, `poi.inst.<world_id>.<stable_placement_key>` | Building/landmark catalog and WORLD_DISTRICT_BIBLE.md; instances are deterministic for a given world/content version |
 | Crops / animal groups | `crop.potato`, `crop.cabbage`, `crop.carrot`, `crop.dry_bean`; `animal.group.poultry`, `animal.group.goats` | AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md; physical outputs use shared item IDs |
 | Vehicles | `vehicle.compact_passenger`, `vehicle.light_utility_van`, `vehicle.heavy_service` | VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md; instance IDs are world-scoped and separate from archetype IDs |
-| Knowledge records | `knowledge.<domain>.<topic>` | PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md; source, scope, confidence and transfer policy are required |
+| Knowledge definitions | `knowledge.<domain>.<topic>` | PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md; reusable immutable definition/version, not an acquisition or belief |
+| Personal knowledge acquisition | `know.<character_id>.<domain>.<sequence>` | CHARACTER_BIBLE.md; each record references `knowledge_definition_id`, source/provenance, confidence, freshness and share policy |
+| Personal beliefs | `belief.<character_id>.<domain>.<sequence>` | Character/Social; belief is not objective truth and may reference a `TR-###` without changing it |
+| Institutional knowledge / claims | `know.org.<faction_id>.<domain>.<sequence>`, `claim.org.<faction_id>.<domain>.<sequence>` | FACTION_DOSSIERS.md; knowledge records reference definitions; claims never write Truth Ledger status |
 
 **Cross-reference validation requirements**
 - Validate all literal references against the authoritative catalog before content freeze; a mention in prose is not a definition.
