@@ -261,11 +261,12 @@ The prior sections 5–9 document the state before the delegated design-completi
 
 ### 10.2 Delegated design topics addressed
 
-- Fictional setting: compact town of Greybridge, unnamed country, one river crossing, five broad areas and a limited landmark roster.
+- Fictional setting: compact town of Greybridge (working name), unnamed country, one river, five broad areas and a limited landmark roster.
+- Default scenario: temperate four-season climate; proposed early-autumn opening with mild conditions and no real-world date.
 - World scale: continuous, readable and intentionally bounded; no GTA-scale metropolitan sprawl.
 - Narrative: four broad movements, a fragile local human network, multiple outcome families and player freedom to refuse involvement.
 - History: concise collapse timeline; infection origin and definitive collapse cause remain intentional unknowns.
-- Communities and cast: six reusable community roles and a small functional character roster; not every group/person must appear in every scenario.
+- Communities and cast: six reusable community-role concepts, a proposed five-person core cast with relationship/arc alternatives, and a limited set of substantial groups per scenario.
 - Gameplay: integrated direction for survival, infection, zombie behavior, combat, inventory, crafting, trade, agriculture, vehicles, community, legacy and regional simulation.
 - Presentation: minimal HUD, small primary screen set, early English/Persian localization planning, readable stylized-realistic art and gameplay-led sound.
 - Production: content priorities, balancing classifications, performance constraints and design-completion gates.
