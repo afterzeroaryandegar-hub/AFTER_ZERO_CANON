@@ -250,13 +250,15 @@ Seasons provide long-term context for:
 
 Seasons should change the world gradually and create planning opportunities. They must not become a mandatory calendar checklist.
 
-### 7.2 Seasonal phases
-A proposed implementation may represent a season as a sequence of phases such as onset, established, transition, and end. This is a modeling option, not a decision about the number or names of seasons.
+### 7.2 Seasonal calendar — Proposed production baseline
+- Use four familiar seasons: spring, summer, autumn and winter.
+- Use a 360-day game year with four 90-day seasons. This is an internal game calendar, not a claim about a real-world calendar.
+- Each season may be represented by early, middle and late phases for weather, daylight, agriculture and community planning; avoid extra sub-season complexity unless a tested gameplay need exists.
+- The hemisphere and real-world latitude are intentionally unspecified because the town is fictional.
 
-The exact season count, duration, calendar, hemisphere, and starting phase remain unresolved until the setting and calendar are approved.
-
-### 7.3 No canonized opening season
-The opening season, initial weather, date, and local climate remain unknown. Level design and narrative content must use neutral placeholders or explicitly labeled test scenarios until those facts are approved.
+### 7.3 Default opening conditions — Proposed production baseline
+The default scenario begins on day 12 of early autumn, several months after the initial collapse. Use the recommended 17°C, partly cloudy, light-wind, dry morning conditions from section 2.5. This gives the town a readable seasonal identity without imposing immediate heat/cold pressure.
+Alternative scenarios may start in another season, but must use the same calendar and environmental rules.
 
 ### 7.4 Seasonal transitions
 A seasonal transition should update the environment context and notify dependent systems. It must not:
