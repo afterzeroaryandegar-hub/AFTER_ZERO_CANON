@@ -159,6 +159,22 @@ Do not place a function merely because its district label suggests it. Every ins
 
 The candidate roster is intentionally broad. The final production roster should be selected after city geography, content capacity and representative performance tests are available.
 
+### 6.7 Recommended default-release building roster — Proposed
+
+Select ten reusable building archetypes for the default scenario:
+1. Small detached home — North Homes and selected South Edge lots.
+2. Low-rise apartment — North Homes / Old Centre edge.
+3. Corner shop — Market Ward.
+4. Grocery — Market Ward.
+5. Pharmacy — Market Ward or Old Centre.
+6. Local clinic — Old Centre.
+7. Repair workshop/garage — Riverside Works.
+8. Small warehouse/depot — Riverside Works.
+9. Small security checkpoint/station — one limited access point only, not a military base.
+10. Farm residence/barn — South Edge.
+
+These ten archetypes provide the required residential, commercial, medical, industrial, security and agricultural functions. The hospital wing, lab, large compound, large factory, transport depot and mid-rise apartment remain optional signature content or alternate-scenario assets. Reuse modular interior grammar; reserve unique authored layouts for the clinic, workshop and a small number of story-critical locations.
+
 ## 7. Candidate interior and room archetypes
 
 ### 7.1 Circulation rooms
