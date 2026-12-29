@@ -744,6 +744,43 @@ Selection means eligible content, not guaranteed simultaneous activation. A side
 
 These are content authoring, prototype, performance and QA gates. Escalate only if a proposal changes player freedom, objective historical truth, mandatory faction/leadership participation, generational/succession rules or MVP scope.
 
+### 15.4 Selected dynamic-event payload contracts — Proposed
+
+The selected eight event families use one shared event envelope. The event catalog owns presentation/lifecycle identity only; the originating system remains the single writer for the underlying world state.
+
+**Required event envelope**
+- `event_instance_id`, `event_family_id`, `definition_version`, `scenario_id`, `source_cause_id`, `source_system`.
+- `location_id` or route-segment ID; affected entity IDs; participant IDs with explicit present/away/missing/dead/unknown state.
+- `trigger_fact_id`, source timestamp, evidence/provenance, confidence and current source version.
+- `created_world_time`, optional `due_world_time`, optional `expiry_condition`; never invent a deadline when the source has none.
+- `player_knowledge_state`, delivery channel, urgency, last-presented time, player response and response timestamp.
+- `resolution_state`, owner-system transaction references, applied-effect keys and superseding event ID where applicable.
+
+**Selected-family payload map**
+
+| Family | Trigger fact / required payload | Valid player-facing action | Resolution owner and terminal states |
+|---|---|---|---|
+| DE-001 Local Shelter Distress | Shelter owner reports a new structural/protection risk, or the building system records a newly crossed safety state; include shelter ID, occupants, damaged component, cause and current protection/access facts. | Inspect, supply a valid repair, assist relocation, report/decline. | Building + Character/Population; mitigated, worsened, withdrawn, expired only when the source condition ceases or occupants leave. |
+| DE-002 Route Disruption | Navigation records a route-segment version change to degraded/blocked; include segment ID, obstruction entity/cause, known alternatives, affected destinations and observed/verified status. | Detour, inspect, mark, clear through a valid work order, wait. | Navigation/Infrastructure; bypassed, repaired, cleared, reopened, or unresolved. |
+| DE-004 Local Zombie Pressure | Zombie/World Simulation records a real increase or decrease in a known local threat cluster; include entity/cluster references, source stimuli or movement cause, last-known positions, affected route/shelter and confidence. | Avoid, hide, reduce noise, defend, lure only if already supported, or leave. | Zombie AI + World Simulation; dispersed, contained, avoided, encounter ended, or unresolved. The event may never spawn or teleport zombies. |
+| DE-005 Weather Window | Environment records a forecast/observed transition that materially changes a currently relevant route, exposed task or visibility condition; include weather state/version, affected area, start/end window and confidence. | Travel, shelter, reschedule, change valid equipment, or ignore. | Environment/Weather; window ended, opportunity used, forecast invalidated, or unresolved. No new damage/exposure rule is created by the event. |
+| DE-006 Resource Shortfall | Economy computes a valid coverage band crossing into Scarce/Critical/Unavailable, or a committed reserve becomes insufficient for an actual due demand; include item/resource ID, usable stock, reservations, demand horizon, confidence and valid alternatives. | Deliver, barter, release stock if authorized, ration, substitute if explicitly allowed, or decline. | Economy/Inventory/Service; replenished, rationed, substituted, reserve-authorized, or unresolved. |
+| DE-008 Medical Capacity Pressure | Medical owner records a valid patient request with no available treatment slot, or a queue conflict that would delay an urgent case; include case ID, urgency, provider/station availability, consent, wait estimate and alternatives. | Supply a required item, arrange transfer, defer non-urgent care, or respect refusal. | Medical/Health; capacity restored, alternative care accepted, patient declines, case invalidated, or unresolved. No diagnosis or death is invented. |
+| DE-011 Internal Disagreement | Community decision owner records two incompatible claims/positions over one concrete decision, resource or access right; include conflict ID, parties, attributed claims/evidence, authority scope, decision deadline only if real, and available mediation routes. | Hear parties, verify evidence, propose compromise, support/decline participation. | Community/Governance; agreement, authorized decision, deferred, withdrawn, escalated under an existing rule, or unresolved. |
+| DE-016 Consequence Comes Due | A prior promise, shipment, repair, delegation, warning or hazard record reaches its authored due condition; include source decision ID/version, original terms, due condition, current evidence and prior applied-effect keys. | Respond, renegotiate, investigate, accept consequence, or remain absent. | Original owner system; fulfilled, delayed with a newly agreed condition, breached, invalidated, or unresolved. Consequences remain exactly those declared in the source record. |
+
+**Presentation, scheduling and idempotency defaults**
+- The simulation records every valid causal event whether or not the player is nearby. Player-facing presentation requires a credible information channel; no omniscient alert is permitted.
+- One unchanged `source_cause_id + event_family_id` produces one active instance. A material source-version change may append a new event version or superseding instance; it must not create parallel duplicates.
+- A presentation cooldown suppresses repeat prompts for the same unresolved cause for 6 in-game hours. This cooldown never delays simulation, repair, care, threat, resource or deadline processing.
+- The notification surface presents at most one urgent and two ordinary unresolved prompts at once. Excess prompts remain in a FIFO priority queue ordered by urgency, deadline proximity, player relevance and creation time; equal-priority ties use stable event ID order. This is a UI queue limit, not a cap on world events or consequences.
+- Urgency is derived from the source owner's explicit severity/deadline facts. Event family alone never assigns urgency.
+- Expiry occurs only when the source condition becomes false, the source actor/entity becomes unavailable, or an explicitly authored offer/deadline expires. A dismissed prompt does not expire its underlying event.
+- Re-evaluation is idempotent. The event processor records the source version and applied-effect key before acknowledging a committed consequence; save/load must not duplicate inventory, trust, population, route, medical or service changes.
+- If source data is missing or contradictory, the event becomes `unverified` or `unresolved`; it must not be completed using inferred facts.
+
+These payloads close the selected event families at the content-contract level. Exact authored scenario instances, dialogue, locations, actor availability and localization strings are separate data-authoring work and must be validated against each scenario manifest.
+
 ### 15.3 Selected side-quest resource and transaction contract — Proposed
 
 The eight selected side quests use the following default resource rules. These rules deliberately avoid fixed payments where the story's actual need should determine the transaction.
