@@ -251,7 +251,7 @@ Combat must be consequential, readable and avoidable. The core loop is observe â
 
 Use the seven-role proposed first-release roster: improvised club, crowbar, hatchet, kitchen knife, compact handgun, pump shotgun and semi-automatic carbine. Ammunition uses only three broad compatibility families (handgun, shotgun, carbine). Do not add caliber variants, attachments or cosmetic-stat duplicates to the initial roster. Defensive clothing/equipment remains a small utility category.
 
-Every weapon must have a clear role and trade-off across reach, speed, stamina cost, noise, reliability, durability and availability. Avoid dozens of near-identical weapons. Firearms are powerful but scarce and attract threats. Melee is quieter but exposes the player to contact and injury. Do not turn combat into a loot-driven power curve.
+Every weapon must have a clear role and trade-off across reach, speed, action-recovery commitment, Fatigue interaction, noise, reliability, durability and availability. Avoid dozens of near-identical weapons. Firearms are powerful but scarce and attract threats. Melee is quieter but exposes the player to contact and injury. Do not turn combat into a loot-driven power curve.
 
 Damage formulas and weapon statistics remain tunable. The production baseline should use one transparent damage pipeline and avoid stacking unexplained multipliers.
 
