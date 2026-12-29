@@ -58,15 +58,17 @@ A typical encounter follows this readable sequence:
 1. **Awareness:** The player notices environmental cues, movement, silhouettes, sound, or a zombie.
 2. **Assessment:** The player estimates number, distance, approach routes, visibility, noise risk, and available exits.
 3. **Choice:** Engage, remain hidden, distract, reposition, block access, or leave.
-4. **Execution:** Movement, timing, stamina, weapon handling, terrain, and enemy state determine the result.
+4. **Execution:** Movement, timing, current Fatigue, weapon handling, terrain, and enemy state determine the result.
 5. **Consequence:** Noise, injury, ammunition use, weapon condition, time, and changed local threat persist as appropriate.
 6. **Recovery:** The player creates distance or reaches safety, assesses injuries, restores readiness, and decides whether to continue.
 
 The interface must not force these stages into a rigid sequence. A surprise encounter may begin at any point, but the game should provide fair cues and readable reactions whenever practical.
 
 ### 3.2 Combat has a cost
+**Fatigue boundary — Proposed integration rule:** Combat does not introduce a separate persistent or regenerating Stamina meter. The only long-duration exertion/energy state is the approved Fatigue need owned by Survival. Individual attacks, dodges and recovery windows use transient action commitment/cooldown timing, not a second resource pool. Sustained movement and demanding encounters may be affected by the current Fatigue band and relevant injury capability; any additional Fatigue drain must be explicitly authored and validated by Survival, never independently accumulated by Combat. The UI shows the existing Fatigue state only when it materially affects action availability.
 
-Combat can consume health, stamina, time, ammunition, durability, supplies, and positional advantage. It can attract additional zombies or expose the player to other hazards. These costs should be communicated through play and feedback, not hidden arbitrary penalties.
+
+Combat can cost health, time, ammunition, durability, supplies, and positional advantage; demanding actions also interact with the existing Fatigue state. It can attract additional zombies or expose the player to other hazards. These costs should be communicated through play and feedback, not hidden arbitrary penalties.
 
 ### 3.3 No universal best weapon
 
@@ -97,7 +99,7 @@ Proposed high-level states:
 - **Downed:** The player is on the ground and must recover or face a high-risk state.
 - **Dead:** The character is permanently dead according to the approved game rules.
 
-State transitions must define entry conditions, interruption rules, animation ownership, input buffering, stamina costs, and recovery. Death and any generational succession behavior remain governed by the approved legacy design, not redefined here.
+State transitions must define entry conditions, interruption rules, animation ownership, input buffering, action commitment/recovery rules, and Fatigue interaction. Death and any generational succession behavior remain governed by the approved legacy design, not redefined here.
 
 ### 4.1 Input priority
 
@@ -200,7 +202,7 @@ If a zombie reaches close-contact range, the player may face a brief struggle or
 Melee weapons are tuned by:
 - Reach and effective attack arc.
 - Wind-up and recovery duration.
-- Stamina demand.
+- Short-term action effort and recovery demand.
 - Impact and interruption potential.
 - Durability loss per meaningful use.
 - Handling burden and movement penalty.
@@ -289,7 +291,7 @@ The recommended first-release roster is intentionally small. Each entry has one 
 
 **Ammunition scope:** use three broad compatibility families only—handgun cartridges, shotgun shells and carbine cartridges. Do not add caliber-by-caliber variants, attachments, weapon crafting trees or cosmetic weapon-stat variants to the first-release roster unless they create a distinct tested gameplay role.
 
-This is a candidate content selection, not a final balance sheet. Exact damage, reach, stamina, reload, accuracy, durability and noise values remain prototype tuning parameters.
+This is a candidate content selection, not a final balance sheet. Exact damage, reach, action-recovery, reload, accuracy, durability and noise values remain prototype tuning parameters.
 
 ### 8.5 Defensive equipment
 
@@ -332,12 +334,12 @@ Compatibility is one-to-one for the initial roster. No cross-family ammunition c
 
 The roster is bounded to seven roles. The following values define first-playtest starting envelopes only; they are not final damage balance, real-world weapon specifications or permission to expand the roster.
 
-| Weapon role | Reach / effective range | Action cadence target | Stamina / ammunition rule | Durability test target |
+| Weapon role | Reach / effective range | Action cadence target | Action effort / ammunition rule | Durability test target |
 |---|---|---|---|---|
-| Improvised club | 1.3–1.6 m | 0.9–1.3 s committed swing cycle | moderate stamina; no ammunition | 20–35 meaningful hits |
-| Crowbar | 1.2–1.5 m | 1.0–1.4 s | moderate-high stamina; utility and combat share wear | 35–55 hits |
-| Hatchet | 0.9–1.2 m | 0.9–1.3 s | moderate stamina; stronger single-target role | 25–40 hits |
-| Kitchen knife | 0.5–0.8 m | 0.55–0.85 s | low stamina; very high close-contact exposure | 15–25 hits |
+| Improvised club | 1.3–1.6 m | 0.9–1.3 s committed swing cycle | moderate committed effort; no ammunition | 20–35 meaningful hits |
+| Crowbar | 1.2–1.5 m | 1.0–1.4 s | longer recovery commitment; utility and combat share wear | 35–55 hits |
+| Hatchet | 0.9–1.2 m | 0.9–1.3 s | moderate recovery commitment; stronger single-target role | 25–40 hits |
+| Kitchen knife | 0.5–0.8 m | 0.55–0.85 s | shorter recovery commitment; very high close-contact exposure | 15–25 hits |
 | Compact handgun | 8–20 m practical encounter range | semi-automatic; deliberate aim/recovery | handgun family; small carried reserve | condition-based misfire only at severe wear; no random jam |
 | Pump shotgun | 5–15 m practical encounter range | deliberate pump/reload cycle | shotgun shell family; slow reload | condition-based failure only at severe wear |
 | Semi-automatic carbine | 12–30 m practical encounter range | controlled semi-auto | carbine family; scarce reserve | condition-based failure only at severe wear |
@@ -412,7 +414,7 @@ Combat may classify the injury cause, hit region and damage channel, but it must
 
 Injury effects should map to a small set of understandable capabilities:
 - Movement speed or acceleration.
-- Stamina capacity or recovery.
+- Sustained exertion capability, represented only through the existing Fatigue and injury rules.
 - Aim stability or weapon handling.
 - Action duration or interruption resistance.
 - Ability to climb, evade, or carry, where relevant.
@@ -493,7 +495,7 @@ Player actions can create deliberate or incidental sound. Distractions may redir
 
 ### 12.4 Escape
 
-Escape success depends on distance, route geometry, stamina, injury, obstacles, and whether the player breaks perception. The system should avoid invisible rubber-banding or arbitrary pursuit boosts. The player should be able to exploit doors, corners, buildings, and terrain where the world supports it.
+Escape success depends on distance, route geometry, current Fatigue, injury, obstacles, and whether the player breaks perception. The system should avoid invisible rubber-banding or arbitrary pursuit boosts. The player should be able to exploit doors, corners, buildings, and terrain where the world supports it.
 
 ### 12.5 Stealth feedback
 
@@ -569,7 +571,7 @@ Tune combat through repeatable scenarios and telemetry:
 - Time to detect and time to contact.
 - Hit and miss rates by action and weapon.
 - Damage received per encounter.
-- Stamina and ammunition expenditure.
+- Fatigue changes, action recovery and ammunition expenditure.
 - Weapon durability loss.
 - Escape success and failure causes.
 - Injury frequency and recovery burden.
@@ -586,7 +588,7 @@ Potential dimensions:
 - Familiarity with a weapon family.
 - Reduced handling inefficiency.
 - More reliable recovery or reload execution.
-- Better stamina economy for practiced actions.
+- More consistent action recovery for practiced actions, within the Fatigue model.
 - Improved injury management knowledge.
 
 Progression must not make basic controls unusable at low skill. Player skill and equipment quality should both matter. The exact skill list, growth rates, and bonuses remain coordinated with the progression design document and are not approved by this document.
@@ -628,7 +630,7 @@ Combat UI should expose actionable information and avoid turning the screen into
 Potential elements:
 - Current equipped weapon and relevant ammunition.
 - Contextual reload or weapon-condition feedback.
-- Stamina feedback when it materially affects action availability.
+- Fatigue feedback when it materially affects action availability.
 - Injury state and urgent treatment information.
 - Optional lock-on indicator.
 - Target health only during active aim or lock, as approved.
