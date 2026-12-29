@@ -68,8 +68,9 @@ The current root inventory contains 34 files. The following 26 are specialist de
 | 22 | `ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md` | Visual identity, environment/character art, animation, VFX and asset pipeline | Proposed; MVP/P0 placeholders remain bounded |
 | 23 | `QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md` | Test levels, MVP traceability, performance, release quality gates | Proposed process; actual test evidence remains separate |
 | 24 | `PRODUCTION_RELEASE_AND_LAUNCH_PLAN.md` | Demo, Early Access, 1.0, offline packaging, monetization and mod scope | Proposed; no release authorization |
-| 25 | `VERSIONED_ITEM_RESOURCE_CONTENT_CATALOG.md` | Stable item/resource IDs, immutable definitions, runtime stock separation, ownership, catalog versioning and validation | Proposed; starter entries are candidates, not approved content |
 | 25 | `SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md` | Save ownership, transactions, recovery, content versions and compatibility | Proposed; MVP architecture unchanged |
+| 26 | `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md` | Building identity, interior tiers, access, occlusion, partial destruction, persistence and level-design handoff | Proposed; MVP remains a small authored neighborhood |
+| 27 | `VERSIONED_ITEM_RESOURCE_CONTENT_CATALOG.md` | Stable item/resource IDs, immutable definitions, runtime stock separation, ownership, catalog versioning and validation | Proposed; starter entries are candidates, not approved content |
 | 26 | `ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md` | Stable item/resource IDs, shared schema, taxonomy, distribution and validation | Proposed framework; no final roster or numeric balance approved |
 
 ## 3. Core and operational document register
@@ -245,7 +246,7 @@ The following remain open or unknown in the current reference set; this register
 
 ## 6. Coverage assessment and remaining document work
 
-The current set covers the major specialist output categories explicitly called for by GDD section 19, and now includes a dedicated versioned item/resource catalog:
+The current set covers the major specialist output categories explicitly called for by GDD section 19, including dedicated building/interior, persistence, and versioned item/resource design contracts:
 - narrative and content;
 - timeline and world knowledge;
 - city, districts and faction/character design;
