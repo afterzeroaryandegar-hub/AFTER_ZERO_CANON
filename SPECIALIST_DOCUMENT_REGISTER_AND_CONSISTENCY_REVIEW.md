@@ -224,7 +224,7 @@ Remaining work is primarily:
 4. reconcile detailed system schemas with the approved technical architecture before implementation;
 5. build executable requirement-to-test traceability and gather target-machine evidence;
 6. define Demo/EA/1.0 milestone content only after playable builds and production capacity are known;
-7. perform a deeper numeric/ID/event/persistence cross-document audit before production data is locked.
+7. complete the deeper numeric/event/persistence audit and add automated content-ID validation before production data is locked; the first-pass static item/building ID checks are recorded in section 8.
 
 No new Product Owner question is raised by this register. Existing unresolved items remain in OPEN_QUESTIONS.md.
 
@@ -238,11 +238,25 @@ No new Product Owner question is raised by this register. Existing unresolved it
 - Record exact commit and content hash for significant accepted revisions.
 - Maintain one primary specification per system; use catalogs/briefs as bounded companion deliverables, not duplicate authorities.
 
-## 8. Review limitations
+## 8. Review limitations and evidence
 
-This revision includes a full root inventory check (44 files: 33 specialist documents and 11 core/operational documents), targeted reads of the GDD and all high-risk cross-document authorities, and focused consistency corrections for city identity/scale, narrative stages/endings/scenarios, faction count, seasonal proposals and guaranteed special-medicine access. It is not yet a paragraph-by-paragraph audit of every line in all 33 specialist documents, a source-code audit or a runtime test.
+This revision includes a fresh root inventory check (44 files: 33 specialist documents and 11 core/operational documents), a focused consistency scan across all 33 specialist documents, and targeted reads of the GDD and high-risk cross-document authorities. Corrections were applied where older documents contradicted GDD 1.1.
 
-Remaining specialist review must verify exact numeric rules, stable IDs, content references, persistent fields, transaction contracts and event ownership. Proposed designs must remain distinct from approved Canon and implementation evidence.
+**Cross-document invariants reconciled in this pass:**
+- Fictional, compact city identity; no real-world city/country or elaborate geography required.
+- Four GDD narrative stages mapped to the outline's five sub-movements; four ending families separated from succession/open-world continuation states.
+- Three Proposed starting scenarios on the same map and starting home.
+- Three-to-four major groups in the compact city; six faction dossiers retained only as optional role templates.
+- Four-season / 360-day / 90-day seasonal model consistently marked Proposed; opening season and exact climate remain unspecified.
+- Guaranteed special-infection-medicine access path with deterministic primary source and non-duplicating fallback; no mandatory fixed location or easy route.
+- No separate Stamina pool/bar; combat references existing Fatigue/Health rules only.
+- Three broad proposed vehicle families and abstract daily community consumption baseline aligned across their owning documents.
+
+**Static ID checks completed:** 43 unique item IDs follow the lowercase dotted convention; the framework example references an existing catalog entry. The current building catalog contains 27 unique proposed building definitions, and all current building definition references resolve within that catalog. These are static document checks, not a substitute for an automated validator.
+
+This remains a focused cross-document alignment pass, not a paragraph-by-paragraph audit of every line in all 33 specialist documents, a source-code audit or a runtime test. Proposed designs remain distinct from approved Canon and implementation evidence.
+
+Remaining review before production lock must verify all numeric rules, stable IDs, content references, persistent fields, transaction contracts and event ownership in greater depth.
 
 ## 9. Completion statement
 
