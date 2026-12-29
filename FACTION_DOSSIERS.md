@@ -95,6 +95,20 @@ Relay Network's 3–5 route-contact nodes are drawn from these same people and m
 
 These rules keep the default scenario legible. They do not prevent alternate scenarios from using other dossiers or different local governance, provided the same ownership, fairness and persistence principles are respected.
 
+**Default-scenario anchor identities — Proposed:**
+
+| Faction / network | Stable world-scoped anchor | Seed rule |
+|---|---|---|
+| FAC_COMM_001 — Common Ground | `landmark.inst.<world_id>.north_homes_school` | Active small community hub; this is a civic/community-use anchor, not a school-sized settlement or separate district. |
+| FAC_MED_003 — Lifeline | `landmark.inst.<world_id>.local_clinic` | Active small medical site with limited staff, supplies and treatment capacity. |
+| FAC_WORK_004 — The Works | `landmark.inst.<world_id>.riverside_depot_workshop` | Active small workshop/depot; no factory or large industrial workforce. |
+| FAC_LOG_002 — Relay Network | `route.inst.<world_id>.old_bridge` and `route.inst.<world_id>.south_edge_alternate_crossing` | Distributed route contacts only; no central base. Current contact location is resolved from the actual route/node state. |
+| FAC_SEC_005 — Watchline | No default faction anchor | Not seeded as a substantial organization in the default scenarios; a credible independent lookout may exist. |
+| FAC_FIELD_006 — Greenbelt | `landmark.inst.<world_id>.south_edge_allotment` | Not seeded as a substantial organization in the default scenarios; an independent grower or small plot may exist without implying a formal faction. |
+
+The seed builder resolves each `<world_id>` key against the seven Landmark/Route definitions in WORLD_DISTRICT_BIBLE.md. If an anchor instance is unavailable or damaged, the faction must use an authored valid alternate or have its service reduced/unavailable; it must not teleport, respawn or create a free replacement site. Population counts remain unique across the four active roles; Relay contacts are not additional survivors.
+
+
 ---
 
 ## 4. پرونده گروه FAC_COMM_001 — Common Ground
