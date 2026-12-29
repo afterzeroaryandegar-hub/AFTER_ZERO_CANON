@@ -682,6 +682,8 @@ The following is the first coherent authoring baseline for the selected full-gam
 | `item.material.fuel` | 1 L / 0.75 kg | 20 L | single shared vehicle/crafting fuel class; finite stock |
 | `item.material.lubricant` | 0.25 L / 0.23 kg | 8 units | sealed; condition not tracked |
 | `item.tool.hand.tool.set` | 1 set / 3.00 kg | 1 | reusable condition 0–100 |
+| `item.tool.cooking.vessel` | 1 vessel / 1.20 kg | 1 | reusable condition 0–100; valid for food/water preparation |
+| `item.tool.reusable.container` | 1 container / 1.50 kg | 1 | reusable condition 0–100; valid as rain collector component; contents tracked separately |
 | `item.tool.cutting` | 1 tool / 0.90 kg | 1 | reusable condition 0–100 |
 | `item.tool.fastening` | 1 tool / 0.60 kg | 1 | reusable condition 0–100 |
 | `item.gear.weather.layer` | 1 garment / 0.70 kg | 1 | condition 0–100; exposure profile explicit |
