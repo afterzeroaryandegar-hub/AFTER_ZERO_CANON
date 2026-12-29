@@ -444,6 +444,8 @@ Use the existing Hunger 0–100 model only; do not add calories, protein, vitami
 | `item.food.fresh.ingredient` — 0.25 kg unit | +10 | Only when the batch is explicitly marked ready-to-eat and safe; otherwise preparation required |
 | `item.food.crop.potato`, `item.food.crop.cabbage`, `item.food.crop.carrot` — each 0.25 kg edible portion | +10 | Washed/ready-to-eat safety state required; otherwise use a valid preparation recipe |
 
+**Recipe compatibility groups:** `food_group.fresh_ingredient` and `food_group.staple` are catalog-owned input profiles, not physical inventory items or persistent stock IDs. Each physical food item declares which profile it may satisfy and its valid portion conversion. Crafting recipes consume the profile quantity through the actual source item stacks; they never create or consume a virtual food-group item.
+
 **Ingredient conversion and preparation**
 - One fresh-ingredient unit is 0.25 kg nominal. Four eggs (0.24 kg within the existing 0.01 kg tolerance), 0.25 L milk, or 0.25 kg edible crop/meat count as one unit for recipe conversion.
 - One staple unit is 0.50 kg nominal, including 0.50 kg dry beans. Staple and dry-bean units are recipe inputs, not direct-use food items in the default baseline.
