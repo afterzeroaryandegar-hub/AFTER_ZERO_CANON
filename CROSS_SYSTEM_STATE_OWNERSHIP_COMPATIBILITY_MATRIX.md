@@ -243,7 +243,7 @@ One version number must not be overloaded to represent all content and persisten
 
 ### 8.2 Conflicts requiring resolution before implementation
 
-- ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md and ITEM_RESOURCE_CONTENT_CATALOG.md propose different ID formats. Choose one before authoring code or persistent references.
+- ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md and ITEM_RESOURCE_CONTENT_CATALOG.md currently align on lowercase ASCII dotted item IDs. Validate every candidate ID against that grammar and reject duplicates before authoring code or persistent references.
 - Building catalog IDs and the Building/Interior system specification must use one stable identity policy for definitions, instances, rooms, doors and POIs.
 - Character progression and community simulation must distinguish personal skills from collective knowledge and role assignments.
 - Narrative facts, character knowledge, beliefs and rumors must remain separate.
@@ -332,7 +332,7 @@ The existence of a persistence contract for these domains does not authorize the
 ## 12. Open work and handoff
 
 Before implementation of any full-game domain:
-1. resolve the item ID convention;
+1. validate the lowercase dotted item ID grammar across every candidate entry and reference;
 2. align building definition/instance/room/door ID scopes;
 3. review every specialist system's persistent fields against the owner matrix;
 4. define exact transaction IDs and idempotency scope;
