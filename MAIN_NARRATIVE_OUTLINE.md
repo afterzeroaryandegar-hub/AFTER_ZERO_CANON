@@ -477,7 +477,7 @@ Possible conditions: major losses, broken agreements, unstable regional conditio
 
 The player character dies or leaves the central role, but a qualified successor and the surviving community continue. The new protagonist inherits a changed world and a partial legacy, not a guaranteed victory.
 
-Possible conditions: successor eligibility, persistent community capacity and enough continuity to support play. If no qualified successor exists, use the approved alternative path or a community-ending state.
+Possible conditions: successor eligibility, persistent community capacity and enough continuity to support play. If no qualified successor exists, end the current playable character line and present a world/community summary; do not create a random successor or imply that all surviving community members die. See `CHARACTER_BIBLE.md`, section 11.3.
 
 ### END-F — The Unfinished World
 
