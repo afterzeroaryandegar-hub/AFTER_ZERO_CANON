@@ -182,6 +182,7 @@ Future metadata may include:
 - parent_generation_id;
 - migration_history;
 - feature/schema capability flags.
+- full-game `world_clock_snapshot` owned by SimulationClock: authoritative absolute in-game tick/time, `world_year_index`, `world_day_of_year`, season ID and `days_since_collapse`; calendar fields must be validated against the same clock basis and must not advance independently.
 
 These fields are proposals only. Do not add them to MVP schema without a separately reviewed technical change.
 
