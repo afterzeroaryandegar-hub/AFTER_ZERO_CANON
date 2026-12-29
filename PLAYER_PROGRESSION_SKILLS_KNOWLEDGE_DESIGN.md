@@ -268,10 +268,10 @@ Knowledge sources may include:
 - mission or world discoveries;
 - community records.
 
-Use the Proposed stable ID form `knowledge.<domain>.<topic>` for reusable knowledge definitions; a character's acquisition is a separate character-scoped record referencing that definition. Do not use a character display name or localized topic label as the persistent key.
+Use the Proposed stable ID form `knowledge.<domain>.<topic>` for reusable knowledge definitions; a character's acquisition is a separate `know.<character_id>.<domain>.<sequence>` record and an institution's acquisition is a `know.org.<faction_id>.<domain>.<sequence>` record, both referencing that definition. Personal belief records use `belief.<character_id>.<domain>.<sequence>`; institutional claims use `claim.org.<faction_id>.<domain>.<sequence>`. Do not use a character display name or localized topic label as the persistent key.
 
-A knowledge record should declare:
-- stable knowledge ID and version;
+A knowledge definition should declare:
+- stable definition ID and version;
 - topic/domain;
 - acquisition source;
 - character or community scope;
