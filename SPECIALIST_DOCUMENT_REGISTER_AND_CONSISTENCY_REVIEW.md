@@ -175,15 +175,15 @@ This is a document-level review of authority boundaries and major system interfa
 - Offline product scope remains controlling; no cloud/account/network dependency is introduced.
 - Public release, pricing and commercial commitments require Product Owner approval.
 
-## 5. Known open decisions and unknowns
+## 5. Remaining unknowns, content choices and evidence gates
 
 ### Product/world
-- Exact city, country, geography, climate and real-world architectural reference.
-- City scale, district boundaries and final landmark roster.
-- Starting season/date/opening weather.
+- The country and real-world coordinates are intentionally unnamed; the town is fictional. Greybridge is a working name, not a confirmed in-world proper noun.
+- The compact five-area town structure and one-river geography are the Project Director's recommended baseline; exact map dimensions, building count and traversal time are production parameters for blockout/benchmark.
+- Starting season/date/opening weather remain scenario parameters; they are not blockers to the core design.
 - Cause of collapse, origin of infection and exact timeline.
-- Final faction names, leaders, locations and relationships.
-- Final named character roster and narrative canon.
+- Final named faction leaders, scenario-specific locations and relationships remain content proposals; not every candidate group must appear in every scenario.
+- Named character biographies and personal outcomes remain scenario-authored content; the core cast roles and narrative functions are defined in the completion baseline.
 
 ### Systems/content/balance
 - Exact survival, injury, treatment, combat and zombie balance values.
