@@ -72,13 +72,17 @@ These values are product decisions. This document does not change them.
 - Focus loss, minimize, or suspend must pause the game and must not auto-resume.
 - Frame drops must not create runaway world-time advancement.
 
-### 2.5 Canon unknowns that remain unknown
-- The starting season is not established.
-- The exact climate, real-world location, calendar date, and annual weather profile are not established.
-- The duration of seasons and the exact calendar structure are not established unless separately approved.
-- The initial temperature and weather at the opening of the game are not established.
+### 2.5 Recommended default climate and opening conditions — Proposed
 
-No example or tuning scenario in this document may be mistaken for a canon fact about the opening scenario.
+برای یکپارچگی جهان و تکمیل طراحی پایه، پیشنهاد تولیدی پیش‌فرض چنین است:
+- اقلیم: معتدل قاره‌ای با چهار فصل قابل‌تشخیص؛ تابستان گرم، زمستان سرد و بهار/پاییز متغیر.
+- تقویم درون‌بازی: سال 360 روزه، چهار فصل 90 روزه. روز و شب 24 ساعت درون‌بازی باقی می‌ماند.
+- سناریوی آغازین پیش‌فرض: اوایل پاییز، روز دوازدهم فصل.
+- شرایط شروع پیشنهادی: دمای محیط 17°C، آسمان نیمه‌ابری، باد ملایم و بدون بارندگی؛ شروع در روشنایی صبح.
+- این شرایط آغازین نباید بازیکن را در همان دقایق اول وارد خطر سرما یا گرما کند؛ چالش بقا از منابع، امنیت و اکتشاف آغاز می‌شود.
+- سناریوهای دیگر می‌توانند فصل/آب‌وهوای متفاوت داشته باشند، اما باید از همان قواعد اقلیم و دمای مصوب استفاده کنند.
+
+این‌ها پیشنهادهای مدیر پروژه برای سناریوی پیش‌فرض‌اند، نه تغییر آستانه‌های دما یا ادعای مکان واقعی. تاریخ تقویمی واقعی و کشور همچنان نام‌گذاری نمی‌شوند. جزئیات آب‌وهوای محلی و بالانس کشاورزی در تولید و آزمون تنظیم می‌شوند.
 
 ## 3. Design Principles and Non-Goals
 
