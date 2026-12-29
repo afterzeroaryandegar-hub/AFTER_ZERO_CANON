@@ -465,16 +465,16 @@ Each scenario version must author a manifest before quest implementation. Every 
 
 A manifest may not mark an actor as present merely because a quest needs them. If no credible replacement exists, mark the quest unavailable. The runtime must preserve the difference between not encountered, delayed, unavailable, refused, failed and completed.
 
-### 4.3 Ending-family contribution map
+### 4.6 Ending-family and continuity-overlay contribution map
 
-| Ending family | Potential contributing facts (not fixed thresholds) |
+| Outcome family / overlay | Potential contributing facts (not fixed thresholds) |
 |---|---|
 | END-A — A Connected Future | Selected routes/services remain reliable; workable agreements and shared capacity persist. |
 | END-B — Strongholds and Boundaries | A smaller set of places is maintained; local safety and limits are deliberately prioritized. |
 | END-C — An Independent Path | Player sustains mobility or self-reliance without deep institutional commitments. |
 | END-D — A Fractured Inheritance | Important losses or unresolved conflicts remain alongside meaningful preservation. |
-| END-E — A Future Rebuilt by Others | A qualified successor and enough community continuity exist. |
-| END-F — The Unfinished World | Player chooses continuation or non-resolution; major threads remain open. |
+| END-E — A Future Rebuilt by Others (succession overlay) | A qualified successor and enough community continuity exist; overlays the applicable END-A–D world outcome rather than replacing it. |
+| END-F — The Unfinished World (open-continuation state) | Player chooses continuation or non-resolution; major threads remain open. It is not a mandatory terminal ending. |
 
 These families may blend. No ending should require all 16 quests or a fixed number of faction alliances.
 
@@ -515,6 +515,7 @@ The same selected 12-card pool is eligible in all three starts, but the opening 
 | MQ-12 | Only when a real collective decision exceeds one person's capacity | Same; cold-weather resource allocation may provide context | Same; local access/resource coordination may provide context |
 | MQ-14 | Only after sufficient local consequences accumulate | Same threshold principle; winter conditions do not force a crisis | Same threshold principle; market density does not force a crisis |
 | MQ-15 | Only on death, handover or a genuine continuity transition | Same | Same |
+| MQ-16 | Player-choice-only; available from the start as a non-final continuation/recording option | Same | Same |
 
 **Global safeguards**
 - Each scenario begins with the player as an ordinary survivor and no assigned faction, mandatory companion or protected named character.
