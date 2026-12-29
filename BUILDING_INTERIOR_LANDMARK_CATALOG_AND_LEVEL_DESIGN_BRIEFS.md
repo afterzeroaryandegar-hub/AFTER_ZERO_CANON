@@ -64,16 +64,24 @@ Tier determines authoring effort and runtime budget, not player-facing prestige.
 
 ## 4. Proposed stable ID namespaces
 
-- District: `DST_*`
-- Landmark: `LMK_*`
-- Building archetype: `BLD_*`
-- Interior archetype: `INT_*`
-- Room archetype: `ROOM_*`
-- POI: `POI_*`
-- Encounter space: `ENC_*`
-- Level brief: `LDB_*`
+- Building definition: `building.def.<family>.<archetype>`
+- Building instance: `building.inst.<world_id>.<stable_placement_key>`
+- Room archetype: `room.<function>.<variant>`
+- Room instance: a stable local room key qualified by its building instance/definition context
+- Portal: a stable local portal key qualified by its building instance/definition context
+- Landmark definition/instance: `landmark.def.<archetype>` / `landmark.inst.<world_id>.<stable_placement_key>`
+- POI definition/instance: `poi.def.<type>.<archetype>` / `poi.inst.<world_id>.<stable_placement_key>`
+- Level brief: `level_brief.<family>.<purpose>`
 
-IDs must not encode a real-world city, final district location, rarity or localized display name. IDs are immutable after use by persistent content.
+IDs use lowercase ASCII dotted tokens, are language-independent and do not encode a real-world city, final district location, rarity or localized display name. Definition IDs are immutable after use by persistent content. Instance IDs are deterministic within a world and must not depend on runtime node paths or scene-tree order.
+
+### 4.1 Identity scope rules
+
+- Definition IDs identify reusable authored archetypes; instance IDs identify a placed occurrence in one world.
+- Room and portal local keys are stable within a definition version and are resolved through the owning building definition.
+- A room's runtime node name is never its persistent identity.
+- A new layout that changes room/portal meaning receives a new definition version or a new definition ID; it must not silently reuse incompatible local keys.
+- The world ID and deterministic placement key must resolve the same building instance for the same supported world-generation revision.
 
 ## 5. District family reference
 
@@ -96,58 +104,58 @@ Do not place a function merely because its district label suggests it. Every ins
 
 | Candidate ID | Archetype | Interior grammar | Primary design value |
 |---|---|---|---|
-| `BLD_RES_SMALL_HOME` | Small detached home | entry, living area, kitchen, bedrooms, wash/service room | intimate environmental storytelling and basic scavenging |
-| `BLD_RES_ROW_HOME` | Attached/row home | compact entry, vertical circulation where needed, shared wall logic | dense street frontage and varied access |
-| `BLD_RES_APARTMENT_LOW` | Low-rise apartment | shared entry, corridor/stair, repeated units | layered navigation and shared resource spaces |
-| `BLD_RES_APARTMENT_MID` | Mid-rise apartment | lobby, stairs, repeated floor grammar | vertical traversal and distinct floor states |
-| `BLD_RES_COMMUNAL` | Shared residence | common room, sleeping spaces, service/storage | human history and community context |
+| `building.def.residential.small.home` | Small detached home | entry, living area, kitchen, bedrooms, wash/service room | intimate environmental storytelling and basic scavenging |
+| `building.def.residential.row.home` | Attached/row home | compact entry, vertical circulation where needed, shared wall logic | dense street frontage and varied access |
+| `building.def.residential.apartment.low` | Low-rise apartment | shared entry, corridor/stair, repeated units | layered navigation and shared resource spaces |
+| `building.def.residential.apartment.mid` | Mid-rise apartment | lobby, stairs, repeated floor grammar | vertical traversal and distinct floor states |
+| `building.def.residential.communal` | Shared residence | common room, sleeping spaces, service/storage | human history and community context |
 
 ### 6.2 Commercial
 
 | Candidate ID | Archetype | Interior grammar | Primary design value |
 |---|---|---|---|
-| `BLD_COM_CORNER_SHOP` | Small street shop | sales floor, counter, back room | fast scavenging and street-level access |
-| `BLD_COM_GROCERY` | Grocery/market | public aisles, cold/storage area, service access | food-resource context and sightline choices |
-| `BLD_COM_PHARMACY` | Pharmacy | public counter, restricted storage, back room | medical-resource context; no guaranteed special medicine |
-| `BLD_COM_OFFICE_SMALL` | Small office | reception, work rooms, records/storage | information and environmental storytelling |
-| `BLD_COM_WAREHOUSE_RETAIL` | Retail storage | loading, racks, staff access | logistics and resource movement |
+| `building.def.commercial.corner.shop` | Small street shop | sales floor, counter, back room | fast scavenging and street-level access |
+| `building.def.commercial.grocery` | Grocery/market | public aisles, cold/storage area, service access | food-resource context and sightline choices |
+| `building.def.commercial.pharmacy` | Pharmacy | public counter, restricted storage, back room | medical-resource context; no guaranteed special medicine |
+| `building.def.commercial.office.small` | Small office | reception, work rooms, records/storage | information and environmental storytelling |
+| `building.def.commercial.warehouse.retail` | Retail storage | loading, racks, staff access | logistics and resource movement |
 
 ### 6.3 Industrial / Logistics
 
 | Candidate ID | Archetype | Interior grammar | Primary design value |
 |---|---|---|---|
-| `BLD_IND_WORKSHOP` | Repair workshop | work bay, tool storage, service entry | repair/crafting context |
-| `BLD_IND_WAREHOUSE` | Warehouse | loading, storage zones, office/service core | large-scale navigation and resource risk |
-| `BLD_IND_DEPOT` | Transport depot | vehicle/service bays, dispatch, storage | route and logistics context |
-| `BLD_IND_UTILITY` | Utility building | control/service rooms, restricted access | infrastructure storytelling and system dependencies |
-| `BLD_IND_FACTORY_SMALL` | Small production facility | work floor, utility, storage, office | industrial history and material context |
+| `building.def.industrial.workshop` | Repair workshop | work bay, tool storage, service entry | repair/crafting context |
+| `building.def.industrial.warehouse` | Warehouse | loading, storage zones, office/service core | large-scale navigation and resource risk |
+| `building.def.industrial.depot` | Transport depot | vehicle/service bays, dispatch, storage | route and logistics context |
+| `building.def.industrial.utility` | Utility building | control/service rooms, restricted access | infrastructure storytelling and system dependencies |
+| `building.def.industrial.factory.small` | Small production facility | work floor, utility, storage, office | industrial history and material context |
 
 ### 6.4 Medical
 
 | Candidate ID | Archetype | Interior grammar | Primary design value |
 |---|---|---|---|
-| `BLD_MED_CLINIC` | Local clinic | reception, consultation, treatment, storage | believable small-scale medical context |
-| `BLD_MED_CARE_HOME` | Care facility | shared living, care rooms, service areas | human narrative and complex occupancy history |
-| `BLD_MED_HOSPITAL_WING` | Selected hospital wing | public circulation, treatment zones, restricted rooms | signature multi-zone level; high authoring cost |
-| `BLD_MED_LAB_SMALL` | Small diagnostic/research facility | controlled entry, work rooms, storage | information and specialized resource context |
+| `building.def.medical.clinic` | Local clinic | reception, consultation, treatment, storage | believable small-scale medical context |
+| `building.def.medical.care.home` | Care facility | shared living, care rooms, service areas | human narrative and complex occupancy history |
+| `building.def.medical.hospital.wing` | Selected hospital wing | public circulation, treatment zones, restricted rooms | signature multi-zone level; high authoring cost |
+| `building.def.medical.lab.small` | Small diagnostic/research facility | controlled entry, work rooms, storage | information and specialized resource context |
 
 ### 6.5 Military / Security
 
 | Candidate ID | Archetype | Interior grammar | Primary design value |
 |---|---|---|---|
-| `BLD_SEC_CHECKPOINT` | Checkpoint | approach, control point, shelter/service room | route control and tactical decisions |
-| `BLD_SEC_STATION` | Security station | public desk, offices, holding/service spaces | local history and access control |
-| `BLD_SEC_DEPOT` | Security equipment depot | controlled storage, loading, office | specialized equipment context, not guaranteed loot |
-| `BLD_SEC_COMPOUND` | Controlled compound | perimeter, gate, multiple structures | landmark-scale route and encounter composition |
+| `building.def.security.checkpoint` | Checkpoint | approach, control point, shelter/service room | route control and tactical decisions |
+| `building.def.security.station` | Security station | public desk, offices, holding/service spaces | local history and access control |
+| `building.def.security.depot` | Security equipment depot | controlled storage, loading, office | specialized equipment context, not guaranteed loot |
+| `building.def.security.compound` | Controlled compound | perimeter, gate, multiple structures | landmark-scale route and encounter composition |
 
 ### 6.6 Outskirts / Agricultural
 
 | Candidate ID | Archetype | Interior grammar | Primary design value |
 |---|---|---|---|
-| `BLD_OUT_FARM_HOME` | Farm residence | home core, storage, service spaces | low-density survival history |
-| `BLD_OUT_BARN` | Barn / agricultural storage | open bay, partitions, loft where supported | agricultural production context |
-| `BLD_OUT_ROADSIDE_SERVICE` | Roadside service building | public room, service bay, storage | travel route and resource context |
-| `BLD_OUT_SMALL_COMPOUND` | Small compound | multiple outbuildings, yard and perimeter | defensible but exposed space |
+| `building.def.outskirts.farm.home` | Farm residence | home core, storage, service spaces | low-density survival history |
+| `building.def.outskirts.barn` | Barn / agricultural storage | open bay, partitions, loft where supported | agricultural production context |
+| `building.def.outskirts.roadside.service` | Roadside service building | public room, service bay, storage | travel route and resource context |
+| `building.def.outskirts.small.compound` | Small compound | multiple outbuildings, yard and perimeter | defensible but exposed space |
 
 The candidate roster is intentionally broad. The final production roster should be selected after city geography, content capacity and representative performance tests are available.
 
@@ -155,38 +163,38 @@ The candidate roster is intentionally broad. The final production roster should 
 
 ### 7.1 Circulation rooms
 
-- `ROOM_ENTRY_VESTIBULE` — threshold, sightline and access decision.
-- `ROOM_CORRIDOR_SHORT` — connects nearby rooms without becoming a dead-end maze.
-- `ROOM_STAIR_CORE` — explicit vertical circulation and floor identity.
-- `ROOM_LOBBY_SHARED` — shared access, orientation and optional social history.
-- `ROOM_SERVICE_PASSAGE` — restricted or secondary circulation.
+- `room.entry.vestibule` — threshold, sightline and access decision.
+- `room.corridor.short` — connects nearby rooms without becoming a dead-end maze.
+- `room.stair.core` — explicit vertical circulation and floor identity.
+- `room.lobby.shared` — shared access, orientation and optional social history.
+- `room.service.passage` — restricted or secondary circulation.
 
 ### 7.2 Residential rooms
 
-- `ROOM_LIVING`
-- `ROOM_KITCHEN`
-- `ROOM_BEDROOM`
-- `ROOM_BATHROOM`
-- `ROOM_STORAGE`
-- `ROOM_LAUNDRY_UTILITY`
+- `room.living`
+- `room.kitchen`
+- `room.bedroom`
+- `room.bathroom`
+- `room.storage`
+- `room.laundry.utility`
 
 ### 7.3 Commercial and work rooms
 
-- `ROOM_SALES_FLOOR`
-- `ROOM_COUNTER_SERVICE`
-- `ROOM_BACK_OFFICE`
-- `ROOM_STOCKROOM`
-- `ROOM_LOADING_BAY`
-- `ROOM_WORKSHOP_BAY`
-- `ROOM_CONTROL_ROOM`
+- `room.sales.floor`
+- `room.counter.service`
+- `room.back.office`
+- `room.stockroom`
+- `room.loading.bay`
+- `room.workshop.bay`
+- `room.control.room`
 
 ### 7.4 Medical and restricted rooms
 
-- `ROOM_RECEPTION`
-- `ROOM_CONSULTATION`
-- `ROOM_TREATMENT`
-- `ROOM_MEDICAL_STORAGE`
-- `ROOM_RESTRICTED_LAB`
+- `room.reception`
+- `room.consultation`
+- `room.treatment`
+- `room.medical.storage`
+- `room.restricted.lab`
 
 Room archetypes are semantic starting points. A final room must be composed and tested for circulation, visibility, interaction anchors and collision. Reusing a room tag does not require identical geometry.
 
@@ -196,15 +204,15 @@ Room archetypes are semantic starting points. A final room must be composed and 
 
 | Candidate ID | Role | Player-facing purpose |
 |---|---|---|
-| `LMK_TALL_SILHOUETTE` | Distant skyline anchor | orientation across multiple streets |
-| `LMK_CIVIC_NODE` | Civic/public anchor | district identity and route convergence |
-| `LMK_TRANSPORT_NODE` | Transit/transport anchor | route structure and travel history |
-| `LMK_INDUSTRIAL_MASS` | Large industrial silhouette | industrial district readability |
-| `LMK_MEDICAL_ANCHOR` | Medical landmark | high-level orientation, not a guaranteed resource |
-| `LMK_WATER_EDGE` | Water/river/canal edge where geography supports it | natural boundary and route choice |
-| `LMK_GREEN_EDGE` | Park/green-space edge | contrast, sightline and environmental context |
-| `LMK_ELEVATED_ROUTE` | Bridge/overpass/raised route | vertical navigation and chokepoint |
-| `LMK_PERIMETER` | Wall/fence/perimeter structure | communicates controlled or restricted space |
+| `landmark.def.tall.silhouette` | Distant skyline anchor | orientation across multiple streets |
+| `landmark.def.civic.node` | Civic/public anchor | district identity and route convergence |
+| `landmark.def.transport.node` | Transit/transport anchor | route structure and travel history |
+| `landmark.def.industrial.mass` | Large industrial silhouette | industrial district readability |
+| `landmark.def.medical.anchor` | Medical landmark | high-level orientation, not a guaranteed resource |
+| `landmark.def.water.edge` | Water/river/canal edge where geography supports it | natural boundary and route choice |
+| `landmark.def.green.edge` | Park/green-space edge | contrast, sightline and environmental context |
+| `landmark.def.elevated.route` | Bridge/overpass/raised route | vertical navigation and chokepoint |
+| `landmark.def.perimeter` | Wall/fence/perimeter structure | communicates controlled or restricted space |
 
 These roles do not assert that the final city contains a river, rail line, bridge, hospital tower or any specific real-world feature.
 
@@ -275,9 +283,9 @@ Every authored signature or important building receives a brief before detailed 
 
 These are abstract briefs for future authoring. They are not approved final locations or commitments to build all of them.
 
-### 10.1 `LDB_RES_STARTER_HOME` — Starter home
+### 10.1 `level_brief.res.starter.home` — Starter home
 
-- Candidate archetype: `BLD_RES_SMALL_HOME`.
+- Candidate archetype: `building.def.residential.small.home`.
 - Role: opening safehouse and first orientation space.
 - Required experience: understand movement, camera, basic interaction, inventory access and the relationship between shelter and street.
 - Layout: compact entry, one main living space, a service/food space and limited secondary rooms. Avoid a maze.
@@ -287,7 +295,7 @@ These are abstract briefs for future authoring. They are not approved final loca
 - Persistence: only the state required by MVP session continuation.
 - MVP relevance: the only candidate brief intended to map directly to the approved home/safehouse requirement, subject to actual MVP scene design.
 
-### 10.2 `LDB_RES_COMMON_HOME` — Common residential interior
+### 10.2 `level_brief.res.common.home` — Common residential interior
 
 - Role: routine scavenging and environmental storytelling.
 - Layout: compact room graph with one primary circulation route and at most a small number of optional spaces.
@@ -296,7 +304,7 @@ These are abstract briefs for future authoring. They are not approved final loca
 - Variation: furniture/prop sets and bounded room combinations.
 - Tier: C — Common enterable.
 
-### 10.3 `LDB_COM_CORNER_SHOP` — Corner shop
+### 10.3 `level_brief.com.corner.shop` — Corner shop
 
 - Role: fast, readable commercial scavenging.
 - Layout: street-facing public area, counter and a back-of-house room.
@@ -306,7 +314,7 @@ These are abstract briefs for future authoring. They are not approved final loca
 - Resource context: commercial goods may be present; no guaranteed food/medicine.
 - Tier: B or C depending on narrative/gameplay importance.
 
-### 10.4 `LDB_IND_WORKSHOP` — Repair workshop
+### 10.4 `level_brief.ind.workshop` — Repair workshop
 
 - Role: communicate local industrial function and support later repair/crafting content.
 - Layout: service bay, work area, storage and small office.
@@ -315,7 +323,7 @@ These are abstract briefs for future authoring. They are not approved final loca
 - Damage: selected fixtures only if there is a specific gameplay reason.
 - Tier: B — Important when tied to a quest/community function; otherwise C.
 
-### 10.5 `LDB_MED_CLINIC` — Local clinic
+### 10.5 `level_brief.med.clinic` — Local clinic
 
 - Role: medical storytelling, resource context and potential narrative discovery.
 - Layout: reception, consultation/treatment rooms, restricted storage.
@@ -324,7 +332,7 @@ These are abstract briefs for future authoring. They are not approved final loca
 - Risk: visibility and route choices, not arbitrary locked-door frustration.
 - Tier: B or A only if it has major narrative/quest significance.
 
-### 10.6 `LDB_SEC_CHECKPOINT` — Security checkpoint
+### 10.6 `level_brief.sec.checkpoint` — Security checkpoint
 
 - Role: route control, evidence of organized human activity and tactical choice.
 - Layout: approach, control point, sheltered post and a limited service area.
@@ -332,7 +340,7 @@ These are abstract briefs for future authoring. They are not approved final loca
 - Resource context: specialized equipment is possible but not guaranteed.
 - Tier: B or A based on world significance.
 
-### 10.7 `LDB_OUT_ROADSIDE_SERVICE` — Roadside service site
+### 10.7 `level_brief.out.roadside.service` — Roadside service site
 
 - Role: travel-oriented POI and contrast with dense urban blocks.
 - Layout: open approach, service building, storage/service yard.
