@@ -437,7 +437,7 @@ Not every decision should affect every dimension. Consequences must be proportio
 
 ## 11. Narrative endings — proposed structure
 
-The GDD approves multiple endings shaped by the player's route, important decisions, relationships and community/world state. The categories below are proposed narrative families, not a fixed number of endings or a morality ranking.
+The GDD approves multiple endings shaped by the player's route, important decisions, relationships and community/world state. END-A through END-D are the four primary narrative outcome families. END-E is a succession/legacy continuity overlay that may follow a primary outcome when the player character dies or leaves the central role. END-F is an open-continuation state for a player who does not pursue formal resolution; it is not a mandatory campaign ending. These are proposed narrative structures, not a morality ranking.
 
 ### END-A — A Connected Future
 
