@@ -180,7 +180,7 @@ This is a document-level review of authority boundaries and major system interfa
 ### Product/world
 - The country and real-world coordinates are intentionally unnamed; the town is fictional. Greybridge is a working name, not a confirmed in-world proper noun.
 - The compact five-area town structure and one-river geography are the Project Director's recommended baseline; exact map dimensions, building count and traversal time are production parameters for blockout/benchmark.
-- Starting season/date/opening weather remain scenario parameters; they are not blockers to the core design.
+- Default scenario opening is specified as day 12 of early autumn, approximately 17°C, dry and partly cloudy with light wind; the 360-day internal calendar is proposed. Alternate scenarios may vary.
 - Cause of collapse, origin of infection and exact timeline.
 - Final named faction leaders, scenario-specific locations and relationships remain content proposals; not every candidate group must appear in every scenario.
 - Named character biographies and personal outcomes remain scenario-authored content; the core cast roles and narrative functions are defined in the completion baseline.
@@ -215,13 +215,13 @@ The repository now has specialist design coverage for the major categories calle
 **Document-category coverage is substantially established. This does not mean systems are implemented, balanced, content-complete or validated.**
 
 Remaining work is primarily:
-1. resolve Product Owner decisions only when concrete, consequential alternatives are available;
-2. turn Proposed catalogs into reviewed, approved milestone content;
-3. create representative playable prototypes and balance data;
-4. reconcile detailed system schemas with the approved technical architecture before implementation;
-5. build executable requirement-to-test traceability and gather target-machine evidence;
+1. preserve the deliberate unknowns and keep all delegated recommendations visibly Proposed unless they restate an already-approved decision;
+2. select and freeze the default-scenario subset from the existing proposed catalogs, without requiring every candidate quest, faction or event in the first full release;
+3. create representative playable prototypes and gather balance evidence for values that cannot be responsibly finalized on paper;
+4. reconcile detailed system schemas, stable IDs, event contracts and persistence fields against the technical architecture before implementation;
+5. build executable requirement-to-test traceability and gather target-machine performance evidence;
 6. define Demo/EA/1.0 milestone content only after playable builds and production capacity are known;
-7. perform a deeper numeric/ID/event/persistence cross-document audit before production data is locked.
+7. complete a line-by-line numeric/ID/event/persistence audit before content freeze.
 
 No new Product Owner question is raised by this register. Existing unresolved items remain in OPEN_QUESTIONS.md.
 
@@ -264,9 +264,9 @@ The prior sections 5–9 document the state before the delegated design-completi
 - Fictional setting: compact town of Greybridge (working name), unnamed country, one river, five broad areas and a limited landmark roster.
 - Default scenario: temperate four-season climate; proposed early-autumn opening with mild conditions and no real-world date.
 - World scale: continuous, readable and intentionally bounded; no GTA-scale metropolitan sprawl.
-- Narrative: four broad movements, a fragile local human network, multiple outcome families and player freedom to refuse involvement.
+- Narrative: five broad movements, a fragile local human network, six proposed ending families and player freedom to refuse involvement.
 - History: concise collapse timeline; infection origin and definitive collapse cause remain intentional unknowns.
-- Communities and cast: six reusable community-role concepts, a proposed five-person core cast with relationship/arc alternatives, and a limited set of substantial groups per scenario.
+- Communities and cast: six reusable community concepts, a five-person proposed core cast with relationship/arc alternatives, and a default scenario with three substantial communities plus a loose courier network.
 - Gameplay: integrated direction for survival, infection, zombie behavior, combat, inventory, crafting, trade, agriculture, vehicles, community, legacy and regional simulation.
 - Presentation: minimal HUD, small primary screen set, early English/Persian localization planning, readable stylized-realistic art and gameplay-led sound.
 - Production: content priorities, balancing classifications, performance constraints and design-completion gates.
