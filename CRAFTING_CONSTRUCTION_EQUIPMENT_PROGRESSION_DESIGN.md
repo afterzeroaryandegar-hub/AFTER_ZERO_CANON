@@ -207,14 +207,14 @@ The first full-game content set should begin with these eight practical recipes/
 
 | Recipe ID | Result | Exact proposed inputs | Work time | Work location |
 |---|---|---|---:|---|
-| `recipe.water.boil_small_batch` | `item.water.safe.drink` × 2 L | `item.water.untreated` × 2 L + `item.material.fuel` × 0.25 L; reusable cooking-vessel tool profile required, not consumed | 30 min | Food preparation point or valid field heat source |
-| `recipe.food.simple_meal` | `item.food.prepared.meal` × 1 | `item.food.fresh.ingredient` × 1 + `item.food.staple.basic` × 1 + `item.material.fuel` × 0.25 L; reusable cooking-vessel tool profile required, not consumed | 25 min | Food preparation point |
+| `recipe.water.boil_small_batch` | `item.water.safe.drink` × 2 L | `item.water.untreated` × 2 L + `item.material.fuel` × 0.25 L; `item.tool.cooking.vessel` required, reserved and returned, not consumed | 30 min | Food preparation point or valid field heat source |
+| `recipe.food.simple_meal` | `item.food.prepared.meal` × 1 | `item.food.fresh.ingredient` × 1 + `item.food.staple.basic` × 1 + `item.material.fuel` × 0.25 L; `item.tool.cooking.vessel` required, reserved and returned, not consumed | 25 min | Food preparation point |
 | `recipe.shelter.window_barricade` | 1 secured window opening | `item.material.wood.processed` × 3 + `item.material.fastener` × 6 | 60 min | Hand work at target opening |
 | `recipe.shelter.door_reinforcement` | 1 reinforced door | `item.material.wood.processed` × 4 + `item.material.metal.component` × 1 + `item.material.fastener` × 8 | 120 min | Hand work at target door |
 | `recipe.storage.simple_crate` | 1 basic storage crate | `item.material.wood.processed` × 5 + `item.material.fastener` × 8 | 60 min | General workbench |
 | `recipe.repair.clothing_patch` | Restore 15 condition points to compatible clothing, capped at its maximum | `item.material.fabric` × 1 + `item.material.fastener` × 1; `item.tool.fastening` required and not consumed | 30 min | General workbench or valid field work surface |
 | `recipe.repair.hand_tool` | Restore 15 condition points to a compatible hand tool, capped at its maximum | `item.material.metal.component` × 1 + `item.material.fastener` × 1; `item.tool.hand.tool.set` required and not consumed | 90 min | General workbench |
-| `recipe.utility.rain_collector` | 1 small rainwater collector module | `item.material.wood.processed` × 3 + `item.utility.container` × 1 (reusable, not consumed) + `item.material.fabric.sheet` × 2 + `item.material.fastener` × 8 | 120 min | Valid construction site |
+| `recipe.utility.rain_collector` | 1 small rainwater collector module | `item.material.wood.processed` × 3 + `item.tool.reusable.container` × 1 (reusable, reserved and returned; not consumed) + `item.material.fabric.sheet` × 2 + `item.material.fastener` × 8 | 120 min | Valid construction site |
 
 **Hard exclusions from the initial recipe set:** player-crafted firearms, ammunition manufacture, specialist infection medicine, advanced pharmaceuticals, explosives, complex electronics, vehicle engine rebuilding, automated factories and large-scale industrial chains. Weapon maintenance and ordinary equipment repair remain separate bounded procedures.
 
