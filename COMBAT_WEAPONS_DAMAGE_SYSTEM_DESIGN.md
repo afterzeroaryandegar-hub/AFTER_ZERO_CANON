@@ -273,6 +273,24 @@ Purpose-built weapons may offer more consistent handling, durability, or reach, 
 
 Firearms may be grouped by operational role, such as compact sidearms, long guns, and other carefully selected categories. The final catalog should be small enough to support distinct handling, animation, sound, balancing, and ammunition rules.
 
+### 8.4.1 Compact first-release weapon shortlist — Proposed
+
+The recommended first-release roster is intentionally small. Each entry has one clear gameplay role; cosmetic variants and near-duplicate models do not need separate weapon definitions.
+
+| Candidate | Role | Distinction / trade-off |
+|---|---|---|
+| Improvised club | Accessible blunt melee | Common and easy to replace; poor durability and modest control |
+| Crowbar | Utility melee | Useful outside combat; slower handling and meaningful tool-wear trade-off |
+| Hatchet | Compact edged/utility melee | Stronger focused impact and utility; shorter reach and limited durability |
+| Kitchen knife | Emergency close-range melee | Fast and light, but very short reach and high close-contact risk |
+| Compact handgun | Emergency ranged defense | Portable and manageable; limited stopping power relative to larger firearms |
+| Pump shotgun | Close-range emergency firearm | High close-range impact; slow follow-up/reload and very loud |
+| Semi-automatic carbine | Controlled mid-range firearm | Better reach and follow-up shots; ammunition is scarce and sound attracts threats |
+
+**Ammunition scope:** use three broad compatibility families only—handgun cartridges, shotgun shells and carbine cartridges. Do not add caliber-by-caliber variants, attachments, weapon crafting trees or cosmetic weapon-stat variants to the first-release roster unless they create a distinct tested gameplay role.
+
+This is a candidate content selection, not a final balance sheet. Exact damage, reach, stamina, reload, accuracy, durability and noise values remain prototype tuning parameters.
+
 ### 8.5 Defensive equipment
 
 Protective clothing, helmets, gloves, and other equipment may reduce selected injury risks or damage severity. Protection must have trade-offs such as weight, heat burden, noise, mobility, condition, or resource cost where appropriate.
