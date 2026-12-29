@@ -317,7 +317,7 @@ Multiple zombies can independently respond to the same audible stimulus. Their c
 A zombie can move only through a physically valid, navigable route. Navigation must respect:
 - Walls and closed barriers.
 - Open doors and accessible entrances.
-- Window openings only where traversal is explicitly authored as possible.
+- Window openings are never valid zombie traversal routes, including open, broken, or ground-level windows; building entry is limited to the non-window entrances allowed by GDD.md.
 - Collision geometry and traversal constraints.
 - Damage-impaired movement capability.
 - Local crowd congestion and narrow passages.
