@@ -40,7 +40,7 @@ Rules:
 
 ## 2. Current specialist document register
 
-The current root inventory contains 34 files. The following 26 are specialist design documents:
+The current root inventory contains 38 files. The following 27 are specialist design documents:
 
 | # | Document | Primary coverage | Status / boundary |
 |---:|---|---|---|
