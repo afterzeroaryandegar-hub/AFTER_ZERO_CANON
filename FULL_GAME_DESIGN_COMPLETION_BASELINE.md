@@ -277,7 +277,7 @@ Vehicles are useful but not mandatory. Start with a compact role-based set: comp
 
 ### 6.9 Skills and progression
 
-Use six broad player-facing competencies: Fieldcraft, Medical Care, Melee, Firearms, Repair & Fabrication, and Food Production. Progress through meaningful practice, instruction and knowledge—not a character-level/XP ladder or class system. Use five descriptive proficiency bands; keep detailed NPC competencies internal. Social outcomes remain based on evidence, relationships, choices and behavior rather than a Charisma stat.
+Use six broad player-facing competencies: Fieldcraft, Medical Care, Melee, Firearms, Repair & Fabrication, and Food Production. The neutral default player begins at Basic proficiency (internal value 25/100) in all six; no class or starting specialization is implied. Use five descriptive bands mapped to proposed internal ranges: Unfamiliar 0–19, Basic 20–39, Practiced 40–59, Competent 60–79, Specialized 80–100. Progress through meaningful practice, instruction and knowledge—not a character-level/XP ladder or class system. Keep detailed NPC competencies internal. Social outcomes remain based on evidence, relationships, choices and behavior rather than a Charisma stat.
 
 ### 6.10 Community, autonomy and legacy
 
