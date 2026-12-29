@@ -254,6 +254,7 @@ The current proposed catalogs define these namespaces. This register consolidate
 | Recipes | `recipe.<category>.<name>` | CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md; versioned recipe IDs reference item IDs |
 | Player competencies | `skill.fieldcraft`, `skill.medical_care`, `skill.melee`, `skill.firearms`, `skill.repair_fabrication`, `skill.food_production` | PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md; display names/localization do not alter identity |
 | Named proposed cast | `CHR_NPC_001`–`CHR_NPC_005` | CHARACTER_BIBLE.md; display names are not persistent keys; generated survivors use persistent world-scoped runtime IDs |
+| Generated survivors | `survivor.inst.<world_id>.<stable_spawn_key>` | Community/World Identity; stable across reloads and fidelity transitions; never derive identity from display name or array order |
 | Faction/community | `FAC_COMM_001`, `FAC_LOG_002`, `FAC_MED_003`, `FAC_WORK_004`, `FAC_SEC_005`, `FAC_FIELD_006` | FACTION_DOSSIERS.md; relation/event/rumor/leader/asset records use their declared FAC_* record families |
 | Main quests | `MQ-##` | MAIN_QUEST_CATALOG.md; card ID is stable across scenario substitutions |
 | Side quests | `SQ-###` | SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md; card ID is stable across scenario substitutions |
