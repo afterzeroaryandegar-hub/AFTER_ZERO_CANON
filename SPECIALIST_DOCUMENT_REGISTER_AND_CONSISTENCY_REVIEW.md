@@ -326,6 +326,5 @@ The current Canon repository has a defined product authority layer, approved MVP
 No new product decision is approved by this register. MVP 0.1 remains unchanged.
 
 
-| 29 | `CHARACTER_SKILLS_LEARNING_PROGRESSION_DESIGN.md` | Practical skills, learning, training, delegation and generational knowledge | Proposed; no XP tree or MVP skill system |
+| 29 | `PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md` | Player/survivor competencies, skills, knowledge, training, specialization and succession | Proposed; no MVP skill tree, XP or level system |
 | 30 | `BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md` | Building/interior/landmark archetypes, room grammars and level briefs | Proposed; overlaps with row 31; consolidate before production |
-| 31 | `BUILDING_LANDMARK_CONTENT_CATALOG_AND_LEVEL_BRIEFS.md` | Building/landmark content taxonomy, stable IDs and level briefs | Proposed; overlaps with row 30; consolidate before production |
