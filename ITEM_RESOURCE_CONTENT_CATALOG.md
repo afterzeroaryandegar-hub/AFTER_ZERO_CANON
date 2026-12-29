@@ -58,7 +58,7 @@ If a proposed item entry conflicts with an approved rule, the approved rule wins
 
 ### 2.3 Physical items versus non-item resources
 
-Not every valuable thing should become an inventory item. Information, access rights, reputation, labor availability, route intelligence, service capacity and faction relationships require their own domain records. They may be exchanged or committed, but should not be represented as arbitrary inventory tokens unless a concrete gameplay action requires a physical document or object.
+Not every valuable thing should become an inventory item. Information, access rights, reputation, labor availability, route intelligence, service capacity and faction relationships require their own domain records. They may be exchanged or committed, but should not be represented as arbitrary inventory tokens unless a concrete gameplay action requires a physical document or object. Searchable containers, storage locations and loot sources also have their own container/loot identities; only their physical contents use item IDs.
 
 ## 3. ID and version conventions
 
@@ -303,7 +303,8 @@ The following IDs are proposed naming candidates, not a final item roster. They 
 | `item.tool.basic.utility` | Generic basic utility tool reference | Candidate only if a current MVP interaction requires it |
 | `item.weapon.mvp.basic` | One basic combat item/weapon definition | Only the minimum combat method needed by MVP; exact item choice remains a content decision |
 | `item.material.common.salvage` | Generic salvage resource | Candidate only if the approved MVP loop needs a material pickup |
-| `item.utility.container` | Searchable container interaction/content reference | Container identity is owned by loot/inventory; not necessarily a carried item |
+
+Searchable containers are not inventory items. Use `container.def.searchable` for the archetype and `container.inst.<world_id>.<stable_placement_key>` for each world instance; the contents are separate physical item stacks owned by Inventory/Storage.
 
 MVP implementation must use the smallest set of actual items needed to satisfy `MVP.md`. A candidate row does not itself authorize implementation.
 
