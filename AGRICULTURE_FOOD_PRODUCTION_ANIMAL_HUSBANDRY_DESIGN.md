@@ -233,6 +233,15 @@ A crop definition should include:
 
 No species or exact value is approved by this template.
 
+**Recommended compact crop roster for the temperate four-season town:**
+- **Potato:** dependable calorie crop; suitable for storage and community-scale plots.
+- **Cabbage:** cool-season crop with useful fresh-food role.
+- **Carrot:** root crop with practical storage value.
+- **Dry bean:** protein source with storable dried output.
+- **Wheat:** optional South Edge field crop for later community production; not a requirement for the player's first safehouse.
+
+This is a deliberately short roster. Do not add many near-identical vegetables. Crop-specific planting windows and yields remain tuning data; all crops must be able to fail or produce less when water, weather, labor or plot conditions are inadequate.
+
 ### 6.5 Growth model
 
 Growth should be advanced through bounded time steps or scheduled stage transitions, not per-frame simulation of every plant.
@@ -303,11 +312,11 @@ Animals are not free food containers. Their ongoing care consumes resources and 
 
 ### 8.2 Proposed husbandry categories
 
-Potential roles, subject to world and content review:
-- egg or small food production;
-- milk or other recurring food output;
-- meat source;
-- work/transport animal only if consistent with world design;
+**Recommended optional species set:**
+- **Chickens:** small egg production and occasional meat; low space requirement but vulnerable to predators and feed shortages.
+- **Goats:** milk and occasional meat; require more space, water and care than chickens.
+
+No cattle, pigs, horses, breeding genetics or large livestock economy are required for the first full-game content envelope. Animals are a late community capability, not a mandatory player system.
 - companion or utility animal only if it provides a meaningful approved experience.
 
 No specific species is selected by this document. Avoid introducing many species with near-identical mechanics.
