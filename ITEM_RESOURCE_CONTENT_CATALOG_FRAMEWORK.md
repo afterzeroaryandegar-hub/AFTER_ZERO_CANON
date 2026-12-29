@@ -76,7 +76,7 @@ Proposed ID format:
 - no localized words;
 - no mutable balance values.
 
-Example pattern only: `item.food.preserved_ration`. This is not a final content ID.
+Example pattern only: `item.food.preserved.ration`. This is not a final content ID.
 
 ### 3.2 Definition version
 
