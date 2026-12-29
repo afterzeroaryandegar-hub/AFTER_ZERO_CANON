@@ -306,6 +306,8 @@ The following IDs are proposed naming candidates, not a final item roster. They 
 
 Searchable containers are not inventory items. Use `container.def.searchable` for the archetype and `container.inst.<world_id>.<stable_placement_key>` for each world instance; the contents are separate physical item stacks owned by Inventory/Storage.
 
+The IDs `item.tool.basic.utility`, `item.weapon.mvp.basic` and `item.material.common.salvage` are MVP-only generic placeholders; they are not additional full-game roster items and must be replaced by a concrete authored definition before a runtime item instance is created. `item.tool.lock.access` is a deferred capability placeholder and is not an approved lockpicking feature. `item.agriculture.seed.generic`, `item.food.harvest.produce`, `item.animal.feed.generic` and `item.animal.product.raw` are category/fallback references only, not physical stacks or recipe inputs where a specific crop/feed/product ID exists.
+
 MVP implementation must use the smallest set of actual items needed to satisfy `MVP.md`. A candidate row does not itself authorize implementation.
 
 ### 6.2 Survival and medical candidate entries
@@ -315,6 +317,8 @@ MVP implementation must use the smallest set of actual items needed to satisfy `
 | `item.food.packaged.meal` | Packaged food | Use approved basic-food restoration only where that exact item is designated as the basic food |
 | `item.food.preserved` | Preserved food | Spoilage and preparation only if meaningful and implemented |
 | `item.food.fresh.ingredient` | Ingredient for later processing | Not directly consumable unless an explicit use profile exists |
+| `item.food.staple.basic` | Dry staple recipe input, 0.50 kg per unit | Not directly consumable in the default baseline |
+| `item.food.prepared.meal` | Completed simple-meal output | Uses the Proposed prepared-meal profile; one consumption transaction only |
 | `item.water.untreated` | Water with unresolved or unsafe status | Never silently treated as safe |
 | `item.medical.dressing` | Wound dressing | Injury system owns treatment effect |
 | `item.medical.general` | General medicine | Never cures Zombie Infection |
@@ -331,6 +335,8 @@ MVP implementation must use the smallest set of actual items needed to satisfy `
 | `item.material.metal.component` | Processed metal component | Crafting |
 | `item.material.fastener` | Nails, screws or equivalent grouped fastener resource | Crafting |
 | `item.material.fabric` | Reusable fabric material | Economy / Crafting |
+| `item.material.fabric.sheet` | Distinct sheet material for rain-collector construction | Crafting; not interchangeable with fabric units |
+| `item.material.container.rigid` | Rigid 20 L container installed in rain collector | Structural component; consumed on installation and recovered only by dismantling |
 | `item.material.leather` | Leather material | Economy / Crafting |
 | `item.material.glass` | Glass material | Economy / Crafting |
 | `item.material.electrical` | Electrical component | Crafting / Repair |
@@ -345,6 +351,7 @@ These are resource categories, not a claim that every category must be a distinc
 | Candidate ID | Intended role | Guardrail |
 |---|---|---|
 | `item.tool.hand.tool.set` | General repair capability | Exact capability profile remains proposed |
+| `item.tool.cooking.vessel` | Reusable cooking/water-treatment vessel | Required by applicable recipes; reserved and returned, not consumed |
 | `item.tool.cutting` | Cutting work | Do not infer weapon stats from tool function |
 | `item.tool.fastening` | Fastening/assembly work | Recipe compatibility is explicit |
 | `item.tool.lock.access` | Access tool if the design later supports it | Does not authorize lockpicking as a feature |
@@ -379,11 +386,13 @@ These are first-release candidate definitions derived from the compact combat ro
 |---|---|---|
 | `item.agriculture.seed.generic` | Generic seed category/fallback reference | Use crop-specific IDs below for potato, cabbage, carrot and dry bean; does not replace their distinct planting inputs |
 | `item.agriculture.compost` | Soil amendment | Production and effects remain proposed |
+| `item.agriculture.feed.poultry` | Dry poultry feed, 1 kg unit | Optional poultry-group input; feed demand is owned by Agriculture |
+| `item.agriculture.feed.hay` | Hay/feed, 1 kg unit | Optional goat-group input; feed demand is owned by Agriculture |
 | `item.food.harvest.produce` | Generic harvested-produce category/fallback reference | Use crop-specific harvest IDs below for the selected default crop roster |
 | `item.animal.feed.generic` | Feed resource | Does not approve animal roster |
 | `item.animal.product.raw` | Generic animal-derived resource | Safety and processing are explicit |
 
-The compact proposed crop set and optional livestock candidates are selected in the Agriculture specification. The generic rows above remain category/fallback references; use the crop-specific candidate entries below when a recipe, seed or harvest must distinguish a crop. Exact yields, planting windows, feed quantities and production rates remain prototype tuning data.
+The compact proposed crop set and optional livestock candidates are selected in the Agriculture specification. The generic rows above remain category/fallback references, not physical runtime items or valid recipe inputs when a specific ID exists; use the crop-specific candidate entries below when a recipe, seed or harvest must distinguish a crop. Exact yields, planting windows, feed quantities and production rates remain prototype tuning data.
 
 **Crop-specific candidate entries — Proposed**
 
