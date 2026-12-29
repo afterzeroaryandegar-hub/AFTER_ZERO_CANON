@@ -50,7 +50,7 @@ All documents in Section 2 are **WORKING DRAFT — PROPOSED; NOT CANON**, unless
 | 6 | `CHARACTER_BIBLE.md` | Player/NPC identity, personality, memory, death and succession | Proposed; no MVP expansion |
 | 7 | `COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md` | Combat, weapons, damage, injury, defense and balance | Proposed; no MVP expansion |
 | 8 | `CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md` | Crafting, repair, construction, equipment and progression | Proposed; no MVP expansion |
-| 9 | `CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md` | Specialist design | Proposed; no MVP expansion |
+| 9 | `CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md` | Sole-writer state ownership, transaction boundaries, persistence dependencies and compatibility | Proposed; no MVP expansion or schema change |
 | 10 | `DIALOGUE_CONVERSATION_BIBLE.md` | Dialogue, NPC knowledge, tone, localization and VO | Proposed; no MVP expansion |
 | 11 | `ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md` | Resources, scarcity, storage, trade and economy | Proposed; no MVP expansion |
 | 12 | `FACTION_DOSSIERS.md` | Proposed faction identities, leaders and relationships | Proposed; no MVP expansion |
@@ -236,7 +236,7 @@ No new Product Owner question is raised by this register. Existing unresolved it
 
 ## 8. Review limitations
 
-This review used the current root inventory and targeted reads of GDD, MVP, DECISIONS, OPEN_QUESTIONS, TECHNICAL_ARCHITECTURE, P0_EXECUTION_PLAN, README and specialist documents directly related to the latest deliverables. It is not a full line-by-line review of every paragraph in all 31 specialist documents, a source-code audit or a runtime test.
+This review used the current root inventory and targeted reads of GDD, MVP, DECISIONS, OPEN_QUESTIONS, TECHNICAL_ARCHITECTURE, P0_EXECUTION_PLAN, README and specialist documents directly related to the latest deliverables. It is not a full line-by-line review of every paragraph in all 31 specialist documents, a source-code audit or a runtime test. The cross-system matrix is a coordination baseline; each system's exact field and event contracts still require implementation-time validation.
 
 A deeper review should inspect all numeric rules, stable IDs, content references, persistence fields and event contracts before those schemas are implemented or content is locked.
 
