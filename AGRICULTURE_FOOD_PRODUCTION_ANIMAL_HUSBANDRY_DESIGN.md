@@ -784,13 +784,48 @@ Record target hardware, active plots, animal group count, settlements, scheduled
 | Food UI becomes a spreadsheet | Cognitive overload | Summary-first information design |
 | Production transactions duplicate on load | Item duplication/exploit | Idempotent transactions and save tests |
 
+## 20.1 Proposed production data baseline
+
+This is the initial data-authoring baseline for the selected compact food-production envelope. All values are Proposed and must be tuned through seasonal simulation; they do not alter the approved Hunger/Thirst rates or authorize agriculture in MVP 0.1.
+
+### Crop baselines
+
+Calendar convention: 360-day year; spring days 1–90, summer 91–180, autumn 181–270, winter 271–360. The default scenario's “day 12 of early autumn” means year-day 192. Crop windows are approximate eligibility windows, not guarantees of harvest.
+
+| Crop ID | Planting window | Target growth duration | Initial yield per 10 m² plot | Routine water target | Labor baseline |
+|---|---|---:|---:|---:|---:|
+| Potato | Spring days 20–75 | 95 days | 18–28 kg | 35–55 L/week | 3–5 h per cycle |
+| Cabbage | Spring days 10–55; late summer days 125–155 | 65–80 days | 10–16 heads | 30–50 L/week | 3–4 h per cycle |
+| Carrot | Spring days 15–65; late summer days 130–160 | 75–90 days | 12–20 kg | 25–45 L/week | 2.5–4 h per cycle |
+| Dry bean | Spring days 35–80 | 85–100 days | 1.5–2.5 kg dried beans | 20–35 L/week | 3–4.5 h per cycle |
+
+Yield bands assume suitable soil, adequate water, timely labor and no severe disturbance. Poor conditions reduce yield or delay maturity; they do not trigger an unexplained random crop wipe. The first prototype should test a 10 m² small plot and a 40 m² community plot; output scales by usable planted area only after labor and water capacity are satisfied. Do not infer exact world map acreage from these values.
+
+### Animal group baselines (optional, community-tier only)
+
+| Group archetype | Default group | Daily feed | Daily clean water | Expected output | Care workload |
+|---|---:|---:|---:|---|---:|
+| Poultry | 4 laying hens | 0.45–0.55 kg | 0.8–1.2 L | 1–3 eggs/day per group, averaged over a 7-day window | 10–15 min/day |
+| Goats | 2 adult goats; milk output only for a lactating doe | 2.0–2.8 kg forage/feed | 5–8 L | 0.5–1.0 L milk/day per lactating doe, before processing | 20–30 min/day |
+
+Animal outputs are not guaranteed every day. Feed/water shortfall, illness, stress, age and production stage reduce or stop output. No reproduction is included in the first baseline; population changes require an explicit authored acquisition event. Slaughter/meat production is a deliberate authored task and not automatic group output. If feed cannot be sourced sustainably, animal husbandry must remain a net cost rather than a free-food exploit.
+
+### Food safety and production transaction defaults
+
+- Crop harvest produces the crop-specific item IDs and commits once to valid storage; output must never be silently discarded because capacity is full.
+- Raw milk and meat are not safe-to-eat outputs. Their handling/processing states must be explicit; cooking does not remove arbitrary contamination without a valid process.
+- Water consumed by crops is charged to the water system in liters. The water system owns stock and quality; agriculture only requests a valid quantity.
+- Missed routine care creates visible delay/stress before crop failure. Severe weather, contamination or intrusion requires a causal event record.
+- Use group-level animal simulation and scheduled daily production. No per-animal AI or per-frame crop updates in distant regions.
+- The first full-game content envelope does not require hunting, fishing, wheat production or additional livestock species.
+
 ## 21. Open production tasks
 
 The default-scenario content recommendations are now bounded:
 - Four player/community crops: potato, cabbage, carrot and dry bean, with qualitative planting windows in section 6.4.
 - Wheat is optional community-scale South Edge content.
 - Chickens and goats are optional later/community content; no breeding genetics or large livestock economy.
-- Crop growth uses the existing bounded stage model; exact yields, growth durations and labor requirements remain prototype tuning.
+- Crop growth uses the bounded stage model and the initial yield/growth/labor ranges in section 20.1; these remain prototype-tuned values, not approved balance.
 - Storage/spoilage remains owned by the item/economy system; agriculture does not create a second decay clock.
 
 Remaining validation work:
