@@ -407,6 +407,20 @@ The remaining event families are available as optional content patterns, not sim
 - Dynamic events must emerge from local state and causal triggers; they must not be random distractions unrelated to the player's world.
 - If the content envelope causes performance, QA or production pressure, reduce content quantity before reducing system clarity or persistence integrity.
 
+### 12.3 Recommended experience defaults
+
+| Area | Recommended default |
+|---|---|
+| Time control | Pause, normal 12x world time, optional 24x fast-forward in safe/low-pressure conditions, and 60x sleep/rest. Combat and immediate danger disable accelerated modes; sleep is interrupted by a credible threat. The 24x tier is Proposed. |
+| Difficulty presets | Three presets: Standard (intended balance), Scarce (reduced resource availability), and Severe (higher local threat pressure and less recovery margin). Do not change bite-only infection, the 24h Active / 48h Critical windows, or create zombie variants as difficulty modifiers. |
+| Input | Keyboard/mouse and common game controllers supported from the first PC release; input prompts change with the active device. |
+| Initial languages | English and Persian are the recommended first localization targets; Persian requires full RTL layout, correct font shaping, punctuation and mixed-script QA. Other languages can follow without code changes. |
+| Accessibility | Remappable controls, text/UI scaling, subtitle controls, independent audio levels, non-color-only critical cues, reduced camera motion and adjustable visual/audio intensity. |
+| Visual identity | Stylized Realistic 3D, grounded human proportions and materials, restrained environmental palette, readable silhouettes and cinematic lighting. No pixel-art or low-poly visual direction. |
+| Audio identity | Original adaptive cinematic score with restrained ambient passages and strong environmental sound; silence is an intentional layer. No unlicensed music or sound assets. |
+
+These defaults close production-direction gaps without claiming that the time tier, difficulty balance, translations, visual assets or audio mix have been playtested or approved as final Canon.
+
 ## 13. Completion and validation gates
 
 A design topic is complete when:
