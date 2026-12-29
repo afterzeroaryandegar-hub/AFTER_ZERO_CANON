@@ -32,6 +32,7 @@
 8. تکمیل سند به معنی پیاده‌سازی، آزمون، توازن یا پذیرش محصول نیست.
 
 ## اسناد مرجع اصلی
+- [Full-Game Design Completion Baseline](FULL_GAME_DESIGN_COMPLETION_BASELINE.md) — جمع‌بندی یکپارچه پیشنهادهای تکمیلی طراحی بازی در مقیاس کنترل‌شده؛ بدون تغییر تصمیم‌های مصوب یا محدوده MVP.
 - [Game Identity](GAME_IDENTITY.md)
 - [Game Design Document](GDD.md)
 - [MVP Scope](MVP.md)
