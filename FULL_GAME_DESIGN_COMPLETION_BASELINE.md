@@ -106,7 +106,7 @@ The default First Quiet Morning home contains exactly:
 - No guaranteed additional food, safe water, medicine, ammunition, firearm, fuel or repair materials beyond the carried manifest and these two stock entries.
 - Ordinary household furniture/containers may exist as scenery, but they do not imply hidden loot or additional inventory stock.
 
-This produces a deliberately short opening buffer: one carried ration plus one home meal, and one carried safe-water unit plus one untreated liter. The untreated water is a future opportunity, not a free safe drink. The opening must remain completable without assuming the player can boil it immediately.
+This produces a deliberately short opening buffer: one carried ration plus one home ration, and one carried safe-water unit plus one untreated liter. The untreated water is a future opportunity, not a free safe drink. The opening must remain completable without assuming the player can boil it immediately.
 
 ### 2.7 Alternate-scenario opening-home stock manifests — Proposed
 
@@ -118,12 +118,12 @@ All three scenario manifests must use exact item IDs, batch age/freshness, safet
 
 
 **Scenario consistency rules**
-- SCN-01's additional food/water quantities are an authored stock budget, not a guarantee of specific brands, recipes or high-quality items. All container contents must use catalog IDs and explicit safety/freshness states.
+- SCN-01's one additional basic ration and one untreated liter are fixed start-stock entries. Their item IDs, shelf-life and safety state are defined in section 2.6; no other home stock is guaranteed.
 - SCN-02's warm layer is a guaranteed accessible item, not a permanent temperature immunity. It must use the ordinary clothing/exposure system and can be lost, damaged or replaced through normal rules.
 - SCN-03's commercial advantage is relative opportunity, not infinite or guaranteed stock. Loot remains finite and provenance-tracked.
 - A local threat cue may be visual, audible or environmental; the opening must not require a combat kill. The player can avoid, distract, block or retreat.
 - Scenario seed validation must reject any start that places the player in unavoidable immediate damage, creates inaccessible mandatory resources, or grants duplicate starting inventory after save/load.
-- Exact container itemization, placements and loot-table weights are content authoring tasks; the ranges above define the permitted design envelope.
+- Physical placement of the authored start-stock entries, remaining non-starting container loot manifests and loot-table weights are content-authoring tasks; the scenario stock itself is not randomized or replenished.
 
 
 
