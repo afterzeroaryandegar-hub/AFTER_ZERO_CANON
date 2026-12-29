@@ -787,6 +787,26 @@ MVP 0.1 remains the small authored connected vertical slice defined by MVP.md an
 
 ## 22. Production handoff and open technical decisions
 
+### 22.1 Proposed regional update cadence
+
+Use the following first implementation envelope for the compact five-district town and the proposed 25–40 persistent-survivor population. These are scheduling defaults, not a mandate to simulate every actor continuously.
+
+| Fidelity | Eligibility | Update cadence | Required continuity |
+|---|---|---|---|
+| Level A — Active | Current player area and any actor/object with direct perception, interaction, combat, immediate route, active treatment or time-critical quest relevance | Existing 1-second in-game SimulationClock fixed step | Full actor state, exact movement/collision, source events and committed transactions |
+| Level B — Nearby / relevant | Adjacent town area, named survivor with a current obligation, active work order, known route disruption or a pending player-relevant consequence | 5 in-game-minute scheduler interval, with exact evaluation at any earlier authored due-time boundary | Preserve stable actor identity, assignments, stock custody, route facts and all due deadlines; movement may be represented as bounded travel progress |
+| Level C — Inactive / macro | Areas with no direct player relevance, no active unique transaction and no due event requiring individual actors | 1 in-game-hour aggregate interval | Preserve population counts, named-actor lifecycle, stock totals, obligations, threat bands and causal history; do not invent individual movements or encounters |
+
+**Scheduler rules**
+- Fidelity is selected by relevance and causal obligations, not distance alone. A named survivor, promised delivery, medical case or event with a due time may elevate an otherwise distant region to Level B.
+- Any event, treatment, delivery or work-order deadline is evaluated at its exact authoritative world-time boundary. A 5-minute or 1-hour cadence must never delay a due event past its deadline.
+- When a region changes fidelity, close the outgoing interval once, commit its owner-system results, then activate the new representation. Never advance the same actor, stock or journey in both fidelity levels for one interval.
+- Level C may coalesce intermediate routine activity only when the same final state and causal history are preserved. It may not invent deaths, survivors, stock, threats, completed agreements or player knowledge.
+- If a macro result requires an exact actor/location interaction, promote the region and resolve that event using the relevant persistent actor and location records.
+- These cadences must be profiled with the target 25–40 survivor population, all five districts, 24× fast-forward and 60× sleep/rest. If performance is insufficient, reduce irrelevant update frequency before reducing correctness or continuity.
+
+
+
 The systems, AI, world, narrative, UX, persistence, performance, and QA leads may resolve implementation details within approved product decisions. Escalate before implementation if a proposal changes player freedom, world identity, zombie identity, generational/succession rules, or MVP scope.
 
 Required technical follow-up:
