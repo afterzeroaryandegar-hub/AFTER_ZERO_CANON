@@ -354,7 +354,51 @@ The following is a scope-control recommendation for the first complete commercia
 | Farming | A small garden/allotment loop with a short crop list; livestock is optional and limited |
 | Endings | Six proposed ending families in the narrative outline; use a compact subset for the default release if production requires, with outcomes derived from world state rather than a morality score |
 
-### 12.1 Content selection rules
+### 12.1 Default-scenario content shortlist
+
+To prevent the default scenario from becoming a checklist of every proposed content card, use this compact first-release selection:
+
+**Main story — 12 quest IDs**
+- MQ-01 — A Roof for Tonight
+- MQ-03 — A Sign Someone Was Here
+- MQ-04 — Terms Before Trust
+- MQ-05 — The Unanswered Signal
+- MQ-06 — The Price of a Passage
+- MQ-07 — Care Has a Limit
+- MQ-08 — What the Workshop Can Actually Do
+- MQ-09 — Food Beyond the Next Meal
+- MQ-11 — The Account That Does Not Agree
+- MQ-12 — Who Carries the Decision?
+- MQ-14 — The Turning Point Is Local
+- MQ-15 — What the Next Person Inherits
+
+MQ-02's routine tutorial beats are folded into MQ-01; MQ-10 and MQ-13 remain optional/alternate content; MQ-16 is the non-mandatory continuation path, not a required campaign mission. Quest cards retain their existing branching and failure handling.
+
+**Side stories — 8 initial candidates**
+- SQ-001 — A Place to Sleep
+- SQ-002 — The Missing Load
+- SQ-003 — A Clear Passage
+- SQ-004 — The Quiet Generator
+- SQ-005 — A Patient's Choice
+- SQ-007 — Terms of Exchange
+- SQ-011 — The Workbench Ledger
+- SQ-013 — The Last Safe Crossing
+
+The other side-quest cards remain optional content for alternate scenarios or later production selection.
+
+**Dynamic events — 8 initial event families**
+- DE-001 — Local Shelter Distress
+- DE-002 — Route Disruption
+- DE-004 — Local Zombie Pressure
+- DE-005 — Weather Window
+- DE-006 — Resource Shortfall
+- DE-008 — Medical Capacity Pressure
+- DE-011 — Internal Disagreement
+- DE-016 — Consequence Comes Due
+
+The remaining event families are available as optional content patterns, not simultaneous mandatory systems. Event concurrency and cooldowns must prevent the town from feeling like a constant alert feed.
+
+### 12.2 Content selection rules
 
 - Reuse locations and characters where it creates continuity; do not add a new location for every quest.
 - Every named character must have a gameplay or narrative function, a credible information source, and valid absent/dead/unknown handling.
