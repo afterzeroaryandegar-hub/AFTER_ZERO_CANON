@@ -292,3 +292,13 @@ The prior sections 5–9 document the state before the delegated design-completi
 The remaining work is to prototype and validate the proposed baseline, resolve actual contradictions discovered by deeper numeric/ID/event review, and gather performance, persistence, usability and QA evidence. The deliberate narrative unknowns are not defects and must not be filled with invented certainty.
 
 No implementation, runtime test, benchmark, balance pass or release gate is claimed by this documentation update.
+
+### 10.5 Additional delegated rules closed in this pass
+
+- Survival/medical: proposed deterministic Fatigue interpolation; bounded injury-to-capability mapping; non-overlapping General Illness effects; one-doctor/one-station treatment capacity; two-step facility time reductions; strict same-timestamp infection/treatment ordering; two independent candidate opportunities for special medicine per valid World Seed.
+- World/buildings: five-area compact town is the only default geography; medical/security/outskirts remain functions inside those areas. Ten building archetypes and 6–8 useful landmarks bound level production; exact placement and blockout remain production tasks.
+- Narrative content: 12 main-quest candidates, 8 side-story candidates and 8 dynamic-event families selected for the default scenario. Selection means eligibility, not guaranteed appearance or mandatory completion.
+- Community/economy: three substantial default communities plus a loose courier network; barter and recorded obligations rather than universal currency; emergency medical triage follows urgency and likely benefit, not wealth or membership.
+- Content: seven weapon roles, three vehicle roles (compact passenger car, light utility van, rare heavy service vehicle), four crops, optional chickens/goats, eight practical crafting procedures, four facility types and six player-facing competencies.
+
+These are proposed production defaults, not new approved Canon. MVP.md, DECISIONS.md and GDD-approved anchors were not changed. The design package is now consolidated at the contract level; the remaining work is exact content-data authoring, full cross-document numeric/ID/persistence audit, prototypes, usability, performance and release evidence.
