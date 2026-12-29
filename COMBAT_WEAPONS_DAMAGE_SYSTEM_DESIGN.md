@@ -58,7 +58,7 @@ A typical encounter follows this readable sequence:
 1. **Awareness:** The player notices environmental cues, movement, silhouettes, sound, or a zombie.
 2. **Assessment:** The player estimates number, distance, approach routes, visibility, noise risk, and available exits.
 3. **Choice:** Engage, remain hidden, distract, reposition, block access, or leave.
-4. **Execution:** Movement, timing, stamina, weapon handling, terrain, and enemy state determine the result.
+4. **Execution:** Movement, timing, weapon handling, terrain, current fatigue/injury state, and enemy state determine the result.
 5. **Consequence:** Noise, injury, ammunition use, weapon condition, time, and changed local threat persist as appropriate.
 6. **Recovery:** The player creates distance or reaches safety, assesses injuries, restores readiness, and decides whether to continue.
 
@@ -66,7 +66,7 @@ The interface must not force these stages into a rigid sequence. A surprise enco
 
 ### 3.2 Combat has a cost
 
-Combat can consume health, stamina, time, ammunition, durability, supplies, and positional advantage. It can attract additional zombies or expose the player to other hazards. These costs should be communicated through play and feedback, not hidden arbitrary penalties.
+Combat can cost health, time, ammunition, durability, supplies, and positional advantage. Existing Fatigue and injury states may influence performance, but the design does not introduce a separate Stamina resource or Stamina bar. It can attract additional zombies or expose the player to other hazards. These costs should be communicated through play and feedback, not hidden arbitrary penalties.
 
 ### 3.3 No universal best weapon
 
@@ -97,7 +97,7 @@ Proposed high-level states:
 - **Downed:** The player is on the ground and must recover or face a high-risk state.
 - **Dead:** The character is permanently dead according to the approved game rules.
 
-State transitions must define entry conditions, interruption rules, animation ownership, input buffering, stamina costs, and recovery. Death and any generational succession behavior remain governed by the approved legacy design, not redefined here.
+State transitions must define entry conditions, interruption rules, animation ownership, input buffering, action commitment and recovery. Do not add a separate stamina pool; use the approved Fatigue/Health rules only where a meaningful effect is required. Death and any generational succession behavior remain governed by the approved legacy design, not redefined here.
 
 ### 4.1 Input priority
 
@@ -513,7 +513,7 @@ Tune combat through repeatable scenarios and telemetry:
 - Time to detect and time to contact.
 - Hit and miss rates by action and weapon.
 - Damage received per encounter.
-- Stamina and ammunition expenditure.
+- Ammunition expenditure and any fatigue-related effect already defined by the Survival system.
 - Weapon durability loss.
 - Escape success and failure causes.
 - Injury frequency and recovery burden.
