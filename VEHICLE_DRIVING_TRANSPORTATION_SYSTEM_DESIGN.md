@@ -132,6 +132,8 @@ The three roles below are the only default full-game vehicle archetypes. The bro
 
 These are simplified gameplay envelopes, not licensed vehicle specifications. Fuel consumption is measured per traveled distance and adjusted only by bounded load/speed/condition factors. Do not add a second fuel class or separate petrol/diesel chemistry. Remaining range is estimated from current fuel, recent consumption and load; it is never a guaranteed route promise.
 
+All three archetypes use the single catalog identity `item.material.fuel`; one item unit is 1 L and inventory weight is 0.75 kg/L. Vehicle fuel is a reserved/consumed quantity from this shared item class, not a second vehicle-only inventory. A transfer or refuel operation must be atomic and cannot create fuel.
+
 **Initial control and handling targets**
 - Low-speed maneuvering: 0–15 km/h; normal travel: 15–45 km/h; high-speed travel: above 45 km/h, within each archetype's cap.
 - Reverse is capped at 8 km/h for the compact car and van, and 5 km/h for the heavy service vehicle.
