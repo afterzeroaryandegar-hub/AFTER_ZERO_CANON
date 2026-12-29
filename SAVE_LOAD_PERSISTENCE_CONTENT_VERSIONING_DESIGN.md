@@ -83,21 +83,30 @@ Every persistent system must publish a persistence contract.
 
 | System | Persistent state owned | State not owned |
 |---|---|---|
-| Session/time | world time, approved session progression | independent subsystem clocks |
-| World identity | world ID, seed, generator/content compatibility | mutable district stock |
-| World/buildings | stable building IDs, changed interactables, destruction state | player inventory |
-| Player | transform, identity/customization and player-owned state | community stock |
-| Survival/health | needs, health, injuries, infection/treatment state when implemented | UI meter values |
-| Inventory | item stacks, quantity, condition, custody | recipe definitions |
-| Zombie AI | active encounter state and bounded memory where needed | audio playback voices |
-| Survivor | stable identity, attributes, skills, needs, relationships/memory as scoped | faction-wide duplicate copies |
-| Community/faction | leadership, membership, policies, work assignments and shared stores | individual character private state |
-| Economy/storage | stock, reservations, transfers, spoilage and transaction ledger | duplicate site inventories |
-| Crafting/construction | work orders, progress basis, site/module state | raw stock quantities |
-| Agriculture/husbandry | crop/animal process state and job references | food stock quantity |
-| Vehicle/logistics | vehicle state, cargo custody, journey state | duplicate inventory items |
-| Narrative | quest/event state, discovered knowledge and rumor provenance | world truth not yet discovered |
-| Preferences | UI/input/audio/language settings | gameplay world state |
+| SimulationClock | authoritative world time, calendar projections and time-scale mode | session metadata, subsystem-local clocks |
+| World identity | world ID, seed, authored-world/content compatibility | mutable district stock or building state |
+| World/District | district instances and aggregate world deltas | local building/interactable state |
+| Building | building instances, doors/interactables, destruction and installed structural modules | player inventory, route graph |
+| Navigation | route graph/discovery and route access projections | physical blocker facts owned by Building/Environment/Threat |
+| Player Character | player identity/customization and transform | community stock or shared knowledge |
+| Survival/Health | needs, health, injuries, infection/exposure and treatment state when implemented | UI meter values, character skill |
+| Inventory | carried item stacks, quantity, condition and player custody | site stock and static item definitions |
+| Content Catalog | immutable item/building/recipe/skill/quest definitions and versions | mutable runtime stock/state |
+| Economy/Storage | site stock, reservations, transfers, spoilage and transaction ledger | carried inventory or crop/animal process state |
+| Combat | validated attack/hit event results and transient combat resolution where needed | durable health/injury state |
+| Zombie AI | active encounter state and bounded sensory memory | audio playback voices or player transform without direct perception |
+| Gameplay stimuli | only long-lived source-positioned stimuli if required by a persistent consequence | audio mix/playback state |
+| Environment | weather state and local environmental conditions | exposure accumulation and health effects |
+| Character/Progression | personal skills, traits and learned knowledge | community-wide institutional records |
+| Character/Social | individual relationships, personal memory, belief, absence and death state | rumor source chain or shared community policy |
+| Community/Faction | membership, leadership, policies, assignments, shared obligations and institutional knowledge | individual needs, inventory, private memory or skill |
+| Crafting | recipe/work-order identity, progress and completion request | material stock/reservation ledger |
+| Construction | site work order, labor/progress and completion request | installed building structure or material stock |
+| Agriculture/Husbandry | crop/animal process state, care and growth basis | harvested food stock quantity |
+| Vehicle | vehicle instance, condition, tank fuel, seats and operational state | source fuel stock or cargo item identity |
+| Logistics | journey state and in-transit cargo custody transitions | duplicate cargo quantity or vehicle mechanical state |
+| Narrative | quest/event lifecycle, authored story facts, evidence and rumor source provenance | character belief/knowledge or world-system facts |
+| Preferences | UI/input/audio/language/accessibility settings | gameplay world state |
 
 ### 4.1 Single-writer rule
 
