@@ -233,13 +233,9 @@ Every item must have a gameplay purpose, a reasonable weight, a source category 
 
 ### 6.5 Crafting, repair and construction
 
-Keep crafting moderate:
-- Basic field crafting for immediate survival.
-- Workbench crafting for tools, repairs and selected equipment.
-- Safehouse upgrades for storage, shelter, defense and essential production.
-- Community work orders for larger repairs and shared facilities.
+Keep crafting moderate and begin with eight practical procedures: boil a small batch of water, prepare a simple meal, barricade a window, reinforce a door, build a storage crate, patch clothing, repair a hand tool and install a small rain collector. Use four facility types only: hand work, a general workbench, a food-preparation point and a medical treatment area owned by the health system. Safehouse upgrades focus on storage, shelter, defense and essential production; community work orders handle larger repairs.
 
-Recipes should be few, memorable and useful. No technology tree, hundreds of recipes, factory automation, or detailed construction physics. Construction is modular and authored; damage/destruction is partial and purposeful.
+No technology tree, hundreds of recipes, player-crafted firearms/ammunition, specialist infection medicine, factory automation or detailed construction physics. Construction is modular and authored; damage/destruction is partial and purposeful.
 
 ### 6.6 Economy and trade
 
