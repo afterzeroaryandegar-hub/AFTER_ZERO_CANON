@@ -111,6 +111,15 @@ Roster rules:
 
 Each vehicle definition should identify a stable archetype ID and content version, display/localization data, role tags, visual/audio references, handling profile, seats, cargo capacity, fuel compatibility/capacity, condition profile, noise profile, collision/access tags, and world distribution constraints.
 
+### 4.1 Default first-release vehicle shortlist — Proposed
+
+Use only three vehicle roles in the default full-game release:
+1. **Compact passenger car:** local travel, two to four occupants depending on the authored archetype, modest cargo, good access through narrow streets.
+2. **Utility pickup or light van:** choose one primary body style for the default content set; flexible cargo and equipment transport, but exposed or limited cargo protection.
+3. **Heavy service vehicle:** one rare authored vehicle for a specific logistics/recovery/maintenance role; high fuel demand, poor maneuverability and strict route access.
+
+Do not ship separate compact/general passenger classes, multiple pickup/van body variants, motorcycles or a full fleet of specialist service vehicles in the default release. Those families remain optional content only if a distinct scenario or measured gameplay need justifies them. No vehicle should be a mandatory key to reach a main-story destination.
+
 ## 5. Driving Experience and Controls
 
 ### 5.1 Camera and perspective
