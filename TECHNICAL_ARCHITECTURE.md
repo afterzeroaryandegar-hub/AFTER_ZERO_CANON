@@ -270,19 +270,17 @@ Do not implement during MVP:
 
 ## 13. Implementation sequence
 
-P0 implementation should follow dependency order:
-1. project skeleton and Main composition root;
-2. authored neighborhood shell and collision/navigation foundation;
-3. Player movement and camera;
-4. interaction contract, doors, containers, and Safehouse;
-5. item definitions and Inventory;
-6. Health, Hunger, Thirst, and session clock;
-7. one Zombie archetype and combat/escape interaction;
-8. Save/Load generation protocol;
-9. HUD, Inventory UI, Pause, and essential audio;
-10. full MVP acceptance journey and performance validation.
+P0 — Foundation is complete for its defined scope. The historical P0 implementation sequence and its evidence remain in `P0_EXECUTION_PLAN.md`; the following sequence describes the remaining MVP 0.1 implementation dependencies.
 
-This order is a proposed implementation dependency sequence, not a claim that any task is complete.
+1. **P1 — Core MVP gameplay primitives:** interaction contract, doors/containers/Safehouse anchors, item definitions, scavenging, weight-based inventory, Health/Hunger/Thirst, authoritative session clock, and the minimum integration UI.
+2. **P2 — World state and production persistence:** stable authored IDs for MVP interactables, bounded MVP save schema, atomic save/load, restore ordering, integrity validation and recovery.
+3. **P3 — Zombie encounter and response choices:** one zombie archetype, bounded perception/search/pursuit/attack, minimal damage/defense, viable stealth and escape.
+4. **P4 — MVP content and presentation integration:** compact neighborhood content, essential HUD/Inventory/Pause, essential audio and a complete offline loop.
+5. **P5 — MVP acceptance and performance:** execute MVP-AT-01 through MVP-AT-10, verify recovery, benchmark the integrated MVP on the target laptop and obtain Product Owner review.
+
+The dependency-ordered work packages, gates and evidence requirements are detailed in `MVP_IMPLEMENTATION_EXECUTION_PLAN.md`. That execution plan is Proposed and does not amend `MVP.md`.
+
+The phase sequence is an implementation plan, not a claim that P1–P5 have started or passed. Full-product community, legacy, regional simulation, vehicles, agriculture and other systems outside MVP remain deferred.
 
 ## 14. Acceptance gates
 
