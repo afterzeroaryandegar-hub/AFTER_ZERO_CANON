@@ -339,16 +339,16 @@ The following threads are proposed content families. They can be represented by 
 
 ### 8.1 Default-scenario role assignment — Proposed
 
-| Role | Character assignment | Notes |
-|---|---|---|
-| ROLE-01: The Specialist | Mara Voss | Medical care and triage; capacity is limited. |
-| ROLE-03: The Watcher | Nia Cole | Route knowledge and observation; information may be incomplete. |
-| ROLE-04: The Mediator | Tomas Bell | Community disputes, obligations and rationing. |
-| ROLE-05: The Newcomer | June Mercer | Learning, integration and possible independent future. |
-| ROLE-06: The Builder | Elias Ward | Repair, utilities and practical long-term capacity. |
-| ROLE-07: The Leader | Tomas Bell (situational) | Community organizer, not an unquestioned or permanent ruler. |
+| Role | Character assignment | Character ID | Notes |
+|---|---|---|---|
+| ROLE-01: The Specialist | Mara Voss | `CHR_NPC_001` | Medical care and triage; capacity is limited. |
+| ROLE-03: The Watcher | Nia Cole | `CHR_NPC_003` | Route knowledge and observation; information may be incomplete. |
+| ROLE-04: The Mediator | Tomas Bell | `CHR_NPC_004` | Community disputes, obligations and rationing. |
+| ROLE-05: The Newcomer | June Mercer | `CHR_NPC_005` | Learning, integration and possible independent future. |
+| ROLE-06: The Builder | Elias Ward | `CHR_NPC_002` | Repair, utilities and practical long-term capacity. |
+| ROLE-07: The Leader | Tomas Bell (situational) | `CHR_NPC_004` | Community organizer, not an unquestioned or permanent ruler. |
 
-ROLE-02: The Caregiver may be represented by Mara in specific stories or by another scenario character; it is not a sixth mandatory core cast member.
+ROLE-02: The Caregiver may be represented by Mara (`CHR_NPC_001`) in specific stories or by another scenario character; it is not a sixth mandatory core cast member.
 
 Each role must be assigned an individual identity, limitations, knowledge boundaries, relationships and independent motivation. A role is not a personality template to be copied unchanged across multiple NPCs.
 
