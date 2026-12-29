@@ -408,7 +408,27 @@ A consumable definition references a profile owned by the relevant gameplay syst
 
 ### 7.1 Food
 
-The canonical `item.food.basic.ration` uses the approved basic-food profile of +35 Hunger. This is the only food-item mapping fixed by the current approved anchor. Packaged meals, preserved food, fresh ingredients, prepared meals, crop outputs and animal products require explicit item-specific food profiles before implementation; their values must be bounded by the approved Hunger model and tuned through testing. No item may stack multiple nourishment effects from one consumption transaction.
+The canonical `item.food.basic.ration` uses the approved basic-food profile of +35 Hunger. The following additional values are Proposed starting profiles, not approved Canon:
+
+| Item ID | Direct Hunger effect | Use rule |
+|---|---:|---|
+| `item.food.basic.ration` | +35 | Direct consumption; approved anchor |
+| `item.food.packaged.meal` | +35 | Direct consumption; sealed package |
+| `item.food.preserved` | +25 | Direct consumption; portion size is smaller |
+| `item.food.prepared.meal` | +40 | Direct consumption; output of a completed cooking recipe |
+| `item.food.fresh.ingredient` | 0 | Recipe input only |
+| `item.food.staple.basic` | 0 | Recipe input only |
+| `item.food.crop.potato` | 0 | Fresh-ingredient recipe input; measured in kg |
+| `item.food.crop.cabbage` | 0 | Fresh-ingredient recipe input; measured by head/weight |
+| `item.food.crop.carrot` | 0 | Fresh-ingredient recipe input; measured in kg |
+| `item.food.crop.dry_bean` | 0 | Staple recipe input; must be cooked |
+| `item.food.animal.egg` | 0 | Fresh-ingredient recipe input; raw consumption is not supported |
+| `item.food.animal.milk` | 0 | Fresh-ingredient recipe input; raw consumption is not supported |
+| `item.food.animal.meat` | 0 | Fresh-ingredient recipe input; raw consumption is not supported |
+
+**Recipe substitution groups:** the simple-meal recipe accepts 0.25 kg from the `fresh_ingredient` group and 0.50 kg from the `staple` group. The fresh group includes the generic fresh ingredient, potato, cabbage, carrot, egg, milk and meat IDs; the staple group includes the generic staple and dry-bean IDs. The recipe consumes the exact measured quantity from the selected source stack and produces one `item.food.prepared.meal`. A single recipe transaction cannot use one item to satisfy both groups.
+
+Food batches must pass the owning Food/Inventory safety check before consumption or preparation. Freshness, contamination and safety are separate fields. Cooking can make a valid raw ingredient safe for consumption, but it does not remove arbitrary chemical contamination or make a spoiled/invalid batch safe. At the end of the authored freshness window, quality degrades; beyond the hard-spoilage limit the item is unusable. Do not add an automatic food-poisoning disease in this baseline. No item may stack multiple nourishment effects from one consumption transaction.
 
 ### 7.2 Water
 
