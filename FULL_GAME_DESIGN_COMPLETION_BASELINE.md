@@ -1,8 +1,8 @@
 # AFTER ZERO — Full-Game Design Completion Baseline
 
-- Version: 1.0-draft
+- Version: 1.0
 - Date: 2026-12-29
-- Status: **PROJECT DIRECTOR DESIGN BASELINE — RECOMMENDED, NOT PRODUCT-OWNER CANON**
+- Status: **DESIGN CONTRACT COMPLETE — RECOMMENDED, NOT PRODUCT-OWNER CANON**
 - Authority: `GDD.md`, `DECISIONS.md`, and `MVP.md` remain controlling.
 - Purpose: close delegated design gaps with one coherent, deliberately compact recommendation set. This document is a production handoff baseline, not an implementation report or proof of balance.
 - Scope: full-game design direction only. It does not expand MVP 0.1, authorize implementation, or change any approved product decision.
@@ -504,3 +504,5 @@ Do not add to current production without a separate scope decision:
 This document consolidates the Project Director's recommended design choices to close delegated gaps. It does not silently rewrite the approved GDD or Decision Log. Product identity, scope and approved anchors remain controlled by those documents. Any recommendation here that changes an approved decision is invalid and must be ignored until formally approved. Proposed names, narrative details and content remain clearly identified as proposals until the appropriate Canon record is made.
 
 **Completion standard:** the design package should be internally coherent and implementation-ready at the contract level. Prototype-dependent values, target-machine performance, usability findings, and final release commitments remain evidence gates—not unanswered design questions for the Product Owner.
+
+**Handoff status:** all product-level design decisions delegated for this pass are closed at the contract level. The remaining items in `OPEN_QUESTIONS.md` are content authoring, record-by-record data population, prototype/QA evidence, performance validation and release/business gates. This status does not mean the game is implemented, balanced, benchmarked, or ready to ship.
