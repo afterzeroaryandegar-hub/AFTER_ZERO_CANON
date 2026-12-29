@@ -42,7 +42,13 @@
 - [Roadmap](ROADMAP.md)
 - [Open Questions](OPEN_QUESTIONS.md)
 - [Machine Environment](MACHINE_ENVIRONMENT.md)
+- [Documentation Review & Production Order](DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md)
 - [Specialist Document Register & Consistency Review](SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md)
+- [Persian GDD Reading Summary](GDD_READING_SUMMARY_FA.md)
+
+## راهنمای مرتب‌سازی و مطالعه
+- [ترتیب پیشنهادی مطالعه، نقش اسناد و مراحل بازبینی](DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md)
+- [خلاصه فارسی برای مطالعه سریع GDD](GDD_READING_SUMMARY_FA.md) — فقط راهنمای مطالعه؛ مرجع اصلی همچنان GDD.md است.
 
 ## اسناد تخصصی
 ### روایت، شخصیت و محتوا
