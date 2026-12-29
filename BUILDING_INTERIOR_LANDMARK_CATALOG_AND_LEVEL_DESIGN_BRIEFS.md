@@ -64,6 +64,8 @@ Tier determines authoring effort and runtime budget, not player-facing prestige.
 
 ## 4. Proposed stable ID namespaces
 
+- District definition: `district.def.<stable_area_id>`
+- District instance: `district.inst.<world_id>.<stable_placement_key>`
 - Building definition: `building.def.<family>.<archetype>`
 - Building instance: `building.inst.<world_id>.<stable_placement_key>`
 - Room archetype: `room.<function>.<variant>`
@@ -474,7 +476,7 @@ Validates navigation, visibility, interactions, save/restore, fairness, localiza
 The content baseline is selected:
 - Five broad areas and 6–8 useful landmarks, as defined in `WORLD_DISTRICT_BIBLE.md`.
 - Ten building archetypes: small home, low-rise apartment, corner shop, grocery, pharmacy, local clinic, workshop/garage, small warehouse, limited security station, and farm residence/barn.
-- Landmark priority: old river bridge; town square/civic hall; local medical campus; North Homes school/community building; Riverside depot/warehouse/workshop; water/power utility site; South Edge allotment/farm.
+- Landmark priority: old river bridge; town square/civic hall; local clinic; North Homes school/community building; Riverside depot/warehouse/workshop; water/power utility site; South Edge allotment/farm.
 - Unique authored interiors are reserved for locations with a strong narrative, resource, service or route function. Repeated useful buildings use modular layouts; low-value structures may be exterior-only.
 
 Remaining level-production gates:
