@@ -40,7 +40,7 @@ Rules:
 
 ## 2. Current specialist document register
 
-The current root inventory contains 41 files. The following 30 are specialist design documents:
+The current root inventory contains 42 files. The following 31 are specialist design documents:
 
 | # | Document | Primary coverage | Status / boundary |
 |---:|---|---|---|
@@ -222,7 +222,7 @@ This review checks the main boundaries represented in the current documents. It 
 
 ### 4.14 Content catalog and building brief overlap
 
-The repository contains a detailed Proposed item/resource catalog plus a supporting Proposed catalog framework. They are not separate approvals. Use the detailed catalog as the candidate content register and retain the framework only as supporting schema guidance unless a consolidation removes duplication. A single Proposed persistence specification currently defines the cross-system save/load design; reconcile it with the approved MVP architecture before implementation. Do not allow duplicate IDs, save rules or conflicting content rosters.
+The repository contains a detailed Proposed item/resource catalog plus a supporting Proposed catalog framework. They are complementary, not separate approvals. The framework currently proposes lowercase dotted IDs while the detailed catalog proposes uppercase category-prefixed IDs; resolve this before code, shipped content or save references are authored. The Building/Interior system specification and the building/landmark content catalog are also complementary. The persistence specification and this cross-system matrix remain Proposed and cannot change the approved MVP architecture. Do not allow duplicate IDs, save rules or conflicting content rosters.
 
 ### 4.15 QA and release governance
 
@@ -294,12 +294,11 @@ This means the **document-category coverage is substantially established**, not 
 ### 6.1 Remaining work is primarily evidence/content production
 
 The next deliverables should focus on:
-1. a versioned item/resource/content catalog with stable IDs and ownership;
-2. a building/interior/landmark catalog and level-design briefs;
-3. a compact player progression/skills specification if the full-game design confirms it adds value beyond the existing character and crafting documents;
-4. detailed save/content schemas and compatibility policy that reconcile proposed system state with the approved MVP save architecture (a cross-system persistence design baseline now exists);
-5. executable test traceability and real target-machine benchmark evidence;
-6. milestone-specific Demo/EA/1.0 scope baselines after playable builds exist.
+1. resolve the conflicting proposed item ID conventions before implementation or save references;
+2. city-specific building/landmark roster, map placement and authored level briefs after geography and city identity are resolved;
+3. line-by-line reconciliation of every system's persistent fields against the save specification and cross-system ownership matrix;
+4. executable test traceability and real target-machine benchmark evidence;
+5. milestone-specific Demo/EA/1.0 scope baselines after playable builds exist.
 
 These are identified as candidate gaps, not as evidence that any specific feature has already been approved.
 
