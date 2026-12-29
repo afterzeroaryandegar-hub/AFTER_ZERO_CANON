@@ -207,8 +207,8 @@ The first full-game content set should begin with these eight practical recipes/
 
 | Recipe ID | Result | Exact proposed inputs | Work time | Work location |
 |---|---|---|---:|---|
-| `recipe.water.boil_small_batch` | 2 units of safe water | 2 untreated-water units + 1 fuel unit; reusable cooking vessel is required but not consumed | 30 min | Food preparation point or valid field heat source |
-| `recipe.food.simple_meal` | 1 prepared meal | 1 fresh produce unit + 1 compatible staple unit + 1 fuel unit; reusable cooking vessel required | 25 min | Food preparation point |
+| `recipe.water.boil_small_batch` | 2 L of safe water | 2 L untreated water + 0.25 L fuel; reusable cooking vessel is required but not consumed | 30 min | Food preparation point or valid field heat source |
+| `recipe.food.simple_meal` | 1 prepared meal | 1 fresh-produce unit + 1 compatible staple unit + 0.25 L fuel; reusable cooking vessel required | 25 min | Food preparation point |
 | `recipe.shelter.window_barricade` | 1 secured window opening | 3 processed-wood units + 6 fasteners | 60 min | Hand work at target opening |
 | `recipe.shelter.door_reinforcement` | 1 reinforced door | 4 processed-wood units + 1 metal component + 8 fasteners | 120 min | Hand work at target door |
 | `recipe.storage.simple_crate` | 1 basic storage crate | 5 processed-wood units + 8 fasteners | 60 min | General workbench |
@@ -218,7 +218,7 @@ The first full-game content set should begin with these eight practical recipes/
 
 **Hard exclusions from the initial recipe set:** player-crafted firearms, ammunition manufacture, specialist infection medicine, advanced pharmaceuticals, explosives, complex electronics, vehicle engine rebuilding, automated factories and large-scale industrial chains. Weapon maintenance and ordinary equipment repair remain separate bounded procedures.
 
-**Shared quantity rules:** one “unit” is the catalog's smallest practical stack unit; the exact mass/volume metadata belongs to the item catalog. A reusable vessel/tool is reserved for the job and returned in the same condition unless an explicit failure event damages it. Fuel is consumed only when the process begins; if interrupted after work starts, elapsed work is retained and inputs already consumed are not silently refunded. The rain collector produces no water by itself; collection begins only when valid rainfall occurs and available storage capacity exists.
+**Shared quantity rules:** one material “unit” is the catalog's smallest practical stack unit; liquids use explicit volume (liters), and the exact mass/volume metadata belongs to the item catalog. A reusable vessel/tool is reserved for the job and returned in the same condition unless an explicit failure event damages it. Fuel is consumed only when the process begins; if interrupted after work starts, elapsed work is retained and inputs already consumed are not silently refunded. The rain collector produces no water by itself; collection begins only when valid rainfall occurs and available storage capacity exists.
 
 **Repair rule:** the proposed 15-point restoration is a single repair action, not a guaranteed full restoration. A tool/clothing item below the minimum repairable condition requires a recovery or replacement route, not repeated free patching.
 
