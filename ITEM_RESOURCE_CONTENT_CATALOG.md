@@ -438,9 +438,9 @@ Use the existing Hunger 0–100 model only; do not add calories, protein, vitami
 | Food ID / portion | Hunger restoration | Direct-use condition |
 |---|---:|---|
 | `item.food.basic.ration` — 1 ration | +35 | Approved profile; consume once per ration |
-| `item.food.packaged.meal` — 1 meal | +40 | Sealed/valid batch; consume once |
+| `item.food.packaged.meal` — 1 meal | +35 | Sealed/valid batch; consume once |
 | `item.food.preserved` — 1 portion | +25 | Valid sealed/opened batch; consume once |
-| `item.food.prepared.meal` — 1 meal | +35 | Valid prepared batch; consume once |
+| `item.food.prepared.meal` — 1 meal | +40 | Valid prepared batch; consume once |
 | `item.food.fresh.ingredient` — 0.25 kg unit | +10 | Only when the batch is explicitly marked ready-to-eat and safe; otherwise preparation required |
 | `item.food.crop.potato`, `item.food.crop.cabbage`, `item.food.crop.carrot` — each 0.25 kg edible portion | +10 | Washed/ready-to-eat safety state required; otherwise use a valid preparation recipe |
 
