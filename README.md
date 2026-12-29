@@ -82,6 +82,7 @@
 - [Art, Visual Identity & Animation Production Bible](ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md)
 - [Item, Resource & Content Catalog Framework](ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md)
 - [Save/Load, Persistence & Content Versioning](SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md)
+- [Save Persistence, Content Versioning & Compatibility](SAVE_PERSISTENCE_CONTENT_VERSIONING_COMPATIBILITY_SPEC.md)
 - [QA, Test Strategy & Performance Validation](QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md)
 - [Production, Demo, Early Access & Release Plan](PRODUCTION_RELEASE_AND_LAUNCH_PLAN.md)
 
