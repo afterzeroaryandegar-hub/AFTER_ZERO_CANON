@@ -807,6 +807,28 @@ These payloads close the selected event families at the content-contract level. 
 - A failed or expired event never manufactures a harsher consequence after the fact; its outcome is bounded by the causal record and owner-system state.
 
 
+### 15.5 Default-scenario event seed templates — Proposed
+
+این جدول، seedهای قابل‌استفاده در هر سه سناریوی آغازین را مشخص می‌کند؛ هیچ‌کدام رویداد تضمینی یا spawn اجباری نیستند. هر instance فقط از یک علت واقعی و ثبت‌شده در سیستم مالک ساخته می‌شود.
+
+| Event family | Causal eligibility | Actor requirement | Location anchor | Resource / outcome owner |
+|---|---|---|---|---|
+| DE-001 — Local Shelter Distress | ظرفیت امن سرپناه از حد معتبر عبور کند، آسیب واقعی ایجاد شود یا مسیر دسترسی آن مختل شود | یک یا چند occupant واقعی؛ نام‌دار بودن لازم نیست | `district.def.north_homes`; یک `building.inst` از archetype خانه/ساختمان جمعی | Building و Economy؛ تعمیر فقط با recipe/مواد واقعی یا تخلیه/انتقال؛ هیچ پناهگاه جدیدی رایگان ظاهر نمی‌شود |
+| DE-002 — Route Disruption | یک blocker واقعی، تخریب، آب‌گرفتگی یا خطر ثبت‌شده دسترسی مسیر را تغییر دهد | گزارش‌دهنده یا کاربر مسیر اختیاری؛ بدون actor هم معتبر است | `route.def.old_bridge` یا `route.def.south_edge_alternate_crossing` | Building/Environment/Threat علت را می‌نویسند؛ Navigation فقط availability را مشتق می‌کند؛ پاک‌سازی/تعمیر از work order واقعی استفاده می‌کند |
+| DE-004 — Local Zombie Pressure | تراکم/فشار واقعی زامبی در اطراف یک مکان شناخته‌شده از آستانه Proposed همان encounter عبور کند | بازمانده یا جامعه‌ای که واقعاً در معرض فشار است | route/building instance دارای ارتباط علّی با encounter | Zombie AI مالک فشار و جابه‌جایی تهدید است؛ بازیکن می‌تواند اجتناب، فریب، مسدودسازی یا درگیری را انتخاب کند؛ پاک‌سازی خودکار ممنوع |
+| DE-005 — Weather Window | وضعیت واقعی هوا یک بازه کوتاه امن/مناسب برای کار بیرونی ایجاد کند | کارگر یا گروهی با وظیفه/قابلیت مرتبط؛ بدون کار فعال، رویداد ساخته نشود | `district.def.south_edge` یا site واقعی کشاورزی/تأسیسات | Environment مالک پنجره هوا؛ Agriculture/Construction/Logistics مالک کار و نتیجه؛ هیچ محصول یا پاداشی بدون اجرای کار ایجاد نمی‌شود |
+| DE-006 — Resource Shortfall | پوشش موجودی قابل‌دسترس برای یک نیاز واقعی به band کمبود برسد | مالک stock یا جامعه/فردی که از کمبود اثر می‌گیرد | انبار/فروشگاه/پناهگاه واقعی در `district.def.market_ward` یا محل ثبت‌شده stock | Economy/Storage مالک stock و coverage؛ اقلام باید item ID واقعی داشته باشند؛ انتقال/تجارت/تولید transaction واقعی است |
+| DE-008 — Medical Capacity Pressure | یک case درمانی معتبر با ظرفیت پزشک/ایستگاه موجود رقابت کند یا صف درمان واقعی ایجاد شود | بیمار واقعی و provider واجد صلاحیت؛ Mara فقط اگر زنده/در دسترس/واجد صلاحیت باشد | `building.def.medical.clinic` یا medical site واقعی | Survival/Health مالک case و queue؛ triage بر پایه فوریت/فایده درمان، نه ثروت یا عضویت؛ ابزار و دارو جداگانه از Economy مصرف می‌شوند |
+| DE-011 — Internal Disagreement | دو یا چند عضو واقعی بر سر stock، route، labor یا تعهد مشخص موضع متفاوت داشته باشند | حداقل دو actor با موضع/منافع قابل‌ردیابی؛ شخصیت نام‌دار اجباری نیست | `landmark.def.civic.node`, `building.def.residential.communal` یا محل واقعی موضوع اختلاف | Community/Faction مالک توافق/تعهد و رابطه نهادی؛ هیچ hidden morality score یا رأی خیالی ساخته نمی‌شود |
+| DE-016 — Consequence Comes Due | یک agreement/obligation واقعی به deadline، شرط اجرا، breach یا نتیجه قابل‌بررسی برسد | دقیقاً طرف‌های ثبت‌شده در agreement؛ actor جایگزین فقط با انتقال معتبر مسئولیت | location و asset ثبت‌شده در همان agreement | Community/Faction مالک وضعیت تعهد؛ Economy/Building/Logistics مالک تحویل فیزیکی/خدمت/دارایی؛ fulfillment، renegotiation یا breach باید provenance داشته باشد |
+
+**قواعد seed و idempotency**
+- این seedها برای SCN-01/02/03 فقط candidate هستند؛ سناریو manifest می‌تواند هرکدام را `eligible`, `delayed` یا `unavailable` ثبت کند، اما نباید علت یا actor را جعل کند.
+- Event instance ID، event family ID و `source_cause_id` سه شناسه جدا هستند. یک علت واحد نباید دو instance فعال از یک خانواده بسازد.
+- actor/location دقیق در زمان ساخت instance از world seed و owner system خوانده می‌شود؛ این سند عمداً مختصات یا نام نمایشی ثابت تحمیل نمی‌کند.
+- اگر actor واجد صلاحیت، مکان معتبر یا resource واقعی وجود ندارد، رویداد ساخته نمی‌شود یا `unavailable` می‌ماند؛ generic survivor فقط در صورت داشتن skill/knowledge/consent/location معتبر جایگزین می‌شود.
+- هر outcome باید به owner system commit شود؛ event presentation یا quest journal حق ایجاد stock، route access، درمان، اعتماد یا مرگ را ندارد.
+- رویدادهای بی‌مداخله می‌توانند از طریق همان علت طبیعی resolve شوند، اما هیچ consequence سخت‌تری صرفاً برای تنبیه بازیکن پس از expiry ایجاد نمی‌شود.
 ## 16. Definition of done
 
 This catalog is ready for a production planning review when:
