@@ -440,7 +440,7 @@ Requirements:
 - punctuation, brackets and inline Latin terms are tested for bidirectional reordering;
 - subtitles, dialogue panels, inventory labels, settings and tooltips are all included in RTL QA.
 
-The exact Persian font, numeral convention and initial release language order remain production decisions and are not fixed here.
+**Proposed localization defaults:** English and Persian are the initial supported languages. On first launch, select a supported operating-system locale; if it is neither English nor Persian, default to English while keeping language selection available. Persian uses Persian numerals in player-facing prose and labels; English uses Latin numerals. Stable IDs, debug labels, file paths and technical identifiers remain ASCII in every locale. The exact Persian font and fallback chain are asset/integration choices, but must support complete glyph coverage, shaping, punctuation and mixed-script bidirectional layout.
 
 ### 12.3 Text expansion and layout
 
