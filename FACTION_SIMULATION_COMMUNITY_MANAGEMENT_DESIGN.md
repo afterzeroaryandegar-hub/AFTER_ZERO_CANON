@@ -775,19 +775,19 @@ Only the already approved MVP scope may be implemented for the vertical slice. A
 
 ## 21. Open design questions
 
-These questions are intentionally not resolved here:
-- What is the final number and identity of factions?
-- Which governance models belong to which specific communities?
-- How much membership overlap is allowed in the final rules?
-- What is the intended simulation cadence and population scale after profiling?
-- Which relationship dimensions should be visible to the player, and at what precision?
-- What are the final diplomacy and conflict thresholds?
-- How are currencies, barter conventions, and long-term credit represented?
-- Which institutions and services can survive leadership turnover?
-- What player-facing tools are appropriate for large communities without creating management overload?
-- Which faction content is part of the first full release versus later expansion?
+The default-scenario content and governance recommendations are now specified in `FACTION_DOSSIERS.md` and `FULL_GAME_DESIGN_COMPLETION_BASELINE.md`:
+- Three substantial communities plus a loose courier network; Watchline and Greenbelt remain optional/alternate-scenario content.
+- Community-specific decision models and a single formal primary membership per survivor.
+- Approximately 25–40 persistent survivors across the default town, with distance-based simulation fidelity.
+- Medical triage, workshop work priority and local route coordination have bounded proposed rules.
 
-These are future product/design decisions or implementation questions. No proposed answer in this document is an approved Canon fact.
+Remaining items are evidence gates rather than immediate Product Owner questions:
+- Measure simulation cadence, population CPU/save cost and off-screen continuity.
+- Tune relationship visibility, thresholds and conflict frequency through repeatable scenarios.
+- Validate leadership turnover, service continuity and no-successor outcomes.
+- Confirm management UI remains low-friction and does not turn the game into a full strategy-management simulator.
+
+Do not add a new faction, governance layer, currency, political system or population tier merely to fill content space.
 
 ## 22. Change governance
 
