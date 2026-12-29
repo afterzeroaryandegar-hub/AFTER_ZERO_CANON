@@ -611,14 +611,17 @@ These are delegated design/production tasks unless they conflict with approved d
 - detailed inventory list layout and capacity presentation;
 - final controller glyph set and device detection behavior;
 - exact accessibility setting list and supported ranges;
-- font selection and Persian numeral convention;
-- initial release language order;
-- final audio bus taxonomy and subtitle styling;
+- final font family and exact Persian font fallback after rendering tests;
+- exact subtitle typography/timing and controller glyph artwork;
+- exact audio bus implementation and mix settings after Godot integration.
 - full map, journal, community and faction navigation model;
 - target resolution matrix and final UI scale presets.
 
 No item above is a blocker to the current MVP definition unless prototype evidence shows that an approved MVP acceptance criterion cannot be met.
 
+
+
+**Localization defaults — Proposed:** English and Persian are the initial language pair. In Persian locale, use Persian numerals for player-facing numeric prose and labels; in English locale, use Latin numerals. Stable IDs, debug labels and technical identifiers remain ASCII in every locale. Persian requires full bidirectional layout, correct shaping, punctuation and mixed-script QA; text alignment alone is not sufficient.
 ## 21. MVP protection and change control
 
 - This document does not add map, journal, dialogue, community management, trade, full settings, full accessibility or controller certification to MVP 0.1.
