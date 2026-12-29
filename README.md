@@ -59,6 +59,7 @@
 - [World & District Bible](WORLD_DISTRICT_BIBLE.md)
 - [Building, Interior Access & Partial Destruction](BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md)
 - [Building, Interior & Landmark Catalog / Level Design Briefs](BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md)
+- [Building, Interior & Landmark Catalog / Level Design Briefs](BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md)
 - [World Simulation & Regional Activity](WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md)
 - [World Environment, Weather & Seasonal System](WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md)
 
@@ -76,14 +77,13 @@
 - [Cross-System State Ownership & Compatibility Matrix](CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md)
 
 ### محتوای نسخه‌دار
-- [Item, Resource & Content Catalog](ITEM_RESOURCE_CONTENT_CATALOG.md)
 - [Item, Resource & Content Catalog Framework](ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md)
+- [Item, Resource & Content Catalog](ITEM_RESOURCE_CONTENT_CATALOG.md)
 
 ### ارائه، تجربه و تولید
 - [UX, UI, Accessibility & Localization](UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md)
 - [Audio, Music & Soundscape Bible](AUDIO_MUSIC_SOUNDscape_BIBLE.md)
 - [Art, Visual Identity & Animation Production Bible](ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md)
-- [Item, Resource & Content Catalog Framework](ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md)
 - [Save/Load, Persistence & Content Versioning](SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md)
 - [QA, Test Strategy & Performance Validation](QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md)
 - [Production, Demo, Early Access & Release Plan](PRODUCTION_RELEASE_AND_LAUNCH_PLAN.md)
