@@ -563,7 +563,7 @@ Rules:
 - The water/resource system owns water stock and quality.
 - Agriculture applies only crop-specific environmental suitability rules.
 - The same environmental condition must not be applied twice through both a global multiplier and a local plot modifier.
-- No exact starting season or climate is inferred from the current design.
+- The default opening season and climate are the Proposed early-autumn/temperate baseline in the Environment and Truth Ledger documents; crop-specific planting suitability follows section 20.1 and remains subject to prototype validation.
 - The approved temperature boundaries for human survival are not automatically crop thresholds.
 
 ### 13.1 Weather events
