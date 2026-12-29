@@ -679,7 +679,7 @@ The following is the first coherent authoring baseline for the selected full-gam
 | `item.material.glass` | 1 pane unit / 0.50 kg | 10 | no condition |
 | `item.material.electrical` | 1 component / 0.15 kg | 20 | no condition |
 | `item.material.mechanical` | 1 component / 0.35 kg | 20 | no condition |
-| `item.material.fuel` | 1 L / 0.75 kg | 20 L | single shared vehicle/crafting fuel class; finite stock |
+| `item.material.fuel` | 1 L reference unit / 0.75 kg per L | 20 L | single shared vehicle/crafting fuel class; finite stock; fractional quantity supported in 0.05 L increments |
 | `item.material.lubricant` | 0.25 L / 0.23 kg | 8 units | sealed; condition not tracked |
 | `item.tool.hand.tool.set` | 1 set / 3.00 kg | 1 | reusable condition 0–100 |
 | `item.tool.cooking.vessel` | 1 vessel / 1.20 kg | 1 | reusable condition 0–100; valid for food/water preparation |
@@ -722,7 +722,7 @@ The following is the first coherent authoring baseline for the selected full-gam
 - “Cool” means a defined protected storage profile; it is not a hidden refrigerator. Ambient values apply only when the item has no valid protected storage.
 - Spoilage changes freshness/quality first. It must not silently turn every expired item into instant poison; food safety is a separate explicit state.
 - Unopened sealed shelf-life, opened shelf-life and contaminated status are separate fields. The economy/storage owner runs the only spoilage clock.
-- Liquids use liters for recipe quantities; inventory weight uses the listed mass conversion. Do not count both liters and kilograms as two separate carried quantities.
+- Liquids use liters for recipe quantities; inventory weight uses the listed mass conversion. Do not count both liters and kilograms as two separate carried quantities. Fuel and other process liquids may use fractional quantities in 0.05 L increments even though 1 L is the reference unit; stack limits remain volume-based and mass is derived from the stored volume. Player-facing fuel quantity may be rounded to 0.1 L, but transaction records retain the exact 0.05 L quantum.
 - Stack limits are per homogeneous batch. Different freshness, contamination or condition states split stacks.
 - The generic agriculture/animal fallback IDs are category references, not recipe inputs where a crop- or product-specific ID exists.
 - Recipe references are normalized as follows: simple meal uses `item.food.fresh.ingredient` + `item.food.staple.basic` and produces `item.food.prepared.meal`; boiling uses `item.water.untreated` and produces the single canonical safe-drinking-water ID `item.water.safe.drink`; rain collector construction uses `item.material.fabric.sheet` plus one installed `item.material.container.rigid` structural component. Do not create a separate treated-water output ID. Reusable cooking vessel is a required tool profile, not a consumed input. The rigid container is consumed into the structure and may be recovered only through explicit dismantling.
