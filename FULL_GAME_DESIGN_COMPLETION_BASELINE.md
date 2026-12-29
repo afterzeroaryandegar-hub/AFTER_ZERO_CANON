@@ -334,7 +334,36 @@ For full-game production, prioritize:
 
 The existing specialist catalogs are source pools. Their entries are not a mandatory shipping quota.
 
-## 12. Completion and validation gates
+## 12. Recommended full-game content envelope
+
+The following is a scope-control recommendation for the first complete commercial release, not a mandatory asset quota. It deliberately keeps the game smaller than an open-world city sandbox.
+
+| Content area | Recommended envelope |
+|---|---|
+| World | One continuous fictional town; five broad areas; one main river; one compact route network |
+| Major landmarks | 6–8 useful landmarks, each serving at least two gameplay purposes |
+| Building families | 8–12 reusable exterior/interior archetypes, with authored interiors reserved for high-value locations |
+| Named central survivors | Around five central characters; additional survivors are mostly systemic or role-based |
+| Active communities | 3–4 substantial groups in the default scenario; other candidate groups may be absent, small or represented by contacts |
+| Zombie roster | One primary infected archetype; variation comes from condition, damage and context |
+| Weapons | A compact role-based roster; avoid near-duplicate variants and loot-tier inflation |
+| Vehicles | Three primary utility roles: small car, utility van/pickup, heavier service vehicle |
+| Main story | Select roughly 8–12 of the existing 16 main-quest concepts for the default scenario; combine or omit redundant beats |
+| Side stories | Select roughly 8–12 of the existing 16 side-quest concepts; do not require completion of all |
+| Dynamic events | Start with 6–8 event families with strict concurrency/cooldown limits |
+| Farming | A small garden/allotment loop with a short crop list; livestock is optional and limited |
+| Endings | Four outcome families already defined; results derive from world state, not a morality score |
+
+### 12.1 Content selection rules
+
+- Reuse locations and characters where it creates continuity; do not add a new location for every quest.
+- Every named character must have a gameplay or narrative function, a credible information source, and valid absent/dead/unknown handling.
+- Every building interior must justify its production cost through resources, story, shelter, trade, route choice or community use.
+- Every item must have a distinct use, source, trade or production role. Cosmetic variants do not need separate item definitions unless they affect play.
+- Dynamic events must emerge from local state and causal triggers; they must not be random distractions unrelated to the player's world.
+- If the content envelope causes performance, QA or production pressure, reduce content quantity before reducing system clarity or persistence integrity.
+
+## 13. Completion and validation gates
 
 A design topic is complete when:
 - Its purpose, scope and non-goals are explicit.
@@ -348,7 +377,7 @@ A design topic is complete when:
 
 A balance topic is **not validated** until a prototype has been tested. A performance target is **not met** until benchmark evidence exists. A release plan is **not approval to release**.
 
-## 13. Explicitly deferred or excluded
+## 14. Explicitly deferred or excluded
 
 Do not add to current production without a separate scope decision:
 - Multiplayer, co-op, online services, cloud saves or accounts.
@@ -362,7 +391,7 @@ Do not add to current production without a separate scope decision:
 - A universal currency by default.
 - Paid APIs or services required for offline gameplay.
 
-## 14. Authority and status
+## 15. Authority and status
 
 This document consolidates the Project Director's recommended design choices to close delegated gaps. It does not silently rewrite the approved GDD or Decision Log. Product identity, scope and approved anchors remain controlled by those documents. Any recommendation here that changes an approved decision is invalid and must be ignored until formally approved. Proposed names, narrative details and content remain clearly identified as proposals until the appropriate Canon record is made.
 
