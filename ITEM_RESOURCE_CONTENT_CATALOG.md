@@ -675,6 +675,7 @@ The following is the first coherent authoring baseline for the selected full-gam
 | `item.material.fastener` | 1 fastener / 0.02 kg | 100 | no condition |
 | `item.material.fabric` | 1 fabric unit / 0.20 kg | 20 | no condition |
 | `item.material.fabric.sheet` | 1 sheet unit / 0.50 kg | 10 | no condition; distinct recipe input |
+| `item.material.container.rigid` | 1 rigid container / 1.50 kg | 1 | structural component; consumed when installed, recoverable only through explicit dismantling |
 | `item.material.leather` | 1 unit / 0.25 kg | 20 | no condition |
 | `item.material.glass` | 1 pane unit / 0.50 kg | 10 | no condition |
 | `item.material.electrical` | 1 component / 0.15 kg | 20 | no condition |
