@@ -6,7 +6,7 @@
 - Purpose: translate the district and building design framework into a reusable candidate content taxonomy, authoring briefs and validation templates.
 - Scope: building archetypes, interior archetypes, landmarks, points of interest, room grammars, level-design briefs, content tiers, stable IDs, resource/route roles and production handoff.
 - MVP boundary: no new content is added to MVP 0.1. The MVP uses only its approved small neighborhood, one home/safehouse and a few limited buildings.
-- All IDs, archetypes, example briefs and placements in this document are proposed. No city, country, district count, named landmark, exact building count or final loot placement is approved here.
+- The recommended setting baseline is a compact fictional town with five broad areas and one main river; Greybridge is a working name and the country/real-world coordinates remain unnamed. This catalog's IDs, archetypes, exact placements, building counts and loot locations remain Proposed.
 
 ## 1. Purpose
 
@@ -214,7 +214,7 @@ Room archetypes are semantic starting points. A final room must be composed and 
 | `landmark.def.elevated.route` | Bridge/overpass/raised route | vertical navigation and chokepoint |
 | `landmark.def.perimeter` | Wall/fence/perimeter structure | communicates controlled or restricted space |
 
-These roles do not assert that the final city contains a river, rail line, bridge, hospital tower or any specific real-world feature.
+These are reusable landmark roles. The current recommended town baseline includes one main river, an old bridge, a short rail/industrial spur and a local medical facility; exact placement and final building form remain production choices. A hospital tower is not required.
 
 ### 8.2 POI roles
 
@@ -455,8 +455,8 @@ Validates navigation, visibility, interactions, save/restore, fairness, localiza
 
 ## 16. Open content decisions and unknowns
 
-- Final city geography and architectural reference.
-- Exact district layout, count, names and boundaries.
+- Detailed blockout coordinates and final architectural asset references; the recommended five-area compact layout is defined in `WORLD_DISTRICT_BIBLE.md`.
+- Exact street/block boundaries and final placement of buildings within those areas.
 - Final roster and counts of signature/important/common buildings.
 - Which landmarks are essential to navigation and story.
 - Exact building and interior modular kits.
@@ -476,7 +476,7 @@ These are not all immediate Product Owner questions. The team should develop rep
 - No candidate ID or brief is Canon without approval.
 - A content change must identify affected routes, quests, resources, AI, audio, save data, localization and QA.
 - Never silently expand MVP or imply that a catalog entry is implemented.
-- Exact city, building counts, content placement and balancing remain open until grounded by level prototypes and performance evidence.
+- Exact map dimensions, building counts, final POI coordinates, interior allocation and loot placement remain production parameters until grounded by level prototypes and performance evidence.
 
 ---
 
