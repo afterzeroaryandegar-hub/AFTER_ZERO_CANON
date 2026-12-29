@@ -65,7 +65,8 @@ These values are product decisions. This document does not change them.
 - Night is more dangerous, but the player is not forbidden from going outside.
 - The approved initial SimulationClock design is:
   - Ordinary time: 12 times real time.
-  - Sleep/rest: 60 times real time.
+  - Optional 24x fast-forward: Proposed; available only in safe/low-pressure states.
+  - Sleep/rest: 60 times real time; interrupted by a credible threat.
   - Fixed step: one in-game second.
   - Maximum six fixed steps per frame.
 - Combat may be paused.
@@ -484,7 +485,8 @@ The environment system consumes the approved SimulationClock. It must not create
 
 Approved initial time rules:
 - Ordinary time advances at 12x real time.
-- Sleep/rest advances at 60x real time.
+- Optional 24x fast-forward is a Proposed SimulationClock mode for safe/low-pressure states only; combat or immediate danger disables it.
+- Sleep/rest advances at 60x real time and is interrupted by a credible threat.
 - Fixed step is one in-game second.
 - Maximum six fixed steps per frame.
 - Combat pause is allowed.
