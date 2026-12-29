@@ -207,7 +207,7 @@ The first full-game content set should begin with these eight practical recipes/
 
 | Recipe ID | Result | Exact proposed inputs | Work time | Work location |
 |---|---|---|---:|---|
-| `recipe.water.boil_small_batch` | `item.water.treated` × 2 L | `item.water.untreated` × 2 L + `item.material.fuel` × 0.25 L; reusable cooking-vessel tool profile required, not consumed | 30 min | Food preparation point or valid field heat source |
+| `recipe.water.boil_small_batch` | `item.water.safe.drink` × 2 L | `item.water.untreated` × 2 L + `item.material.fuel` × 0.25 L; reusable cooking-vessel tool profile required, not consumed | 30 min | Food preparation point or valid field heat source |
 | `recipe.food.simple_meal` | `item.food.prepared.meal` × 1 | `item.food.fresh.ingredient` × 1 + `item.food.staple.basic` × 1 + `item.material.fuel` × 0.25 L; reusable cooking-vessel tool profile required, not consumed | 25 min | Food preparation point |
 | `recipe.shelter.window_barricade` | 1 secured window opening | `item.material.wood.processed` × 3 + `item.material.fastener` × 6 | 60 min | Hand work at target opening |
 | `recipe.shelter.door_reinforcement` | 1 reinforced door | `item.material.wood.processed` × 4 + `item.material.metal.component` × 1 + `item.material.fastener` × 8 | 120 min | Hand work at target door |
