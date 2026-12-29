@@ -814,7 +814,7 @@ The eight selected event families use these minimum payloads. The event system c
 | DE-016 — Consequence Comes Due | A previously recorded agreement, repair, warning, delegation or obligation reaches its declared check condition; originating owner | source decision/event ID, original terms, due condition/time, parties, current evidence, already-applied effect keys | Fulfil, renegotiate, release, breach, invalidate; apply only the predeclared bounded consequence and expire when resolved/invalidated |
 
 **Shared event lifecycle rules**
-- Authored named cast references use `CHR_NPC_###` from Character Bible; generated survivors use persistent runtime entity IDs. Display names are never persistent quest/event keys.
+- Authored named cast references use `CHR_NPC_###` from Character Bible; generated survivors use persistent runtime entity IDs. Display names are never persistent quest/event keys. Location references use stable `district.def.*`, `building.def.*`/`building.inst.*` and `landmark.def.*`/`landmark.inst.*` IDs, not localized labels.
 - Every event instance has one immutable causal source ID and one idempotency/effect key. Re-evaluation may update eligibility or presentation but cannot create a second instance for the same unresolved cause.
 - A notification is not the event itself. Player awareness, notification state and objective world state are separate records.
 - Events with no credible player action may still resolve off-screen, but the player is informed only through a plausible knowledge path.
