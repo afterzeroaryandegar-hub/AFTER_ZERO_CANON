@@ -385,16 +385,17 @@ Approved، In Production و Validated وضعیت‌های متفاوت‌اند 
 
 این Bible چارچوب مشترک است. خروجی‌های بعدی باید به ترتیب وابستگی تولید شوند:
 
-| اولویت | خروجی | محتوای اصلی | وابستگی |
-|---|---|---|---|
-| 1 | World Timeline & Truth Ledger | خط زمانی، حقایق قطعی، شایعات و مجهولات | تأیید چارچوب روایی |
-| 2 | World & District Bible | ساختار شهر، مناطق، نقاط شاخص و تاریخچه محلی | Timeline |
-| 3 | Faction Dossiers | پرونده گروه‌ها، روابط و وضعیت آغازین | World Bible |
-| 4 | Character Bible | شخصیت‌های کلیدی، روابط و مسیرهای شخصی | Faction Dossiers |
-| 5 | Main Narrative Outline | نقاط عطف، ساختار و مسیرهای اصلی | چارچوب روایی و جهان |
-| 6 | Quest & Event Catalog | مأموریت‌ها، رویدادها و شروط/پیامدها | Narrative Outline |
-| 7 | Dialogue & Localization Pack | دیالوگ‌ها، کلیدها، واژه‌نامه و زیرنویس | Character/Quest Specs |
-| 8 | MVP Narrative Pack | محتوای دقیق Vertical Slice | MVP Scope و محتوای تأییدشده |
+| خروجی | مرجع موجود | وضعیت فعلی |
+|---|---|---|
+| Timeline & Truth Ledger | `WORLD_TIMELINE_TRUTH_LEDGER.md` | موجود؛ Canon/Proposed/Unknown تفکیک شده |
+| World & District Bible | `WORLD_DISTRICT_BIBLE.md` | موجود؛ پنج ناحیه فشرده و ترکیب معماری پیشنهادی |
+| Faction Dossiers | `FACTION_DOSSIERS.md` | موجود؛ شش الگوی گروه، ترکیب محدود سناریوی پیش‌فرض |
+| Character Bible | `CHARACTER_BIBLE.md` | موجود؛ پنج شخصیت محوری پیشنهادی و قواعد مرگ/جانشینی |
+| Main Narrative Outline | `MAIN_NARRATIVE_OUTLINE.md` | موجود؛ پنج حرکت روایی، چهار پایان اصلی و دو وضعیت تداوم |
+| Main Quest Catalog | `MAIN_QUEST_CATALOG.md` | موجود؛ 16 کارت پیشنهادی، 12 مورد منتخب سناریوی پیش‌فرض |
+| Side Quest & Dynamic Event Catalog | `SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md` | موجود؛ 16 مأموریت فرعی و 16 خانواده رویداد پیشنهادی |
+| Dialogue & Conversation Bible | `DIALOGUE_CONVERSATION_BIBLE.md` | موجود؛ قرارداد دیالوگ، دانش، انتخاب، تداوم و بومی‌سازی |
+| MVP narrative boundary | `MVP.md` و بخش MVP اسناد روایت | مرجع دامنه؛ هیچ محتوای کامل روایی به MVP اضافه نشده |
 
 ## 17. موارد نیازمند تصمیم یا بازبینی مالک محصول
 
@@ -418,13 +419,14 @@ Approved، In Production و Validated وضعیت‌های متفاوت‌اند 
 
 ## 19. برنامه اقدام بعدی
 
-1. بازبینی این چارچوب و ثبت اصلاحات لازم بدون بازکردن تصمیم‌های مصوب.
-2. تهیه World Timeline & Truth Ledger با تفکیک Canon، Proposed، Rumor و Unknown.
-3. تدوین World & District Bible در سطح ساختار و کارکرد مناطق، بدون تثبیت جغرافیای نهایی پیش از شواهد طراحی.
-4. ارائه الگوی گروه‌ها و چند پرونده پیشنهادی با انگیزه‌ها و محدودیت‌های متوازن.
-5. تدوین Character Bible و Main Narrative Outline.
-6. ساخت MVP Narrative Pack کوچک و مستقل از قابلیت‌های خارج از MVP.
-7. ارجاع فقط تصمیم‌های واقعاً هویت‌ساز یا تغییردهنده دامنه به مالک محصول.
+خروجی‌های بنیادی روایت و جهان در جدول بخش 16 ایجاد شده‌اند. کارهای بعدی به‌جای تولید اسناد تکراری عبارت‌اند از:
+1. ممیزی جزئیات و ارجاعات میان Timeline، Character، Faction، Main Narrative، Quest و Dialogue.
+2. تکمیل ماتریس وضعیت شخصیت‌ها برای مرگ، غیبت، جابه‌جایی و نبود شخصیت در سناریوهای جایگزین.
+3. تکمیل نگاشت مأموریت‌های منتخب به سه جامعه اصلی و شبکه Relay، با مسیرهای معتبر در صورت مرگ یا غیبت شخصیت.
+4. بررسی صحت اطلاعات هر دیالوگ نسبت به منبع، زمان، مکان و سطح دانش گوینده.
+5. نگه‌داشتن منشأ عفونت و علت قطعی فروپاشی به‌عنوان Unknown؛ مگر آنکه محتوای آینده واقعاً به پاسخ نیاز داشته باشد.
+6. اجرای QA روایت، شاخه‌ها، تداوم Save و بومی‌سازی پس از وجود build قابل‌بازی.
+7. هر تغییر Canon یا MVP فقط از مسیر رسمی تصمیم ثبت شود؛ پیشنهادهای اجرایی کم‌ریسک در اسناد Proposed باقی بمانند.
 
 ---
 
