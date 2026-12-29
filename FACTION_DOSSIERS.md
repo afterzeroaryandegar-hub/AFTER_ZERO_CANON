@@ -72,7 +72,7 @@
 
 Watchline و Greenbelt در سناریوی پیش‌فرض به‌عنوان گروه‌های بزرگ مستقل فعال نیستند. می‌توان از یک دیده‌بان یا مزرعه‌دار مستقل به‌عنوان NPC/تماس محدود استفاده کرد؛ پرونده‌های کامل این دو گروه برای سناریوهای جایگزین و توسعه بعدی حفظ می‌شوند. این انتخاب تعداد گروه‌ها را در تمام بازی محدود نمی‌کند؛ فقط ترکیب آغازین سناریوی پیش‌فرض را کنترل می‌کند.
 
-**اصل اتصال روایی:** Mara Voss با Lifeline، Elias Ward با The Works، Nia Cole با Relay Network، و Tomas Bell و June Mercer با Common Ground پیوند اولیه دارند. این پیوندها نقش اجتماعی‌اند، نه تضمین وفاداری یا مصونیت از مرگ.
+**اصل اتصال روایی:** Mara Voss (`CHR_NPC_001`) با Lifeline، Elias Ward (`CHR_NPC_002`) با The Works، Nia Cole (`CHR_NPC_003`) با Relay Network، و Tomas Bell (`CHR_NPC_004`) و June Mercer (`CHR_NPC_005`) با Common Ground پیوند اولیه دارند. این پیوندها نقش اجتماعی‌اند، نه تضمین وفاداری یا مصونیت از مرگ.
 
 ### 3.2 Default-scenario governance and membership rules — Proposed
 
