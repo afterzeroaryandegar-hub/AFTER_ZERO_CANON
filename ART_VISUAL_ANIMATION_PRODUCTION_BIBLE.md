@@ -1,0 +1,673 @@
+# AFTER ZERO — Art, Visual Identity & Animation Production Bible
+
+- Status: **WORKING DRAFT — PROPOSED; NOT CANON**
+- Authority: approved GDD.md, DECISIONS.md, MVP.md and approved P0 technical architecture.
+- Scope: visual production principles, environment/character/prop art, animation, lighting, materials, VFX, asset pipeline, content tiers and visual QA.
+- MVP boundary: this document does **not** expand MVP 0.1 and does not authorize final-art production in P0.
+- Target: Windows PC, Godot 4.8 Stable, Compatibility Renderer, GDScript; low-end target hardware is a mandatory production constraint.
+
+> This bible turns the approved Stylized Realistic 3D identity and camera direction into a proposed art-production framework. It does not approve a final palette, city location, character designs, named asset roster, polygon budgets, texture resolutions, animation counts or a final rendering technique. Those require prototypes and target-machine evidence.
+
+## 1. Purpose and visual identity
+
+AFTER ZERO is a grounded 3D survival game set several months after civilizational collapse. Its visual identity must balance:
+- recognizable contemporary human environments;
+- believable wear, abandonment and adaptation;
+- readable threats and navigable spaces from an elevated oblique camera;
+- emotional human presence and the possibility of rebuilding;
+- visual richness with strict performance discipline.
+
+The approved art direction is **Stylized Realistic 3D**. The game is not Pixel Art, generic low-poly, cubic voxel or 2D. Stylization is used to support readability, production consistency and performance; it must not erase material credibility or the grounded tone.
+
+The player camera is Elevated Third-Person Oblique / Isometric-readable, with free 360-degree rotation around the character, adjustable distance and smart obstruction handling. First-person and over-the-shoulder views are not the primary presentation.
+
+## 2. Authority and precedence
+
+1. Approved product decisions in GDD.md and DECISIONS.md control identity and experience.
+2. MVP.md controls the approved vertical-slice content boundary.
+3. TECHNICAL_ARCHITECTURE.md controls current P0 technical constraints.
+4. This bible proposes production methods and quality standards.
+5. Visual prototypes and performance measurements inform iteration but do not silently alter approved product identity.
+
+### 2.1 Approved constraints
+
+- Stylized Realistic 3D identity.
+- Elevated Third-Person Oblique / Isometric-readable camera.
+- Smart camera follow, free 360-degree rotation and adjustable distance.
+- Indoor readability through controlled fading, transparency or hiding of obstructing geometry.
+- A large, connected city in the full product, with distinct regional families.
+- Most buildings should be enterable, but not every building needs a complete interior.
+- Partial, purposeful destruction rather than full physical collapse of every structure.
+- Character customization includes gender, face, hair and base clothing, with later appearance changes through clothing/equipment.
+- The world should feel worn and credible; hope and human rebuilding remain visually present.
+- Performance and readability take priority over unnecessary simulation or detail.
+
+### 2.2 Proposed details
+
+Palette, color scripts, material response, geometry density, character proportions, animation style, camera parameters, VFX, asset budgets and production tiers in this document are proposals.
+
+## 3. Visual pillars
+
+1. **Grounded stylization:** believable form and material cues, selectively simplified for readability and performance.
+2. **Camera-first composition:** silhouettes, landmarks, interaction points and threats remain readable from the gameplay camera.
+3. **Material storytelling:** wear, damage, repairs, weathering and reuse communicate history.
+4. **Human-scale contrast:** personal spaces, community activity and traces of ordinary life counterbalance urban decay.
+5. **Functional art:** every high-cost detail must support navigation, gameplay, identity or narrative.
+6. **Consistent world logic:** exterior, interior, props, lighting and damage states agree.
+7. **Selective destruction:** damage is authored and purposeful, not unrestricted physics.
+8. **Scalable fidelity:** near-player assets receive detail; distant assets use efficient silhouettes and material grouping.
+9. **Accessibility and clarity:** color and VFX do not obscure essential information.
+10. **Production sustainability:** modular kits and reuse support a coherent large world without asset sprawl.
+
+## 4. Visual non-goals
+
+- Photorealism at any performance cost.
+- Generic low-poly or voxel presentation.
+- Pixel-art or 2D visual identity.
+- Unrestricted procedural asset generation without authored quality control.
+- Full destructible buildings and soft-body simulation.
+- Unique bespoke interiors for every building.
+- High-frequency surface detail that is invisible at the gameplay camera.
+- Excessive post-processing that harms readability or low-end performance.
+- Visual effects that communicate mechanics not supported by gameplay systems.
+- A fixed real-world city or climate before it is approved.
+- Final-art requirements for P0 technical blockout.
+
+## 5. Visual hierarchy and camera readability
+
+### 5.1 Primary gameplay view
+
+All critical art assets must be evaluated at the actual elevated oblique gameplay camera, not only in close-up editor views.
+
+Priority hierarchy:
+1. player silhouette and current action;
+2. immediate threats and attack/contact readability;
+3. traversable ground and route boundaries;
+4. doors, containers and valid interaction targets;
+5. nearby cover and visibility blockers;
+6. navigation landmarks and building identity;
+7. environmental storytelling and decorative detail.
+
+Decorative elements must not visually compete with higher-priority gameplay information.
+
+### 5.2 Silhouette and scale
+
+- Player, zombie and key interactables need distinct silhouettes at normal gameplay zoom.
+- Important body parts and equipment must not merge into one unreadable shape.
+- Zombie damage states must be visually consistent with actual capability changes.
+- Scale relationships between doors, furniture, vehicles, characters and world geometry must remain coherent.
+- Do not rely on tiny texture details to distinguish important objects.
+
+### 5.3 Camera rotation and distance
+
+Assets and environment compositions must remain readable through the approved 360-degree camera rotation. Avoid relying on a single fixed view to hide weak geometry or reveal a mandatory route.
+
+The camera may adjust distance and obstruction handling, but assets must not assume that the camera always occupies one exact position.
+
+### 5.4 Occlusion and interiors
+
+- The player and nearby threats must remain locatable when walls or ceilings obstruct the camera.
+- Obstruction fading/transparency must preserve enough geometry to understand room layout.
+- Fading must not make enemies or interactables disappear unpredictably.
+- Occlusion transitions should avoid rapid flicker as the camera crosses thresholds.
+- The chosen method must be tested with overlapping buildings, narrow rooms and doorways.
+- Do not create a general-purpose expensive world-visibility framework before the MVP prototype demonstrates need.
+
+## 6. Color, value and material language
+
+### 6.1 Palette strategy
+
+The palette should be built around environmental identity and visual hierarchy, not a universal brown/grey apocalypse filter.
+
+Proposed palette families:
+- neutral structural materials: concrete, plaster, brick, asphalt and weathered metal;
+- organic materials: soil, wood, foliage and water;
+- human traces: textiles, household objects, signage and personal color accents;
+- threat readability: controlled contrast for infected silhouettes and critical interactions;
+- rebuilding cues: repaired, maintained or repurposed areas that contrast with neglected surroundings.
+
+Exact hue families and color scripts remain open until the city geography, climate and art prototype are established.
+
+### 6.2 Value hierarchy
+
+- Walkable surfaces should separate from vertical walls and blocking geometry.
+- Interactive objects need clear visual affordances without excessive glowing outlines.
+- Threat silhouettes must remain readable in dark interiors and against varied outdoor backgrounds.
+- Avoid large areas of equal value that flatten navigation.
+- Use color contrast together with shape, edge, material and placement; never rely on color alone.
+
+### 6.3 Material response
+
+Each material family should define:
+- base color range;
+- roughness/reflectance behavior;
+- normal/detail scale appropriate to camera distance;
+- wear and damage patterns;
+- wetness/dirt response if supported;
+- interior/exterior use;
+- performance tier and texture reuse strategy.
+
+Do not create unique shader complexity for every prop. Prefer a compact, consistent material library.
+
+### 6.4 Weathering and decay
+
+Weathering should be contextual:
+- exposure to rain, sun and wind;
+- material age and maintenance;
+- human use and repair;
+- local contamination or damage;
+- post-collapse occupation and scavenging.
+
+Avoid applying the same grunge overlay to every surface. Decay should tell a location-specific story.
+
+## 7. Environment art and city production
+
+### 7.1 Authored structure with controlled reuse
+
+The city uses authored anchors and a coherent district framework. The visual pipeline should support:
+- authored landmarks and high-value buildings;
+- modular building families;
+- reusable façade and interior kits;
+- district-specific prop and material sets;
+- selected procedural variation only where deterministic rules and quality gates exist.
+
+Procedural generation must not produce arbitrary incoherent building entrances, blocked routes or impossible interior/exterior relationships.
+
+### 7.2 District visual identity
+
+The six approved district families are:
+- Residential;
+- Commercial;
+- Industrial;
+- Medical;
+- Military/Security;
+- Outskirts.
+
+Each district should have a visual profile:
+- building massing and height range;
+- street width and block rhythm;
+- dominant materials and construction age;
+- signage and street furniture;
+- vegetation and open-space pattern;
+- lighting and night identity;
+- damage/abandonment pattern;
+- human occupation or adaptation traces.
+
+The exact visual profiles depend on the final city and remain proposed.
+
+### 7.3 Building production tiers
+
+Proposed production tiers:
+- **Tier A — Landmark / authored interior:** unique silhouette, authored interior and bespoke narrative/gameplay details.
+- **Tier B — Modular enterable:** reusable shell and interior kit with controlled layout variation.
+- **Tier C — Exterior / limited access:** credible exterior with limited or no full interior.
+
+These tiers are production tools and should not be exposed as player-facing quality labels.
+
+### 7.4 Interior design
+
+- Interior routes must be readable from the camera.
+- Doorways, stairwells and room transitions need clear collision and visibility behavior.
+- Furniture placement must preserve traversable space and interaction reach.
+- Reusable room modules should vary in layout, clutter and narrative dressing.
+- Avoid repeated identical rooms within the same visible block.
+- Interiors should have purposeful loot, threat, shelter or narrative value.
+- Empty rooms are acceptable where they support pacing or spatial realism, but not as a substitute for useful content in high-value buildings.
+
+### 7.5 Environmental storytelling
+
+Use props, spatial arrangement, damage, signage, personal belongings and repaired objects to imply:
+- prior ordinary life;
+- evacuation or failed shelter attempts;
+- improvised survival;
+- human conflict or cooperation;
+- local adaptation and rebuilding.
+
+Do not encode critical lore only in a tiny prop that most players cannot see. Environmental clues should have a readable hierarchy and, where necessary, a text/journal support path.
+
+## 8. Props, interactables and destruction
+
+### 8.1 Prop categories
+
+Proposed prop groups:
+- structural and architectural;
+- household and personal;
+- commercial and storage;
+- medical and service;
+- industrial and maintenance;
+- security and defensive;
+- natural and environmental;
+- gameplay interactables.
+
+Each prop should have a clear purpose: navigation, interaction, resource, cover, narrative, world identity or atmosphere.
+
+### 8.2 Interactable visual states
+
+For each interactable, define:
+- idle/available;
+- focused or targeted;
+- unavailable/blocked;
+- active/in progress;
+- opened/used;
+- damaged or destroyed where applicable.
+
+State changes should be communicated by geometry, animation, material or concise UI feedback. Avoid universal glowing outlines that flatten the world.
+
+### 8.3 Destruction model
+
+The approved product direction is partial, purposeful destruction. Candidate destructible classes:
+- doors and locks;
+- windows and glass;
+- selected barriers;
+- selected furniture or cover;
+- authored structural sub-elements with clear gameplay value.
+
+Destruction must:
+- be tied to a validated gameplay event;
+- update collision and navigation consistently;
+- preserve stable identity for save/load;
+- use bounded debris and effects;
+- avoid full building collapse unless a future approved design specifically authorizes it.
+
+### 8.4 Damage states
+
+A destructible asset should define a finite set of authored states rather than arbitrary continuous mesh deformation. Damage state changes should have clear thresholds and persistence semantics.
+
+## 9. Character art and customization
+
+### 9.1 Character identity
+
+Characters are ordinary human survivors, not superhero archetypes. Visual identity should emerge from:
+- body proportions and posture;
+- clothing and equipment;
+- age-appropriate presentation;
+- occupation and practical history;
+- current condition and environmental context;
+- personal details and belongings.
+
+Avoid stereotypes that reduce faction, occupation or personality to one costume.
+
+### 9.2 Player customization
+
+Approved customization categories:
+- gender;
+- face;
+- hair;
+- base clothing;
+- later clothing/equipment changes in the world.
+
+Proposed production approach:
+- modular hair and clothing sets;
+- bounded face-shape and feature variation;
+- shared skeleton/rig where practical;
+- controlled material variants;
+- equipment compatibility and clipping review.
+
+Do not promise unlimited sliders, full body morphing or bespoke animation per customization option.
+
+### 9.3 NPC differentiation
+
+Important NPCs need distinctive authored visual signatures. Generic survivors may use modular combinations, but must avoid obvious repeated clones in a small visible group.
+
+Visual variation must be data-driven and reproducible where persistent identity matters. A saved survivor must not change appearance randomly on every load.
+
+### 9.4 Character condition
+
+Visual damage or condition cues must correspond to authoritative gameplay state. Do not show severe injury, infection or exposure symptoms that the gameplay system does not actually apply.
+
+Infection is bite-based and follows the approved timing/treatment rules; visual presentation must not invent fever or weakness stages before the approved infection state requires a visible cue.
+
+## 10. Zombie visual identity
+
+### 10.1 Core identity
+
+The approved direction is one primary classic, instinctive zombie type with limited variation. Avoid fantasy mutations, boss monsters, supernatural abilities or an expanding special-infected roster.
+
+### 10.2 Variation
+
+Proposed variation axes:
+- body build and proportions;
+- clothing from plausible pre-collapse roles;
+- age range and physical presentation;
+- damage and decay;
+- movement posture and capability state.
+
+Variation must not imply a different gameplay archetype unless one is separately approved.
+
+### 10.3 Damage and capability correspondence
+
+- A damaged leg should visually support the actual movement impairment.
+- Head/body damage should be consistent with health and capability rules.
+- Falls and recovery animations must match the movement state.
+- Detached or damaged body parts must be limited to supported gameplay cases.
+- Avoid random gore that does not correspond to a valid hit or state transition.
+
+### 10.4 Readability
+
+Zombie silhouettes and motion must remain recognizable in crowds, shadows, interiors and varied district materials. Distinguish idle, detection, pursuit, attack commitment, hit reaction and incapacitation through animation and posture, not color alone.
+
+## 11. Animation principles
+
+### 11.1 General style
+
+Animation should feel weighted and grounded, with readable anticipation and follow-through. Avoid exaggerated cartoon motion or unnecessarily slow simulation that makes controls feel unresponsive.
+
+### 11.2 Player animation coverage
+
+Proposed core set:
+- idle and locomotion;
+- walk/run/stealth locomotion;
+- start/stop and turn transitions;
+- interaction and pickup;
+- door/container actions;
+- melee and ranged handling for implemented weapons;
+- hit reaction, stumble, fall and recovery;
+- rest/safehouse interaction;
+- death and session end.
+
+Only the animations required by the current production stage should be created. MVP needs a minimum coherent subset.
+
+### 11.3 Zombie animation coverage
+
+Proposed core set:
+- idle variation;
+- walk/shuffle;
+- detection reaction;
+- pursuit;
+- attack anticipation and contact;
+- recovery and turn;
+- hit reactions by broad damage class;
+- fall, downed and recovery where supported;
+- incapacitation/death.
+
+Animation state must not claim an attack has landed before gameplay hit validation.
+
+### 11.4 Animation state ownership
+
+- Gameplay state machine owns authoritative action state.
+- Animation reads state and presents it.
+- Animation events may request a gameplay event only at explicitly validated timing points; they must not independently apply damage or inventory changes.
+- Hit windows and interaction commits must have a testable owner and not depend on a visual frame that changes with import settings.
+- Missing animation must not break the gameplay state transition.
+
+### 11.5 Root motion and movement
+
+For the MVP and target hardware, prefer predictable code-driven movement with animation presentation unless a tested use case proves root motion necessary. Root motion must not create collision divergence, movement exploits or platform-specific behavior.
+
+## 12. Rigging, skeletons and retargeting
+
+Proposed pipeline:
+- use a compact number of shared humanoid skeleton profiles;
+- separate character-specific mesh proportions from gameplay collision dimensions;
+- validate retargeting on representative body types and clothing;
+- define attachment sockets for equipment only where needed;
+- avoid excessive bone counts and per-character unique rigs;
+- keep facial animation scope proportional to camera distance and dialogue importance.
+
+The final rig and toolchain remain open pending asset tests in Godot 4.8.
+
+## 13. Lighting and time-of-day presentation
+
+Lighting should support navigation, mood and spatial continuity without making the world unreadable.
+
+Proposed rules:
+- day/night changes are visible and coherent with the authoritative clock;
+- interiors have plausible sources and readable gameplay lighting;
+- player visibility and threat readability remain fair;
+- darkness should create atmosphere, not require pixel-perfect inspection;
+- local light sources have bounded cost and sensible shadow behavior;
+- high-cost dynamic shadows are prioritized near the player;
+- distant areas use simplified lighting and baked/low-cost techniques where appropriate.
+
+Exact exposure, color temperature, shadow quality and lighting style remain prototype decisions.
+
+## 14. VFX and screen-space effects
+
+VFX should be brief, purposeful and bounded:
+- impact and debris;
+- muzzle flash and projectile feedback;
+- dust, rain, fog and weather effects;
+- blood and damage feedback where appropriate;
+- interaction confirmation;
+- selected environmental effects.
+
+Rules:
+- VFX must not obscure critical silhouettes or route boundaries.
+- Avoid large numbers of persistent particles.
+- Prefer low-cost particle counts and short lifetimes on target hardware.
+- Screen shake and post-processing must be configurable where practical.
+- Avoid excessive motion blur, chromatic aberration, bloom or full-screen distortion.
+- A visual effect must not communicate a gameplay state that has not occurred.
+
+## 15. Rendering and technical art constraints
+
+Current technical baseline:
+- Godot 4.8 Stable;
+- Compatibility Renderer;
+- GDScript;
+- Windows PC;
+- target laptop approximately Intel Core i3-1005G1, 4 GB RAM, Intel UHD Graphics.
+
+### 15.1 Asset budgets
+
+Do not invent universal polygon/texture budgets before profiling. Instead, create measured tiers for:
+- hero/player character;
+- nearby NPC/zombie;
+- common prop;
+- interactable prop;
+- building shell;
+- authored landmark;
+- foliage cluster;
+- VFX emitter.
+
+Each tier should record:
+- triangle/vertex count;
+- material and surface count;
+- texture dimensions and memory;
+- skeleton/bone count;
+- animation count and compression;
+- shadow participation;
+- LOD/culling behavior;
+- measured scene impact.
+
+### 15.2 Materials and shaders
+
+- Prefer shared materials and simple shader features.
+- Avoid unique shader permutations for minor visual differences.
+- Keep transparency usage limited; overlapping transparent surfaces are especially costly and can harm sorting.
+- Use texture atlases or shared texture sets where they reduce state changes without creating oversized assets.
+- Shader complexity must be profiled in the Compatibility Renderer.
+- No mandatory screen-space effect may be introduced without a fallback.
+
+### 15.3 LOD and visibility
+
+- Use authored LODs or simplified distant representations where measured benefit exists.
+- Occlusion and frustum culling must not hide gameplay-critical actors incorrectly.
+- Small decorative props can be culled at distance.
+- Avoid per-object update logic for distant static art.
+- Interiors and exteriors should have a predictable visibility policy.
+
+### 15.4 Memory and import
+
+- Import only required assets into the active project.
+- Avoid oversized source textures and uncompressed audio/animation data in runtime.
+- Use consistent import presets and document exceptions.
+- Large source files should not be duplicated across variants.
+- Keep temporary source and final runtime assets distinguishable.
+- Profile clean import and runtime memory on the target machine.
+
+## 16. Asset identity, naming and versioning
+
+Every production asset should have:
+- stable asset ID;
+- asset type/category;
+- authored version;
+- source file and owner;
+- intended scene/use;
+- dependency references;
+- licensing/provenance where relevant;
+- import settings;
+- LOD/variant relationships;
+- performance tier;
+- approval status;
+- known limitations.
+
+Use consistent naming for source files, imported assets, materials, skeletons, animations, VFX and scene instances. Human-readable names are useful, but stable IDs should be used for persistent gameplay references.
+
+### 16.1 Placeholder policy
+
+P0 and early prototypes may use primitive geometry and temporary assets. Placeholders must:
+- be clearly marked as temporary;
+- not be mistaken for final art direction;
+- not create permanent content dependencies;
+- be replaceable without changing gameplay IDs or system contracts;
+- remain within the approved test purpose.
+
+Do not spend time polishing a technical placeholder before the gameplay requirement is validated.
+
+## 17. Production workflow and gates
+
+Proposed asset workflow:
+1. **Brief:** purpose, camera context, gameplay role, visual priority and target tier.
+2. **Reference:** gather licensed/reference material without copying protected work.
+3. **Blockout:** validate scale, silhouette, route and interaction.
+4. **Style test:** validate material, palette and camera readability.
+5. **Model/author:** create geometry and modular variants.
+6. **Texture/material:** apply shared material language.
+7. **Rig/animate:** only where needed.
+8. **Integrate:** import into Godot and connect stable IDs/contracts.
+9. **Optimize:** profile draw calls, geometry, texture memory and animation.
+10. **Review:** art, gameplay, accessibility and performance checks.
+11. **Approve:** record asset version and evidence.
+
+### 17.1 Review gates
+
+- **Blockout gate:** scale, route, camera and collision are valid.
+- **Visual gate:** style and readability match the approved identity.
+- **Gameplay gate:** interaction, damage and state changes are represented correctly.
+- **Technical gate:** target renderer, import and performance constraints pass.
+- **Content gate:** licensing, localization and asset metadata are complete.
+
+A screenshot alone is insufficient to pass collision, interaction, performance or persistence requirements.
+
+## 18. MVP 0.1 art and animation boundary
+
+MVP requires a coherent, low-cost visual slice:
+- one small authored connected neighborhood blockout;
+- one player character representation sufficient for movement and interaction testing;
+- one zombie archetype representation sufficient for detection, pursuit and attack;
+- essential doors, containers and Safehouse representation;
+- collision and navigation geometry required by the approved slice;
+- minimal feedback animations/effects only where needed for readability.
+
+MVP does not require:
+- final city-wide environment art;
+- a full character customization system;
+- a broad NPC roster;
+- final cinematic animation;
+- a full destruction system;
+- advanced weather/season visual effects;
+- vehicle art and animation;
+- extensive facial animation;
+- procedural city asset generation.
+
+P0 technical blockout is not final art. Do not expand the approved MVP by treating this bible's full-game asset categories as immediate deliverables.
+
+## 19. Visual QA and acceptance
+
+### 19.1 Camera review
+- player, zombie and key interactables remain readable at normal gameplay zoom;
+- 360-degree camera rotation does not reveal broken or missing environment presentation;
+- indoor obstruction handling does not hide the player or important threats;
+- route boundaries and walkable surfaces are clear.
+
+### 19.2 Art consistency
+- exterior and interior geometry align;
+- material scale is consistent;
+- district identity is recognizable without arbitrary color coding;
+- damage states match gameplay state;
+- character appearance persists across save/load;
+- repeated modular assets do not create obvious copy-paste patterns in nearby views.
+
+### 19.3 Animation review
+- movement matches collision and gameplay state;
+- attack anticipation/contact/recovery are readable;
+- no visual hit is shown without validated gameplay contact;
+- no animation event duplicates gameplay effects;
+- transitions do not produce snapping or stuck states.
+
+### 19.4 Accessibility and readability
+- important information is not conveyed by color alone;
+- effects do not obscure critical threats;
+- visual warnings are not dependent on rapid flashing;
+- text and UI contrast are reviewed with the UX/UI specification;
+- camera and screen effects are tested at intended settings.
+
+### 19.5 Performance review
+Record:
+- target hardware and OS;
+- Godot version and renderer;
+- resolution and graphics settings;
+- scene and active actor counts;
+- triangle/mesh/material counts;
+- texture and animation memory;
+- frame time and frame rate;
+- shadow, transparency and VFX cost;
+- reproducible test route and camera conditions.
+
+The 40 FPS minimum and 50 FPS preferred target must be validated in representative scenes on the actual target machine. No art bible can guarantee performance.
+
+## 20. Risks and mitigations
+
+| Risk | Impact | Mitigation |
+|---|---|---|
+| Close-up art looks good but fails at gameplay zoom | Poor readability | Camera-first review gates |
+| Excessive material/shader variety | Low-end rendering cost | Shared materials and measured tiers |
+| Every building receives bespoke interior | Unmanageable content cost | Authored/modular/exterior tiers |
+| Procedural variation breaks urban logic | Incoherent city | Authored anchors and deterministic constraints |
+| Visual damage diverges from gameplay state | Misleading feedback | State ownership and QA |
+| Transparency/occlusion flickers | Lost player/threat visibility | Bounded local obstruction system |
+| Overuse of VFX/post-processing | Visual clutter and performance loss | Accessibility and target-machine review |
+| Asset duplication and unstable IDs | Persistence/content defects | Asset registry and versioned identity |
+| Placeholder becomes permanent | Visual quality debt | Explicit placeholder policy |
+| Art scope expands MVP | Schedule and integration risk | Explicit MVP boundary |
+
+## 21. Open production decisions
+
+Delegated art/technical-art tasks:
+- create a camera-scale visual target scene;
+- establish palette and material reference boards;
+- define representative player, zombie and environment style targets;
+- select modular building kit strategy;
+- test indoor visibility/obstruction methods in Godot;
+- define measured asset tiers and import presets;
+- prototype one representative interior and one exterior block;
+- define animation coverage for MVP and later milestones;
+- validate Compatibility Renderer lighting, shadows, transparency and VFX;
+- create asset registry and provenance process.
+
+Product Owner approval is required if a proposal changes the approved visual identity, camera perspective, zombie identity, world tone or MVP scope.
+
+## 22. MVP protection and change control
+
+- This bible does not authorize a full art pass during P0.
+- The approved visual identity remains Stylized Realistic 3D.
+- Pixel Art, generic low-poly, voxel and 2D are not substitutes for the approved identity.
+- P0 placeholders remain technical blockout only.
+- MVP art is limited to what is needed to validate the approved vertical slice.
+- Full city production, final customization, broad animation coverage and advanced VFX remain later work.
+- Any scope change must state cost, dependencies, performance implications and affected approved decisions before Product Owner review.
+
+## 23. Definition of completion
+
+This bible is ready for production breakdown when:
+- every asset family has a role, priority and target camera context;
+- environment and character tiers are defined;
+- art, gameplay and technical ownership are explicit;
+- placeholder replacement is safe;
+- animation events cannot bypass gameplay validation;
+- import and performance tiers are measured;
+- visual QA can be repeated on the target machine;
+- final palette and style targets are supported by an integrated prototype.
+
+Document completion is not final-art approval, asset completion, animation completion, performance acceptance or product release approval.
