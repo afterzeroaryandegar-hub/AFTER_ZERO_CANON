@@ -262,7 +262,7 @@ The prior sections 5–9 document the state before the delegated design-completi
 ### 10.2 Delegated design topics addressed
 
 - Fictional setting: compact town of Greybridge (working name), unnamed country, one river, five broad areas and a limited landmark roster.
-- Default scenario: temperate four-season climate; proposed early-autumn opening with mild conditions and no real-world date.
+- Default scenario: temperate four-season climate; proposed early-autumn day 12 opening in North Homes, mild dry morning and limited supplies; internal calendar is 360 days.
 - World scale: continuous, readable and intentionally bounded; no GTA-scale metropolitan sprawl.
 - Narrative: five broad movements, a fragile local human network, six proposed ending families and player freedom to refuse involvement.
 - History: concise collapse timeline; infection origin and definitive collapse cause remain intentional unknowns.
@@ -270,7 +270,8 @@ The prior sections 5–9 document the state before the delegated design-completi
 - Default content shortlist: 12 main-quest IDs, 8 side-quest candidates and 8 dynamic-event families selected from the existing proposed catalogs; remaining cards stay optional/alternate content.
 - Gameplay: integrated direction for survival, infection, zombie behavior, combat, inventory, crafting, trade, agriculture, vehicles, community, legacy and regional simulation.
 - Presentation: minimal HUD, small primary screen set, early English/Persian localization planning, readable stylized-realistic art and gameplay-led sound.
-- Production: content priorities, balancing classifications, performance constraints and design-completion gates.
+- Experience defaults: 12x normal time, proposed 24x fast-forward and 60x sleep; three difficulty presets that do not alter infection rules; English/Persian first-localization recommendation; stylized-realistic visual direction and original adaptive cinematic audio.
+- Production: bounded 12/8/8 default content shortlist, content priorities, balancing classifications, performance constraints and design-completion gates.
 
 ### 10.3 Current status distinctions
 
