@@ -348,9 +348,9 @@ The following is a scope-control recommendation for the first complete commercia
 | Zombie roster | One primary infected archetype; variation comes from condition, damage and context |
 | Weapons | A compact role-based roster; avoid near-duplicate variants and loot-tier inflation |
 | Vehicles | Three primary utility roles: small car, utility van/pickup, heavier service vehicle |
-| Main story | Select roughly 8–12 of the existing 16 main-quest concepts for the default scenario; combine or omit redundant beats |
-| Side stories | Select roughly 8–12 of the existing 16 side-quest concepts; do not require completion of all |
-| Dynamic events | Start with 6–8 event families with strict concurrency/cooldown limits |
+| Main story | 12 selected IDs from the existing 16 main-quest concepts for the default scenario; the remaining four stay optional/alternate or are folded into other beats |
+| Side stories | 8 selected candidates from the existing 16 side-quest concepts; the remaining eight stay optional/alternate content |
+| Dynamic events | 8 selected event families with strict concurrency/cooldown limits |
 | Farming | A small garden/allotment loop with a short crop list; livestock is optional and limited |
 | Endings | Six proposed ending families in the narrative outline; use a compact subset for the default release if production requires, with outcomes derived from world state rather than a morality score |
 
