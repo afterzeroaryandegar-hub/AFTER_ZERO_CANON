@@ -53,7 +53,7 @@ Do not assume:
 - the country or real-world coordinates of the fictional town;
 - climate and default opening-season direction, which are proposed in `WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md`;
 - exact crop-specific planting windows until the compact crop roster is selected and tested;
-- exact crop, livestock, fish or wild food species;
+- exact crop-specific yields and planting windows; fish and wild-food species remain unselected. The recommended crop and optional livestock candidate lists are in sections 6.4 and 8.2;
 - crop yields, growth durations, spoilage rates or nutrition values;
 - guaranteed fertile land, reliable irrigation or safe water;
 - that all communities can farm or keep animals;
@@ -319,7 +319,7 @@ Animals are not free food containers. Their ongoing care consumes resources and 
 No cattle, pigs, horses, breeding genetics or large livestock economy are required for the first full-game content envelope. Animals are a late community capability, not a mandatory player system.
 - companion or utility animal only if it provides a meaningful approved experience.
 
-No specific species is selected by this document. Avoid introducing many species with near-identical mechanics.
+The recommended optional livestock candidates are chickens and goats. Their inclusion is scenario-dependent and not mandatory for the first release. Avoid introducing many species with near-identical mechanics.
 
 ### 8.3 Animal group model
 
