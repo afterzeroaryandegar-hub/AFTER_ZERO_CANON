@@ -253,7 +253,11 @@ Do not simulate soil chemistry, dozens of crop varieties, genetics, complex vete
 
 Vehicles are useful but not mandatory. Start with a compact role-based set: small car, utility pickup/van, and one heavier service vehicle. Driving should be accessible and weighty rather than a full simulator. Fuel, condition, noise, cargo and access matter; detailed engine part simulation, extensive tuning, racing, and vehicle combat do not.
 
-### 6.9 Community, autonomy and legacy
+### 6.9 Skills and progression
+
+Use six broad player-facing competencies: Fieldcraft, Medical Care, Melee, Firearms, Repair & Fabrication, and Food Production. Progress through meaningful practice, instruction and knowledge—not a character-level/XP ladder or class system. Use five descriptive proficiency bands; keep detailed NPC competencies internal. Social outcomes remain based on evidence, relationships, choices and behavior rather than a Charisma stat.
+
+### 6.10 Community, autonomy and legacy
 
 A community needs food, water, shelter, health support, security and capable people. Use a small number of clear needs and work priorities. The player assigns broad priorities and selects key tasks; NPCs handle routine work within their skills, resources, health and time. Avoid micromanaging every survivor's minute-by-minute schedule.
 
