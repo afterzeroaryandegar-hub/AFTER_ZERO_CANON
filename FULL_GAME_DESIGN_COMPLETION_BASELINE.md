@@ -111,14 +111,16 @@ The exact probability and placement algorithm for the special treatment is a bal
 
 The player is not required to save the town, unite every group, discover the origin of the outbreak, or become a political leader. The main narrative should connect local human needs to wider consequences while preserving the player's freedom to ignore, delay, negotiate, or solve problems differently.
 
-### 4.2 Four narrative movements
+### 4.2 Five narrative movements
 
-1. **A Roof for Tonight:** immediate survival, shelter, local exploration, first signs of other survivors.
-2. **People Still Here:** discover local needs and competing accounts; establish trust through actions rather than a reputation bar alone.
-3. **The Fragile Network:** routes, medical care, repair, food and information connect communities. The player can repair links, negotiate, redirect resources, exploit them, or walk away.
-4. **What Remains:** consequences accumulate. The player decides what to protect, what to abandon, what knowledge to preserve, and who may continue the work.
+Use the five-movement structure already developed in `MAIN_NARRATIVE_OUTLINE.md`:
+1. **The First Safe Place:** immediate survival, shelter and the first meaningful risk choice.
+2. **Signs of Other Lives:** discover survivors, local needs, conflicting accounts and the cost of initial cooperation.
+3. **The Cost of Connection:** routes, services and resources create consequences that cross community boundaries.
+4. **What We Choose to Preserve:** earlier actions shape which people, places, services, knowledge and relationships can still be protected.
+5. **The Future After the Turning Point:** provide a meaningful conclusion based on actual world state, then permit continued play where character/succession rules allow it.
 
-These are narrative movements, not mandatory linear chapters. Major story beats must be triggerable through world state and allow refusal or failure without soft-locking the save.
+These are overlapping narrative movements, not mandatory linear chapters or locked progression gates. Major beats are triggered by world state and must allow refusal, delay, partial success or failure without soft-locking the save.
 
 ### 4.3 Ending families
 
