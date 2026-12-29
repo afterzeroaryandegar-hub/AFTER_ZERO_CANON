@@ -209,7 +209,7 @@ The game may use:
 - A short response wheel or list for immediate choices.
 - Direct confirmation controls for agreements, trades, and commitments.
 
-The exact UI layout is an implementation decision and must be tested against the approved camera, controller, keyboard/mouse, and readability requirements.
+**Proposed default interaction pattern:** use a compact focused dialogue panel with a vertical list of clearly worded responses and optional topic list when several topics are genuinely available. Do not use a radial response wheel as the default. Keep the world/camera context visible where practical, preserve speaker attribution, and provide explicit accept/decline/leave controls for costly commitments. The same flow must be fully navigable by mouse/keyboard and controller; final spacing, focus and panel placement are implementation/UX validation tasks.
 
 Do not use a dialogue wheel merely for decoration. Options must be readable, distinct, and selectable without precision timing.
 
@@ -229,7 +229,7 @@ The player must always have a reliable way to end a non-critical conversation. A
 
 ### 4.4 Time and interruption
 
-Time advancement must be consistent with the underlying gameplay state. Do not hide major time costs in dialogue. If a conversation consumes meaningful in-world time, communicate this before a costly commitment.
+**Proposed time default:** ordinary conversations run at the normal gameplay time scale (12× real time) and never accelerate time. Do not apply an extra hidden time cost merely for reading or selecting dialogue. Explicit travel, treatment, work, waiting or other committed actions use their owning system's time cost and show it before acceptance. A credible nearby threat may interrupt; the player can leave any non-critical conversation. The global pause behavior remains governed by GDD.md.
 
 Urgent threats may interrupt. On interruption:
 - Preserve only choices already explicitly committed.
@@ -1061,15 +1061,17 @@ The GDD's multilingual and Persian RTL direction remains a product requirement f
 
 ## 19. Open production questions (not Canon blockers)
 
-The following may be resolved by the relevant production teams unless they change approved product identity or scope:
-- Validate the proposed English source / Persian localization pipeline with real dialogue assets and RTL review; revisit only if production evidence or a product decision requires a different source language.
-- Which conversations receive voice-over versus text/subtitles only?
-- What is the final conversation UI pattern?
-- Which memory events deserve durable records?
-- What is the smallest practical set of relationship-reactivity states?
-- Which ambient dialogue families add value without repetition?
-- How will voice recording and localization be phased by release?
-- What are the final character voice profiles after character roster approval?
+The following production defaults are delegated and do not require another Product Owner questionnaire:
+- **Source/localization:** English is the authoritative source; English and Persian are the initial language pair, with Persian first-class and full RTL QA.
+- **Conversation UI:** compact focused panel with vertical choices/topic list; no default radial wheel.
+- **Time:** normal 12× world time during ordinary dialogue; no hidden per-line time charge; explicit actions use their owning system's disclosed time cost; threats may interrupt.
+- **Voice-over:** text-first with subtitles. No full-campaign voice acting or procedural conversation VO is required. Use nonverbal vocalizations and a small reusable set of contextual barks; only a small number of high-value narrative lines may receive VO if recording/localization/rights costs are covered. No gameplay-critical information may exist only in voice.
+- **Durable memory:** persist promises/agreements, deaths, close relationship changes, shared major events, teaching/knowledge transfer, role handovers and consequential betrayals or rescues. Routine greetings, repeated ambient remarks and transient emotional reactions remain ephemeral unless they become a causal fact.
+- **Relationship reactivity:** use the distinct existing dimensions (trust, reputation, access, obligations, knowledge and security posture); do not add a universal affinity score. Reactivity is event/context-driven, not a large combinatorial dialogue matrix.
+- **Ambient dialogue:** event-triggered, location/context-specific and cooldown-controlled; no continuous chatter loops. Critical information is always available through readable text/UI, not only a bark.
+- **Recording/localization:** author and review the complete source text first; localize the text before optional VO recording. Voice is a presentation layer and may be omitted without blocking the conversation.
+
+Remaining work is content authoring and validation: write exact quest/conversation assets, assign stable localization keys, review knowledge provenance and test interruptions, absence/death, save/load, English/Persian RTL and player comprehension. These are production gates, not open design questions.
 
 Escalate to the Product Owner only if a proposal changes the approved player identity or freedom, creates mandatory faction/leadership participation, establishes new historical truth, changes the approved generational model, or expands MVP scope. Other implementation details belong to narrative, dialogue, audio, localization, UX, engineering, and QA teams.
 
