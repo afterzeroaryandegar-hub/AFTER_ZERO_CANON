@@ -66,7 +66,7 @@ This matrix does not:
 
 | Domain | Sole authoritative owner | Persistent state candidates | Read-only consumers / requesters | Key identity and invariants |
 |---|---|---|---|---|
-| Session and world time | Session/Time | world time, session time, approved time-scale state | Survival, weather, AI, jobs, narrative, UI | one clock identity; no duplicate subsystem timers |
+| Session and world time | Session/Time / SimulationClock | authoritative world tick/time, session time, approved time-scale state, `world_year_index`, `world_day_of_year`, `days_since_collapse` calendar projections | Survival, weather, AI, jobs, narrative, UI | one clock identity; calendar projections derive from the same clock; no duplicate subsystem timers |
 | World identity | World Identity | world ID, seed, generator/content versions | World, district, placement, persistence | world ID stable; seed and generator compatibility explicit |
 | District and macro world | World/District | authored district state and approved aggregate deltas | Regional simulation, navigation, economy, narrative | district IDs stable; aggregates are not local stock |
 | Building and interiors | Building/World | building instance IDs, door/interactable deltas, supported destruction state | Navigation, AI, audio, loot, narrative, UI | definition/version separate from instance; room/door IDs scoped |
