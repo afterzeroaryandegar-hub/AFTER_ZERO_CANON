@@ -709,17 +709,40 @@ The MVP may contain only the minimal interactions and feedback explicitly allowe
 
 ## 15. Open production questions (delegated unless scope/Canon changes)
 
-The relevant narrative, quest, world, systems, UX, localization, engineering, and QA leads may resolve:
-- Which cards offer the strongest variety without overlapping main quests?
-- Which cards are short standalone moments versus optional chains?
-- Which event families merit authored variants versus pure state-driven presentation?
-- What are practical evaluation cadence, event caps, cooldown scopes, and history retention?
-- Which consequences need durable records versus transient presentation?
-- Which scenario variants are supported by the eventual scenario roster?
-- What minimal UI communicates source, urgency, expiry, and uncertainty fairly?
-- Which repeatable activities have meaningful non-exploitable rewards?
+### 15.1 Default-scenario content selection
 
-Escalate to the Product Owner before proceeding if a proposal changes player freedom, establishes new Canon/historical truth, forces faction or leadership participation, changes generational/succession rules, or expands MVP scope. Routine implementation details remain with the relevant production leads.
+The integrated baseline selects eight side-quest candidates:
+- SQ-001 — A Place to Sleep
+- SQ-002 — The Missing Load
+- SQ-003 — A Clear Passage
+- SQ-004 — The Quiet Generator
+- SQ-005 — A Patient's Choice
+- SQ-007 — Terms of Exchange
+- SQ-011 — The Workbench Ledger
+- SQ-013 — The Last Safe Crossing
+
+The integrated baseline selects eight dynamic-event families:
+- DE-001 — Local Shelter Distress
+- DE-002 — Route Disruption
+- DE-004 — Local Zombie Pressure
+- DE-005 — Weather Window
+- DE-006 — Resource Shortfall
+- DE-008 — Medical Capacity Pressure
+- DE-011 — Internal Disagreement
+- DE-016 — Consequence Comes Due
+
+Selection means eligible content, not guaranteed simultaneous activation. A side quest requires a real actor, location, need and feasible player action. An event requires a valid causal world condition. Neither weights nor random rolls may bypass eligibility. Other cards remain optional/alternate content and should not be promoted merely to increase activity volume.
+
+### 15.2 Remaining production gates
+
+- Finalize authored dialogue, scene staging, objective text, localization and accessibility metadata.
+- Convert selected cards into exact data records with item quantities, actor capability, service capacity, expiry and durable consequence ownership.
+- Tune event evaluation cadence, concurrency caps, cooldowns, history retention and regional scheduling through profiling.
+- Validate that repeated events cannot duplicate items, obligations, trust changes or quest rewards.
+- Test scenario compatibility, actor absence/death, route/resource invalidation, save/load, off-screen resolution and event-chain termination.
+- Ensure player-facing UI communicates source, uncertainty, urgency and expiry without turning the game into a constant alert feed.
+
+These are content authoring, prototype, performance and QA gates. Escalate only if a proposal changes player freedom, objective historical truth, mandatory faction/leadership participation, generational/succession rules or MVP scope.
 
 ## 16. Definition of done
 
