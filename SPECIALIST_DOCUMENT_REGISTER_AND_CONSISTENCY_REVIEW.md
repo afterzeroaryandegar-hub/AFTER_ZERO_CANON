@@ -40,7 +40,7 @@ Rules:
 
 ## 2. Current specialist document register
 
-The current root inventory contains 38 files. The following 27 are specialist design documents:
+The current root inventory contains 39 files. The following 28 are specialist design documents:
 
 | # | Document | Primary coverage | Status / boundary |
 |---:|---|---|---|
@@ -70,8 +70,8 @@ The current root inventory contains 38 files. The following 27 are specialist de
 | 24 | `PRODUCTION_RELEASE_AND_LAUNCH_PLAN.md` | Demo, Early Access, 1.0, offline packaging, monetization and mod scope | Proposed; no release authorization |
 | 25 | `SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md` | Save ownership, transactions, recovery, content versions and compatibility | Proposed; MVP architecture unchanged |
 | 26 | `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md` | Building identity, interior tiers, access, occlusion, partial destruction, persistence and level-design handoff | Proposed; MVP remains a small authored neighborhood |
-| 27 | `VERSIONED_ITEM_RESOURCE_CONTENT_CATALOG.md` | Stable item/resource IDs, immutable definitions, runtime stock separation, ownership, catalog versioning and validation | Proposed; starter entries are candidates, not approved content |
-| 26 | `ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md` | Stable item/resource IDs, shared schema, taxonomy, distribution and validation | Proposed framework; no final roster or numeric balance approved |
+| 28 | `VERSIONED_ITEM_RESOURCE_CONTENT_CATALOG.md` | Stable item/resource IDs, immutable definitions, runtime stock separation, ownership, catalog versioning and validation | Proposed; starter entries are candidates, not approved content |
+| 27 | `ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md` | Stable item/resource IDs, shared schema, taxonomy, distribution and validation | Proposed framework; no final roster or numeric balance approved |
 
 ## 3. Core and operational document register
 
