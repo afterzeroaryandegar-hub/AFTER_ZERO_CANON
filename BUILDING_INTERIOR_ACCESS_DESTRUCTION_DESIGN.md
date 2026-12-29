@@ -308,7 +308,7 @@ Windows may be:
 - already broken;
 - blocked by authored debris or boards.
 
-Not every window needs independent physics or breakage. Breakable windows require a clear gameplay role, bounded collision change, a sound event and a persistence decision. Window traversal must be explicitly authored and tested; visual gaps do not automatically create valid navigation links.
+Not every window needs independent physics or breakage. Breakable windows require a clear gameplay role, bounded collision change, a sound event and a persistence decision. Survivor/player window traversal, if used, must be explicitly authored and tested; visual gaps do not automatically create valid navigation links. Zombies must never use windows as building-entry routes, including open, broken, or ground-level windows, in accordance with the approved GDD rule.
 
 ### 8.5 Access profile
 
