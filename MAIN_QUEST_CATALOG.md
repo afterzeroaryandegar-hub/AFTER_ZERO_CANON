@@ -431,10 +431,12 @@ Do not implement a single global quest chain. The main narrative should behave a
 | END-B — Strongholds and Boundaries | A smaller set of places is maintained; local safety and limits are deliberately prioritized. |
 | END-C — An Independent Path | Player sustains mobility or self-reliance without deep institutional commitments. |
 | END-D — A Fractured Inheritance | Important losses or unresolved conflicts remain alongside meaningful preservation. |
-| END-E — A Future Rebuilt by Others | A qualified successor and enough community continuity exist. |
-| END-F — The Unfinished World | Player chooses continuation or non-resolution; major threads remain open. |
 
-These families may blend. No ending should require all 16 quests or a fixed number of faction alliances.
+Generational succession and open-world continuation are **continuation states**, not additional ending families:
+- **Generational Succession:** after player-character death, a qualified successor may continue the run under the rules in MAIN_NARRATIVE_OUTLINE.md; this is not END-E.
+- **Open-World Continuation:** the player may leave the main narrative unresolved and continue sandbox activities; this is not END-F.
+
+The four ending families may blend. No ending should require all 16 quests or a fixed number of faction alliances.
 
 ---
 
