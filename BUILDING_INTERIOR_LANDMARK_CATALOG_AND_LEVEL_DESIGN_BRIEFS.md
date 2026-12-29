@@ -31,7 +31,7 @@ The catalog is a content planning reference, not a procedural-generation mandate
 5. Destruction is partial and purposeful, not universal physics simulation.
 6. Building identity and state use stable, versioned IDs.
 7. Resource placement is contextual and deterministic where required; no district guarantees a specific item.
-8. The city geography, country, real-world architectural reference, exact city scale and named districts remain unresolved.
+8. The setting is a compact fictional town with five broad areas; Greybridge is the proposed working name. Country and real-world coordinates remain intentionally unnamed. See `WORLD_DISTRICT_BIBLE.md` for the controlling compact layout.
 9. This document cannot alter MVP 0.1 or approve new gameplay systems.
 10. All candidate content remains Proposed until approved through the project governance process.
 
