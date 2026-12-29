@@ -35,7 +35,7 @@ The player camera is Elevated Third-Person Oblique / Isometric-readable, with fr
 - Elevated Third-Person Oblique / Isometric-readable camera.
 - Smart camera follow, free 360-degree rotation and adjustable distance.
 - Indoor readability through controlled fading, transparency or hiding of obstructing geometry.
-- A large, connected city in the full product, with distinct regional families.
+- One compact, connected fictional town with five readable district identities; content reuse and camera readability take priority over map scale.
 - Most buildings should be enterable, but not every building needs a complete interior.
 - Partial, purposeful destruction rather than full physical collapse of every structure.
 - Character customization includes gender, face, hair and base clothing, with later appearance changes through clothing/equipment.
@@ -45,6 +45,19 @@ The player camera is Elevated Third-Person Oblique / Isometric-readable, with fr
 ### 2.2 Proposed details
 
 Palette, color scripts, material response, geometry density, character proportions, animation style, camera parameters, VFX, asset budgets and production tiers in this document are proposals.
+
+### 2.3 Compact-town visual production baseline — Proposed
+
+- **Palette:** restrained, weathered natural colors—muted brick, concrete, asphalt, aged timber, dark metal and desaturated vegetation. Use warm practical interior lights and a limited set of high-contrast civic/signage accents for navigation. Reserve critical warning colors for actual gameplay warnings.
+- **Materials:** prioritize readable roughness and wear over high-frequency surface detail. Reuse a small material family across the town; age and damage are state-driven variations, not dozens of unique textures.
+- **Architecture:** use the ten selected building archetypes from `BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md`; unique authored interiors are reserved for the clinic, workshop and a small number of story-critical spaces.
+- **Characters:** grounded human proportions, practical layered clothing and recognizable silhouettes. Survivor visual variation should communicate role and condition without uniforms that imply military or heroic archetypes by default.
+- **Zombies:** one primary classic infected visual identity; variation comes from clothing, body build, decay and supported damage states—not fantasy mutations or boss silhouettes.
+- **Lighting:** readable natural daylight, believable practical interior lighting and restrained night visibility. Darkness may create risk, but critical interaction and navigation information must remain legible.
+- **Effects:** dust, rain, fog, smoke, blood and debris are used only where supported by environment/gameplay state; avoid expensive persistent particle systems.
+- **Asset tiers:** high detail near the player, simplified mid-distance assets and inexpensive distant silhouettes. Exact geometry/texture budgets are set by measured target-machine benchmarks.
+
+These defaults preserve the approved Stylized Realistic 3D identity while controlling asset count and rendering cost.
 
 ## 3. Visual pillars
 
@@ -126,7 +139,7 @@ Proposed palette families:
 - threat readability: controlled contrast for infected silhouettes and critical interactions;
 - rebuilding cues: repaired, maintained or repurposed areas that contrast with neglected surroundings.
 
-Exact hue families and color scripts remain open until the city geography, climate and art prototype are established.
+**Recommended palette baseline — Proposed:** cool concrete and plaster neutrals; weathered brick and dark asphalt; muted foliage and soil greens/browns; restrained oxidized-metal/rust accents; warm amber interior light; and limited emergency red/blue accents reserved for functional signage or warnings. Keep saturation restrained and preserve readable value separation. This is a production palette direction, not a locked color-token table; exact hues and color scripts require an art prototype under the approved camera.
 
 ### 6.2 Value hierarchy
 
@@ -175,25 +188,16 @@ Procedural generation must not produce arbitrary incoherent building entrances, 
 
 ### 7.2 District visual identity
 
-The six approved district families are:
-- Residential;
-- Commercial;
-- Industrial;
-- Medical;
-- Military/Security;
-- Outskirts.
+The approved land-use families remain Residential, Commercial, Industrial, Medical, Military/Security and Outskirts. For the recommended compact fictional town baseline, those uses are distributed across five readable areas rather than six large districts.
 
-Each district should have a visual profile:
-- building massing and height range;
-- street width and block rhythm;
-- dominant materials and construction age;
-- signage and street furniture;
-- vegetation and open-space pattern;
-- lighting and night identity;
-- damage/abandonment pattern;
-- human occupation or adaptation traces.
+**Recommended area profiles:**
+- **Old Centre:** older stone, brick and plaster; narrow mixed-use streets; small civic square; modest apartments and shops.
+- **North Homes:** ordinary post-war houses, small apartment blocks, gardens, school/community building and local park.
+- **Market Ward:** practical mixed-use commercial blocks, storefronts, grocery, repair services and modest concrete/brick buildings.
+- **Riverside Works:** brick/metal warehouses, rail siding, service yards, utility structures and the old river crossing.
+- **South Edge:** low-density homes, sheds, allotments, small fields and roadside services.
 
-The exact visual profiles depend on the final city and remain proposed.
+The town should look as though it developed gradually under one coherent local building culture. Architectural variation is allowed through age, migration and trade, but no area should look like a themed copy of a different continent. Use a restrained shared palette of brick, concrete, plaster, timber, metal, glass and asphalt; differentiate areas mainly through building form, density, street rhythm, use and maintenance state—not excessive decorative detail.
 
 ### 7.3 Building production tiers
 

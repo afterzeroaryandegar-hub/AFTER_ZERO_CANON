@@ -58,15 +58,17 @@ A typical encounter follows this readable sequence:
 1. **Awareness:** The player notices environmental cues, movement, silhouettes, sound, or a zombie.
 2. **Assessment:** The player estimates number, distance, approach routes, visibility, noise risk, and available exits.
 3. **Choice:** Engage, remain hidden, distract, reposition, block access, or leave.
-4. **Execution:** Movement, timing, stamina, weapon handling, terrain, and enemy state determine the result.
+4. **Execution:** Movement, timing, current Fatigue, weapon handling, terrain, and enemy state determine the result.
 5. **Consequence:** Noise, injury, ammunition use, weapon condition, time, and changed local threat persist as appropriate.
 6. **Recovery:** The player creates distance or reaches safety, assesses injuries, restores readiness, and decides whether to continue.
 
 The interface must not force these stages into a rigid sequence. A surprise encounter may begin at any point, but the game should provide fair cues and readable reactions whenever practical.
 
 ### 3.2 Combat has a cost
+**Fatigue boundary — Proposed integration rule:** Combat does not introduce a separate persistent or regenerating Stamina meter. The only long-duration exertion/energy state is the approved Fatigue need owned by Survival. Individual attacks, dodges and recovery windows use transient action commitment/cooldown timing, not a second resource pool. Sustained movement and demanding encounters may be affected by the current Fatigue band and relevant injury capability; any additional Fatigue drain must be explicitly authored and validated by Survival, never independently accumulated by Combat. The UI shows the existing Fatigue state only when it materially affects action availability.
 
-Combat can consume health, stamina, time, ammunition, durability, supplies, and positional advantage. It can attract additional zombies or expose the player to other hazards. These costs should be communicated through play and feedback, not hidden arbitrary penalties.
+
+Combat can cost health, time, ammunition, durability, supplies, and positional advantage; demanding actions also interact with the existing Fatigue state. It can attract additional zombies or expose the player to other hazards. These costs should be communicated through play and feedback, not hidden arbitrary penalties.
 
 ### 3.3 No universal best weapon
 
@@ -97,7 +99,7 @@ Proposed high-level states:
 - **Downed:** The player is on the ground and must recover or face a high-risk state.
 - **Dead:** The character is permanently dead according to the approved game rules.
 
-State transitions must define entry conditions, interruption rules, animation ownership, input buffering, stamina costs, and recovery. Death and any generational succession behavior remain governed by the approved legacy design, not redefined here.
+State transitions must define entry conditions, interruption rules, animation ownership, input buffering, action commitment/recovery rules, and Fatigue interaction. Death and any generational succession behavior remain governed by the approved legacy design, not redefined here.
 
 ### 4.1 Input priority
 
@@ -200,7 +202,7 @@ If a zombie reaches close-contact range, the player may face a brief struggle or
 Melee weapons are tuned by:
 - Reach and effective attack arc.
 - Wind-up and recovery duration.
-- Stamina demand.
+- Short-term action effort and recovery demand.
 - Impact and interruption potential.
 - Durability loss per meaningful use.
 - Handling burden and movement penalty.
@@ -273,6 +275,24 @@ Purpose-built weapons may offer more consistent handling, durability, or reach, 
 
 Firearms may be grouped by operational role, such as compact sidearms, long guns, and other carefully selected categories. The final catalog should be small enough to support distinct handling, animation, sound, balancing, and ammunition rules.
 
+### 8.4.1 Compact first-release weapon shortlist — Proposed
+
+The recommended first-release roster is intentionally small. Each entry has one clear gameplay role; cosmetic variants and near-duplicate models do not need separate weapon definitions.
+
+| Candidate | Role | Distinction / trade-off |
+|---|---|---|
+| Improvised club | Accessible blunt melee | Common and easy to replace; poor durability and modest control |
+| Crowbar | Utility melee | Useful outside combat; slower handling and meaningful tool-wear trade-off |
+| Hatchet | Compact edged/utility melee | Stronger focused impact and utility; shorter reach and limited durability |
+| Kitchen knife | Emergency close-range melee | Fast and light, but very short reach and high close-contact risk |
+| Compact handgun | Emergency ranged defense | Portable and manageable; limited stopping power relative to larger firearms |
+| Pump shotgun | Close-range emergency firearm | High close-range impact; slow follow-up/reload and very loud |
+| Semi-automatic carbine | Controlled mid-range firearm | Better reach and follow-up shots; ammunition is scarce and sound attracts threats |
+
+**Ammunition scope:** use three broad compatibility families only—handgun cartridges, shotgun shells and carbine cartridges. Do not add caliber-by-caliber variants, attachments, weapon crafting trees or cosmetic weapon-stat variants to the first-release roster unless they create a distinct tested gameplay role.
+
+This is a candidate content selection, not a final balance sheet. Exact damage, reach, action-recovery, reload, accuracy, durability and noise values remain prototype tuning parameters.
+
 ### 8.5 Defensive equipment
 
 Protective clothing, helmets, gloves, and other equipment may reduce selected injury risks or damage severity. Protection must have trade-offs such as weight, heat burden, noise, mobility, condition, or resource cost where appropriate.
@@ -293,6 +313,45 @@ Each weapon definition should provide, at minimum:
 - UI name, description, icons, localization keys, and audio references.
 
 Content identity and save compatibility must follow the project's versioned catalog and persistence rules. Renaming or removing a content ID must not silently invalidate saved equipment.
+
+### 8.6.1 Stable content identity crosswalk — Proposed
+
+The default seven-role shortlist maps to the shared Item Catalog as follows. These IDs are stable content references; localized names, meshes, sounds and balance values remain separate data.
+
+| Weapon role | Item ID | Compatible ammunition |
+|---|---|---|
+| Improvised club | `item.weapon.melee.club.improvised` | None |
+| Crowbar | `item.weapon.melee.crowbar` | None |
+| Hatchet | `item.weapon.melee.hatchet` | None |
+| Kitchen knife | `item.weapon.melee.knife.kitchen` | None |
+| Compact handgun | `item.weapon.firearm.handgun.compact` | `item.ammo.handgun` |
+| Pump shotgun | `item.weapon.firearm.shotgun.pump` | `item.ammo.shotgun.shell` |
+| Semi-automatic carbine | `item.weapon.firearm.carbine.semi_auto` | `item.ammo.carbine` |
+
+Compatibility is one-to-one for the initial roster. No cross-family ammunition conversion, caliber subtypes, crafting recipe or attachment slot is implied. A missing or deprecated item ID must fail content validation; the runtime must not silently substitute a different weapon or ammunition family.
+
+### 8.7 Initial combat prototype data envelope — Proposed
+
+The roster is bounded to seven roles. The following values define first-playtest starting envelopes only; they are not final damage balance, real-world weapon specifications or permission to expand the roster.
+
+| Weapon role | Reach / effective range | Action cadence target | Action effort / ammunition rule | Durability test target |
+|---|---|---|---|---|
+| Improvised club | 1.3–1.6 m | 0.9–1.3 s committed swing cycle | moderate committed effort; no ammunition | 20–35 meaningful hits |
+| Crowbar | 1.2–1.5 m | 1.0–1.4 s | longer recovery commitment; utility and combat share wear | 35–55 hits |
+| Hatchet | 0.9–1.2 m | 0.9–1.3 s | moderate recovery commitment; stronger single-target role | 25–40 hits |
+| Kitchen knife | 0.5–0.8 m | 0.55–0.85 s | shorter recovery commitment; very high close-contact exposure | 15–25 hits |
+| Compact handgun | 8–20 m practical encounter range | semi-automatic; deliberate aim/recovery | handgun family; small carried reserve | condition-based misfire only at severe wear; no random jam |
+| Pump shotgun | 5–15 m practical encounter range | deliberate pump/reload cycle | shotgun shell family; slow reload | condition-based failure only at severe wear |
+| Semi-automatic carbine | 12–30 m practical encounter range | controlled semi-auto | carbine family; scarce reserve | condition-based failure only at severe wear |
+
+**Shared prototype constraints**
+- Melee hit validation must use animation-aligned active windows, not the entire animation duration. Initial wind-up/active/recovery timings are to be tuned per weapon while preserving readable commitment.
+- Firearm accuracy is a cone/dispersion model affected by movement, aim time, injury and weapon condition. Do not use per-shot random accuracy penalties unrelated to a visible cause.
+- Ammunition is stored as countable compatible units. Reloading reserves and consumes exact counts atomically; interruption returns unspent rounds to the same custody owner.
+- Noise is a separate authored sound event with intensity/duration and propagation profile. Do not equate damage with noise.
+- Durability loss occurs on valid use/impact events, never per rendered frame. Tool and combat condition for the crowbar/hatchet remain one shared state.
+- Damage, attack windows, hit reactions, zombie health and perception thresholds remain prototype-tuned. The first test matrix must compare one zombie, a small group, open street and confined interior, and healthy/injured player states.
+- The prototype passes its design gate only when the player can reliably read reach, commitment, hit confirmation, recovery, noise consequence and a viable escape option. Numeric symmetry is not an acceptance criterion.
 
 ## 9. Damage Model
 
@@ -344,19 +403,18 @@ The exact formula and numerical values remain open for prototype testing. Avoid 
 
 ### 10.1 Proposed injury classes
 
-The following classes are a starting taxonomy:
-- **Minor:** brief pain or a small temporary penalty; often resolves with basic recovery.
-- **Moderate:** meaningful limitation requiring rest, supplies, or treatment.
-- **Severe:** substantial impairment and elevated risk; requires deliberate treatment and time.
-- **Critical:** immediate threat to survival, potentially requiring urgent intervention.
+Use the authoritative three-level injury severity taxonomy from PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md:
+- **Minor:** no performance-capability penalty; base treatment time 4 in-game hours.
+- **Serious:** 10% reduction to the single relevant capability; base treatment time 12 in-game hours.
+- **Critical:** 20% reduction to the single relevant capability; base treatment time 24 in-game hours. A critical injury must preserve a rescue opportunity and does not create an automatic universal death timer.
 
-These are design categories, not a final medical simulation or approved list of named conditions.
+Combat may classify the injury cause, hit region and damage channel, but it must not introduce Moderate/Severe tiers or redefine severity, treatment time, or capability penalties. Health remains the shared survivability measure; injury severity does not create a second health pool.
 
 ### 10.2 Functional consequences
 
 Injury effects should map to a small set of understandable capabilities:
 - Movement speed or acceleration.
-- Stamina capacity or recovery.
+- Sustained exertion capability, represented only through the existing Fatigue and injury rules.
 - Aim stability or weapon handling.
 - Action duration or interruption resistance.
 - Ability to climb, evade, or carry, where relevant.
@@ -365,14 +423,14 @@ Do not apply every possible penalty to every injury. Each injury should have a c
 
 ### 10.3 Bleeding and wound care
 
-Bleeding may be used for selected injuries when it creates a meaningful time-sensitive decision. If included:
+**Proposed initial baseline:** do not add a standalone Bleeding meter or universal per-second bleeding tick. A named wound may carry a bounded bleeding flag only when the wound type and visible cause justify a meaningful treatment decision. If a prototype retains such a case:
 - Severity and urgency must be legible.
-- Basic stabilization should be understandable.
-- Treatment should consume appropriate supplies and/or time.
-- Repeated hidden damage ticks should not overwhelm the player.
-- Wound state must persist consistently through save/load.
+- Basic stabilization must be understandable and use the appropriate dressing/treatment transaction.
+- Any health loss must be bounded, source-specific and owned by Survival/Health.
+- The same wound cannot apply duplicate health, injury and bleeding penalties.
+- Wound state and any committed treatment must persist consistently through save/load.
 
-The final decision to include specific bleeding subtypes and numerical rates requires prototype evidence.
+The first combat prototype should omit persistent bleeding unless a controlled playtest proves it adds a distinct decision without creating survival-stat micromanagement.
 
 ### 10.4 Recovery
 
@@ -437,7 +495,7 @@ Player actions can create deliberate or incidental sound. Distractions may redir
 
 ### 12.4 Escape
 
-Escape success depends on distance, route geometry, stamina, injury, obstacles, and whether the player breaks perception. The system should avoid invisible rubber-banding or arbitrary pursuit boosts. The player should be able to exploit doors, corners, buildings, and terrain where the world supports it.
+Escape success depends on distance, route geometry, current Fatigue, injury, obstacles, and whether the player breaks perception. The system should avoid invisible rubber-banding or arbitrary pursuit boosts. The player should be able to exploit doors, corners, buildings, and terrain where the world supports it.
 
 ### 12.5 Stealth feedback
 
@@ -513,7 +571,7 @@ Tune combat through repeatable scenarios and telemetry:
 - Time to detect and time to contact.
 - Hit and miss rates by action and weapon.
 - Damage received per encounter.
-- Stamina and ammunition expenditure.
+- Fatigue changes, action recovery and ammunition expenditure.
 - Weapon durability loss.
 - Escape success and failure causes.
 - Injury frequency and recovery burden.
@@ -530,7 +588,7 @@ Potential dimensions:
 - Familiarity with a weapon family.
 - Reduced handling inefficiency.
 - More reliable recovery or reload execution.
-- Better stamina economy for practiced actions.
+- More consistent action recovery for practiced actions, within the Fatigue model.
 - Improved injury management knowledge.
 
 Progression must not make basic controls unusable at low skill. Player skill and equipment quality should both matter. The exact skill list, growth rates, and bonuses remain coordinated with the progression design document and are not approved by this document.
@@ -572,7 +630,7 @@ Combat UI should expose actionable information and avoid turning the screen into
 Potential elements:
 - Current equipped weapon and relevant ammunition.
 - Contextual reload or weapon-condition feedback.
-- Stamina feedback when it materially affects action availability.
+- Fatigue feedback when it materially affects action availability.
 - Injury state and urgent treatment information.
 - Optional lock-on indicator.
 - Target health only during active aim or lock, as approved.
@@ -736,18 +794,23 @@ If an implementation detail is necessary to satisfy an already approved MVP acce
 
 ## 24. Open Design and Validation Items
 
-These are delegated design/validation tasks unless they would change an approved product decision:
+The combat content direction is now bounded:
+- The default full-game roster contains seven weapon roles: improvised club, crowbar, hatchet, kitchen knife, compact handgun, pump shotgun and semi-automatic carbine.
+- Firearms are part of the first full-game content envelope, but melee control and readability should be proven before firearm breadth is implemented.
+- Ammunition is limited to three compatibility families; no caliber catalog, attachments or player firearm/ammunition crafting.
+- Existing GDD injury, infection and zombie identity rules remain authoritative.
 
+Remaining validation work:
 1. Prototype and compare a minimal melee control set.
-2. Determine whether firearms belong in the first post-MVP combat milestone and define a small differentiated starter catalog.
-3. Validate camera-aware targeting and optional lock-on with keyboard/mouse and controller.
-4. Define a small, non-overlapping injury taxonomy and treatment outcomes.
-5. Establish damage and attack timing through controlled playtests.
-6. Determine appropriate sound propagation fidelity and performance budgets.
-7. Validate zombie hit reactions, falls, recovery, and limited dismemberment feasibility.
-8. Verify that combat remains readable and performant on the reference hardware.
-9. Coordinate weapon condition and repair rules with the crafting/equipment design.
-10. Coordinate skill effects with the progression design without making low-skill controls frustrating.
+2. Validate camera-aware targeting and optional lock-on with keyboard/mouse and controller.
+3. Confirm the existing injury taxonomy and treatment outcomes have one authoritative owner.
+4. Establish damage and attack timing through controlled playtests.
+5. Determine appropriate sound propagation fidelity and performance budgets.
+6. Validate zombie hit reactions, falls, recovery and limited dismemberment feasibility.
+7. Verify that combat remains readable and performant on the reference hardware.
+8. Coordinate weapon condition/repair and skill effects with their owning specifications.
+
+These are prototype and integration gates. Escalate only if combat becomes mandatory, zombie identity or infection rules change, or MVP scope is expanded.
 
 Any recommendation that changes the classic zombie identity, makes combat mandatory, changes the camera, alters bite-only infection, or expands MVP must be escalated for explicit Product Owner approval.
 

@@ -224,7 +224,9 @@ The following five movements are a proposed organizing model, not mandatory chap
 
 ## 6. Opening sequence — proposed beat sheet
 
-This is a production-oriented sequence outline. It does not prescribe final dialogue, exact time of day, weather, city geography, named characters or a fixed opening cinematic.
+This is a production-oriented sequence outline. It does not prescribe final dialogue, a fixed opening cinematic or a mandatory faction alliance.
+
+**Default scenario setup — Proposed production baseline:** the player begins in an ordinary home in North Homes, on day 12 of early autumn, approximately four months after the initial collapse. The suggested opening environment is a dry, partly cloudy morning at approximately 17°C with light wind. Supplies are limited and the home is not a prepared base. The player has no fixed biography, compulsory relationship or assigned leadership role. The working town name is Greybridge; it is fictional and has no assigned real-world country or coordinates.
 
 | Beat | Player experience | Narrative delivery | Required system proof |
 |---|---|---|---|
@@ -323,7 +325,7 @@ The following threads are proposed content families. They can be represented by 
 
 ## 8. Character arcs and role mapping
 
-No named character is established by this outline. The roles below are placeholders to be assigned to approved or proposed characters in Character Bible revisions.
+`CHARACTER_BIBLE.md` now defines a small proposed cast for the default scenario. These assignments are recommended production mappings, not Canon guarantees; scenario variants may omit a character.
 
 | Role ID | Narrative function | Arc pressure | Possible outcomes |
 |---|---|---|---|
@@ -335,9 +337,22 @@ No named character is established by this outline. The roles below are placehold
 | ROLE-06: The Builder | Represents long-term investment | Future capacity versus immediate survival | Sustainable project, pragmatic compromise or project failure |
 | ROLE-07: The Leader | Embodies the cost of collective responsibility | Legitimacy versus urgent action | Delegation, reform, concentration of authority or succession |
 
+### 8.1 Default-scenario role assignment — Proposed
+
+| Role | Character assignment | Character ID | Notes |
+|---|---|---|---|
+| ROLE-01: The Specialist | Mara Voss | `CHR_NPC_001` | Medical care and triage; capacity is limited. |
+| ROLE-03: The Watcher | Nia Cole | `CHR_NPC_003` | Route knowledge and observation; information may be incomplete. |
+| ROLE-04: The Mediator | Tomas Bell | `CHR_NPC_004` | Community disputes, obligations and rationing. |
+| ROLE-05: The Newcomer | June Mercer | `CHR_NPC_005` | Learning, integration and possible independent future. |
+| ROLE-06: The Builder | Elias Ward | `CHR_NPC_002` | Repair, utilities and practical long-term capacity. |
+| ROLE-07: The Leader | Tomas Bell (situational) | `CHR_NPC_004` | Community organizer, not an unquestioned or permanent ruler. |
+
+ROLE-02: The Caregiver may be represented by Mara (`CHR_NPC_001`) in specific stories or by another scenario character; it is not a sixth mandatory core cast member.
+
 Each role must be assigned an individual identity, limitations, knowledge boundaries, relationships and independent motivation. A role is not a personality template to be copied unchanged across multiple NPCs.
 
-### 8.1 Character death and absence
+### 8.2 Character death and absence
 
 Every major thread must be checked against the relevant character states:
 - Alive and available.
@@ -350,7 +365,7 @@ The narrative should allow the world to continue with consequences. A replacemen
 
 ## 9. Faction and community integration
 
-The six faction dossiers are proposed design families, not approved final organizations. Their use in this outline is optional and may be revised after Product Owner review.
+The six faction dossiers are proposed design families, not mandatory large organizations. In the default scenario, emphasize Common Ground, Lifeline and The Works; Relay Network may operate as a loose courier network rather than a fully staffed faction. Watchline and Greenbelt can be represented by minor contacts/outposts or omitted. Scenario variants may change this composition.
 
 | Faction reference | Potential narrative pressure | Possible contribution to the central story |
 |---|---|---|
@@ -422,7 +437,7 @@ Not every decision should affect every dimension. Consequences must be proportio
 
 ## 11. Narrative endings — proposed structure
 
-The GDD approves multiple endings shaped by the player's route, important decisions, relationships and community/world state. The categories below are proposed narrative families, not a fixed number of endings or a morality ranking.
+The GDD approves multiple endings shaped by the player's route, important decisions, relationships and community/world state. END-A through END-D are the four primary narrative outcome families. END-E is a succession/legacy continuity overlay that may follow a primary outcome when the player character dies or leaves the central role. END-F is an open-continuation state for a player who does not pursue formal resolution; it is not a mandatory campaign ending. These are proposed narrative structures, not a morality ranking.
 
 ### END-A — A Connected Future
 
@@ -462,7 +477,7 @@ Possible conditions: major losses, broken agreements, unstable regional conditio
 
 The player character dies or leaves the central role, but a qualified successor and the surviving community continue. The new protagonist inherits a changed world and a partial legacy, not a guaranteed victory.
 
-Possible conditions: successor eligibility, persistent community capacity and enough continuity to support play. If no qualified successor exists, use the approved alternative path or a community-ending state.
+Possible conditions: successor eligibility, persistent community capacity and enough continuity to support play. If no qualified successor exists, end the current playable character line and present a world/community summary; do not create a random successor or imply that all surviving community members die. See `CHARACTER_BIBLE.md`, section 11.3.
 
 ### END-F — The Unfinished World
 
@@ -570,6 +585,28 @@ For each scenario, production must specify:
 
 Scenario variants may change the player's starting knowledge and opportunities. They must not quietly establish contradictory historical facts.
 
+### 14.1 Recommended launch scenario set — Proposed
+
+Launch with three authored starts in the same compact town. They change initial conditions, not the city's geography, player identity or core rules.
+
+| Scenario ID | Working title | Start conditions | Main distinction |
+|---|---|---|---|
+| SCN-01 | First Quiet Morning | North Homes ordinary home; day 12 of early autumn (year-day 192 on the 360-day calendar); approximately 17°C, dry, partly cloudy morning; about 120 days after collapse | Default balanced introduction; limited supplies, no prepared base |
+| SCN-02 | Cold Shelter | North Homes alternate home; day 48 of winter (year-day 318); approximately 2°C; about 246 days after collapse | Cold-weather clothing and shelter planning matter immediately; food and safe water remain limited. One usable warm layer is available in the starting home so cold is a meaningful choice, not unavoidable opening damage |
+| SCN-03 | Above the Market | Small apartment above a Market Ward shop; day 35 of spring (year-day 35 of the next calendar year); approximately 22°C; about 323 days after collapse | Denser routes and more nearby commercial salvage, but less secure shelter and greater sound exposure |
+
+**Calendar and continuity rule:** all three scenarios use the same 360-day calendar and world history. The stated collapse offsets are Proposed start-state values (120 / 246 / 323 days) and must be represented as `days_since_collapse`, separate from `world_year_index` and `world_day_of_year`. A scenario changes the player's start conditions and available knowledge; it does not create an alternate historical truth. The default scenario remains the narrative reference for the first production pass.
+
+**Shared scenario rules**
+- The player remains an ordinary, customizable survivor with no mandatory biography, special immunity or assigned faction.
+- No start grants a firearm, special infection medicine or a prepared permanent base.
+- Starting supplies differ by scenario but remain modest and are recorded in the scenario manifest; no guaranteed high-tier loot.
+- Common Ground, Lifeline, The Works and Relay Network may be present, delayed or known only through evidence according to the scenario. No alliance is forced.
+- The same five district identities, landmark topology, zombie identity, infection rules and world-persistence rules apply in all three starts.
+- No scenario may contradict the Truth Ledger. Different starting knowledge is not a different objective history.
+
+Three starts are sufficient for the initial full-game content envelope. Do not add more starts until each of these has a distinct, tested gameplay identity.
+
 ## 15. Mission and quest production pipeline
 
 Each authored main-story mission must have:
@@ -634,19 +671,23 @@ MVP 0.1 is a small survival vertical slice. This outline does not expand or rein
 
 ## 17. Open production questions — not immediate blockers
 
-These questions are for later content development and evidence-based proposals. They do not block creation of this outline and do not require immediate Product Owner answers.
+The delegated narrative recommendations are now bounded:
+- Three authored starting scenarios share one city and one ruleset: First Quiet Morning, Cold Shelter and Above the Market.
+- The default scenario uses Common Ground as the first substantial social contact; Lifeline, The Works and Relay Network enter only through credible local evidence or opportunity. No alliance is forced.
+- The default authored pool contains 12 selected main-quest candidates, 8 side-quest candidates and 8 dynamic-event families. Selection means eligible content, not mandatory completion.
+- Five proposed recurring characters provide the default human anchors; any may be absent, dead, replaced by a role-equivalent or never encountered in a scenario.
+- MQ-14 expresses the turning point through accumulated local facts (service capacity, routes, resources, agreements and losses), not a world-saving crisis or final boss.
+- Four primary outcome families are presented through stateful epilogues; succession/legacy and open continuation are continuity overlays, not additional mandatory campaign endings.
+- Ending evaluation reads transparent facts: community/service viability, relationships and obligations, routes, people, preserved resources/knowledge and successor eligibility.
+- Infection origin and definitive collapse cause remain Unknown. Evidence may support competing interpretations but does not force a final explanation.
+- If the player character dies, MQ-15 and Character Bible succession rules apply. With no eligible successor, the current playable line ends and the world/community is summarized; no random successor is created.
 
-- Which starting scenarios best demonstrate distinct survival conditions while preserving the same world identity?
-- Which human communities, if any, should be visible early in the full game?
-- How many major authored narrative threads can production support without reducing systemic depth?
-- Which characters should be central across multiple scenario variants, and which should be replaceable?
-- How should the main narrative's turning point be expressed in the world simulation?
-- Which ending families merit bespoke scenes, and which can be communicated through stateful epilogues?
-- What minimum world-state facts are needed to make ending evaluation transparent and robust?
-- How much of the collapse's history should remain unknown to the player, and should any part ever become discoverable?
-- How should story continuity be represented when the player character dies before reaching a major narrative milestone?
+Remaining work is production validation:
+- Test whether the three starts are meaningfully distinct without changing the city's identity.
+- Validate quest activation, refusal, absence/death handling and epilogue transparency in playable builds.
+- Complete final dialogue, localization and branching QA after the relevant characters and scenes are implemented.
 
-Any question that changes approved product identity, the player's freedom, the multiple-ending model, succession or MVP scope must be escalated before implementation. Other details can be developed by the narrative and design teams.
+These are prototype/content QA gates, not immediate Product Owner questions. Escalate only if future proposals change approved product identity, player freedom, multiple-ending model, succession or MVP scope.
 
 ## 18. Continuity and consistency checklist
 

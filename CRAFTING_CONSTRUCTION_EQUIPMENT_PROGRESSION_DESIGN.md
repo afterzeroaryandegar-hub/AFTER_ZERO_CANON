@@ -191,6 +191,39 @@ Each station definition may specify:
 
 Avoid a separate station for every recipe. Prefer a small number of versatile stations with clear capability boundaries.
 
+### 7.1 Recommended first-release facility set — Proposed
+
+Keep the default release to four practical facility types:
+1. **Hand work:** no station; simple field actions and basic assembly.
+2. **General workbench:** common tool repair, simple equipment repair and a limited set of fabrication recipes.
+3. **Food preparation point:** cooking, safe-water handling and basic preservation where the relevant food system supports it.
+4. **Medical treatment area:** treatment capacity owned by the health system; it is not a general crafting station.
+
+Construction happens at the validated site and does not require a separate workstation. Agriculture happens at eligible plots and does not require a dedicated farm building. A specialized mechanical/fabrication station is deferred unless the vehicle/repair prototype demonstrates a distinct need.
+
+### 7.2 Compact default recipe shortlist — Proposed
+
+The first full-game content set should begin with these eight practical recipes/procedures. They are not a mandate to build a large crafting tree.
+
+| Recipe ID | Result | Exact proposed inputs | Work time | Work location |
+|---|---|---|---:|---|
+| `recipe.water.boil_small_batch` | `item.water.safe.drink` × 2 L | `item.water.untreated` × 2 L + `item.material.fuel` × 0.25 L; `item.tool.cooking.vessel` required, reserved and returned, not consumed | 30 min | Food preparation point or valid field heat source |
+| `recipe.food.simple_meal` | `item.food.prepared.meal` × 1 (+40 Hunger, Proposed; item profile authority) | 1 `food_group.fresh_ingredient` unit (0.25 kg nominal) + 1 `food_group.staple` unit (0.50 kg) + `item.material.fuel` × 0.25 L; `item.tool.cooking.vessel` required, reserved and returned, not consumed | 25 min | Food preparation point |
+| `recipe.shelter.window_barricade` | 1 secured window opening | `item.material.wood.processed` × 3 + `item.material.fastener` × 6 | 60 min | Hand work at target opening |
+| `recipe.shelter.door_reinforcement` | 1 reinforced door | `item.material.wood.processed` × 4 + `item.material.metal.component` × 1 + `item.material.fastener` × 8 | 120 min | Hand work at target door |
+| `recipe.storage.simple_crate` | 1 basic storage crate | `item.material.wood.processed` × 5 + `item.material.fastener` × 8 | 60 min | General workbench |
+| `recipe.repair.clothing_patch` | Restore 15 condition points to compatible clothing, capped at its maximum | `item.material.fabric` × 1 + `item.material.fastener` × 1; `item.tool.fastening` required and not consumed | 30 min | General workbench or valid field work surface |
+| `recipe.repair.hand_tool` | Restore 15 condition points to a compatible hand tool, capped at its maximum | `item.material.metal.component` × 1 + `item.material.fastener` × 1; `item.tool.hand.tool.set` required and not consumed | 90 min | General workbench |
+| `recipe.utility.rain_collector` | 1 small rainwater collector module with 20 L storage | `item.material.wood.processed` × 3 + `item.material.container.rigid` × 1 (installed/consumed as a structural component) + `item.material.fabric.sheet` × 2 + `item.material.fastener` × 8 | 120 min | Valid construction site |
+
+**Hard exclusions from the initial recipe set:** player-crafted firearms, ammunition manufacture, specialist infection medicine, advanced pharmaceuticals, explosives, complex electronics, vehicle engine rebuilding, automated factories and large-scale industrial chains. Weapon maintenance and ordinary equipment repair remain separate bounded procedures.
+
+**Shared quantity rules:** one material “unit” is the catalog's smallest practical stack unit; liquids use explicit volume (liters), and the exact mass/volume metadata belongs to the item catalog. A reusable vessel/tool is reserved for the job and returned in the same condition unless an explicit failure event damages it. Fuel is consumed only when the process begins; if interrupted after work starts, elapsed work is retained and inputs already consumed are not silently refunded. The rain collector has a proposed 20 L storage capacity and produces no water by itself; during valid rainfall it collects only untreated water into its own bounded storage. Collected water is recorded as `item.water.untreated` with the collector as its single storage/custody owner; it is not duplicated into player inventory or a global stock pool. Transfer into a carried container is an atomic custody transaction. The water must pass a valid treatment process before it receives the safe-drinking-water profile. The installed rigid container is part of the structure and is recoverable only through an explicit dismantling transaction.
+
+**Repair rule:** the proposed 15-point restoration is a single repair action, not a guaranteed full restoration. A tool/clothing item below the minimum repairable condition requires a recovery or replacement route, not repeated free patching.
+
+Recipe quantities, work durations and condition gains are balancing parameters. Every recipe must still declare exact inputs, substitutes, tool condition, output capacity, interruption behavior and transaction rules in its data record before implementation.
+
 ## 8. Repair, maintenance, and condition
 
 ### 8.1 Repair principles
@@ -634,19 +667,21 @@ Only the narrowest implementation necessary to support already-approved MVP inte
 
 ## 23. Open design questions
 
-- What is the final equipment category and recipe catalog?
-- Which actions are hand-crafted and which require a station?
-- What is the smallest useful set of workstations?
-- Which equipment categories need condition tracking?
-- How many upgrade choices create meaningful decisions without excessive complexity?
-- What is the final bounded construction placement model?
-- Which safehouse capabilities are core, optional, or mutually exclusive?
-- How much skill influence is desirable?
-- Which construction and repair jobs can continue off-screen?
-- What are the tested costs, times, and durability values?
-- Which systems belong to the first full release versus later updates?
+The default-scenario production recommendations are now bounded:
+- Eight practical recipe/procedure candidates are listed in section 7.2.
+- Four facility types are defined in section 7.1; no dedicated station is required for every recipe.
+- Equipment condition uses descriptive bands and only applies where degradation changes function or safety.
+- Construction uses validated, bounded placement with reusable modules; it is not unrestricted freeform building.
+- Safehouse capabilities are organized around rest, storage, treatment, repair/crafting, food/water, communication, defense and work coordination.
+- The six player-facing skill domains are defined in `PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md`.
 
-No proposed answer in this document is an approved product decision.
+Remaining work is prototype and content-data validation:
+- Set exact recipe quantities, durations, tool thresholds and durability effects from playtests.
+- Validate work-order interruption, reservation release, cancellation and save/load.
+- Confirm which construction modules create meaningful choices without blocking exits or navigation.
+- Measure delegated work and off-screen production cost on target hardware.
+
+Do not expand the recipe count or add a new production station unless a distinct tested gameplay need justifies it. These recommendations do not expand MVP 0.1.
 
 ## 24. Change governance
 

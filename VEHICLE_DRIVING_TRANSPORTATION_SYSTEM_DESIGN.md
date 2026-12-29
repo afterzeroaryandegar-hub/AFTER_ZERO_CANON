@@ -10,7 +10,7 @@
 
 ## 1. Purpose and Design Pillars
 
-Vehicles extend the player's practical reach through a large, connected city. They create meaningful choices around distance, load, time, noise, access, risk, and maintenance. They must not replace the core survival experience or turn the game into a detailed automotive simulator.
+Vehicles extend the player's practical reach across a compact, connected fictional town. Journeys should feel meaningful without requiring excessive travel distances. They create meaningful choices around distance, load, time, noise, access, risk, and maintenance. They must not replace the core survival experience or turn the game into a detailed automotive simulator.
 
 Pillars:
 1. **Useful mobility:** vehicles make longer journeys and heavy transport practical, but do not make every journey safe or effortless.
@@ -111,6 +111,48 @@ Roster rules:
 
 Each vehicle definition should identify a stable archetype ID and content version, display/localization data, role tags, visual/audio references, handling profile, seats, cargo capacity, fuel compatibility/capacity, condition profile, noise profile, collision/access tags, and world distribution constraints.
 
+### 4.1 Default first-release vehicle shortlist — Proposed
+
+Use only three vehicle roles in the default full-game release:
+1. **Compact passenger car:** local travel, two to four occupants depending on the authored archetype, modest cargo, good access through narrow streets.
+2. **Light utility van:** flexible enclosed cargo and equipment transport; bulkier handling and restricted access compared with the compact passenger car.
+3. **Heavy service vehicle:** one rare authored vehicle for a specific logistics/recovery/maintenance role; high fuel demand, poor maneuverability and strict route access.
+
+Do not ship separate compact/general passenger classes, pickup variants, motorcycles or a full fleet of specialist service vehicles in the default release. Those families remain optional content only if a distinct scenario or measured gameplay need justifies them. No vehicle should be a mandatory key to reach a main-story destination.
+
+### 4.2 Initial vehicle data baseline — Proposed
+
+The three roles below are the only default full-game vehicle archetypes. The broad family list above is a taxonomy reference, not an instruction to ship seven classes.
+
+| Archetype ID | Seats | Cargo limit | Fuel capacity | Baseline consumption | Handling envelope |
+|---|---:|---:|---:|---:|---|
+| `vehicle.compact_passenger` | 4 | 180 kg | 45 L | 8–11 L/100 km | low profile; tight access; top speed target 80 km/h |
+| `vehicle.light_utility_van` | 2–4 | 450 kg | 65 L | 10–14 L/100 km | enclosed cargo; wider turning circle; top speed target 70 km/h |
+| `vehicle.heavy_service` | 2 | 900 kg | 90 L | 18–25 L/100 km | rare authored service role; restricted streets; top speed target 55 km/h |
+
+These are simplified gameplay envelopes, not licensed vehicle specifications. Fuel consumption is measured per traveled distance and adjusted only by bounded load/speed/condition factors. Do not add a second fuel class or separate petrol/diesel chemistry. Remaining range is estimated from current fuel, recent consumption and load; it is never a guaranteed route promise.
+
+All three archetypes use the single catalog identity `item.material.fuel`; one item unit is 1 L and inventory weight is 0.75 kg/L. Vehicle fuel is a reserved/consumed quantity from this shared item class, not a second vehicle-only inventory. A transfer or refuel operation must be atomic and cannot create fuel. Fractional volume is supported in 0.05 L increments so short urban trips and partial refueling reconcile with the catalog; internal tank state must not be rounded to whole liters.
+
+**Initial control and handling targets**
+- Low-speed maneuvering: 0–15 km/h; normal travel: 15–45 km/h; high-speed travel: above 45 km/h, within each archetype's cap.
+- Reverse is capped at 8 km/h for the compact car and van, and 5 km/h for the heavy service vehicle.
+- Full-load consumption modifier is initially +15% to +25%; sustained high-speed driving is initially +10% to +20%. Apply only one modifier per causal factor and cap combined consumption uplift at +40%.
+- A valid trip estimate includes distance, expected fuel, route access, load and condition. The world map scale and city traversal time remain Blockout measurements, not assumed kilometer distances.
+
+**Condition and repair data**
+- Condition is 0–100 and maps to five bands: Good 80–100, Worn 60–79, Damaged 35–59, Critical 1–34, Inoperable 0.
+- Bands communicate function; subsystem condition is tracked only when it changes starting, steering/braking, visibility/access or power.
+- A single collision/repair event cannot apply the same condition loss twice. No passive parked-vehicle decay.
+- Initial prototype repair targets: emergency repair restores at most 10 points to one eligible subsystem; workshop repair restores at most 25 points. Both require a declared part, tool, work time and compatible facility. These values are test defaults, not final economy costs.
+- A vehicle cannot become permanently unusable from ordinary travel alone without a communicated cause and a recoverable alternative.
+
+**Cargo and passenger contract**
+- Weight is the hard capacity limit. Coarse cargo tags may prevent oversized or unsafe loads; no exact trunk placement simulation.
+- Occupants count against seats, not cargo weight. Injured passengers use the same health/medical authority as on-foot characters.
+- Cargo has one custody owner during loading, transit, unloading and save/load; passenger state has one vehicle-seat owner.
+- Heavy service vehicles cannot use narrow/local-only routes unless the authored route clearance explicitly permits them.
+
 ## 5. Driving Experience and Controls
 
 ### 5.1 Camera and perspective
@@ -171,7 +213,7 @@ Fuel creates planning decisions around distance, load, condition, and access. It
 
 ### 6.2 Proposed representation
 
-A vehicle stores a compatible fuel type, current quantity, capacity, and a simple validity state. Use one normalized quantity internally. The UI may show a gauge and approximate remaining range; range is an estimate, not a guarantee.
+A vehicle stores one shared compatible fuel class, current quantity in liters, capacity, and a simple validity state. All three default vehicle roles use this same fuel class; separate gasoline/diesel grades, octane, additives and fuel chemistry are excluded. The UI may show a gauge and approximate remaining range; range is an estimate, not a guarantee.
 
 ### 6.3 Consumption factors
 
@@ -508,22 +550,26 @@ Any MVP change requires separate review and explicit Product Owner approval.
 
 ## 21. Open Design and Engineering Work
 
-Delegated future work:
-1. Establish a compact vehicle archetype catalogue aligned with district identity and world scale.
-2. Prototype simplified driving under the approved elevated camera.
-3. Define collision classes and obstacle interaction.
-4. Define the minimum useful fuel representation and validate range estimates.
-5. Define the smallest mechanical condition model that creates meaningful decisions.
-6. Coordinate repair parts/facilities with crafting and equipment.
-7. Coordinate cargo custody/transfers with inventory and economy.
-8. Coordinate passenger safety/injury with character health.
-9. Define vehicle sound events with zombie perception.
-10. Define route compatibility and obstruction data with world navigation.
-11. Define regional transport inputs/outputs with simulation and community systems.
-12. Validate persistence without changing MVP save scope.
-13. Benchmark physics, active vehicle count, and regional abstraction on target hardware.
+The default-scenario roster and fuel abstraction are now proposed:
+- Compact passenger car, light utility van, and one rare heavy service vehicle.
+- One shared fuel class measured in liters; no grade/chemistry simulation.
+- Fuel, cargo, passenger, condition, sound and route state have explicit system owners.
+- Vehicles are useful but never mandatory to complete a main-story destination.
 
-Escalate to the Product Owner before approving materially new vehicle classes, exact fuel scarcity/consumption/repair costs, vehicle theft, armed vehicle combat, vehicle construction, complex recovery, MVP inclusion, or save-schema expansion.
+Remaining work is prototype/integration validation:
+1. Prototype simplified driving under the approved elevated camera.
+2. Define collision classes and obstacle interaction.
+3. Tune fuel capacity, consumption and range from measured traversal and scarcity scenarios.
+4. Validate the minimal mechanical condition model and repair costs.
+5. Coordinate repair parts/facilities with crafting and equipment.
+6. Coordinate cargo custody/transfers with inventory and economy.
+7. Coordinate passenger safety/injury with character health.
+8. Validate vehicle sound events with zombie perception.
+9. Validate route compatibility and obstruction data with world navigation.
+10. Validate regional transport inputs/outputs with simulation and community systems.
+11. Validate persistence and benchmark physics/active vehicle count on target hardware.
+
+Do not add vehicle classes, fuel grades, vehicle combat, vehicle construction or complex recovery without a distinct approved product need. MVP 0.1 remains unchanged.
 
 ## 22. Definition of Done
 

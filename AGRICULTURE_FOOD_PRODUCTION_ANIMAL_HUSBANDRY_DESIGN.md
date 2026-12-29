@@ -50,9 +50,10 @@ The following are controlling:
 ### 2.2 Explicitly unresolved
 
 Do not assume:
-- the exact city, country, climate or starting season;
-- a fixed calendar or season duration beyond the authoritative world-time design;
-- exact crop, livestock, fish or wild food species;
+- the country or real-world coordinates of the fictional town;
+- climate and default opening-season direction, which are proposed in `WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md`;
+- final crop-specific planting windows and yields as approved balance; the compact proposed crop roster and initial seasonal windows are recorded in section 20.1 and remain prototype-tuned;
+- fish and wild-food species, exact yields and nutrition values remain unselected. The proposed crop and optional livestock roster is in sections 6.4, 8.2 and 20.1;
 - crop yields, growth durations, spoilage rates or nutrition values;
 - guaranteed fertile land, reliable irrigation or safe water;
 - that all communities can farm or keep animals;
@@ -232,6 +233,15 @@ A crop definition should include:
 
 No species or exact value is approved by this template.
 
+**Recommended compact crop roster for the temperate four-season town:**
+- **Potato:** dependable calorie crop; plant in spring and harvest in late summer/early autumn; suitable for storage and community-scale plots.
+- **Cabbage:** cool-season crop; use spring and late-summer planting windows for fresh harvests across the year.
+- **Carrot:** root crop with practical storage value; use spring or late-summer planting windows.
+- **Dry bean:** protein source with storable dried output; plant after the main spring cold period and harvest in early autumn.
+- **Wheat:** optional South Edge field crop for later community production; not a requirement for the player's first safehouse. It is not part of the default player-facing crop loop.
+
+This is a deliberately short roster. Do not add many near-identical vegetables. Crop-specific planting windows and yields remain tuning data; all crops must be able to fail or produce less when water, weather, labor or plot conditions are inadequate.
+
 ### 6.5 Growth model
 
 Growth should be advanced through bounded time steps or scheduled stage transitions, not per-frame simulation of every plant.
@@ -302,14 +312,14 @@ Animals are not free food containers. Their ongoing care consumes resources and 
 
 ### 8.2 Proposed husbandry categories
 
-Potential roles, subject to world and content review:
-- egg or small food production;
-- milk or other recurring food output;
-- meat source;
-- work/transport animal only if consistent with world design;
+**Recommended optional species set:**
+- **Chickens:** small egg production and occasional meat; low space requirement but vulnerable to predators and feed shortages.
+- **Goats:** milk and occasional meat; require more space, water and care than chickens.
+
+No cattle, pigs, horses, breeding genetics or large livestock economy are required for the first full-game content envelope. Animals are a late community capability, not a mandatory player system.
 - companion or utility animal only if it provides a meaningful approved experience.
 
-No specific species is selected by this document. Avoid introducing many species with near-identical mechanics.
+The recommended optional livestock candidates are chickens and goats. Their inclusion is scenario-dependent and not mandatory for the first release. Avoid introducing many species with near-identical mechanics.
 
 ### 8.3 Animal group model
 
@@ -553,7 +563,7 @@ Rules:
 - The water/resource system owns water stock and quality.
 - Agriculture applies only crop-specific environmental suitability rules.
 - The same environmental condition must not be applied twice through both a global multiplier and a local plot modifier.
-- No exact starting season or climate is inferred from the current design.
+- The default opening season and climate are the Proposed early-autumn/temperate baseline in the Environment and Truth Ledger documents; crop-specific planting suitability follows section 20.1 and remains subject to prototype validation.
 - The approved temperature boundaries for human survival are not automatically crop thresholds.
 
 ### 13.1 Weather events
@@ -774,22 +784,77 @@ Record target hardware, active plots, animal group count, settlements, scheduled
 | Food UI becomes a spreadsheet | Cognitive overload | Summary-first information design |
 | Production transactions duplicate on load | Item duplication/exploit | Idempotent transactions and save tests |
 
+## 20.1 Proposed production data baseline
+
+This is the initial data-authoring baseline for the selected compact food-production envelope. All values are Proposed and must be tuned through seasonal simulation; they do not alter the approved Hunger/Thirst rates or authorize agriculture in MVP 0.1.
+
+### Content identity crosswalk — Proposed
+
+Use stable domain IDs for crop plots and animal groups, and the shared Item Catalog IDs for physical inputs/outputs. Do not create parallel food items inside the Agriculture system. One seed-item planting unit is the baseline input for one 10 m² plot. The first production baseline uses 10 m² plot increments; a 40 m² community plot requires four planting units. No fractional seed consumption is needed.
+
+| Production entity | Domain ID | Seed/feed input | Physical output item |
+|---|---|---|---|
+| Potato plot | `crop.potato` | `item.agriculture.seed.potato` | `item.food.crop.potato` |
+| Cabbage plot | `crop.cabbage` | `item.agriculture.seed.cabbage` | `item.food.crop.cabbage` |
+| Carrot plot | `crop.carrot` | `item.agriculture.seed.carrot` | `item.food.crop.carrot` |
+| Dry-bean plot | `crop.dry_bean` | `item.agriculture.seed.dry_bean` | `item.food.crop.dry_bean` |
+| Poultry group | `animal.group.poultry` | `item.agriculture.feed.poultry` | `item.food.animal.egg` |
+| Goat group | `animal.group.goats` | `item.agriculture.feed.hay` | `item.food.animal.milk`; meat only through an explicit slaughter/processing transaction as `item.food.animal.meat` |
+
+Harvest and animal production commit through one Inventory/Storage transaction. Crop plots and animal groups do not own duplicate physical output stock. If the destination cannot accept the output, the production event remains pending or uses an explicitly authored overflow destination; it must never delete or duplicate output.
+
+Animal drinking-water demand uses the shared `item.water.safe.drink` stock by default; no separate animal-water item class is introduced. A future non-potable source may be used only when the Water owner explicitly marks its quality safe for that animal use. Irrigation water remains a separate water-system request and does not receive the human drinking-water restoration profile. Harvested potato/cabbage/carrot and egg/milk/meat outputs use the Item Catalog's `fresh_ingredient` recipe group; dry beans use its `staple` group. Agriculture does not author separate hunger effects or duplicate meal items.
+
+### Crop baselines
+
+Calendar convention: 360-day year; spring days 1–90, summer 91–180, autumn 181–270, winter 271–360. The default scenario's “day 12 of early autumn” means year-day 192. Crop windows are approximate eligibility windows, not guarantees of harvest.
+
+| Crop ID | Planting window | Target growth duration | Initial yield per 10 m² plot | Routine water target | Labor baseline |
+|---|---|---:|---:|---:|---:|
+| Potato | Spring days 20–75 | 95 days | 18–28 kg | 35–55 L/week | 3–5 h per cycle |
+| Cabbage | Spring days 10–55; late summer days 125–155; early autumn days 181–195 | 65–80 days | 10–16 heads | 30–50 L/week | 3–4 h per cycle |
+| Carrot | Spring days 15–65; late summer days 130–160; early autumn days 181–195 | 75–90 days | 12–20 kg | 25–45 L/week | 2.5–4 h per cycle |
+| Dry bean | Spring days 35–80 | 85–100 days | 2–3 kg dried beans | 20–35 L/week | 3–4.5 h per cycle |
+
+Yield bands assume suitable soil, adequate water, timely labor and no severe disturbance. Poor conditions reduce yield or delay maturity; they do not trigger an unexplained random crop wipe. The year-day 181–195 early-autumn windows for cabbage and carrot are intentionally narrow to make a small planting opportunity available in SCN-01; eligibility still depends on the crop's authored temperature/frost profile and the remaining growing window. Do not guarantee a harvest if the environment cannot support maturity. The first prototype should test a 10 m² small plot and a 40 m² community plot; output scales by usable planted area only after labor and water capacity are satisfied. Do not infer exact world map acreage from these values.
+
+### Animal group baselines (optional, community-tier only)
+
+| Group archetype | Default group | Daily feed (baseline; normal range) | Daily clean water (baseline; normal range) | Expected output | Care workload |
+|---|---:|---:|---:|---|---:|
+| Poultry | 4 laying hens | 0.50 kg poultry feed (0.45–0.55 kg) | 1.0 L (0.8–1.2 L) | 1–3 eggs/day per group, averaged over a 7-day window | 10–15 min/day |
+| Goats | 2 adult goats; milk output only for a lactating doe | 2.40 kg hay/feed (2.0–2.8 kg) | 6.0 L (5–8 L) | 0.5–1.0 L milk/day per lactating doe, before processing | 20–30 min/day |
+
+Animal outputs are not guaranteed every day.
+
+Feed quantities are simple gameplay ration units, not a detailed nutritional simulation. Weather/stress may move daily feed and water demand only within the normal ranges shown in the table; it must not create additional species-specific micronutrient meters. Feed/water shortfall, illness, stress, age and production stage reduce or stop output. No reproduction is included in the first baseline; population changes require an explicit authored acquisition event. Slaughter/meat production is a deliberate authored task and not automatic group output. If feed cannot be sourced sustainably, animal husbandry must remain a net cost rather than a free-food exploit.
+
+### Food safety and production transaction defaults
+
+- Crop harvest produces the crop-specific item IDs and commits once to valid storage; output must never be silently discarded because capacity is full.
+- Raw milk and meat are not safe-to-eat outputs. Their handling/processing states must be explicit; cooking does not remove arbitrary contamination without a valid process.
+- Water consumed by crops is charged to the water system in liters. The water system owns stock and quality; agriculture only requests a valid quantity.
+- Missed routine care creates visible delay/stress before crop failure. Severe weather, contamination or intrusion requires a causal event record.
+- Use group-level animal simulation and scheduled daily production. No per-animal AI or per-frame crop updates in distant regions.
+- This initial crop/livestock authoring baseline does not add fishing, wheat production or additional livestock species. It does not remove the broader approved food-supply routes: hunting and gathering remain valid world activities, with their species, yields and depletion records authored separately when those activity catalogs are completed.
+
 ## 21. Open production tasks
 
-Delegated tasks:
-- define a compact crop roster consistent with the eventual world climate and geography;
-- define food resource categories and processing outputs;
-- prototype one small plot and one community-scale production site;
-- define the minimal animal husbandry scope, if it offers enough value to justify cost;
-- define water supply and quality integration;
-- establish yield, growth, labor and demand balance through simulation;
-- design wild gathering/hunting resource depletion and recovery;
-- connect food production to settlement labor and economy;
-- define storage and spoilage policy in one authoritative system;
-- create UI prototypes and task-based usability tests;
-- establish persistence schemas and deterministic distant progression.
+The default-scenario content recommendations are now bounded:
+- Four player/community crops: potato, cabbage, carrot and dry bean, with qualitative planting windows in section 6.4.
+- Wheat is optional community-scale South Edge content.
+- Chickens and goats are optional later/community content; no breeding genetics or large livestock economy.
+- Crop growth uses the bounded stage model and the initial yield/growth/labor ranges in section 20.1; these remain prototype-tuned values, not approved balance.
+- Storage/spoilage remains owned by the item/economy system; agriculture does not create a second decay clock.
 
-Product Owner review is required only if a proposal changes approved survival pressure, makes farming mandatory, materially changes the intended realism/complexity, or expands MVP scope.
+Remaining validation work:
+- Prototype one small plot and one community-scale production site.
+- Integrate water supply/quality, labor and settlement demand.
+- Tune yield, growth, labor, crop failure and food preservation through repeatable seasonal scenarios.
+- Validate the UI, persistence and deterministic distant progression.
+- Wild hunting/fishing and a broad wild-animal ecosystem are excluded from the default first-release content envelope; do not add them as hidden dependencies.
+
+Product Owner review is required only if a proposal makes farming mandatory, changes approved survival pressure/realism, or expands MVP scope.
 
 ## 22. MVP protection and change control
 

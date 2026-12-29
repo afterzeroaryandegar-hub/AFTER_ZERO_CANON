@@ -23,7 +23,7 @@ The catalog must support a grounded survival economy without turning inventory i
 6. A catalog entry does not imply that the item appears in MVP, is guaranteed in a location, or has been balanced.
 7. No system may create a substitute item silently when a referenced ID is missing.
 8. No random loot, restock or save restore may duplicate consumed or transferred resources.
-9. Exact numeric values remain unset unless already approved in the governing source.
+9. Exact numeric values are not Canon unless approved in the governing source. A separately labeled Proposed authoring baseline may supply provisional mass, stack, freshness and handling metadata for cross-document consistency; balance-sensitive effects, prices, spawn quantities and combat performance remain unset or prototype-tuned.
 10. The catalog must remain usable offline and must not require paid APIs or online services.
 
 ## 2. Authority, ownership and scope
@@ -58,7 +58,7 @@ If a proposed item entry conflicts with an approved rule, the approved rule wins
 
 ### 2.3 Physical items versus non-item resources
 
-Not every valuable thing should become an inventory item. Information, access rights, reputation, labor availability, route intelligence, service capacity and faction relationships require their own domain records. They may be exchanged or committed, but should not be represented as arbitrary inventory tokens unless a concrete gameplay action requires a physical document or object.
+Not every valuable thing should become an inventory item. Information, access rights, reputation, labor availability, route intelligence, service capacity and faction relationships require their own domain records. They may be exchanged or committed, but should not be represented as arbitrary inventory tokens unless a concrete gameplay action requires a physical document or object. Searchable containers, storage locations and loot sources also have their own container/loot identities; only their physical contents use item IDs.
 
 ## 3. ID and version conventions
 
@@ -180,7 +180,7 @@ Only items whose condition materially changes gameplay should track it. Avoid co
 - Equipped items may still contribute to carried weight unless a later approved rule states otherwise.
 - UI may group items for readability without changing storage semantics.
 
-Exact weights are balancing data and remain unset in this document.
+Proposed starting mass and stack values are listed in section 16.4 for cross-system authoring. They are not approved balance values; final carry-capacity thresholds and overload penalties remain prototype/UX parameters. Do not describe the metadata table as empty or unset.
 
 ## 5. Taxonomy
 
@@ -303,7 +303,10 @@ The following IDs are proposed naming candidates, not a final item roster. They 
 | `item.tool.basic.utility` | Generic basic utility tool reference | Candidate only if a current MVP interaction requires it |
 | `item.weapon.mvp.basic` | One basic combat item/weapon definition | Only the minimum combat method needed by MVP; exact item choice remains a content decision |
 | `item.material.common.salvage` | Generic salvage resource | Candidate only if the approved MVP loop needs a material pickup |
-| `item.utility.container` | Searchable container interaction/content reference | Container identity is owned by loot/inventory; not necessarily a carried item |
+
+Searchable containers are not inventory items. Use `container.def.searchable` for the archetype and `container.inst.<world_id>.<stable_placement_key>` for each world instance; the contents are separate physical item stacks owned by Inventory/Storage.
+
+The IDs `item.tool.basic.utility`, `item.weapon.mvp.basic` and `item.material.common.salvage` are MVP-only generic placeholders; they are not additional full-game roster items and must be replaced by a concrete authored definition before a runtime item instance is created. `item.tool.lock.access` is a deferred capability placeholder and is not an approved lockpicking feature. `item.agriculture.seed.generic`, `item.food.harvest.produce`, `item.animal.feed.generic` and `item.animal.product.raw` are category/fallback references only, not physical stacks or recipe inputs where a specific crop/feed/product ID exists.
 
 MVP implementation must use the smallest set of actual items needed to satisfy `MVP.md`. A candidate row does not itself authorize implementation.
 
@@ -314,12 +317,13 @@ MVP implementation must use the smallest set of actual items needed to satisfy `
 | `item.food.packaged.meal` | Packaged food | Use approved basic-food restoration only where that exact item is designated as the basic food |
 | `item.food.preserved` | Preserved food | Spoilage and preparation only if meaningful and implemented |
 | `item.food.fresh.ingredient` | Ingredient for later processing | Not directly consumable unless an explicit use profile exists |
+| `item.food.staple.basic` | Dry staple recipe input, 0.50 kg per unit | Not directly consumable in the default baseline |
+| `item.food.prepared.meal` | Completed simple-meal output | Uses the Proposed prepared-meal profile; one consumption transaction only |
 | `item.water.untreated` | Water with unresolved or unsafe status | Never silently treated as safe |
-| `item.water.treated` | Processed water | Safety profile must be authoritative |
 | `item.medical.dressing` | Wound dressing | Injury system owns treatment effect |
 | `item.medical.general` | General medicine | Never cures Zombie Infection |
-| `item.medical.special.infection` | Special infection treatment | Only the approved special medicine rules may consume it |
-| `item.tool.medical.kit` | Reusable or consumable medical tool kit, depending on approved profile | Avoid duplicate charges for tool and consumed supplies |
+| `item.medical.special.infection` | Special infection treatment | Only the approved special medicine rules may consume it; each world Seed must place at least one reachable guaranteed source among eligible medical/emergency caches |
+| `item.tool.medical.kit` | Reusable, condition-based medical tool kit; never consumed | Medical supplies such as dressings/medicine are separate consumed item IDs |
 
 ### 6.3 Materials and repair candidate entries
 
@@ -331,6 +335,8 @@ MVP implementation must use the smallest set of actual items needed to satisfy `
 | `item.material.metal.component` | Processed metal component | Crafting |
 | `item.material.fastener` | Nails, screws or equivalent grouped fastener resource | Crafting |
 | `item.material.fabric` | Reusable fabric material | Economy / Crafting |
+| `item.material.fabric.sheet` | Distinct sheet material for rain-collector construction | Crafting; not interchangeable with fabric units |
+| `item.material.container.rigid` | Rigid 20 L container installed in rain collector | Structural component; consumed on installation and recovered only by dismantling |
 | `item.material.leather` | Leather material | Economy / Crafting |
 | `item.material.glass` | Glass material | Economy / Crafting |
 | `item.material.electrical` | Electrical component | Crafting / Repair |
@@ -345,9 +351,11 @@ These are resource categories, not a claim that every category must be a distinc
 | Candidate ID | Intended role | Guardrail |
 |---|---|---|
 | `item.tool.hand.tool.set` | General repair capability | Exact capability profile remains proposed |
+| `item.tool.cooking.vessel` | Reusable cooking/water-treatment vessel | Required by applicable recipes; reserved and returned, not consumed |
 | `item.tool.cutting` | Cutting work | Do not infer weapon stats from tool function |
 | `item.tool.fastening` | Fastening/assembly work | Recipe compatibility is explicit |
 | `item.tool.lock.access` | Access tool if the design later supports it | Does not authorize lockpicking as a feature |
+| `item.gear.clothing.base.outfit` | Ordinary complete base outfit | One equipped physical item; cosmetic variants share one gameplay profile |
 | `item.gear.weather.layer` | Clothing/weather protection | Exposure effect requires a defined profile |
 | `item.gear.protective.head` | Head protection | Combat protection requires explicit profile |
 | `item.gear.carry.pack` | Carrying equipment | Must preserve weight-based inventory model |
@@ -356,17 +364,54 @@ These are resource categories, not a claim that every category must be a distinc
 | `item.utility.key` | Physical access key | Must reference explicit lock/access identity |
 | `item.document.field.note` | Physical information item | Knowledge unlock is separate from item custody |
 
-### 6.5 Agriculture and animal-product candidates
+### 6.5 Combat and ammunition candidate entries
 
 | Candidate ID | Intended role | Guardrail |
 |---|---|---|
-| `item.agriculture.seed.generic` | Generic seed resource for early catalog structure | Does not approve crop species |
+| `item.weapon.melee.club.improvised` | Common improvised blunt weapon | Low durability; no specialist upgrade tree |
+| `item.weapon.melee.crowbar` | Dual-purpose utility melee | Tool and combat wear share one authoritative condition |
+| `item.weapon.melee.hatchet` | Compact edged/utility melee | Distinct role; not a family of cosmetic variants |
+| `item.weapon.melee.knife.kitchen` | Emergency close-range melee | Very short reach and high contact risk |
+| `item.weapon.firearm.handgun.compact` | Portable emergency firearm | Uses the handgun ammunition family |
+| `item.weapon.firearm.shotgun.pump` | Close-range firearm | Uses shotgun shells; high noise and deliberate reload |
+| `item.weapon.firearm.carbine.semi_auto` | Mid-range firearm | Uses the carbine ammunition family; ammunition remains scarce |
+| `item.ammo.handgun` | Handgun cartridges | One shared compatibility family; no caliber variants in the initial roster |
+| `item.ammo.shotgun.shell` | Shotgun shells | One shared compatibility family |
+| `item.ammo.carbine` | Carbine cartridges | One shared compatibility family |
+
+These are first-release candidate definitions derived from the compact combat roster. They do not establish weapon statistics, real-world brands, exact ammunition counts or loot probabilities.
+
+### 6.6 Agriculture and animal-product candidates
+
+| Candidate ID | Intended role | Guardrail |
+|---|---|---|
+| `item.agriculture.seed.generic` | Generic seed category/fallback reference | Use crop-specific IDs below for potato, cabbage, carrot and dry bean; does not replace their distinct planting inputs |
 | `item.agriculture.compost` | Soil amendment | Production and effects remain proposed |
-| `item.food.harvest.produce` | Harvested produce category | Species and yields remain open |
+| `item.agriculture.feed.poultry` | Dry poultry feed, 1 kg unit | Optional poultry-group input; feed demand is owned by Agriculture |
+| `item.agriculture.feed.hay` | Hay/feed, 1 kg unit | Optional goat-group input; feed demand is owned by Agriculture |
+| `item.food.harvest.produce` | Generic harvested-produce category/fallback reference | Use crop-specific harvest IDs below for the selected default crop roster |
 | `item.animal.feed.generic` | Feed resource | Does not approve animal roster |
 | `item.animal.product.raw` | Generic animal-derived resource | Safety and processing are explicit |
 
-Species, exact food types, crop yields, feed requirements and animal outputs remain subject to the Agriculture specification and future content approval.
+The compact proposed crop set and optional livestock candidates are selected in the Agriculture specification. The generic rows above remain category/fallback references, not physical runtime items or valid recipe inputs when a specific ID exists; use the crop-specific candidate entries below when a recipe, seed or harvest must distinguish a crop. Exact yields, planting windows, feed quantities and production rates remain prototype tuning data.
+
+**Crop-specific candidate entries — Proposed**
+
+| Candidate ID | Intended role | Guardrail |
+|---|---|---|
+| `item.agriculture.seed.potato` | Potato planting input | Valid only for an eligible potato plot/recipe |
+| `item.agriculture.seed.cabbage` | Cabbage planting input | Valid only for an eligible cabbage plot/recipe |
+| `item.agriculture.seed.carrot` | Carrot planting input | Valid only for an eligible carrot plot/recipe |
+| `item.agriculture.seed.dry_bean` | Dry-bean planting input | Valid only for an eligible bean plot/recipe |
+| `item.food.crop.potato` | Harvested potato | Food profile owned by the survival/food system |
+| `item.food.crop.cabbage` | Harvested cabbage | Food profile owned by the survival/food system |
+| `item.food.crop.carrot` | Harvested carrot | Food profile owned by the survival/food system |
+| `item.food.crop.dry_bean` | Harvested dry bean | Requires the approved preparation/cooking state where applicable |
+| `item.food.animal.egg` | Eggs from optional poultry | Only exists where a valid animal group produces it |
+| `item.food.animal.milk` | Milk from optional goats | Requires safe handling/storage and valid production |
+| `item.food.animal.meat` | Meat from optional livestock | Requires valid slaughter/processing and food-safety handling |
+
+
 
 ## 7. Consumable effect profiles
 
@@ -374,11 +419,57 @@ A consumable definition references a profile owned by the relevant gameplay syst
 
 ### 7.1 Food
 
-The Survival specification's approved basic-food restoration value must remain authoritative. The catalog must not create an alternative value or stack a second effect on top of it. Other food values require balancing and approval through the relevant process.
+The canonical `item.food.basic.ration` uses the approved basic-food profile of +35 Hunger. The following additional values are Proposed starting profiles, not approved Canon:
+
+| Item ID | Direct Hunger effect | Use rule |
+|---|---:|---|
+| `item.food.basic.ration` | +35 | Direct consumption; approved anchor |
+| `item.food.packaged.meal` | +35 | Direct consumption; sealed package |
+| `item.food.preserved` | +25 | Direct consumption; portion size is smaller |
+| `item.food.prepared.meal` | +40 | Direct consumption; output of a completed cooking recipe |
+| `item.food.fresh.ingredient` | 0 | Recipe input only |
+| `item.food.staple.basic` | 0 | Recipe input only |
+| `item.food.crop.potato` | 0 | Fresh-ingredient recipe input; measured in kg |
+| `item.food.crop.cabbage` | 0 | Fresh-ingredient recipe input; measured by head/weight |
+| `item.food.crop.carrot` | 0 | Fresh-ingredient recipe input; measured in kg |
+| `item.food.crop.dry_bean` | 0 | Staple recipe input; must be cooked |
+| `item.food.animal.egg` | 0 | Fresh-ingredient recipe input; raw consumption is not supported |
+| `item.food.animal.milk` | 0 | Fresh-ingredient recipe input; raw consumption is not supported |
+| `item.food.animal.meat` | 0 | Fresh-ingredient recipe input; raw consumption is not supported |
+
+**Recipe substitution groups:** the simple-meal recipe accepts 0.25 kg from the `fresh_ingredient` group and 0.50 kg from the `staple` group. The fresh group includes the generic fresh ingredient, potato, cabbage, carrot, egg, milk and meat IDs; the staple group includes the generic staple and dry-bean IDs. The recipe consumes the exact measured quantity from the selected source stack and produces one `item.food.prepared.meal`. A single recipe transaction cannot use one item to satisfy both groups.
+
+Food batches must pass the owning Economy/Storage batch-quality check before consumption or preparation; Inventory holds the stack and custody reference but does not maintain a second freshness or safety clock. Food-group conversion is explicit: one `fresh_ingredient` recipe unit is 0.25 kg nominal (four eggs at 0.06 kg each count as one unit within a 0.01 kg tolerance; milk uses 0.25 L; bulk crops/meat use 0.25 kg). One `staple` unit is 0.50 kg (including 0.50 kg dry beans). Measured bulk food/liquid stacks support 0.05 kg/L quantity increments; discrete items such as eggs remain whole-count only. Freshness, contamination and safety are separate fields. Cooking can make a valid raw ingredient safe for consumption, but it does not remove arbitrary chemical contamination or make a spoiled/invalid batch safe. At the end of the authored freshness window, quality degrades; beyond the hard-spoilage limit the item is unusable. Do not add an automatic food-poisoning disease in this baseline. No item may stack multiple nourishment effects from one consumption transaction.
+
+### 7.1.1 Food restoration profiles — Proposed
+
+Use the existing Hunger 0–100 model only; do not add calories, protein, vitamins, food-poisoning meters or a separate nutrition simulation.
+
+| Food ID / portion | Hunger restoration | Direct-use condition |
+|---|---:|---|
+| `item.food.basic.ration` — 1 ration | +35 | Approved profile; consume once per ration |
+| `item.food.packaged.meal` — 1 meal | +35 | Sealed/valid batch; consume once |
+| `item.food.preserved` — 1 portion | +25 | Valid sealed/opened batch; consume once |
+| `item.food.prepared.meal` — 1 meal | +40 | Valid prepared batch; consume once |
+| `item.food.fresh.ingredient` — 0.25 kg unit | +10 | Only when the batch is explicitly marked ready-to-eat and safe; otherwise preparation required |
+| `item.food.crop.potato`, `item.food.crop.cabbage`, `item.food.crop.carrot` — each 0.25 kg edible portion | +10 | Washed/ready-to-eat safety state required; otherwise use a valid preparation recipe |
+
+**Recipe compatibility groups:** `food_group.fresh_ingredient` and `food_group.staple` are catalog-owned input profiles, not physical inventory items or persistent stock IDs. Each physical food item declares which profile it may satisfy and its valid portion conversion. Crafting recipes consume the profile quantity through the actual source item stacks; they never create or consume a virtual food-group item.
+
+**Ingredient conversion and preparation**
+- One fresh-ingredient unit is 0.25 kg nominal. Four eggs (0.24 kg within the existing 0.01 kg tolerance), 0.25 L milk, or 0.25 kg edible crop/meat count as one unit for recipe conversion.
+- One staple unit is 0.50 kg nominal, including 0.50 kg dry beans. Staple and dry-bean units are recipe inputs, not direct-use food items in the default baseline.
+- Raw meat, raw milk, eggs requiring preparation, and dry beans are not directly consumable. A valid cooking/preparation transaction may make a non-spoiled, valid raw batch safe; it cannot make a spoiled or chemically contaminated batch safe.
+- The existing simple-meal recipe consumes one fresh-ingredient unit, one staple unit and 0.25 L fuel to produce one prepared meal (+40 Hunger, Proposed). Ingredient substitutions must preserve the same unit conversions; no free output or duplicated nourishment.
+- Bulk produce and animal products may be split only at the 0.25 kg/L conversion quantum; eggs remain whole-count. Remaining fractions stay in the source stack.
+- Freshness and safety are separate. An item may be fresh but unsafe, or safe but spoiled. Only the owning Economy/Storage batch record may authorize consumption/preparation.
+- No food profile restores Health directly, cures illness or changes infection. No food effect grants Thirst unless a future beverage item explicitly declares it; safe water remains the approved +40 Thirst / 1 L profile.
+
+All values other than the approved ration profile are Proposed starting values. Tune only through repeatable survival/economy tests while preserving the simple one-bar Hunger model.
 
 ### 7.2 Water
 
-Safe water must use the approved safe-water restoration value from the Survival specification. Untreated or contaminated water must not inherit that profile. The UI must communicate safety only when the character has legitimate knowledge.
+The canonical `item.water.safe.drink` uses the approved safe-water profile of +40 Thirst per 1 L unit. Untreated or contaminated water must not inherit that profile. The UI must communicate safety only when the character has legitimate knowledge. One successful 1 L consumption transaction applies the profile once and removes exactly 1 L.
 
 ### 7.3 Medicine
 
@@ -615,6 +706,85 @@ Every catalog build should verify:
 - no crafting chain creates net resources unintentionally;
 - no item effect bypasses an approved survival/infection rule.
 
+## 16.4 Proposed full-game item data baseline (not Canon)
+
+The following is the first coherent authoring baseline for the selected full-game content envelope. It fills the initial mass, unit, stack and condition metadata gap without authorizing MVP implementation. All masses are kilograms; liquid quantities are measured in liters and their mass is shown only for carry-weight calculation. A stack may contain only one compatible condition/quality batch.
+
+| Item ID | Physical unit / baseline mass | Max stack | Condition / storage rule |
+|---|---:|---:|---|
+| `item.food.basic.ration` | 1 ration / 0.45 kg | 10 | sealed; 180 days unopened |
+| `item.food.packaged.meal` | 1 meal / 0.45 kg | 10 | sealed; 180 days unopened |
+| `item.food.preserved` | 1 portion / 0.30 kg | 20 | 90 days sealed; 3 days opened ambient or 7 days in cool storage |
+| `item.food.fresh.ingredient` | 1 unit / 0.25 kg | 20 | freshness batch; 5 days ambient, 10 days cool |
+| `item.food.staple.basic` | 1 unit / 0.50 kg | 20 | dry sealed staple; 180 days |
+| `item.food.prepared.meal` | 1 meal / 0.50 kg | 10 | freshness batch; 1 day ambient, 3 days cool |
+| `item.water.safe.drink` | 1 L / 1.00 kg | 10 L | sealed safe water; no spoilage clock while sealed |
+| `item.water.untreated` | 1 L / 1.00 kg | 10 L | safety state unresolved/unsafe; contamination profile required |
+| `item.medical.dressing` | 1 dressing / 0.05 kg | 20 | dry; no condition unless contaminated |
+| `item.medical.general` | 1 dose / 0.10 kg | 10 | batch expiry/handling; never cures infection |
+| `item.medical.special.infection` | 1 dose / 0.05 kg | 1 | unique consumable; expiry disabled unless authored evidence requires it |
+| `item.tool.medical.kit` | 1 kit / 1.50 kg | 1 | reusable condition 0–100 |
+| `item.material.wood.raw` | 1 bundle / 1.00 kg | 20 | no condition |
+| `item.material.wood.processed` | 1 board unit / 0.75 kg | 20 | no condition |
+| `item.material.metal.scrap` | 1 salvage unit / 0.50 kg | 20 | no condition |
+| `item.material.metal.component` | 1 component / 0.40 kg | 20 | no condition |
+| `item.material.fastener` | 1 fastener / 0.02 kg | 100 | no condition |
+| `item.material.fabric` | 1 fabric unit / 0.20 kg | 20 | no condition |
+| `item.material.fabric.sheet` | 1 sheet unit / 0.50 kg | 10 | no condition; distinct recipe input |
+| `item.material.container.rigid` | 1 rigid container / 1.50 kg; 20 L nominal capacity | 1 | structural component; consumed when installed, recoverable only through explicit dismantling |
+| `item.material.leather` | 1 unit / 0.25 kg | 20 | no condition |
+| `item.material.glass` | 1 pane unit / 0.50 kg | 10 | no condition |
+| `item.material.electrical` | 1 component / 0.15 kg | 20 | no condition |
+| `item.material.mechanical` | 1 component / 0.35 kg | 20 | no condition |
+| `item.material.fuel` | 1 L reference unit / 0.75 kg per L | 20 L | single shared vehicle/crafting fuel class; finite stock; fractional quantity supported in 0.05 L increments |
+| `item.material.lubricant` | 0.25 L / 0.23 kg | 8 units | sealed; condition not tracked |
+| `item.tool.hand.tool.set` | 1 set / 3.00 kg | 1 | reusable condition 0–100 |
+| `item.tool.cooking.vessel` | 1 vessel / 1.20 kg | 1 | reusable condition 0–100; valid for food/water preparation |
+| `item.tool.cutting` | 1 tool / 0.90 kg | 1 | reusable condition 0–100 |
+| `item.tool.fastening` | 1 tool / 0.60 kg | 1 | reusable condition 0–100 |
+| `item.gear.clothing.base.outfit` | 1 complete base outfit / 1.50 kg | 1 | condition 100; ordinary shirt, trousers, footwear and basic underlayer as one equipped physical item; no armor/exposure bonus |
+| `item.gear.weather.layer` | 1 garment / 0.70 kg | 1 | condition 0–100; exposure profile explicit |
+| `item.gear.protective.head` | 1 item / 1.20 kg | 1 | condition 0–100; protection profile explicit |
+| `item.gear.carry.pack` | 1 pack / 1.00 kg | 1 | condition 0–100; Proposed +10 kg carry capacity while condition >0; Inventory owner applies bonus |
+| `item.utility.battery` | 1 battery / 0.25 kg | 10 | charge state only if a supported device consumes it |
+| `item.utility.light.source` | 1 light / 0.40 kg | 1 | default hand-crank model; reusable condition 0–100; battery use only for explicitly defined variants |
+| `item.utility.key` | 1 key / 0.02 kg | 1 | persistent access identity; non-stackable |
+| `item.document.field.note` | 1 document / 0.05 kg | 10 | custody separate from learned knowledge |
+| `item.weapon.melee.club.improvised` | 1 weapon / 1.20 kg | 1 | condition 0–100 |
+| `item.weapon.melee.crowbar` | 1 weapon/tool / 2.50 kg | 1 | shared tool/combat condition 0–100 |
+| `item.weapon.melee.hatchet` | 1 weapon/tool / 1.10 kg | 1 | shared tool/combat condition 0–100 |
+| `item.weapon.melee.knife.kitchen` | 1 weapon / 0.30 kg | 1 | condition 0–100 |
+| `item.weapon.firearm.handgun.compact` | 1 weapon / 0.85 kg | 1 | condition 0–100 |
+| `item.weapon.firearm.shotgun.pump` | 1 weapon / 3.40 kg | 1 | condition 0–100 |
+| `item.weapon.firearm.carbine.semi_auto` | 1 weapon / 3.20 kg | 1 | condition 0–100 |
+| `item.ammo.handgun` | 1 cartridge / 0.012 kg | 50 | compatible family only |
+| `item.ammo.shotgun.shell` | 1 shell / 0.045 kg | 25 | compatible family only |
+| `item.ammo.carbine` | 1 cartridge / 0.012 kg | 60 | compatible family only |
+| `item.agriculture.seed.potato` | 1 planting unit / 0.10 kg | 10 | dry sealed batch |
+| `item.agriculture.seed.cabbage` | 1 planting unit / 0.02 kg | 10 | dry sealed batch |
+| `item.agriculture.seed.carrot` | 1 planting unit / 0.02 kg | 10 | dry sealed batch |
+| `item.agriculture.seed.dry_bean` | 1 planting unit / 0.10 kg | 10 | dry sealed batch |
+| `item.agriculture.feed.poultry` | 1 kg feed unit / 1.00 kg | 20 | dry sealed; 90 days protected storage |
+| `item.agriculture.feed.hay` | 1 kg hay unit / 1.00 kg | 20 | dry stored; 180 days protected storage |
+| `item.agriculture.compost` | 1 bag / 5.00 kg | 4 | no condition |
+| `item.food.crop.potato` | 1 kg harvest unit / 1.00 kg | 20 | freshness batch; 14 days cool, 5 days warm/ambient |
+| `item.food.crop.cabbage` | 1 head / 0.80 kg | 10 | freshness batch; 10 days cool, 4 days warm/ambient |
+| `item.food.crop.carrot` | 1 kg harvest unit / 1.00 kg | 20 | freshness batch; 21 days cool, 7 days warm/ambient |
+| `item.food.crop.dry_bean` | 1 kg dry harvest unit / 1.00 kg | 20 | dry sealed; 180 days |
+| `item.food.animal.egg` | 1 egg / 0.06 kg | 24 | freshness batch; 14 days cool, 5 days warm/ambient |
+| `item.food.animal.milk` | 1 L / 1.03 kg | 5 L | raw milk; 2 days cool, 6 hours warm/ambient; must be processed before safe-use profile |
+| `item.food.animal.meat` | 1 kg / 1.00 kg | 10 | raw meat; 3 days cool, 1 day warm/ambient; safety profile required |
+
+**Catalog rules for this baseline**
+- The values above are Proposed authoring defaults, not approved balance or real-world simulation claims. Adjust only through a versioned content change and a recorded reason.
+- “Cool” storage means a sustained 0–10°C, dry and protected location; it may be a functioning refrigerator or a naturally cool room only when the Storage/Environment owner verifies the actual temperature. It is not a hidden refrigerator. “Ambient” is 10–30°C in a dry, shaded location; above 30°C uses the authored hot-exposure spoilage modifier. Below 0°C is a separate frozen state and does not automatically preserve every item.
+- Spoilage changes freshness/quality first. It must not silently turn every expired item into instant poison; food safety is a separate explicit state.
+- Unopened sealed shelf-life, opened shelf-life and contaminated status are separate fields. The economy/storage owner runs the only spoilage clock.
+- Liquids use liters for recipe quantities; inventory weight uses the listed mass conversion. Do not count both liters and kilograms as two separate carried quantities. Fuel and other process liquids may use fractional quantities in 0.05 L increments even though 1 L is the reference unit; stack limits remain volume-based and mass is derived from the stored volume. Player-facing fuel quantity may be rounded to 0.1 L, but transaction records retain the exact 0.05 L quantum.
+- Stack limits are per homogeneous batch. Different freshness, contamination or condition states split stacks.
+- The generic agriculture/animal fallback IDs are category references, not recipe inputs where a crop- or product-specific ID exists.
+- Recipe references are normalized as follows: simple meal uses `item.food.fresh.ingredient` + `item.food.staple.basic` and produces `item.food.prepared.meal`; boiling uses `item.water.untreated` and produces the single canonical safe-drinking-water ID `item.water.safe.drink`; rain collector construction uses `item.material.fabric.sheet` plus one installed `item.material.container.rigid` structural component. Do not create a separate treated-water output ID. Reusable cooking vessel is a required tool profile, not a consumed input. The rigid container is consumed into the structure and may be recovered only through explicit dismantling.
+
 ## 17. MVP 0.1 boundary
 
 MVP item implementation is restricted to what is required by `MVP.md`:
@@ -639,34 +809,27 @@ If an item is not needed for an MVP acceptance criterion, defer it. A candidate 
 
 ## 18. Required follow-up data deliverables
 
-This specification establishes schema and candidate vocabulary. Separate versioned data sheets should be produced for:
-1. MVP-only item roster and exact approved effect references;
-2. full food/drink roster and safety/quality profiles;
-3. medical and treatment catalog;
-4. weapon and ammunition catalog;
-5. material/component catalog;
-6. tool/equipment/gear catalog;
-7. recipe input/output catalog;
-8. loot table and district eligibility matrix;
-9. agriculture/animal product catalog;
-10. localization key inventory and asset mapping.
+The shared item schema, stable ID vocabulary and Proposed physical metadata baseline are now recorded in this document. Domain specifications already define the selected recipe, crop/animal, weapon/ammunition and vehicle crosswalks. The remaining data sheets are narrower production artifacts, not missing foundational system design:
 
-Each sheet must state revision, owner, approval status, source authority and validation results. Do not combine all balance numbers into this system specification.
+1. **MVP-only roster:** derive the exact subset from `MVP.md` and its acceptance scenarios; do not copy the full-game catalog into MVP.
+2. **Per-instance world placement:** author deterministic container contents, batch ages, freshness/safety state and custody for each scenario and authored location.
+3. **Loot tables:** provide finite, seed-validated district/location pools with explicit quantities, weights, provenance and progression-critical availability.
+4. **Localization/assets:** assign per-string keys and map approved item definitions to icons, models, audio and UI descriptions.
+5. **Released catalog package:** when a build is ready, freeze a versioned data export with owner, revision, approval status, source authority and validation evidence.
 
-## 19. Open content work
+The eight non-instantiable placeholder/category references must remain non-spawnable. No implementation may instantiate them as physical objects while a concrete item ID exists.
 
-- Confirm which candidate IDs should become approved content.
-- Assign exact weights, stack limits and condition rules only where needed.
-- Author a small MVP-only item roster against actual acceptance scenarios.
-- Validate food and water effects against Survival rules.
-- Author weapon/ammunition compatibility against Combat.
-- Define material substitutes and recipe chains against Crafting/Economy.
-- Build deterministic loot tables and test critical resource fairness.
-- Decide which items require provenance or per-instance identity.
-- Establish asset and localization keys.
-- Review save compatibility before any released catalog revision.
+## 19. Remaining catalog production and validation work
 
-These are content/production tasks. Product Owner escalation is required only where a choice changes approved game identity, inventory model, survival/infection rules, combat direction or MVP scope.
+- Keep all proposed full-game IDs and metadata Proposed until the relevant approval process promotes them.
+- Verify the Proposed mass, stack, freshness, condition and food-use profiles in repeatable inventory/economy prototypes; do not re-author these values as if they were still absent.
+- Derive and validate the minimal MVP item subset independently against `MVP.md`.
+- Author deterministic per-location loot tables and test critical-resource fairness across valid seeds.
+- Assign final localization keys and asset references when the content/asset pipeline is ready.
+- Review save compatibility before any released catalog revision; never rename or reuse a persistent ID.
+- Record any changed quantity, substitution, condition or quality rule with its affected recipes, quests, storage, trade, persistence and tests.
+
+These are bounded production tasks. Product Owner escalation is required only where a choice changes approved game identity, inventory model, survival/infection rules, combat direction or MVP scope. The catalog design contract itself is not blocked on final meshes, translations, loot placement or prototype tuning.
 
 ## 20. Change governance
 

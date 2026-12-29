@@ -742,18 +742,21 @@ Cross-system changes require an explicit contract update and regression review. 
 
 ## 24. Open design and content work
 
-These are production tasks, not immediate Product Owner questions unless a proposal changes approved direction:
-- establish representative building families and a first full-product content roster;
-- define a small modular interior kit and authored floor-plan grammar;
-- select a bounded set of destructible component types;
-- tune door/lock/barricade frequency and resource requirements;
-- define room-level environmental transfer only if playtests demonstrate value;
-- establish exact per-tier art, physics, navigation and memory budgets;
-- validate multi-floor camera/occlusion behavior on the target hardware;
-- decide which building changes are meaningful enough to persist;
-- create seed fairness tests for progression-critical interior resources.
+The first full-game building envelope is now bounded in `FULL_GAME_DESIGN_COMPLETION_BASELINE.md`:
+- Ten selected archetypes: small home, low-rise apartment, corner shop, grocery, pharmacy, local clinic, workshop/garage, small warehouse, limited security station, and farm residence/barn.
+- Five broad town areas; Medical, Security and Outskirts are functions within those areas, not separate districts.
+- Landmark production is limited to 6–8 useful locations; each must serve at least two gameplay purposes.
+- Three access tiers remain: authored interior for high-value locations, modular interior for repeatable useful buildings, and exterior/limited access for low-value structures.
+- Destruction remains partial and purposeful; doors, windows and selected components are the primary persistent damage candidates.
 
-Exact geography, named buildings, final content counts, durability values, loot tables and structural material strengths remain unknown until authored content and representative playtests exist.
+Remaining production gates:
+- Create one representative Tier A interior and one modular Tier B family.
+- Select the smallest useful set of destructible components and define persistence only for changes that matter.
+- Tune door/barricade requirements and loot placement from authored content and playtests.
+- Measure per-tier art, physics, navigation, memory and camera/occlusion cost on target hardware.
+- Create seed fairness tests for progression-critical resources; never make a unique required item depend on one destructible/loot location.
+
+Exact blockout coordinates, building counts, durability values, loot quantities and structural material strengths remain prototype/content parameters, not immediate Product Owner questions.
 
 ## 25. Change governance
 

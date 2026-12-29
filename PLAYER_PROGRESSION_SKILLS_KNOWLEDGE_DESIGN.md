@@ -145,6 +145,33 @@ Potential competencies:
 
 These should influence the quality or options of an interaction only when the relevant system has a clear, testable contract. A high social skill must not mind-control NPCs or guarantee agreement.
 
+### 4.7 Recommended player-facing skill set — Proposed
+
+Keep the player's visible skill set to six broad competencies:
+1. **Fieldcraft:** scavenging efficiency, route reading, practical stealth and safe field handling.
+2. **Medical Care:** diagnosis and ordinary injury care; it never bypasses the approved zombie-infection treatment rules.
+3. **Melee:** handling, spacing, consistent action recovery and safe use of close-range weapons.
+4. **Firearms:** handling, recoil control and reload discipline; it never guarantees hits or removes ammunition/noise costs.
+5. **Repair & Fabrication:** practical tool use, equipment repair and simple workshop procedures.
+6. **Food Production:** cultivation, harvest, food processing and optional basic animal care.
+
+Keep negotiation, leadership, teaching and logistics primarily as contextual character/NPC competencies and relationship outcomes—not a player-facing Charisma or leadership stat. Dialogue choices, evidence, commitments and prior behavior determine trust and cooperation.
+
+**Stable skill IDs — Proposed:**
+
+| Player-facing competency | Stable ID |
+|---|---|
+| Fieldcraft | `skill.fieldcraft` |
+| Medical Care | `skill.medical_care` |
+| Melee | `skill.melee` |
+| Firearms | `skill.firearms` |
+| Repair & Fabrication | `skill.repair_fabrication` |
+| Food Production | `skill.food_production` |
+
+These IDs are content identities, not unlock names or player-facing strings. Display names and translations may change without changing saved skill identity. No additional player-facing skill is implied by the internal sub-competencies above.
+
+Do not add a character level, XP bar, class selection, attribute point allocation or large skill tree. The five proficiency bands in section 5.1 are sufficient for player communication; sub-competencies may remain internal to survivor simulation.
+
 ## 5. Skill representation
 
 ### 5.1 Proposed abstract proficiency bands
@@ -157,11 +184,21 @@ Use a small number of human-readable bands rather than a long numeric ladder:
 - **Competent:** can handle common complications and work more independently.
 - **Specialized:** can perform selected advanced procedures or teach basic methods.
 
-These are descriptive bands. Their final names, count, thresholds and gameplay effects remain proposed.
+These are descriptive bands. Retain exactly five bands. For a hidden normalized internal skill value of 0–100, use these Proposed thresholds: Unfamiliar 0–19; Basic 20–39; Practiced 40–59; Competent 60–79; Specialized 80–100. The player-facing UI shows only the band and relevant practical feedback, never a numeric XP bar.
 
 ### 5.2 Optional internal representation
 
-If implementation requires numeric storage, use a bounded internal value mapped to the bands. Do not expose a false precision scale to the player. Numeric ranges and thresholds must be established through testing, not invented in this document.
+Use a bounded internal value from 0 to 100 mapped to the Proposed bands above. The neutral default-scenario player begins at 25 (Basic) in all six visible competencies; no starting specialization or biography is implied. Character-specific NPC profiles may differ according to authored history and observed capability. Numeric thresholds and the neutral start value remain Proposed tuning defaults and may be adjusted only from repeatable progression tests.
+
+### 5.2.1 Starting-state and progression safeguards — Proposed
+
+- All six player-facing competencies start at the same neutral Basic baseline in the default scenario; the player does not receive a hidden class, profession or special destiny.
+- A competency cannot unlock a recipe, medical treatment or combat action unless its owning system explicitly declares that requirement.
+- Skill may modify only the specific task fields declared by that system. Do not apply a global all-actions speed bonus.
+- Initial prototype ceiling for any one skill-derived efficiency bonus is 15%; initial prototype ceiling for skill-derived material waste reduction is 10%. These are aggregate caps across skill and related passive modifiers, not additive bonuses per sub-skill.
+- Skill cannot override missing tools, missing materials, unavailable staff, unsafe conditions, invalid knowledge, route access, infection deadlines or player input.
+- Training and teaching require a capable instructor, time, a valid learning method and the learner's availability. Reading a manual may grant procedural knowledge without automatically granting high practical proficiency.
+- Repeating a zero-risk action cannot generate progress. Progress requires meaningful participation, a non-trivial outcome and a per-activity learning cooldown; exact gain and cooldown are prototype-tuned.
 
 ### 5.3 Skill effects
 
@@ -231,8 +268,10 @@ Knowledge sources may include:
 - mission or world discoveries;
 - community records.
 
-A knowledge record should declare:
-- stable knowledge ID and version;
+Use the Proposed stable ID form `knowledge.<domain>.<topic>` for reusable knowledge definitions; a character's acquisition is a separate `know.<character_id>.<domain>.<sequence>` record and an institution's acquisition is a `know.org.<faction_id>.<domain>.<sequence>` record, both referencing that definition. Personal belief records use `belief.<character_id>.<domain>.<sequence>`; institutional claims use `claim.org.<faction_id>.<domain>.<sequence>`. Do not use a character display name or localized topic label as the persistent key.
+
+A knowledge definition should declare:
+- stable definition ID and version;
 - topic/domain;
 - acquisition source;
 - character or community scope;
@@ -250,6 +289,29 @@ A manual may remain a physical inventory item while its contents, once studied, 
 ### 7.2 Knowledge reliability
 
 Information may be incomplete, outdated or mistaken. Narrative truth, rumors and character belief remain governed by the World Timeline Truth Ledger and Narrative systems. A skill does not make false information true.
+
+### 7.3 Initial reusable knowledge-definition registry — Proposed
+
+These definitions are available to personal and institutional records. They describe what a record means; they do not grant every character or faction the knowledge automatically.
+
+| Definition ID | Scope | Transfer policy | Default freshness / limit |
+|---|---|---|---|
+| `knowledge.medical.basic_triage` | Personal; may be institutionally taught | Teachable with a capable instructor and valid practice | No automatic time expiry; capability may still be limited by skill/tools |
+| `knowledge.infection.bite_case_correlation` | Personal or institutional observation | Shareable only with source and uncertainty preserved | Confidence capped at Medium; never implies knowledge of infection origin or cure |
+| `knowledge.utility.local_pump_maintenance` | Local/site-specific | Teachable and recordable through a valid maintenance log | Stales when the relevant installation is modified or materially damaged |
+| `knowledge.utility.generator_isolation` | Personal/site-specific | Teachable with a valid safety procedure | Stales when the generator/electrical configuration changes |
+| `knowledge.route.old_bridge_last_seen` | Personal/local route observation | Shareable with timestamp, route and source | Stale after 2 world-days unless reverified |
+| `knowledge.route.alternate_crossing_last_seen` | Personal/local route observation | Shareable with timestamp, route and source | Stale after 2 world-days unless reverified |
+| `knowledge.community.public_needs` | Institutional/community | Shareable within declared community access policy | Revalidate after 1 world-day or any major stock/population change |
+| `knowledge.community.active_agreements` | Institutional/community | Shareable to parties with a valid access path | Invalidated by agreement completion, breach, expiry or amendment |
+| `knowledge.shelter.school_layout` | Personal/local building knowledge | Shareable by direct report or recorded map | Stales only after a structural/access change |
+| `knowledge.repair.basic_tool_safety` | Personal/practical procedure | Teachable through supervised practice | No automatic time expiry; does not grant advanced repair competence |
+
+**Registry rules**
+- Each acquisition record references one definition ID and records its own source, scope, confidence, location and verification time.
+- The same definition may be known by several characters/factions, but each acquisition is a separate record with its own provenance and freshness.
+- A definition never stores current world truth, current inventory quantity or current route passability. Those facts remain with their authoritative owner systems.
+- New knowledge definitions require a stable ID, clear scope, transfer policy, staleness rule and a testable player-facing consequence; do not create a definition for a vague rumor or flavor-only sentence.
 
 ## 8. Traits and personal attributes
 
@@ -485,17 +547,20 @@ If a test requires a deterministic player action, use a fixed baseline rather th
 
 ## 18. Open design work
 
-- Determine the smallest useful skill taxonomy after representative gameplay prototypes.
-- Decide which skills are truly player-facing and which should remain internal competencies.
-- Define proficiency band names and tested thresholds.
-- Determine how practice, instruction and knowledge discovery should be paced.
-- Establish how much capability can be shared across a community.
-- Define a small number of meaningful specialist roles without fixed classes.
-- Reconcile personal skill loss, shared knowledge and succession with legacy narrative.
-- Validate UI readability and avoid unnecessary progression notifications.
-- Measure CPU and save-data costs for large survivor populations.
+The proposed player-facing progression model is defined:
+- Six competencies: Fieldcraft, Medical Care, Melee, Firearms, Repair & Fabrication, and Food Production.
+- Five descriptive proficiency bands: Unfamiliar, Basic, Practiced, Competent and Specialized.
+- No character level, XP bar, class selection, attribute point allocation or large skill tree.
+- Social/leadership/logistics competencies remain contextual NPC capabilities, not player-facing Charisma stats.
+- Personal skill is not automatically inherited. Knowledge may transfer only through teaching, records or direct experience; shared community capability belongs to institutions and available people.
 
-These are production-design tasks. Product Owner escalation is required only if a proposal changes the ordinary-survivor premise, mandatory class freedom, legacy/succession rules or MVP scope.
+Remaining validation work:
+- Tune practice/teaching pace and proficiency thresholds through representative playtests.
+- Validate that low proficiency remains usable and that specialization creates options rather than mandatory power.
+- Validate UI readability and notification frequency.
+- Measure CPU and save-data costs for the intended survivor population.
+
+These are prototype/evidence gates, not unresolved Product Owner questions. Escalate only if a proposal changes the ordinary-survivor premise, removes class freedom, changes approved legacy/succession rules or expands MVP scope.
 
 ## 19. Change governance
 

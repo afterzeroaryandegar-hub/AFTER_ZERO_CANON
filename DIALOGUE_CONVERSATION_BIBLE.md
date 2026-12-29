@@ -169,6 +169,20 @@ The proposed faction dossiers may inform institutional vocabulary and group comm
 
 ---
 
+### 3.4 Default-scenario core cast voice anchors — Proposed
+
+These anchors distinguish the five proposed recurring characters before full dialogue production. They are not catchphrase lists and do not authorize knowledge beyond each character's actual sources.
+
+| Character | Voice and vocabulary | Under pressure | Knowledge boundary | Example line (voice anchor only) |
+|---|---|---|---|---|
+| **Mara Voss** | Measured, concise, specific questions; uses practical medical language without unnecessary jargon or false reassurance. | Becomes shorter and more directive while remaining controlled. | Knows what she observed, treated, studied or was credibly told; cannot diagnose unknown causes by intuition. | “I can assess it. I can't promise what the supplies won't support.” |
+| **Elias Ward** | Concrete, practical, cause-and-effect phrasing; occasional dry humor; explains limits in tools, materials and time. | Focuses on the immediate repair/safety problem and drops small talk. | Knows systems he maintained or inspected; does not know the state of unseen infrastructure. | “The pump still turns. The intake is blocked.” |
+| **Nia Cole** | Quick, observant, location- and route-specific; qualifies uncertain reports and distinguishes sighting from inference. | Becomes quiet, economical and decisive. | Knows routes she travelled and reports with traceable sources; her information can be stale or incomplete. | “I crossed that road before the rain. It was clear then.” |
+| **Tomas Bell** | Measured, inclusive phrasing; asks who bears a cost and who is accountable; avoids grand speeches. | More directive when a decision is urgent, but states the reason and limits. | Knows local needs, agreements and public decisions; cannot read private motives or distant events. | “We can spend the last stock once. Let's decide what needs it most.” |
+| **June Mercer** | Direct, curious, candid; asks practical questions and repeats instructions when learning; never written as a childish caricature. | May become quiet or withdraw briefly, then asks for concrete next steps. | Knows what she witnessed, was taught or independently discovered; learning does not equal instant mastery. | “Show me once. I'll try it myself.” |
+
+**Voice separation rule:** in a scene with no names or speaker labels, each character should remain identifiable through priorities, vocabulary, information provenance and conversational behavior. If two voices blur, revise their motivations or knowledge—not by adding exaggerated accents or repeated catchphrases.
+
 ## 4. Conversation types and interaction modes
 
 ### 4.1 Conversation categories
@@ -195,7 +209,7 @@ The game may use:
 - A short response wheel or list for immediate choices.
 - Direct confirmation controls for agreements, trades, and commitments.
 
-The exact UI layout is an implementation decision and must be tested against the approved camera, controller, keyboard/mouse, and readability requirements.
+**Proposed default interaction pattern:** use a compact focused dialogue panel with a vertical list of clearly worded responses and optional topic list when several topics are genuinely available. Do not use a radial response wheel as the default. Keep the world/camera context visible where practical, preserve speaker attribution, and provide explicit accept/decline/leave controls for costly commitments. The same flow must be fully navigable by mouse/keyboard and controller; final spacing, focus and panel placement are implementation/UX validation tasks.
 
 Do not use a dialogue wheel merely for decoration. Options must be readable, distinct, and selectable without precision timing.
 
@@ -215,7 +229,7 @@ The player must always have a reliable way to end a non-critical conversation. A
 
 ### 4.4 Time and interruption
 
-Time advancement must be consistent with the underlying gameplay state. Do not hide major time costs in dialogue. If a conversation consumes meaningful in-world time, communicate this before a costly commitment.
+**Proposed time default:** ordinary conversations run at the normal gameplay time scale (12× real time) and never accelerate time. Do not apply an extra hidden time cost merely for reading or selecting dialogue. Explicit travel, treatment, work, waiting or other committed actions use their owning system's time cost and show it before acceptance. A credible nearby threat may interrupt; the player can leave any non-critical conversation. The global pause behavior remains governed by GDD.md.
 
 Urgent threats may interrupt. On interruption:
 - Preserve only choices already explicitly committed.
@@ -789,7 +803,7 @@ Source text must be:
 - Stored separately from code and stable IDs.
 - Reviewed for meaning, tone, character voice, and continuity.
 
-The final source language is a production decision if not already recorded in DECISIONS.md; this bible does not choose it.
+**Proposed source-language default:** author the authoritative narrative/dialogue source in English, with Persian as the first-class initial localization. This keeps one source of truth for IDs, editorial review and downstream translation while preserving full Persian RTL support. A release may add further languages without changing the source record. This is a production default, not Canon or a restriction on the Product Owner's future language decision.
 
 ### 13.2 Translation keys
 
@@ -807,6 +821,23 @@ Required metadata:
 - Translator notes.
 - Reviewer status.
 - Screenshot or scene context for final QA.
+
+### 13.2.1 Stable localization-key format — Proposed
+
+Use `LOC_<DOMAIN>_<OWNER_ID>_<CONTENT_ID>_<FIELD>` for authored player-facing strings. Examples:
+- `LOC_DIALOGUE_CHR_NPC_001_LINE_001_TEXT`
+- `LOC_QUEST_MQ_07_OBJECTIVE_01_TITLE`
+- `LOC_ITEM_FOOD_BASIC_RATION_DISPLAY_NAME`
+- `LOC_UI_INVENTORY_WEIGHT_LABEL`
+
+Rules:
+- Keys are authored in the content record; they are never generated at runtime from display names or source text.
+- One semantic string has one key. If tone, speaker, context or meaning changes, create a new key rather than reusing a misleading translation.
+- Variables use named placeholders with declared type/format; translators receive the complete context and plural/gender rules.
+- Every release records source language, content version and translation status per key. Missing non-critical translation falls back to the authoritative English source; missing critical safety/cost/objective text blocks release rather than rendering blank.
+- Persian remains a first-class localization with full RTL/bidi and mixed numeral validation; key IDs themselves remain language-neutral.
+
+
 
 ### 13.3 Text expansion and layout
 
@@ -1047,15 +1078,17 @@ The GDD's multilingual and Persian RTL direction remains a product requirement f
 
 ## 19. Open production questions (not Canon blockers)
 
-The following may be resolved by the relevant production teams unless they change approved product identity or scope:
-- Which source language will be authoritative for each content release?
-- Which conversations receive voice-over versus text/subtitles only?
-- What is the final conversation UI pattern?
-- Which memory events deserve durable records?
-- What is the smallest practical set of relationship-reactivity states?
-- Which ambient dialogue families add value without repetition?
-- How will voice recording and localization be phased by release?
-- What are the final character voice profiles after character roster approval?
+The following production defaults are delegated and do not require another Product Owner questionnaire:
+- **Source/localization:** English is the authoritative source; English and Persian are the initial language pair, with Persian first-class and full RTL QA.
+- **Conversation UI:** compact focused panel with vertical choices/topic list; no default radial wheel.
+- **Time:** normal 12× world time during ordinary dialogue; no hidden per-line time charge; explicit actions use their owning system's disclosed time cost; threats may interrupt.
+- **Voice-over:** text-first with subtitles. No full-campaign voice acting or procedural conversation VO is required. Use nonverbal vocalizations and a small reusable set of contextual barks; only a small number of high-value narrative lines may receive VO if recording/localization/rights costs are covered. No gameplay-critical information may exist only in voice.
+- **Durable memory:** persist promises/agreements, deaths, close relationship changes, shared major events, teaching/knowledge transfer, role handovers and consequential betrayals or rescues. Routine greetings, repeated ambient remarks and transient emotional reactions remain ephemeral unless they become a causal fact.
+- **Relationship reactivity:** use the distinct existing dimensions (trust, reputation, access, obligations, knowledge and security posture); do not add a universal affinity score. Reactivity is event/context-driven, not a large combinatorial dialogue matrix.
+- **Ambient dialogue:** event-triggered, location/context-specific and cooldown-controlled; no continuous chatter loops. Critical information is always available through readable text/UI, not only a bark.
+- **Recording/localization:** author and review the complete source text first; localize the text before optional VO recording. Voice is a presentation layer and may be omitted without blocking the conversation.
+
+Remaining work is content authoring and validation: write exact quest/conversation assets, assign stable localization keys, review knowledge provenance and test interruptions, absence/death, save/load, English/Persian RTL and player comprehension. These are production gates, not open design questions.
 
 Escalate to the Product Owner only if a proposal changes the approved player identity or freedom, creates mandatory faction/leadership participation, establishes new historical truth, changes the approved generational model, or expands MVP scope. Other implementation details belong to narrative, dialogue, audio, localization, UX, engineering, and QA teams.
 

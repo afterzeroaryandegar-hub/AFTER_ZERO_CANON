@@ -157,6 +157,13 @@ Potential future indicators include:
 
 Each candidate must pass a necessity test: does it change an immediate decision, and can it be communicated more effectively in a contextual panel? If not, keep it out of the persistent HUD.
 
+**Recommended full-product HUD baseline — Proposed:**
+- Persistent: health state, current action/weapon state when relevant, contextual interaction prompt, and only the highest-priority current alert.
+- Contextual/on-demand: Hunger, Thirst, Fatigue, Exposure, infection stage, detailed injury and medical information in the survival/character panel; surface a concise warning only when a threshold changes the immediate decision.
+- No permanent minimap, full-screen status dashboard, or continuously visible meter for every survival variable.
+- Community alerts appear only when they require a timely player decision; routine status remains in the community panel.
+- Map and journal are opened manually. The map displays known information and freshness, not automatic omniscient GPS or hidden-resource markers.
+
 ### 5.4 Alerts and notifications
 
 Alerts are classified by urgency:
@@ -212,7 +219,7 @@ Only reasons supported by authoritative gameplay state may be displayed. Do not 
 
 The approved product direction is weight and carry-capacity based, not a physical grid or slot puzzle. UI must not imply that spatial placement, Tetris-like packing or slot count is the governing capacity rule.
 
-The exact capacity calculation and overload effects remain system-design/balance work. The interface should present:
+The Proposed baseline is 25 kg normal capacity (15 kg base +10 kg standard carry pack) and a clear Overloaded state above that threshold; the exact gameplay effects are defined in FULL_GAME_DESIGN_COMPLETION_BASELINE.md and remain subject to prototype validation. The interface should present:
 - item identity;
 - quantity;
 - relevant category;
@@ -331,6 +338,38 @@ The product direction requires keyboard/mouse and common controllers. MVP archit
 - Disconnect/reconnect must not cause accidental confirmation or loss of the current task.
 - Do not assume a specific controller vendor or platform certification in this document.
 
+### 9.6 Default full-game control map — Proposed
+
+Use the following as the initial PC control profile. Every gameplay action remains semantically bound and remappable; these are defaults for the first control prototype, not hard-coded implementation assumptions.
+
+| Action | Keyboard / mouse default | Controller default |
+|---|---|---|
+| Move | WASD | Left stick |
+| Aim / facing | Mouse pointer | Right stick while aim modifier is held; otherwise camera control |
+| Primary attack / use equipped tool | Left mouse button | Right trigger |
+| Aim / guard / precision interaction | Right mouse button | Left trigger |
+| Contextual interact / enter / exit / talk | E | A |
+| Scavenge / open focused container | F | X |
+| Evade / dodge | Space | B |
+| Sprint | Left Shift | Left-stick click |
+| Crouch / quiet movement | Left Ctrl | Left bumper |
+| Reload | R | Right bumper |
+| Rotate camera | Middle-mouse drag; Z/C for discrete left/right steps | Right stick when aim modifier is not held |
+| Zoom camera | Mouse wheel | D-pad up/down |
+| Inventory / equipment | Tab | Y |
+| Map (full game) | M | View / Back |
+| Journal / objectives (full game) | J | View / Back, with a context list |
+| Pause / settings | Esc | Menu / Start |
+
+**Input rules**
+- The same semantic action may have context-specific behavior, but must not silently perform two irreversible actions from one press.
+- E and F remain distinct: E addresses the current world interaction; F opens/searches a valid container or scavenge target.
+- The primary attack input must never trigger an attack while a UI control has focus.
+- Controller aim modifier changes right-stick behavior predictably; releasing it restores camera rotation without changing the selected target unexpectedly.
+- No jump, weapon wheel, dedicated prone state, manual transmission or multi-key combat chord is required by the current design.
+- Device switching updates glyphs only; it must not change the current target, inventory selection or focused UI element.
+- These defaults must pass remapping, controller disconnect/reconnect, left-handed accessibility and combat-interruption tests before release.
+
 ### 9.5 Input switching
 
 - Detect meaningful recent input rather than a single incidental mouse movement.
@@ -433,7 +472,7 @@ Requirements:
 - punctuation, brackets and inline Latin terms are tested for bidirectional reordering;
 - subtitles, dialogue panels, inventory labels, settings and tooltips are all included in RTL QA.
 
-The exact Persian font, numeral convention and initial release language order remain production decisions and are not fixed here.
+**Proposed localization defaults:** English is the authoritative source language; English and Persian are the initial supported languages, with Persian treated as a first-class localization rather than a later add-on. On first launch, select a supported operating-system locale; if it is neither English nor Persian, default to English while keeping language selection available. Persian uses Persian numerals in player-facing prose and labels; English uses Latin numerals. Stable IDs, debug labels, file paths and technical identifiers remain ASCII in every locale. The exact Persian font and fallback chain are asset/integration choices, but must support complete glyph coverage, shaping, punctuation and mixed-script bidirectional layout.
 
 ### 12.3 Text expansion and layout
 
@@ -604,20 +643,18 @@ Record test build, machine, resolution, input device, language, settings, reprod
 
 ## 20. Explicitly unresolved design details
 
-These are delegated design/production tasks unless they conflict with approved decisions:
-- exact HUD layout, typography, spacing and icon language;
-- exact Health/Hunger/Thirst visualization and warning thresholds;
-- final interaction prompt placement and animation;
-- detailed inventory list layout and capacity presentation;
-- final controller glyph set and device detection behavior;
-- exact accessibility setting list and supported ranges;
-- font selection and Persian numeral convention;
-- initial release language order;
-- final audio bus taxonomy and subtitle styling;
-- full map, journal, community and faction navigation model;
-- target resolution matrix and final UI scale presets.
+The player-facing information hierarchy and full-product navigation model are defined in sections 4–11. The recommended full HUD is deliberately minimal; detailed survival and community information is on demand.
 
-No item above is a blocker to the current MVP definition unless prototype evidence shows that an approved MVP acceptance criterion cannot be met.
+Remaining work is visual implementation and usability evidence, not unresolved product direction:
+- Tune exact HUD positions, typography, spacing, icon language and warning animation in the camera-scale prototype.
+- Tune list layout, weight/capacity presentation, controller glyph artwork and device switching.
+- Select the final Persian font fallback after shaping, mixed-script and RTL rendering tests.
+- Tune subtitle typography/timing and the exact accessibility control ranges.
+- Set final target-resolution and UI-scale presets after testing on the supported display range.
+- Integrate audio buses and visual feedback with actual gameplay events.
+- Validate map/journal/community navigation with task-based usability sessions.
+
+These are rendering, implementation and QA gates. The proposed initial languages remain English and Persian; accessibility defaults remain remappable controls, text/UI scaling, subtitles, independent audio levels, non-color-only cues and reduced camera motion.
 
 ## 21. MVP protection and change control
 

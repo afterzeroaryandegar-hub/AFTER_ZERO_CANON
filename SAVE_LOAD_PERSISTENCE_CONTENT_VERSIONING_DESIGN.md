@@ -83,130 +83,35 @@ Every persistent system must publish a persistence contract.
 
 | System | Persistent state owned | State not owned |
 |---|---|---|
-| Session/time | world time, approved session progression | independent subsystem clocks |
-| World identity | world ID, seed, generator/content compatibility | mutable district stock |
-| World/buildings | stable building IDs, changed interactables, destruction state | player inventory |
-| Player | transform, identity/customization and player-owned state | community stock |
-| Survival/health | needs, health, injuries, infection/treatment state when implemented | UI meter values |
-| Inventory | item stacks, quantity, condition, custody | recipe definitions |
-| Zombie AI | active encounter state and bounded memory where needed | audio playback voices |
-| Survivor | stable identity, attributes, skills, needs, relationships/memory as scoped | faction-wide duplicate copies |
-| Community/faction | leadership, membership, policies, work assignments and shared stores | individual character private state |
-| Economy/storage | stock, reservations, transfers, spoilage and transaction ledger | duplicate site inventories |
-| Crafting/construction | work orders, progress basis, site/module state | raw stock quantities |
-| Agriculture/husbandry | crop/animal process state and job references | food stock quantity |
-| Vehicle/logistics | vehicle state, cargo custody, journey state | duplicate inventory items |
-| Narrative | quest/event state, discovered knowledge and rumor provenance | world truth not yet discovered |
-| Preferences | UI/input/audio/language settings | gameplay world state |
+| SimulationClock | absolute world tick/time, `world_year_index`, `world_day_of_year`, season projection, `days_since_collapse`, approved time-scale mode | UI clock formatting; duplicate subsystem timers |
+| World Identity | world ID, seed, generator/content compatibility version references | mutable district, building or stock state |
+| World/District | district instance IDs and durable aggregate world deltas | local building/interactable state or site stock |
+| Environment | current/forecast weather state needed for continuity, local environmental conditions and persistent environmental changes | derived lighting, sky rendering, particle/weather visuals; exposure/health effects owned by Survival/Health |
+| Building | building/interior instance IDs, durable door/window/interactable states, installed modules, ownership/access and final structural integrity/deltas | static meshes/scenes, derived room graph and non-persistent decoration |
+| Navigation | route definition/instance IDs, route discovery, travel-mode availability, access projection, version and causal blocker references | physical blocker state (saved by Building/Environment/Threat owner); derived navmesh/path caches |
+| Player Character | player runtime identity, authored player template reference, customization and transform | personal skill/knowledge, health/needs or community state duplicated from their owners |
+| Survival/Health | Hunger, Thirst, Fatigue, Health, exposure, injuries, bite wounds, infection case/state and committed capability penalties | treatment job scheduling, provider/station assignment and medical queue ownership |
+| Medical | treatment job IDs/progress/deadlines, provider/station assignment, capacity/queue state and consumed-item transaction references | duplicate Health/infection case state or duplicate treatment effects |
+| Inventory | player-carried stack IDs, item definition/version reference, quantity, condition, custody and freshness-batch references | static item definitions, site stock, batch quality ownership or duplicate reservations; reservation references only |
+| Economy/Storage | site stock, storage capacity state, batch freshness/safety, contamination profile, stock reservations, transfers, trade transactions and transaction IDs | duplicated carried inventory; community agreement/obligation ownership; speculative incoming stock not yet delivered |
+| Combat | committed attack/action outcomes or unresolved transaction identity required for deterministic recovery | durable health/injury state, animation phase, aim interpolation, hitbox frame cache and transient presentation |
+| Zombie AI | active zombie runtime IDs, durable damage/capability state, current bounded behavior state and last-known stimulus memory where persistence is required | per-frame steering, animation pose, transient perception cache, quota-based population spawning |
+| Gameplay stimuli (source owner) | source-system stimulus ID only when it creates a persistent world consequence or durable knowledge clue | transient one-shot sound events that have no persistent consequence; audio playback state |
+| Audio presentation | no transient playback state; only user audio preferences in Preferences | playback cursor, active voice, mixer state and transient sound emitter |
+| Character/Progression | personal skill values/bands, personal knowledge acquisition records/provenance, training progress and character template references | institutional knowledge/claims, private belief or community policy |
+| Character/Social | individual relationships, personal memory/belief, absence/death and succession eligibility references | institutional agreements, shared knowledge or duplicate skill values |
+| Community/Faction | membership, leadership legitimacy, policies, assignments, shared obligations/agreements, institutional knowledge and claims, succession authority | individual inventory/needs/health, private memory or personal skill |
+| Crafting | recipe definition/version reference, work order, progress and completion/output request | material stock/reservation ownership; reservation references only |
+| Construction | construction site/work-order IDs, placement request, work progress and completion request | final installed building structure (Building owns it) or material stock (Economy owns it) |
+| Agriculture/Husbandry | crop plot IDs, planted crop/seed batch, growth/care/work basis, animal-group state and next production due time; harvest transaction request | duplicate harvest inventory or site food stock; per-frame plant/animal animation |
+| Vehicle | vehicle instance ID, condition/subsystem state, tank fuel, seats and operational state | cargo item quantity/custody or journey state |
+| Logistics | journey/abstract travel state, route assignment and in-transit cargo custody transitions | duplicate cargo quantity or vehicle mechanical/fuel-tank state |
+| Narrative/Quest | scenario identity, quest/event lifecycle, objective state, authored story facts, evidence references, deadlines and ending-relevant fact references | character belief/knowledge, institutional claim or source-system world facts duplicated outside their owner |
+| Content Catalog | content manifest ID/digest and definition/version references required for compatibility | copying immutable item/building/recipe/skill/quest definitions into mutable world state |
+| Preferences | user input mapping, language, subtitles, text scale, accessibility, audio and display options in a separate profile | gameplay world state and narrative facts |
 
-### 4.1 Single-writer rule
+Every saved record must declare its owner and stable identity. Cross-domain references are validated before restore; derived state is rebuilt only after authoritative records are accepted. Optional domain sections are not silently discarded: their compatibility and safe-default behavior must be explicit and tested before release.
 
-A system may expose read-only projections to other systems. Those consumers must not write back the same persistent fact.
-
-Examples:
-- UI displays Hunger; Survival owns Hunger.
-- A farm creates a harvest transaction; Economy owns the resulting food stock.
-- A vehicle carries cargo; Inventory/Logistics owns item custody according to one declared location state.
-- A quest panel displays objective state; Narrative owns quest progression.
-- A zombie audio cue is not persisted as an active voice; Zombie/World state owns the gameplay encounter.
-
-### 4.2 Ownership registry maintenance
-
-Before a system is integrated:
-- list every persistent field;
-- identify its sole writer;
-- define capture/validate/restore methods;
-- identify dependencies;
-- define compatibility behavior;
-- add unit, integration and failure tests.
-
-No field may be added to the global save payload without a named owner and schema.
-
-## 5. Save consistency and snapshot boundaries
-
-### 5.1 Logical snapshot time
-
-The save operation should capture a consistent simulation boundary. It must not mix:
-- player position before a movement update;
-- inventory after a pickup;
-- world container state before that pickup;
-- a transaction ledger after commit.
-
-The approved MVP architecture is synchronous. Any future asynchronous save work requires an explicit immutable snapshot captured at a safe boundary.
-
-### 5.2 Transaction boundary
-
-A save must not begin while a state-changing transaction is half-committed. Candidate transaction boundaries include:
-- item pickup/transfer;
-- item consumption;
-- door/container state change;
-- damage and death;
-- crafting/harvest completion;
-- trade and cargo transfer;
-- vehicle journey completion;
-- quest/event transition.
-
-If a save request occurs during a transaction, the system must either finish the transaction before capture or defer the snapshot to the next safe point.
-
-### 5.3 Pause and time
-
-- Save capture must use the authoritative SimulationClock.
-- Paused gameplay must not advance while the save is being serialized.
-- Focus loss/minimize/suspend follows the approved pause behavior.
-- Save processing must not create a hidden time skip.
-- If save is allowed during a time-advancing operation, the operation's progress basis must be captured deterministically.
-
-## 6. Save envelope and payload
-
-### 6.1 MVP envelope
-
-The MVP envelope remains exactly as defined in TECHNICAL_ARCHITECTURE.md:
-- format_version;
-- game_build;
-- world_id;
-- world_content_version;
-- save_sequence;
-- created_at;
-- payload_json;
-- payload_sha256.
-
-The checksum covers the exact UTF-8 bytes of payload_json before parsing.
-
-### 6.2 Full-product envelope candidates
-
-Future metadata may include:
-- generator_version;
-- content_manifest_version;
-- required_content_ids or compatibility manifest;
-- save_slot_id;
-- parent_generation_id;
-- migration_history;
-- feature/schema capability flags.
-
-These fields are proposals only. Do not add them to MVP schema without a separately reviewed technical change.
-
-### 6.3 Payload rules
-
-- JSON primitives and explicitly versioned nested records only.
-- Stable IDs and bounded arrays.
-- No NodePaths as persistent identity.
-- No PackedScene or Object serialization.
-- No engine-internal resource IDs as the sole content identity.
-- No duplicated static definitions.
-- No derived UI cache unless it is needed to reconstruct a durable fact.
-- No unbounded event history in the primary payload.
-
-### 6.4 Snapshot manifest
-
-A future full-game snapshot may contain domain sections with:
-- section schema version;
-- owner/system ID;
-- record count;
-- required/optional classification;
-- content references;
-- validation status.
-
-The manifest must not replace whole-payload integrity verification unless a separately approved format design proves the need.
 
 ## 7. Generation write and recovery protocol
 

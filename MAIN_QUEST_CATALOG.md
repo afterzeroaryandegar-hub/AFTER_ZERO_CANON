@@ -423,16 +423,87 @@ Do not implement a single global quest chain. The main narrative should behave a
 - Ending evaluation reads durable world facts and player priorities, not a single linear completion percentage.
 - The system must distinguish “not encountered,” “unavailable in this scenario,” “refused,” “failed,” and “completed.”
 
-### 4.3 Ending-family contribution map
+### 4.3 Default-scenario dependency graph — Proposed
 
-| Ending family | Potential contributing facts (not fixed thresholds) |
+The selected default-scenario cards are opportunities, not a mandatory campaign chain. The following graph is the authoritative production rule for their dependencies:
+
+| Quest | Eligibility condition | Dependency class | Permitted relationship |
+|---|---|---|---|
+| MQ-01 | Opening scenario has a viable immediate survival problem | Scenario hard condition | Opens from the scenario start; no faction or named NPC required |
+| MQ-03 | Player explores beyond the immediate opening area or finds a credible trace | World-state | May reveal a source relevant to MQ-05; neither quest requires the other |
+| MQ-04 | A credible human contact exists and can be approached safely enough to communicate | World-state / optional | May create an agreement or obligation used by MQ-06–09; refusal creates no campaign lock |
+| MQ-05 | A traceable message, courier record, notice or relay attempt exists | Evidence availability | May follow MQ-03 or an independent discovery; no functioning citywide radio/network is required |
+| MQ-06 | A route, crossing or service connection matters to an actual player/world need | World-state | May use information from MQ-04/MQ-05; may also be discovered independently |
+| MQ-07 | A real care need and a capable provider or improvised care option coexist | World-state | May follow contact in MQ-04, but does not require Lifeline or Mara (`CHR_NPC_001`) |
+| MQ-08 | A repairable item/site and a feasible repair path exist | World-state | May follow contact in MQ-04, but does not require The Works or Elias (`CHR_NPC_002`) |
+| MQ-09 | A food continuity problem and at least one credible supply/production option exist | World-state | May follow MQ-04 or MQ-06, but must also support scavenging, gathering or independent alternatives |
+| MQ-11 | At least two traceable records/witness accounts can be compared, or one record can be preserved | Evidence availability | Independent of faction trust and all other quest completions |
+| MQ-12 | A real collective decision exceeds one person's capacity and the player has enough context to participate or decline | World-state | May be informed by MQ-04/MQ-07/MQ-08/MQ-09; no leadership role is required of the player |
+| MQ-14 | At least two durable facts from at least two distinct domains exist (e.g. route, service, resource, community willingness, asset condition, major loss) and a local decision is actually pending | World-state convergence | Never unlocked by a quest-count threshold; the facts may come from quests, systemic simulation or player actions |
+| MQ-15 | Player-character death, voluntary handover, or another explicitly authored role transition occurs | Lifecycle event | Evaluated independently of campaign completion; no successor is guaranteed |
+| MQ-16 | Player chooses to stop pursuing a thread, continue ordinary play, or record an unresolved state | Player choice | Always available as a non-final continuation option; never blocks free play |
+
+**Graph invariants**
+- There are no mandatory quest-to-quest hard edges in the default campaign. A quest may use another quest's durable outcome as context, but its underlying world-state eligibility must remain independently evaluable.
+- The only hard gates are the card's own causal world conditions, scenario availability and actual actor/location capability. A missing optional quest never blocks another selected quest.
+- MQ-14 requires at least two durable facts from at least two domains, not two completed quests. Repeated facts from one system do not satisfy the two-domain rule.
+- MQ-15 is triggered by a real continuity event, not by reaching a late campaign chapter or completing MQ-14.
+- MQ-16 is an always-valid player choice and does not write a false “campaign completed” state.
+- A fact may contribute to more than one ending family, but it is recorded once with provenance and must not be double-counted as multiple independent facts.
+
+### 4.4 Scenario availability manifest — Required production record
+
+Each scenario version must author a manifest before quest implementation. Every quest entry must resolve to exactly one of: `eligible`, `delayed`, `replaced`, `unavailable`, or `player_choice_only`. The manifest must include:
+- quest ID and content version;
+- actor IDs and role/capability requirements, including explicit absent/dead/unknown states;
+- location IDs and required access conditions;
+- trigger facts and evidence provenance;
+- replacement source and equivalence rationale, if replaced;
+- expiry/invalidation basis, if applicable;
+- affected world-state facts and idempotent delta IDs;
+- localization and accessibility payload version.
+
+A manifest may not mark an actor as present merely because a quest needs them. If no credible replacement exists, mark the quest unavailable. The runtime must preserve the difference between not encountered, delayed, unavailable, refused, failed and completed. Authored named cast references use the Character Bible's `CHR_NPC_###` IDs; generated survivors use their persistent runtime entity IDs. Display names are localization data and must never be quest keys. Location references use stable `district.def.*`, `building.def.*`/`building.inst.*`, `landmark.def.*`/`landmark.inst.*` and `route.def.*`/`route.inst.*` IDs; district, landmark and route labels are never persistent quest keys. `CHR_PLAYER_001` is a player template ID, not the runtime player entity ID.
+
+### 4.5 Default start-state availability for SCN-01/02/03 — Proposed
+
+The three current opening scenarios share the same initial quest-state policy. Their differences are starting location, weather, accessible resources and causal world facts—not a different mandatory campaign chain.
+
+| Quest ID | Initial manifest state | Activation / replacement rule |
+|---|---|---|
+| MQ-01 | `eligible` | The opening survival problem is active from scenario start. |
+| MQ-02 | `replaced` | Its opening-survival function is merged into MQ-01; never create a duplicate parallel instance. |
+| MQ-03 | `delayed` | Eligible only after a credible trace or exploration condition exists. |
+| MQ-04 | `delayed` | Eligible only after a credible human contact can be approached. |
+| MQ-05 | `delayed` | Eligible only when a traceable message/record/relay attempt exists. |
+| MQ-06 | `delayed` | Eligible only when a real route/service need exists. |
+| MQ-07 | `delayed` | Eligible only when a real care need and capable provider/care path coexist. |
+| MQ-08 | `delayed` | Eligible only when a repairable asset and feasible repair path exist. |
+| MQ-09 | `delayed` | Eligible only when a food-continuity problem and credible supply/production option exist. |
+| MQ-10 | `delayed` | Optional/alternate card; eligible only when its unique causal premise exists and does not duplicate another selected card. |
+| MQ-11 | `delayed` | Eligible only when evidence/witness records can be compared or preserved. |
+| MQ-12 | `delayed` | Eligible only when a genuine collective decision exceeds one person's capacity. |
+| MQ-13 | `delayed` | Optional/alternate card; eligible only when its unique causal premise exists and does not duplicate another selected card. |
+| MQ-14 | `delayed` | Eligible only after two durable facts from two distinct domains exist and a real local decision is pending. |
+| MQ-15 | `delayed` | Eligible only on player-character death, voluntary handover or another authored role-transition event. |
+| MQ-16 | `player_choice_only` | Always available as an explicit continuation/non-resolution choice; never writes campaign completion by itself. |
+
+**Manifest invariants**
+- These are initial states, not guaranteed future availability. A scenario-specific causal fact may change a state only through its manifest record and provenance.
+- `replaced` requires a replacement quest ID and equivalence rationale; for MQ-02 the replacement is MQ-01.
+- Optional/alternate MQ-10/MQ-13 do not need to appear in every playthrough. If their premise never occurs, they remain delayed/unavailable without penalty.
+- MQ-14 is never unlocked by quest count. MQ-15 is never unlocked by chapter order. MQ-16 never blocks free play.
+- No named character or faction is force-spawned to satisfy an initial quest state.
+### 4.6 Ending-family and continuity-overlay contribution map
+
+| Outcome family / overlay | Potential contributing facts (not fixed thresholds) |
 |---|---|
 | END-A — A Connected Future | Selected routes/services remain reliable; workable agreements and shared capacity persist. |
 | END-B — Strongholds and Boundaries | A smaller set of places is maintained; local safety and limits are deliberately prioritized. |
 | END-C — An Independent Path | Player sustains mobility or self-reliance without deep institutional commitments. |
 | END-D — A Fractured Inheritance | Important losses or unresolved conflicts remain alongside meaningful preservation. |
-| END-E — A Future Rebuilt by Others | A qualified successor and enough community continuity exist. |
-| END-F — The Unfinished World | Player chooses continuation or non-resolution; major threads remain open. |
+| END-E — A Future Rebuilt by Others (succession overlay) | A qualified successor and enough community continuity exist; overlays the applicable END-A–D world outcome rather than replacing it. |
+| END-F — The Unfinished World (open-continuation state) | Player chooses continuation or non-resolution; major threads remain open. It is not a mandatory terminal ending. |
 
 These families may blend. No ending should require all 16 quests or a fixed number of faction alliances.
 
@@ -454,6 +525,33 @@ Each starting scenario must define its own availability matrix before a quest en
 Scenario variation may alter what the player knows and which opportunities exist. It must not create contradictory objective histories.
 
 ---
+
+### 5.1 Default launch scenario activation matrix — Proposed
+
+The same selected 12-card pool is eligible in all three starts, but the opening context and local trigger evidence differ. No card is guaranteed merely because the scenario is selected.
+
+| Quest | SCN-01 First Quiet Morning | SCN-02 Cold Shelter | SCN-03 Above the Market |
+|---|---|---|---|
+| MQ-01 | Required functional opening; North Homes house | Required functional opening; alternate North Homes house | Required functional opening; Market Ward apartment |
+| MQ-03 | After the player leaves the immediate home area and finds a human trace | Same; trace may be weather-damaged or delayed | Same; trace may be in a shop/service area |
+| MQ-04 | First credible contact may be Common Ground | Contact may be delayed until a shelter/route need creates a credible meeting | Contact may be a trader, household or community representative |
+| MQ-05 | Only after a real message/relay artifact is discovered | Only after a real artifact is discovered; no guaranteed working radio | Same; physical note/courier trace is an equally valid substitute |
+| MQ-06 | When a chosen destination or service makes a route decision relevant | Cold exposure and limited safe routes may increase relevance, but no forced crossing | Dense commercial routes create local alternatives; no mandatory bridge gate |
+| MQ-07 | Only when a real patient/provider/capacity shortage exists | May appear earlier if cold-related injury/care need is authored; do not invent new illness | Only when a real care need and provider exist |
+| MQ-08 | Only when a useful repair/worksite need exists | May concern shelter heat or a practical repair if supported by the item/recipe catalog | May concern a shop/workshop asset if present |
+| MQ-09 | When a credible food-continuity opportunity exists | Seasonal storage and limited fresh food can alter the opportunity | Commercial salvage may provide short-term food; longer-term continuity remains optional |
+| MQ-11 | Only after two traceable accounts or one record-preservation opportunity exists | Same; no scenario-specific historical truth | Same; commercial records may be one source |
+| MQ-12 | Only when a real collective decision exceeds one person's capacity | Same; cold-weather resource allocation may provide context | Same; local access/resource coordination may provide context |
+| MQ-14 | Only after sufficient local consequences accumulate | Same threshold principle; winter conditions do not force a crisis | Same threshold principle; market density does not force a crisis |
+| MQ-15 | Only on death, handover or a genuine continuity transition | Same | Same |
+| MQ-16 | Player-choice-only; available from the start as a non-final continuation/recording option | Same | Same |
+
+**Global safeguards**
+- Each scenario begins with the player as an ordinary survivor and no assigned faction, mandatory companion or protected named character.
+- A scenario may delay, substitute or omit a card when its real trigger, actor, location or resource is absent. It must never fabricate a character or world fact to satisfy a checklist.
+- SCN-02's cold start must be survivable using the authored warm layer and nearby shelter options; it must not create unavoidable exposure damage.
+- SCN-03's commercial start must not grant guaranteed high-tier loot or a firearm.
+- Main-quest activation is opportunity-driven, not a linear chapter lock. Refusal and non-intervention remain valid outcomes.
 
 ## 6. Character and faction reference policy
 
@@ -537,17 +635,27 @@ Any proposed MVP narrative addition must be checked against `MVP.md` and escalat
 
 ## 9. Open production questions (delegated unless Canon/scope changes)
 
-These are not blockers for this first-pass catalog:
+### 9.1 Default-scenario selection and production disposition
 
-- Which of the 16 concepts should be merged, split, or removed after narrative and production review?
-- Which scenarios support each card without requiring a fixed cast?
-- Which quests need bespoke locations versus reusable authored anchors?
-- Which world-state consequences can be simulated cheaply and readably?
-- Which character roles should recur, and which should be replaced across scenarios?
-- What is the minimum evidence needed before an ending family can be evaluated transparently?
-- Which cards should be repeatable world events rather than authored one-off quests?
+The integrated baseline selects these 12 cards for the default scenario: MQ-01, MQ-03, MQ-04, MQ-05, MQ-06, MQ-07, MQ-08, MQ-09, MQ-11, MQ-12, MQ-14 and MQ-15.
 
-Escalate to the Product Owner only if a proposal changes approved player identity or freedom, introduces a new historical fact, changes the ending/succession model, creates a mandatory faction/leader path, or expands MVP scope. Other implementation detail belongs to the narrative, quest, world, systems, and QA teams.
+- MQ-02 routine tutorial beats are folded into MQ-01; do not create a second mandatory tutorial quest.
+- MQ-10 and MQ-13 remain optional/alternate content and may be used only when their local actors, needs and locations are credible.
+- MQ-16 is a non-mandatory continuation state, not a required campaign card.
+- “Selected” means eligible for authored production, not guaranteed to appear in every playthrough.
+- Reuse existing district anchors and the five proposed recurring character roles; do not add bespoke locations or named characters unless a quest cannot work without them.
+- Prefer durable world facts (route, service, resource, agreement, actor status, knowledge provenance) over opaque quest-completion flags.
+- Repeatable systemic occurrences belong in the dynamic-event catalog; authored one-off discoveries remain quest cards.
+
+### 9.2 Remaining production gates
+
+- Complete final quest dialogue, staging, objective wording, scene dependencies and localization.
+- Convert each selected card's category-level inputs and consequences into exact data records before implementation.
+- Build scenario-specific actor/quest availability manifests; absent, dead, unknown and not-yet-encountered remain distinct states.
+- Validate every card's refusal, expiry, failure, abandonment, save/load and alternate-source path in playable builds.
+- Confirm ending evaluation from visible durable world facts; no hidden campaign score or mandatory quest count.
+
+These are content authoring and QA gates. Escalate only for a change to player identity/freedom, objective historical truth, ending/succession model, mandatory faction/leader path or MVP scope.
 
 ---
 

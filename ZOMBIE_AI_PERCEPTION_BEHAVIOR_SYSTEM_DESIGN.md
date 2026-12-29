@@ -687,6 +687,41 @@ MVP 0.1 remains the small authored vertical slice defined in `MVP.md`.
 
 If an existing MVP acceptance criterion requires a narrow behavior, implement the smallest reliable version that satisfies it. Do not use this document as authorization to broaden the vertical slice.
 
+### 18.1 Initial perception tuning envelope — Proposed
+
+Use these values only as the first controlled-playtest envelope in the compact-town blockout. They are gameplay radii, not acoustic/optical realism claims or approved Canon. Tune one variable at a time and preserve the causal/fairness rules above.
+
+| Input | Initial effective range | Notes |
+|---|---:|---|
+| Direct visual detection, clear daylight | 16–22 m; 24 m upper test cap | Requires valid field of view and clear physical line of sight. |
+| Close-range visual acquisition | 3–4 m | A directly visible target remains detectable even while crouched. |
+| Crouch visibility modifier | 20–30% shorter acquisition range beyond 5 m | Does not hide a target at close range or through a clear sight line. |
+| Stealth footstep | 2–4 m | Quieter, never silent. |
+| Walking footstep | 5–8 m | Surface modifies within a bounded band. |
+| Running footstep | 10–16 m | One event per valid footfall group, not per animation frame. |
+| Sprinting footstep | 16–24 m | Higher noise, still source-positioned. |
+| Melee impact / hard object break | 10–20 m | Depends on intensity band and obstruction. |
+| Firearm discharge | 80–120 m | Strong local attraction; does not grant exact player identity or current position. |
+| Moving vehicle engine | 25–50 m | Low-speed/quiet vehicles use the lower end; high-load/high-speed use the upper end. |
+| Vehicle alarm | 120–180 m | May attract multiple zombies; last-source investigation persists after alarm stops. |
+
+**Visibility and propagation modifiers**
+- Dense fog or heavy rain initially reduces visual acquisition range by 25–40%; apply the owning Environment state once, not once per render frame.
+- Strong wind or heavy rain initially reduces effective hearing range/accuracy by 15–25%; neither removes hearing.
+- A closed ordinary door initially attenuates sound by 20–35%; a substantial interior wall by 35–50%. Opaque visual cover remains a separate sight rule.
+- Combine modifiers multiplicatively and cap total attenuation at 60% for ordinary environmental/structural conditions. A genuinely soundproof authored barrier may use a distinct explicit rule.
+- Do not stack duplicate modifiers for the same source condition or allow a weather effect to erase a nearby critical sound.
+
+**Last-known search envelope**
+- Ordinary footstep/impact clue: retain a local actionable clue for 20–35 in-game seconds.
+- Strong gunshot/vehicle-engine clue: 35–60 in-game seconds.
+- Vehicle alarm clue: 60–90 in-game seconds after the alarm stops.
+- Local investigation radius: 5–8 m around the last credible source position; use up to 10 m only for the alarm case.
+- A fresh valid stimulus may replace or extend the clue; expired clues never track the survivor. Reaching the source without new evidence ends the search.
+- Search timing is authoritative world time. No zombie may keep a clue indefinitely because the player remains nearby or because a save/load occurred.
+
+These ranges must be tested in at least three representative layouts: open street, small interior with doors, and a covered/vegetated route. Record detection distance, time-to-acquire, break-contact success, search duration, false positives and target-machine cost. If the compact-town blockout makes the upper ranges oppressive, reduce ranges rather than enlarging the town.
+
 ## 18. Open Design and Engineering Work
 
 These items are delegated to the relevant disciplines unless they change an approved product decision:

@@ -392,13 +392,9 @@ Voice design and casting remain future production decisions.
 
 ### 11.3 Voice-over scope discipline
 
-Do not assume every NPC line, dynamic event or procedural combination will receive bespoke voice acting. Use a production tier model:
-- critical authored narrative lines;
-- selected high-value character lines;
-- reusable contextual barks;
-- text-only or subtitle-only content where voice cost is unjustified.
+**Recommended first-release scope — Proposed:** dialogue is text-first with subtitles; do not budget for full voice acting across the campaign or procedural conversations. Use authored nonverbal vocalizations, exertion/pain sounds and a small reusable set of contextual barks. A limited number of high-value narrative lines may be voiced only if recording, localization and rights costs are genuinely covered. No gameplay information may exist only in an unlocalized voice line.
 
-The exact distribution requires narrative scope, budget and casting approval.
+This keeps character writing and conversation depth independent from a large recording/localization program.
 
 ## 12. Music direction and adaptive score
 
@@ -433,12 +429,9 @@ These are candidate states, not a final track list or required state machine.
 
 ### 12.4 Musical language
 
-The final musical language is intentionally unresolved. The production team should develop original motifs and a coherent palette that supports:
-- collapse and absence;
-- ordinary human resilience;
-- fragile safety;
-- moral consequence and loss;
-- community and future-building.
+**Recommended musical language — Proposed:** a restrained cinematic-ambient score using original acoustic/organic textures, sparse piano and strings, subtle low percussion and environmental sound design. Avoid a constant action score, bombastic trailer cues or music that announces danger the player has not perceived. The core emotional palette should support collapse/absence, fragile safety, human resilience, loss and gradual rebuilding.
+
+Use a small set of adaptive states: sparse exploration/discovery, credible threat/encounter, shelter/recovery, loss/legacy, and community/rebuilding. Silence remains a deliberate state. No track may mask critical footsteps, impacts, alarms or dialogue.
 
 Do not copy, imitate too closely, or market the score as being by or like a named living artist or existing soundtrack. Any reference playlist is for internal mood discussion only and does not authorize derivative reproduction.
 
@@ -699,19 +692,17 @@ Test representative dense encounters and sustained sessions on the target laptop
 
 ## 23. Open production decisions
 
-Delegated details:
-- final musical palette, motif language and cue roster;
-- composer and recording/production workflow;
-- exact sound event taxonomy and asset IDs;
-- final bus structure and mix priorities;
-- attenuation, occlusion and environmental zone settings;
-- sample formats, import presets and voice caps;
-- exact subtitle/visual sound cue policy;
-- voice acting tiers, cast and language plan;
-- audio middleware decision, if any;
-- final memory/CPU budget and benchmark thresholds.
+The proposed audio direction is defined: restrained cinematic-ambient music with adaptive states, silence as a valid state, text-first dialogue, limited contextual barks/nonverbal vocals, and no requirement for full campaign voice acting. Godot's built-in audio system is the recommended first-release implementation; no paid middleware dependency is required.
 
-These decisions do not block the current MVP definition unless a required MVP audio cue cannot be delivered with a lightweight implementation.
+Remaining work is asset production and integration:
+- Author the final event/asset ID list against implemented gameplay producers.
+- Record original music, effects and vocal assets within the actual budget and rights constraints.
+- Tune bus structure, mix priorities, attenuation, occlusion, subtitle timing and voice caps in Godot.
+- Validate sound stimulus and audio presentation remain separate.
+- Measure memory, CPU and mix clarity on target hardware.
+- Complete rights/provenance and localization checks for every shipped asset.
+
+These are production and QA gates, not unresolved product direction.
 
 ## 24. Definition of completion
 

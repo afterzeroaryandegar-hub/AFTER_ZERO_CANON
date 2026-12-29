@@ -79,6 +79,8 @@ A faction is a social and operational network; a community is a group of people 
 
 One character may be a member of a community and maintain ties to more than one faction, subject to explicit role and conflict-of-duty rules. Membership must not imply total obedience or erase personal relationships.
 
+**Identity crosswalk — Proposed:** `faction_id` uses the FAC_* IDs in FACTION_DOSSIERS.md; `character_id` uses CHR_NPC_001–005 or the world-scoped generated-survivor form in CHARACTER_BIBLE.md. A relationship/tie is not a second formal primary membership. `community_id`, `leadership_id`, `service_id`, `agreement_id` and institutional `claim_id` are Community/Faction-owned persistent records. Person-to-person `relationship_id` is owned by Character/Social; faction-to-faction relations use a separate faction-relation record. `settlement_id` references a stable district/building instance. Record IDs must not reuse a character/faction ID, display name or array index.
+
 ### 3.2 Identity and membership states
 
 Proposed membership states:
@@ -111,6 +113,8 @@ A community's practical capability is not a simple function of headcount. Track 
 - external access and obligations.
 
 Population size alone must not guarantee military strength, productivity, or political influence.
+
+**Recommended default-scenario population envelope — Proposed:** begin with approximately 25–40 persistent human survivors across the three substantial communities, the loose Relay Network and a small number of independent contacts. Only a nearby subset should receive full actor simulation at once; distant residents remain in aggregate records until relevant. The exact active-actor cap is a benchmark parameter, not a promise of a fixed NPC count or a measured performance result.
 
 ## 4. Leadership, governance, and decision authority
 
@@ -773,19 +777,19 @@ Only the already approved MVP scope may be implemented for the vertical slice. A
 
 ## 21. Open design questions
 
-These questions are intentionally not resolved here:
-- What is the final number and identity of factions?
-- Which governance models belong to which specific communities?
-- How much membership overlap is allowed in the final rules?
-- What is the intended simulation cadence and population scale after profiling?
-- Which relationship dimensions should be visible to the player, and at what precision?
-- What are the final diplomacy and conflict thresholds?
-- How are currencies, barter conventions, and long-term credit represented?
-- Which institutions and services can survive leadership turnover?
-- What player-facing tools are appropriate for large communities without creating management overload?
-- Which faction content is part of the first full release versus later expansion?
+The default-scenario content and governance recommendations are now specified in `FACTION_DOSSIERS.md` and `FULL_GAME_DESIGN_COMPLETION_BASELINE.md`:
+- Three substantial communities plus a loose courier network; Watchline and Greenbelt remain optional/alternate-scenario content.
+- Community-specific decision models and a single formal primary membership per survivor.
+- Approximately 25–40 persistent survivors across the default town, with distance-based simulation fidelity.
+- Medical triage, workshop work priority and local route coordination have bounded proposed rules.
 
-These are future product/design decisions or implementation questions. No proposed answer in this document is an approved Canon fact.
+Remaining items are evidence gates rather than immediate Product Owner questions:
+- Measure simulation cadence, population CPU/save cost and off-screen continuity.
+- Tune relationship visibility, thresholds and conflict frequency through repeatable scenarios.
+- Validate leadership turnover, service continuity and no-successor outcomes.
+- Confirm management UI remains low-friction and does not turn the game into a full strategy-management simulator.
+
+Do not add a new faction, governance layer, currency, political system or population tier merely to fill content space.
 
 ## 22. Change governance
 

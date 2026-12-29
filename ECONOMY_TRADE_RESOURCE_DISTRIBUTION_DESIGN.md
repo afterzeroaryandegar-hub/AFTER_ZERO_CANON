@@ -7,7 +7,7 @@
 - MVP authority: `MVP.md`
 - Related design references: `WORLD_DISTRICT_BIBLE.md`, `WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md`, `FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md`, `FACTION_DOSSIERS.md`, `CHARACTER_BIBLE.md`, `MAIN_QUEST_CATALOG.md`
 
-> This document proposes the full-game economy and resource-distribution model. It does not approve a currency, exact prices, item quantities, production rates, named suppliers, real-world locations, faction identities, or any new Canon. It does not expand MVP 0.1. All numerical examples, thresholds, and mechanics are illustrative until tested and approved.
+> This document proposes the full-game economy and resource-distribution model. The current default-release recommendation is direct barter and recorded obligations without a universal currency; this remains Proposed, not approved Canon. Exact prices, item quantities, production rates, named suppliers, real-world locations, faction identities and all numerical examples remain subject to content definition and prototype validation. This document does not expand MVP 0.1.
 
 ---
 
@@ -56,7 +56,7 @@ This document proposes:
 - economic event records and anti-exploit controls;
 - player-facing trade and community economy interfaces.
 
-Exact resource catalog, item values, currency conventions, faction specializations, production yields, and market rules remain open.
+Exact resource catalog, item values, faction specializations, production yields, local exchange conventions and market rules remain open. The default recommendation is no universal currency in the first full-game release; any later currency proposal requires a demonstrated gameplay need and explicit scope review.
 
 ### 2.3 Explicit unknowns
 
@@ -181,6 +181,22 @@ Proposed player-facing bands:
 
 Bands should be based on accessible stock relative to expected demand and replenishment confidence. Exact thresholds are balancing parameters, not Canon facts. A band must not imply certainty when the simulation has incomplete information.
 
+**Proposed first-pass coverage thresholds:** calculate `coverage_days = accessible_usable_stock / average_daily_demand` over the relevant local demand horizon. Reservations and restricted stock are excluded; incoming and in-transit stock are excluded until delivery completes. Use these starting bands for goods with measurable daily demand:
+
+| Availability band | Proposed coverage |
+|---|---:|
+| Abundant | 14 or more days |
+| Available | 7 to less than 14 days |
+| Tight | 3 to less than 7 days |
+| Scarce | 1 to less than 3 days |
+| Critical | More than 0 but less than 1 day |
+| Unavailable | 0 usable units |
+
+If demand is zero or cannot be estimated credibly, show `Not evaluated` rather than Abundant. For non-consumable materials and services, use the next valid work-order demand horizon and show the horizon in the detail view; do not compare unlike resources through one universal unit. A low-confidence demand estimate must display a confidence qualifier and may not upgrade a band based on speculative replenishment.
+
+These thresholds are initial UI/economy tuning defaults only. They do not create fixed prices, guarantee stock or override community reserve policy. Prototype scenarios must include a 1-person survivor, the proposed 25–40-person town population, and a short disruption to verify that bands communicate shortages early without flooding the player with warnings.
+
+
 ### 5.4 Local scarcity
 
 Scarcity is local and contextual. A resource may be plentiful in one district and unavailable in another because of:
@@ -251,7 +267,7 @@ A site must not refill merely because the player leaves and returns, reloads a s
 
 ### 7.1 District identity
 
-Use the six approved district families as distribution context:
+Use the six approved land-use families as distribution context within the five proposed town districts; these families are not six additional districts:
 - Residential: household supplies, food, clothing, tools, personal goods.
 - Commercial: packaged goods, consumer items, specialist retail stock, storage.
 - Industrial: materials, components, tools, maintenance supplies, justified fuel or machinery.
@@ -365,6 +381,22 @@ Do not impose detailed container volume simulation on every small object if weig
 
 Perishability depends on item class, condition, storage, and environment. Use category-level or batch-level timers only where spoilage matters. The system must not spoil all goods at the same rate. The player should receive understandable feedback about risk and storage quality.
 
+#### 9.2.1 Initial perishable-goods defaults — Proposed
+
+The item catalog owns item-specific storage profiles and the only authoritative spoilage clock. The initial defaults are:
+- Fresh produce: 5 days at ambient storage; 10 days in protected cool storage.
+- Prepared meal: 1 day ambient; 3 days cool.
+- Potato: 5 days ambient; 14 days cool.
+- Cabbage: 4 days ambient; 10 days cool.
+- Carrot: 7 days ambient; 21 days cool.
+- Dry beans and sealed dry staples: 180 days in dry sealed storage.
+- Eggs: 5 days ambient; 14 days cool.
+- Raw milk: 6 hours ambient; 2 days cool.
+- Raw meat: 1 day ambient; 3 days cool.
+- Sealed safe drinking water does not spoil; contamination is an explicit event/state, not an automatic age timer.
+
+“Cool” is the Item Catalog's sustained 0–10°C, dry/protected storage profile, not a synonym for any indoor container. The Item Catalog defines the only item-specific shelf-life defaults; Economy/Storage owns the single batch-quality clock and the authoritative food/water safety state. Actual spoilage transitions, offline time and contamination consequences still require persistence and food-safety prototype validation. Agriculture and Environment may supply conditions but must not run a second clock.
+
 ### 9.3 Transport
 
 A transfer requires:
@@ -397,6 +429,8 @@ The economy must support barter and negotiated exchange. A currency may be consi
 - local conventions may exist without becoming universal;
 - the UI may show comparative value bands without claiming an official price.
 
+
+**Recommended default-scenario policy — Proposed:** use direct barter, negotiated exchanges and recorded favors/obligations; do not introduce a universal cash currency in the first full-game release. Communities may use local measures or informal tokens for convenience, but those must not become a mandatory global currency or a second inventory economy. Every exchange must still resolve into explicit item/service quantities, condition, custody and agreed obligations.
 ### 10.2 Exchange value
 
 Value is contextual and may depend on:
@@ -817,19 +851,26 @@ The MVP may use authored, finite item placement and simple inventory transaction
 
 ## 22. Open design questions
 
-These questions remain unresolved:
-- Is any common exchange medium desirable, or should barter remain the default?
-- Which resource categories require exact condition and provenance tracking?
-- What is the final resource/item catalog and unit convention?
-- Which production systems belong in the first full release?
-- How much price/value information should the player see?
-- What storage and spoilage complexity improves gameplay rather than adding chores?
-- Which services can be traded, and how are they scheduled?
-- What is the intended economic scale and update cadence after profiling?
-- How should scenario starts alter initial stock without creating dominant strategies?
-- Which economic systems are essential to first release versus later content?
+### 22.1 Recommended default-scenario economic policy — Proposed
 
-No answer is approved by this document.
+- **Exchange:** direct barter, negotiated exchange and recorded favors/obligations. No universal currency, mandatory cash inventory, interest system or global price ticker in the first full-game release.
+- **Trade information:** show exact quantities and condition when the player commits an exchange; use local availability bands (Abundant, Available, Tight, Scarce, Critical, Unavailable) for broader market knowledge. Do not pretend that barter has one objective universal monetary value.
+- **Condition/provenance:** track condition only where it changes use or safety: perishable food, water contamination, medicine expiry/handling, fuel safety, tools/equipment durability and committed/contaminated materials. Ordinary bulk materials use quantity and ownership/custody; do not add durability to every plank, bolt or scrap unit.
+- **Units:** discrete objects use count; liquids use volume; bulk construction materials use weight or a simple standardized bundle. The item catalog owns the final item-specific unit and stack metadata. The player inventory remains weight/capacity based.
+- **First-release economic activities:** scavenging, direct trade, basic food/water processing, limited crop production, repair, and a small number of community services. No deep industrial automation, complex commodity futures, or player-run universal market.
+- **Tradeable services:** medical care, repair, transport, route information and labor may be exchanged only when a real provider, capacity, time window and fulfillment state exist. A promise is an obligation, not delivered stock.
+- **Storage/spoilage:** only goods with a meaningful safety or quality consequence degrade. Storage conditions affect the relevant goods; no arbitrary daily decay of all inventory.
+- **Scenario stock:** initial stock is authored or seeded within bounded local scarcity bands and settlement needs. Never guarantee a dominant trade loop or duplicate resources through scenario resets.
+- **Simulation cadence:** exact update frequency is a performance parameter. Nearby transactions are immediate and authoritative; inactive regions use scheduled/coarse updates while preserving provenance and ledger reconciliation.
+
+### 22.2 Remaining validation work
+
+- Measure local scarcity, trade fairness, resource throughput and player inventory burden in repeatable scenarios.
+- Validate that barter remains legible without a universal currency and that favors/obligations cannot duplicate goods.
+- Tune scarcity bands, storage duration, service capacity and regional update cadence from prototype data.
+- Freeze item-specific units and condition rules during the content-schema audit.
+
+These are Proposed defaults and evidence gates, not new Canon or permission to expand MVP 0.1.
 
 ## 23. Change governance
 

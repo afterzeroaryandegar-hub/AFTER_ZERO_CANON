@@ -65,20 +65,25 @@ These values are product decisions. This document does not change them.
 - Night is more dangerous, but the player is not forbidden from going outside.
 - The approved initial SimulationClock design is:
   - Ordinary time: 12 times real time.
-  - Sleep/rest: 60 times real time.
+  - Optional 24x fast-forward: Proposed; available only in safe/low-pressure states.
+  - Sleep/rest: 60 times real time; interrupted by a credible threat.
   - Fixed step: one in-game second.
   - Maximum six fixed steps per frame.
 - Combat may be paused.
 - Focus loss, minimize, or suspend must pause the game and must not auto-resume.
 - Frame drops must not create runaway world-time advancement.
 
-### 2.5 Canon unknowns that remain unknown
-- The starting season is not established.
-- The exact climate, real-world location, calendar date, and annual weather profile are not established.
-- The duration of seasons and the exact calendar structure are not established unless separately approved.
-- The initial temperature and weather at the opening of the game are not established.
+### 2.5 Recommended default climate and opening conditions — Proposed
 
-No example or tuning scenario in this document may be mistaken for a canon fact about the opening scenario.
+برای یکپارچگی جهان و تکمیل طراحی پایه، پیشنهاد تولیدی پیش‌فرض چنین است:
+- اقلیم: معتدل قاره‌ای با چهار فصل قابل‌تشخیص؛ تابستان گرم، زمستان سرد و بهار/پاییز متغیر.
+- تقویم درون‌بازی: سال 360 روزه، چهار فصل 90 روزه. روز و شب 24 ساعت درون‌بازی باقی می‌ماند.
+- سناریوی آغازین پیش‌فرض: اوایل پاییز، روز دوازدهم فصل.
+- شرایط شروع پیشنهادی: دمای محیط 17°C، آسمان نیمه‌ابری، باد ملایم و بدون بارندگی؛ شروع در روشنایی صبح.
+- این شرایط آغازین نباید بازیکن را در همان دقایق اول وارد خطر سرما یا گرما کند؛ چالش بقا از منابع، امنیت و اکتشاف آغاز می‌شود.
+- سناریوهای دیگر می‌توانند فصل/آب‌وهوای متفاوت داشته باشند، اما باید از همان قواعد اقلیم و دمای مصوب استفاده کنند.
+
+این‌ها پیشنهادهای مدیر پروژه برای سناریوی پیش‌فرض‌اند، نه تغییر آستانه‌های دما یا ادعای مکان واقعی. تاریخ تقویمی واقعی و کشور همچنان نام‌گذاری نمی‌شوند. جزئیات آب‌وهوای محلی و بالانس کشاورزی در تولید و آزمون تنظیم می‌شوند.
 
 ## 3. Design Principles and Non-Goals
 
@@ -102,7 +107,7 @@ No example or tuning scenario in this document may be mistaken for a canon fact 
 - New diseases, temperature thresholds, or exposure rules not approved in the GDD.
 - New zombie senses or environmental vulnerabilities beyond approved behavior.
 - Fully simulated weather at every distant world coordinate every frame.
-- A fixed real-world city, country, climate, or opening season.
+- A fixed real-world city or country; the proposed fictional climate and default opening season are scenario baselines, not real-world geography.
 - Expanding MVP 0.1.
 
 ## 4. System Architecture and Ownership
@@ -246,13 +251,15 @@ Seasons provide long-term context for:
 
 Seasons should change the world gradually and create planning opportunities. They must not become a mandatory calendar checklist.
 
-### 7.2 Seasonal phases
-A proposed implementation may represent a season as a sequence of phases such as onset, established, transition, and end. This is a modeling option, not a decision about the number or names of seasons.
+### 7.2 Seasonal calendar — Proposed production baseline
+- Use four familiar seasons: spring, summer, autumn and winter.
+- Use a 360-day game year with four 90-day seasons. This is an internal game calendar, not a claim about a real-world calendar.
+- Each season may be represented by early, middle and late phases for weather, daylight, agriculture and community planning; avoid extra sub-season complexity unless a tested gameplay need exists.
+- The hemisphere and real-world latitude are intentionally unspecified because the town is fictional.
 
-The exact season count, duration, calendar, hemisphere, and starting phase remain unresolved until the setting and calendar are approved.
-
-### 7.3 No canonized opening season
-The opening season, initial weather, date, and local climate remain unknown. Level design and narrative content must use neutral placeholders or explicitly labeled test scenarios until those facts are approved.
+### 7.3 Default opening conditions — Proposed production baseline
+The default scenario begins on day 12 of early autumn, several months after the initial collapse. Use the recommended 17°C, partly cloudy, light-wind, dry morning conditions from section 2.5. This gives the town a readable seasonal identity without imposing immediate heat/cold pressure.
+Alternative scenarios may start in another season, but must use the same calendar and environmental rules.
 
 ### 7.4 Seasonal transitions
 A seasonal transition should update the environment context and notify dependent systems. It must not:
@@ -436,7 +443,7 @@ Do not create scarcity by simply reducing all loot or supplies during bad weathe
 ### 13.2 Agriculture
 Seasonal agriculture may depend on season, temperature, water, soil/site, labor, inputs, and storage. The agriculture system owns crop eligibility, growth, output, and loss.
 
-This document does not define crop species, planting dates, yields, frost tolerance, irrigation requirements, or harvest calendars. Those require a dedicated agriculture/content design and an approved world climate.
+This document does not own crop species, planting dates, yields, frost tolerance, irrigation requirements, or harvest calendars. `AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md` defines the proposed crop roster and seasonal windows against the Proposed temperate four-season baseline in this document. All crop/environment interactions remain Proposed and must be validated together; no crop rule becomes Canon by cross-reference.
 
 ### 13.3 Storage and spoilage
 Environmental effects on stored goods require explicit resource-specific rules. Do not assume every item spoils, freezes, rusts, or degrades due to weather.
@@ -478,7 +485,8 @@ The environment system consumes the approved SimulationClock. It must not create
 
 Approved initial time rules:
 - Ordinary time advances at 12x real time.
-- Sleep/rest advances at 60x real time.
+- Optional 24x fast-forward is a Proposed SimulationClock mode for safe/low-pressure states only; combat or immediate danger disables it.
+- Sleep/rest advances at 60x real time and is interrupted by a credible threat.
 - Fixed step is one in-game second.
 - Maximum six fixed steps per frame.
 - Combat pause is allowed.
@@ -517,6 +525,7 @@ Distant simulation may update seasonal context, regional weather summaries, and 
 ### 16.1 Persistent state
 The exact schema is an engineering decision, but the environment authority may need to persist:
 - World-time reference and calendar basis.
+- Calendar projection from the authoritative SimulationClock: `world_year_index`, `world_day_of_year` (1–360) and `days_since_collapse`. These are derived/validated together; Environment must not maintain an independent clock.
 - Current season/phase identifier.
 - Regional weather state.
 - Active transition and its start/target/time basis.
@@ -541,7 +550,7 @@ Normally reconstruct rather than persist:
 - Exposure damage is not duplicated.
 - Seasonal production or loss is not replayed.
 - Regional summaries and active local state cannot both advance the same region.
-- Unknown starting climate/season is not silently filled with an invented canon value.
+- The Proposed starting climate/season may be used as the default scenario baseline, but it must not be represented as approved Canon until explicitly recorded in the authoritative decision source.
 - Schema changes follow the approved persistence/versioning process.
 
 This document does not authorize a save-schema expansion for MVP 0.1.
@@ -659,20 +668,24 @@ Any proposed MVP scope change requires a separate review and explicit Product Ow
 
 ## 20. Open Design and Engineering Work
 
-The following work is delegated for future full-game planning:
-1. Define the world climate and regional environmental identity after the setting is approved.
-2. Propose a calendar and season model without assuming the opening season.
-3. Prototype weather transitions and local/regional state representation.
-4. Validate the environment snapshot contract and ownership boundaries.
-5. Integrate temperature/exposure inputs with the existing player health design.
-6. Integrate visibility and sound masking with zombie perception.
-7. Define supported surface conditions and test movement/vehicle handling.
-8. Coordinate seasonal agriculture rules with the dedicated agriculture design.
-9. Define environmental UI, forecast policy, and accessibility options.
-10. Validate time-sliced regional simulation and persistence.
-11. Benchmark active weather presentation and simulation on target hardware.
+The default environmental design baseline is proposed and recorded in section 2.5:
+- Temperate continental climate with four recognizable seasons.
+- A 360-day internal year divided into four 90-day seasons.
+- Default start on day 12 of early autumn, approximately 17°C, partly cloudy, light wind, dry and in morning daylight.
+- Existing GDD temperature danger boundaries remain unchanged; no new weather hazard or disease is introduced by this recommendation.
 
-Escalate to the Product Owner before fixing the real-world setting, climate, starting season, calendar, new temperature thresholds, new weather hazards, or any expansion of MVP 0.1.
+Remaining work is evidence-driven:
+1. Prototype weather transitions and local/regional state representation.
+2. Validate the environment snapshot contract and ownership boundaries.
+3. Integrate temperature/exposure inputs with the existing player health design.
+4. Integrate visibility and sound masking with zombie perception.
+5. Define only the surface conditions supported by the movement/vehicle prototype and test their handling.
+6. Coordinate crop-specific seasonal suitability with the Agriculture design.
+7. Validate the concise environmental UI, forecast information policy and accessibility options.
+8. Validate time-sliced regional simulation and persistence.
+9. Benchmark active weather presentation and simulation on target hardware.
+
+These are prototype, integration and performance gates. Escalate only if a future proposal changes approved temperature boundaries, introduces a new hazard/disease, fixes a real-world city/country, or expands MVP 0.1.
 
 ## 21. Definition of Done
 
@@ -680,7 +693,7 @@ The full-game environment design is ready for implementation planning when:
 - Every environmental fact has one authoritative owner.
 - Approved temperature boundaries and exposure thresholds are preserved.
 - Approved zombie responses to wind, fog, rain, heat, cold, toxic gas, and smoke are represented without contradiction.
-- Season and starting-climate unknowns remain explicitly unresolved until approved.
+- The 360-day calendar, four 90-day seasons and default early-autumn opening conditions are documented as Proposed baselines; no proposed climate or calendar value is represented as Canon until approved.
 - Weather transitions are causal, bounded, and persistent.
 - Player exposure is calculated by the health system, not duplicated by environment.
 - Visibility and sound masking are consumed by the relevant perception systems.

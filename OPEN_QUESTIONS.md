@@ -1,85 +1,65 @@
-# AFTER ZERO — Open Questions & Pending Decisions
+# AFTER ZERO — Open Questions & Validation Register
 
-## هدف و قاعده استفاده
+- Updated: 2026-12-29
+- Status: **No immediate Product Owner question is blocking the design baseline.**
+- Authority: `GDD.md`, `DECISIONS.md`, `MVP.md`.
+- Consolidated design direction: `FULL_GAME_DESIGN_COMPLETION_BASELINE.md`.
 
-این سند فقط مواردی را نگه می‌دارد که هنوز واقعاً حل نشده‌اند یا برای تصمیم‌گیری به شواهد و پیشنهاد مشخص نیاز دارند. جزئیات اجراییِ قابل‌تفویض، به‌خودی‌خود پرسش از مالک محصول نیستند؛ آن‌ها باید طبق بخش ۱۹ **GDD.md** توسط تیم‌های تخصصی آماده شوند.
+## 1. Product Owner decisions
 
-- مالک محصول مرجع نهایی تصمیم‌های محصولی و تغییر هویت یا دامنه بازی است.
-- ChatGPT مدیر پروژه و مسئول همگام‌سازی اسناد و ارزیابی پیشنهادهاست.
-- تیم‌های طراحی، روایت، هنر، فنی و QA جزئیات اجرایی را در محدوده تصمیم‌های مصوب تکمیل می‌کنند.
-- هیچ پیشنهاد یا جزئیات اجرایی تا پیش از تأیید لازم نباید به‌عنوان تصمیم قطعی ثبت شود.
-- تصمیم‌های قطعی در **DECISIONS.md** و مشخصات پایدار در سند مرجع مربوط نگهداری می‌شوند.
+No immediate question is being raised. The Product Owner has delegated completion of remaining design recommendations to the Project Director, with the explicit constraint that approved product decisions and MVP scope must not be changed.
 
-## 1. تصمیم‌های فوری موردنیاز مالک محصول
+This delegation does not authorize silent changes to approved Canon. Recommendations that do not conflict with approved decisions are recorded in the completion baseline as proposed production direction.
 
-در زمان آخرین بازبینی، **هیچ پرسش فوری و مسدودکننده‌ای برای مالک محصول شناسایی نشده است.**
+## 2. Deliberate world and narrative unknowns
 
-اگر در طراحی تفصیلی گزینه‌ای مطرح شود که یکی از تصمیم‌های مصوب را تغییر دهد، دامنه MVP را گسترش دهد یا تجربه و هویت اصلی بازی را به‌طور معنادار عوض کند، باید پیش از اجرا به مالک محصول ارجاع شود.
+These are intentional mysteries or flexible content variables, not missing design work:
+- The definitive origin of the infection.
+- The definitive cause or single responsible party behind societal collapse.
+- Conflicting accounts, rumors and incomplete personal memories.
+- Scenario-specific named characters, leaders, exact relationships and survivor presence.
+- Exact real-world calendar date, country and coordinates; the default in-game season/day and opening weather are proposed in the environment and narrative baselines. Scenario variants may intentionally differ.
 
-## 2. کارهای طراحی و تولیدِ باز — تفویض‌شده به تیم
+The Truth Ledger remains authoritative for the distinction between Canon fact, belief, claim, rumor, unknown and contradiction. Do not invent a definitive answer merely to fill a blank.
 
-این موارد کارهای باز تولیدی هستند، نه سؤال‌هایی که مالک محصول باید اکنون شخصاً پاسخ دهد:
+## 3. Design baseline completed at the contract level
 
-### روایت و محتوا
-- طراحی افتتاحیه و وضعیت خانه شروع، خط اصلی روایت، شخصیت‌های کلیدی، گروه‌ها، مأموریت‌ها و پایان‌ها.
-- تدوین Narrative & Content Bible و ارائه پیشنهادهای منسجم برای بازبینی مالک محصول در نقاط تصمیم‌گیری واقعی.
+The Project Director's consolidated recommendation covers:
+- A compact fictional town and five broad district identities.
+- A coherent geography and a limited landmark roster.
+- Three authored starting scenarios that share the same town, identity and world rules.
+- The collapse timeline framework and narrative structure.
+- Main-story movements, ending families and player-route freedom.
+- Community roles and reusable character functions.
+- Survival, infection, zombie, combat, inventory, crafting, economy, agriculture, vehicle, community, legacy and world-simulation direction.
+- Minimal full-product HUD/navigation, English/Persian localization, restrained visual/audio production direction and performance constraints.
+- Content production priorities, balancing policy and design completion criteria.
 
-### جهان و شهر
-- تعیین مقیاس، تراکم، مناطق، مسیرها، نقاط شاخص و خانواده‌های ساختمان با نمونه قابل‌بازی و ارزیابی عملکرد؛ جغرافیا و هویت شهر هنوز مشخص نشده‌اند.
-- تبدیل [کاتالوگ ساختمان‌ها، Landmarkها و Level Briefs](BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md) به roster مکانی مشخص پس از تعیین جغرافیا و ظرفیت تولید.
-- تبدیل [کاتالوگ آیتم و منابع](ITEM_RESOURCE_CONTENT_CATALOG.md) و [چارچوب داده‌ای آن](ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md) به roster تأییدشده برای هر milestone؛ شناسه‌ها و نمونه‌های فعلی Proposed هستند.
-- طراحی توزیع منصفانه و قابل‌آزمون داروی خاص در Seedهای معتبر؛ الگوریتم و شواهد تضمین فرصت هنوز باز است.
+See `FULL_GAME_DESIGN_COMPLETION_BASELINE.md` for the integrated recommendation set. Existing specialist documents remain the detailed references for their respective systems.
 
-### سیستم‌ها و بالانس
-- تکمیل اعداد و منحنی‌های بقا، جراحت، درمان، عفونت، زامبی‌ها، مبارزه، Inventory، اقتصاد و Crafting.
-- Inventory بر پایه وزن و ظرفیت حمل تصویب شده است؛ بازطراحی آن به مدل Slotمحور یا شبکه‌ای بدون تأیید مالک محصول مجاز نیست.
-- گونه اصلی زامبی، هویت کلاسیک و غریزی دارد؛ گونه‌های ویژه با توانایی‌های فانتزی جزو جهت مصوب نیستند.
-- جزئیات باید با prototype، آزمون بازی و داده‌های قابل‌بررسی تنظیم شوند.
+## 4. Remaining evidence and production gates
 
-### جامعه و میراث
-- تکمیل قواعد اجرایی جذب، مهارت‌ها، نیازها، وظایف، روابط، اعتماد، خودمختاری و شبیه‌سازی جمعیت؛ [سند Progression/Skills/Knowledge](PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md) تدوین شده اما هنوز Proposed است.
-- تعیین معیارهای دقیق واجدشرایط‌بودن جانشین و قواعد انتقال نقش‌ها و میراث، بدون تغییر اصل جانشینی و مرگ دائمی مصوب.
+These items cannot be truthfully closed by writing more design text:
+1. Prototype-dependent balance: measure survival pacing, combat readability, zombie perception/search, economy rates and community workload in repeatable scenarios.
+2. Target-machine performance: the primary Proposed benchmark profile is now 1280×720 Low on Godot 4.8 Compatibility, with 40 FPS minimum, 50 FPS preferred, 30 FPS 1% low and p95 ≤33.3 ms proposed gates. Benchmark real Windows builds on the representative low-end machine; these targets remain unverified until measured.
+3. Persistence: execute save/load, interruption, recovery, compatibility and succession tests against real builds.
+4. UX/accessibility: conduct usability checks for mouse/keyboard, controller, text scaling, subtitles, RTL and language switching; visual layout and Persian font fallback remain prototype-dependent.
+5. Content integrity: a static cross-reference audit across all 45 Markdown files in the Canon repository checked 22 ID families and found zero unresolved literal references: 70 catalog item IDs/references, comprising 62 physical full-game item definitions with proposed mass/stack/condition data and 8 non-instantiable MVP placeholders or category/fallback references, plus one searchable-container identity and two non-item food recipe profiles, 8 recipes, 5 named characters, 6 factions, 16 main-quest cards, 16 side-quest cards, 16 event families, 8 narrative threads, 7 narrative roles, 3 scenarios, 14 Truth Ledger entries, 6 ending IDs, 5 districts, 6 route definitions, 27 building archetypes, 9 landmark definitions, 6 player skills, 4 crops, 2 animal groups and 3 vehicle archetypes. Reusable tools, canonical safe water, weapon/ammunition families, crop/animal outputs, shared vehicle fuel and route identities have explicit cross-system references. The selected eight dynamic-event families have shared payload and family-specific trigger/owner contracts, idempotency rules and a bounded notification queue. The five proposed named characters have detailed role/knowledge/absence dossiers and starting competency bands; personal knowledge/belief and institutional knowledge/claim now have separate stable ID schemas, source/provenance fields and non-propagation rules. Combat injury severity matches the Survival authority (Minor/Serious/Critical); combat exertion now reads the single approved Fatigue state and uses transient action recovery rather than a separate Stamina pool; zombie perception/search and inventory carry capacity have bounded Proposed first-playtest envelopes. Scenario calendar offsets are reconciled across all three starts under one SimulationClock owner; the neutral player skill baseline and survivor population allocation are explicit Proposed defaults. The Cross-System Matrix and Save/Load registry define single-writer boundaries for Building/Construction, Vehicle/Logistics, personal/institutional knowledge, Narrative/belief, gameplay stimuli/Audio playback and Combat/Health outcomes. A proposed full-game snapshot manifest now enumerates durable records and derived/transient exclusions for every major owner. The reusable knowledge-definition registry and Proposed per-character/faction seed matrices are authored, with stable character-anchor and route/location key templates. The eight selected dynamic-event families have default-scenario seed templates with world-scoped route, landmark, building and storage key patterns; the five named-character anchors and four default community/network anchors use the same stable world-scoped identity forms. Resolving `<world_id>`, selecting valid actors/locations/resources from a particular seed, and assigning actual SimulationClock timestamps are runtime seed-instantiation duties—not values that can be truthfully hard-coded into the GDD. Their deterministic generation, provenance and rejection behavior must be verified in the seed-builder prototype. Per-string localization key assignment/translation and executable restore behavior still require content authoring, field-level persistence audit and runtime validation before content freeze. The stable `LOC_<DOMAIN>_<OWNER_ID>_<CONTENT_ID>_<FIELD>` key format and fallback rules are now defined.
+6. Release readiness: Demo, Early Access, 1.0 timing, store details and pricing require a real build, QA evidence, production capacity and later business decisions.
+7. Content authoring: initial Proposed baselines now exist for item mass/stack/condition metadata, recipe inputs/times and reusable tools, crop yield/growth/water/labor bands, optional animal feed/water/output, three vehicle capacity/fuel/condition envelopes, three scenario start-state envelopes, the default quest dependency graph, selected event-family payload contracts and five named character dossiers. Selected side-quest resource contracts map shelter work, cargo recovery, generator fuel, medical care, barter, repair and crossing to their owning systems and recipes. Remaining production content includes final quest/conversation dialogue, Blockout-level physical positions of the stable scenario container instances, non-starting district loot manifests, per-string localization key assignment/translation and the original audio/visual asset registry. Dynamic-event actor/location/resource instances are generated from the authored seed templates when a World ID/Seed is created; they are not a fixed hand-authored list shared by every world. These are production content and runtime validation tasks, not missing foundational system design.
+8. Balance-only parameters: exposure coefficients, treatment queue timings under load, weapon damage/attack windows, the proposed food restoration profiles, zombie perception curves, crop/animal throughput, vehicle consumption under measured route/load conditions, economic scarcity coverage thresholds and regional simulation cadence require repeatable prototypes. Proposed starting ranges/defaults are authored in the relevant specialist documents, including the 1-second / 5-minute / 1-hour regional fidelity cadence; record measured changes and their rationale.
 
-### ارائه، انتشار و کیفیت
-- اسناد پیشنهادی [UX/UI و دسترس‌پذیری](UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md)، [Audio Bible](AUDIO_MUSIC_SOUNDscape_BIBLE.md)، [برنامه QA](QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md) و [برنامه انتشار](PRODUCTION_RELEASE_AND_LAUNCH_PLAN.md) تدوین و در مخزن ثبت شده‌اند؛ جزئیات آن‌ها هنوز Proposed هستند و نیازمند نمونه‌سازی، آزمون و بازبینی‌اند.
-- اولویت زبان‌های انتشار، ترجمه نهایی، انتخاب فونت و QA کامل زبان‌ها همچنان باز است.
-- جزئیات Demo، معیارهای آمادگی Early Access و نسخه 1.0 باید با build واقعی و شواهد QA تعیین شوند؛ سند برنامه انتشار مجوز انتشار نیست.
-- benchmark واقعی MVP روی سخت‌افزار هدف هنوز اجرا/تأیید نهایی نشده است.
+## 5. Governance
 
-### خروجی‌های تخصصی تدوین‌شده و ثبت‌شده
-- روایت و جهان: Narrative & Content Bible، Timeline/Truth Ledger، District Bible، Faction Dossiers، Character Bible، Narrative Outline، Quest Catalogs و Dialogue Bible.
-- سیستم‌ها: Survival/Medical، Zombie AI، Combat، Economy/Trade، Crafting/Construction، Community/Faction، Regional Simulation، Environment/Weather و Vehicle.
-- تولید و یکپارچه‌سازی: [Building/Interior/Destruction](BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md)، [Building/Interior/Landmark Level Briefs](BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md)، [MVP Vertical Slice Level Brief](MVP_VERTICAL_SLICE_LEVEL_DESIGN_BRIEF.md)، [Item/Resource Catalog](ITEM_RESOURCE_CONTENT_CATALOG.md)، [Agriculture/Food Production](AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md)، [Progression/Skills/Knowledge](PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md)، [Save/Load/Persistence](SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md)، UX/UI، Audio، Art/Animation، QA و Production/Release.
-- فهرست و بررسی وابستگی‌های میان اسناد در [Specialist Document Register](SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md) و [Cross-System State Ownership & Compatibility Matrix](CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md) نگهداری می‌شود.
-- [چارچوب Item/Resource Catalog](ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md) قرارداد داده و اعتبارسنجی را پوشش می‌دهد؛ کاتالوگ تفصیلی، نمونه‌های محتوا را به‌صورت Proposed ثبت می‌کند.
+- Approved decisions remain in `DECISIONS.md`; do not promote a proposal by implication.
+- `GDD.md` remains the product design authority.
+- `MVP.md` remains unchanged and controls MVP 0.1 scope.
+- `FULL_GAME_DESIGN_COMPLETION_BASELINE.md` consolidates delegated design recommendations; it does not amend approved Canon.
+- Specialist documents remain detailed domain references and must not silently expand MVP.
+- No test is PASS without an executed test and recorded evidence.
+- No performance target is met without a measured benchmark.
+- No feature is implementation-complete merely because its design document exists.
 
-این اسناد خروجی طراحی Proposed هستند؛ ثبت آن‌ها به معنی تأیید Canon، پیاده‌سازی یا اعتبارسنجی نیست. مرجع تفصیلی دامنه همچنان **GDD.md، بخش ۱۹** است.
+## 6. Closure rule
 
-## 3. موارد فنی و عملیاتی باز
-
-- ارزیابی و انتخاب روش رایگان و قابل‌اتکا برای Agency Agents و orchestration، متناسب با محدودیت سخت‌افزار و امکان کار از GitHub/Termux.
-- اعتبارسنجی عملکرد بازی روی سخت‌افزار هدف واقعی؛ هدف 40 FPS حداقل و 50 FPS ترجیحی است و تا زمان benchmark تضمین‌شده محسوب نمی‌شود.
-- هر محدودیت فنی تازه‌ای که بر دامنه، کیفیت یا تجربه مصوب اثر بگذارد باید همراه با شواهد و گزینه‌های جایگزین گزارش شود.
-
-## 4. تصمیم‌ها و وضعیت‌های حل‌شده — برای جلوگیری از طرح مجدد
-
-- شخصیت اصلی بازمانده‌ای عادی و بدون پیشینه قهرمانانه اجباری است.
-- زمان آغاز، چند ماه پس از فروپاشی تمدن است.
-- جهان ترکیبی از مناطق تحت نفوذ گروه‌های انسانی و مناطق ناشناخته، متروکه یا تحت تهدید زامبی‌هاست.
-- فشارهای بقا باید متعادل و معنادار باشند و از ریزمدیریت فرساینده پرهیز شود.
-- تجربه بلندمدت ترکیبی از ماجراجویی بقامحور و ساختن آینده، جامعه و میراث نسلی است.
-- Inventory وزن‌محور است؛ شبکه فیزیکی پیچیده و مدل Slotمحور، مبنای طراحی نیست.
-- بازی یک گونه اصلی زامبی کلاسیک و غریزی با تفاوت‌های محدود دارد.
-- مبارزه، مخفی‌کاری و فرار مسیرهای معتبر مواجهه با تهدید هستند.
-- معیارهای کلی جانشینی، مرگ دائمی شخصیت و امکان ادامه با جانشین واجد شرایط تصویب شده‌اند؛ جزئیات eligibility و انتقال میراث هنوز کار طراحی‌اند.
-- MVP نسخه 0.1 تصویب شده و محدوده آن در **MVP.md** ثبت است.
-- فناوری MVP/P0: Godot 4.8 Stable، Compatibility Renderer و GDScript طبق D-013.
-- معماری فنی P0 در **TECHNICAL_ARCHITECTURE.md** ثبت شده است. تصویب معماری به‌تنهایی مدرک پیاده‌سازی یا اعتبارسنجی نیست.
-- وضعیت مراحل اجرایی و شواهد تکمیل باید از **ROADMAP.md** و **P0_EXECUTION_PLAN.md** خوانده شود؛ این سند جایگزین گزارش وضعیت فنی نیست.
-
-## 5. گام بعدی
-
-1. کاتالوگ‌ها و level briefهای Proposed به محتوای مشخص و قابل‌ارزیابی برای milestone بعدی تبدیل شوند؛ این مرحله به جغرافیا، build و ظرفیت واقعی تولید وابسته است.
-2. تعارض‌های شناسه، نسخه، مالکیت state و transaction میان اسناد با ماتریس یکپارچگی و قراردادهای فنی حل شوند؛ هیچ migration یا تغییر MVP بدون مجوز انجام نشود.
-3. اسناد Proposed از نظر هم‌پوشانی و تعارض با GDD/MVP بازبینی شوند؛ تصمیم‌های محصولی فقط در نقاط واقعی و با گزینه‌های مشخص به مالک محصول ارجاع شوند.
-4. پس از وجود build قابل‌اندازه‌گیری، تست‌های QA و benchmark واقعی اجرا و شواهد در اسناد وضعیت ثبت شوند.
+A design question is closed when the relevant rule, ownership, dependencies, failure behavior and acceptance criteria are specified, or when the topic is explicitly classified as an intentional unknown or an evidence gate. New questions should be added here only when a genuine unresolved decision or validation blocker is discovered.

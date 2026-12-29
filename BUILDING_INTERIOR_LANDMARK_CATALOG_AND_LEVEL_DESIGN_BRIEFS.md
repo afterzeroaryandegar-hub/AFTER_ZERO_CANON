@@ -6,7 +6,7 @@
 - Purpose: translate the district and building design framework into a reusable candidate content taxonomy, authoring briefs and validation templates.
 - Scope: building archetypes, interior archetypes, landmarks, points of interest, room grammars, level-design briefs, content tiers, stable IDs, resource/route roles and production handoff.
 - MVP boundary: no new content is added to MVP 0.1. The MVP uses only its approved small neighborhood, one home/safehouse and a few limited buildings.
-- All IDs, archetypes, example briefs and placements in this document are proposed. No city, country, district count, named landmark, exact building count or final loot placement is approved here.
+- The recommended setting baseline is a compact fictional town with five broad areas and one main river; Greybridge is a working name and the country/real-world coordinates remain unnamed. This catalog's IDs, archetypes, exact placements, building counts and loot locations remain Proposed.
 
 ## 1. Purpose
 
@@ -31,7 +31,7 @@ The catalog is a content planning reference, not a procedural-generation mandate
 5. Destruction is partial and purposeful, not universal physics simulation.
 6. Building identity and state use stable, versioned IDs.
 7. Resource placement is contextual and deterministic where required; no district guarantees a specific item.
-8. The city geography, country, real-world architectural reference, exact city scale and named districts remain unresolved.
+8. The setting is a compact fictional town with five broad areas; Greybridge is the proposed working name. Country and real-world coordinates remain intentionally unnamed. See `WORLD_DISTRICT_BIBLE.md` for the controlling compact layout.
 9. This document cannot alter MVP 0.1 or approve new gameplay systems.
 10. All candidate content remains Proposed until approved through the project governance process.
 
@@ -64,6 +64,8 @@ Tier determines authoring effort and runtime budget, not player-facing prestige.
 
 ## 4. Proposed stable ID namespaces
 
+- District definition: `district.def.<stable_area_id>`
+- District instance: `district.inst.<world_id>.<stable_placement_key>`
 - Building definition: `building.def.<family>.<archetype>`
 - Building instance: `building.inst.<world_id>.<stable_placement_key>`
 - Room archetype: `room.<function>.<variant>`
@@ -125,7 +127,7 @@ Do not place a function merely because its district label suggests it. Every ins
 | Candidate ID | Archetype | Interior grammar | Primary design value |
 |---|---|---|---|
 | `building.def.industrial.workshop` | Repair workshop | work bay, tool storage, service entry | repair/crafting context |
-| `building.def.industrial.warehouse` | Warehouse | loading, storage zones, office/service core | large-scale navigation and resource risk |
+| `building.def.industrial.warehouse` | Small warehouse | loading, storage zones, office/service core | bounded storage navigation and resource risk |
 | `building.def.industrial.depot` | Transport depot | vehicle/service bays, dispatch, storage | route and logistics context |
 | `building.def.industrial.utility` | Utility building | control/service rooms, restricted access | infrastructure storytelling and system dependencies |
 | `building.def.industrial.factory.small` | Small production facility | work floor, utility, storage, office | industrial history and material context |
@@ -158,6 +160,22 @@ Do not place a function merely because its district label suggests it. Every ins
 | `building.def.outskirts.small.compound` | Small compound | multiple outbuildings, yard and perimeter | defensible but exposed space |
 
 The candidate roster is intentionally broad. The final production roster should be selected after city geography, content capacity and representative performance tests are available.
+
+### 6.7 Recommended default-release building roster — Proposed
+
+Select ten reusable building archetypes for the default scenario:
+1. Small detached home — North Homes and selected South Edge lots.
+2. Low-rise apartment — North Homes / Old Centre edge.
+3. Corner shop — Market Ward.
+4. Grocery — Market Ward.
+5. Pharmacy — Market Ward or Old Centre.
+6. Local clinic — Old Centre.
+7. Repair workshop/garage — Riverside Works.
+8. Small warehouse/depot — Riverside Works.
+9. Small security checkpoint/station — one limited access point only, not a military base.
+10. Farm residence/barn — South Edge.
+
+These ten archetypes provide the required residential, commercial, medical, industrial, security and agricultural functions. The hospital wing, lab, large compound, large factory, transport depot and mid-rise apartment remain optional signature content or alternate-scenario assets. Reuse modular interior grammar; reserve unique authored layouts for the clinic, workshop and a small number of story-critical locations.
 
 ## 7. Candidate interior and room archetypes
 
@@ -204,17 +222,17 @@ Room archetypes are semantic starting points. A final room must be composed and 
 
 | Candidate ID | Role | Player-facing purpose |
 |---|---|---|
-| `landmark.def.tall.silhouette` | Distant skyline anchor | orientation across multiple streets |
+| `landmark.def.tall.silhouette` | One modest vertical anchor (e.g. water tower or steeple) | orientation across the compact town; no high-rise skyline required |
 | `landmark.def.civic.node` | Civic/public anchor | district identity and route convergence |
 | `landmark.def.transport.node` | Transit/transport anchor | route structure and travel history |
-| `landmark.def.industrial.mass` | Large industrial silhouette | industrial district readability |
+| `landmark.def.industrial.mass` | Bounded industrial/service anchor | Riverside Works readability without a large factory district |
 | `landmark.def.medical.anchor` | Medical landmark | high-level orientation, not a guaranteed resource |
 | `landmark.def.water.edge` | Water/river/canal edge where geography supports it | natural boundary and route choice |
 | `landmark.def.green.edge` | Park/green-space edge | contrast, sightline and environmental context |
 | `landmark.def.elevated.route` | Bridge/overpass/raised route | vertical navigation and chokepoint |
 | `landmark.def.perimeter` | Wall/fence/perimeter structure | communicates controlled or restricted space |
 
-These roles do not assert that the final city contains a river, rail line, bridge, hospital tower or any specific real-world feature.
+These are reusable landmark roles. The current recommended town baseline includes one main river, an old bridge, a short rail/industrial spur and a local medical facility; exact placement and final building form remain production choices. A hospital tower is not required. The North Homes school/community site is a single authored civic landmark that reuses the small civic/community interior grammar; it does not add an eleventh reusable building archetype or require a large school campus.
 
 ### 8.2 POI roles
 
@@ -455,19 +473,22 @@ Validates navigation, visibility, interactions, save/restore, fairness, localiza
 
 ## 16. Open content decisions and unknowns
 
-- Final city geography and architectural reference.
-- Exact district layout, count, names and boundaries.
-- Final roster and counts of signature/important/common buildings.
-- Which landmarks are essential to navigation and story.
-- Exact building and interior modular kits.
-- Which building types support multiple floors.
-- Which interiors deserve unique authored layouts.
-- Which locations are tied to main/side quests and faction histories.
-- Resource distribution by valid world seed.
-- Target density and performance budget by neighborhood.
-- Final list of authored destruction set-pieces.
+The content baseline is selected:
+- Five broad areas and 6–8 useful landmarks, as defined in `WORLD_DISTRICT_BIBLE.md`.
+- Ten building archetypes: small home, low-rise apartment, corner shop, grocery, pharmacy, local clinic, workshop/garage, small warehouse, limited security station, and farm residence/barn.
+- Landmark priority: old river bridge; town square/civic hall; local clinic; North Homes school/community building; Riverside depot/warehouse/workshop; water/power utility site; South Edge allotment/farm.
+- Unique authored interiors are reserved for locations with a strong narrative, resource, service or route function. Repeated useful buildings use modular layouts; low-value structures may be exterior-only.
 
-These are not all immediate Product Owner questions. The team should develop representative prototypes and present only consequential alternatives that affect approved product identity or scope.
+Remaining level-production gates:
+- Produce concise one-page briefs for each of the 6–8 landmarks, not a separate bespoke brief for every building.
+- Block out the five areas and validate route choices, travel time and sightlines.
+- Decide which archetypes need one floor or multiple floors based on gameplay function, not visual scale.
+- Assign Tier A/B/C access and interior allocation to actual placed instances.
+- Define per-seed resource placement and progression-critical fairness.
+- Validate density, navigation, camera, occlusion and performance on the target machine.
+- Author only the destruction set-pieces that create a meaningful route, shelter or threat decision.
+
+Exact coordinates, block boundaries, final counts, interior layouts, loot quantities and performance budgets remain level-production parameters. Escalate only if a proposed change expands the compact-town identity or alters approved player experience.
 
 ## 17. Change governance
 
@@ -476,7 +497,7 @@ These are not all immediate Product Owner questions. The team should develop rep
 - No candidate ID or brief is Canon without approval.
 - A content change must identify affected routes, quests, resources, AI, audio, save data, localization and QA.
 - Never silently expand MVP or imply that a catalog entry is implemented.
-- Exact city, building counts, content placement and balancing remain open until grounded by level prototypes and performance evidence.
+- Exact map dimensions, building counts, final POI coordinates, interior allocation and loot placement remain production parameters until grounded by level prototypes and performance evidence.
 
 ---
 

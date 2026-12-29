@@ -59,6 +59,56 @@
 
 این شش مورد نقش‌های اجتماعی متفاوت دارند. نام‌ها موقت‌اند و نباید در UI، دیالوگ یا تبلیغات به‌عنوان نام نهایی نمایش داده شوند.
 
+
+### 3.1 انتخاب گروه‌ها برای سناریوی پیش‌فرض — پیشنهاد تولیدی
+برای جلوگیری از پراکندگی روایت و هزینه تولید، سناریوی پیش‌فرض فقط سه جامعه اصلی و یک شبکه ارتباطی سبک دارد:
+
+| نقش در سناریوی پیش‌فرض | گروه | حضور پیشنهادی |
+|---|---|---|
+| جامعه محوری و محل نخستین ارتباط اجتماعی | Common Ground | یک پناهگاه محلی با جمعیت محدود و ساختار تصمیم‌گیری ساده |
+| خدمات درمانی | Lifeline | درمانگاه کوچک در محدوده Old Centre؛ ظرفیت و دارو محدود |
+| تعمیر و زیرساخت | The Works | چند تعمیرکار و کارگاه کوچک در Riverside Works؛ نه کارخانه یا سازمان بزرگ |
+| ارتباط و تدارکات | Relay Network | شبکه‌ای پراکنده از پیک‌ها و مسیرشناسان؛ نه یک پایگاه یا گروه پرجمعیت |
+
+Watchline و Greenbelt در سناریوی پیش‌فرض به‌عنوان گروه‌های بزرگ مستقل فعال نیستند. می‌توان از یک دیده‌بان یا مزرعه‌دار مستقل به‌عنوان NPC/تماس محدود استفاده کرد؛ پرونده‌های کامل این دو گروه برای سناریوهای جایگزین و توسعه بعدی حفظ می‌شوند. این انتخاب تعداد گروه‌ها را در تمام بازی محدود نمی‌کند؛ فقط ترکیب آغازین سناریوی پیش‌فرض را کنترل می‌کند.
+
+**اصل اتصال روایی:** Mara Voss (`CHR_NPC_001`) با Lifeline، Elias Ward (`CHR_NPC_002`) با The Works، Nia Cole (`CHR_NPC_003`) با Relay Network، و Tomas Bell (`CHR_NPC_004`) و June Mercer (`CHR_NPC_005`) با Common Ground پیوند اولیه دارند. این پیوندها نقش اجتماعی‌اند، نه تضمین وفاداری یا مصونیت از مرگ.
+
+### 3.2 Default-scenario governance and membership rules — Proposed
+
+- **Common Ground:** small council/representative meeting; routine work is delegated to named role-holders. Admission, emergency relocation and use of critical shared reserves require broader agreement.
+- **Lifeline:** a clinical lead owns treatment decisions. Scarce care is prioritized by medical urgency, realistic benefit and available capacity—not faction status, wealth or personal popularity. Community representatives may review resource policy but cannot overrule clinical safety.
+- **The Works:** a workshop foreperson assigns jobs. Priority order is immediate safety, essential water/power/medical infrastructure, then agreed community work and private requests. Hazardous work can be refused when minimum safety conditions are absent.
+- **Relay Network:** route coordinators operate independent local nodes. No single central commander owns the whole network; route information is time-stamped and may be incomplete.
+- **Membership:** each survivor has at most one formal primary community at a time, or is unaffiliated. Visiting, trading, working under contract or maintaining relationships with another group does not create dual membership. The player may remain independent, join, or leave; membership never grants automatic command over other communities.
+- **Default-scenario scale:** retain approximately 25–40 persistent survivors across the whole town. Proposed initial allocation:
+
+| Population group | Proposed persistent count |
+|---|---:|
+| Common Ground | 10–16 |
+| Lifeline | 4–6 |
+| The Works | 4–6 |
+| Unaffiliated residents/independent contacts | 7–12 |
+| **Total unique survivors** | **25–40** |
+
+Relay Network's 3–5 route-contact nodes are drawn from these same people and must not be counted as additional population. Mara, Elias, Nia, Tomas and June are included in the relevant group counts, not added on top. These are population budgets, not a promise that every person is continuously simulated at full fidelity.
+
+These rules keep the default scenario legible. They do not prevent alternate scenarios from using other dossiers or different local governance, provided the same ownership, fairness and persistence principles are respected.
+
+**Default-scenario anchor identities — Proposed:**
+
+| Faction / network | Stable world-scoped anchor | Seed rule |
+|---|---|---|
+| FAC_COMM_001 — Common Ground | `landmark.inst.<world_id>.north_homes_school` | Active small community hub; this is a civic/community-use anchor, not a school-sized settlement or separate district. |
+| FAC_MED_003 — Lifeline | `landmark.inst.<world_id>.local_clinic` | Active small medical site with limited staff, supplies and treatment capacity. |
+| FAC_WORK_004 — The Works | `landmark.inst.<world_id>.riverside_depot_workshop` | Active small workshop/depot; no factory or large industrial workforce. |
+| FAC_LOG_002 — Relay Network | `route.inst.<world_id>.old_bridge` and `route.inst.<world_id>.south_edge_alternate_crossing` | Distributed route contacts only; no central base. Current contact location is resolved from the actual route/node state. |
+| FAC_SEC_005 — Watchline | No default faction anchor | Not seeded as a substantial organization in the default scenarios; a credible independent lookout may exist. |
+| FAC_FIELD_006 — Greenbelt | `landmark.inst.<world_id>.south_edge_allotment` | Not seeded as a substantial organization in the default scenarios; an independent grower or small plot may exist without implying a formal faction. |
+
+The seed builder resolves each `<world_id>` key against the seven landmark anchors and six route definitions in WORLD_DISTRICT_BIBLE.md. If an anchor instance is unavailable or damaged, the faction must use an authored valid alternate or have its service reduced/unavailable; it must not teleport, respawn or create a free replacement site. Population counts remain unique across the four active roles; Relay contacts are not additional survivors.
+
+
 ---
 
 ## 4. پرونده گروه FAC_COMM_001 — Common Ground
@@ -171,7 +221,7 @@
 - وابستگی: آب سالم، برق یا جایگزین آن، مواد مصرفی و مسیرهای امن.
 
 ### روش بقا و تعامل
-درمان در برابر کمک، مبادله یا توافق اجتماعی ممکن است ارائه شود. سیاست درمان رایگان، سهمیه‌بندی یا اولویت‌بندی هنوز تصمیم طراحی باز است و نباید به‌عنوان قاعده قطعی این گروه ثبت شود.
+در وضعیت فوری، اگر ظرفیت و منابع اجازه دهد، تثبیت اولیه بیمار بر اساس فوریت پزشکی و احتمال فایده انجام می‌شود؛ ثروت، عضویت گروهی و محبوبیت اولویت درمان را تعیین نمی‌کنند. مراقبت‌های غیرفوری و خدمات تداومی به ظرفیت، منابع و توافق روشن درباره مبادله، کار یا تعهد متقابل وابسته‌اند. هیچ توافق اجتماعی نمی‌تواند درمان ویژه عفونت زامبی را بدون داروی خاصِ معتبر ممکن کند.
 
 ### تنش درونی
 چه کسی اولویت درمان دارد؟ آیا دانش درمان باید به همه آموزش داده شود؟ اگر درمان یک فرد منابع حیاتی چند نفر دیگر را مصرف کند، چه تصمیمی منصفانه است؟
@@ -372,17 +422,48 @@
 
 ### 12.1 قالب Rumor Record
 
-- Rumor ID:
-- Claim:
-- Originating Faction / Character:
-- Audience:
-- Truth Status: CANON / FALSE / PARTIAL / UNKNOWN
-- Evidence:
-- Motivation to Share:
-- Motivation to Hide:
-- Player Discoverability:
-- Revision History:
+- Rumor Template ID: `FAC_RUMOR_###`;
+- Rumor Instance ID: unique runtime identity;
+- Claim ID: `claim.org.<faction_id>.<domain>.<sequence>` or a character-owned claim ID;
+- Claim Content/Localization Key;
+- Originating Faction ID / Character ID;
+- Audience Faction/Character IDs and access policy;
+- Truth Ledger Reference: optional `TR-###` ID; current truth status is read from Truth Ledger and is not written by the faction;
+- Evidence Source IDs and provenance;
+- Confidence Band and last verification time;
+- Motivation to Share / Motivation to Hide;
+- Player Discoverability and valid knowledge path;
+- Revision History / superseded-by reference.
 
+### 12.2 شناسه و مالکیت دانش نهادی — Proposed
+
+- `know.org.<faction_id>.<domain>.<sequence>` شناسه رکورد دانش نهادی است؛ `claim.org.<faction_id>.<domain>.<sequence>` شناسه ادعا/باور نهادی است.
+- هر رکورد حداقل شامل owner faction ID، `knowledge_definition_id` برای رکورد `know.org`، subject ID، source type/source ID، زمان ثبت در SimulationClock، محل/دامنه، confidence band، last verified time، access/share policy، staleness rule و optional `truth_reference_id` است. `knowledge_definition_id` باید به یک تعریف معتبر `knowledge.<domain>.<topic>` اشاره کند.
+- `FAC_RUMOR_###` شناسه قالب/محتوای شایعه است؛ نمونه واقعی شایعه در جهان شناسه runtime مستقل دارد.
+- گروه فقط اطلاعاتی را می‌داند که از سند، مشاهده ثبت‌شده، گزارش عضو یا تبادل رسمی وارد مخزن نهادی شده باشد. دانش شخصی عضو به‌صورت خودکار دانش گروه نیست؛ انتقال/گزارش باید ثبت شود.
+- ادعا یا شایعه، حقیقت جهان را تغییر نمی‌دهد. وضعیت CANON/FALSE/PARTIAL/UNKNOWN فقط از Truth Ledger خوانده می‌شود و هرگز توسط Faction/Dialogue بازنویسی نمی‌شود.
+
+### 12.3 بذر دانش نهادی آغازین — Proposed
+
+این ماتریس فقط دانش ثبت‌شده در مخزن نهادی را تعیین می‌کند؛ دانش خصوصی اعضا، حقیقت جهان و موجودی واقعی سه رکورد جدا هستند.
+
+| Faction ID | Knowledge definition | Initial confidence | Source / scope | Sharing boundary |
+|---|---|---|---|---|
+| FAC_COMM_001 — Common Ground | `knowledge.community.public_needs` | High | صورت‌جلسه/ثبت نیازهای عمومی؛ فقط اعضا و افراد دارای مسیر دسترسی معتبر | خلاصه عمومی قابل‌اشتراک؛ جزئیات خصوصی افراد پنهان می‌ماند |
+| FAC_COMM_001 — Common Ground | `knowledge.community.active_agreements` | High | دفتر توافق‌ها و تعهدهای ثبت‌شده | فقط طرف‌های توافق و مسئولان مجاز؛ وضعیت از رکورد Agreement خوانده می‌شود |
+| FAC_MED_003 — Lifeline | `knowledge.medical.basic_triage` | High | رویه‌های آموزشی/بالینی ثبت‌شده | آموزش فقط توسط فرد واجد صلاحیت؛ هیچ رکوردی درمان عفونت ویژه را تضمین نمی‌کند |
+| FAC_MED_003 — Lifeline | `knowledge.infection.bite_case_correlation` | Medium | گزارش موارد مشاهده‌شده با منبع و تاریخ | هم‌بستگی موارد، نه منشأ یا درمان؛ confidence هرگز خودکار High نمی‌شود |
+| FAC_WORK_004 — The Works | `knowledge.utility.local_pump_maintenance` | High | سوابق نگهداری پمپ و تجربه اعضای واجد صلاحیت | فقط همان سایت/پیکربندی؛ تغییر ساختاری نیازمند بازرسی تازه است |
+| FAC_WORK_004 — The Works | `knowledge.utility.generator_isolation` | High | دستورالعمل ایمنی و سوابق کار | فقط افراد آموزش‌دیده؛ تغییر سیم‌کشی/ژنراتور رکورد را stale می‌کند |
+| FAC_LOG_002 — Relay Network (شبکه کوریر غیرمتمرکز، نه جامعه با عضویت رسمی) | `knowledge.route.old_bridge_last_seen` | High at observation time | گزارش کوریر با زمان/مسیر/منبع مشخص | گزارش با تاریخ و confidence منتقل می‌شود؛ نقشه زنده یا passability قطعی نیست |
+| FAC_LOG_002 — Relay Network | `knowledge.route.alternate_crossing_last_seen` | High at observation time | گزارش کوریر با زمان/مسیر/منبع مشخص | پس از 2 روز درون‌بازی stale مگر دوباره بررسی شود |
+
+**محدودیت‌های seed**
+- این چهار مخزن نهادی در سه سناریوی آغازین فعال‌اند؛ FAC_SEC_005 (Watchline) و FAC_FIELD_006 (Greenbelt) در baseline پیش‌فرض دانش نهادی تضمین‌شده ندارند و فقط در صورت حضور واقعی/محتوای سناریو seed می‌شوند.
+- هر رکورد نهادی با `know.org.<faction_id>.<domain>.<sequence>` ساخته می‌شود و باید `knowledge_definition_id`, source ID, زمان ثبت، confidence، last verified و access/share policy داشته باشد.
+- Relay Network یک شبکه کوریر غیرمتمرکز است، نه جامعه رسمی یا آرشیو مرکزی؛ دانش مشترک آن فقط مجموعه گزارش‌های صریحاً منتقل‌شده و دارای منبع است. مشاهده شخصی Nia یا هر کوریر به‌تنهایی دانش شبکه نیست.
+- هیچ گروهی در آغاز پاسخ منشأ عفونت، علت فروپاشی، مکان داروی ویژه یا حقیقت پنهان Truth Ledger را نمی‌داند مگر سند معتبر و مسیر دسترسی صریح وجود داشته باشد.
+- تغییر موجودی، ظرفیت درمان، وضعیت پل یا شرایط پمپ از سیستم مالک خوانده می‌شود؛ دانش نهادی snapshot/باور است و جایگزین وضعیت زنده جهان نیست.
 ## 13. الگوی پرونده شخصیت رهبر
 
 رهبر هر گروه باید شخصیت مستقل باشد، نه صرفاً نماینده ایدئولوژی گروه:
@@ -476,14 +557,13 @@ MVP 0.1 یک Vertical Slice محدود برای حلقه بقاست. طبق MVP.
 
 ## 17. موارد نیازمند بازبینی مالک محصول
 
-فعلاً تصمیم فوری لازم نیست. پس از بازبینی داخلی، مواردی که واقعاً هویت جهان را تغییر می‌دهند به‌صورت گزینه‌های محدود ارجاع خواهند شد:
-- آیا تعداد و ترکیب شش نقش پیشنهادی مناسب است؟
-- آیا گروه امنیتی باید یک جامعه مستقل باشد یا بخشی از ساختار یک جامعه دیگر؟
-- آیا شبکه تدارکات باید گروه مستقل باشد یا شبکه‌ای غیرمتمرکز از افراد؟
-- کدام گروه‌ها باید در سناریوی آغازین حضور قابل‌مشاهده داشته باشند؟
-- آیا نام‌ها و هویت‌های پیشنهادی با لحن نهایی جهان سازگارند؟
+**وضعیت پس از تکمیل پیشنهاد سناریوی پیش‌فرض:** تصمیم فوری از مالک محصول درخواست نمی‌شود. ساختار پیشنهادی فعلی چنین است:
+- سه جامعه اصلی: Common Ground، Lifeline و The Works؛
+- یک شبکه غیرمتمرکز ارتباط/تدارکات: Relay Network؛
+- Watchline و Greenbelt برای سناریوهای جایگزین یا حضور محدودِ تماس‌ها حفظ می‌شوند، نه به‌عنوان سازمان‌های بزرگ فعال در سناریوی پیش‌فرض.
+- نام‌ها و پرونده‌ها همچنان Proposed هستند و تا تصویب Canon نباید به‌عنوان حقایق قطعی تبلیغ یا روایت شوند.
 
-پیش از طرح این پرسش‌ها، تیم باید هم‌پوشانی نقش‌ها، امکان تولید و پیامد هر گزینه را بررسی کند. هیچ‌یک از این موارد مانع تدوین نسخه پیشنهادی نیست.
+بازبینی آینده فقط در صورت نیاز به تغییر هویت محصول، افزایش دامنه گروه‌ها یا افزودن شبیه‌سازی سیاسی/نظامی گسترده لازم است. آزمون رفتار، ظرفیت جمعیت، جانشینی رهبری و تداوم خدمات، دروازه‌های prototype و QA هستند؛ نه پرسش‌های فوری طراحی.
 
 ## 18. بسته‌های تولیدی بعدی
 

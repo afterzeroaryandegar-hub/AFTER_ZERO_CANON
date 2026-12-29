@@ -43,7 +43,7 @@ This matrix does not:
 - create a universal event bus or ECS;
 - require asynchronous saves, cloud services, databases or networking;
 - approve a save schema version or migration;
-- select final item/building/skill ID syntax where source documents conflict;
+- invent new ID namespaces or silently override the stable-ID contracts owned by specialist catalogs;
 - define exact balance values, content rosters, geography, or release commitments;
 - authorize any system excluded from MVP 0.1.
 
@@ -66,29 +66,32 @@ This matrix does not:
 
 | Domain | Sole authoritative owner | Persistent state candidates | Read-only consumers / requesters | Key identity and invariants |
 |---|---|---|---|---|
-| Session and world time | Session/Time | world time, session time, approved time-scale state | Survival, weather, AI, jobs, narrative, UI | one clock identity; no duplicate subsystem timers |
-| World identity | World Identity | world ID, seed, generator/content versions | World, district, placement, persistence | world ID stable; seed and generator compatibility explicit |
-| District and macro world | World/District | authored district state and approved aggregate deltas | Regional simulation, navigation, economy, narrative | district IDs stable; aggregates are not local stock |
-| Building and interiors | Building/World | building instance IDs, door/interactable deltas, supported destruction state | Navigation, AI, audio, loot, narrative, UI | definition/version separate from instance; room/door IDs scoped |
-| Navigation and routes | Navigation/World | durable route discoveries/changes where required | Player, zombie, survivor, vehicle, logistics | derived navmesh rebuilt/validated; persistent blockers have stable IDs |
-| Player identity and transform | Player/Character | identity/customization, transform, player-owned state | Camera, UI, interaction, narrative | player ID stable; appearance is not skill |
-| Health and survival | Survival/Health | health, hunger, thirst, implemented conditions and treatment records | UI, AI reaction, animation, audio, narrative | health/needs single writer; effects use stable event IDs |
-| Inventory | Inventory | carried stacks, quantity, mutable item state, custody | Survival, Combat, Crafting, UI, Trade | item definition ID/version plus stack identity; no duplicated stock |
-| Item definitions | Content Catalog | immutable definition metadata in content build; no runtime stock | Inventory, loot, crafting, UI, economy | static definitions referenced by ID/version; catalog digest |
-| Economy and storage | Economy/Storage | site stock, reservations, transfers, spoilage, transaction ledger | Crafting, agriculture, trade, community, vehicle logistics | physical stock counted once; custody has one current location |
-| Combat and damage | Combat resolves hits; Health owns durable health/injury | durable damage outcomes and target state | Player, Zombie, Health, Animation, Audio | hit event unique; animation cannot independently apply damage |
-| Zombie AI | Zombie/AI | active encounter state and bounded memory where needed | Navigation, World, Audio stimuli, Combat, UI | stable actor ID; no persistent audio voice state |
-| Audio and stimulus | Audio presentation / stimulus producer | usually no playback voices; durable gameplay stimulus only if required | Zombie perception, accessibility UI | audible mix is not AI input; stimulus ID emitted once |
-| Environment and weather | Environment | weather state and implemented local environmental deltas | Survival, AI, Agriculture, Audio, Art | one weather/time source; exposure is owned by Survival |
-| Character skills and knowledge | Character/Progression | skill state, learned knowledge, traits, training progress | Community, Crafting, Combat, Medical, UI | personal skill separate from collective knowledge and temporary condition |
-| Survivor relationships/memory | Character/Social | relationships, individual memory, absence/death state | Narrative, Community, UI | individual record has one owner; rumor/knowledge provenance distinct |
-| Community and factions | Community/Faction | membership, leadership, policy, assignments, shared obligations | Economy, Character, Narrative, Regional simulation | do not duplicate individual needs or personal inventory |
-| Crafting and work orders | Crafting/Production | recipe/version reference, work order, progress, reservations | Inventory/Economy, Character, Time, UI | inputs reserved/consumed atomically; output committed once |
-| Construction | Construction/Building | site/module identity, placement, work state, structural deltas | Inventory/Economy, Navigation, Building, UI | no duplicate module after restore; materials not copied into second stock |
-| Agriculture and husbandry | Agriculture | crop/animal process state, work assignment, growth basis | Environment, Time, Character, Economy, UI | harvest output enters Economy once; no duplicate food inventory |
-| Vehicles and logistics | Vehicle/Logistics | vehicle condition/fuel, journey, cargo custody, in-transit state | World, Navigation, Audio, Economy, Zombie AI | cargo exists in one custody state; local and abstract travel cannot both complete |
-| Narrative and quests | Narrative | quest/event state, discovered facts, character knowledge links, rumor provenance | UI, Character, World, Faction | discovered knowledge is not global truth; rewards use idempotent transactions |
-| User preferences | Preferences | language, input, audio, accessibility, display options | UI/Input/Audio | separate from gameplay save and world progression |
+| Session and world time | SimulationClock | authoritative world tick/time, session time-scale state, `world_year_index`, `world_day_of_year`, `days_since_collapse` projections | Survival, weather, AI, jobs, narrative, UI | one clock identity; calendar projections derive from the same clock; Session stores session metadata but never runs a second clock |
+| World identity | World Identity | world ID, seed, authored-world/content compatibility versions | World/District, placement, persistence | world ID stable; seed and generator compatibility explicit |
+| District and macro world | World/District | authored district instances and approved aggregate world deltas | Regional simulation, navigation, economy, narrative | district IDs stable; aggregates are not local stock or building state |
+| Building and interiors | Building | building instance state, doors/interactables, supported destruction, installed modules and structural integrity | Navigation, AI, audio, loot, narrative, UI, Construction | Building is the sole writer of final building structure; definitions/instances and room/door IDs remain separate |
+| Navigation and routes | Navigation | route graph, route discoveries, route-specific access and travel-mode availability | Player, zombie, survivor, vehicle, logistics | physical blockers remain owned by Building/Environment/Threat; route availability is derived from those facts; navmesh is rebuilt/validated |
+| Player identity and transform | Player Character | player identity/customization, transform and player-owned runtime state | Camera, UI, interaction, narrative | one player record; appearance is not skill |
+| Health and survival | Survival/Health | health, hunger, thirst, injuries, infection, exposure and treatment records | UI, AI reaction, animation, audio, narrative | one owner for needs/health/conditions; each effect uses a stable event ID |
+| Inventory | Inventory | carried stacks, quantity, mutable item condition, stack identity and custody reference | Survival, Combat, Crafting, UI, Trade | item definition ID/version plus stack identity; food-quality state references one batch ID, not duplicated |
+| Content definitions | Content Catalog | immutable item, recipe, skill, quest/event, character/faction, building/landmark, crop/animal, vehicle, dialogue and localization definitions with versions | all runtime owners | saves store definition ID/version and manifest digest; no mutable stock or world state is owned here |
+| Economy and storage | Economy/Storage | site stock, reservations, transfers, freshness/spoilage batches, food/water safety state and transaction ledger | Crafting, agriculture, trade, community, vehicle refueling | physical stock counted once; custody has one current location; quality batch has one owner |
+| Combat hit resolution | Combat | transient attack/hit validation result and unique hit-event identity where replay protection is needed | Player, Zombie, Health, Animation, Audio | Combat validates contact and hit once; it does not own durable health or injury values |
+| Durable damage outcomes | Survival/Health | committed health/injury state and recovery/treatment status | Combat, Player, Zombie, Animation, UI | hit result is applied once; animation/VFX/audio never apply damage |
+| Zombie AI | Zombie AI | active encounter state, current behavior and bounded last-known sensory clues | Navigation, World, gameplay stimuli, Combat, UI | stable actor ID; no live tracking without direct perception; no persistent audio playback state |
+| Gameplay sound stimuli | Originating gameplay source system | transient source-positioned stimulus event; persist only if a long-lived gameplay consequence requires it | Zombie AI evaluates; Audio presentation plays | source system emits once; event ID is unique; audio volume/mix never changes perception |
+| Audio presentation | Audio | no transient playback voices; user audio preferences live in Preferences | Player-facing audio output, subtitle/accessibility presentation | playback never writes gameplay state and is not the source of zombie perception |
+| Environment and weather | Environment | weather state and local environmental conditions | Survival, AI, Agriculture, Audio, Art | one weather source; exposure accumulation is owned by Survival/Health |
+| Personal skills and knowledge | Character/Progression | personal skill state, learned knowledge, traits and training progress | Community, Crafting, Combat, Medical, UI | personal capability/knowledge is not duplicated as community stock or global truth |
+| Individual social state | Character/Social | personal relationships, individual memory, absence/death and personal belief state | Narrative, Community, UI | individual record has one owner; rumor provenance is separate from belief |
+| Community and factions | Community/Faction | membership, leadership, policy, assignments, shared obligations and institutional records/knowledge | Economy, Character, Narrative, Regional simulation | does not duplicate individual needs, inventory, private memory or personal skill |
+| Crafting and work orders | Crafting | recipe/version reference, work order, progress and declared output request | Inventory/Economy, Character, Time, UI | Crafting owns job progress; Economy owns input reservations/stock and commits output once |
+| Construction work orders | Construction | site work order, labor/progress basis and completion request | Economy, Building, Character, Time, UI | Construction owns work progress; Economy owns material reservations; Building alone commits installed structural state |
+| Agriculture and husbandry | Agriculture | crop/animal process state, work assignment, growth and care basis | Environment, Time, Character, Economy, UI | harvest output is a transaction into Economy once; Agriculture never owns duplicate food stock |
+| Vehicle state | Vehicle | vehicle instance, condition, tank fuel, seats and operational state | Navigation, Audio stimuli, Logistics, Economy | Vehicle owns the tank and mechanical condition; fuel stock before transfer belongs to Economy |
+| Logistics and cargo journeys | Logistics | journey state, route assignment, in-transit custody transition and delivery result | Vehicle, Navigation, Economy, Community, Narrative | cargo is in exactly one custody state; local and abstract travel cannot both complete |
+| Narrative and quests | Narrative | quest/event lifecycle, authored story facts, evidence records and rumor source chain | UI, Character, Community, World, Faction | Narrative does not write personal belief/knowledge or world-system facts; discovered knowledge is not global truth |
+| User preferences | Preferences | language, input, audio, accessibility and display options | UI, Input, Audio | separate from gameplay save and world progression |
 
 Owner labels are proposed integration assignments unless already explicit in approved MVP architecture or a controlling system contract.
 
@@ -131,7 +134,7 @@ Invariant: neither effect nor item consumption can occur twice if the event is r
 
 ### 5.4 Crafting, repair, harvest and construction
 
-**Owner:** Crafting/Production owns work orders; Economy owns stock; Construction owns placed modules; Agriculture owns crop/animal process state.
+**Owners by fact:** Crafting owns craft/repair work-order progress; Construction owns construction-site work-order progress; Agriculture owns crop/animal process state; Economy owns stock and material reservations; Building alone commits installed modules and final structural state.
 
 - Validate inputs, tools, site, labor, time and output destination before starting.
 - Reserve inputs under a stable work-order ID.
@@ -241,17 +244,47 @@ Keep separate:
 
 One version number must not be overloaded to represent all content and persistence compatibility.
 
-### 8.2 Conflicts requiring resolution before implementation
+### 8.2 Stable identity register and validation rules
 
-- ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md and ITEM_RESOURCE_CONTENT_CATALOG.md currently align on lowercase ASCII dotted item IDs. Validate every candidate ID against that grammar and reject duplicates before authoring code or persistent references.
-- BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md now proposes a shared lowercase dotted namespace for building/landmark/POI definitions and deterministic world-scoped instance IDs; BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md supplies the definition/instance/room/portal identity fields. Reconcile exact local-key/version rules before persistent implementation.
-- Character progression and community simulation must distinguish personal skills from collective knowledge and role assignments.
-- Narrative facts, character knowledge, beliefs and rumors must remain separate.
-- Vehicle cargo, economy stock and regional transit must share one custody state model.
-- Agriculture harvests, food processing and storage must share one item/stock transaction boundary.
-- Weather/time and survival exposure must not create parallel clocks or duplicate modifiers.
+The current proposed catalogs define these namespaces. This register consolidates them; it does not promote Proposed content to Canon.
 
-These are design integration issues, not Product Owner decisions unless they alter approved product rules. A delegated technical/content owner may propose a resolution; product-level changes remain with the Product Owner.
+| Domain | Stable identity form | Owning reference / rule |
+|---|---|---|
+| Items | `item.<category>.<name>` | ITEM_RESOURCE_CONTENT_CATALOG.md; lowercase ASCII dotted IDs; unique and never reused for a different item |
+| Recipes | `recipe.<category>.<name>` | CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md; versioned recipe IDs reference item IDs |
+| Recipe compatibility groups | `food_group.fresh_ingredient`, `food_group.staple` | ITEM_RESOURCE_CONTENT_CATALOG.md; typed input profiles only, never physical item stacks or persistent stock IDs |
+| Player competencies | `skill.fieldcraft`, `skill.medical_care`, `skill.melee`, `skill.firearms`, `skill.repair_fabrication`, `skill.food_production` | PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md; display names/localization do not alter identity |
+| Named proposed cast | `CHR_NPC_001`–`CHR_NPC_005` | CHARACTER_BIBLE.md; display names are not persistent keys; generated survivors use persistent world-scoped runtime IDs |
+| Generated survivors | `survivor.inst.<world_id>.<stable_spawn_key>` | Community/World Identity; stable across reloads and fidelity transitions; never derive identity from display name or array order |
+| Community records | `community.inst.<world_id>.<stable_key>`, `agreement.inst.<world_id>.<stable_key>`, `faction_relation.inst.<world_id>.<source_faction_id>.<target_faction_id>`, `claim.inst.<world_id>.<stable_key>`, `service.inst.<world_id>.<stable_key>`, `leadership.inst.<world_id>.<stable_key>` | FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md; Community/Faction owns institutional and faction-to-faction records, not individual character beliefs |
+| Personal relationships | `relationship.inst.<world_id>.<source_character_id>.<target_character_id>` | Character/Social; directed personal relationship state is separate from faction relations and institutional agreements |
+| Faction/community | `FAC_COMM_001`, `FAC_LOG_002`, `FAC_MED_003`, `FAC_WORK_004`, `FAC_SEC_005`, `FAC_FIELD_006` | FACTION_DOSSIERS.md; relation/event/rumor/leader/asset records use their declared FAC_* record families |
+| Main quests | `MQ-##` | MAIN_QUEST_CATALOG.md; card ID is stable across scenario substitutions |
+| Side quests | `SQ-###` | SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md; card ID is stable across scenario substitutions |
+| Dynamic event families | `DE-###` | SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md; event instance ID is separate from family ID and causal source ID |
+| District definitions | `district.def.old_centre`, `district.def.north_homes`, `district.def.market_ward`, `district.def.riverside_works`, `district.def.south_edge` | WORLD_DISTRICT_BIBLE.md; district names are display labels, not identifiers |
+| Routes | `route.def.<stable_route_key>`, `route.inst.<world_id>.<stable_placement_key>` | WORLD_DISTRICT_BIBLE.md; route instance version and causal blocker are separate from district labels |
+| Rooms, portals, doors and fixtures | stable local keys qualified by building definition/version and building instance | BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md and BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md; runtime node names are never persistent identity |
+| Searchable containers | `container.def.<archetype>`, `container.inst.<world_id>.<stable_placement_key>` | ITEM_RESOURCE_CONTENT_CATALOG.md / Loot owner; container is not an item; its contents are physical item stacks with independent custody IDs |
+| Buildings | `building.def.<archetype>`, `building.inst.<world_id>.<stable_placement_key>` | BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md; rooms/doors/portals are scoped to a stable building instance |
+| Landmarks / POIs | `landmark.def.<archetype>`, `landmark.inst.<world_id>.<stable_placement_key>`; `poi.def.<type>.<archetype>`, `poi.inst.<world_id>.<stable_placement_key>` | Building/landmark catalog and WORLD_DISTRICT_BIBLE.md; instances are deterministic for a given world/content version |
+| Crops / animal groups | `crop.potato`, `crop.cabbage`, `crop.carrot`, `crop.dry_bean`; `animal.group.poultry`, `animal.group.goats` | AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md; physical outputs use shared item IDs |
+| Vehicles | `vehicle.compact_passenger`, `vehicle.light_utility_van`, `vehicle.heavy_service` | VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md; instance IDs are world-scoped and separate from archetype IDs |
+| Knowledge definitions | `knowledge.<domain>.<topic>` | PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md; reusable immutable definition/version, not an acquisition or belief |
+| Personal knowledge acquisition | `know.<character_id>.<domain>.<sequence>` | CHARACTER_BIBLE.md; each record references `knowledge_definition_id`, source/provenance, confidence, freshness and share policy |
+| Personal beliefs | `belief.<character_id>.<domain>.<sequence>` | Character/Social; belief is not objective truth and may reference a `TR-###` without changing it |
+| Institutional knowledge / claims | `know.org.<faction_id>.<domain>.<sequence>`, `claim.org.<faction_id>.<domain>.<sequence>` | FACTION_DOSSIERS.md; knowledge records reference definitions; claims never write Truth Ledger status |
+
+**Cross-reference validation requirements**
+- Validate all literal references against the authoritative catalog before content freeze; a mention in prose is not a definition.
+- Reject duplicate IDs within a namespace and reject an ID reused for a different logical entity.
+- Definition ID/version and runtime instance ID must remain separate.
+- Localization, display-name edits and asset replacement do not change stable IDs.
+- Scenario substitution changes actor/location references and availability records, not the underlying quest/event family ID.
+- Unknown required IDs fail closed. Optional retired content may be skipped only under an explicit owner-defined fallback.
+- A future validator should emit missing reference, duplicate definition, stale version, illegal namespace and dangling instance errors with file/line provenance.
+
+The namespace forms above are specified at the design-contract level. A static reference audit has been run across all 45 Markdown files in this repository, covering 22 ID families and reporting zero unresolved literal references at the time of the audit. This verifies document-level spelling/namespace coverage only; per-world instance resolution, runtime content loading and save compatibility still require production validation. No migration or save schema change is authorized.
 
 ### 8.3 Missing or retired content
 
