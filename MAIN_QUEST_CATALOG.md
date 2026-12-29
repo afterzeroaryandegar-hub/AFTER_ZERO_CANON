@@ -465,7 +465,36 @@ Each scenario version must author a manifest before quest implementation. Every 
 
 A manifest may not mark an actor as present merely because a quest needs them. If no credible replacement exists, mark the quest unavailable. The runtime must preserve the difference between not encountered, delayed, unavailable, refused, failed and completed. Authored named cast references use the Character Bible's `CHR_NPC_###` IDs; generated survivors use their persistent runtime entity IDs. Display names are localization data and must never be quest keys. Location references use stable `district.def.*`, `building.def.*`/`building.inst.*`, `landmark.def.*`/`landmark.inst.*` and `route.def.*`/`route.inst.*` IDs; district, landmark and route labels are never persistent quest keys. `CHR_PLAYER_001` is a player template ID, not the runtime player entity ID.
 
-### 4.5 Ending-family and continuity-overlay contribution map
+### 4.5 Default start-state availability for SCN-01/02/03 — Proposed
+
+The three current opening scenarios share the same initial quest-state policy. Their differences are starting location, weather, accessible resources and causal world facts—not a different mandatory campaign chain.
+
+| Quest ID | Initial manifest state | Activation / replacement rule |
+|---|---|---|
+| MQ-01 | `eligible` | The opening survival problem is active from scenario start. |
+| MQ-02 | `replaced` | Its opening-survival function is merged into MQ-01; never create a duplicate parallel instance. |
+| MQ-03 | `delayed` | Eligible only after a credible trace or exploration condition exists. |
+| MQ-04 | `delayed` | Eligible only after a credible human contact can be approached. |
+| MQ-05 | `delayed` | Eligible only when a traceable message/record/relay attempt exists. |
+| MQ-06 | `delayed` | Eligible only when a real route/service need exists. |
+| MQ-07 | `delayed` | Eligible only when a real care need and capable provider/care path coexist. |
+| MQ-08 | `delayed` | Eligible only when a repairable asset and feasible repair path exist. |
+| MQ-09 | `delayed` | Eligible only when a food-continuity problem and credible supply/production option exist. |
+| MQ-10 | `delayed` | Optional/alternate card; eligible only when its unique causal premise exists and does not duplicate another selected card. |
+| MQ-11 | `delayed` | Eligible only when evidence/witness records can be compared or preserved. |
+| MQ-12 | `delayed` | Eligible only when a genuine collective decision exceeds one person's capacity. |
+| MQ-13 | `delayed` | Optional/alternate card; eligible only when its unique causal premise exists and does not duplicate another selected card. |
+| MQ-14 | `delayed` | Eligible only after two durable facts from two distinct domains exist and a real local decision is pending. |
+| MQ-15 | `delayed` | Eligible only on player-character death, voluntary handover or another authored role-transition event. |
+| MQ-16 | `player_choice_only` | Always available as an explicit continuation/non-resolution choice; never writes campaign completion by itself. |
+
+**Manifest invariants**
+- These are initial states, not guaranteed future availability. A scenario-specific causal fact may change a state only through its manifest record and provenance.
+- `replaced` requires a replacement quest ID and equivalence rationale; for MQ-02 the replacement is MQ-01.
+- Optional/alternate MQ-10/MQ-13 do not need to appear in every playthrough. If their premise never occurs, they remain delayed/unavailable without penalty.
+- MQ-14 is never unlocked by quest count. MQ-15 is never unlocked by chapter order. MQ-16 never blocks free play.
+- No named character or faction is force-spawned to satisfy an initial quest state.
+### 4.6 Ending-family and continuity-overlay contribution map
 
 | Outcome family / overlay | Potential contributing facts (not fixed thresholds) |
 |---|---|
