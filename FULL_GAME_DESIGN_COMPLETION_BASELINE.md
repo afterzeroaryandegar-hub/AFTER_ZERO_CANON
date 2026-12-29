@@ -352,7 +352,7 @@ The following is a scope-control recommendation for the first complete commercia
 | Side stories | 8 selected candidates from the existing 16 side-quest concepts; the remaining eight stay optional/alternate content |
 | Dynamic events | 8 selected event families with strict concurrency/cooldown limits |
 | Farming | A small garden/allotment loop with a short crop list; livestock is optional and limited |
-| Endings | Six proposed ending families in the narrative outline; use a compact subset for the default release if production requires, with outcomes derived from world state rather than a morality score |
+| Endings | Four primary outcome families (END-A to END-D); END-E is a succession/legacy overlay and END-F is an open-continuation state, not a fifth/sixth mandatory campaign ending |
 
 ### 12.1 Default-scenario content shortlist
 
