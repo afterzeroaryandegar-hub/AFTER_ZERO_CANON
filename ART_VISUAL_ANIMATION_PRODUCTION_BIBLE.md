@@ -175,25 +175,16 @@ Procedural generation must not produce arbitrary incoherent building entrances, 
 
 ### 7.2 District visual identity
 
-The six approved district families are:
-- Residential;
-- Commercial;
-- Industrial;
-- Medical;
-- Military/Security;
-- Outskirts.
+The approved land-use families remain Residential, Commercial, Industrial, Medical, Military/Security and Outskirts. For the recommended compact fictional town baseline, those uses are distributed across five readable areas rather than six large districts.
 
-Each district should have a visual profile:
-- building massing and height range;
-- street width and block rhythm;
-- dominant materials and construction age;
-- signage and street furniture;
-- vegetation and open-space pattern;
-- lighting and night identity;
-- damage/abandonment pattern;
-- human occupation or adaptation traces.
+**Recommended area profiles:**
+- **Old Centre:** older stone, brick and plaster; narrow mixed-use streets; small civic square; modest apartments and shops.
+- **North Homes:** ordinary post-war houses, small apartment blocks, gardens, school/community building and local park.
+- **Market Ward:** practical mixed-use commercial blocks, storefronts, grocery, repair services and modest concrete/brick buildings.
+- **Riverside Works:** brick/metal warehouses, rail siding, service yards, utility structures and the old river crossing.
+- **South Edge:** low-density homes, sheds, allotments, small fields and roadside services.
 
-The exact visual profiles depend on the final city and remain proposed.
+The town should look as though it developed gradually under one coherent local building culture. Architectural variation is allowed through age, migration and trade, but no area should look like a themed copy of a different continent. Use a restrained shared palette of brick, concrete, plaster, timber, metal, glass and asphalt; differentiate areas mainly through building form, density, street rhythm, use and maintenance state—not excessive decorative detail.
 
 ### 7.3 Building production tiers
 
