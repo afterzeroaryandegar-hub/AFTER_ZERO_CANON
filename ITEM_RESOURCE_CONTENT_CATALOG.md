@@ -687,7 +687,7 @@ The following is the first coherent authoring baseline for the selected full-gam
 | `item.tool.fastening` | 1 tool / 0.60 kg | 1 | reusable condition 0–100 |
 | `item.gear.weather.layer` | 1 garment / 0.70 kg | 1 | condition 0–100; exposure profile explicit |
 | `item.gear.protective.head` | 1 item / 1.20 kg | 1 | condition 0–100; protection profile explicit |
-| `item.gear.carry.pack` | 1 pack / 1.00 kg | 1 | condition 0–100; modifies capacity only through Inventory owner |
+| `item.gear.carry.pack` | 1 pack / 1.00 kg | 1 | condition 0–100; Proposed +10 kg carry capacity while condition >0; Inventory owner applies bonus |
 | `item.utility.battery` | 1 battery / 0.25 kg | 10 | charge state only if a supported device consumes it |
 | `item.utility.light.source` | 1 light / 0.40 kg | 1 | default hand-crank model; reusable condition 0–100; battery use only for explicitly defined variants |
 | `item.utility.key` | 1 key / 0.02 kg | 1 | persistent access identity; non-stackable |
