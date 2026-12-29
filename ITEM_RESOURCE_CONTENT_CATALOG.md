@@ -450,7 +450,7 @@ Use the existing Hunger 0–100 model only; do not add calories, protein, vitami
 - One fresh-ingredient unit is 0.25 kg nominal. Four eggs (0.24 kg within the existing 0.01 kg tolerance), 0.25 L milk, or 0.25 kg edible crop/meat count as one unit for recipe conversion.
 - One staple unit is 0.50 kg nominal, including 0.50 kg dry beans. Staple and dry-bean units are recipe inputs, not direct-use food items in the default baseline.
 - Raw meat, raw milk, eggs requiring preparation, and dry beans are not directly consumable. A valid cooking/preparation transaction may make a non-spoiled, valid raw batch safe; it cannot make a spoiled or chemically contaminated batch safe.
-- The existing simple-meal recipe consumes one fresh-ingredient unit, one staple unit and 0.25 L fuel to produce one prepared meal (+35 Hunger). Ingredient substitutions must preserve the same unit conversions; no free output or duplicated nourishment.
+- The existing simple-meal recipe consumes one fresh-ingredient unit, one staple unit and 0.25 L fuel to produce one prepared meal (+40 Hunger, Proposed). Ingredient substitutions must preserve the same unit conversions; no free output or duplicated nourishment.
 - Bulk produce and animal products may be split only at the 0.25 kg/L conversion quantum; eggs remain whole-count. Remaining fractions stay in the source stack.
 - Freshness and safety are separate. An item may be fresh but unsafe, or safe but spoiled. Only the owning Economy/Storage batch record may authorize consumption/preparation.
 - No food profile restores Health directly, cures illness or changes infection. No food effect grants Thirst unless a future beverage item explicitly declares it; safe water remains the approved +40 Thirst / 1 L profile.
