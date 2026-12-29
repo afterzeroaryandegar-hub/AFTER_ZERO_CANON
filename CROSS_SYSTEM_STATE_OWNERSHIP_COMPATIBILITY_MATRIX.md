@@ -1,0 +1,346 @@
+# AFTER ZERO — Cross-System State Ownership & Compatibility Matrix
+
+- Document version: 0.1
+- Status: **WORKING DRAFT — PROPOSED; NOT CANON**
+- Authority: GDD.md, DECISIONS.md, MVP.md, TECHNICAL_ARCHITECTURE.md.
+- Supporting reference: SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md and the specialist system documents.
+- Purpose: coordinate mutable-state ownership, stable identity, transactions, persistence dependencies and compatibility.
+- MVP boundary: this matrix does not add fields to the approved MVP save envelope, change restore order, authorize migrations, or expand MVP 0.1.
+
+> This is an integration and review artifact. It does not replace detailed system designs or authorize implementation of full-game systems.
+
+## 1. Purpose
+
+AFTER ZERO contains systems that read and influence shared world facts. Without explicit ownership, multiple systems may persist the same quantity, run competing clocks, apply an effect twice, or restore dependent state in an unsafe order.
+
+This matrix answers:
+1. Which system is the sole writer for a mutable fact?
+2. Which systems may read it or request a change?
+3. What stable identity must survive save/load?
+4. What transaction or event boundary prevents duplication?
+5. What must be validated before dependent state is restored?
+
+## 2. Authority and scope
+
+### 2.1 Authority order
+
+1. Approved product decisions in DECISIONS.md.
+2. Product requirements and MVP scope in GDD.md and MVP.md.
+3. Approved MVP/P0 technical architecture in TECHNICAL_ARCHITECTURE.md.
+4. Proposed full-game persistence and specialist system contracts.
+5. This matrix, which summarizes dependencies and flags conflicts but cannot override higher authority.
+
+### 2.2 Status semantics
+
+- **Approved MVP:** only the specific fields and behavior explicitly included in MVP.md and TECHNICAL_ARCHITECTURE.md.
+- **Proposed full-game:** candidate state and integration contracts from specialist documents.
+- **Derived:** recomputed from authoritative state; not persisted unless a durable fact would otherwise be lost.
+- **Presentation:** UI/audio/visual state; never authoritative gameplay state.
+
+### 2.3 Explicit exclusions
+
+This matrix does not:
+- create a universal event bus or ECS;
+- require asynchronous saves, cloud services, databases or networking;
+- approve a save schema version or migration;
+- select final item/building/skill ID syntax where source documents conflict;
+- define exact balance values, content rosters, geography, or release commitments;
+- authorize any system excluded from MVP 0.1.
+
+## 3. Global invariants
+
+1. Every mutable fact has exactly one authoritative writer.
+2. Every persistent entity or record has stable identity independent of node paths, display names, localization, or memory addresses.
+3. Static definitions are referenced by ID and version; runtime instances store only mutable state.
+4. A transaction commits once or does not commit. Partial effects must be recoverable or explicitly represented as in-transit/failed state.
+5. Replaying an event cannot duplicate a pickup, consumption, damage event, delivery, reward, harvest, treatment, or job completion.
+6. Time-dependent systems use one authoritative world/session clock; no subsystem creates a competing clock.
+7. Derived state is recalculated from its owner after restore.
+8. Presentation state never writes gameplay state.
+9. Unknown required IDs or incompatible versions fail closed; they are not silently replaced.
+10. Restore validates the complete snapshot before mutating the live session.
+11. MVP persistence remains bounded to the payload and order already approved in TECHNICAL_ARCHITECTURE.md.
+12. A Proposed field in this matrix is not an implementation requirement.
+
+## 4. System ownership matrix
+
+| Domain | Sole authoritative owner | Persistent state candidates | Read-only consumers / requesters | Key identity and invariants |
+|---|---|---|---|---|
+| Session and world time | Session/Time | world time, session time, approved time-scale state | Survival, weather, AI, jobs, narrative, UI | one clock identity; no duplicate subsystem timers |
+| World identity | World Identity | world ID, seed, generator/content versions | World, district, placement, persistence | world ID stable; seed and generator compatibility explicit |
+| District and macro world | World/District | authored district state and approved aggregate deltas | Regional simulation, navigation, economy, narrative | district IDs stable; aggregates are not local stock |
+| Building and interiors | Building/World | building instance IDs, door/interactable deltas, supported destruction state | Navigation, AI, audio, loot, narrative, UI | definition/version separate from instance; room/door IDs scoped |
+| Navigation and routes | Navigation/World | durable route discoveries/changes where required | Player, zombie, survivor, vehicle, logistics | derived navmesh rebuilt/validated; persistent blockers have stable IDs |
+| Player identity and transform | Player/Character | identity/customization, transform, player-owned state | Camera, UI, interaction, narrative | player ID stable; appearance is not skill |
+| Health and survival | Survival/Health | health, hunger, thirst, implemented conditions and treatment records | UI, AI reaction, animation, audio, narrative | health/needs single writer; effects use stable event IDs |
+| Inventory | Inventory | carried stacks, quantity, mutable item state, custody | Survival, Combat, Crafting, UI, Trade | item definition ID/version plus stack identity; no duplicated stock |
+| Item definitions | Content Catalog | immutable definition metadata in content build; no runtime stock | Inventory, loot, crafting, UI, economy | static definitions referenced by ID/version; catalog digest |
+| Economy and storage | Economy/Storage | site stock, reservations, transfers, spoilage, transaction ledger | Crafting, agriculture, trade, community, vehicle logistics | physical stock counted once; custody has one current location |
+| Combat and damage | Combat resolves hits; Health owns durable health/injury | durable damage outcomes and target state | Player, Zombie, Health, Animation, Audio | hit event unique; animation cannot independently apply damage |
+| Zombie AI | Zombie/AI | active encounter state and bounded memory where needed | Navigation, World, Audio stimuli, Combat, UI | stable actor ID; no persistent audio voice state |
+| Audio and stimulus | Audio presentation / stimulus producer | usually no playback voices; durable gameplay stimulus only if required | Zombie perception, accessibility UI | audible mix is not AI input; stimulus ID emitted once |
+| Environment and weather | Environment | weather state and implemented local environmental deltas | Survival, AI, Agriculture, Audio, Art | one weather/time source; exposure is owned by Survival |
+| Character skills and knowledge | Character/Progression | skill state, learned knowledge, traits, training progress | Community, Crafting, Combat, Medical, UI | personal skill separate from collective knowledge and temporary condition |
+| Survivor relationships/memory | Character/Social | relationships, individual memory, absence/death state | Narrative, Community, UI | individual record has one owner; rumor/knowledge provenance distinct |
+| Community and factions | Community/Faction | membership, leadership, policy, assignments, shared obligations | Economy, Character, Narrative, Regional simulation | do not duplicate individual needs or personal inventory |
+| Crafting and work orders | Crafting/Production | recipe/version reference, work order, progress, reservations | Inventory/Economy, Character, Time, UI | inputs reserved/consumed atomically; output committed once |
+| Construction | Construction/Building | site/module identity, placement, work state, structural deltas | Inventory/Economy, Navigation, Building, UI | no duplicate module after restore; materials not copied into second stock |
+| Agriculture and husbandry | Agriculture | crop/animal process state, work assignment, growth basis | Environment, Time, Character, Economy, UI | harvest output enters Economy once; no duplicate food inventory |
+| Vehicles and logistics | Vehicle/Logistics | vehicle condition/fuel, journey, cargo custody, in-transit state | World, Navigation, Audio, Economy, Zombie AI | cargo exists in one custody state; local and abstract travel cannot both complete |
+| Narrative and quests | Narrative | quest/event state, discovered facts, character knowledge links, rumor provenance | UI, Character, World, Faction | discovered knowledge is not global truth; rewards use idempotent transactions |
+| User preferences | Preferences | language, input, audio, accessibility, display options | UI/Input/Audio | separate from gameplay save and world progression |
+
+Owner labels are proposed integration assignments unless already explicit in approved MVP architecture or a controlling system contract.
+
+## 5. Cross-system transaction contracts
+
+### 5.1 Item pickup
+
+**Owner:** Inventory/Economy transaction boundary.
+
+1. World container validates access and available stock.
+2. Inventory validates item ID/version, stack compatibility, capacity, and destination.
+3. A stable pickup transaction ID is reserved.
+4. Source quantity is debited and player custody credited atomically.
+5. Container depletion and transaction result are committed.
+6. UI updates only after confirmation.
+
+Invariant: after success, the item exists in player custody exactly once; after failure, source stock remains available or a recorded recovery state explains it.
+
+### 5.2 Consumption
+
+**Owner:** Inventory transaction plus Survival effect resolution.
+
+1. Validate the item definition and use profile.
+2. Validate player state and use eligibility.
+3. Reserve quantity and unique use event ID.
+4. Apply the survival effect once.
+5. Commit quantity decrement and resulting survival state as one logical operation.
+6. Emit a result for UI/audio feedback.
+
+Invariant: neither effect nor item consumption can occur twice if the event is replayed or a save is retried. MVP food/water effects remain +35 Hunger and +40 Thirst where the approved basic items apply.
+
+### 5.3 Damage and injury
+
+**Owner:** Combat resolves the hit; Health/Survival owns durable health and injury state.
+
+- One validated hit event produces one damage application.
+- Animation, VFX and audio consume the resolved hit result; they do not apply damage.
+- A physical bite wound and Zombie Infection are distinct state changes with separately validated eligibility.
+- Death/critical state is committed once and triggers the relevant world/character lifecycle event.
+
+### 5.4 Crafting, repair, harvest and construction
+
+**Owner:** Crafting/Production owns work orders; Economy owns stock; Construction owns placed modules; Agriculture owns crop/animal process state.
+
+- Validate inputs, tools, site, labor, time and output destination before starting.
+- Reserve inputs under a stable work-order ID.
+- Consume or release reservations at the declared commit point.
+- Commit output to one inventory/storage destination once.
+- If interrupted, restore the exact work-order state; never duplicate output after reload.
+
+### 5.5 Trade, transport and cargo
+
+**Owner:** Economy owns stock transactions; Logistics owns journey/custody transition.
+
+- Trade quotes do not mutate stock.
+- Accepted exchange creates a transaction with explicit source/destination custody.
+- Cargo in transit is not also counted at origin or destination.
+- Local vehicle travel and abstract regional travel are mutually exclusive representations for the same operation.
+- Failed delivery is recorded as returned, still in transit, or lost; never silently duplicated.
+
+### 5.6 Quest and event rewards
+
+**Owner:** Narrative owns objective completion; Inventory/Economy owns reward stock.
+
+- Quest completion emits a unique reward transaction request.
+- Reward is granted once only after inventory/economy validation.
+- Repeated quest event delivery cannot duplicate the reward.
+- Knowledge rewards update the relevant character/community knowledge owner, not a physical item stack unless the reward is an actual document/object.
+
+## 6. Persistence contract by phase
+
+### 6.1 MVP 0.1 — controlling boundary
+
+The MVP save payload remains exactly bounded by TECHNICAL_ARCHITECTURE.md:
+- Player transform and relevant runtime state;
+- Health, Hunger and Thirst;
+- Inventory stacks;
+- session/game time;
+- changed MVP interactables (doors, containers, Safehouse state);
+- active MVP zombie state required to restore the encounter.
+
+The approved envelope remains:
+- format_version;
+- game_build;
+- world_id;
+- world_content_version;
+- save_sequence;
+- created_at;
+- payload_json;
+- payload_sha256.
+
+The approved restore order remains:
+1. validate the complete snapshot before mutation;
+2. instantiate the authored neighborhood;
+3. restore world/interactable state by stable ID;
+4. restore Player state and inventory;
+5. restore active Zombie state;
+6. restore session time and enable gameplay;
+7. refresh UI from authoritative state.
+
+This matrix does not add fields, alter ordering, or authorize new MVP domains.
+
+### 6.2 Full-game candidate domains
+
+Future candidate state domains:
+- world/district/building/chunk state;
+- player progression, knowledge, traits and customization;
+- survivor skills, relationships, memory and lifecycle;
+- faction/community leadership and assignments;
+- economy stock, reservations, provenance and transfers;
+- work orders, construction modules, crop/animal processes;
+- vehicle condition, fuel, cargo and journey state;
+- weather, regional simulation, quests, rumors and dynamic events.
+
+Each domain must publish a versioned capture/validate/restore contract before implementation.
+
+## 7. Restore dependency graph
+
+A future full-game restore should be dependency-driven rather than a blind serialization order.
+
+Proposed high-level sequence:
+1. validate envelope, world identity, build/content compatibility and checksums;
+2. load immutable content definitions and verify required IDs/versions;
+3. create world identity, authored anchors and district/building skeletons;
+4. restore static-world deltas and access/navigation state;
+5. restore authoritative time/environment baseline;
+6. restore character/player identities and durable conditions;
+7. restore inventory/economy stock and custody ledger;
+8. restore community, work orders, agriculture and vehicle logistics;
+9. restore active local actors and bounded AI state;
+10. restore narrative/knowledge/event state and validate references;
+11. rebuild derived navigation, UI projections and audio/visual presentation;
+12. enable simulation only after all required domains pass validation.
+
+This is a proposed full-game ordering. It must be refined with actual implementation dependencies and must not replace the approved MVP restore order.
+
+## 8. Content identity and version compatibility
+
+### 8.1 Required version dimensions
+
+Keep separate:
+- save envelope/schema version;
+- game build version;
+- world content version;
+- item catalog revision and item definition version;
+- building/interior definition version;
+- recipe/work-order definition version;
+- world generator version, if/when generation is implemented;
+- domain-specific record schema versions.
+
+One version number must not be overloaded to represent all content and persistence compatibility.
+
+### 8.2 Conflicts requiring resolution before implementation
+
+- ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md and ITEM_RESOURCE_CONTENT_CATALOG.md propose different ID formats. Choose one before authoring code or persistent references.
+- Building catalog IDs and the Building/Interior system specification must use one stable identity policy for definitions, instances, rooms, doors and POIs.
+- Character progression and community simulation must distinguish personal skills from collective knowledge and role assignments.
+- Narrative facts, character knowledge, beliefs and rumors must remain separate.
+- Vehicle cargo, economy stock and regional transit must share one custody state model.
+- Agriculture harvests, food processing and storage must share one item/stock transaction boundary.
+- Weather/time and survival exposure must not create parallel clocks or duplicate modifiers.
+
+These are design integration issues, not Product Owner decisions unless they alter approved product rules. A delegated technical/content owner may propose a resolution; product-level changes remain with the Product Owner.
+
+### 8.3 Missing or retired content
+
+- Unknown required IDs fail closed with a useful diagnostic.
+- Optional retired content may be skipped only if the owning domain explicitly defines a safe fallback.
+- Never substitute a different item, building, skill or quest because its display name looks similar.
+- Preserve historical identity for every supported save version.
+- Any migration must be explicit, deterministic, recoverable, and separately approved/tested under the persistence design.
+
+## 9. Single-writer registry template
+
+Every new system must submit a row with:
+- domain/system and stable owner name;
+- exact persistent field/record names;
+- one sole writer;
+- ID namespace and scope;
+- content ID/version references;
+- allowed state transitions;
+- transaction IDs and commit boundaries;
+- authoritative clock basis;
+- capture and validation methods;
+- restore dependencies;
+- compatibility behavior;
+- derived state to rebuild;
+- unit, integration, failure and regression evidence.
+
+No system is production-ready for persistence until this contract is complete.
+
+## 10. QA and consistency checks
+
+### 10.1 Static document checks
+
+- every persistent field appears under one authoritative owner;
+- no field is independently writable by multiple systems;
+- every stable reference resolves to a defined ID namespace;
+- content version and save schema version are not conflated;
+- MVP fields match the approved architecture exactly;
+- no Proposed system is marked Approved by repetition or cross-reference.
+
+### 10.2 Transaction and runtime checks
+
+- pickup/use/transfer/reward replay cannot duplicate stock or effects;
+- interrupted transactions recover to a valid state;
+- stock is counted in exactly one custody location;
+- crop harvest and production output commit once;
+- vehicle delivery cannot duplicate cargo;
+- UI/animation/audio cannot mutate authoritative gameplay state;
+- restore rejects missing required definitions before mutating live state;
+- save/load does not advance time or replay completed events;
+- unknown versions fail safely;
+- corrupt newest generation falls back according to the approved save protocol.
+
+### 10.3 Performance checks
+
+- snapshot capture and validation are profiled on the actual target machine;
+- no per-frame serialization or full-catalog validation occurs in gameplay hot paths;
+- derived navigation and presentation are rebuilt only when needed;
+- save size and restore time are measured with representative late-game state before setting budgets.
+
+No numeric full-game save-time, payload-size, actor-count or performance target is approved here.
+
+## 11. MVP 0.1 protection
+
+The following remain excluded unless already explicitly listed in MVP.md:
+- full character skill/progression state;
+- factions, communities, survivor relationship memory and succession;
+- full economy, trade and market stock;
+- crafting/construction work orders;
+- agriculture and animal husbandry;
+- vehicle, cargo and regional journey state;
+- weather/season simulation beyond any already approved MVP presentation;
+- city streaming, chunks, distant simulation and procedural generation;
+- full infection/treatment state machine;
+- full quest, rumor and dynamic event state.
+
+The existence of a persistence contract for these domains does not authorize their implementation in MVP.
+
+## 12. Open work and handoff
+
+Before implementation of any full-game domain:
+1. resolve the item ID convention;
+2. align building definition/instance/room/door ID scopes;
+3. review every specialist system's persistent fields against the owner matrix;
+4. define exact transaction IDs and idempotency scope;
+5. define one clock basis for each scheduled process;
+6. build a cross-reference validator for content IDs and schema versions;
+7. define migration support only for an actual shipped compatibility need;
+8. add failure-injection tests for each transaction and restore dependency;
+9. benchmark representative save/restore data on the target hardware;
+10. update the register with evidence, not inferred completion.
+
+**Final status:** Proposed integration matrix. It identifies ownership and compatibility requirements but does not change the approved MVP save architecture, authorize migrations, or approve full-game system implementation.
