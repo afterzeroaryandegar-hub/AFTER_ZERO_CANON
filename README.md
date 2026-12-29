@@ -56,6 +56,7 @@
 
 ### جهان و شبیه‌سازی
 - [World & District Bible](WORLD_DISTRICT_BIBLE.md)
+- [Building, Interior Access & Partial Destruction](BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md)
 - [World Simulation & Regional Activity](WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md)
 - [World Environment, Weather & Seasonal System](WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md)
 
