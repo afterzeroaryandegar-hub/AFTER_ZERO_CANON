@@ -6,7 +6,7 @@
 - Scope: Full-game authored main-story mission framework only.
 - Authority: `GDD.md`, `DECISIONS.md`, `MVP.md`, `MAIN_NARRATIVE_OUTLINE.md`, `NARRATIVE_CONTENT_BIBLE.md`, `WORLD_TIMELINE_TRUTH_LEDGER.md`, `WORLD_DISTRICT_BIBLE.md`, `CHARACTER_BIBLE.md`, and `FACTION_DOSSIERS.md`.
 
-> **Canon and scope warning:** Every quest, title, event, character assignment, community appearance, location use, trigger, and outcome in this catalog is a production proposal. Nothing here establishes a new historical fact, named city, country, collapse cause, infection origin, named character, named leader, or mandatory player destiny. The six faction dossiers and character roles remain proposed design references. Unknowns in the Truth Ledger remain unknown. This catalog is not an MVP 0.1 deliverable and does not authorize adding campaign content or systems to the MVP.
+> **Canon and scope warning:** Every quest, title, event, character assignment, community appearance, location use, trigger, and outcome in this catalog is a production proposal. Nothing here establishes a new historical fact, named city, country, collapse cause, infection origin, named character, named leader, or mandatory player destiny. The six faction dossiers remain optional proposed social-role templates; GDD 1.1 targets only 3–4 major groups in the compact fictional city. Character roles remain proposed design references. Unknowns in the Truth Ledger remain unknown. This catalog is not an MVP 0.1 deliverable and does not authorize adding campaign content or systems to the MVP.
 
 ---
 
