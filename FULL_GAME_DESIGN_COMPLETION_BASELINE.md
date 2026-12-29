@@ -255,7 +255,7 @@ Do not simulate soil chemistry, dozens of crop varieties, genetics, complex vete
 
 ### 6.8 Vehicles
 
-Vehicles are useful but not mandatory. Start with a compact role-based set: small car, utility pickup/van, and one heavier service vehicle. Driving should be accessible and weighty rather than a full simulator. Fuel, condition, noise, cargo and access matter; detailed engine part simulation, extensive tuning, racing, and vehicle combat do not.
+Vehicles are useful but not mandatory. Start with a compact role-based set: compact passenger car, light utility van and one rare heavy service vehicle. All use one shared fuel class measured in liters; fuel grades are not simulated. Driving should be accessible and weighty rather than a full simulator. Fuel, condition, noise, cargo and access matter; detailed engine part simulation, extensive tuning, racing, and vehicle combat do not.
 
 ### 6.9 Skills and progression
 
