@@ -220,6 +220,32 @@ A future full-game snapshot may contain domain sections with:
 - validation status.
 
 The manifest must not replace whole-payload integrity verification unless a separately approved format design proves the need.
+**Proposed full-game domain snapshot manifest:** the following table defines what each owner contributes to a full-game snapshot. It is a design contract only; it does not alter the approved MVP payload.
+
+| Domain owner | Durable records included | Explicitly excluded / derived |
+|---|---|---|
+| SimulationClock | absolute world tick/time, `world_year_index`, `world_day_of_year`, season projection, `days_since_collapse`, approved time-scale state | UI clock formatting; duplicate subsystem timers |
+| Environment | current/forecast weather state needed for continuity, local temperature/exposure inputs, persistent environmental changes | derived lighting, sky rendering, particle/weather visuals |
+| Inventory | player-carried stacks, item definition/version, quantity, condition, custody reference, freshness batch reference, reservations | static item definitions, item weight calculation, duplicated batch quality |
+| Economy/Storage | site stock, storage capacity state, batch freshness/safety, contamination profile, reservations, transfers, trade/obligation ledger and transaction IDs | duplicated carried inventory; speculative incoming stock not yet delivered |
+| Survival/Health | Hunger, Thirst, Fatigue, Health, exposure, injuries, bite wounds, infection case/state, capability penalties | treatment job scheduling and medical queue ownership |
+| Medical | treatment case IDs, job/progress/deadline, provider/station assignment, capacity/queue state, consumed-item transaction reference | duplicate Health/infection state or duplicate treatment effects |
+| Character | player/NPC runtime identity, durable needs/health references, skill values/bands, personal knowledge/provenance, relationship links, absence/death state and authored-character ID reference | localized display names, duplicate faction policy or institutional knowledge |
+| Community/Faction | membership, leadership legitimacy, policies, work assignments, community obligations, shared decisions and succession authority | individual inventory/needs/health; display-only faction reputation |
+| Narrative/Quest | scenario identity, quest/objective state, actor/location references, durable world-fact evidence, deadlines and ending-relevant facts | character belief/knowledge duplicated outside its owner; hidden global ending score |
+| Building/World | building/interior instance IDs, durable door/window/interactable states, authored structural deltas and ownership/access state | static meshes/scenes, derived room graph and non-persistent decoration |
+| Construction | construction site/module IDs, placement, work progress, structural change and reserved material transaction IDs | duplicate building definition or second copy of consumed materials |
+| Navigation/World | route definition/instance IDs, access state per travel mode, persistent blockers, discovery state, cause ID and version | derived navmesh/path caches |
+| Zombie/AI | active zombie runtime IDs, durable damage/capability state, current bounded behavior state and last-known stimulus memory where persistence is required | per-frame steering, animation pose, transient perception cache, quota-based population spawning |
+| Combat | only committed attack/action outcomes or unresolved transaction identity when required for deterministic recovery | animation phase, aim interpolation, hitbox frame cache and other transient combat presentation |
+| Vehicle/Logistics | vehicle instance ID, condition/subsystem state, fuel quantity, cargo custody, passenger seats, journey/abstract travel state and route references | duplicate cargo stock, rendered vehicle transforms when reconstructible from durable placement |
+| Agriculture | crop plot IDs, planted crop/seed batch, growth basis, care/work assignment, animal-group state and next production due time | duplicate harvest inventory; per-frame plant animation |
+| Crafting/Production | recipe definition/version reference, work order, progress, reserved inputs, required tools/facility and output transaction ID | duplicate item definitions or a second copy of reserved/consumed stock |
+| Audio/Presentation | durable source stimulus ID only when it changes world knowledge or a persistent event | playback cursor, active voice, mixer state, transient sound emitter |
+| UI/Accessibility | user preferences in a separate profile/settings record: input mapping, language, subtitles, text scale and accessibility options | world gameplay state and narrative facts |
+
+Every saved record must declare its owner and stable identity. Cross-domain references are validated before restore; derived state is rebuilt only after authoritative records are accepted. Optional domain sections are not silently discarded: their compatibility and safe-default behavior must be explicit and tested before release.
+
 
 ## 7. Generation write and recovery protocol
 
