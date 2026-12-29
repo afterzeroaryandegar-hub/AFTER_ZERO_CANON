@@ -754,18 +754,23 @@ If an implementation detail is necessary to satisfy an already approved MVP acce
 
 ## 24. Open Design and Validation Items
 
-These are delegated design/validation tasks unless they would change an approved product decision:
+The combat content direction is now bounded:
+- The default full-game roster contains seven weapon roles: improvised club, crowbar, hatchet, kitchen knife, compact handgun, pump shotgun and semi-automatic carbine.
+- Firearms are part of the first full-game content envelope, but melee control and readability should be proven before firearm breadth is implemented.
+- Ammunition is limited to three compatibility families; no caliber catalog, attachments or player firearm/ammunition crafting.
+- Existing GDD injury, infection and zombie identity rules remain authoritative.
 
+Remaining validation work:
 1. Prototype and compare a minimal melee control set.
-2. Determine whether firearms belong in the first post-MVP combat milestone and define a small differentiated starter catalog.
-3. Validate camera-aware targeting and optional lock-on with keyboard/mouse and controller.
-4. Define a small, non-overlapping injury taxonomy and treatment outcomes.
-5. Establish damage and attack timing through controlled playtests.
-6. Determine appropriate sound propagation fidelity and performance budgets.
-7. Validate zombie hit reactions, falls, recovery, and limited dismemberment feasibility.
-8. Verify that combat remains readable and performant on the reference hardware.
-9. Coordinate weapon condition and repair rules with the crafting/equipment design.
-10. Coordinate skill effects with the progression design without making low-skill controls frustrating.
+2. Validate camera-aware targeting and optional lock-on with keyboard/mouse and controller.
+3. Confirm the existing injury taxonomy and treatment outcomes have one authoritative owner.
+4. Establish damage and attack timing through controlled playtests.
+5. Determine appropriate sound propagation fidelity and performance budgets.
+6. Validate zombie hit reactions, falls, recovery and limited dismemberment feasibility.
+7. Verify that combat remains readable and performant on the reference hardware.
+8. Coordinate weapon condition/repair and skill effects with their owning specifications.
+
+These are prototype and integration gates. Escalate only if combat becomes mandatory, zombie identity or infection rules change, or MVP scope is expanded.
 
 Any recommendation that changes the classic zombie identity, makes combat mandatory, changes the camera, alters bite-only infection, or expands MVP must be escalated for explicit Product Owner approval.
 
