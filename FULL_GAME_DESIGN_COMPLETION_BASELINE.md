@@ -54,7 +54,7 @@ The playable town should be **compact and continuous**, sized around meaningful 
 4. **Riverside Works** — river crossing, rail siding, warehouses, utility buildings and light industry.
 5. **South Edge** — lower-density homes, allotments, fields, roadside services and access toward the outskirts.
 
-A small medical campus/clinic is a landmark within or adjacent to the Old Centre; it does not need its own giant district. A single main road, secondary streets, alleys, footpaths and a small number of meaningful bottlenecks are sufficient. Provide more than one practical route between major areas. The bridge is important but must not be the only way to complete the game.
+A local clinic is a landmark within or adjacent to the Old Centre; it does not need a campus or its own district. A single main road, secondary streets, alleys, footpaths and a small number of meaningful bottlenecks are sufficient. Provide more than one practical route between major areas. The bridge is important but must not be the only way to complete the game.
 
 **Scale constraint:** no sprawling multi-city map, distant province simulation, airport, extensive subway network, or dozens of bridges in the initial full-game plan. Exact map dimensions and building counts are production tuning values and must be chosen against measured performance and traversal time.
 
@@ -63,7 +63,7 @@ A small medical campus/clinic is a landmark within or adjacent to the Old Centre
 Keep a small, memorable landmark roster:
 - The old river bridge.
 - The town square and civic hall.
-- The local hospital/medical campus.
+- The local clinic.
 - The Riverside rail depot and warehouse.
 - The North Homes school or community building.
 - A water/power utility site.
