@@ -197,6 +197,7 @@ These fields are proposals only. Do not add them to MVP schema without a separat
 - No duplicated static definitions.
 - No derived UI cache unless it is needed to reconstruct a durable fact.
 - No unbounded event history in the primary payload.
+- Inventory/resource transactions carry a stable transaction ID and one owning domain. Crafting, trade, quest transfers, crop harvest, animal production, treatment consumption, vehicle refuel and dismantling must commit atomically and apply exactly once across save/load/retry.
 
 ### 6.4 Snapshot manifest
 
