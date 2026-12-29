@@ -307,6 +307,7 @@ Additional targeted cross-document closure in the current pass:
 - World/time: the Truth Ledger now describes the town as small and compact rather than medium; the 360-day calendar, season offsets, scenario day-of-year and days-since-collapse are explicitly separate.
 - Scenario/narrative: three scenario start-state envelopes now define core player state, guaranteed support, relative stock/threat constraints and hard exclusions; the default quest catalog now has an explicit dependency graph, world-fact convergence rule for MQ-14 and scenario availability manifest schema.
 - Economy/UX: local scarcity bands have proposed coverage-day thresholds; English/Persian language fallback and locale-specific numeral rules are defined as Proposed defaults.
+- Combat/survival: combat now uses the approved Fatigue need plus transient action commitment/recovery; no separate persistent or regenerating Stamina pool is implied by weapon costs, overload penalties, skills or UI.
 
 Further delegated details closed in the same pass:
 - Water/crafting: the small rain collector is bounded to 20 L, installs one rigid 20 L container as a consumed structural component, and stores untreated water until a valid treatment transaction. Boiled water uses one canonical safe-water ID; the reusable cooking vessel is a tool, while the installed rigid container is a separate consumed structural material.
