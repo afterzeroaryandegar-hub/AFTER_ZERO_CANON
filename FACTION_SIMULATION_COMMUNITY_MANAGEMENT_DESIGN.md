@@ -79,7 +79,7 @@ A faction is a social and operational network; a community is a group of people 
 
 One character may be a member of a community and maintain ties to more than one faction, subject to explicit role and conflict-of-duty rules. Membership must not imply total obedience or erase personal relationships.
 
-**Identity crosswalk — Proposed:** `faction_id` uses the FAC_* IDs in FACTION_DOSSIERS.md; `character_id` uses CHR_NPC_001–005 or the world-scoped generated-survivor form in CHARACTER_BIBLE.md. A relationship/tie is not a second formal primary membership. `community_id`, `leadership_id`, `settlement_id`, `service_id`, `agreement_id`, `relationship_id` and `claim_id` are persistent owner-assigned record identities; they must not reuse a character or faction ID, display name or array index.
+**Identity crosswalk — Proposed:** `faction_id` uses the FAC_* IDs in FACTION_DOSSIERS.md; `character_id` uses CHR_NPC_001–005 or the world-scoped generated-survivor form in CHARACTER_BIBLE.md. A relationship/tie is not a second formal primary membership. `community_id`, `leadership_id`, `service_id`, `agreement_id` and institutional `claim_id` are Community/Faction-owned persistent records. Person-to-person `relationship_id` is owned by Character/Social; faction-to-faction relations use a separate faction-relation record. `settlement_id` references a stable district/building instance. Record IDs must not reuse a character/faction ID, display name or array index.
 
 ### 3.2 Identity and membership states
 
