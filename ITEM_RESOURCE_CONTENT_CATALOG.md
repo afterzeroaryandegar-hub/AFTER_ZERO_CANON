@@ -355,6 +355,7 @@ These are resource categories, not a claim that every category must be a distinc
 | `item.tool.cutting` | Cutting work | Do not infer weapon stats from tool function |
 | `item.tool.fastening` | Fastening/assembly work | Recipe compatibility is explicit |
 | `item.tool.lock.access` | Access tool if the design later supports it | Does not authorize lockpicking as a feature |
+| `item.gear.clothing.base.outfit` | Ordinary complete base outfit | One equipped physical item; cosmetic variants share one gameplay profile |
 | `item.gear.weather.layer` | Clothing/weather protection | Exposure effect requires a defined profile |
 | `item.gear.protective.head` | Head protection | Combat protection requires explicit profile |
 | `item.gear.carry.pack` | Carrying equipment | Must preserve weight-based inventory model |
@@ -741,6 +742,7 @@ The following is the first coherent authoring baseline for the selected full-gam
 | `item.tool.cooking.vessel` | 1 vessel / 1.20 kg | 1 | reusable condition 0–100; valid for food/water preparation |
 | `item.tool.cutting` | 1 tool / 0.90 kg | 1 | reusable condition 0–100 |
 | `item.tool.fastening` | 1 tool / 0.60 kg | 1 | reusable condition 0–100 |
+| `item.gear.clothing.base.outfit` | 1 complete base outfit / 1.50 kg | 1 | condition 100; ordinary shirt, trousers, footwear and basic underlayer as one equipped physical item; no armor/exposure bonus |
 | `item.gear.weather.layer` | 1 garment / 0.70 kg | 1 | condition 0–100; exposure profile explicit |
 | `item.gear.protective.head` | 1 item / 1.20 kg | 1 | condition 0–100; protection profile explicit |
 | `item.gear.carry.pack` | 1 pack / 1.00 kg | 1 | condition 0–100; Proposed +10 kg carry capacity while condition >0; Inventory owner applies bonus |
