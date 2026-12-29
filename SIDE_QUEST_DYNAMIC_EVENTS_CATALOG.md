@@ -799,7 +799,7 @@ The selected eight event families use one shared event envelope. The event catal
 These payloads close the selected event families at the content-contract level. Exact authored scenario instances, dialogue, locations, actor availability and localization strings are separate data-authoring work and must be validated against each scenario manifest.
 
 **Shared event lifecycle invariants**
-- Authored named cast references use the stable CHR_NPC_### IDs in Character Bible; generated survivors use persistent runtime entity IDs. Display names are never persistent quest/event keys. Location references use stable district/building/landmark definition or instance IDs, not localized labels.
+- Authored named cast references use the stable `CHR_NPC_###` IDs in Character Bible; generated survivors use persistent runtime entity IDs. Display names are never persistent quest/event keys. Location references use stable `district.def.*`, `building.def.*`/`building.inst.*`, `landmark.def.*`/`landmark.inst.*` and `route.def.*`/`route.inst.*` IDs, not localized labels.
 - Each event instance has one immutable causal source ID and one idempotency/effect key. Re-evaluation may update eligibility or presentation but cannot create a second instance for the same unresolved cause.
 - A notification is not the event itself. Player awareness, notification state and objective world state are separate records.
 - Events with no credible player action may resolve off-screen, but the player is informed only through a plausible knowledge path.
