@@ -77,6 +77,15 @@ The default opening begins in an ordinary home in North Homes, several months af
 
 The opening should not require a cinematic exposition dump, a faction assignment, a forced combat tutorial, or a definitive explanation of the outbreak. The recommended default opening is early autumn, day 12 of a four-season, 360-day fictional calendar, at approximately 17°C under partly cloudy skies and light wind. This is a director-set scenario recommendation; alternate starts may vary conditions without changing the approved temperature rules. No real-world date or country is assigned.
 
+**Recommended initial player state — Proposed tuning baseline:**
+- Health: 100/100; no active physical injury and no Zombie Infection.
+- Hunger: 80/100; Thirst: 80/100; Fatigue: 85/100; Exposure: 0/100.
+- Carry: ordinary clothing, a modest weight-based bag, one basic food item, one safe-water item and a simple light source.
+- No guaranteed firearm, special infection medicine or purpose-built combat weapon. A household object may serve as an improvised defensive option if present in the authored home.
+- Home containers contain a small, scenario-seeded selection of ordinary supplies; no guaranteed high-tier loot.
+
+These starting values create a short but non-emergency preparation window. They are proposed and must be tuned through an opening-session playtest.
+
 ## 3. History, infection and truth management
 
 ### 3.1 Collapse history
