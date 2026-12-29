@@ -807,34 +807,27 @@ If an item is not needed for an MVP acceptance criterion, defer it. A candidate 
 
 ## 18. Required follow-up data deliverables
 
-This specification establishes schema and candidate vocabulary. Separate versioned data sheets should be produced for:
-1. MVP-only item roster and exact approved effect references;
-2. full food/drink roster and safety/quality profiles;
-3. medical and treatment catalog;
-4. weapon and ammunition catalog;
-5. material/component catalog;
-6. tool/equipment/gear catalog;
-7. recipe input/output catalog;
-8. loot table and district eligibility matrix;
-9. agriculture/animal product catalog;
-10. localization key inventory and asset mapping.
+The shared item schema, stable ID vocabulary and Proposed physical metadata baseline are now recorded in this document. Domain specifications already define the selected recipe, crop/animal, weapon/ammunition and vehicle crosswalks. The remaining data sheets are narrower production artifacts, not missing foundational system design:
 
-Each sheet must state revision, owner, approval status, source authority and validation results. Do not combine all balance numbers into this system specification.
+1. **MVP-only roster:** derive the exact subset from `MVP.md` and its acceptance scenarios; do not copy the full-game catalog into MVP.
+2. **Per-instance world placement:** author deterministic container contents, batch ages, freshness/safety state and custody for each scenario and authored location.
+3. **Loot tables:** provide finite, seed-validated district/location pools with explicit quantities, weights, provenance and progression-critical availability.
+4. **Localization/assets:** assign per-string keys and map approved item definitions to icons, models, audio and UI descriptions.
+5. **Released catalog package:** when a build is ready, freeze a versioned data export with owner, revision, approval status, source authority and validation evidence.
 
-## 19. Open content work
+The eight non-instantiable placeholder/category references must remain non-spawnable. No implementation may instantiate them as physical objects while a concrete item ID exists.
 
-- Confirm which candidate IDs should become approved content.
-- Assign exact weights, stack limits and condition rules only where needed.
-- Author a small MVP-only item roster against actual acceptance scenarios.
-- Validate food and water effects against Survival rules.
-- Author weapon/ammunition compatibility against Combat.
-- Define material substitutes and recipe chains against Crafting/Economy.
-- Build deterministic loot tables and test critical resource fairness.
-- Decide which items require provenance or per-instance identity.
-- Establish asset and localization keys.
-- Review save compatibility before any released catalog revision.
+## 19. Remaining catalog production and validation work
 
-These are content/production tasks. Product Owner escalation is required only where a choice changes approved game identity, inventory model, survival/infection rules, combat direction or MVP scope.
+- Keep all proposed full-game IDs and metadata Proposed until the relevant approval process promotes them.
+- Verify the Proposed mass, stack, freshness, condition and food-use profiles in repeatable inventory/economy prototypes; do not re-author these values as if they were still absent.
+- Derive and validate the minimal MVP item subset independently against `MVP.md`.
+- Author deterministic per-location loot tables and test critical-resource fairness across valid seeds.
+- Assign final localization keys and asset references when the content/asset pipeline is ready.
+- Review save compatibility before any released catalog revision; never rename or reuse a persistent ID.
+- Record any changed quantity, substitution, condition or quality rule with its affected recipes, quests, storage, trade, persistence and tests.
+
+These are bounded production tasks. Product Owner escalation is required only where a choice changes approved game identity, inventory model, survival/infection rules, combat direction or MVP scope. The catalog design contract itself is not blocked on final meshes, translations, loot placement or prototype tuning.
 
 ## 20. Change governance
 
