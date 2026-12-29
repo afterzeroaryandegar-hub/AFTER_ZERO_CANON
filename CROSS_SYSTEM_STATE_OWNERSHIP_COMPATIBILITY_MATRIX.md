@@ -244,7 +244,7 @@ One version number must not be overloaded to represent all content and persisten
 ### 8.2 Conflicts requiring resolution before implementation
 
 - ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md and ITEM_RESOURCE_CONTENT_CATALOG.md currently align on lowercase ASCII dotted item IDs. Validate every candidate ID against that grammar and reject duplicates before authoring code or persistent references.
-- Building catalog IDs and the Building/Interior system specification must use one stable identity policy for definitions, instances, rooms, doors and POIs.
+- BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md now proposes a shared lowercase dotted namespace for building/landmark/POI definitions and deterministic world-scoped instance IDs; BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md supplies the definition/instance/room/portal identity fields. Reconcile exact local-key/version rules before persistent implementation.
 - Character progression and community simulation must distinguish personal skills from collective knowledge and role assignments.
 - Narrative facts, character knowledge, beliefs and rumors must remain separate.
 - Vehicle cargo, economy stock and regional transit must share one custody state model.
