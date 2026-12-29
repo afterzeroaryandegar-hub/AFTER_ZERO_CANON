@@ -157,6 +157,19 @@ Keep the player's visible skill set to six broad competencies:
 
 Keep negotiation, leadership, teaching and logistics primarily as contextual character/NPC competencies and relationship outcomes—not a player-facing Charisma or leadership stat. Dialogue choices, evidence, commitments and prior behavior determine trust and cooperation.
 
+**Stable skill IDs — Proposed:**
+
+| Player-facing competency | Stable ID |
+|---|---|
+| Fieldcraft | `skill.fieldcraft` |
+| Medical Care | `skill.medical_care` |
+| Melee | `skill.melee` |
+| Firearms | `skill.firearms` |
+| Repair & Fabrication | `skill.repair_fabrication` |
+| Food Production | `skill.food_production` |
+
+These IDs are content identities, not unlock names or player-facing strings. Display names and translations may change without changing saved skill identity. No additional player-facing skill is implied by the internal sub-competencies above.
+
 Do not add a character level, XP bar, class selection, attribute point allocation or large skill tree. The five proficiency bands in section 5.1 are sufficient for player communication; sub-competencies may remain internal to survivor simulation.
 
 ## 5. Skill representation
