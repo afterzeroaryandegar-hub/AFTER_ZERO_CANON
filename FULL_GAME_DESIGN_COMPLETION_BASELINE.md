@@ -426,7 +426,7 @@ The remaining event families are available as optional content patterns, not sim
 | Initial languages | English and Persian are the recommended first localization targets; Persian requires full RTL layout, correct font shaping, punctuation and mixed-script QA. Other languages can follow without code changes. |
 | Accessibility | Remappable controls, text/UI scaling, subtitle controls, independent audio levels, non-color-only critical cues, reduced camera motion and adjustable visual/audio intensity. |
 | Visual identity | Stylized Realistic 3D, grounded human proportions and materials, restrained environmental palette, readable silhouettes and cinematic lighting. No pixel-art or low-poly visual direction. |
-| Audio identity | Original adaptive cinematic score with restrained ambient passages and strong environmental sound; silence is an intentional layer. No unlicensed music or sound assets. |
+| Audio identity | Original restrained cinematic-ambient score with a small set of adaptive states and silence as an intentional layer; dialogue is text-first with limited contextual barks/nonverbal vocals, not full-campaign voice acting. Use Godot's built-in audio system unless a measured need justifies more. No unlicensed music or sound assets. |
 
 These defaults close production-direction gaps without claiming that the time tier, difficulty balance, translations, visual assets or audio mix have been playtested or approved as final Canon.
 
