@@ -471,19 +471,22 @@ Validates navigation, visibility, interactions, save/restore, fairness, localiza
 
 ## 16. Open content decisions and unknowns
 
-- Detailed blockout coordinates and final architectural asset references; the recommended five-area compact layout is defined in `WORLD_DISTRICT_BIBLE.md`.
-- Exact street/block boundaries and final placement of buildings within those areas.
-- Final roster and counts of signature/important/common buildings.
-- Which landmarks are essential to navigation and story.
-- Exact building and interior modular kits.
-- Which building types support multiple floors.
-- Which interiors deserve unique authored layouts.
-- Which locations are tied to main/side quests and faction histories.
-- Resource distribution by valid world seed.
-- Target density and performance budget by neighborhood.
-- Final list of authored destruction set-pieces.
+The content baseline is selected:
+- Five broad areas and 6–8 useful landmarks, as defined in `WORLD_DISTRICT_BIBLE.md`.
+- Ten building archetypes: small home, low-rise apartment, corner shop, grocery, pharmacy, local clinic, workshop/garage, small warehouse, limited security station, and farm residence/barn.
+- Landmark priority: old river bridge; town square/civic hall; local medical campus; North Homes school/community building; Riverside depot/warehouse/workshop; water/power utility site; South Edge allotment/farm.
+- Unique authored interiors are reserved for locations with a strong narrative, resource, service or route function. Repeated useful buildings use modular layouts; low-value structures may be exterior-only.
 
-These are not all immediate Product Owner questions. The team should develop representative prototypes and present only consequential alternatives that affect approved product identity or scope.
+Remaining level-production gates:
+- Produce concise one-page briefs for each of the 6–8 landmarks, not a separate bespoke brief for every building.
+- Block out the five areas and validate route choices, travel time and sightlines.
+- Decide which archetypes need one floor or multiple floors based on gameplay function, not visual scale.
+- Assign Tier A/B/C access and interior allocation to actual placed instances.
+- Define per-seed resource placement and progression-critical fairness.
+- Validate density, navigation, camera, occlusion and performance on the target machine.
+- Author only the destruction set-pieces that create a meaningful route, shelter or threat decision.
+
+Exact coordinates, block boundaries, final counts, interior layouts, loot quantities and performance budgets remain level-production parameters. Escalate only if a proposed change expands the compact-town identity or alters approved player experience.
 
 ## 17. Change governance
 
