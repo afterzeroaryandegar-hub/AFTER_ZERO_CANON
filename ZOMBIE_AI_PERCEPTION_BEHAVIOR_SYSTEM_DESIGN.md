@@ -139,7 +139,7 @@ Candidate inputs:
 - Transparent, translucent, opaque, or perforated surfaces.
 - Zombie damage or impairment that plausibly affects perception, if such effects are later validated.
 
-No numeric field-of-view angle, detection radius, or visibility multiplier is canonized by this document. These are tuning parameters for prototype and playtest.
+No numeric field-of-view angle or visibility multiplier is canonized by this document. GDD.md section 19.3.1 already records Proposed starting ranges for day/night visual detection distance, hearing distance by stimulus class, last-stimulus memory, and initial search radius. Treat those ranges as proposal anchors for prototyping—not approved final values—and validate them together rather than replacing them with undocumented assumptions.
 
 ### 5.2 Direct sight and occlusion
 
@@ -193,7 +193,7 @@ Approved sound relationships:
 - Vehicle alarms can attract many zombies from farther away.
 - Once an alarm stops, zombies investigate the last audible source location for a bounded period.
 
-Exact loudness, radius, falloff, hearing threshold, and search duration remain tuning work, not approved numeric values.
+Exact loudness, falloff, and hearing thresholds remain tuning work. The proposed starting distance bands in GDD.md section 19.3.1 must be retained as the current proposal reference for ordinary movement, loud sounds, and open-air gunshots; building/obstacle attenuation and final values require prototype validation. The proposed memory duration and search radius in that same section are likewise starting points, not final values.
 
 ### 5.6 Sound propagation and obstruction
 
