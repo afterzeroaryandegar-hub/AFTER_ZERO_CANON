@@ -664,7 +664,6 @@ The following is the first coherent authoring baseline for the selected full-gam
 | `item.food.prepared.meal` | 1 meal / 0.50 kg | 10 | freshness batch; 1 day ambient, 3 days cool |
 | `item.water.safe.drink` | 1 L / 1.00 kg | 10 L | sealed safe water; no spoilage clock while sealed |
 | `item.water.untreated` | 1 L / 1.00 kg | 10 L | safety state unresolved/unsafe; contamination profile required |
-| `item.water.treated` | 1 L / 1.00 kg | 10 L | safe only after a valid treatment transaction; sealed storage |
 | `item.medical.dressing` | 1 dressing / 0.05 kg | 20 | dry; no condition unless contaminated |
 | `item.medical.general` | 1 dose / 0.10 kg | 10 | batch expiry/handling; never cures infection |
 | `item.medical.special.infection` | 1 dose / 0.05 kg | 1 | unique consumable; expiry disabled unless authored evidence requires it |
@@ -723,7 +722,7 @@ The following is the first coherent authoring baseline for the selected full-gam
 - Liquids use liters for recipe quantities; inventory weight uses the listed mass conversion. Do not count both liters and kilograms as two separate carried quantities.
 - Stack limits are per homogeneous batch. Different freshness, contamination or condition states split stacks.
 - The generic agriculture/animal fallback IDs are category references, not recipe inputs where a crop- or product-specific ID exists.
-- Recipe references are normalized as follows: simple meal uses `item.food.fresh.ingredient` + `item.food.staple.basic` and produces `item.food.prepared.meal`; boiling uses `item.water.untreated` and produces `item.water.treated`; rain collector construction uses `item.material.fabric.sheet`. Reusable cooking vessel is a required tool profile, not a consumed input.
+- Recipe references are normalized as follows: simple meal uses `item.food.fresh.ingredient` + `item.food.staple.basic` and produces `item.food.prepared.meal`; boiling uses `item.water.untreated` and produces the single canonical safe-drinking-water ID `item.water.safe.drink`; rain collector construction uses `item.material.fabric.sheet`. Do not create a second `item.water.treated` output ID. Reusable cooking vessel is a required tool profile, not a consumed input.
 
 ## 17. MVP 0.1 boundary
 
