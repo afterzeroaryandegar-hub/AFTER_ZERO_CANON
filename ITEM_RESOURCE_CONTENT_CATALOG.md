@@ -383,7 +383,25 @@ These are first-release candidate definitions derived from the compact combat ro
 | `item.animal.feed.generic` | Feed resource | Does not approve animal roster |
 | `item.animal.product.raw` | Generic animal-derived resource | Safety and processing are explicit |
 
-Species, exact food types, crop yields, feed requirements and animal outputs remain subject to the Agriculture specification and future content approval.
+The compact proposed crop set and optional livestock candidates are selected in the Agriculture specification. The generic rows above remain category/fallback references; use the crop-specific candidate entries below when a recipe, seed or harvest must distinguish a crop. Exact yields, planting windows, feed quantities and production rates remain prototype tuning data.
+
+**Crop-specific candidate entries — Proposed**
+
+| Candidate ID | Intended role | Guardrail |
+|---|---|---|
+| `item.agriculture.seed.potato` | Potato planting input | Valid only for an eligible potato plot/recipe |
+| `item.agriculture.seed.cabbage` | Cabbage planting input | Valid only for an eligible cabbage plot/recipe |
+| `item.agriculture.seed.carrot` | Carrot planting input | Valid only for an eligible carrot plot/recipe |
+| `item.agriculture.seed.dry_bean` | Dry-bean planting input | Valid only for an eligible bean plot/recipe |
+| `item.food.crop.potato` | Harvested potato | Food profile owned by the survival/food system |
+| `item.food.crop.cabbage` | Harvested cabbage | Food profile owned by the survival/food system |
+| `item.food.crop.carrot` | Harvested carrot | Food profile owned by the survival/food system |
+| `item.food.crop.dry_bean` | Harvested dry bean | Requires the approved preparation/cooking state where applicable |
+| `item.food.animal.egg` | Eggs from optional poultry | Only exists where a valid animal group produces it |
+| `item.food.animal.milk` | Milk from optional goats | Requires safe handling/storage and valid production |
+| `item.food.animal.meat` | Meat from optional livestock | Requires valid slaughter/processing and food-safety handling |
+
+
 
 ## 7. Consumable effect profiles
 
