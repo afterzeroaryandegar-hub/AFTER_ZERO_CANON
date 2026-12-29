@@ -442,7 +442,7 @@ Do not create scarcity by simply reducing all loot or supplies during bad weathe
 ### 13.2 Agriculture
 Seasonal agriculture may depend on season, temperature, water, soil/site, labor, inputs, and storage. The agriculture system owns crop eligibility, growth, output, and loss.
 
-This document does not define crop species, planting dates, yields, frost tolerance, irrigation requirements, or harvest calendars. Those require a dedicated agriculture/content design and an approved world climate.
+This document does not own crop species, planting dates, yields, frost tolerance, irrigation requirements, or harvest calendars. `AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md` defines the proposed crop roster and seasonal windows against the Proposed temperate four-season baseline in this document. All crop/environment interactions remain Proposed and must be validated together; no crop rule becomes Canon by cross-reference.
 
 ### 13.3 Storage and spoilage
 Environmental effects on stored goods require explicit resource-specific rules. Do not assume every item spoils, freezes, rusts, or degrades due to weather.
@@ -547,7 +547,7 @@ Normally reconstruct rather than persist:
 - Exposure damage is not duplicated.
 - Seasonal production or loss is not replayed.
 - Regional summaries and active local state cannot both advance the same region.
-- Unknown starting climate/season is not silently filled with an invented canon value.
+- The Proposed starting climate/season may be used as the default scenario baseline, but it must not be represented as approved Canon until explicitly recorded in the authoritative decision source.
 - Schema changes follow the approved persistence/versioning process.
 
 This document does not authorize a save-schema expansion for MVP 0.1.
