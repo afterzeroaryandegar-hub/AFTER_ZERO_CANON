@@ -525,3 +525,43 @@ MVP نسخه 0.1 یک Vertical Slice محدود و تألیفی است. طبق M
 ## پیوست B — اصل بنیادین طراحی شهر
 
 **شهر باید مانند مکانی واقعی و قابل‌یادگیری رفتار کند: هر منطقه دلیل وجودی، هویت، منابع، خطر و ارتباط مشخصی با پیرامون خود دارد. بازیکن باید بتواند از روی نشانه‌های جهان تصمیم بگیرد کجا برود، چه خطری را بپذیرد و چه چیزی را برای بازگشت ارزشمند بداند.**
+
+
+---
+
+## 14. Compact fictional town recommendation — Greybridge
+
+- Status: **PROJECT DIRECTOR RECOMMENDATION — PROPOSED**
+- Consolidated direction: `FULL_GAME_DESIGN_COMPLETION_BASELINE.md`
+
+The recommended setting is **Greybridge**, a fictional regional town in an unnamed country. It is not modeled as a real city and is not intended to reach GTA-scale breadth.
+
+### 14.1 Geography
+
+Greybridge grew around one river crossing. The river divides the town into two readable sides; a low wooded ridge and modest open ground provide a natural edge. The old bridge, rail/industrial corridor and main road explain the town's growth. This single strong geographic feature is sufficient to support navigation, route decisions, resource identity and a few meaningful bottlenecks.
+
+### 14.2 Five broad areas
+
+1. **Old Centre:** civic square, older mixed-use streets, small shops and apartments.
+2. **North Homes:** ordinary residential streets, school/community building and the recommended opening neighborhood.
+3. **Market Ward:** local retail, services, workshops and denser mixed-use buildings.
+4. **Riverside Works:** river crossing, rail siding, warehouses, utility structures and light industry.
+5. **South Edge:** lower-density homes, allotments, fields and roadside services.
+
+A modest clinic/hospital site and a water/power utility landmark are placed within this compact structure; neither requires a separate mega-district.
+
+### 14.3 Architectural coherence
+
+The town's visual variety comes from successive periods of ordinary growth, renovation, migration and trade. Older stone/brick structures, practical post-war housing, later commercial blocks and limited contemporary civic buildings coexist. International influences appear in details, shopfronts and household objects rather than through artificial continent-themed zones.
+
+### 14.4 Route structure
+
+Use one primary road spine, secondary local streets, alleys, footpaths and a small number of service/rail routes. The main bridge is an important choice point but never the sole route required to complete the game. Keep navigation legible and avoid unnecessary transport networks.
+
+### 14.5 Production limits
+
+The town remains compact and continuous. Exact dimensions, building count and traversal time are selected only after blockout and target-machine profiling. Do not add a second city, extensive subway, airport, multiple river systems, dozens of bridges or a province-scale simulation to the initial game.
+
+### 14.6 Opening neighborhood
+
+North Homes is the recommended starting area. The player begins in an ordinary home with limited supplies, no prepared base and a short set of nearby routes and points of interest. The opening should communicate survival through the environment and immediate choices, not a long cinematic or mandatory faction introduction.
