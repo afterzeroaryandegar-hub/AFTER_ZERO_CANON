@@ -1,0 +1,683 @@
+# AFTER ZERO — Item, Resource & Content Catalog
+
+- Status: **WORKING DRAFT — PROPOSED; NOT CANON**
+- Authority: `GDD.md`, `DECISIONS.md`, `MVP.md`; relevant system authorities include Economy, Survival/Medical, Combat, Crafting/Construction, Agriculture and Building specifications.
+- Purpose: define a versioned, data-driven catalog framework and a first-pass candidate roster for physical items and resource definitions.
+- Scope: identity, taxonomy, ownership, stack/weight/condition metadata, item lifecycle, resource provenance, substitutions, content references, MVP subset, validation and governance.
+- MVP boundary: this catalog does **not** expand MVP 0.1. Only items required for its approved scavenging, basic inventory, consumption, basic interaction and save/load loop may be implemented.
+- All new IDs and catalog entries are proposals. The catalog does not approve new gameplay systems, exact prices, quantities, drop rates, weapon stats, crafting recipes, or new MVP content.
+
+## 1. Purpose and governing rules
+
+AFTER ZERO needs a single stable vocabulary for the physical objects that can be found, carried, consumed, equipped, stored, traded, crafted, repaired or otherwise changed by gameplay systems. A catalog prevents systems from inventing incompatible copies of the same item and gives saves, quests, loot tables, UI, localization and QA a shared identity.
+
+The catalog must support a grounded survival economy without turning inventory into a spreadsheet or creating unnecessary per-object simulation.
+
+### 1.1 Non-negotiable rules
+
+1. Every persistent item definition has a stable ID and explicit definition version.
+2. Item identity is separate from localized display name, icon, mesh, sound and other presentation assets.
+3. Inventory remains weight/capacity-based, not a physical grid or slot puzzle.
+4. Quantities and ownership are changed only through the authoritative inventory/economy transaction boundary.
+5. Food/water effects are owned by Survival; weapons and combat effects by Combat; recipes by Crafting; loot placement by Loot/World; storage by Inventory/Storage.
+6. A catalog entry does not imply that the item appears in MVP, is guaranteed in a location, or has been balanced.
+7. No system may create a substitute item silently when a referenced ID is missing.
+8. No random loot, restock or save restore may duplicate consumed or transferred resources.
+9. Exact numeric values remain unset unless already approved in the governing source.
+10. The catalog must remain usable offline and must not require paid APIs or online services.
+
+## 2. Authority, ownership and scope
+
+### 2.1 Authority order
+
+1. Approved product decisions in `DECISIONS.md`.
+2. Product-level scope and rules in `GDD.md` and `MVP.md`.
+3. Approved technical architecture for current implementation.
+4. Proposed specialist specifications, including this catalog.
+5. Candidate item records and balancing sheets.
+
+If a proposed item entry conflicts with an approved rule, the approved rule wins. This catalog cannot approve an item class that changes the product's survival, combat, infection or inventory identity.
+
+### 2.2 Authoritative owners
+
+| Data or behavior | Owner | Catalog responsibility |
+|---|---|---|
+| Definition identity and immutable content metadata | Content Catalog | Defines IDs, versions, categories and references |
+| Player carried quantity and custody | Inventory | Supplies item definitions; does not mutate inventory |
+| Weight and capacity | Inventory / Character | Supplies weight metadata where applicable |
+| Food/water use and need restoration | Survival | Supplies effect references; does not calculate needs |
+| Infection treatment | Medical / Infection | Identifies the treatment item role; owns eligibility and timing |
+| Weapon handling and damage | Combat | Supplies weapon definition references; combat owns behavior |
+| Recipe inputs/outputs | Crafting | Supplies IDs; crafting owns recipe validation and transactions |
+| Market stock and trade | Economy | References item IDs and quantity/condition records |
+| Loot generation and site depletion | Loot / World | References eligible IDs and deterministic tables |
+| Storage | Inventory / Storage | Owns stored quantities and capacity |
+| Production and harvest | Agriculture / Food Production | Produces catalogued outputs through transactions |
+| Presentation | UI / Art / Audio | Resolves icon, mesh, localized strings and sound references |
+| Persistence | Save System | Stores stable IDs, versions and authoritative state |
+
+### 2.3 Physical items versus non-item resources
+
+Not every valuable thing should become an inventory item. Information, access rights, reputation, labor availability, route intelligence, service capacity and faction relationships require their own domain records. They may be exchanged or committed, but should not be represented as arbitrary inventory tokens unless a concrete gameplay action requires a physical document or object.
+
+## 3. ID and version conventions
+
+### 3.1 Proposed ID format
+
+Use uppercase stable identifiers with a category prefix:
+
+- `FOOD_*`
+- `WATER_*`
+- `MED_*`
+- `MAT_*`
+- `TOOL_*`
+- `WEAPON_*`
+- `AMMO_*`
+- `GEAR_*`
+- `UTILITY_*`
+- `DOC_*`
+- `AGRI_*`
+- `ANIMAL_*`
+- `PART_*`
+
+IDs are semantic enough to be searchable but should not encode balance, rarity, district, language, or a temporary mesh name.
+
+### 3.2 Versioning
+
+Each definition includes:
+- `item_id`;
+- `definition_version`;
+- `catalog_revision`;
+- `status` (Proposed, Approved, Deprecated);
+- `introduced_in_content_revision`;
+- optional `replaced_by_item_id` only for explicit migration planning.
+
+A released definition version is immutable. Correcting a typo in localized text does not necessarily require a definition version change; changing behavior, weight, stack rules, effect, compatibility or save semantics does.
+
+### 3.3 ID lifecycle
+
+- Never recycle a retired ID.
+- Deprecation prevents new drops/recipes but does not erase saved instances.
+- A replacement must declare whether old instances remain usable, convert deterministically, or require a compatibility handler.
+- Missing IDs must be surfaced as content compatibility errors, not silently replaced with a random item.
+- Save compatibility must be tested against catalog revision and definition version.
+
+## 4. Item definition schema
+
+### 4.1 Proposed common fields
+
+```text
+ItemDefinition
+  item_id
+  definition_version
+  catalog_revision
+  status
+  category
+  subcategory
+  display_name_key
+  description_key
+  icon_asset_id
+  world_visual_asset_id
+  audio_profile_id
+  tags[]
+  base_weight
+  stack_policy
+  max_stack
+  condition_policy
+  condition_profile_id
+  use_profile_id
+  equipment_profile_id
+  recipe_tags[]
+  trade_tags[]
+  loot_tags[]
+  storage_tags[]
+  persistence_policy
+  source_provenance_policy
+  content_tier
+```
+
+Fields that do not apply should be omitted or explicitly marked not applicable; do not add meaningless defaults to every item.
+
+### 4.2 Optional domain profiles
+
+A definition may reference one or more profiles:
+- consumable effect;
+- hydration/food safety;
+- medical treatment;
+- weapon handling;
+- ammunition compatibility;
+- protective equipment;
+- tool capability;
+- repairability;
+- perishability;
+- contamination;
+- crafting/processing;
+- quest or narrative usage.
+
+The profile owns domain behavior. The common item record should not become a universal behavior script.
+
+### 4.3 Stack and condition policies
+
+Stack policies may be:
+- non-stackable;
+- count-stackable;
+- condition-homogeneous stack;
+- batch/provenance tracked.
+
+Condition policies may be:
+- none;
+- discrete condition bands;
+- per-instance condition;
+- batch condition.
+
+Only items whose condition materially changes gameplay should track it. Avoid condition decay on trivial objects.
+
+### 4.4 Weight and carrying
+
+- Physical carry weight is the primary inventory burden.
+- Weight must be authored consistently in a single project unit.
+- Do not add hidden volume, grid size, arbitrary slot cost or item-specific backpack rules unless separately approved.
+- Equipped items may still contribute to carried weight unless a later approved rule states otherwise.
+- UI may group items for readability without changing storage semantics.
+
+Exact weights are balancing data and remain unset in this document.
+
+## 5. Taxonomy
+
+### 5.1 Food and drink
+
+Food and drink items provide nourishment or hydration, may have safety/quality states, and can participate in preparation, storage, spoilage and trade.
+
+Candidate subcategories:
+- packaged meals;
+- preserved food;
+- fresh ingredients;
+- prepared meals;
+- snacks;
+- safe drinking water;
+- untreated water;
+- processed water;
+- beverages with no special effect.
+
+Food safety is not inferred from the display name alone. The authoritative item/resource state and the player's knowledge determine what the UI can disclose.
+
+### 5.2 Medical
+
+Candidate subcategories:
+- basic first-aid supplies;
+- dressings and wound care;
+- general medicine;
+- diagnostic/medical tools;
+- specialist treatment;
+- infection-specific special medicine.
+
+General medicine must never be treated as a cure for Zombie Infection. The infection-specific item remains separate and is governed by the approved infection rules. Item names, visuals and descriptions must not imply a cure beyond their actual system effect.
+
+### 5.3 Materials and components
+
+Candidate subcategories:
+- timber and processed wood;
+- ferrous and non-ferrous metal;
+- fasteners;
+- fabric and leather;
+- glass and ceramics;
+- plastics and polymers;
+- electrical components;
+- mechanical components;
+- fuel and lubricants;
+- construction materials;
+- salvage bundles.
+
+Raw material and processed component IDs must remain distinct when their processing state matters to recipes, repair or trade.
+
+### 5.4 Tools
+
+Candidate subcategories:
+- hand tools;
+- cutting tools;
+- fastening tools;
+- repair tools;
+- utility tools;
+- medical tools;
+- agricultural tools;
+- diagnostic tools.
+
+A tool can have a work capability profile and may also be usable as an improvised weapon only when the Combat catalog explicitly defines that role. Tool ownership does not imply weapon effectiveness.
+
+### 5.5 Weapons and ammunition
+
+Weapon definitions belong to the Combat system's content taxonomy. This catalog provides shared identity, weight, condition and inventory references.
+
+Candidate families include:
+- improvised melee;
+- household/tool-based melee;
+- purpose-built melee;
+- selected firearms;
+- compatible ammunition;
+- defensive equipment.
+
+The final weapon roster, damage, reach, attack timing, ammunition types, noise and handling values remain separate balance/content deliverables. Avoid many near-identical ammunition variants.
+
+### 5.6 Protective gear and clothing
+
+Candidate subcategories:
+- everyday clothing;
+- weather protection;
+- gloves and footwear;
+- head protection;
+- protective equipment;
+- carrying equipment.
+
+Clothing appearance and gameplay protection are separate references. Cosmetic clothing must not accidentally grant armor or exposure benefits.
+
+### 5.7 Utility and access objects
+
+Candidate subcategories:
+- batteries;
+- light sources;
+- communication devices where offline local use is defined;
+- keys and access cards;
+- fuses and repair components;
+- containers;
+- fuel containers;
+- quest-critical physical documents.
+
+Keys and access objects must reference a stable lock/access profile or target identity. They must not be represented by ambiguous free-text names.
+
+### 5.8 Documents and information objects
+
+Physical notes, maps, manuals and records may be inventory items if the player can carry, transfer or lose them. The information they unlock should be represented as a separate knowledge/quest fact so that dropping the paper does not necessarily erase learned knowledge unless the narrative explicitly requires that behavior.
+
+## 6. Candidate first-pass catalog
+
+The following IDs are proposed naming candidates, not a final item roster. They establish a controlled vocabulary for subsequent content authoring. No unapproved values, prices, drop rates or locations are implied.
+
+### 6.1 MVP candidate subset
+
+| Candidate ID | Role | MVP status |
+|---|---|---|
+| `FOOD_BASIC_RATION` | Basic food item; carries the approved basic-food restoration rule | Candidate for MVP only if used by its approved survival acceptance flow |
+| `WATER_SAFE_DRINK` | Safe drinking water; carries the approved safe-water restoration rule | Candidate for MVP only if used by its approved survival acceptance flow |
+| `MED_GENERAL` | General medicine; not an infection cure | Outside MVP unless required by approved acceptance |
+| `MED_SPECIAL_INFECTION` | Special medicine governed by approved infection treatment rules | Outside MVP; infection system is excluded from MVP |
+| `TOOL_BASIC_UTILITY` | Generic basic utility tool reference | Candidate only if a current MVP interaction requires it |
+| `WEAPON_MVP_BASIC` | One basic combat item/weapon definition | Only the minimum combat method needed by MVP; exact item choice remains a content decision |
+| `MAT_COMMON_SALVAGE` | Generic salvage resource | Candidate only if the approved MVP loop needs a material pickup |
+| `UTILITY_CONTAINER` | Searchable container interaction/content reference | Container identity is owned by loot/inventory; not necessarily a carried item |
+
+MVP implementation must use the smallest set of actual items needed to satisfy `MVP.md`. A candidate row does not itself authorize implementation.
+
+### 6.2 Survival and medical candidate entries
+
+| Candidate ID | Intended role | Guardrail |
+|---|---|---|
+| `FOOD_PACKAGED_MEAL` | Packaged food | Use approved basic-food restoration only where that exact item is designated as the basic food |
+| `FOOD_PRESERVED` | Preserved food | Spoilage and preparation only if meaningful and implemented |
+| `FOOD_FRESH_INGREDIENT` | Ingredient for later processing | Not directly consumable unless an explicit use profile exists |
+| `WATER_UNTREATED` | Water with unresolved or unsafe status | Never silently treated as safe |
+| `WATER_TREATED` | Processed water | Safety profile must be authoritative |
+| `MED_DRESSING` | Wound dressing | Injury system owns treatment effect |
+| `MED_GENERAL` | General medicine | Never cures Zombie Infection |
+| `MED_SPECIAL_INFECTION` | Special infection treatment | Only the approved special medicine rules may consume it |
+| `TOOL_MEDICAL_KIT` | Reusable or consumable medical tool kit, depending on approved profile | Avoid duplicate charges for tool and consumed supplies |
+
+### 6.3 Materials and repair candidate entries
+
+| Candidate ID | Intended role | Typical owner |
+|---|---|---|
+| `MAT_WOOD_RAW` | Raw wood | Economy / Crafting |
+| `MAT_WOOD_PROCESSED` | Processed wood | Crafting |
+| `MAT_METAL_SCRAP` | Mixed metal salvage | Economy |
+| `MAT_METAL_COMPONENT` | Processed metal component | Crafting |
+| `MAT_FASTENER` | Nails, screws or equivalent grouped fastener resource | Crafting |
+| `MAT_FABRIC` | Reusable fabric material | Economy / Crafting |
+| `MAT_LEATHER` | Leather material | Economy / Crafting |
+| `MAT_GLASS` | Glass material | Economy / Crafting |
+| `MAT_ELECTRICAL` | Electrical component | Crafting / Repair |
+| `MAT_MECHANICAL` | Mechanical component | Crafting / Repair |
+| `MAT_FUEL` | Fuel resource | Economy / Vehicle |
+| `MAT_LUBRICANT` | Maintenance lubricant | Vehicle / Repair |
+
+These are resource categories, not a claim that every category must be a distinct stack or appear in every district.
+
+### 6.4 Tools, gear and utility candidate entries
+
+| Candidate ID | Intended role | Guardrail |
+|---|---|---|
+| `TOOL_HAND_TOOL_SET` | General repair capability | Exact capability profile remains proposed |
+| `TOOL_CUTTING` | Cutting work | Do not infer weapon stats from tool function |
+| `TOOL_FASTENING` | Fastening/assembly work | Recipe compatibility is explicit |
+| `TOOL_LOCK_ACCESS` | Access tool if the design later supports it | Does not authorize lockpicking as a feature |
+| `GEAR_WEATHER_LAYER` | Clothing/weather protection | Exposure effect requires a defined profile |
+| `GEAR_PROTECTIVE_HEAD` | Head protection | Combat protection requires explicit profile |
+| `GEAR_CARRY_PACK` | Carrying equipment | Must preserve weight-based inventory model |
+| `UTILITY_BATTERY` | Power resource | Usage and charge model remain proposed |
+| `UTILITY_LIGHT_SOURCE` | Portable light | Battery drain only if meaningful and tested |
+| `UTILITY_KEY` | Physical access key | Must reference explicit lock/access identity |
+| `DOC_FIELD_NOTE` | Physical information item | Knowledge unlock is separate from item custody |
+
+### 6.5 Agriculture and animal-product candidates
+
+| Candidate ID | Intended role | Guardrail |
+|---|---|---|
+| `AGRI_SEED_GENERIC` | Generic seed resource for early catalog structure | Does not approve crop species |
+| `AGRI_COMPOST` | Soil amendment | Production and effects remain proposed |
+| `FOOD_HARVEST_PRODUCE` | Harvested produce category | Species and yields remain open |
+| `ANIMAL_FEED_GENERIC` | Feed resource | Does not approve animal roster |
+| `ANIMAL_PRODUCT_RAW` | Generic animal-derived resource | Safety and processing are explicit |
+
+Species, exact food types, crop yields, feed requirements and animal outputs remain subject to the Agriculture specification and future content approval.
+
+## 7. Consumable effect profiles
+
+A consumable definition references a profile owned by the relevant gameplay system. The item catalog does not directly mutate hunger, thirst, health, infection or fatigue.
+
+### 7.1 Food
+
+The Survival specification's approved basic-food restoration value must remain authoritative. The catalog must not create an alternative value or stack a second effect on top of it. Other food values require balancing and approval through the relevant process.
+
+### 7.2 Water
+
+Safe water must use the approved safe-water restoration value from the Survival specification. Untreated or contaminated water must not inherit that profile. The UI must communicate safety only when the character has legitimate knowledge.
+
+### 7.3 Medicine
+
+- General medicine may support approved general recovery rules.
+- General medicine must never treat Zombie Infection.
+- Special infection medicine must follow the approved Active/Critical timing and eligibility rules.
+- A failed treatment transaction must not consume the item.
+- A treatment must not consume the same item twice due to duplicate input, repeated interaction or save restoration.
+
+### 7.4 Single-use transaction
+
+Consumable use should follow:
+1. Validate item identity, quantity and custody.
+2. Validate actor state and use preconditions.
+3. Ask the owning system to calculate the effect.
+4. Commit consumption and effect atomically.
+5. Emit a result event for UI/audio/telemetry.
+6. Persist the authoritative result.
+
+If the effect cannot be committed, the item remains available.
+
+## 8. Condition, quality and perishability
+
+### 8.1 Use only when meaningful
+
+Condition is appropriate for items where degradation changes a decision: weapons, selected tools, vehicles' components, protective gear or perishable food. Do not add durability to every household object.
+
+### 8.2 Condition models
+
+Possible models:
+- no condition;
+- discrete bands (e.g. serviceable, worn, damaged, unusable);
+- per-instance condition;
+- batch-level quality/condition.
+
+The chosen model must be consistent within an item family and justified by gameplay value.
+
+### 8.3 Food quality and safety
+
+Quality, freshness and safety are different concepts. An item can be old but safe, fresh but contaminated, or safe but nutritionally poor. Only implement distinctions that create clear decisions and can be communicated fairly.
+
+### 8.4 Perishability
+
+Perishability requires:
+- a defined time basis;
+- storage modifiers;
+- valid offline time progression;
+- deterministic save/restore;
+- no surprise loss while the game is closed unless the approved offline-time model explicitly permits it.
+
+The full spoilage model is not approved by this catalog.
+
+## 9. Resource provenance and lifecycle
+
+A resource may move through:
+- authored world placement;
+- deterministic loot generation;
+- scavenging pickup;
+- player inventory;
+- storage;
+- transfer or trade;
+- consumption;
+- processing/crafting;
+- repair/construction commitment;
+- production/harvest;
+- loss or disposal where explicitly defined.
+
+### 9.1 Provenance policy
+
+Use provenance for high-value, progression-critical, perishable or batch-tracked resources. Common low-value items may use simple quantities. Provenance should explain origin and prevent duplication, not create excessive bookkeeping.
+
+### 9.2 No free restocking
+
+A depleted site must not refill merely because the player exits, re-enters, reloads or advances time. Renewable resources require capacity, time, environment and access constraints from their owning systems.
+
+### 9.3 Atomic transfer
+
+Pickup, drop, trade, storage, crafting input, output and consumption must be transactional. A failed transaction must not lose the source item or duplicate the destination item.
+
+## 10. Substitution and compatibility
+
+Substitution is allowed only when an owning recipe or system explicitly declares accepted alternatives.
+
+- A substitute must satisfy the intended functional role.
+- Weight, quantity, condition and quality must be considered by the owner.
+- The system must show the player what is being consumed.
+- A substitute must not bypass infection medicine, weapon/ammunition compatibility, water safety or quest-critical requirements.
+- Substitution lists are versioned and tested.
+
+Do not infer substitution from similar names or visual appearance.
+
+## 11. Loot and district integration
+
+Loot tables reference catalog IDs and remain owned by the Loot/World system. The item catalog does not assign a guaranteed location or drop rate.
+
+District tendencies from `WORLD_DISTRICT_BIBLE.md` and the Economy specification may guide candidate pools:
+- residential: household supplies, food, clothing, tools and personal goods;
+- commercial: packaged goods, consumer items, specialist retail stock and storage;
+- industrial: materials, components, tools and maintenance supplies;
+- medical: medical supplies and equipment;
+- military/security: specialized equipment only where justified by authored history;
+- outskirts: natural/production resources and transport-related opportunities.
+
+These are tendencies, not universal guarantees. Every progression-critical resource must have a fair and testable availability strategy across valid world seeds.
+
+## 12. Economy and trade integration
+
+- Item IDs are shared across player inventory, community storage, trade and production.
+- Price and value are market data, not immutable item identity.
+- An item may have different local trade value based on scarcity, demand, access and condition.
+- No currency or universal price scale is approved by this document.
+- Trade transfers custody and quantity atomically.
+- Community stocks must not be duplicated between local inventory and regional aggregate simulation.
+- Service, labor and information exchanges should use their own fulfillment contracts rather than fake item stacks.
+
+## 13. Crafting, repair and production integration
+
+Recipes reference stable input and output IDs, quantities, accepted substitutes and output profiles. The crafting system validates and commits all inputs/outputs.
+
+- Materials reserved for a work order cannot be sold, consumed elsewhere or reserved twice.
+- Output is not available before successful completion.
+- Failed or cancelled work orders follow the Crafting specification's refund/commit rules.
+- Dismantling returns only explicitly recoverable materials.
+- Repair consumes real materials and does not duplicate the target item.
+- Agriculture and animal production create catalogued outputs through the same inventory/storage transaction boundary.
+
+## 14. Persistence and content compatibility
+
+### 14.1 Persist instances, not duplicated definitions
+
+A save stores item identity/version and only mutable instance state:
+- item ID and definition version;
+- quantity;
+- condition/quality when applicable;
+- provenance/batch identity when required;
+- custody/container reference;
+- reserved state when a work order requires it.
+
+Static display names, icons, meshes and catalog descriptions are resolved from content definitions and are not copied into every save instance.
+
+### 14.2 Proposed ItemInstance record
+
+```text
+ItemInstance
+  item_instance_id
+  item_id
+  definition_version
+  quantity
+  condition_state
+  quality_state
+  provenance_reference
+  custody_reference
+  reservation_reference
+```
+
+A simple count-stack may not need a unique instance ID. The persistence schema must use the smallest representation that preserves identity, transaction integrity and compatibility.
+
+### 14.3 Restore validation
+
+1. Validate save envelope and catalog revision.
+2. Resolve item ID and definition version.
+3. Validate quantity, stack policy and applicable state fields.
+4. Resolve custody/container and reservation references.
+5. Restore authoritative inventory/storage records.
+6. Reconcile work orders, trade and treatment references.
+7. Report unresolved content safely without silently substituting another item.
+
+Repeated restore must not duplicate quantity, reapply consumable effects or complete a transaction twice.
+
+### 14.4 Migration
+
+No migration strategy is implemented by this document. Any ID rename, definition removal, stack-policy change or effect-profile change requires a migration proposal with:
+- old/new ID and version;
+- deterministic mapping;
+- quantity/condition preservation rule;
+- failure behavior;
+- test fixtures and rollback strategy.
+
+## 15. Localization and presentation
+
+Each item definition uses localization keys, not embedded player-facing strings. Presentation references may include:
+- display name;
+- short name;
+- description;
+- use prompt;
+- condition label;
+- category label;
+- accessibility description.
+
+Icons and meshes are not identity. An asset may be replaced without changing the item ID if gameplay meaning and save compatibility remain unchanged.
+
+Localized text must support variable length, RTL layouts and font fallback. Do not encode language into item IDs or asset identity.
+
+## 16. Catalog validation and QA
+
+### 16.1 Static validation
+
+Every catalog build should verify:
+- unique IDs;
+- valid definition versions;
+- valid localization keys;
+- valid icon/mesh/audio references;
+- valid profile references;
+- non-negative weights and quantities;
+- stack policy consistency;
+- condition policy/profile consistency;
+- recipe references resolve;
+- weapon/ammunition compatibility resolves;
+- loot tables reference eligible catalog entries;
+- deprecated IDs are not newly emitted;
+- MVP-tagged entries are allowed by `MVP.md`.
+
+### 16.2 Runtime transaction tests
+
+- pickup and drop round-trip preserves quantity;
+- repeated pickup request cannot duplicate an item;
+- interrupted consumption does not consume the item;
+- successful consumption applies one effect and removes one valid quantity;
+- storage transfer is atomic;
+- trade transfer is atomic;
+- crafting reservation prevents double spending;
+- cancelled work order follows its declared refund rule;
+- save/load preserves IDs, versions, quantity and condition;
+- missing ID fails safely;
+- deprecated ID follows its migration policy;
+- repeated restore does not duplicate inventory.
+
+### 16.3 Content fairness tests
+
+- progression-critical resources are reachable in valid seeds;
+- special infection medicine opportunity follows the Survival specification;
+- district tendencies do not become guaranteed loot promises;
+- no site restocks without an explicit regeneration rule;
+- no crafting chain creates net resources unintentionally;
+- no item effect bypasses an approved survival/infection rule.
+
+## 17. MVP 0.1 boundary
+
+MVP item implementation is restricted to what is required by `MVP.md`:
+- basic scavenging and inventory;
+- the minimal items needed for the approved food/water survival loop;
+- the minimal item(s) needed for an approved combat/defense interaction;
+- searchable container contents;
+- consumption and persistence required to complete and restore the vertical slice.
+
+The catalog does not add:
+- a full weapon roster;
+- a full medical/infection item economy;
+- special infection medicine implementation;
+- advanced condition/perishability;
+- crafting, construction or repair catalogs;
+- agriculture or animal products;
+- vehicle parts, fuel logistics or maintenance;
+- faction trade inventories or community production;
+- broad loot tables or procedural economy.
+
+If an item is not needed for an MVP acceptance criterion, defer it. A candidate catalog row is not implementation authorization.
+
+## 18. Required follow-up data deliverables
+
+This specification establishes schema and candidate vocabulary. Separate versioned data sheets should be produced for:
+1. MVP-only item roster and exact approved effect references;
+2. full food/drink roster and safety/quality profiles;
+3. medical and treatment catalog;
+4. weapon and ammunition catalog;
+5. material/component catalog;
+6. tool/equipment/gear catalog;
+7. recipe input/output catalog;
+8. loot table and district eligibility matrix;
+9. agriculture/animal product catalog;
+10. localization key inventory and asset mapping.
+
+Each sheet must state revision, owner, approval status, source authority and validation results. Do not combine all balance numbers into this system specification.
+
+## 19. Open content work
+
+- Confirm which candidate IDs should become approved content.
+- Assign exact weights, stack limits and condition rules only where needed.
+- Author a small MVP-only item roster against actual acceptance scenarios.
+- Validate food and water effects against Survival rules.
+- Author weapon/ammunition compatibility against Combat.
+- Define material substitutes and recipe chains against Crafting/Economy.
+- Build deterministic loot tables and test critical resource fairness.
+- Decide which items require provenance or per-instance identity.
+- Establish asset and localization keys.
+- Review save compatibility before any released catalog revision.
+
+These are content/production tasks. Product Owner escalation is required only where a choice changes approved game identity, inventory model, survival/infection rules, combat direction or MVP scope.
+
+## 20. Change governance
+
+- `GDD.md`, `DECISIONS.md` and `MVP.md` remain authoritative.
+- Domain systems own their effects and transactions; this catalog owns identity and shared metadata only.
+- All entries remain Proposed until approved through the project's governance process.
+- A catalog change must include affected recipes, loot tables, quests, saves, localization, art and tests.
+- No ID may be silently renamed or reused.
+- This document does not modify code, save schemas or existing implementation.
+- No catalog entry is considered implemented, balanced or validated merely because it appears here.
+
+---
+
+**End of document.**
