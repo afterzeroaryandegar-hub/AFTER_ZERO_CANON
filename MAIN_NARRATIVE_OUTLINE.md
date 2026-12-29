@@ -350,7 +350,7 @@ The narrative should allow the world to continue with consequences. A replacemen
 
 ## 9. Faction and community integration
 
-The six faction dossiers are proposed design families, not approved final organizations. Their use in this outline is optional and may be revised after Product Owner review.
+The six faction dossiers are optional proposed social-role templates, not six required or approved organizations. GDD 1.1 targets only 3–4 major groups in the compact fictional city; role templates may be merged, represented by a service/network or independent survivors, or omitted.
 
 | Faction reference | Potential narrative pressure | Possible contribution to the central story |
 |---|---|---|
@@ -362,7 +362,7 @@ The six faction dossiers are proposed design families, not approved final organi
 | FAC_FIELD_006 — Greenbelt | Long-term food production and immediate demand | Food resilience and resource planning |
 
 **Integration rules:**
-- The story must not require all six groups to exist in every starting scenario.
+- The story must not require all six role templates to exist; the compact city should use no more than 3–4 major groups in its initial roster.
 - Groups must have internal disagreement and practical limitations.
 - A group can be useful in one context and harmful or unreliable in another.
 - Cooperation, trade, neutrality, competition and conflict should remain possible.
