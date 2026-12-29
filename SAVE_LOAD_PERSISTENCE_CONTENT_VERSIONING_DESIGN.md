@@ -115,9 +115,9 @@ A system may expose read-only projections to other systems. Those consumers must
 Examples:
 - UI displays Hunger; Survival owns Hunger.
 - A farm creates a harvest transaction; Economy owns the resulting food stock.
-- A vehicle carries cargo; Inventory/Logistics owns item custody according to one declared location state.
+- A vehicle carries cargo; Inventory/Economy owns the physical item stack and source/destination stock, while Logistics owns the in-transit journey/custody transition. The cargo is counted in one location only.
 - A quest panel displays objective state; Narrative owns quest progression.
-- A zombie audio cue is not persisted as an active voice; Zombie/World state owns the gameplay encounter.
+- A zombie audio cue is not persisted as an active voice; the source gameplay system emits the stimulus, Zombie AI owns the encounter/clue state, and Audio owns playback only.
 
 ### 4.2 Ownership registry maintenance
 
