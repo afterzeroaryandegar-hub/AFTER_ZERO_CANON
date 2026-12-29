@@ -259,6 +259,8 @@ Damage formulas and weapon statistics remain tunable. The production baseline sh
 
 Keep weight/capacity inventory. Show carried weight, practical capacity, and a clear overloaded state; avoid grid placement and inventory Tetris. Items have one authoritative definition and instances carry quantity/condition/ownership as applicable.
 
+**Proposed carry-capacity baseline:** base capacity 15 kg; the standard 1 kg carry pack adds 10 kg, giving 25 kg normal capacity. All physical carried items count, including equipped weapons/tools, worn clothing and the pack itself; inventory contents do not gain free weight reduction from being equipped. Storage and vehicle cargo use their own capacities and custody rules. Above 25 kg, the player is Overloaded: movement is 15% slower, stamina costs for exertion are 25% higher, and sprint is unavailable. The player may continue carrying an existing overload up to 30 kg, but cannot collect an item that would exceed 30 kg; dropping/transferring items restores normal movement. If the pack reaches condition 0, its +10 kg bonus is lost but no item is deleted or silently dropped. These values are Proposed and require a representative scavenging/combat playtest; no grid, slot, hidden volume or arbitrary per-item penalty is introduced.
+
 Use a small, legible taxonomy:
 - Food and drink.
 - Medical supplies.
