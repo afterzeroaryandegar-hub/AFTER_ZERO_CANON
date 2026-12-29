@@ -604,6 +604,26 @@ MVP طبق `MVP.md` یک Vertical Slice کوچک از حلقه بقاست و ش�
 - June فقط مهارت پایه دارد؛ رابطه آموزشی با Elias به‌معنی انتقال خودکار Competent نیست.
 - بازیکن در سناریوی پیش‌فرض همچنان در هر شش مهارت با مقدار خنثی 25/Basic آغاز می‌کند؛ این ماتریس فقط برای NPCهای نام‌دار است.
 
+### 19.6 ماتریس حضور آغازین سه سناریو — Proposed
+
+برای جلوگیری از پرسش‌های تکراری درباره محل و دسترس‌پذیری شخصیت‌های محوری، سه سناریوی فعلی از یک roster پایه استفاده می‌کنند. این جدول تضمین ملاقات یا حضور در صحنه آغاز نیست؛ فقط وضعیت seed و نقطه اتکای اولیه هر شخصیت را مشخص می‌کند.
+
+| Character ID | SCN-01 First Quiet Morning | SCN-02 Cold Shelter | SCN-03 Above the Market | نقطه اتکای مکانی / شرط تماس |
+|---|---|---|---|---|
+| CHR_NPC_001 — Mara | Alive / in-town / unknown to player | Same | Same | Local medical campus; contact requires a credible medical need, referral or direct discovery |
+| CHR_NPC_002 — Elias | Alive / in-town / unknown to player | Same | Same | Riverside depot/workshop; contact requires a real repair, utility or equipment need |
+| CHR_NPC_003 — Nia | Alive / mobile / unknown to player | Alive / mobile / unknown to player; route may shift for weather | Alive / mobile / unknown to player; may use a commercial route | Route graph and courier network; location knowledge is time-stamped and never omniscient |
+| CHR_NPC_004 — Tomas | Alive / in-town / unknown to player | Same | Same | Town-square/civic-hall community anchor; contact requires an actual local agreement, resource or community issue |
+| CHR_NPC_005 — June | Alive / in-town / unknown to player | Same | Same | North Homes school/community building; contact requires a credible local encounter or shared activity |
+
+**Rules**
+- These five characters are initialized alive in the three default scenario seeds, but may be away from their anchor, unavailable, injured or later killed through causal world events. No one has plot armor after scenario start.
+- No conversation or quest is forced at the opening. The player may leave, avoid or never meet any named character.
+- A character's anchor is a likely home/work/social location, not a teleport destination or guaranteed current position.
+- If a future scenario omits a named character, do not spawn a replacement solely to preserve dialogue. A generic survivor may fill a functional role only if their authored skill, knowledge, consent and location support it; otherwise the content becomes delayed/unavailable.
+- The player starts with no prior personal relationship or privileged knowledge of these five characters unless a scenario version explicitly authors a sourced fact.
+- Character presence is a scenario-seed fact; current location and availability are runtime state; player knowledge is a separate record.
+
 ## 20. قواعد تغییر و تصویب
 
 - GDD مرجع تصمیم‌های محصولی است.
