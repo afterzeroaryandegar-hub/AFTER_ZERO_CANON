@@ -200,7 +200,7 @@ If a zombie reaches close-contact range, the player may face a brief struggle or
 Melee weapons are tuned by:
 - Reach and effective attack arc.
 - Wind-up and recovery duration.
-- Stamina demand.
+- Action commitment and recovery burden; do not introduce a separate stamina pool.
 - Impact and interruption potential.
 - Durability loss per meaningful use.
 - Handling burden and movement penalty.
@@ -356,7 +356,7 @@ These are design categories, not a final medical simulation or approved list of 
 
 Injury effects should map to a small set of understandable capabilities:
 - Movement speed or acceleration.
-- Stamina capacity or recovery.
+- Relevant Fatigue/Health effects only where supported by Survival; no stamina capacity or regeneration stat.
 - Aim stability or weapon handling.
 - Action duration or interruption resistance.
 - Ability to climb, evade, or carry, where relevant.
@@ -437,7 +437,7 @@ Player actions can create deliberate or incidental sound. Distractions may redir
 
 ### 12.4 Escape
 
-Escape success depends on distance, route geometry, stamina, injury, obstacles, and whether the player breaks perception. The system should avoid invisible rubber-banding or arbitrary pursuit boosts. The player should be able to exploit doors, corners, buildings, and terrain where the world supports it.
+Escape success depends on distance, route geometry, current Fatigue/injury state, obstacles, and whether the player breaks perception. The system should avoid invisible rubber-banding or arbitrary pursuit boosts. The player should be able to exploit doors, corners, buildings, and terrain where the world supports it.
 
 ### 12.5 Stealth feedback
 
@@ -530,7 +530,7 @@ Potential dimensions:
 - Familiarity with a weapon family.
 - Reduced handling inefficiency.
 - More reliable recovery or reload execution.
-- Better stamina economy for practiced actions.
+- More efficient action timing or recovery for practiced actions, without a separate stamina resource.
 - Improved injury management knowledge.
 
 Progression must not make basic controls unusable at low skill. Player skill and equipment quality should both matter. The exact skill list, growth rates, and bonuses remain coordinated with the progression design document and are not approved by this document.
@@ -572,7 +572,7 @@ Combat UI should expose actionable information and avoid turning the screen into
 Potential elements:
 - Current equipped weapon and relevant ammunition.
 - Contextual reload or weapon-condition feedback.
-- Stamina feedback when it materially affects action availability.
+- Fatigue or injury feedback when it materially affects action availability.
 - Injury state and urgent treatment information.
 - Optional lock-on indicator.
 - Target health only during active aim or lock, as approved.
