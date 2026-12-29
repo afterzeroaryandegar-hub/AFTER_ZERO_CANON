@@ -100,20 +100,23 @@ All three starts use the same player identity rules and initial core-state envel
 
 ### 2.6 SCN-01 opening-home stock manifest — Proposed
 
-The default First Quiet Morning home contains exactly:
-- Pantry: `item.food.basic.ration` ×1, sealed, batch age 120 days at scenario start (180-day shelf-life).
-- Water storage: `item.water.untreated` ×1 L, batch age 120 days, safety marked unresolved/unsafe until treated by a valid process.
-- No guaranteed additional food, safe water, medicine, ammunition, firearm, fuel or repair materials beyond the carried manifest and these two stock entries.
-- Ordinary household furniture/containers may exist as scenery, but they do not imply hidden loot or additional inventory stock.
+The default First Quiet Morning home contains exactly two guaranteed searchable stock containers:
+
+| Container instance key | Physical placement | Exact content |
+|---|---|---|
+| `container.inst.<world_id>.scn01_home_pantry` | Kitchen/pantry storage | `item.food.basic.ration` ×1, sealed, batch age 120 days at scenario start (180-day sealed shelf-life) |
+| `container.inst.<world_id>.scn01_home_water_storage` | Kitchen water storage | `item.water.untreated` ×1 L, batch age 120 days, safety marked unresolved/unsafe until treated by a valid process |
+
+No guaranteed additional food, safe water, medicine, ammunition, firearm, fuel or repair materials exist beyond the carried manifest and these two stock entries. Ordinary household furniture/containers may exist as scenery, but they do not imply hidden loot or additional inventory stock.
 
 This produces a deliberately short opening buffer: one carried ration plus one home ration, and one carried safe-water unit plus one untreated liter. The untreated water is a future opportunity, not a free safe drink. The opening must remain completable without assuming the player can boil it immediately.
 
 ### 2.7 Alternate-scenario opening-home stock manifests — Proposed
 
-- **SCN-02 — Cold Shelter:** the home provides one sealed `item.food.basic.ration` batch with an authored age of 7 days, one liter of `item.water.untreated` with batch age 7 days, and one accessible `item.gear.weather.layer` at condition 100. The warm layer is available before the player must enter exposed outdoor space. No firearm, ammunition, special infection medicine or extra safe-water unit is guaranteed.
-- **SCN-03 — Above the Market:** the apartment provides no guaranteed additional food or water beyond the shared carried manifest. The nearby shop uses finite commercial salvage stock and may be partly or wholly depleted; the commercial advantage is a higher number of plausible search opportunities, not guaranteed edible goods or high-tier loot.
+- **SCN-02 — Cold Shelter:** create exactly three guaranteed searchable stock containers: `container.inst.<world_id>.scn02_home_pantry` contains one sealed `item.food.basic.ration` batch aged 7 days; `container.inst.<world_id>.scn02_home_water_storage` contains `item.water.untreated` ×1 L aged 7 days; `container.inst.<world_id>.scn02_home_clothing_storage` contains one `item.gear.weather.layer` at condition 100. The warm layer is accessible before the player must enter exposed outdoor space. No firearm, ammunition, special infection medicine or extra safe-water unit is guaranteed.
+- **SCN-03 — Above the Market:** the apartment has no guaranteed additional food or water beyond the shared carried manifest. The shop may instantiate 4–6 searchable containers using stable keys `container.inst.<world_id>.scn03_shop_stock_01` through `_06`; use only the first 4–6 keys selected by the authored layout. The aggregate deterministic stock budget across all shop containers is 0–2 units of packaged/preserved food, 0–2 L of safe or untreated water (each stack's safety state explicit), and 0–3 common material/utility units. No firearm, ammunition, special infection medicine or fuel is included. A seed may produce an entirely depleted shop; no item is guaranteed. This is a finite search opportunity, not a restocking merchant.
 
-All three scenario manifests must use exact item IDs, batch age/freshness, safety state and custody owner. No container may refill or duplicate its stock on reload.
+All scenario manifests use exact container instance IDs, item IDs, batch age/freshness, safety state and custody owner. Contents are generated once from the scenario/world seed and persisted; no container refills or duplicates stock on reload.
 
 
 
