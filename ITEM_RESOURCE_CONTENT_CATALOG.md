@@ -377,9 +377,9 @@ These are first-release candidate definitions derived from the compact combat ro
 
 | Candidate ID | Intended role | Guardrail |
 |---|---|---|
-| `item.agriculture.seed.generic` | Generic seed resource for early catalog structure | Does not approve crop species |
+| `item.agriculture.seed.generic` | Generic seed category/fallback reference | Use crop-specific IDs below for potato, cabbage, carrot and dry bean; does not replace their distinct planting inputs |
 | `item.agriculture.compost` | Soil amendment | Production and effects remain proposed |
-| `item.food.harvest.produce` | Harvested produce category | Species and yields remain open |
+| `item.food.harvest.produce` | Generic harvested-produce category/fallback reference | Use crop-specific harvest IDs below for the selected default crop roster |
 | `item.animal.feed.generic` | Feed resource | Does not approve animal roster |
 | `item.animal.product.raw` | Generic animal-derived resource | Safety and processing are explicit |
 
