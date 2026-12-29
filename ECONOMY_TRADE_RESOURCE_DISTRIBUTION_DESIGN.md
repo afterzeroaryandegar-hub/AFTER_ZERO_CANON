@@ -251,7 +251,7 @@ A site must not refill merely because the player leaves and returns, reloads a s
 
 ### 7.1 District identity
 
-Use the six approved district families as distribution context:
+Use the six approved land-use families as distribution context within the five proposed town districts; these families are not six additional districts:
 - Residential: household supplies, food, clothing, tools, personal goods.
 - Commercial: packaged goods, consumer items, specialist retail stock, storage.
 - Industrial: materials, components, tools, maintenance supplies, justified fuel or machinery.
@@ -364,6 +364,22 @@ Do not impose detailed container volume simulation on every small object if weig
 ### 9.2 Spoilage and degradation
 
 Perishability depends on item class, condition, storage, and environment. Use category-level or batch-level timers only where spoilage matters. The system must not spoil all goods at the same rate. The player should receive understandable feedback about risk and storage quality.
+
+#### 9.2.1 Initial perishable-goods defaults — Proposed
+
+The item catalog owns item-specific storage profiles and the only authoritative spoilage clock. The initial defaults are:
+- Fresh produce: 5 days at ambient storage; 10 days in protected cool storage.
+- Prepared meal: 1 day ambient; 3 days cool.
+- Potato: 5 days ambient; 14 days cool.
+- Cabbage: 4 days ambient; 10 days cool.
+- Carrot: 7 days ambient; 21 days cool.
+- Dry beans and sealed dry staples: 180 days in dry sealed storage.
+- Eggs: 5 days ambient; 14 days cool.
+- Raw milk: 6 hours ambient; 2 days cool.
+- Raw meat: 1 day ambient; 3 days cool.
+- Sealed safe drinking water does not spoil; contamination is an explicit event/state, not an automatic age timer.
+
+“Cool” is a storage capability profile with a validated temperature range, not a synonym for any indoor container. These are initial content defaults; actual spoilage transitions, offline time, contamination and safety consequences require persistence and food-safety prototype validation. Spoilage must not silently apply a second clock in Agriculture or Environment.
 
 ### 9.3 Transport
 
