@@ -4,328 +4,244 @@
 - Review date: 2026-12-29
 - Repository: `afterzeroaryandegar-hub/AFTER_ZERO_CANON`
 - Branch: `main`
-- Purpose: identify the current document set, authority boundaries, coverage, cross-system dependencies and remaining production gaps.
-- This register is an index and consistency review. It does not approve any Proposed document or change MVP 0.1.
+- Root inventory at review: 42 files (31 specialist documents and 11 core/operational documents).
+- Purpose: maintain the authoritative document map, identify coverage and duplication, record cross-system invariants and separate design readiness from implementation evidence.
+- This register does not approve Proposed documents, change product decisions or expand MVP 0.1.
 
 ## 1. Authority model
 
-### 1.1 Canonical authority
+### 1.1 Product authority
 
-The following files control product truth and approved scope:
-- `GDD.md` — product identity, experience, product-level systems and requirements.
-- `DECISIONS.md` — approved decisions and governance.
+- `GDD.md` — product identity, experience and product-level requirements.
+- `DECISIONS.md` — approved product decisions and governance.
 - `MVP.md` — approved MVP 0.1 scope and acceptance criteria.
-- `OPEN_QUESTIONS.md` — unresolved decisions and delegated production tasks.
+- `OPEN_QUESTIONS.md` — unresolved Product Owner decisions and delegated production tasks.
 - `GAME_IDENTITY.md` — concise identity summary.
-- `ROADMAP.md` — high-level production stages and evidence-backed status.
+- `ROADMAP.md` — high-level production stages.
 
 ### 1.2 Approved technical authority
 
 - `TECHNICAL_ARCHITECTURE.md` — approved P0/MVP technical architecture under delegated technical authority.
 - `P0_EXECUTION_PLAN.md` — P0 execution plan and recorded evidence.
-- `MACHINE_ENVIRONMENT.md` — target machine and environment constraints.
+- `MACHINE_ENVIRONMENT.md` — target hardware and environment constraints.
 
 These documents do not supersede product scope or imply that all future systems are implemented.
 
 ### 1.3 Specialist design authority
 
-All specialist design documents listed in Section 2 are **WORKING DRAFT — PROPOSED; NOT CANON**, unless a later explicit approval is recorded. They are production design inputs, not product approvals.
+All documents in Section 2 are **WORKING DRAFT — PROPOSED; NOT CANON**, unless an explicit later approval is recorded.
 
-Rules:
-- A Proposed document may refine implementation detail only within approved product constraints.
+- A Proposed document may refine details only within approved product constraints.
 - Conflicts with GDD, DECISIONS or MVP must be corrected or escalated.
-- No proposal becomes Approved by repetition, cross-reference, commit or implementation.
+- No proposal becomes Approved through repetition, cross-reference, commit or implementation.
 - No specialist document expands MVP 0.1.
-- Technical details can be adopted only within delegated technical authority and the applicable approved architecture boundary.
+- The technical architecture remains authoritative for current P0 implementation.
+- Document completion is not implementation, balance validation, test evidence or release approval.
 
-## 2. Current specialist document register
-
-The current root inventory contains 42 files. The following 31 are specialist design documents:
+## 2. Specialist document register
 
 | # | Document | Primary coverage | Status / boundary |
 |---:|---|---|---|
-| 1 | `NARRATIVE_CONTENT_BIBLE.md` | Narrative principles, characters, factions, missions, events, endings | Proposed; full-game |
-| 2 | `WORLD_TIMELINE_TRUTH_LEDGER.md` | Timeline, truth/knowledge/rumor separation | Proposed; full-game |
-| 3 | `WORLD_DISTRICT_BIBLE.md` | City structure, district families, buildings, landmarks, resources | Proposed framework; geography unknown |
-| 4 | `FACTION_DOSSIERS.md` | Proposed faction identities, leaders, relationships and claims | Proposed; names and leaders not Canon |
-| 5 | `CHARACTER_BIBLE.md` | Player/NPC identity, personality, memory, death and succession | Proposed detail; approved player identity retained |
-| 6 | `MAIN_NARRATIVE_OUTLINE.md` | Main narrative structure, arcs, choices and endings | Proposed; full-game |
-| 7 | `MAIN_QUEST_CATALOG.md` | Main quests and narrative lines | Proposed; outside MVP |
-| 8 | `DIALOGUE_CONVERSATION_BIBLE.md` | Dialogue, NPC knowledge, tone, localization and VO rules | Proposed; outside MVP |
-| 9 | `SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md` | Side quests and dynamic events | Proposed; outside MVP |
-| 10 | `WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md` | Active/near/distant regional simulation | Proposed; distant simulation outside MVP |
-| 11 | `FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md` | Community, factions, needs, work, relations and autonomy | Proposed; full-game |
-| 12 | `ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md` | Resources, scarcity, storage, trade and economy | Proposed; full-game |
-| 13 | `CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md` | Crafting, repair, construction, equipment and progression | Proposed; full-game |
-| 14 | `COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md` | Combat, weapons, damage, injury, defense and balance | Proposed; MVP implementation remains limited by MVP.md |
-| 15 | `PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md` | Needs, health, injury, illness, infection and treatment | Proposed; MVP only includes approved base survival slice |
-| 16 | `ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md` | Perception, memory, pursuit, search, attack and movement | Proposed; MVP uses one bounded archetype |
-| 17 | `WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md` | Weather, seasons, temperature, exposure and environment | Proposed; full weather/season simulation outside MVP |
-| 18 | `VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md` | Driving, fuel, condition, cargo, passengers and logistics | Proposed; vehicles outside MVP |
-| 19 | `UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md` | Information architecture, HUD, input, accessibility, RTL and UI QA | Proposed; MVP subset only |
-| 20 | `AUDIO_MUSIC_SOUNDscape_BIBLE.md` | Music, ambience, sound events, zombie stimuli, accessibility and rights | Proposed; MVP essential audio only |
-| 21 | `AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md` | Crops, husbandry, food processing, wild supply and food security | Proposed; outside MVP |
-| 22 | `ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md` | Visual identity, environment/character art, animation, VFX and asset pipeline | Proposed; MVP/P0 placeholders remain bounded |
-| 23 | `QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md` | Test levels, MVP traceability, performance, release quality gates | Proposed process; actual test evidence remains separate |
-| 24 | `PRODUCTION_RELEASE_AND_LAUNCH_PLAN.md` | Demo, Early Access, 1.0, offline packaging, monetization and mod scope | Proposed; no release authorization |
-| 25 | `SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md` | Save ownership, transactions, recovery, content versions and compatibility | Proposed; MVP architecture unchanged |
-| 26 | `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md` | Building identity, interior tiers, access, occlusion, partial destruction, persistence and level-design handoff | Proposed; MVP remains a small authored neighborhood |
-| 27 | `ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md` | Shared schema, taxonomy, stack/weight/condition rules, ownership, distribution and validation framework | Proposed framework; no final roster or numeric balance approved |
-| 28 | `ITEM_RESOURCE_CONTENT_CATALOG.md` | Candidate item/resource roster, domain profiles, effects, provenance, integration and MVP candidate subset | Proposed; entries and IDs are not approved content |
+| 1 | `AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md` | Crops, husbandry, food processing and food security | Proposed; no MVP expansion |
+| 2 | `ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md` | Visual identity, environment/character art, animation, VFX and asset pipeline | Proposed; no MVP expansion |
+| 3 | `AUDIO_MUSIC_SOUNDscape_BIBLE.md` | Music, ambience, sound events, zombie stimuli, accessibility and rights | Proposed; no MVP expansion |
+| 4 | `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md` | Building identity, interiors, access, occlusion, partial destruction and persistence | Proposed; no MVP expansion |
+| 5 | `BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md` | Building/interior/landmark archetypes, room grammars and level briefs | Proposed; no MVP expansion |
+| 6 | `CHARACTER_BIBLE.md` | Player/NPC identity, personality, memory, death and succession | Proposed; no MVP expansion |
+| 7 | `COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md` | Combat, weapons, damage, injury, defense and balance | Proposed; no MVP expansion |
+| 8 | `CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md` | Crafting, repair, construction, equipment and progression | Proposed; no MVP expansion |
+| 9 | `CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md` | Specialist design | Proposed; no MVP expansion |
+| 10 | `DIALOGUE_CONVERSATION_BIBLE.md` | Dialogue, NPC knowledge, tone, localization and VO | Proposed; no MVP expansion |
+| 11 | `ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md` | Resources, scarcity, storage, trade and economy | Proposed; no MVP expansion |
+| 12 | `FACTION_DOSSIERS.md` | Proposed faction identities, leaders and relationships | Proposed; no MVP expansion |
+| 13 | `FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md` | Community, factions, needs, work and autonomy | Proposed; no MVP expansion |
+| 14 | `ITEM_RESOURCE_CONTENT_CATALOG.md` | Candidate item/resource roster, effects, provenance and integrations | Proposed; no MVP expansion |
+| 15 | `ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md` | Shared item schema, taxonomy, identity, stack/weight/condition and validation | Proposed; no MVP expansion |
+| 16 | `MAIN_NARRATIVE_OUTLINE.md` | Main narrative structure, arcs, choices and endings | Proposed; no MVP expansion |
+| 17 | `MAIN_QUEST_CATALOG.md` | Main quests and narrative lines | Proposed; no MVP expansion |
+| 18 | `NARRATIVE_CONTENT_BIBLE.md` | Narrative principles, characters, factions, missions and endings | Proposed; no MVP expansion |
+| 19 | `PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md` | Player/survivor skills, knowledge, training and succession interfaces | Proposed; no MVP expansion |
+| 20 | `PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md` | Needs, health, injury, illness, infection and treatment | Proposed; no MVP expansion |
+| 21 | `PRODUCTION_RELEASE_AND_LAUNCH_PLAN.md` | Demo, Early Access, 1.0, offline packaging and mod scope | Proposed; no MVP expansion |
+| 22 | `QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md` | Test strategy, MVP traceability, performance and quality gates | Proposed; no MVP expansion |
+| 23 | `SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md` | Cross-system save ownership, transactions, recovery and content compatibility | Proposed; no MVP expansion |
+| 24 | `SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md` | Side quests and dynamic events | Proposed; no MVP expansion |
+| 25 | `UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md` | Information architecture, HUD, input, accessibility, RTL and UI QA | Proposed; no MVP expansion |
+| 26 | `VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md` | Driving, fuel, condition, cargo and logistics | Proposed; no MVP expansion |
+| 27 | `WORLD_DISTRICT_BIBLE.md` | City structure, district families, buildings and resource context | Proposed; no MVP expansion |
+| 28 | `WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md` | Weather, seasons, temperature, exposure and environment | Proposed; no MVP expansion |
+| 29 | `WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md` | Active/near/distant regional simulation | Proposed; no MVP expansion |
+| 30 | `WORLD_TIMELINE_TRUTH_LEDGER.md` | Timeline, truth/knowledge/rumor boundaries | Proposed; no MVP expansion |
+| 31 | `ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md` | Zombie perception, memory, pursuit, search and attack | Proposed; no MVP expansion |
 
 ## 3. Core and operational document register
 
-| Document | Role | Current authority |
+| Document | Role | Authority |
 |---|---|---|
-| `README.md` | Repository purpose, governance and index | Repository governance |
+| `README.md` | Repository purpose, governance and navigation index | Repository governance |
 | `GAME_IDENTITY.md` | Concise product identity | Summary of approved GDD |
 | `GDD.md` | Product design baseline | Product authority |
-| `MVP.md` | MVP 0.1 scope | Approved |
+| `MVP.md` | MVP 0.1 scope and acceptance criteria | Approved |
 | `DECISIONS.md` | Decision log | Approved decisions |
 | `OPEN_QUESTIONS.md` | Open decisions and delegated work | Current issue register |
-| `ROADMAP.md` | Production stages and status | High-level plan |
+| `ROADMAP.md` | Production stages | High-level plan |
 | `TECHNICAL_ARCHITECTURE.md` | P0/MVP technical architecture | Approved within delegated scope |
 | `P0_EXECUTION_PLAN.md` | P0 work packages and evidence | Technical execution baseline |
-| `MACHINE_ENVIRONMENT.md` | Target hardware and tool constraints | Environment reference |
+| `MACHINE_ENVIRONMENT.md` | Target hardware/tool constraints | Environment reference |
+| `SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md` | This index and cross-system review | Governance/reference only |
 
 ## 4. Cross-system consistency review
 
-This review checks the main boundaries represented in the current documents. It is a document-level consistency check, not an implementation audit.
+This is a document-level review of authority boundaries and major system interfaces. It is not a line-by-line audit of every document, source-code audit or runtime test.
 
 ### 4.1 Product scope and technical phase
-
-**Consistent boundary:**
-- GDD describes the long-term game.
+- GDD describes the full intended game.
 - MVP.md restricts MVP 0.1 to one small connected neighborhood and a compact survival loop.
-- TECHNICAL_ARCHITECTURE.md uses a single authored neighborhood and bounded single-zombie architecture.
-- P0_EXECUTION_PLAN.md excludes production gameplay systems and full save/load from P0.
+- TECHNICAL_ARCHITECTURE.md and P0_EXECUTION_PLAN.md govern the current P0/MVP implementation boundary.
+- Full-game documents are not authorization to implement full systems during P0 or MVP.
 
-**Required rule:** no full-game system document may be interpreted as authorization to implement that system during P0 or MVP unless MVP.md explicitly includes it.
-
-### 4.2 UI and survival state
-
-**Consistency rule:**
-- UI reads authoritative survival state; it does not calculate or own it.
-- MVP HUD includes Health, Hunger and Thirst as required by MVP.
-- Full-game UI candidates such as Fatigue, Exposure and Infection details are not automatically MVP requirements.
-- GDD's full-product HUD direction must be reconciled with the MVP boundary at implementation time.
-
-**Risk to watch:** do not surface a persistent meter for every system and recreate the micro-management burden the GDD explicitly rejects.
+### 4.2 UX and survival
+- UI reads authoritative survival state; it does not own or calculate it.
+- MVP HUD and survival fields are restricted to MVP.md.
+- Full-game Fatigue, Exposure, Infection and other panels are not automatically MVP requirements.
+- Avoid persistent meters for every system; the GDD rejects exhausting micro-management.
 
 ### 4.3 Audio and zombie perception
+- Gameplay sound stimuli and audible sound assets are separate outputs of a validated gameplay event.
+- Volume, mute, mix ducking and playback failure must not alter zombie hearing.
+- Zombie perception owns detection and investigation; environment supplies weather context.
+- Vehicle, door and structural events must use one event identity and avoid duplicate stimulus emission.
 
-**Consistency rule:**
-- Gameplay sound stimuli and audible sound assets are separate outputs of one validated gameplay event.
-- Audio volume, mute, mix ducking and playback failure must not change zombie hearing.
-- Zombie perception owns detection and investigation rules.
-- Environment supplies wind/rain/fog context under approved rules.
-- Vehicle design's engine/alarm behavior and Audio Bible's event architecture must use the same event identity and single-writer contract.
+### 4.4 Environment and survival
+- Environment owns weather, season and ambient conditions; Survival/Health owns exposure and health effects.
+- Approved human thresholds remain cold danger below 5°C and heatstroke danger above 30°C.
+- Crop thresholds must be crop-specific; human thresholds are not agricultural rules.
+- Avoid parallel weather clocks or duplicate environmental modifiers.
 
-**Risk to watch:** duplicated stimulus emission from both an actor animation event and an audio emitter.
+### 4.5 Economy, items, crafting and agriculture
+- Item definitions are static content; quantity/custody is mutable inventory or storage state.
+- Inventory remains weight/capacity-based, not grid/slot-based.
+- Economy/storage owns quantities, reservations and custody; crafting, agriculture and trade request transactions.
+- Food safety and infection treatment remain separate domain rules.
+- No universal currency, exact prices, final loot tables or production yields are approved.
+- ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md defines shared schema/validation; ITEM_RESOURCE_CONTENT_CATALOG.md proposes candidate IDs/entries.
+- Candidate item IDs now follow the framework's lowercase dotted convention; they remain Proposed and are not approved for shipped code or saves.
 
-### 4.4 World environment and survival
-
-**Consistency rule:**
-- Environment owns weather, season and ambient conditions.
-- Survival/health owns player exposure and resulting health effects.
-- Approved human temperature boundaries remain below 5°C for cold danger and above 30°C for heatstroke danger.
-- Crop suitability, if implemented, uses crop-specific rules and must not reuse human thresholds as crop thresholds.
-- Fog affects sight; wind and heavy rain can mask hearing according to the approved design; thunder is not a targeted zombie lure.
-
-**Risk to watch:** parallel weather clocks or duplicate environmental modifiers in several systems.
-
-### 4.5 Economy, crafting, agriculture and storage
-
-**Consistency rule:**
-- Economy/storage owns item quantity, custody, reservations and spoilage.
-- Crafting and agriculture request validated transactions; they do not directly mutate stock.
-- Harvest, processing, trade, animal feeding and transport must be idempotent.
-- Food production uses multiple complementary sources and is not mandatory.
-- No universal currency or exact market price has been approved.
-
-**Risk to watch:** separate spoilage clocks or duplicate food stock in farm, settlement and inventory state.
-
-### 4.6 Vehicles, world simulation and logistics
-
-**Consistency rule:**
-- Local driving is a full-game system outside MVP.
-- Longer group travel may be represented through regional simulation, but must not duplicate local actor movement.
-- Cargo custody must exist in exactly one location or in-transit state.
-- Vehicle noise is emitted by vehicle state and consumed by zombie perception; the sound mix is not the simulation source.
-
-**Risk to watch:** simultaneous local and abstract travel completion, causing duplicated movement or cargo.
+### 4.6 Vehicles and regional simulation
+- Local driving and regional travel are separate simulation scales.
+- Cargo custody exists in one authoritative location or an explicit in-transit state.
+- Vehicle noise is a gameplay event consumed by zombie perception; audio mix is not simulation truth.
+- Local actor movement must not be duplicated by abstract regional travel.
 
 ### 4.7 Narrative, factions, characters and succession
-
-**Consistency rule:**
 - Truth, character knowledge, belief and rumor remain distinct.
-- Proposed faction names, leaders and locations are not Canon.
-- Character memory and relationship state must survive death/absence according to the narrative and persistence rules.
-- The successor is selected from eligible survivors under the approved hybrid model; eligibility thresholds remain open design work.
-- Personal skills/traits are not copied automatically to the next generation; collective knowledge and training may influence growth.
-
-**Risk to watch:** a quest or faction document silently turning a Proposed character or world-history claim into a fact.
+- Proposed faction names, leaders, histories and locations are not Canon.
+- Character identity, skills, traits and knowledge are distinct state concepts.
+- A successor does not automatically inherit the deceased character's personal skills; shared knowledge and teaching may preserve selected capability.
+- Eligibility thresholds and detailed legacy mechanics remain proposed design work.
 
 ### 4.8 Art, animation and gameplay state
+- Stylized Realistic 3D identity and elevated-oblique camera remain approved.
+- Visual animation reflects authoritative gameplay state; it does not independently apply damage or item transfer.
+- Destruction is partial and purposeful, not universal physics simulation.
+- P0 placeholders are technical blockout, not final art approval.
 
-**Consistency rule:**
-- Approved Stylized Realistic 3D identity and elevated-oblique camera remain controlling.
-- Visual damage and animation must reflect authoritative gameplay state.
-- Animation events must not independently apply damage, item transfer or other gameplay effects.
-- Destruction remains partial and purposeful.
-- P0 placeholders are technical blockout, not final visual direction.
+### 4.9 Buildings, interiors and navigation
+- Building identity/layout, access state, collision, navigation, camera visibility, audio and persistence are distinct responsibilities.
+- Visual fading/transparency never changes collision or gameplay perception.
+- Door access, collision, audio event and saved state must agree.
+- Partial destruction is bounded; no global collapse simulation is implied.
+- MVP remains a small authored neighborhood with only approved entry/exit and interaction behavior.
 
-**Risk to watch:** visual animation showing a hit or destruction that gameplay did not validate.
-
-### 4.10 Content catalog and persistence compatibility
-
-**Consistency rule:**
-- Static item definitions are separate from mutable runtime inventory/stock.
-- Stable IDs and content versions are language-independent and do not depend on display names.
-- Inventory remains weight/capacity-based; no slot-grid model is introduced.
-- Economy/storage owns stock quantity, custody and spoilage; producers request transactions.
-- The approved MVP save envelope remains unchanged.
-
-**Risk to watch:** item IDs or balance fields copied independently into recipes, loot tables, UI and save records.
+### 4.10 Skills, knowledge and progression
+- Skills, knowledge, traits and temporary condition are separate concepts.
+- Competence cannot bypass tools, materials, time, health or domain-specific rules.
+- No XP/level system, skill tree or training feature is added to MVP.
+- Community knowledge is not equivalent to copying one character's personal skill state.
 
 ### 4.11 Persistence and content compatibility
+- TECHNICAL_ARCHITECTURE.md remains the approved MVP/P0 save authority.
+- SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md is the existing Proposed full-product cross-system persistence design.
+- No additional persistence specification is needed at present; the duplicate created during this continuation was removed.
+- Every persistent field must have one authoritative owner; snapshots must occur at consistent transaction boundaries.
+- Unknown schema/content versions fail safely; migrations are explicit, version-specific and tested.
+- No schema or migration is authorized by a Proposed document.
 
-**Consistency rule:**
-- TECHNICAL_ARCHITECTURE.md remains the approved MVP save baseline.
-- Full-game persistence proposals cannot add schema fields or migrations to MVP by implication.
-- Every persistent field has one authoritative owner; snapshots occur at consistent transaction boundaries.
-- Unknown versions fail safely; migration is explicit, version-specific and non-destructive.
-- Preferences and gameplay saves remain separate.
-
-**Risk to watch:** a system document inventing its own save clock, duplicate stock field or restore side effect.
-
-### 4.12 Building, interior access and destruction
-
-**Consistency rule:**
-- Building identity and authored layout are content; access, collision, navigation, visibility, audio and destruction remain separate owned concerns.
-- Visual fading/transparency never changes collision, line of sight or gameplay access.
-- Door state, interaction, sound, collision and persistence must resolve to one authoritative state.
-- Partial destruction is bounded and purposeful; no universal collapse simulation is implied.
-- MVP remains limited to the small authored neighborhood and approved entry/exit interactions.
-
-**Risk to watch:** a visual-only wall fade being mistaken for a gameplay opening, or a destructible component invalidating a required route.
-
-### 4.13 Character skills and succession
-
-**Consistency rule:**
-- Character skills, knowledge, traits and attributes remain distinct concepts.
-- Practical capability informs task suitability but does not override health, tools, time or materials.
-- The next generation does not copy the previous character's personal skill state; collective records and teaching may support learning.
-- No XP/level system or skill screen is added to MVP.
-
-**Risk to watch:** duplicate skill values in Character, Crafting and Community records, or progression that makes succession meaningless.
-
-### 4.14 Content catalog and building brief overlap
-
-The repository contains a detailed Proposed item/resource catalog plus a supporting Proposed catalog framework. They are complementary, not separate approvals. The framework currently proposes lowercase dotted IDs while the detailed catalog proposes uppercase category-prefixed IDs; resolve this before code, shipped content or save references are authored. The Building/Interior system specification and the building/landmark content catalog are also complementary. The persistence specification and this cross-system matrix remain Proposed and cannot change the approved MVP architecture. Do not allow duplicate IDs, save rules or conflicting content rosters.
-
-### 4.15 QA and release governance
-
-**Consistency rule:**
-- QA evidence is separate from design readiness.
-- P0 completion, MVP completion, Demo readiness, Early Access readiness and 1.0 readiness are separate gates.
-- Performance claims require measurements on the actual target machine and documented settings.
-- The product remains offline; no cloud/account/network dependency is introduced.
-- Public release and commercial commitments require Product Owner approval.
-
-**Risk to watch:** using a successful smoke test or a documentation milestone as proof of release readiness.
+### 4.12 QA and release governance
+- Design readiness, implementation, test evidence and release readiness are separate states.
+- P0, MVP, Demo, Early Access and 1.0 are distinct gates.
+- Performance claims require measurements on the target machine and documented settings.
+- Offline product scope remains controlling; no cloud/account/network dependency is introduced.
+- Public release, pricing and commercial commitments require Product Owner approval.
 
 ## 5. Known open decisions and unknowns
 
-**Additional content-schema consistency risk:** `ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md` proposes lowercase dotted IDs, while `ITEM_RESOURCE_CONTENT_CATALOG.md` currently uses uppercase category-prefixed IDs. Both remain Proposed. A single convention must be selected and validated before any IDs are used in source code, shipped content, or saves; no convention is approved by this register.
-
-
-The following remain open or unknown in the current reference set; this register does not resolve them:
-
 ### Product/world
-- exact city, country, geography and real-world climate;
-- city map scale, final district boundaries and landmark roster;
-- exact starting season, date and opening weather;
-- cause of collapse, origin of infection and exact historical timeline;
-- final names, leaders, locations and relationships of major factions;
-- exact main character roster and narrative canon.
+- Exact city, country, geography, climate and real-world architectural reference.
+- City scale, district boundaries and final landmark roster.
+- Starting season/date/opening weather.
+- Cause of collapse, origin of infection and exact timeline.
+- Final faction names, leaders, locations and relationships.
+- Final named character roster and narrative canon.
 
-### Systems/balance
-- exact values and curves for survival, injury, treatment, combat and zombie perception;
-- item catalog, loot distribution and scarcity values;
-- exact food/crop/animal roster, yield and production schedule;
-- trade valuation model and whether any shared exchange medium is useful;
-- crafting recipe catalog, skills and construction modules;
-- exact successor eligibility thresholds and failure path;
-- exact vehicle roster and driving parameters.
+### Systems/content/balance
+- Exact survival, injury, treatment, combat and zombie balance values.
+- Final item roster, item weights, stack limits, prices, loot tables and scarcity values.
+- Food/crop/animal species, yields and production schedules.
+- Trade valuation model and any exchange medium.
+- Recipe catalog, construction modules and final skill taxonomy.
+- Successor eligibility thresholds.
+- Vehicle roster and driving parameters.
+- Final building/landmark roster and level briefs.
 
 ### UX/audio/art
-- final UI layout, typography, icons and controller mappings;
-- initial language order and Persian numeral/font policy;
-- final music palette, composer and VO scope;
-- final color scripts, character designs and measured art budgets.
+- Final UI layout, typography, icons and controller mappings.
+- Initial language order and Persian numeral/font policy.
+- Music palette, composer, VO scope and licensed asset inventory.
+- Final color scripts, character designs and measured art budgets.
 
 ### Technical/release
-- orchestration tool choice and free workflow;
-- target-machine benchmark results for the complete MVP and later full game;
-- final graphics settings/resolution used for the 40 FPS minimum / 50 FPS preferred target;
-- Demo content, release dates, store, price and regional pricing;
-- final limited-mod schema and support policy.
+- Free Agency Agents/orchestration workflow.
+- Complete MVP benchmark on target hardware and later representative full-game benchmarks.
+- Final graphics settings/resolution for the 40 FPS minimum / 50 FPS preferred goal.
+- Demo content, release dates, store, price and regional pricing.
+- Limited mod schema and support policy.
 
-## 6. Coverage assessment and remaining document work
+## 6. Coverage assessment and remaining work
 
-The current set covers the major specialist output categories explicitly called for by GDD section 19, including dedicated building/interior, persistence, item/resource, and character progression design contracts:
-- narrative and content;
-- timeline and world knowledge;
-- city, districts and faction/character design;
-- quest and dialogue content;
-- world simulation;
-- survival, combat, zombie behavior and environment;
-- economy, crafting, construction and vehicles;
-- agriculture and food production;
-- UX/UI, accessibility and localization;
-- audio and music;
-- art, animation and visual production;
-- QA and performance;
-- production and release planning.
+The repository now has specialist design coverage for the major categories called out by GDD section 19: narrative/content, timeline, world/districts, factions/characters, quests/dialogue, simulation, survival/combat/zombies/environment, economy/crafting/vehicles/agriculture, buildings/interiors/landmarks, item/resource content, skills/knowledge, UX/audio/art, persistence, QA and release.
 
-This means the **document-category coverage is substantially established**, not that the game systems are implemented or balanced.
+**Document-category coverage is substantially established. This does not mean systems are implemented, balanced, content-complete or validated.**
 
-### 6.1 Remaining work is primarily evidence/content production
+Remaining work is primarily:
+1. resolve Product Owner decisions only when concrete, consequential alternatives are available;
+2. turn Proposed catalogs into reviewed, approved milestone content;
+3. create representative playable prototypes and balance data;
+4. reconcile detailed system schemas with the approved technical architecture before implementation;
+5. build executable requirement-to-test traceability and gather target-machine evidence;
+6. define Demo/EA/1.0 milestone content only after playable builds and production capacity are known;
+7. perform a deeper numeric/ID/event/persistence cross-document audit before production data is locked.
 
-The next deliverables should focus on:
-1. resolve the conflicting proposed item ID conventions before implementation or save references;
-2. city-specific building/landmark roster, map placement and authored level briefs after geography and city identity are resolved;
-3. line-by-line reconciliation of every system's persistent fields against the save specification and cross-system ownership matrix;
-4. executable test traceability and real target-machine benchmark evidence;
-5. milestone-specific Demo/EA/1.0 scope baselines after playable builds exist.
-
-These are identified as candidate gaps, not as evidence that any specific feature has already been approved.
+No new Product Owner question is raised by this register. Existing unresolved items remain in OPEN_QUESTIONS.md.
 
 ## 7. Change-control rules
-
-- Keep all specialist documents Proposed until reviewed and explicitly approved where required.
+- Keep specialist documents Proposed until explicit review/approval where required.
 - Do not update DECISIONS.md merely to mirror a proposal.
-- Update OPEN_QUESTIONS.md only when a real Product Owner decision or material unknown needs tracking.
+- Update OPEN_QUESTIONS.md only for real Product Owner decisions or material unknowns.
 - Update MVP.md only after explicit Product Owner approval.
 - When a conflict is found, cite both source sections, describe impact and propose the smallest correction.
 - Preserve historical decisions and supersede rather than silently erase.
-- Record the exact commit and content hash for significant accepted document revisions.
+- Record exact commit and content hash for significant accepted revisions.
+- Maintain one primary specification per system; use catalogs/briefs as bounded companion deliverables, not duplicate authorities.
 
 ## 8. Review limitations
 
-This review is based on the current repository inventory and the authority/section-level contents retrieved for the core sources and the new specialist deliverables. It is not a line-by-line re-review of every paragraph in all 24 specialist documents, nor a source-code audit or runtime test.
+This review used the current root inventory and targeted reads of GDD, MVP, DECISIONS, OPEN_QUESTIONS, TECHNICAL_ARCHITECTURE, P0_EXECUTION_PLAN, README and specialist documents directly related to the latest deliverables. It is not a full line-by-line review of every paragraph in all 31 specialist documents, a source-code audit or a runtime test.
 
-A later deep consistency pass should inspect every cross-reference, numeric rule, stable ID, persistence field and system event contract after the relevant implementation schemas exist.
+A deeper review should inspect all numeric rules, stable IDs, content references, persistence fields and event contracts before those schemas are implemented or content is locked.
 
 ## 9. Completion statement
 
-The current Canon repository has a defined product authority layer, approved MVP and P0 technical baseline, and a broad specialist design set. The documents remain distinct from implementation, test evidence, balance validation and release approval.
+The repository has a product authority layer, approved MVP and P0 technical baseline, and a broad Proposed specialist design set. Specialist documents remain distinct from implementation, balance validation, runtime tests and release approval.
 
-No new product decision is approved by this register. MVP 0.1 remains unchanged.
-
-
-| 29 | `PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md` | Player/survivor competencies, skills, knowledge, training, specialization and succession | Proposed; no MVP skill tree, XP or level system |
-| 30 | `BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md` | Building/interior/landmark archetypes, room grammars and level briefs | Proposed; overlaps with row 31; consolidate before production |
-
-
+No new product decision is approved by this register. **MVP 0.1 remains unchanged.**
