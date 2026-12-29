@@ -441,6 +441,7 @@ Use the existing Hunger 0–100 model only; do not add calories, protein, vitami
 | `item.food.preserved` — 1 portion | +25 | Valid sealed/opened batch; consume once |
 | `item.food.prepared.meal` — 1 meal | +35 | Valid prepared batch; consume once |
 | `item.food.fresh.ingredient` — 0.25 kg unit | +10 | Only when the batch is explicitly marked ready-to-eat and safe; otherwise preparation required |
+| `item.food.crop.potato`, `item.food.crop.cabbage`, `item.food.crop.carrot` — each 0.25 kg edible portion | +10 | Washed/ready-to-eat safety state required; otherwise use a valid preparation recipe |
 
 **Ingredient conversion and preparation**
 - One fresh-ingredient unit is 0.25 kg nominal. Four eggs (0.24 kg within the existing 0.01 kg tolerance), 0.25 L milk, or 0.25 kg edible crop/meat count as one unit for recipe conversion.
