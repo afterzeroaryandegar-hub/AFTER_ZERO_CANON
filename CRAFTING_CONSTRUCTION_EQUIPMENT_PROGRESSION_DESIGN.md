@@ -205,18 +205,22 @@ Construction happens at the validated site and does not require a separate works
 
 The first full-game content set should begin with these eight practical recipes/procedures. They are not a mandate to build a large crafting tree.
 
-| Recipe ID | Result | Inputs (category-level) | Work location |
-|---|---|---|---|
-| `recipe.water.boil_small_batch` | Safe water from a small untreated-water batch | Untreated water, suitable container, fuel/heat | Food preparation point or valid field heat source |
-| `recipe.food.simple_meal` | One prepared meal | Compatible edible ingredients | Food preparation point |
-| `recipe.shelter.window_barricade` | One secured window opening | Processed wood, fasteners | Hand work at the target opening |
-| `recipe.shelter.door_reinforcement` | Improved door resistance | Processed wood, metal component, fasteners | Hand work at the target door |
-| `recipe.storage.simple_crate` | Basic storage container | Processed wood, fasteners | General workbench |
-| `recipe.repair.clothing_patch` | Partial restoration of compatible clothing | Fabric, fastening/sewing tool | General workbench or valid field work surface |
-| `recipe.repair.hand_tool` | Partial restoration of a compatible hand tool | Metal component or compatible repair material | General workbench |
-| `recipe.utility.rain_collector` | Small rainwater collection module | Suitable container, weather-resistant sheet, fasteners | Valid construction site |
+| Recipe ID | Result | Exact proposed inputs | Work time | Work location |
+|---|---|---|---:|---|
+| `recipe.water.boil_small_batch` | 2 units of safe water | 2 untreated-water units + 1 fuel unit; reusable cooking vessel is required but not consumed | 30 min | Food preparation point or valid field heat source |
+| `recipe.food.simple_meal` | 1 prepared meal | 1 fresh produce unit + 1 compatible staple unit + 1 fuel unit; reusable cooking vessel required | 25 min | Food preparation point |
+| `recipe.shelter.window_barricade` | 1 secured window opening | 3 processed-wood units + 6 fasteners | 60 min | Hand work at target opening |
+| `recipe.shelter.door_reinforcement` | 1 reinforced door | 4 processed-wood units + 1 metal component + 8 fasteners | 120 min | Hand work at target door |
+| `recipe.storage.simple_crate` | 1 basic storage crate | 5 processed-wood units + 8 fasteners | 60 min | General workbench |
+| `recipe.repair.clothing_patch` | Restore 15 condition points to compatible clothing, capped at its maximum | 1 fabric unit + 1 fastener; sewing/fastening tool required and not consumed | 30 min | General workbench or valid field work surface |
+| `recipe.repair.hand_tool` | Restore 15 condition points to a compatible hand tool, capped at its maximum | 1 metal component + 1 fastener; general hand-tool set required and not consumed | 90 min | General workbench |
+| `recipe.utility.rain_collector` | 1 small rainwater collector module | 3 processed-wood units + 1 reusable container + 2 fabric-sheet units + 8 fasteners | 120 min | Valid construction site |
 
 **Hard exclusions from the initial recipe set:** player-crafted firearms, ammunition manufacture, specialist infection medicine, advanced pharmaceuticals, explosives, complex electronics, vehicle engine rebuilding, automated factories and large-scale industrial chains. Weapon maintenance and ordinary equipment repair remain separate bounded procedures.
+
+**Shared quantity rules:** one “unit” is the catalog's smallest practical stack unit; the exact mass/volume metadata belongs to the item catalog. A reusable vessel/tool is reserved for the job and returned in the same condition unless an explicit failure event damages it. Fuel is consumed only when the process begins; if interrupted after work starts, elapsed work is retained and inputs already consumed are not silently refunded. The rain collector produces no water by itself; collection begins only when valid rainfall occurs and available storage capacity exists.
+
+**Repair rule:** the proposed 15-point restoration is a single repair action, not a guaranteed full restoration. A tool/clothing item below the minimum repairable condition requires a recovery or replacement route, not repeated free patching.
 
 Recipe quantities, work durations and condition gains are balancing parameters. Every recipe must still declare exact inputs, substitutes, tool condition, output capacity, interruption behavior and transaction rules in its data record before implementation.
 
