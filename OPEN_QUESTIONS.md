@@ -40,11 +40,18 @@
 - تعیین معیارهای دقیق واجدشرایط‌بودن جانشین و قواعد انتقال نقش‌ها و میراث، بدون تغییر اصل جانشینی و مرگ دائمی مصوب.
 
 ### ارائه، انتشار و کیفیت
-- تکمیل UX/UI، Audio Bible، اولویت زبان‌ها، ترجمه و QA بومی‌سازی.
-- تدوین جزئیات Demo و معیارهای آمادگی Early Access و نسخه 1.0 در چارچوب مدل انتشار مصوب.
-- تبدیل معیارهای پذیرش GDD به سناریوهای آزمون، برنامه QA و benchmark واقعی سخت‌افزار هدف.
+- اسناد پیشنهادی [UX/UI و دسترس‌پذیری](UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md)، [Audio Bible](AUDIO_MUSIC_SOUNDscape_BIBLE.md)، [برنامه QA](QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md) و [برنامه انتشار](PRODUCTION_RELEASE_AND_LAUNCH_PLAN.md) تدوین و در مخزن ثبت شده‌اند؛ جزئیات آن‌ها هنوز Proposed هستند و نیازمند نمونه‌سازی، آزمون و بازبینی‌اند.
+- اولویت زبان‌های انتشار، ترجمه نهایی، انتخاب فونت و QA کامل زبان‌ها همچنان باز است.
+- جزئیات Demo، معیارهای آمادگی Early Access و نسخه 1.0 باید با build واقعی و شواهد QA تعیین شوند؛ سند برنامه انتشار مجوز انتشار نیست.
+- benchmark واقعی MVP روی سخت‌افزار هدف هنوز اجرا/تأیید نهایی نشده است.
 
-مرجع تفصیلی دامنه این کارها و اسناد خروجی موردنیاز: **GDD.md، بخش ۱۹**.
+### خروجی‌های تخصصی تدوین‌شده و ثبت‌شده
+- روایت و جهان: Narrative & Content Bible، Timeline/Truth Ledger، District Bible، Faction Dossiers، Character Bible، Narrative Outline، Quest Catalogs و Dialogue Bible.
+- سیستم‌ها: Survival/Medical، Zombie AI، Combat، Economy/Trade، Crafting/Construction، Community/Faction، Regional Simulation، Environment/Weather و Vehicle.
+- تولید و یکپارچه‌سازی: [Building/Interior/Destruction](BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md)، [Building/Interior/Landmark Level Briefs](BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md)، [Item/Resource Catalog](ITEM_RESOURCE_CONTENT_CATALOG.md)، [Agriculture/Food Production](AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md)، [Progression/Skills/Knowledge](PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md)، [Save/Load/Persistence](SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md)، UX/UI، Audio، Art/Animation، QA و Production/Release.
+- فهرست و بررسی وابستگی‌های میان اسناد در [Specialist Document Register](SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md) نگهداری می‌شود.
+
+این اسناد خروجی طراحی Proposed هستند؛ ثبت آن‌ها به معنی تأیید Canon، پیاده‌سازی یا اعتبارسنجی نیست. مرجع تفصیلی دامنه همچنان **GDD.md، بخش ۱۹** است.
 
 ## 3. موارد فنی و عملیاتی باز
 
@@ -70,6 +77,6 @@
 
 ## 5. گام بعدی
 
-1. تیم طراحی و تولید، خروجی‌های اولویت‌دار بخش ۱۹ GDD را به اسناد و کاتالوگ‌های مشخص تبدیل کند.
-2. پیشنهادهای دارای پیامد محصولی برای بازبینی مالک محصول ارائه شوند؛ جزئیات اجرایی در محدوده مصوب بدون پرسش‌های تکراری پیش بروند.
-3. پس از تدوین معیارهای آزمون و وجود build قابل‌اندازه‌گیری، برنامه QA و benchmark اجرا و شواهد در اسناد وضعیت ثبت شوند.
+1. شکاف‌های باقیمانده به کاتالوگ‌های داده‌ای قابل‌اجرا، level briefs و قراردادهای نسخه‌دار تبدیل شوند؛ از تولید سند تکراری پرهیز شود.
+2. اسناد Proposed از نظر هم‌پوشانی و تعارض با GDD/MVP بازبینی و در صورت نیاز ادغام شوند؛ تصمیم‌های محصولی فقط در نقاط واقعی به مالک محصول ارجاع شوند.
+3. پس از وجود build قابل‌اندازه‌گیری، تست‌های QA و benchmark واقعی اجرا و شواهد در اسناد وضعیت ثبت شوند.
