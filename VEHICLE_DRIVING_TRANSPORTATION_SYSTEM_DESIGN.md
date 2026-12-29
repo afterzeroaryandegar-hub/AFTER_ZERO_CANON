@@ -120,6 +120,37 @@ Use only three vehicle roles in the default full-game release:
 
 Do not ship separate compact/general passenger classes, pickup variants, motorcycles or a full fleet of specialist service vehicles in the default release. Those families remain optional content only if a distinct scenario or measured gameplay need justifies them. No vehicle should be a mandatory key to reach a main-story destination.
 
+### 4.2 Initial vehicle data baseline — Proposed
+
+The three roles below are the only default full-game vehicle archetypes. The broad family list above is a taxonomy reference, not an instruction to ship seven classes.
+
+| Archetype ID | Seats | Cargo limit | Fuel capacity | Baseline consumption | Handling envelope |
+|---|---:|---:|---:|---:|---|
+| `vehicle.compact_passenger` | 4 | 180 kg | 45 L | 8–11 L/100 km | low profile; tight access; top speed target 80 km/h |
+| `vehicle.light_utility_van` | 2–4 | 450 kg | 65 L | 10–14 L/100 km | enclosed cargo; wider turning circle; top speed target 70 km/h |
+| `vehicle.heavy_service` | 2 | 900 kg | 90 L | 18–25 L/100 km | rare authored service role; restricted streets; top speed target 55 km/h |
+
+These are simplified gameplay envelopes, not licensed vehicle specifications. Fuel consumption is measured per traveled distance and adjusted only by bounded load/speed/condition factors. Do not add a second fuel class or separate petrol/diesel chemistry. Remaining range is estimated from current fuel, recent consumption and load; it is never a guaranteed route promise.
+
+**Initial control and handling targets**
+- Low-speed maneuvering: 0–15 km/h; normal travel: 15–45 km/h; high-speed travel: above 45 km/h, within each archetype's cap.
+- Reverse is capped at 8 km/h for the compact car and van, and 5 km/h for the heavy service vehicle.
+- Full-load consumption modifier is initially +15% to +25%; sustained high-speed driving is initially +10% to +20%. Apply only one modifier per causal factor and cap combined consumption uplift at +40%.
+- A valid trip estimate includes distance, expected fuel, route access, load and condition. The world map scale and city traversal time remain Blockout measurements, not assumed kilometer distances.
+
+**Condition and repair data**
+- Condition is 0–100 and maps to five bands: Good 80–100, Worn 60–79, Damaged 35–59, Critical 1–34, Inoperable 0.
+- Bands communicate function; subsystem condition is tracked only when it changes starting, steering/braking, visibility/access or power.
+- A single collision/repair event cannot apply the same condition loss twice. No passive parked-vehicle decay.
+- Initial prototype repair targets: emergency repair restores at most 10 points to one eligible subsystem; workshop repair restores at most 25 points. Both require a declared part, tool, work time and compatible facility. These values are test defaults, not final economy costs.
+- A vehicle cannot become permanently unusable from ordinary travel alone without a communicated cause and a recoverable alternative.
+
+**Cargo and passenger contract**
+- Weight is the hard capacity limit. Coarse cargo tags may prevent oversized or unsafe loads; no exact trunk placement simulation.
+- Occupants count against seats, not cargo weight. Injured passengers use the same health/medical authority as on-foot characters.
+- Cargo has one custody owner during loading, transit, unloading and save/load; passenger state has one vehicle-seat owner.
+- Heavy service vehicles cannot use narrow/local-only routes unless the authored route clearance explicitly permits them.
+
 ## 5. Driving Experience and Controls
 
 ### 5.1 Camera and perspective
