@@ -64,23 +64,23 @@ Not every valuable thing should become an inventory item. Information, access ri
 
 ### 3.1 Proposed ID format
 
-Use uppercase stable identifiers with a category prefix:
+Use lowercase ASCII dotted identifiers with a stable category prefix, matching `ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md`:
 
-- `FOOD_*`
-- `WATER_*`
-- `MED_*`
-- `MAT_*`
-- `TOOL_*`
-- `WEAPON_*`
-- `AMMO_*`
-- `GEAR_*`
-- `UTILITY_*`
-- `DOC_*`
-- `AGRI_*`
-- `ANIMAL_*`
-- `PART_*`
+- `item.food.*`
+- `item.water.*`
+- `item.medical.*`
+- `item.material.*`
+- `item.tool.*`
+- `item.weapon.*`
+- `item.ammo.*`
+- `item.gear.*`
+- `item.utility.*`
+- `item.document.*`
+- `item.agriculture.*`
+- `item.animal.*`
+- `item.part.*`
 
-IDs are semantic enough to be searchable but should not encode balance, rarity, district, language, or a temporary mesh name.
+IDs follow the shared catalog framework: lowercase ASCII, category prefix, stable descriptive token and no localized words or mutable balance values. They must not encode rarity, district or temporary asset names.
 
 ### 3.2 Versioning
 
@@ -296,14 +296,14 @@ The following IDs are proposed naming candidates, not a final item roster. They 
 
 | Candidate ID | Role | MVP status |
 |---|---|---|
-| `FOOD_BASIC_RATION` | Basic food item; carries the approved basic-food restoration rule | Candidate for MVP only if used by its approved survival acceptance flow |
-| `WATER_SAFE_DRINK` | Safe drinking water; carries the approved safe-water restoration rule | Candidate for MVP only if used by its approved survival acceptance flow |
-| `MED_GENERAL` | General medicine; not an infection cure | Outside MVP unless required by approved acceptance |
-| `MED_SPECIAL_INFECTION` | Special medicine governed by approved infection treatment rules | Outside MVP; infection system is excluded from MVP |
-| `TOOL_BASIC_UTILITY` | Generic basic utility tool reference | Candidate only if a current MVP interaction requires it |
-| `WEAPON_MVP_BASIC` | One basic combat item/weapon definition | Only the minimum combat method needed by MVP; exact item choice remains a content decision |
-| `MAT_COMMON_SALVAGE` | Generic salvage resource | Candidate only if the approved MVP loop needs a material pickup |
-| `UTILITY_CONTAINER` | Searchable container interaction/content reference | Container identity is owned by loot/inventory; not necessarily a carried item |
+| `item.food.basic.ration` | Basic food item; carries the approved basic-food restoration rule | Candidate for MVP only if used by its approved survival acceptance flow |
+| `item.water.safe.drink` | Safe drinking water; carries the approved safe-water restoration rule | Candidate for MVP only if used by its approved survival acceptance flow |
+| `item.medical.general` | General medicine; not an infection cure | Outside MVP unless required by approved acceptance |
+| `item.medical.special.infection` | Special medicine governed by approved infection treatment rules | Outside MVP; infection system is excluded from MVP |
+| `item.tool.basic.utility` | Generic basic utility tool reference | Candidate only if a current MVP interaction requires it |
+| `item.weapon.mvp.basic` | One basic combat item/weapon definition | Only the minimum combat method needed by MVP; exact item choice remains a content decision |
+| `item.material.common.salvage` | Generic salvage resource | Candidate only if the approved MVP loop needs a material pickup |
+| `item.utility.container` | Searchable container interaction/content reference | Container identity is owned by loot/inventory; not necessarily a carried item |
 
 MVP implementation must use the smallest set of actual items needed to satisfy `MVP.md`. A candidate row does not itself authorize implementation.
 
@@ -311,32 +311,32 @@ MVP implementation must use the smallest set of actual items needed to satisfy `
 
 | Candidate ID | Intended role | Guardrail |
 |---|---|---|
-| `FOOD_PACKAGED_MEAL` | Packaged food | Use approved basic-food restoration only where that exact item is designated as the basic food |
-| `FOOD_PRESERVED` | Preserved food | Spoilage and preparation only if meaningful and implemented |
-| `FOOD_FRESH_INGREDIENT` | Ingredient for later processing | Not directly consumable unless an explicit use profile exists |
-| `WATER_UNTREATED` | Water with unresolved or unsafe status | Never silently treated as safe |
-| `WATER_TREATED` | Processed water | Safety profile must be authoritative |
-| `MED_DRESSING` | Wound dressing | Injury system owns treatment effect |
-| `MED_GENERAL` | General medicine | Never cures Zombie Infection |
-| `MED_SPECIAL_INFECTION` | Special infection treatment | Only the approved special medicine rules may consume it |
-| `TOOL_MEDICAL_KIT` | Reusable or consumable medical tool kit, depending on approved profile | Avoid duplicate charges for tool and consumed supplies |
+| `item.food.packaged.meal` | Packaged food | Use approved basic-food restoration only where that exact item is designated as the basic food |
+| `item.food.preserved` | Preserved food | Spoilage and preparation only if meaningful and implemented |
+| `item.food.fresh.ingredient` | Ingredient for later processing | Not directly consumable unless an explicit use profile exists |
+| `item.water.untreated` | Water with unresolved or unsafe status | Never silently treated as safe |
+| `item.water.treated` | Processed water | Safety profile must be authoritative |
+| `item.medical.dressing` | Wound dressing | Injury system owns treatment effect |
+| `item.medical.general` | General medicine | Never cures Zombie Infection |
+| `item.medical.special.infection` | Special infection treatment | Only the approved special medicine rules may consume it |
+| `item.tool.medical.kit` | Reusable or consumable medical tool kit, depending on approved profile | Avoid duplicate charges for tool and consumed supplies |
 
 ### 6.3 Materials and repair candidate entries
 
 | Candidate ID | Intended role | Typical owner |
 |---|---|---|
-| `MAT_WOOD_RAW` | Raw wood | Economy / Crafting |
-| `MAT_WOOD_PROCESSED` | Processed wood | Crafting |
-| `MAT_METAL_SCRAP` | Mixed metal salvage | Economy |
-| `MAT_METAL_COMPONENT` | Processed metal component | Crafting |
-| `MAT_FASTENER` | Nails, screws or equivalent grouped fastener resource | Crafting |
-| `MAT_FABRIC` | Reusable fabric material | Economy / Crafting |
-| `MAT_LEATHER` | Leather material | Economy / Crafting |
-| `MAT_GLASS` | Glass material | Economy / Crafting |
-| `MAT_ELECTRICAL` | Electrical component | Crafting / Repair |
-| `MAT_MECHANICAL` | Mechanical component | Crafting / Repair |
-| `MAT_FUEL` | Fuel resource | Economy / Vehicle |
-| `MAT_LUBRICANT` | Maintenance lubricant | Vehicle / Repair |
+| `item.material.wood.raw` | Raw wood | Economy / Crafting |
+| `item.material.wood.processed` | Processed wood | Crafting |
+| `item.material.metal.scrap` | Mixed metal salvage | Economy |
+| `item.material.metal.component` | Processed metal component | Crafting |
+| `item.material.fastener` | Nails, screws or equivalent grouped fastener resource | Crafting |
+| `item.material.fabric` | Reusable fabric material | Economy / Crafting |
+| `item.material.leather` | Leather material | Economy / Crafting |
+| `item.material.glass` | Glass material | Economy / Crafting |
+| `item.material.electrical` | Electrical component | Crafting / Repair |
+| `item.material.mechanical` | Mechanical component | Crafting / Repair |
+| `item.material.fuel` | Fuel resource | Economy / Vehicle |
+| `item.material.lubricant` | Maintenance lubricant | Vehicle / Repair |
 
 These are resource categories, not a claim that every category must be a distinct stack or appear in every district.
 
@@ -344,27 +344,27 @@ These are resource categories, not a claim that every category must be a distinc
 
 | Candidate ID | Intended role | Guardrail |
 |---|---|---|
-| `TOOL_HAND_TOOL_SET` | General repair capability | Exact capability profile remains proposed |
-| `TOOL_CUTTING` | Cutting work | Do not infer weapon stats from tool function |
-| `TOOL_FASTENING` | Fastening/assembly work | Recipe compatibility is explicit |
-| `TOOL_LOCK_ACCESS` | Access tool if the design later supports it | Does not authorize lockpicking as a feature |
-| `GEAR_WEATHER_LAYER` | Clothing/weather protection | Exposure effect requires a defined profile |
-| `GEAR_PROTECTIVE_HEAD` | Head protection | Combat protection requires explicit profile |
-| `GEAR_CARRY_PACK` | Carrying equipment | Must preserve weight-based inventory model |
-| `UTILITY_BATTERY` | Power resource | Usage and charge model remain proposed |
-| `UTILITY_LIGHT_SOURCE` | Portable light | Battery drain only if meaningful and tested |
-| `UTILITY_KEY` | Physical access key | Must reference explicit lock/access identity |
-| `DOC_FIELD_NOTE` | Physical information item | Knowledge unlock is separate from item custody |
+| `item.tool.hand.tool.set` | General repair capability | Exact capability profile remains proposed |
+| `item.tool.cutting` | Cutting work | Do not infer weapon stats from tool function |
+| `item.tool.fastening` | Fastening/assembly work | Recipe compatibility is explicit |
+| `item.tool.lock.access` | Access tool if the design later supports it | Does not authorize lockpicking as a feature |
+| `item.gear.weather.layer` | Clothing/weather protection | Exposure effect requires a defined profile |
+| `item.gear.protective.head` | Head protection | Combat protection requires explicit profile |
+| `item.gear.carry.pack` | Carrying equipment | Must preserve weight-based inventory model |
+| `item.utility.battery` | Power resource | Usage and charge model remain proposed |
+| `item.utility.light.source` | Portable light | Battery drain only if meaningful and tested |
+| `item.utility.key` | Physical access key | Must reference explicit lock/access identity |
+| `item.document.field.note` | Physical information item | Knowledge unlock is separate from item custody |
 
 ### 6.5 Agriculture and animal-product candidates
 
 | Candidate ID | Intended role | Guardrail |
 |---|---|---|
-| `AGRI_SEED_GENERIC` | Generic seed resource for early catalog structure | Does not approve crop species |
-| `AGRI_COMPOST` | Soil amendment | Production and effects remain proposed |
-| `FOOD_HARVEST_PRODUCE` | Harvested produce category | Species and yields remain open |
-| `ANIMAL_FEED_GENERIC` | Feed resource | Does not approve animal roster |
-| `ANIMAL_PRODUCT_RAW` | Generic animal-derived resource | Safety and processing are explicit |
+| `item.agriculture.seed.generic` | Generic seed resource for early catalog structure | Does not approve crop species |
+| `item.agriculture.compost` | Soil amendment | Production and effects remain proposed |
+| `item.food.harvest.produce` | Harvested produce category | Species and yields remain open |
+| `item.animal.feed.generic` | Feed resource | Does not approve animal roster |
+| `item.animal.product.raw` | Generic animal-derived resource | Safety and processing are explicit |
 
 Species, exact food types, crop yields, feed requirements and animal outputs remain subject to the Agriculture specification and future content approval.
 
