@@ -184,6 +184,7 @@ Future metadata may include:
 - feature/schema capability flags.
 - full-game `world_clock_snapshot` owned by SimulationClock: authoritative absolute in-game tick/time, `world_year_index`, `world_day_of_year`, season ID and `days_since_collapse`; calendar fields must be validated against the same clock basis and must not advance independently.
 - full-game inventory stack records: `item_def_id`, measured/discrete quantity, condition where applicable, `freshness_batch_id` where applicable, custody owner and reservation state. The canonical Economy/Storage batch record owns freshness age/expiry, food/water safety state and contamination profile; inventory stores only its batch reference. Item definitions, weights and food-group tags remain in the versioned content manifest and are not duplicated in each save record.
+- full-game route state: stable `route_def_id` and `route_instance_id`, access state per travel mode, current causal blocker/hazard ID, state version and last authoritative update. Static route definitions remain in the content manifest; only mutable route state is saved.
 
 These fields are proposals only. Do not add them to MVP schema without a separately reviewed technical change.
 
