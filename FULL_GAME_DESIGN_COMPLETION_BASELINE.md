@@ -108,6 +108,15 @@ The default First Quiet Morning home contains exactly:
 
 This produces a deliberately short opening buffer: one carried ration plus one home meal, and one carried safe-water unit plus one untreated liter. The untreated water is a future opportunity, not a free safe drink. The opening must remain completable without assuming the player can boil it immediately.
 
+### 2.7 Alternate-scenario opening-home stock manifests — Proposed
+
+- **SCN-02 — Cold Shelter:** the home provides one sealed `item.food.preserved` batch with an authored age of 7 days, one liter of `item.water.untreated`, and one accessible `item.gear.weather.layer` at condition 100. The warm layer is available before the player must enter exposed outdoor space. No firearm, ammunition, special infection medicine or extra safe-water unit is guaranteed.
+- **SCN-03 — Above the Market:** the apartment provides no guaranteed additional food or water beyond the shared carried manifest. The nearby shop uses finite commercial salvage stock and may be partly or wholly depleted; the commercial advantage is a higher number of plausible search opportunities, not guaranteed edible goods or high-tier loot.
+
+All three scenario manifests must use exact item IDs, batch age/freshness, safety state and custody owner. No container may refill or duplicate its stock on reload.
+
+
+
 **Scenario consistency rules**
 - SCN-01's additional food/water quantities are an authored stock budget, not a guarantee of specific brands, recipes or high-quality items. All container contents must use catalog IDs and explicit safety/freshness states.
 - SCN-02's warm layer is a guaranteed accessible item, not a permanent temperature immunity. It must use the ordinary clothing/exposure system and can be lost, damaged or replaced through normal rules.
