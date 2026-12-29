@@ -224,7 +224,9 @@ The following five movements are a proposed organizing model, not mandatory chap
 
 ## 6. Opening sequence — proposed beat sheet
 
-This is a production-oriented sequence outline. It does not prescribe final dialogue, exact time of day, weather, city geography, named characters or a fixed opening cinematic.
+This is a production-oriented sequence outline. It does not prescribe final dialogue, a fixed opening cinematic or a mandatory faction alliance.
+
+**Default scenario setup — Proposed production baseline:** the player begins in an ordinary home in North Homes, on day 12 of early autumn, several months after the collapse. The suggested opening environment is a dry, partly cloudy morning at approximately 17°C with light wind. Supplies are limited and the home is not a prepared base. The player has no fixed biography, compulsory relationship or assigned leadership role. The working town name is Greybridge; it is fictional and has no assigned real-world country or coordinates.
 
 | Beat | Player experience | Narrative delivery | Required system proof |
 |---|---|---|---|
