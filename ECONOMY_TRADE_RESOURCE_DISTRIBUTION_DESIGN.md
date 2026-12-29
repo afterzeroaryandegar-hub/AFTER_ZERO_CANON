@@ -395,7 +395,7 @@ The item catalog owns item-specific storage profiles and the only authoritative 
 - Raw meat: 1 day ambient; 3 days cool.
 - Sealed safe drinking water does not spoil; contamination is an explicit event/state, not an automatic age timer.
 
-“Cool” is a storage capability profile with a validated temperature range, not a synonym for any indoor container. These are initial content defaults; actual spoilage transitions, offline time, contamination and safety consequences require persistence and food-safety prototype validation. Spoilage must not silently apply a second clock in Agriculture or Environment.
+“Cool” is the Item Catalog's sustained 0–10°C, dry/protected storage profile, not a synonym for any indoor container. The Item Catalog defines the only item-specific shelf-life defaults; Economy/Storage owns the single batch-quality clock and the authoritative food/water safety state. Actual spoilage transitions, offline time and contamination consequences still require persistence and food-safety prototype validation. Agriculture and Environment may supply conditions but must not run a second clock.
 
 ### 9.3 Transport
 
