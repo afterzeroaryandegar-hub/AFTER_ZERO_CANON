@@ -455,6 +455,32 @@ Scenario variation may alter what the player knows and which opportunities exist
 
 ---
 
+### 5.1 Default launch scenario activation matrix — Proposed
+
+The same selected 12-card pool is eligible in all three starts, but the opening context and local trigger evidence differ. No card is guaranteed merely because the scenario is selected.
+
+| Quest | SCN-01 First Quiet Morning | SCN-02 Cold Shelter | SCN-03 Above the Market |
+|---|---|---|---|
+| MQ-01 | Required functional opening; North Homes house | Required functional opening; alternate North Homes house | Required functional opening; Market Ward apartment |
+| MQ-03 | After the player leaves the immediate home area and finds a human trace | Same; trace may be weather-damaged or delayed | Same; trace may be in a shop/service area |
+| MQ-04 | First credible contact may be Common Ground | Contact may be delayed until a shelter/route need creates a credible meeting | Contact may be a trader, household or community representative |
+| MQ-05 | Only after a real message/relay artifact is discovered | Only after a real artifact is discovered; no guaranteed working radio | Same; physical note/courier trace is an equally valid substitute |
+| MQ-06 | When a chosen destination or service makes a route decision relevant | Cold exposure and limited safe routes may increase relevance, but no forced crossing | Dense commercial routes create local alternatives; no mandatory bridge gate |
+| MQ-07 | Only when a real patient/provider/capacity shortage exists | May appear earlier if cold-related injury/care need is authored; do not invent new illness | Only when a real care need and provider exist |
+| MQ-08 | Only when a useful repair/worksite need exists | May concern shelter heat or a practical repair if supported by the item/recipe catalog | May concern a shop/workshop asset if present |
+| MQ-09 | When a credible food-continuity opportunity exists | Seasonal storage and limited fresh food can alter the opportunity | Commercial salvage may provide short-term food; longer-term continuity remains optional |
+| MQ-11 | Only after two traceable accounts or one record-preservation opportunity exists | Same; no scenario-specific historical truth | Same; commercial records may be one source |
+| MQ-12 | Only when a real collective decision exceeds one person's capacity | Same; cold-weather resource allocation may provide context | Same; local access/resource coordination may provide context |
+| MQ-14 | Only after sufficient local consequences accumulate | Same threshold principle; winter conditions do not force a crisis | Same threshold principle; market density does not force a crisis |
+| MQ-15 | Only on death, handover or a genuine continuity transition | Same | Same |
+
+**Global safeguards**
+- Each scenario begins with the player as an ordinary survivor and no assigned faction, mandatory companion or protected named character.
+- A scenario may delay, substitute or omit a card when its real trigger, actor, location or resource is absent. It must never fabricate a character or world fact to satisfy a checklist.
+- SCN-02's cold start must be survivable using the authored warm layer and nearby shelter options; it must not create unavoidable exposure damage.
+- SCN-03's commercial start must not grant guaranteed high-tier loot or a firearm.
+- Main-quest activation is opportunity-driven, not a linear chapter lock. Refusal and non-intervention remain valid outcomes.
+
 ## 6. Character and faction reference policy
 
 The following are optional references, never required cast lists:
