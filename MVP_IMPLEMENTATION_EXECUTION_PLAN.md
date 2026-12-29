@@ -28,7 +28,7 @@ The P0 benchmark is not representative of MVP content. Its results must not be u
 
 ### 1.2 Not yet implemented
 
-The current Game repository is a technical foundation. The following MVP gameplay is not yet implemented as an integrated playable loop:
+The current Game repository baseline inspected for this plan is `AFTER_ZERO_GAME/main` at commit `3a5e58a05b677438a189d3cd8ce9fe7025c00026`. Its authored source tree contains the Main/SessionController composition root, Player movement/camera scripts, the P0 neighborhood and benchmark harness; `docs/ARCHITECTURE_CONTRACTS.md` explicitly labels interaction as a future contract, and the SaveCoordinator remains a reserved node. No interaction, inventory, survival, zombie or production persistence gameplay scripts/scenes appear in the inspected tree. The following MVP gameplay is therefore not yet implemented as an integrated playable loop:
 - production interaction and building entry/exit;
 - doors and searchable containers;
 - item definitions, scavenging and inventory;
@@ -304,7 +304,7 @@ Do not escalate routine code organization, test fixture design, internal naming,
 ## 12. Status and evidence ledger
 
 At creation:
-- P0 Foundation: **COMPLETE**, evidence recorded in `P0_EXECUTION_PLAN.md`.
+- P0 Foundation: **COMPLETE**, evidence recorded in `P0_EXECUTION_PLAN.md`; Game `main` baseline inspected at `3a5e58a05b677438a189d3cd8ce9fe7025c00026`.
 - P1: **NOT STARTED / NOT VERIFIED**.
 - P2: **NOT STARTED / NOT VERIFIED**.
 - P3: **NOT STARTED / NOT VERIFIED**.
