@@ -40,7 +40,7 @@ Rules:
 
 ## 2. Current specialist document register
 
-The current root inventory contains 39 files. The following 28 are specialist design documents:
+The current root inventory contains 40 files. The following 29 are specialist design documents:
 
 | # | Document | Primary coverage | Status / boundary |
 |---:|---|---|---|
@@ -70,8 +70,9 @@ The current root inventory contains 39 files. The following 28 are specialist de
 | 24 | `PRODUCTION_RELEASE_AND_LAUNCH_PLAN.md` | Demo, Early Access, 1.0, offline packaging, monetization and mod scope | Proposed; no release authorization |
 | 25 | `SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md` | Save ownership, transactions, recovery, content versions and compatibility | Proposed; MVP architecture unchanged |
 | 26 | `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md` | Building identity, interior tiers, access, occlusion, partial destruction, persistence and level-design handoff | Proposed; MVP remains a small authored neighborhood |
-| 27 | `ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md` | Stable item/resource IDs, shared schema, taxonomy, distribution and validation | Proposed framework; no final roster or numeric balance approved |
-| 28 | `VERSIONED_ITEM_RESOURCE_CONTENT_CATALOG.md` | Stable item/resource IDs, immutable definitions, runtime stock separation, ownership, catalog versioning and validation | Proposed; starter entries are candidates, not approved content |
+| 27 | `ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md` | Shared schema, taxonomy, stack/weight/condition rules, ownership, distribution and validation framework | Proposed framework; no final roster or numeric balance approved |
+| 28 | `ITEM_RESOURCE_CONTENT_CATALOG.md` | Candidate item/resource roster, domain profiles, effects, provenance, integration and MVP candidate subset | Proposed; entries and IDs are not approved content |
+| 29 | `BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md` | Building/interior/landmark archetypes, room types, points of interest and candidate level briefs | Proposed; no city geography or final location roster approved |
 
 ## 3. Core and operational document register
 
@@ -222,6 +223,9 @@ This review checks the main boundaries represented in the current documents. It 
 **Risk to watch:** using a successful smoke test or a documentation milestone as proof of release readiness.
 
 ## 5. Known open decisions and unknowns
+
+**Additional content-schema consistency risk:** `ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md` proposes lowercase dotted IDs, while `ITEM_RESOURCE_CONTENT_CATALOG.md` currently uses uppercase category-prefixed IDs. Both remain Proposed. A single convention must be selected and validated before any IDs are used in source code, shipped content, or saves; no convention is approved by this register.
+
 
 The following remain open or unknown in the current reference set; this register does not resolve them:
 
