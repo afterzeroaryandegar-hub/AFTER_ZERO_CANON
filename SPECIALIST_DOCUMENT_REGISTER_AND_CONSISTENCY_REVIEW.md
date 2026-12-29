@@ -1,9 +1,9 @@
 # AFTER ZERO — Specialist Document Register & Cross-System Consistency Review
 
-- Status: **WORKING PRODUCTION REGISTER — REVIEWED AGAINST CURRENT MAIN BRANCH**
+- Status: **WORKING PRODUCTION REGISTER — UPDATED AGAINST GDD 1.1 COMPLETION BRANCH**
 - Review date: 2026-12-29
 - Repository: `afterzeroaryandegar-hub/AFTER_ZERO_CANON`
-- Branch: `main`
+- Branch: `gdd/complete-canon-2026-12-29`
 - Root inventory at review: 44 files (33 specialist documents and 11 core/operational documents).
 - Purpose: maintain the authoritative document map, identify coverage and duplication, record cross-system invariants and separate design readiness from implementation evidence.
 - This register does not approve Proposed documents, change product decisions or expand MVP 0.1.
@@ -73,6 +73,8 @@ All documents in Section 2 are **WORKING DRAFT — PROPOSED; NOT CANON**, unless
 | 29 | `WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md` | Active/near/distant regional simulation | Proposed; no MVP expansion |
 | 30 | `WORLD_TIMELINE_TRUTH_LEDGER.md` | Timeline, truth/knowledge/rumor boundaries | Proposed; no MVP expansion |
 | 31 | `ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md` | Zombie perception, memory, pursuit, search and attack | Proposed; no MVP expansion |
+| 32 | `MVP_VERTICAL_SLICE_LEVEL_DESIGN_BRIEF.md` | Compact MVP neighborhood topology, Safehouse, building/POI composition, zombie encounter routes and acceptance mapping | Proposed level brief; no MVP scope expansion |
+| 33 | `MVP_IMPLEMENTATION_EXECUTION_PLAN.md` | Dependency-ordered P1–P5 MVP work packages, implementation gates, test mapping, risks and evidence ledger | Proposed execution plan; does not change MVP scope or phase status |
 
 ## 3. Core and operational document register
 
@@ -115,6 +117,7 @@ This is a document-level review of authority boundaries and major system interfa
 ### 4.4 Environment and survival
 - Environment owns weather, season and ambient conditions; Survival/Health owns exposure and health effects.
 - Approved human thresholds remain cold danger below 5°C and heatstroke danger above 30°C.
+- GDD 1.1 proposes four seasons in a 360-day year (90 days each); this is Proposed, while the opening season and exact climate remain unspecified.
 - Crop thresholds must be crop-specific; human thresholds are not agricultural rules.
 - Avoid parallel weather clocks or duplicate environmental modifiers.
 
@@ -123,7 +126,7 @@ This is a document-level review of authority boundaries and major system interfa
 - Inventory remains weight/capacity-based, not grid/slot-based.
 - Economy/storage owns quantities, reservations and custody; crafting, agriculture and trade request transactions.
 - Food safety and infection treatment remain separate domain rules.
-- No universal currency, exact prices, final loot tables or production yields are approved.
+- GDD 1.1 proposes direct barter and no mandatory universal currency; exact exchange values, prices, final loot tables and production yields are not approved.
 - ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md defines shared schema/validation; ITEM_RESOURCE_CONTENT_CATALOG.md proposes candidate IDs/entries.
 - Candidate item IDs now follow the framework's lowercase dotted convention; they remain Proposed and are not approved for shipped code or saves.
 
@@ -135,10 +138,11 @@ This is a document-level review of authority boundaries and major system interfa
 
 ### 4.7 Narrative, factions, characters and succession
 - Truth, character knowledge, belief and rumor remain distinct.
-- Proposed faction names, leaders, histories and locations are not Canon.
+- The city is fictional and compact; proposed faction names, leaders, histories and exact locations are not Canon.
+- GDD 1.1 proposes 3–4 major groups; the six dossiers are optional role templates that may be merged, represented by networks/independent survivors, or omitted.
 - Character identity, skills, traits and knowledge are distinct state concepts.
 - A successor does not automatically inherit the deceased character's personal skills; shared knowledge and teaching may preserve selected capability.
-- Eligibility thresholds and detailed legacy mechanics remain proposed design work.
+- Eligibility thresholds and detailed legacy mechanics remain Proposed.
 
 ### 4.8 Art, animation and gameplay state
 - Stylized Realistic 3D identity and elevated-oblique camera remain approved.
@@ -177,22 +181,22 @@ This is a document-level review of authority boundaries and major system interfa
 ## 5. Known open decisions and unknowns
 
 ### Product/world
-- Exact city, country, geography, climate and real-world architectural reference.
-- City scale, district boundaries and final landmark roster.
-- Starting season/date/opening weather.
-- Cause of collapse, origin of infection and exact timeline.
-- Final faction names, leaders, locations and relationships.
-- Final named character roster and narrative canon.
+- City identity is resolved as fictional and compact; no real city, country, coordinates or detailed geographic backstory is required.
+- Exact authored district layout, routes, limited landmark roster and final building placement remain delegated content work, not Product Owner blockers.
+- Opening season, starting weather and exact fictional climate remain unspecified; the four-season/360-day model in GDD 1.1 is Proposed.
+- Cause of collapse, origin of infection and exact historical timeline intentionally remain unknown unless a future story requirement justifies a concrete proposal.
+- Final faction names, leaders, locations and relationships remain Proposed; GDD 1.1 targets only 3–4 major groups in the compact city.
+- Final named character roster and narrative canon remain Proposed.
 
 ### Systems/content/balance
-- Exact survival, injury, treatment, combat and zombie balance values.
-- Final item roster, item weights, stack limits, prices, loot tables and scarcity values.
+- Final tested balance values for survival, injury, treatment, combat and zombie behavior; initial proposal ranges now exist in GDD 1.1.
+- Final item roster, item weights, stack limits, loot tables and scarcity values; the weight-based inventory model is fixed, but catalog values remain Proposed.
 - Food/crop/animal species, yields and production schedules.
-- Trade valuation model and any exchange medium.
-- Recipe catalog, construction modules and final skill taxonomy.
-- Successor eligibility thresholds.
-- Vehicle roster and driving parameters.
-- Final building/landmark roster and level briefs.
+- Trade valuation coefficients; direct barter without a mandatory universal currency is the current Proposed direction.
+- Recipe catalog, construction modules and skill capability details; compact skill domains and proficiency bands are Proposed in GDD 1.1.
+- Successor criteria and personal/shared legacy transfer details remain Proposed pending cross-document alignment.
+- Vehicle roster and per-model driving parameters; three broad vehicle families and simplified condition/fuel bands are Proposed in GDD 1.1.
+- Final building/landmark roster and level briefs, kept proportionate to the compact fictional city.
 
 ### UX/audio/art
 - Final UI layout, typography, icons and controller mappings.
@@ -236,15 +240,12 @@ No new Product Owner question is raised by this register. Existing unresolved it
 
 ## 8. Review limitations
 
-This review used the current root inventory and targeted reads of GDD, MVP, DECISIONS, OPEN_QUESTIONS, TECHNICAL_ARCHITECTURE, P0_EXECUTION_PLAN, README and specialist documents directly related to the latest deliverables. It is not a full line-by-line review of every paragraph in all 33 specialist documents, a source-code audit or a runtime test. The cross-system matrix is a coordination baseline; each system's exact field and event contracts still require implementation-time validation.
+This revision includes a full root inventory check (44 files: 33 specialist documents and 11 core/operational documents), targeted reads of the GDD and all high-risk cross-document authorities, and focused consistency corrections for city identity/scale, narrative stages/endings/scenarios, faction count, seasonal proposals and guaranteed special-medicine access. It is not yet a paragraph-by-paragraph audit of every line in all 33 specialist documents, a source-code audit or a runtime test.
 
-A deeper review should inspect all numeric rules, stable IDs, content references, persistence fields and event contracts before those schemas are implemented or content is locked.
+Remaining specialist review must verify exact numeric rules, stable IDs, content references, persistent fields, transaction contracts and event ownership. Proposed designs must remain distinct from approved Canon and implementation evidence.
 
 ## 9. Completion statement
 
 The repository has a product authority layer, approved MVP and P0 technical baseline, and a broad Proposed specialist design set. Specialist documents remain distinct from implementation, balance validation, runtime tests and release approval.
 
 No new product decision is approved by this register. **MVP 0.1 remains unchanged.**
-| 32 | `MVP_VERTICAL_SLICE_LEVEL_DESIGN_BRIEF.md` | Compact MVP neighborhood topology, Safehouse, building/POI composition, zombie encounter routes and acceptance mapping | Proposed level brief; no MVP scope expansion |
-
-| 33 | `MVP_IMPLEMENTATION_EXECUTION_PLAN.md` | Dependency-ordered P1–P5 MVP work packages, implementation gates, test mapping, risks and evidence ledger | Proposed execution plan; does not change MVP scope or phase status |
