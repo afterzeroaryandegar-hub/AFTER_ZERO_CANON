@@ -819,19 +819,26 @@ The MVP may use authored, finite item placement and simple inventory transaction
 
 ## 22. Open design questions
 
-These questions remain unresolved:
-- Is any common exchange medium desirable, or should barter remain the default?
-- Which resource categories require exact condition and provenance tracking?
-- What is the final resource/item catalog and unit convention?
-- Which production systems belong in the first full release?
-- How much price/value information should the player see?
-- What storage and spoilage complexity improves gameplay rather than adding chores?
-- Which services can be traded, and how are they scheduled?
-- What is the intended economic scale and update cadence after profiling?
-- How should scenario starts alter initial stock without creating dominant strategies?
-- Which economic systems are essential to first release versus later content?
+### 22.1 Recommended default-scenario economic policy — Proposed
 
-No answer is approved by this document.
+- **Exchange:** direct barter, negotiated exchange and recorded favors/obligations. No universal currency, mandatory cash inventory, interest system or global price ticker in the first full-game release.
+- **Trade information:** show exact quantities and condition when the player commits an exchange; use local availability bands (Abundant, Available, Tight, Scarce, Critical, Unavailable) for broader market knowledge. Do not pretend that barter has one objective universal monetary value.
+- **Condition/provenance:** track condition only where it changes use or safety: perishable food, water contamination, medicine expiry/handling, fuel safety, tools/equipment durability and committed/contaminated materials. Ordinary bulk materials use quantity and ownership/custody; do not add durability to every plank, bolt or scrap unit.
+- **Units:** discrete objects use count; liquids use volume; bulk construction materials use weight or a simple standardized bundle. The item catalog owns the final item-specific unit and stack metadata. The player inventory remains weight/capacity based.
+- **First-release economic activities:** scavenging, direct trade, basic food/water processing, limited crop production, repair, and a small number of community services. No deep industrial automation, complex commodity futures, or player-run universal market.
+- **Tradeable services:** medical care, repair, transport, route information and labor may be exchanged only when a real provider, capacity, time window and fulfillment state exist. A promise is an obligation, not delivered stock.
+- **Storage/spoilage:** only goods with a meaningful safety or quality consequence degrade. Storage conditions affect the relevant goods; no arbitrary daily decay of all inventory.
+- **Scenario stock:** initial stock is authored or seeded within bounded local scarcity bands and settlement needs. Never guarantee a dominant trade loop or duplicate resources through scenario resets.
+- **Simulation cadence:** exact update frequency is a performance parameter. Nearby transactions are immediate and authoritative; inactive regions use scheduled/coarse updates while preserving provenance and ledger reconciliation.
+
+### 22.2 Remaining validation work
+
+- Measure local scarcity, trade fairness, resource throughput and player inventory burden in repeatable scenarios.
+- Validate that barter remains legible without a universal currency and that favors/obligations cannot duplicate goods.
+- Tune scarcity bands, storage duration, service capacity and regional update cadence from prototype data.
+- Freeze item-specific units and condition rules during the content-schema audit.
+
+These are Proposed defaults and evidence gates, not new Canon or permission to expand MVP 0.1.
 
 ## 23. Change governance
 
