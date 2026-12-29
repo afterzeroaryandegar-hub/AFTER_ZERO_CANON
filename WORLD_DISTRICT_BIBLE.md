@@ -140,6 +140,21 @@ World & District Bible مرجع مشترک World Design، Level Design، Environ
 
 این گراف حداقل اتصال لازم را مشخص می‌کند؛ کوچه‌ها و میان‌بُرهای محلی درون هر ناحیه هستند و به تعداد نواحی یا شبکه بزرگراهی اضافه منجر نمی‌شوند.
 
+**Route IDs — Proposed:** شش اتصال پایه باید شناسه تعریف مستقل داشته باشند تا رویدادهای مسدودشدن مسیر و مأموریت‌ها به متن نام ناحیه وابسته نباشند.
+
+| Route definition ID | اتصال |
+|---|---|
+| `route.def.north_homes_old_centre` | North Homes ↔ Old Centre |
+| `route.def.old_centre_market_ward` | Old Centre ↔ Market Ward |
+| `route.def.old_bridge` | Old Centre ↔ Riverside Works، از پل قدیمی |
+| `route.def.market_ward_riverside_works` | Market Ward ↔ Riverside Works، مسیر خدماتی |
+| `route.def.market_ward_south_edge` | Market Ward ↔ South Edge |
+| `route.def.south_edge_alternate_crossing` | South Edge ↔ Riverside Works، گذرگاه دوم رودخانه |
+
+نمونه واقعی هر مسیر در World با `route.inst.<world_id>.<stable_placement_key>` ساخته می‌شود. رویدادهای Route Disruption باید به شناسه نمونه مسیر، نسخه وضعیت و علت واقعی آن ارجاع دهند؛ تغییر نام نمایشی ناحیه یا مسیر نباید شناسه را عوض کند. میان‌بُرهای داخلی پس از Blockout می‌توانند route instanceهای بیشتری داشته باشند، اما گراف پایه همچنان همین شش اتصال می‌ماند.
+
+
+
 **Travel-scale blockout target — Proposed:** the shortest practical foot route between the farthest two town edges should take approximately 6–9 minutes at the baseline walk pace, excluding scavenging, combat and pauses. Adjacent district anchors should generally be 1–2.5 minutes apart. These are first-blockout pacing targets, not map dimensions or Canon distances. If the blockout exceeds them, reduce spacing or remove empty travel corridors before considering faster movement or additional transport systems. The river and alternate crossing should create a readable route choice, not force a long detour across a large map.
 
 
