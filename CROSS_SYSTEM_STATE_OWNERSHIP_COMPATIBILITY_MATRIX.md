@@ -43,7 +43,7 @@ This matrix does not:
 - create a universal event bus or ECS;
 - require asynchronous saves, cloud services, databases or networking;
 - approve a save schema version or migration;
-- select final item/building/skill ID syntax where source documents conflict;
+- invent new ID namespaces or silently override the stable-ID contracts owned by specialist catalogs;
 - define exact balance values, content rosters, geography, or release commitments;
 - authorize any system excluded from MVP 0.1.
 
@@ -242,17 +242,37 @@ Keep separate:
 
 One version number must not be overloaded to represent all content and persistence compatibility.
 
-### 8.2 Conflicts requiring resolution before implementation
+### 8.2 Stable identity register and validation rules
 
-- ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md and ITEM_RESOURCE_CONTENT_CATALOG.md currently align on lowercase ASCII dotted item IDs. Validate every candidate ID against that grammar and reject duplicates before authoring code or persistent references.
-- BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md now proposes a shared lowercase dotted namespace for building/landmark/POI definitions and deterministic world-scoped instance IDs; BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md supplies the definition/instance/room/portal identity fields. Reconcile exact local-key/version rules before persistent implementation.
-- Character progression and community simulation must distinguish personal skills from collective knowledge and role assignments.
-- Narrative facts, character knowledge, beliefs and rumors must remain separate.
-- Vehicle cargo, economy stock and regional transit must share one custody state model.
-- Agriculture harvests, food processing and storage must share one item/stock transaction boundary.
-- Weather/time and survival exposure must not create parallel clocks or duplicate modifiers.
+The current proposed catalogs define these namespaces. This register consolidates them; it does not promote Proposed content to Canon.
 
-These are design integration issues, not Product Owner decisions unless they alter approved product rules. A delegated technical/content owner may propose a resolution; product-level changes remain with the Product Owner.
+| Domain | Stable identity form | Owning reference / rule |
+|---|---|---|
+| Items | `item.<category>.<name>` | ITEM_RESOURCE_CONTENT_CATALOG.md; lowercase ASCII dotted IDs; unique and never reused for a different item |
+| Recipes | `recipe.<category>.<name>` | CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md; versioned recipe IDs reference item IDs |
+| Player competencies | `skill.fieldcraft`, `skill.medical_care`, `skill.melee`, `skill.firearms`, `skill.repair_fabrication`, `skill.food_production` | PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md; display names/localization do not alter identity |
+| Named proposed cast | `CHR_NPC_001`–`CHR_NPC_005` | CHARACTER_BIBLE.md; display names are not persistent keys; generated survivors use persistent world-scoped runtime IDs |
+| Faction/community | `FAC_COMM_001`, `FAC_LOG_002`, `FAC_MED_003`, `FAC_WORK_004`, `FAC_SEC_005`, `FAC_FIELD_006` | FACTION_DOSSIERS.md; relation/event/rumor/leader/asset records use their declared FAC_* record families |
+| Main quests | `MQ-##` | MAIN_QUEST_CATALOG.md; card ID is stable across scenario substitutions |
+| Side quests | `SQ-###` | SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md; card ID is stable across scenario substitutions |
+| Dynamic event families | `DE-###` | SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md; event instance ID is separate from family ID and causal source ID |
+| District definitions | `district.def.old_centre`, `district.def.north_homes`, `district.def.market_ward`, `district.def.riverside_works`, `district.def.south_edge` | WORLD_DISTRICT_BIBLE.md; district names are display labels, not identifiers |
+| Buildings | `building.def.<archetype>`, `building.inst.<world_id>.<stable_placement_key>` | BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md; rooms/doors/portals are scoped to a stable building instance |
+| Landmarks / POIs | `landmark.def.<archetype>`, `landmark.inst.<world_id>.<stable_placement_key>`; `poi.def.<type>.<archetype>`, `poi.inst.<world_id>.<stable_placement_key>` | Building/landmark catalog and WORLD_DISTRICT_BIBLE.md; instances are deterministic for a given world/content version |
+| Crops / animal groups | `crop.potato`, `crop.cabbage`, `crop.carrot`, `crop.dry_bean`; `animal.group.poultry`, `animal.group.goats` | AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md; physical outputs use shared item IDs |
+| Vehicles | `vehicle.compact_passenger`, `vehicle.light_utility_van`, `vehicle.heavy_service` | VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md; instance IDs are world-scoped and separate from archetype IDs |
+| Knowledge records | `knowledge.<domain>.<topic>` | PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md; source, scope, confidence and transfer policy are required |
+
+**Cross-reference validation requirements**
+- Validate all literal references against the authoritative catalog before content freeze; a mention in prose is not a definition.
+- Reject duplicate IDs within a namespace and reject an ID reused for a different logical entity.
+- Definition ID/version and runtime instance ID must remain separate.
+- Localization, display-name edits and asset replacement do not change stable IDs.
+- Scenario substitution changes actor/location references and availability records, not the underlying quest/event family ID.
+- Unknown required IDs fail closed. Optional retired content may be skipped only under an explicit owner-defined fallback.
+- A future validator should emit missing reference, duplicate definition, stale version, illegal namespace and dangling instance errors with file/line provenance.
+
+The namespace forms above are now specified at the design-contract level. Full repository-wide reference validation and runtime save compatibility remain production validation tasks; no migration or save schema change is authorized.
 
 ### 8.3 Missing or retired content
 
