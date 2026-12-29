@@ -115,10 +115,10 @@ Each vehicle definition should identify a stable archetype ID and content versio
 
 Use only three vehicle roles in the default full-game release:
 1. **Compact passenger car:** local travel, two to four occupants depending on the authored archetype, modest cargo, good access through narrow streets.
-2. **Utility pickup or light van:** choose one primary body style for the default content set; flexible cargo and equipment transport, but exposed or limited cargo protection.
+2. **Light utility van:** flexible enclosed cargo and equipment transport; bulkier handling and restricted access compared with the compact passenger car.
 3. **Heavy service vehicle:** one rare authored vehicle for a specific logistics/recovery/maintenance role; high fuel demand, poor maneuverability and strict route access.
 
-Do not ship separate compact/general passenger classes, multiple pickup/van body variants, motorcycles or a full fleet of specialist service vehicles in the default release. Those families remain optional content only if a distinct scenario or measured gameplay need justifies them. No vehicle should be a mandatory key to reach a main-story destination.
+Do not ship separate compact/general passenger classes, pickup variants, motorcycles or a full fleet of specialist service vehicles in the default release. Those families remain optional content only if a distinct scenario or measured gameplay need justifies them. No vehicle should be a mandatory key to reach a main-story destination.
 
 ## 5. Driving Experience and Controls
 
@@ -180,7 +180,7 @@ Fuel creates planning decisions around distance, load, condition, and access. It
 
 ### 6.2 Proposed representation
 
-A vehicle stores a compatible fuel type, current quantity, capacity, and a simple validity state. Use one normalized quantity internally. The UI may show a gauge and approximate remaining range; range is an estimate, not a guarantee.
+A vehicle stores one shared compatible fuel class, current quantity in liters, capacity, and a simple validity state. All three default vehicle roles use this same fuel class; separate gasoline/diesel grades, octane, additives and fuel chemistry are excluded. The UI may show a gauge and approximate remaining range; range is an estimate, not a guarantee.
 
 ### 6.3 Consumption factors
 
@@ -517,22 +517,26 @@ Any MVP change requires separate review and explicit Product Owner approval.
 
 ## 21. Open Design and Engineering Work
 
-Delegated future work:
-1. Establish a compact vehicle archetype catalogue aligned with district identity and world scale.
-2. Prototype simplified driving under the approved elevated camera.
-3. Define collision classes and obstacle interaction.
-4. Define the minimum useful fuel representation and validate range estimates.
-5. Define the smallest mechanical condition model that creates meaningful decisions.
-6. Coordinate repair parts/facilities with crafting and equipment.
-7. Coordinate cargo custody/transfers with inventory and economy.
-8. Coordinate passenger safety/injury with character health.
-9. Define vehicle sound events with zombie perception.
-10. Define route compatibility and obstruction data with world navigation.
-11. Define regional transport inputs/outputs with simulation and community systems.
-12. Validate persistence without changing MVP save scope.
-13. Benchmark physics, active vehicle count, and regional abstraction on target hardware.
+The default-scenario roster and fuel abstraction are now proposed:
+- Compact passenger car, light utility van, and one rare heavy service vehicle.
+- One shared fuel class measured in liters; no grade/chemistry simulation.
+- Fuel, cargo, passenger, condition, sound and route state have explicit system owners.
+- Vehicles are useful but never mandatory to complete a main-story destination.
 
-Escalate to the Product Owner before approving materially new vehicle classes, exact fuel scarcity/consumption/repair costs, vehicle theft, armed vehicle combat, vehicle construction, complex recovery, MVP inclusion, or save-schema expansion.
+Remaining work is prototype/integration validation:
+1. Prototype simplified driving under the approved elevated camera.
+2. Define collision classes and obstacle interaction.
+3. Tune fuel capacity, consumption and range from measured traversal and scarcity scenarios.
+4. Validate the minimal mechanical condition model and repair costs.
+5. Coordinate repair parts/facilities with crafting and equipment.
+6. Coordinate cargo custody/transfers with inventory and economy.
+7. Coordinate passenger safety/injury with character health.
+8. Validate vehicle sound events with zombie perception.
+9. Validate route compatibility and obstruction data with world navigation.
+10. Validate regional transport inputs/outputs with simulation and community systems.
+11. Validate persistence and benchmark physics/active vehicle count on target hardware.
+
+Do not add vehicle classes, fuel grades, vehicle combat, vehicle construction or complex recovery without a distinct approved product need. MVP 0.1 remains unchanged.
 
 ## 22. Definition of Done
 
