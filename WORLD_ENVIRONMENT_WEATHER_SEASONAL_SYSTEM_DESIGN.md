@@ -690,7 +690,7 @@ The full-game environment design is ready for implementation planning when:
 - Every environmental fact has one authoritative owner.
 - Approved temperature boundaries and exposure thresholds are preserved.
 - Approved zombie responses to wind, fog, rain, heat, cold, toxic gas, and smoke are represented without contradiction.
-- Season and starting-climate unknowns remain explicitly unresolved until approved.
+- The 360-day calendar, four 90-day seasons and default early-autumn opening conditions are documented as Proposed baselines; no proposed climate or calendar value is represented as Canon until approved.
 - Weather transitions are causal, bounded, and persistent.
 - Player exposure is calculated by the health system, not duplicated by environment.
 - Visibility and sound masking are consumed by the relevant perception systems.
