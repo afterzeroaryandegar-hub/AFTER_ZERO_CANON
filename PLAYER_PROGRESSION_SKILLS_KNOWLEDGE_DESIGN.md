@@ -290,6 +290,29 @@ A manual may remain a physical inventory item while its contents, once studied, 
 
 Information may be incomplete, outdated or mistaken. Narrative truth, rumors and character belief remain governed by the World Timeline Truth Ledger and Narrative systems. A skill does not make false information true.
 
+### 7.3 Initial reusable knowledge-definition registry — Proposed
+
+These definitions are available to personal and institutional records. They describe what a record means; they do not grant every character or faction the knowledge automatically.
+
+| Definition ID | Scope | Transfer policy | Default freshness / limit |
+|---|---|---|---|
+| `knowledge.medical.basic_triage` | Personal; may be institutionally taught | Teachable with a capable instructor and valid practice | No automatic time expiry; capability may still be limited by skill/tools |
+| `knowledge.infection.bite_case_correlation` | Personal or institutional observation | Shareable only with source and uncertainty preserved | Confidence capped at Medium; never implies knowledge of infection origin or cure |
+| `knowledge.utility.local_pump_maintenance` | Local/site-specific | Teachable and recordable through a valid maintenance log | Stales when the relevant installation is modified or materially damaged |
+| `knowledge.utility.generator_isolation` | Personal/site-specific | Teachable with a valid safety procedure | Stales when the generator/electrical configuration changes |
+| `knowledge.route.old_bridge_last_seen` | Personal/local route observation | Shareable with timestamp, route and source | Stale after 2 world-days unless reverified |
+| `knowledge.route.alternate_crossing_last_seen` | Personal/local route observation | Shareable with timestamp, route and source | Stale after 2 world-days unless reverified |
+| `knowledge.community.public_needs` | Institutional/community | Shareable within declared community access policy | Revalidate after 1 world-day or any major stock/population change |
+| `knowledge.community.active_agreements` | Institutional/community | Shareable to parties with a valid access path | Invalidated by agreement completion, breach, expiry or amendment |
+| `knowledge.shelter.school_layout` | Personal/local building knowledge | Shareable by direct report or recorded map | Stales only after a structural/access change |
+| `knowledge.repair.basic_tool_safety` | Personal/practical procedure | Teachable through supervised practice | No automatic time expiry; does not grant advanced repair competence |
+
+**Registry rules**
+- Each acquisition record references one definition ID and records its own source, scope, confidence, location and verification time.
+- The same definition may be known by several characters/factions, but each acquisition is a separate record with its own provenance and freshness.
+- A definition never stores current world truth, current inventory quantity or current route passability. Those facts remain with their authoritative owner systems.
+- New knowledge definitions require a stable ID, clear scope, transfer policy, staleness rule and a testable player-facing consequence; do not create a definition for a vague rumor or flavor-only sentence.
+
 ## 8. Traits and personal attributes
 
 Traits describe tendencies, not direct skill ranks. Candidate trait dimensions may include:
