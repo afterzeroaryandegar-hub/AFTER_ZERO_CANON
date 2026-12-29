@@ -40,7 +40,7 @@ Rules:
 
 ## 2. Current specialist document register
 
-The current root inventory contains 40 files. The following 29 are specialist design documents:
+The current root inventory contains 42 files. The following 31 are specialist design documents:
 
 | # | Document | Primary coverage | Status / boundary |
 |---:|---|---|---|
@@ -211,7 +211,21 @@ This review checks the main boundaries represented in the current documents. It 
 
 **Risk to watch:** a visual-only wall fade being mistaken for a gameplay opening, or a destructible component invalidating a required route.
 
-### 4.13 QA and release governance
+### 4.13 Character skills and succession
+
+**Consistency rule:**
+- Character skills, knowledge, traits and attributes remain distinct concepts.
+- Practical capability informs task suitability but does not override health, tools, time or materials.
+- The next generation does not copy the previous character's personal skill state; collective records and teaching may support learning.
+- No XP/level system or skill screen is added to MVP.
+
+**Risk to watch:** duplicate skill values in Character, Crafting and Community records, or progression that makes succession meaningless.
+
+### 4.14 Content catalog and building brief overlap
+
+The repository currently contains parallel Proposed building/landmark catalog documents and more than one Proposed item catalog/framework. They are not separate approvals. Before production data authoring, compare schemas, choose one primary source per domain, merge useful unique material and mark superseded drafts clearly. Do not allow duplicate IDs or conflicting content rosters.
+
+### 4.15 QA and release governance
 
 **Consistency rule:**
 - QA evidence is separate from design readiness.
@@ -311,3 +325,8 @@ A later deep consistency pass should inspect every cross-reference, numeric rule
 The current Canon repository has a defined product authority layer, approved MVP and P0 technical baseline, and a broad specialist design set. The documents remain distinct from implementation, test evidence, balance validation and release approval.
 
 No new product decision is approved by this register. MVP 0.1 remains unchanged.
+
+
+| 29 | `CHARACTER_SKILLS_LEARNING_PROGRESSION_DESIGN.md` | Practical skills, learning, training, delegation and generational knowledge | Proposed; no XP tree or MVP skill system |
+| 30 | `BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md` | Building/interior/landmark archetypes, room grammars and level briefs | Proposed; overlaps with row 31; consolidate before production |
+| 31 | `BUILDING_LANDMARK_CONTENT_CATALOG_AND_LEVEL_BRIEFS.md` | Building/landmark content taxonomy, stable IDs and level briefs | Proposed; overlaps with row 30; consolidate before production |
