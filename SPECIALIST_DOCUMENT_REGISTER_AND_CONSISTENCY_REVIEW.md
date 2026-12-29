@@ -3,7 +3,8 @@
 - Status: **WORKING PRODUCTION REGISTER — REVIEWED AGAINST CURRENT MAIN BRANCH**
 - Review date: 2026-12-29
 - Repository: `afterzeroaryandegar-hub/AFTER_ZERO_CANON`
-- Branch: `main`
+- Source baseline: `main` at `564cb68042febf2968c268ed323515dad33486fa`
+- Completion update branch: `design/full-game-design-completion-2026-12-29`
 - Root inventory at review: 44 files (33 specialist documents and 11 core/operational documents).
 - Purpose: maintain the authoritative document map, identify coverage and duplication, record cross-system invariants and separate design readiness from implementation evidence.
 - This register does not approve Proposed documents, change product decisions or expand MVP 0.1.
