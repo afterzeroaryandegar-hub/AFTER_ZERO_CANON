@@ -650,6 +650,81 @@ Every catalog build should verify:
 - no crafting chain creates net resources unintentionally;
 - no item effect bypasses an approved survival/infection rule.
 
+## 16.4 Proposed full-game item data baseline (not Canon)
+
+The following is the first coherent authoring baseline for the selected full-game content envelope. It fills the initial mass, unit, stack and condition metadata gap without authorizing MVP implementation. All masses are kilograms; liquid quantities are measured in liters and their mass is shown only for carry-weight calculation. A stack may contain only one compatible condition/quality batch.
+
+| Item ID | Physical unit / baseline mass | Max stack | Condition / storage rule |
+|---|---:|---:|---|
+| `item.food.basic.ration` | 1 ration / 0.45 kg | 10 | sealed; 180 days unopened |
+| `item.food.packaged.meal` | 1 meal / 0.45 kg | 10 | sealed; 180 days unopened |
+| `item.food.preserved` | 1 portion / 0.30 kg | 20 | preserved; 90 days after opening/handling |
+| `item.food.fresh.ingredient` | 1 unit / 0.25 kg | 20 | freshness batch; 5 days ambient, 10 days cool |
+| `item.food.staple.basic` | 1 unit / 0.50 kg | 20 | dry sealed staple; 180 days |
+| `item.food.prepared.meal` | 1 meal / 0.50 kg | 10 | freshness batch; 1 day ambient, 3 days cool |
+| `item.water.safe.drink` | 1 L / 1.00 kg | 10 L | sealed safe water; no spoilage clock while sealed |
+| `item.water.untreated` | 1 L / 1.00 kg | 10 L | safety state unresolved/unsafe; contamination profile required |
+| `item.water.treated` | 1 L / 1.00 kg | 10 L | safe only after a valid treatment transaction; sealed storage |
+| `item.medical.dressing` | 1 dressing / 0.05 kg | 20 | dry; no condition unless contaminated |
+| `item.medical.general` | 1 dose / 0.10 kg | 10 | batch expiry/handling; never cures infection |
+| `item.medical.special.infection` | 1 dose / 0.05 kg | 1 | unique consumable; expiry disabled unless authored evidence requires it |
+| `item.tool.medical.kit` | 1 kit / 1.50 kg | 1 | reusable condition 0–100 |
+| `item.material.wood.raw` | 1 bundle / 1.00 kg | 20 | no condition |
+| `item.material.wood.processed` | 1 board unit / 0.75 kg | 20 | no condition |
+| `item.material.metal.scrap` | 1 salvage unit / 0.50 kg | 20 | no condition |
+| `item.material.metal.component` | 1 component / 0.40 kg | 20 | no condition |
+| `item.material.fastener` | 1 fastener / 0.02 kg | 100 | no condition |
+| `item.material.fabric` | 1 fabric unit / 0.20 kg | 20 | no condition |
+| `item.material.fabric.sheet` | 1 sheet unit / 0.50 kg | 10 | no condition; distinct recipe input |
+| `item.material.leather` | 1 unit / 0.25 kg | 20 | no condition |
+| `item.material.glass` | 1 pane unit / 0.50 kg | 10 | no condition |
+| `item.material.electrical` | 1 component / 0.15 kg | 20 | no condition |
+| `item.material.mechanical` | 1 component / 0.35 kg | 20 | no condition |
+| `item.material.fuel` | 1 L / 0.75 kg | 20 L | single shared vehicle/crafting fuel class; finite stock |
+| `item.material.lubricant` | 0.25 L / 0.23 kg | 8 units | sealed; condition not tracked |
+| `item.tool.hand.tool.set` | 1 set / 3.00 kg | 1 | reusable condition 0–100 |
+| `item.tool.cutting` | 1 tool / 0.90 kg | 1 | reusable condition 0–100 |
+| `item.tool.fastening` | 1 tool / 0.60 kg | 1 | reusable condition 0–100 |
+| `item.gear.weather.layer` | 1 garment / 0.70 kg | 1 | condition 0–100; exposure profile explicit |
+| `item.gear.protective.head` | 1 item / 1.20 kg | 1 | condition 0–100; protection profile explicit |
+| `item.gear.carry.pack` | 1 pack / 1.00 kg | 1 | condition 0–100; modifies capacity only through Inventory owner |
+| `item.utility.battery` | 1 battery / 0.25 kg | 10 | charge state only if a supported device consumes it |
+| `item.utility.light.source` | 1 light / 0.40 kg | 1 | reusable condition; battery use only for defined models |
+| `item.utility.key` | 1 key / 0.02 kg | 1 | persistent access identity; non-stackable |
+| `item.document.field.note` | 1 document / 0.05 kg | 10 | custody separate from learned knowledge |
+| `item.weapon.melee.club.improvised` | 1 weapon / 1.20 kg | 1 | condition 0–100 |
+| `item.weapon.melee.crowbar` | 1 weapon/tool / 2.50 kg | 1 | shared tool/combat condition 0–100 |
+| `item.weapon.melee.hatchet` | 1 weapon/tool / 1.10 kg | 1 | shared tool/combat condition 0–100 |
+| `item.weapon.melee.knife.kitchen` | 1 weapon / 0.30 kg | 1 | condition 0–100 |
+| `item.weapon.firearm.handgun.compact` | 1 weapon / 0.85 kg | 1 | condition 0–100 |
+| `item.weapon.firearm.shotgun.pump` | 1 weapon / 3.40 kg | 1 | condition 0–100 |
+| `item.weapon.firearm.carbine.semi_auto` | 1 weapon / 3.20 kg | 1 | condition 0–100 |
+| `item.ammo.handgun` | 1 cartridge / 0.012 kg | 50 | compatible family only |
+| `item.ammo.shotgun.shell` | 1 shell / 0.045 kg | 25 | compatible family only |
+| `item.ammo.carbine` | 1 cartridge / 0.012 kg | 60 | compatible family only |
+| `item.agriculture.seed.potato` | 1 planting unit / 0.10 kg | 10 | dry sealed batch |
+| `item.agriculture.seed.cabbage` | 1 planting unit / 0.02 kg | 10 | dry sealed batch |
+| `item.agriculture.seed.carrot` | 1 planting unit / 0.02 kg | 10 | dry sealed batch |
+| `item.agriculture.seed.dry_bean` | 1 planting unit / 0.10 kg | 10 | dry sealed batch |
+| `item.agriculture.compost` | 1 bag / 5.00 kg | 4 | no condition |
+| `item.food.crop.potato` | 1 kg harvest unit / 1.00 kg | 20 | freshness batch; 14 days cool, 5 days warm/ambient |
+| `item.food.crop.cabbage` | 1 head / 0.80 kg | 10 | freshness batch; 10 days cool, 4 days warm/ambient |
+| `item.food.crop.carrot` | 1 kg harvest unit / 1.00 kg | 20 | freshness batch; 21 days cool, 7 days warm/ambient |
+| `item.food.crop.dry_bean` | 1 kg dry harvest unit / 1.00 kg | 20 | dry sealed; 180 days |
+| `item.food.animal.egg` | 1 egg / 0.06 kg | 24 | freshness batch; 14 days cool, 5 days warm/ambient |
+| `item.food.animal.milk` | 1 L / 1.03 kg | 5 L | raw milk; 2 days cool, 6 hours warm/ambient; must be processed before safe-use profile |
+| `item.food.animal.meat` | 1 kg / 1.00 kg | 10 | raw meat; 3 days cool, 1 day warm/ambient; safety profile required |
+
+**Catalog rules for this baseline**
+- The values above are Proposed authoring defaults, not approved balance or real-world simulation claims. Adjust only through a versioned content change and a recorded reason.
+- “Cool” means a defined protected storage profile; it is not a hidden refrigerator. Ambient values apply only when the item has no valid protected storage.
+- Spoilage changes freshness/quality first. It must not silently turn every expired item into instant poison; food safety is a separate explicit state.
+- Unopened sealed shelf-life, opened shelf-life and contaminated status are separate fields. The economy/storage owner runs the only spoilage clock.
+- Liquids use liters for recipe quantities; inventory weight uses the listed mass conversion. Do not count both liters and kilograms as two separate carried quantities.
+- Stack limits are per homogeneous batch. Different freshness, contamination or condition states split stacks.
+- The generic agriculture/animal fallback IDs are category references, not recipe inputs where a crop- or product-specific ID exists.
+- Recipe references are normalized as follows: simple meal uses `item.food.fresh.ingredient` + `item.food.staple.basic` and produces `item.food.prepared.meal`; boiling uses `item.water.untreated` and produces `item.water.treated`; rain collector construction uses `item.material.fabric.sheet`. Reusable cooking vessel is a required tool profile, not a consumed input.
+
 ## 17. MVP 0.1 boundary
 
 MVP item implementation is restricted to what is required by `MVP.md`:
