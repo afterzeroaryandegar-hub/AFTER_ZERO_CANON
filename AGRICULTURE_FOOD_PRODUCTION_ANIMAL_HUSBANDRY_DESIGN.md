@@ -803,6 +803,8 @@ Use stable domain IDs for crop plots and animal groups, and the shared Item Cata
 
 Harvest and animal production commit through one Inventory/Storage transaction. Crop plots and animal groups do not own duplicate physical output stock. If the destination cannot accept the output, the production event remains pending or uses an explicitly authored overflow destination; it must never delete or duplicate output.
 
+Animal drinking-water demand uses the shared `item.water.safe.drink` stock by default; no separate animal-water item class is introduced. A future non-potable source may be used only when the Water owner explicitly marks its quality safe for that animal use. Irrigation water remains a separate water-system request and does not receive the human drinking-water restoration profile.
+
 ### Crop baselines
 
 Calendar convention: 360-day year; spring days 1–90, summer 91–180, autumn 181–270, winter 271–360. The default scenario's “day 12 of early autumn” means year-day 192. Crop windows are approximate eligibility windows, not guarantees of harvest.
