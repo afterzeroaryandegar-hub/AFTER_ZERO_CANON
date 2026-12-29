@@ -356,7 +356,24 @@ These are resource categories, not a claim that every category must be a distinc
 | `item.utility.key` | Physical access key | Must reference explicit lock/access identity |
 | `item.document.field.note` | Physical information item | Knowledge unlock is separate from item custody |
 
-### 6.5 Agriculture and animal-product candidates
+### 6.5 Combat and ammunition candidate entries
+
+| Candidate ID | Intended role | Guardrail |
+|---|---|---|
+| `item.weapon.melee.club.improvised` | Common improvised blunt weapon | Low durability; no specialist upgrade tree |
+| `item.weapon.melee.crowbar` | Dual-purpose utility melee | Tool and combat wear share one authoritative condition |
+| `item.weapon.melee.hatchet` | Compact edged/utility melee | Distinct role; not a family of cosmetic variants |
+| `item.weapon.melee.knife.kitchen` | Emergency close-range melee | Very short reach and high contact risk |
+| `item.weapon.firearm.handgun.compact` | Portable emergency firearm | Uses the handgun ammunition family |
+| `item.weapon.firearm.shotgun.pump` | Close-range firearm | Uses shotgun shells; high noise and deliberate reload |
+| `item.weapon.firearm.carbine.semi_auto` | Mid-range firearm | Uses the carbine ammunition family; ammunition remains scarce |
+| `item.ammo.handgun` | Handgun cartridges | One shared compatibility family; no caliber variants in the initial roster |
+| `item.ammo.shotgun.shell` | Shotgun shells | One shared compatibility family |
+| `item.ammo.carbine` | Carbine cartridges | One shared compatibility family |
+
+These are first-release candidate definitions derived from the compact combat roster. They do not establish weapon statistics, real-world brands, exact ammunition counts or loot probabilities.
+
+### 6.6 Agriculture and animal-product candidates
 
 | Candidate ID | Intended role | Guardrail |
 |---|---|---|
