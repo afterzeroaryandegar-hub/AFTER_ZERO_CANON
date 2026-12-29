@@ -262,13 +262,13 @@ The prior sections 5–9 document the state before the delegated design-completi
 ### 10.2 Delegated design topics addressed
 
 - Fictional setting: compact town of Greybridge (working name), unnamed country, one river, five broad areas and a limited landmark roster.
-- Default scenario: temperate four-season climate; proposed early-autumn day 12 opening in North Homes, mild dry morning and limited supplies; internal calendar is 360 days.
+- Default scenario: temperate four-season climate; proposed early-autumn day 12 opening in North Homes, approximately four months after collapse, mild dry morning and limited supplies; internal calendar is 360 days.
 - World scale: continuous, readable and intentionally bounded; no GTA-scale metropolitan sprawl.
 - Narrative: five broad movements, a fragile local human network, four primary ending families plus succession and open-continuation overlays and player freedom to refuse involvement.
 - History: concise collapse timeline; infection origin and definitive collapse cause remain intentional unknowns.
 - Communities and cast: six reusable community concepts, a five-person proposed core cast with relationship/arc alternatives, and a default scenario with three substantial communities plus a loose courier network.
 - Default content shortlist: 12 main-quest IDs, 8 side-quest candidates and 8 dynamic-event families selected from the existing proposed catalogs; remaining cards stay optional/alternate content.
-- Gameplay: integrated direction for survival, infection, zombie behavior, combat, inventory, crafting, trade, agriculture, vehicles, community, legacy and regional simulation. Proposed first-release content is bounded to seven weapon roles, three vehicle roles, four crops, optional chickens/goats, six player-facing skills and roughly 25–40 persistent survivors across the default scenario.
+- Gameplay: integrated direction for survival, infection, zombie behavior, combat, inventory, crafting, trade, agriculture, vehicles, community, legacy and regional simulation. Proposed first-release content is bounded to seven weapon roles, three vehicle roles, ten building archetypes, four crops, optional chickens/goats, six player-facing skills and roughly 25–40 persistent survivors across the default scenario.
 - Presentation: minimal HUD, small primary screen set, early English/Persian localization planning, readable stylized-realistic art and gameplay-led sound.
 - Experience defaults: 12x normal time, proposed 24x fast-forward and 60x sleep; three difficulty presets that do not alter infection rules; English/Persian first-localization recommendation; stylized-realistic visual direction and original adaptive cinematic audio.
 - Production: bounded 12/8/8 default content shortlist, content priorities, balancing classifications, performance constraints and design-completion gates.
