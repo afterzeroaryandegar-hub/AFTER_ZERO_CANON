@@ -248,3 +248,43 @@ No new product decision is approved by this register. **MVP 0.1 remains unchange
 | 32 | `MVP_VERTICAL_SLICE_LEVEL_DESIGN_BRIEF.md` | Compact MVP neighborhood topology, Safehouse, building/POI composition, zombie encounter routes and acceptance mapping | Proposed level brief; no MVP scope expansion |
 
 | 33 | `MVP_IMPLEMENTATION_EXECUTION_PLAN.md` | Dependency-ordered P1–P5 MVP work packages, implementation gates, test mapping, risks and evidence ledger | Proposed execution plan; does not change MVP scope or phase status |
+
+
+## 10. Design completion update — 2026-12-29
+
+The prior sections 5–9 document the state before the delegated design-completion pass. The following update supersedes their Product Owner question and design-backlog interpretation where they conflict with the current completion baseline.
+
+### 10.1 New integrated reference
+
+`FULL_GAME_DESIGN_COMPLETION_BASELINE.md` consolidates the Project Director's recommended full-game design direction. It intentionally keeps the game compact and production-conscious. It does not replace the specialist specifications or amend approved product decisions.
+
+### 10.2 Delegated design topics addressed
+
+- Fictional setting: compact town of Greybridge, unnamed country, one river crossing, five broad areas and a limited landmark roster.
+- World scale: continuous, readable and intentionally bounded; no GTA-scale metropolitan sprawl.
+- Narrative: four broad movements, a fragile local human network, multiple outcome families and player freedom to refuse involvement.
+- History: concise collapse timeline; infection origin and definitive collapse cause remain intentional unknowns.
+- Communities and cast: six reusable community roles and a small functional character roster; not every group/person must appear in every scenario.
+- Gameplay: integrated direction for survival, infection, zombie behavior, combat, inventory, crafting, trade, agriculture, vehicles, community, legacy and regional simulation.
+- Presentation: minimal HUD, small primary screen set, early English/Persian localization planning, readable stylized-realistic art and gameplay-led sound.
+- Production: content priorities, balancing classifications, performance constraints and design-completion gates.
+
+### 10.3 Current status distinctions
+
+| Area | Status after this pass |
+|---|---|
+| Product identity and approved decisions | Approved; unchanged |
+| MVP 0.1 scope | Approved; unchanged |
+| Integrated full-game design direction | Consolidated recommendation baseline |
+| Specialist system details and content entries | Existing domain documents remain Proposed where marked |
+| Numeric balance | Requires playable prototype and repeatable evidence |
+| Performance target | Requires benchmark on representative hardware |
+| UX/accessibility | Requires usability and localization QA |
+| Save/restore and succession | Requires executable validation |
+| Demo / Early Access / 1.0 readiness | Requires build, QA evidence and production review |
+
+### 10.4 Remaining work is evidence-driven, not a new Product Owner questionnaire
+
+The remaining work is to prototype and validate the proposed baseline, resolve actual contradictions discovered by deeper numeric/ID/event review, and gather performance, persistence, usability and QA evidence. The deliberate narrative unknowns are not defects and must not be filled with invented certainty.
+
+No implementation, runtime test, benchmark, balance pass or release gate is claimed by this documentation update.
