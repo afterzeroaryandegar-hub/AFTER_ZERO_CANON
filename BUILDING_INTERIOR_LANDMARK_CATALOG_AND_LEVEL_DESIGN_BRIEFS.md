@@ -127,7 +127,7 @@ Do not place a function merely because its district label suggests it. Every ins
 | Candidate ID | Archetype | Interior grammar | Primary design value |
 |---|---|---|---|
 | `building.def.industrial.workshop` | Repair workshop | work bay, tool storage, service entry | repair/crafting context |
-| `building.def.industrial.warehouse` | Warehouse | loading, storage zones, office/service core | large-scale navigation and resource risk |
+| `building.def.industrial.warehouse` | Small warehouse | loading, storage zones, office/service core | bounded storage navigation and resource risk |
 | `building.def.industrial.depot` | Transport depot | vehicle/service bays, dispatch, storage | route and logistics context |
 | `building.def.industrial.utility` | Utility building | control/service rooms, restricted access | infrastructure storytelling and system dependencies |
 | `building.def.industrial.factory.small` | Small production facility | work floor, utility, storage, office | industrial history and material context |
@@ -222,10 +222,10 @@ Room archetypes are semantic starting points. A final room must be composed and 
 
 | Candidate ID | Role | Player-facing purpose |
 |---|---|---|
-| `landmark.def.tall.silhouette` | Distant skyline anchor | orientation across multiple streets |
+| `landmark.def.tall.silhouette` | One modest vertical anchor (e.g. water tower or steeple) | orientation across the compact town; no high-rise skyline required |
 | `landmark.def.civic.node` | Civic/public anchor | district identity and route convergence |
 | `landmark.def.transport.node` | Transit/transport anchor | route structure and travel history |
-| `landmark.def.industrial.mass` | Large industrial silhouette | industrial district readability |
+| `landmark.def.industrial.mass` | Bounded industrial/service anchor | Riverside Works readability without a large factory district |
 | `landmark.def.medical.anchor` | Medical landmark | high-level orientation, not a guaranteed resource |
 | `landmark.def.water.edge` | Water/river/canal edge where geography supports it | natural boundary and route choice |
 | `landmark.def.green.edge` | Park/green-space edge | contrast, sightline and environmental context |
