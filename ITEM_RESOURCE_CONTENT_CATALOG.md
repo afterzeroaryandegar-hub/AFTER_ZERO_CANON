@@ -23,7 +23,7 @@ The catalog must support a grounded survival economy without turning inventory i
 6. A catalog entry does not imply that the item appears in MVP, is guaranteed in a location, or has been balanced.
 7. No system may create a substitute item silently when a referenced ID is missing.
 8. No random loot, restock or save restore may duplicate consumed or transferred resources.
-9. Exact numeric values remain unset unless already approved in the governing source.
+9. Exact numeric values are not Canon unless approved in the governing source. A separately labeled Proposed authoring baseline may supply provisional mass, stack, freshness and handling metadata for cross-document consistency; balance-sensitive effects, prices, spawn quantities and combat performance remain unset or prototype-tuned.
 10. The catalog must remain usable offline and must not require paid APIs or online services.
 
 ## 2. Authority, ownership and scope
