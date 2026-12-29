@@ -765,7 +765,7 @@ These tasks are delegated to the relevant design, engineering, UX, and QA discip
 5. Define treatment station and doctor capacity without violating concurrent-treatment rules.
 6. Validate treatment time reductions from medical facility upgrades.
 7. Specify the exact ordering of infection threshold changes, warnings, and treatment completion at the same world-time boundary.
-8. Design and validate guaranteed special-medicine opportunity across valid World Seeds.
+8. Implement and validate the deterministic primary/fallback special-medicine access rule across every valid World Seed and approved start scenario.
 9. Validate all thresholds and warning UX in a representative playtest.
 10. Confirm save/load invariants and large-time-step catch-up behavior.
 
