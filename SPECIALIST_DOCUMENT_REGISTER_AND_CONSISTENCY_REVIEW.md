@@ -4,7 +4,7 @@
 - Review date: 2026-12-29
 - Repository: `afterzeroaryandegar-hub/AFTER_ZERO_CANON`
 - Branch: `main`
-- Root inventory at review: 43 files (32 specialist documents and 11 core/operational documents).
+- Root inventory at review: 44 files (33 specialist documents and 11 core/operational documents).
 - Purpose: maintain the authoritative document map, identify coverage and duplication, record cross-system invariants and separate design readiness from implementation evidence.
 - This register does not approve Proposed documents, change product decisions or expand MVP 0.1.
 
@@ -236,7 +236,7 @@ No new Product Owner question is raised by this register. Existing unresolved it
 
 ## 8. Review limitations
 
-This review used the current root inventory and targeted reads of GDD, MVP, DECISIONS, OPEN_QUESTIONS, TECHNICAL_ARCHITECTURE, P0_EXECUTION_PLAN, README and specialist documents directly related to the latest deliverables. It is not a full line-by-line review of every paragraph in all 31 specialist documents, a source-code audit or a runtime test. The cross-system matrix is a coordination baseline; each system's exact field and event contracts still require implementation-time validation.
+This review used the current root inventory and targeted reads of GDD, MVP, DECISIONS, OPEN_QUESTIONS, TECHNICAL_ARCHITECTURE, P0_EXECUTION_PLAN, README and specialist documents directly related to the latest deliverables. It is not a full line-by-line review of every paragraph in all 33 specialist documents, a source-code audit or a runtime test. The cross-system matrix is a coordination baseline; each system's exact field and event contracts still require implementation-time validation.
 
 A deeper review should inspect all numeric rules, stable IDs, content references, persistence fields and event contracts before those schemas are implemented or content is locked.
 
@@ -246,3 +246,5 @@ The repository has a product authority layer, approved MVP and P0 technical base
 
 No new product decision is approved by this register. **MVP 0.1 remains unchanged.**
 | 32 | `MVP_VERTICAL_SLICE_LEVEL_DESIGN_BRIEF.md` | Compact MVP neighborhood topology, Safehouse, building/POI composition, zombie encounter routes and acceptance mapping | Proposed level brief; no MVP scope expansion |
+
+| 33 | `MVP_IMPLEMENTATION_EXECUTION_PLAN.md` | Dependency-ordered P1–P5 MVP work packages, implementation gates, test mapping, risks and evidence ledger | Proposed execution plan; does not change MVP scope or phase status |
