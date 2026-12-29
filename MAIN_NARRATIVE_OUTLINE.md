@@ -669,19 +669,23 @@ MVP 0.1 is a small survival vertical slice. This outline does not expand or rein
 
 ## 17. Open production questions — not immediate blockers
 
-These questions are for later content development and evidence-based proposals. They do not block creation of this outline and do not require immediate Product Owner answers.
+The delegated narrative recommendations are now bounded:
+- Three authored starting scenarios share one city and one ruleset: First Quiet Morning, Cold Shelter and Above the Market.
+- The default scenario uses Common Ground as the first substantial social contact; Lifeline, The Works and Relay Network enter only through credible local evidence or opportunity. No alliance is forced.
+- The default authored pool contains 12 selected main-quest candidates, 8 side-quest candidates and 8 dynamic-event families. Selection means eligible content, not mandatory completion.
+- Five proposed recurring characters provide the default human anchors; any may be absent, dead, replaced by a role-equivalent or never encountered in a scenario.
+- MQ-14 expresses the turning point through accumulated local facts (service capacity, routes, resources, agreements and losses), not a world-saving crisis or final boss.
+- Four primary outcome families are presented through stateful epilogues; succession/legacy and open continuation are continuity overlays, not additional mandatory campaign endings.
+- Ending evaluation reads transparent facts: community/service viability, relationships and obligations, routes, people, preserved resources/knowledge and successor eligibility.
+- Infection origin and definitive collapse cause remain Unknown. Evidence may support competing interpretations but does not force a final explanation.
+- If the player character dies, MQ-15 and Character Bible succession rules apply. With no eligible successor, the current playable line ends and the world/community is summarized; no random successor is created.
 
-- Which starting scenarios best demonstrate distinct survival conditions while preserving the same world identity?
-- Which human communities, if any, should be visible early in the full game?
-- How many major authored narrative threads can production support without reducing systemic depth?
-- Which characters should be central across multiple scenario variants, and which should be replaceable?
-- How should the main narrative's turning point be expressed in the world simulation?
-- Which ending families merit bespoke scenes, and which can be communicated through stateful epilogues?
-- What minimum world-state facts are needed to make ending evaluation transparent and robust?
-- How much of the collapse's history should remain unknown to the player, and should any part ever become discoverable?
-- How should story continuity be represented when the player character dies before reaching a major narrative milestone?
+Remaining work is production validation:
+- Test whether the three starts are meaningfully distinct without changing the city's identity.
+- Validate quest activation, refusal, absence/death handling and epilogue transparency in playable builds.
+- Complete final dialogue, localization and branching QA after the relevant characters and scenes are implemented.
 
-Any question that changes approved product identity, the player's freedom, the multiple-ending model, succession or MVP scope must be escalated before implementation. Other details can be developed by the narrative and design teams.
+These are prototype/content QA gates, not immediate Product Owner questions. Escalate only if future proposals change approved product identity, player freedom, multiple-ending model, succession or MVP scope.
 
 ## 18. Continuity and consistency checklist
 
