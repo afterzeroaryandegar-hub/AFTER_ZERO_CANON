@@ -353,7 +353,7 @@ Use environmental sound and infected vocalizations as primary information channe
 - Windows PC and fully offline remain the release baseline.
 - Godot 4.8 Stable, Compatibility Renderer and GDScript remain the approved technology baseline under D-013.
 - The user's low-end laptop is a mandatory representative target for profiling, not a promise that every final scene will meet the target without measurement.
-- 40 FPS is the minimum target and 50 FPS preferred on the target machine; resolution and graphics settings must be recorded with each benchmark.
+- 40 FPS is the minimum target and 50 FPS preferred on the target machine. The primary Proposed validation profile is 1280×720 Low on Godot 4.8 Compatibility, with the reproducible frame-time gates defined in QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md; 1080p is not required.
 - Prioritize bounded AI counts, pooled effects, limited dynamic lights, simplified distant simulation, reusable assets and predictable save operations.
 - Do not build an enormous world and then attempt to optimize it later. The compact town is a core performance and quality decision.
 
