@@ -574,7 +574,7 @@ The following 18 patterns are an initial design pool, not a production quota. Al
 
 ## 14. Time advancement and scheduling
 
-The GDD defines an initial SimulationClock concept: normal time at 12× real time, sleep/rest at 60×, a one-second in-game fixed step, and a maximum of six steps per frame. These are product-level starting specifications and must be respected by implementation unless changed through the proper approval process.
+The GDD defines an initial SimulationClock concept: normal time at 12× real time, an optional Proposed 24× fast-forward mode in safe/low-pressure states, sleep/rest at 60×, a one-second in-game fixed step, and a maximum of six steps per frame. The 24× mode is disabled during combat or immediate danger; sleep/rest is interrupted by a credible threat. These are product-level starting specifications and must be respected by implementation unless changed through the proper approval process.
 
 This document does not create additional simulation rates. Systems should use the authoritative clock and schedule only work that is due.
 
