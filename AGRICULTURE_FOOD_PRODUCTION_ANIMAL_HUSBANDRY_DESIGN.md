@@ -803,7 +803,7 @@ Use stable domain IDs for crop plots and animal groups, and the shared Item Cata
 
 Harvest and animal production commit through one Inventory/Storage transaction. Crop plots and animal groups do not own duplicate physical output stock. If the destination cannot accept the output, the production event remains pending or uses an explicitly authored overflow destination; it must never delete or duplicate output.
 
-Animal drinking-water demand uses the shared `item.water.safe.drink` stock by default; no separate animal-water item class is introduced. A future non-potable source may be used only when the Water owner explicitly marks its quality safe for that animal use. Irrigation water remains a separate water-system request and does not receive the human drinking-water restoration profile.
+Animal drinking-water demand uses the shared `item.water.safe.drink` stock by default; no separate animal-water item class is introduced. A future non-potable source may be used only when the Water owner explicitly marks its quality safe for that animal use. Irrigation water remains a separate water-system request and does not receive the human drinking-water restoration profile. Harvested potato/cabbage/carrot and egg/milk/meat outputs use the Item Catalog's `fresh_ingredient` recipe group; dry beans use its `staple` group. Agriculture does not author separate hunger effects or duplicate meal items.
 
 ### Crop baselines
 
