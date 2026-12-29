@@ -89,20 +89,18 @@ Every persistent vehicle field has one authoritative writer. Consumers may recei
 
 ## 4. Vehicle Role Taxonomy
 
-The full game should use a compact, role-based roster. These are proposed families, not a commitment to include every family in the first release.
+The full game should use three broad, role-based vehicle families, matching GDD 1.1. This is a compact proposed roster, not a commitment to include every family or every model in the first release.
 
-| Proposed family | Primary utility | Trade-off |
+| Proposed family | Included variants / primary utility | Trade-off |
 |---|---|---|
-| Compact passenger vehicle | Low-profile local travel and a small passenger group | Limited cargo and rough-route access |
-| General passenger vehicle | Balanced passenger and cargo utility | Moderate fuel use and limited protection |
-| Utility/pickup vehicle | Flexible cargo and equipment transport | Exposed cargo and larger profile |
-| Van/light cargo vehicle | High enclosed cargo capacity | Bulkier handling and restricted access |
-| Heavy transport vehicle | Large loads and community logistics | High fuel demand, difficult maneuvering, route restrictions |
-| Two-wheeled/light mobility vehicle | Narrow access and low resource demand | Very limited cargo/passenger capacity and high rider exposure |
-| Specialized service vehicle | A justified authored role such as medical, maintenance, or recovery | Scarcity, specialist upkeep, or limited availability |
+| Passenger / سواری | Compact or general passenger cars; local travel and a small passenger group | Limited cargo and rough-route access |
+| Utility / pickup | Flexible cargo and equipment transport; selected utility variants | Exposed cargo and larger profile |
+| Cargo / van | Enclosed cargo and community logistics; light van or modest delivery variants | Bulkier handling, higher fuel demand or restricted access |
+
+A specialist role such as medical, maintenance or recovery should be a variant of one of these families where practical, not a fourth mandatory family. Two-wheeled vehicles and heavy trucks are excluded from the initial proposed roster unless a clear gameplay need justifies them.
 
 Roster rules:
-- Prefer a few strongly differentiated vehicles over many cosmetic variants.
+- Keep the active roster within the three broad families above; prefer strongly differentiated variants over many cosmetic models.
 - Each archetype must have a clear gameplay role.
 - Variants should share data and systems where possible.
 - A rare vehicle must not be a universal upgrade.
