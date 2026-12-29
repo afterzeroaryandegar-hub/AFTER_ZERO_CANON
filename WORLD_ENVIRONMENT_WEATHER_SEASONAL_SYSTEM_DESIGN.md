@@ -73,9 +73,9 @@ These values are product decisions. This document does not change them.
 - Frame drops must not create runaway world-time advancement.
 
 ### 2.5 Canon unknowns that remain unknown
-- The starting season is not established.
-- The exact climate, real-world location, calendar date, and annual weather profile are not established.
-- The duration of seasons and the exact calendar structure are not established unless separately approved.
+- The starting season is not established. GDD 1.1 proposes a four-season calendar as a design option; it is not approved Canon.
+- The city is fictional and compact; no real-world city or country is required. The exact fictional climate, calendar date, and annual weather profile are not established.
+- GDD 1.1 proposes 360 in-game days per year and 90 days per season; these values remain Proposed and are not approved Canon.
 - The initial temperature and weather at the opening of the game are not established.
 
 No example or tuning scenario in this document may be mistaken for a canon fact about the opening scenario.
@@ -249,10 +249,10 @@ Seasons should change the world gradually and create planning opportunities. The
 ### 7.2 Seasonal phases
 A proposed implementation may represent a season as a sequence of phases such as onset, established, transition, and end. This is a modeling option, not a decision about the number or names of seasons.
 
-The exact season count, duration, calendar, hemisphere, and starting phase remain unresolved until the setting and calendar are approved.
+GDD 1.1 proposes four seasons and a 360-day in-game year (90 days per season). This remains Proposed; the opening season, climate profile and starting phase remain unknown. No hemisphere or real-world geography needs to be selected.
 
 ### 7.3 No canonized opening season
-The opening season, initial weather, date, and local climate remain unknown. Level design and narrative content must use neutral placeholders or explicitly labeled test scenarios until those facts are approved.
+The opening season, initial weather, date, and exact local climate remain unspecified. The city is fictional; no real-world location needs to be chosen. Level design and narrative content must use neutral placeholders or explicitly labeled test scenarios until an opening condition is deliberately selected.
 
 ### 7.4 Seasonal transitions
 A seasonal transition should update the environment context and notify dependent systems. It must not:
