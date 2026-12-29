@@ -208,7 +208,7 @@ The first full-game content set should begin with these eight practical recipes/
 | Recipe ID | Result | Exact proposed inputs | Work time | Work location |
 |---|---|---|---:|---|
 | `recipe.water.boil_small_batch` | `item.water.safe.drink` × 2 L | `item.water.untreated` × 2 L + `item.material.fuel` × 0.25 L; `item.tool.cooking.vessel` required, reserved and returned, not consumed | 30 min | Food preparation point or valid field heat source |
-| `recipe.food.simple_meal` | `item.food.prepared.meal` × 1 (+40 Hunger, Proposed) | 0.25 kg from `food_group.fresh_ingredient` + 0.50 kg from `food_group.staple` + `item.material.fuel` × 0.25 L; `item.tool.cooking.vessel` required, reserved and returned, not consumed | 25 min | Food preparation point |
+| `recipe.food.simple_meal` | `item.food.prepared.meal` × 1 (+40 Hunger, Proposed) | 1 `food_group.fresh_ingredient` unit (0.25 kg nominal) + 1 `food_group.staple` unit (0.50 kg) + `item.material.fuel` × 0.25 L; `item.tool.cooking.vessel` required, reserved and returned, not consumed | 25 min | Food preparation point |
 | `recipe.shelter.window_barricade` | 1 secured window opening | `item.material.wood.processed` × 3 + `item.material.fastener` × 6 | 60 min | Hand work at target opening |
 | `recipe.shelter.door_reinforcement` | 1 reinforced door | `item.material.wood.processed` × 4 + `item.material.metal.component` × 1 + `item.material.fastener` × 8 | 120 min | Hand work at target door |
 | `recipe.storage.simple_crate` | 1 basic storage crate | `item.material.wood.processed` × 5 + `item.material.fastener` × 8 | 60 min | General workbench |
