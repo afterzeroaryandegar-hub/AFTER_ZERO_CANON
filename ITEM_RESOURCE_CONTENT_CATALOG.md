@@ -706,6 +706,8 @@ The following is the first coherent authoring baseline for the selected full-gam
 | `item.agriculture.seed.cabbage` | 1 planting unit / 0.02 kg | 10 | dry sealed batch |
 | `item.agriculture.seed.carrot` | 1 planting unit / 0.02 kg | 10 | dry sealed batch |
 | `item.agriculture.seed.dry_bean` | 1 planting unit / 0.10 kg | 10 | dry sealed batch |
+| `item.agriculture.feed.poultry` | 1 kg feed unit / 1.00 kg | 20 | dry sealed; 90 days protected storage |
+| `item.agriculture.feed.hay` | 1 kg hay unit / 1.00 kg | 20 | dry stored; 180 days protected storage |
 | `item.agriculture.compost` | 1 bag / 5.00 kg | 4 | no condition |
 | `item.food.crop.potato` | 1 kg harvest unit / 1.00 kg | 20 | freshness batch; 14 days cool, 5 days warm/ambient |
 | `item.food.crop.cabbage` | 1 head / 0.80 kg | 10 | freshness batch; 10 days cool, 4 days warm/ambient |
