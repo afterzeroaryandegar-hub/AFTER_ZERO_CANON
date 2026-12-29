@@ -72,8 +72,6 @@ The current root inventory contains 42 files. The following 31 are specialist de
 | 26 | `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md` | Building identity, interior tiers, access, occlusion, partial destruction, persistence and level-design handoff | Proposed; MVP remains a small authored neighborhood |
 | 27 | `ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md` | Shared schema, taxonomy, stack/weight/condition rules, ownership, distribution and validation framework | Proposed framework; no final roster or numeric balance approved |
 | 28 | `ITEM_RESOURCE_CONTENT_CATALOG.md` | Candidate item/resource roster, domain profiles, effects, provenance, integration and MVP candidate subset | Proposed; entries and IDs are not approved content |
-| 29 | `BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md` | Building/interior/landmark archetypes, room types, points of interest and candidate level briefs | Proposed; no city geography or final location roster approved |
-| 30 | `CHARACTER_SKILLS_LEARNING_PROGRESSION_DESIGN.md` | Player/survivor capabilities, skill learning, teaching, role suitability and generational knowledge | Proposed; no MVP skill tree or XP progression |
 
 ## 3. Core and operational document register
 
