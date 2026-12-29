@@ -5,7 +5,7 @@
 - Repository: `afterzeroaryandegar-hub/AFTER_ZERO_CANON`
 - Source baseline: `main` at `564cb68042febf2968c268ed323515dad33486fa`
 - Completion update branch: `design/full-game-design-completion-2026-12-29`
-- Root inventory at review: 44 files (33 specialist documents and 11 core/operational documents).
+- Root inventory at review: 45 Markdown files (31 specialist documents and 14 core/operational documents).
 - Purpose: maintain the authoritative document map, identify coverage and duplication, record cross-system invariants and separate design readiness from implementation evidence.
 - This register does not approve Proposed documents, change product decisions or expand MVP 0.1.
 
@@ -90,6 +90,9 @@ All documents in Section 2 are **WORKING DRAFT — PROPOSED; NOT CANON**, unless
 | `P0_EXECUTION_PLAN.md` | P0 work packages and evidence | Technical execution baseline |
 | `MACHINE_ENVIRONMENT.md` | Target hardware/tool constraints | Environment reference |
 | `SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md` | This index and cross-system review | Governance/reference only |
+| `FULL_GAME_DESIGN_COMPLETION_BASELINE.md` | Integrated full-game design recommendations and production handoff; Proposed, not Canon | Delegated design baseline |
+| `MVP_IMPLEMENTATION_EXECUTION_PLAN.md` | MVP implementation work packages and sequencing | Operational plan under MVP authority |
+| `MVP_VERTICAL_SLICE_LEVEL_DESIGN_BRIEF.md` | Authored MVP vertical-slice space/layout requirements | MVP level-design brief |
 
 ## 4. Cross-system consistency review
 
