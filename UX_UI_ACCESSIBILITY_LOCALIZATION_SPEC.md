@@ -219,7 +219,7 @@ Only reasons supported by authoritative gameplay state may be displayed. Do not 
 
 The approved product direction is weight and carry-capacity based, not a physical grid or slot puzzle. UI must not imply that spatial placement, Tetris-like packing or slot count is the governing capacity rule.
 
-The exact capacity calculation and overload effects remain system-design/balance work. The interface should present:
+The Proposed baseline is 25 kg normal capacity (15 kg base +10 kg standard carry pack) and a clear Overloaded state above that threshold; the exact gameplay effects are defined in FULL_GAME_DESIGN_COMPLETION_BASELINE.md and remain subject to prototype validation. The interface should present:
 - item identity;
 - quantity;
 - relevant category;
