@@ -252,6 +252,7 @@ The current proposed catalogs define these namespaces. This register consolidate
 |---|---|---|
 | Items | `item.<category>.<name>` | ITEM_RESOURCE_CONTENT_CATALOG.md; lowercase ASCII dotted IDs; unique and never reused for a different item |
 | Recipes | `recipe.<category>.<name>` | CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md; versioned recipe IDs reference item IDs |
+| Recipe compatibility groups | `food_group.fresh_ingredient`, `food_group.staple` | ITEM_RESOURCE_CONTENT_CATALOG.md; typed input profiles only, never physical item stacks or persistent stock IDs |
 | Player competencies | `skill.fieldcraft`, `skill.medical_care`, `skill.melee`, `skill.firearms`, `skill.repair_fabrication`, `skill.food_production` | PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md; display names/localization do not alter identity |
 | Named proposed cast | `CHR_NPC_001`–`CHR_NPC_005` | CHARACTER_BIBLE.md; display names are not persistent keys; generated survivors use persistent world-scoped runtime IDs |
 | Generated survivors | `survivor.inst.<world_id>.<stable_spawn_key>` | Community/World Identity; stable across reloads and fidelity transitions; never derive identity from display name or array order |
