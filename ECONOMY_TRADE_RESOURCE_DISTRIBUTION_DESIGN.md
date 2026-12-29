@@ -397,6 +397,8 @@ The economy must support barter and negotiated exchange. A currency may be consi
 - local conventions may exist without becoming universal;
 - the UI may show comparative value bands without claiming an official price.
 
+
+**Recommended default-scenario policy — Proposed:** use direct barter, negotiated exchanges and recorded favors/obligations; do not introduce a universal cash currency in the first full-game release. Communities may use local measures or informal tokens for convenience, but those must not become a mandatory global currency or a second inventory economy. Every exchange must still resolve into explicit item/service quantities, condition, custody and agreed obligations.
 ### 10.2 Exchange value
 
 Value is contextual and may depend on:
