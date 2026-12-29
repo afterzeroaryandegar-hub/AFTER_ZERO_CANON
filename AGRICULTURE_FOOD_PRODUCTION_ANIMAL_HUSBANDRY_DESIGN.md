@@ -790,7 +790,7 @@ This is the initial data-authoring baseline for the selected compact food-produc
 
 ### Content identity crosswalk — Proposed
 
-Use stable domain IDs for crop plots and animal groups, and the shared Item Catalog IDs for physical inputs/outputs. Do not create parallel food items inside the Agriculture system.
+Use stable domain IDs for crop plots and animal groups, and the shared Item Catalog IDs for physical inputs/outputs. Do not create parallel food items inside the Agriculture system. One seed-item planting unit is the baseline input for one 10 m² plot; larger plots require proportional whole planting units and smaller plots may use a fractional plot footprint only if the seed system supports exact quantity precision.
 
 | Production entity | Domain ID | Seed/feed input | Physical output item |
 |---|---|---|---|
