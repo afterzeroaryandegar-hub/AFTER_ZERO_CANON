@@ -574,6 +574,25 @@ MVP طبق `MVP.md` یک Vertical Slice کوچک از حلقه بقاست و ش�
 - اگر شخصیت پیش از رخداد داستانی بمیرد یا در سناریو حضور نداشته باشد، مأموریت باید حالت جایگزین معتبر یا امکان حل‌نشده داشته باشد؛ شخصیت جایگزین ناگهانی اختراع نشود.
 - هیچ‌یک از این افراد منشأ عفونت، علت فروپاشی یا پاسخ نهایی Truth Ledger را نمی‌دانند مگر آنکه مدرک مشخص و معتبر در روایت تعریف شود.
 
+### 19.5 مهارت‌های آغازین شخصیت‌های محوری — Proposed
+
+این ماتریس از شش مهارت بازیکن در PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md استفاده می‌کند. سطح‌ها توصیفی‌اند و هیچ شخصیت را به همه‌فن‌حریفی تبدیل نمی‌کنند.
+
+| Character ID | Fieldcraft | Medical Care | Melee | Firearms | Repair & Fabrication | Food Production |
+|---|---|---|---|---|---|---|
+| CHR_NPC_001 — Mara | Basic | Competent | Basic | Unfamiliar | Unfamiliar | Basic |
+| CHR_NPC_002 — Elias | Basic | Basic | Basic | Unfamiliar | Competent | Basic |
+| CHR_NPC_003 — Nia | Competent | Basic | Basic | Basic | Unfamiliar | Basic |
+| CHR_NPC_004 — Tomas | Basic | Basic | Unfamiliar | Unfamiliar | Basic | Basic |
+| CHR_NPC_005 — June | Basic | Unfamiliar | Unfamiliar | Unfamiliar | Basic | Basic |
+
+**قواعد این ماتریس**
+- همه سطوح Proposed هستند و بر اساس تجربه، آموزش و رویدادهای ثبت‌شده تغییر می‌کنند؛ تغییر ناگهانی بدون علت مجاز نیست.
+- Competent به معنی تخصص نامحدود نیست؛ ابزار، منابع، سلامت، زمان و ظرفیت همچنان شرط اجرا هستند.
+- Firearms: Basic برای Nia به معنی آشنایی پایه و نه مهارت تیراندازی قابل‌اتکا یا دسترسی تضمینی به سلاح است.
+- June فقط مهارت پایه دارد؛ رابطه آموزشی با Elias به‌معنی انتقال خودکار Competent نیست.
+- بازیکن در سناریوی پیش‌فرض همچنان در هر شش مهارت با مقدار خنثی 25/Basic آغاز می‌کند؛ این ماتریس فقط برای NPCهای نام‌دار است.
+
 ## 20. قواعد تغییر و تصویب
 
 - GDD مرجع تصمیم‌های محصولی است.
