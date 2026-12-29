@@ -672,7 +672,7 @@ The following work is delegated for future full-game planning:
 10. Validate time-sliced regional simulation and persistence.
 11. Benchmark active weather presentation and simulation on target hardware.
 
-Escalate to the Product Owner before fixing the real-world setting, climate, starting season, calendar, new temperature thresholds, new weather hazards, or any expansion of MVP 0.1.
+Escalate to the Product Owner before changing the fictional-city identity, approving an exact starting season/climate/calendar beyond the Proposed GDD model, changing approved temperature thresholds, adding new weather hazards, or expanding MVP 0.1. No real-world city or country needs to be selected.
 
 ## 21. Definition of Done
 
