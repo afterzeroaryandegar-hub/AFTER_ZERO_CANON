@@ -81,7 +81,17 @@ Watchline و Greenbelt در سناریوی پیش‌فرض به‌عنوان گ�
 - **The Works:** a workshop foreperson assigns jobs. Priority order is immediate safety, essential water/power/medical infrastructure, then agreed community work and private requests. Hazardous work can be refused when minimum safety conditions are absent.
 - **Relay Network:** route coordinators operate independent local nodes. No single central commander owns the whole network; route information is time-stamped and may be incomplete.
 - **Membership:** each survivor has at most one formal primary community at a time, or is unaffiliated. Visiting, trading, working under contract or maintaining relationships with another group does not create dual membership. The player may remain independent, join, or leave; membership never grants automatic command over other communities.
-- **Default-scenario scale:** retain approximately 25–40 persistent survivors across the whole town, including unaffiliated residents and network contacts. This is a population budget, not a promise that every person is continuously simulated at full fidelity.
+- **Default-scenario scale:** retain approximately 25–40 persistent survivors across the whole town. Proposed initial allocation:
+
+| Population group | Proposed persistent count |
+|---|---:|
+| Common Ground | 10–16 |
+| Lifeline | 4–6 |
+| The Works | 4–6 |
+| Unaffiliated residents/independent contacts | 7–12 |
+| **Total unique survivors** | **25–40** |
+
+Relay Network's 3–5 route-contact nodes are drawn from these same people and must not be counted as additional population. Mara, Elias, Nia, Tomas and June are included in the relevant group counts, not added on top. These are population budgets, not a promise that every person is continuously simulated at full fidelity.
 
 These rules keep the default scenario legible. They do not prevent alternate scenarios from using other dossiers or different local governance, provided the same ownership, fairness and persistence principles are respected.
 
