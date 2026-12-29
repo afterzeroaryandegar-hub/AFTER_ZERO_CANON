@@ -625,6 +625,29 @@ MVP طبق `MVP.md` یک Vertical Slice کوچک از حلقه بقاست و ش�
 - The player starts with no prior personal relationship or privileged knowledge of these five characters unless a scenario version explicitly authors a sourced fact.
 - Character presence is a scenario-seed fact; current location and availability are runtime state; player knowledge is a separate record.
 
+### 19.7 بذر دانش آغازین شخصیت‌ها — Proposed
+
+این جدول محتوای آغازین هر شخصیت را مشخص می‌کند؛ هیچ‌کدام از این رکوردها به‌طور خودکار به بازیکن یا تمام جامعه منتقل نمی‌شود. هر acquisition باید از قرارداد 14.1 پیروی کند و به یک تعریف در PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md ارجاع دهد.
+
+| Character ID | Knowledge definition | Source type | Confidence | Freshness / limit |
+|---|---|---|---|---|
+| CHR_NPC_001 — Mara | `knowledge.medical.basic_triage` | DirectParticipation | High | بدون انقضای زمانی خودکار؛ ابزار/منابع و مهارت همچنان محدودکننده‌اند |
+| CHR_NPC_001 — Mara | `knowledge.infection.bite_case_correlation` | DirectObservation | Medium | فقط هم‌بستگی موارد گازگرفتگی و عفونت؛ منشأ، درمان یا سازوکار کامل را نمی‌داند |
+| CHR_NPC_002 — Elias | `knowledge.utility.local_pump_maintenance` | DirectParticipation | High | با تغییر یا آسیب ساختاری پمپ کهنه می‌شود |
+| CHR_NPC_002 — Elias | `knowledge.utility.generator_isolation` | DirectParticipation | High | با تغییر پیکربندی ژنراتور/سیم‌کشی نیازمند بازبینی است |
+| CHR_NPC_003 — Nia | `knowledge.route.old_bridge_last_seen` | DirectObservation | High at observation time | پس از 2 روز درون‌بازی stale؛ وضعیت فعلی پل را تضمین نمی‌کند |
+| CHR_NPC_003 — Nia | `knowledge.route.alternate_crossing_last_seen` | DirectObservation | High at observation time | پس از 2 روز درون‌بازی stale؛ مسیر ممکن است تغییر کرده باشد |
+| CHR_NPC_004 — Tomas | `knowledge.community.public_needs` | DirectParticipation | High | پس از 1 روز درون‌بازی یا تغییر مهم جمعیت/موجودی باید بازبینی شود |
+| CHR_NPC_004 — Tomas | `knowledge.community.active_agreements` | RecordedDocument | High | با انجام، نقض، انقضا یا اصلاح توافق فوراً بازبینی می‌شود |
+| CHR_NPC_005 — June | `knowledge.shelter.school_layout` | DirectObservation | High | فقط تا وقتی ساختار/دسترسی ساختمان تغییر نکرده معتبر است |
+| CHR_NPC_005 — June | `knowledge.repair.basic_tool_safety` | DirectInstruction | Medium | یادگیری پایه؛ به معنی مهارت تعمیر پیشرفته یا صلاحیت مستقل نیست |
+
+**قواعد تولید seed**
+- هر سناریو برای هر رکورد، `source_id`, `location_id`, `observed_world_time`, `last_verified_world_time` و `share_policy` را با شناسه واقعی همان world seed تکمیل می‌کند؛ هیچ timestamp یا مختصات فرضی در تعریف دانش hard-code نمی‌شود.
+- برای تجربه شخصیِ پیش از شروع سناریو، `source_id` می‌تواند شناسه شخصیت مالک باشد، اما فقط همراه `source_type` و توضیح provenance روشن؛ برای مشاهده مسیر/ساختمان، source و location باید به instance واقعی همان world اشاره کنند.
+- اطلاعات Nia با timestamp سناریو ساخته می‌شود و با جابه‌جایی زمان سناریو، وضعیت پل/گذرگاه را به‌روز یا قطعی فرض نمی‌کند.
+- هیچ‌یک از این دانش‌ها پاسخ منشأ عفونت، علت فروپاشی، محل داروی ویژه یا سرنوشت شخصیت دیگر را افشا نمی‌کند.
+- گفت‌وگو یا گزارش می‌تواند یک رکورد را به بازیکن/گروه منتقل کند، اما باید رکورد جدید با منبع و زمان انتقال ایجاد شود؛ دانش شخصی به‌صورت خودکار shared knowledge نمی‌شود.
 ## 20. قواعد تغییر و تصویب
 
 - GDD مرجع تصمیم‌های محصولی است.
