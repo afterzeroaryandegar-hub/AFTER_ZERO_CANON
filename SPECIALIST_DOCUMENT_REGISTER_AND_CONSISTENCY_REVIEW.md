@@ -4,7 +4,7 @@
 - Review date: 2026-12-29
 - Repository: `afterzeroaryandegar-hub/AFTER_ZERO_CANON`
 - Branch: `gdd/complete-canon-2026-12-29`
-- Root inventory at review: 44 files (33 specialist documents and 11 core/operational documents).
+- Root inventory at review: 46 files (33 specialist documents and 13 core/operational documents), including the Persian GDD reading summary and the documentation review/order guide.
 - Purpose: maintain the authoritative document map, identify coverage and duplication, record cross-system invariants and separate design readiness from implementation evidence.
 - This register does not approve Proposed documents, change product decisions or expand MVP 0.1.
 
@@ -91,6 +91,8 @@ All documents in Section 2 are **WORKING DRAFT — PROPOSED; NOT CANON**, unless
 | `P0_EXECUTION_PLAN.md` | P0 work packages and evidence | Technical execution baseline |
 | `MACHINE_ENVIRONMENT.md` | Target hardware/tool constraints | Environment reference |
 | `SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md` | This index and cross-system review | Governance/reference only |
+| `GDD_READING_SUMMARY_FA.md` | Persian reading guide to GDD 1.1; non-authoritative summary | Navigation only; GDD.md remains authoritative |
+| `DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md` | Recommended document reading/review sequence and overlap boundaries | Navigation/workflow guide only; no approval authority |
 
 ## 4. Cross-system consistency review
 
@@ -240,7 +242,7 @@ No new Product Owner question is raised by this register. Existing unresolved it
 
 ## 8. Review limitations and evidence
 
-This revision includes a fresh root inventory check (44 files: 33 specialist documents and 11 core/operational documents), a focused consistency scan across all 33 specialist documents, and targeted reads of the GDD and high-risk cross-document authorities. Corrections were applied where older documents contradicted GDD 1.1.
+This revision includes a root inventory check (46 files: 33 specialist documents and 13 core/operational documents), a focused consistency scan across all 33 specialist documents, and targeted reads of the GDD and high-risk cross-document authorities. Corrections were applied where older documents contradicted GDD 1.1.
 
 **Cross-document invariants reconciled in this pass:**
 - Fictional, compact city identity; no real-world city/country or elaborate geography required.
