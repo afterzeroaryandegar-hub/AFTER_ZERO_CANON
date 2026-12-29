@@ -401,13 +401,12 @@ The exact formula and numerical values remain open for prototype testing. Avoid 
 
 ### 10.1 Proposed injury classes
 
-The following classes are a starting taxonomy:
-- **Minor:** brief pain or a small temporary penalty; often resolves with basic recovery.
-- **Moderate:** meaningful limitation requiring rest, supplies, or treatment.
-- **Severe:** substantial impairment and elevated risk; requires deliberate treatment and time.
-- **Critical:** immediate threat to survival, potentially requiring urgent intervention.
+Use the authoritative three-level injury severity taxonomy from PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md:
+- **Minor:** no performance-capability penalty; base treatment time 4 in-game hours.
+- **Serious:** 10% reduction to the single relevant capability; base treatment time 12 in-game hours.
+- **Critical:** 20% reduction to the single relevant capability; base treatment time 24 in-game hours. A critical injury must preserve a rescue opportunity and does not create an automatic universal death timer.
 
-These are design categories, not a final medical simulation or approved list of named conditions.
+Combat may classify the injury cause, hit region and damage channel, but it must not introduce Moderate/Severe tiers or redefine severity, treatment time, or capability penalties. Health remains the shared survivability measure; injury severity does not create a second health pool.
 
 ### 10.2 Functional consequences
 
