@@ -65,7 +65,7 @@ Do not assume:
 - that all communities accept the same exchange medium;
 - that any specific faction controls a particular supply chain;
 - exact authored city layout or district placement; the city itself is fictional and compact;
-- exact stock levels, population sizes, or daily consumption values;
+- exact stock levels and population sizes; GDD 1.1 proposes an abstract starting baseline of 1 food unit and 1 clean-water unit per adult per in-game day, but this is Proposed and does not define final item quantities, nutrition, or production yields;
 - a guaranteed source of fuel, ordinary medicine, ammunition, food, or clean water. The special Zombie Infection medicine is the exception: Survival/Medical requires one valid, discoverable access path per valid World Seed, with a non-duplicating fallback rule;
 - that pre-collapse commercial prices remain meaningful after collapse.
 
