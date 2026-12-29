@@ -744,6 +744,23 @@ Selection means eligible content, not guaranteed simultaneous activation. A side
 
 These are content authoring, prototype, performance and QA gates. Escalate only if a proposal changes player freedom, objective historical truth, mandatory faction/leadership participation, generational/succession rules or MVP scope.
 
+### 15.3 Selected side-quest resource and transaction contract — Proposed
+
+The eight selected side quests use the following default resource rules. These rules deliberately avoid fixed payments where the story's actual need should determine the transaction.
+
+| Quest | Resource/transaction contract | Prohibited shortcut |
+|---|---|---|
+| SQ-001 — A Place to Sleep | No mandatory payment. If the chosen solution is a window barricade, use `recipe.shelter.window_barricade`; for door reinforcement use `recipe.shelter.door_reinforcement`. A relocation/negotiation solution consumes only the goods explicitly recorded in its agreement. | Do not require both recipes for one shelter or guarantee every material is nearby. |
+| SQ-002 — The Missing Load | Recover only the item IDs and quantities recorded in the source shipment manifest; partial recovery is valid and custody transfers once. | Do not spawn replacement cargo, duplicate a recovered stack or invent a reward crate. |
+| SQ-003 — A Clear Passage | The obstruction record defines the required tool, labor and any consumed material. A detour/marking solution may require no item. Update only the affected route segment. | Do not use a generic “clear route” resource cost or mark an entire district safe. |
+| SQ-004 — The Quiet Generator | Fuel uses `item.material.fuel` in liters. Device condition, output capacity and consumption rate belong to the generator's own definition; the quest cannot invent a second fuel type or free power. | Do not run the generator without fuel/valid condition or create an unbounded service radius. |
+| SQ-005 — A Patient's Choice | Care uses the authoritative Medical/Health treatment job and its valid provider, station and item requirements. Dressings/general medicine may be consumed only when the treatment record calls for them; special infection medicine is never a generic injury reward. | Do not promise a cure, bypass capacity or consume supplies twice. |
+| SQ-007 — Terms of Exchange | Every agreement records both parties, exact item IDs/quantities, service terms, delivery stages, deadlines and breach/renegotiation rules. Barter/obligations are the default; no universal currency is assumed. | Do not create value from a hidden reputation score or silently transfer unowned stock. |
+| SQ-011 — The Workbench Ledger | A hand-tool repair uses `recipe.repair.hand_tool` (1 metal component + 1 fastener, 90 min, +15 condition) when that is the actual target. Other targets require an existing compatible recipe/work order. | Do not repair beyond the recipe cap or grant free parts/condition. |
+| SQ-013 — The Last Safe Crossing | No mandatory item cost. Any required protective gear or route preparation must be justified by the current environment/route state and recorded as an ordinary inventory or work transaction. | Do not create bespoke weather hazards, guarantee a safe crossing or make the alternative route secretly impossible. |
+
+Every transaction must use the shared Item Catalog IDs and the owning system's idempotency contract. A quest may request a transfer or work order; it cannot write inventory, medical, route, weather or service state directly. The above are Proposed defaults and do not authorize any of these systems in MVP 0.1.
+
 ### 15.4 Selected dynamic-event payload contracts — Proposed
 
 The selected eight event families use one shared event envelope. The event catalog owns presentation/lifecycle identity only; the originating system remains the single writer for the underlying world state.
@@ -781,48 +798,13 @@ The selected eight event families use one shared event envelope. The event catal
 
 These payloads close the selected event families at the content-contract level. Exact authored scenario instances, dialogue, locations, actor availability and localization strings are separate data-authoring work and must be validated against each scenario manifest.
 
-### 15.3 Selected side-quest resource and transaction contract — Proposed
-
-The eight selected side quests use the following default resource rules. These rules deliberately avoid fixed payments where the story's actual need should determine the transaction.
-
-| Quest | Resource/transaction contract | Prohibited shortcut |
-|---|---|---|
-| SQ-001 — A Place to Sleep | No mandatory payment. If the chosen solution is a window barricade, use `recipe.shelter.window_barricade`; for door reinforcement use `recipe.shelter.door_reinforcement`. A relocation/negotiation solution consumes only the goods explicitly recorded in its agreement. | Do not require both recipes for one shelter or guarantee every material is nearby. |
-| SQ-002 — The Missing Load | Recover only the item IDs and quantities recorded in the source shipment manifest; partial recovery is valid and custody transfers once. | Do not spawn replacement cargo, duplicate a recovered stack or invent a reward crate. |
-| SQ-003 — A Clear Passage | The obstruction record defines the required tool, labor and any consumed material. A detour/marking solution may require no item. Update only the affected route segment. | Do not use a generic “clear route” resource cost or mark an entire district safe. |
-| SQ-004 — The Quiet Generator | Fuel uses `item.material.fuel` in liters. Device condition, output capacity and consumption rate belong to the generator's own definition; the quest cannot invent a second fuel type or free power. | Do not run the generator without fuel/valid condition or create an unbounded service radius. |
-| SQ-005 — A Patient's Choice | Care uses the authoritative Medical/Health treatment job and its valid provider, station and item requirements. Dressings/general medicine may be consumed only when the treatment record calls for them; special infection medicine is never a generic injury reward. | Do not promise a cure, bypass capacity or consume supplies twice. |
-| SQ-007 — Terms of Exchange | Every agreement records both parties, exact item IDs/quantities, service terms, delivery stages, deadlines and breach/renegotiation rules. Barter/obligations are the default; no universal currency is assumed. | Do not create value from a hidden reputation score or silently transfer unowned stock. |
-| SQ-011 — The Workbench Ledger | A hand-tool repair uses `recipe.repair.hand_tool` (1 metal component + 1 fastener, 90 min, +15 condition) when that is the actual target. Other targets require an existing compatible recipe/work order. | Do not repair beyond the recipe cap or grant free parts/condition. |
-| SQ-013 — The Last Safe Crossing | No mandatory item cost. Any required protective gear or route preparation must be justified by the current environment/route state and recorded as an ordinary inventory or work transaction. | Do not create bespoke weather hazards, guarantee a safe crossing or make the alternative route secretly impossible. |
-
-Every transaction must use the shared Item Catalog IDs and the owning system's idempotency contract. A quest may request a transfer or work order; it cannot write inventory, medical, route, weather or service state directly. The above are Proposed defaults and do not authorize any of these systems in MVP 0.1.
-
-### 15.4 Selected dynamic-event payload contracts — Proposed
-
-The eight selected event families use these minimum payloads. The event system coordinates presentation and lifecycle; the listed owner remains authoritative for the underlying world fact.
-
-| Event | Causal trigger and owner | Required payload | Valid resolution/expiry |
-|---|---|---|---|
-| DE-001 — Local Shelter Distress | Existing shelter enters its authored `at_risk` state or a credible distress report is received; Shelter/Building owner | shelter ID/version, actual hazard, affected occupant IDs/presence, source/confidence, available exits | Inspect, repair, reinforce, relocate, decline; expire when the hazard is resolved, shelter is lost, or the report is disproved |
-| DE-002 — Route Disruption | A real obstruction, weather state or threat changes a route segment; Navigation/Environment/Zombie owner according to cause | route-segment ID/version, cause ID, observed condition, confidence, known alternatives, affected travel mode | Clear, detour, wait, mark unsafe, decline; expire only when the route state changes or the report is invalidated |
-| DE-004 — Local Zombie Pressure | Existing zombies accumulate/migrate or respond to real stimuli and local pressure crosses its authored warning band; Zombie/Regional Simulation owner | region/route ID, source stimulus or movement cause, observed pressure band, observation time, confidence, current safe exits | Avoid, redirect, secure, observe, leave; never spawn a wave; expire when pressure leaves or credible evidence becomes stale |
-| DE-005 — Weather Window | Current/forecast environment creates a temporary viable opportunity for a supported activity; Environment owner | weather-window ID/version, affected location/activity, start/end game time, environmental basis, confidence | Use, prepare, postpone, ignore; expire at the window end or when the environment invalidates it |
-| DE-006 — Resource Shortfall | Accessible usable stock enters Scarce/Critical/Unavailable coverage; Economy owner | resource ID, accessible stock, reservations, demand horizon, coverage band, replenishment confidence, affected service/people | Find substitute, trade, reduce demand, redistribute, defer, ignore; expire when coverage recovers or the demand/commitment ends |
-| DE-008 — Medical Capacity Pressure | Valid care demand exceeds available provider/station capacity; Medical owner | patient/case IDs, urgency basis, provider/station capacity, queue position, required items, consent and known alternatives | Triage, refer, supply, wait, decline; expire when the case/queue/capacity changes; no automatic death or guaranteed cure |
-| DE-011 — Internal Disagreement | Two or more actors hold incompatible claims on a real decision with a concrete stake; Community/Dialogue owner | actor IDs, claim IDs, decision ID, evidence/provenance, affected resource/access, authority and consent state | Mediate, choose, defer, document, withdraw; expire when the decision is resolved or the stake no longer exists |
-| DE-016 — Consequence Comes Due | A previously recorded agreement, repair, warning, delegation or obligation reaches its declared check condition; originating owner | source decision/event ID, original terms, due condition/time, parties, current evidence, already-applied effect keys | Fulfil, renegotiate, release, breach, invalidate; apply only the predeclared bounded consequence and expire when resolved/invalidated |
-
-**Shared event lifecycle rules**
-- Authored named cast references use `CHR_NPC_###` from Character Bible; generated survivors use persistent runtime entity IDs. Display names are never persistent quest/event keys. Location references use stable `district.def.*`, `building.def.*`/`building.inst.*` and `landmark.def.*`/`landmark.inst.*` IDs, not localized labels.
-- Every event instance has one immutable causal source ID and one idempotency/effect key. Re-evaluation may update eligibility or presentation but cannot create a second instance for the same unresolved cause.
+**Shared event lifecycle invariants**
+- Authored named cast references use the stable CHR_NPC_### IDs in Character Bible; generated survivors use persistent runtime entity IDs. Display names are never persistent quest/event keys. Location references use stable district/building/landmark definition or instance IDs, not localized labels.
+- Each event instance has one immutable causal source ID and one idempotency/effect key. Re-evaluation may update eligibility or presentation but cannot create a second instance for the same unresolved cause.
 - A notification is not the event itself. Player awareness, notification state and objective world state are separate records.
-- Events with no credible player action may still resolve off-screen, but the player is informed only through a plausible knowledge path.
-- Event evaluation and concurrency caps remain scheduler/profiling parameters. Until measured, use cause-based coalescing and quiet-period suppression rather than arbitrary global event quotas.
-- A failed or expired event never manufactures a harsher consequence after the fact. Its outcome is bounded by the causal record and the owner system's state.
-
-
-
+- Events with no credible player action may resolve off-screen, but the player is informed only through a plausible knowledge path.
+- The six-hour cooldown and one-urgent/two-ordinary prompt limit apply only to player-facing presentation. They do not cap world-event simulation, delay consequences or replace scheduler/profiling controls.
+- A failed or expired event never manufactures a harsher consequence after the fact; its outcome is bounded by the causal record and owner-system state.
 
 
 ## 16. Definition of done
