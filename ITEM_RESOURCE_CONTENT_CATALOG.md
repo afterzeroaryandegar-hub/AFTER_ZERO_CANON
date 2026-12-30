@@ -446,8 +446,8 @@ This is the selected compact full-game content roster for design review. It repl
 | item.gear.clothing.weather | Weather-protective clothing layer | Exposure effects depend on an explicit profile; visual clothing alone grants no protection. |
 | item.gear.footwear | Footwear | Affects only defined movement/exposure/condition dimensions. |
 | item.gear.gloves | Gloves | Protection only against explicitly supported hazards. |
-| item.gear.head.protective | Protective headgear | Damage reduction requires a declared combat profile. |
-| item.gear.body.protective | Body protective gear | Trade-offs may include weight, heat, noise, mobility and condition. |
+| item.gear.head.protective | Protective headgear | Damage reduction requires a declared combat profile; baseline soft/strapped construction is compatible with RCP_GEAR_REPAIR_01. |
+| item.gear.body.protective | Body protective gear | Trade-offs may include weight, heat, noise and mobility; baseline textile/strapped construction is compatible with RCP_GEAR_REPAIR_01. |
 | item.gear.carry.pack | Carrying pack | Modifies weight/carry capacity only within the approved inventory model; no grid/slot inventory. |
 
 #### G. Utility, access and physical information — 5 definitions
@@ -768,7 +768,7 @@ Condition is appropriate for items where degradation changes a decision: weapons
 - A condition change is written once by Inventory for the physical item instance. Combat, Crafting and Character systems send validated use/impact/work events; they do not keep their own duplicate condition values.
 - Consumables, ammo, fuel, water, medical supplies, keys, physical records, bulk materials, batteries and the backpack do not receive routine durability.
 - A portable light/communication device uses battery/functional state only. It may become disabled by a specific authored damage event, but has no routine durability bar.
-- Protective clothing, footwear and gloves have no baseline wear; only head/body protective gear uses the protective condition profile.
+- Protective clothing, footwear and gloves have no baseline wear; only head/body protective gear uses the protective condition profile. Both baseline head/body protective items declare RCP_GEAR_REPAIR_01 compatibility through their textile/fastener construction.
 - Condition repair reuses the existing recipes and shared resources. It does not create new item IDs or repair tiers unless the owning system explicitly defines a specialized action.
 
 ### 8.3 Food quality and safety
