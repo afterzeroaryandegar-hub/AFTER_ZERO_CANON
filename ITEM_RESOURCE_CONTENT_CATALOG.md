@@ -1055,7 +1055,7 @@ These are content/production tasks. Product Owner escalation is required only wh
 
 - `GDD.md`, `DECISIONS.md` and `MVP.md` remain authoritative.
 - Domain systems own their effects and transactions; this catalog owns identity and shared metadata only.
-- All entries remain Proposed until approved through the project's governance process.
+- New catalog definitions and proposed balance values remain Proposed until approved through the project's governance process. Values explicitly inherited from GDD.md/DECISIONS.md (including the basic ration and safe-water restoration anchors) remain approved and must not be silently changed.
 - A catalog change must include affected recipes, loot tables, quests, saves, localization, art and tests.
 - No ID may be silently renamed or reused.
 - This document does not modify code, save schemas or existing implementation.
