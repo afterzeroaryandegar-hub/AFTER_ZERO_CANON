@@ -2749,3 +2749,12 @@ The focused checker now compares all 50 exported functional/category/normalized 
 The content roster was also reconciled to the current Proposed status of the vehicle profiles (§4.0.4) and the nine-record recipe export/tag work. Recipe input/output normalization remains incomplete.
 
 **Validation boundary:** targeted data inspection only. The Python checker has not been executed against a local checkout; no runtime, owner-consumer, transaction, localization, asset-rights or production acceptance is claimed. All exports remain Proposed and assets remain unassigned. W4.2 remains 2/3; total documented design coverage remains **97/100**. No new content or MVP scope is added.
+
+
+## 101. Nine-recipe typed input/output export — no score change
+
+The nine-record Proposed recipe export now represents inputs as typed requirement groups and outputs as discriminated item batches, target effects, module instances or target-state transitions. It preserves exact source-authored alternatives, target-profile-driven subsystem selection, source expressions and item references. Positive numeric quantities carry explicit source-unit strings; no unsupported conversion to SI, stack count or physical volume/mass is inferred.
+
+The focused checker now verifies input-group modes, item-reference parity, positive quantities, unit presence, output kinds, output quantity/reference parity, target-item references and the barrier-segment module reference. A read-only structural check against the current JSON passed with no mismatches across all nine records. The workshop repair target was correctly separated from item output: its target devices are no longer falsely listed as produced items.
+
+**Evidence boundary:** this is typed-data structure and reference consistency, not execution of the Python checker on a local checkout. It does not validate runtime reservation/consumption, target-profile selection, work-order idempotency, save/restore, station placement/capacity, economy conversion, balance or asset/localization readiness. Source units such as `fuel_unit`, `component_pack` and `bundle` remain as authored and require owning-system definition before conversion. W4.2 remains 2/3; total documented design coverage remains **97/100**. All recipe records remain Proposed; no tenth recipe or MVP scope is added.
