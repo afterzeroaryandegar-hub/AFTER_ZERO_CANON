@@ -1227,3 +1227,18 @@ The Environment system's persistence contract specifies season/phase, regional w
 
 **Validation boundary:** static field-register and persistence-contract review only. Exact serialized types, region granularity, deterministic weather seed lifecycle, transition restore, active/inactive region handoff and executable save/load tests remain open. No weather simulation or runtime test was run. No design-coverage points are added for this registry-coverage correction.
 
+## 60. Crafting, Construction and durable actor-health field-owner granularity — Proposed
+
+The populated logical field register still grouped Crafting/Production with Construction/Building and grouped Zombie/AI encounter memory with durable health/injury facts, although their main ownership contracts assign different writers.
+
+**Correction applied:**
+- **Crafting/Production** now owns recipe/work-order identity, progress, input-reservation references and single-use output claims.
+- **Construction/Building** now owns construction-project identity, module definition/instance, placement and supported structural state. Building/World retains authored building identity/capacity and authoritative world skeleton.
+- **Zombie/AI** now owns actor identity, active encounter state and bounded encounter memory only.
+- **Survival/Health** remains the sole owner of durable health/injury cases for applicable actors; Zombie/AI references those outcomes and does not persist a second damage/health ledger.
+- Persistence §4 mirrors these owner splits; the broader transaction/restore contracts still require owner-issued references and idempotent commits.
+
+**Cross-check:** Ownership Matrix §§4.1, 5.4 and 9.1; Persistence §§4 and 12; Crafting §§3, 6 and 11; Construction/Building interfaces; Zombie AI damage/encounter contracts; Survival/Health case ownership.
+
+**Validation boundary:** static field-register and owner-boundary review only. Exact field types, structural-delta schema, output-claim recovery, actor health-case references and executable restore/failure tests remain open. No runtime construction, combat, zombie damage, save/load or failure-injection test was run. No design-coverage points are added for register granularity corrections.
+
