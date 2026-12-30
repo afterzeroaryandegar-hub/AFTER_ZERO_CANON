@@ -1336,20 +1336,20 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 | **W6 subtotal** | **10** | **9** | |
 | W7.1 Cross-document authority and reference consistency | 3 | 2 | SPECIALIST_DOCUMENT_REGISTER §§1, 4, 8; W7 §§16–28 record targeted identity, route, stock and system crosswalks; the review is not exhaustive paragraph-by-paragraph. |
 | W7.2 Single-writer ownership and state boundaries | 3 | 3 | Ownership Matrix §§3–5; Persistence §4; Economy §17; W7 passes 6–9. |
-| W7.3 Transaction identity, atomicity, replay and failure semantics | 3 | 2 | Ownership Matrix §§5.6–5.9; Persistence §§5, 11.1; common transaction envelope and recovery states are now specified, but exact serialized domain schemas and failure-injection evidence remain open. |
+| W7.3 Transaction identity, atomicity, replay and failure semantics | 3 | 3 | Ownership Matrix §§5.6–5.10, 9.3; Persistence §§5, 11.1–11.3; typed TransactionRecordV1, TypedPersistentRefV1, ParticipantResultV1 and seven operation-specific V1 payload field sets; immutable terminal states, participant reconciliation, deterministic recovery and nine-point failure/replay injection matrix are explicit. Executing those tests remains a separate QA gate. |
 | W7.4 Persistence, restore ordering and content compatibility | 3 | 2 | Persistence §§5–10, 9.4; Ownership Matrix §§6–9.1, 8.4; populated logical field-owner register and fail-closed compatibility rules are documented, but exact typed schemas and executable restore compatibility are not demonstrated. |
 | W7.5 Gap classification, ownership and closure gates | 3 | 1 | W7 §§16–28 and Recovery checkpoints I–Q record targeted reconciliations and major gaps; the final exhaustive interface/reference sweep and complete criterion closure remain open. |
-| **W7 subtotal** | **15** | **10** | |
-| **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **92** | **92 points earned; 8 withheld against the criterion-level evidence above.** |
+| **W7 subtotal** | **15** | **11** | |
+| **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **93** | **93 points earned; 7 withheld against the criterion-level evidence above.** |
 
 **Interpretation and exclusions:**
-- The 92/100 is a document-coverage score against this audit rubric, not a claim that 80% of the game is built, balanced, tested or production-ready.
+- The 93/100 is a document-coverage score against this audit rubric, not a claim that 80% of the game is built, balanced, tested or production-ready.
 - Proposed content earns design-coverage points only where a sufficiently explicit rule/contract exists. It remains unapproved until the Product Owner reviews it.
 - No implementation, simulation, save/load, replay, failure-injection, playtest, usability or performance evidence is counted.
 - The largest withheld areas are incomplete content-field validation and scenario simulation (W4), open economic/governance balance and transition coverage (W5), final control/asset mappings (W6), and incomplete exhaustive interface/field-schema closure (W7). W2/W3 also retain Proposed cast/ending/tuning values.
 - Product Owner approval and production evidence remain separate gates. The 80 points must not be read as overall project completion or as closure of those gates.
 
-**Current scoring:** 92/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
+**Current scoring:** 93/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
 
 
 ### 3.84 W7 food freshness ownership across custody states (2026-12-30)
@@ -2496,3 +2496,32 @@ W2.4 receives full credit because quest/event lifecycle, scenario adaptation, ac
 
 **Current status:** 92/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100 through 91/100 summaries are historical snapshots superseded by this current criterion table.
 
+## 85. Transaction identity, typed operation payloads and failure semantics regrade — W7.3 full credit
+
+**Finding:** W7.3 previously withheld one point because the common transaction envelope did not yet have explicit field types, operation-specific payload shapes and a complete interruption/replay acceptance matrix.
+
+**Corrections applied:**
+- SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §11.3 now specifies typed scalar/reference types, TransactionRecordV1, TypedPersistentRefV1, ParticipantResultV1 and seven operation-specific V1 payload field sets: item transfer, consumption, production output, work order, shipment, quest/event reward and membership transition.
+- §11.3 defines owner-only terminal state, participant acknowledgement, exact result references/digests, bounded arrays, numeric constraints, exact definition/record references, immutable terminal results and deterministic recovery.
+- §11.3 adds nine interruption/replay cases covering pre-request, request, validation, partial participant commit, all-participant commit, parent terminal write, abort release, duplicate replay and corrupt required participant data.
+- CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §9.3 maps these types back to each sole-writer domain and its cross-domain validation responsibilities.
+
+**Regrade:** W7.3 changes from 2/3 to **3/3**. W7 subtotal changes from 10/15 to **11/15**. Total documented design coverage changes from 92/100 to **93/100**, with **7 points withheld**. Failure-injection, replay, serialization, crash recovery and restore integration tests remain required future QA; none are claimed as executed. The typed contracts remain Proposed and do not alter the approved MVP save schema or restore order.
+
+This point is earned by completing the design contract and its testable failure matrix, not by claiming implementation or test evidence.
+
+## 86. Current criterion score reconciliation — 93/100
+
+Following the W7.3 regrade in §85, the current authoritative workstream scores are:
+- W1 10/10
+- W2 15/15
+- W3 19/20
+- W4 14/15
+- W5 15/15
+- W6 9/10
+- W7 11/15
+- **Total: 93/100; 7 points withheld.**
+
+W7.3 receives full credit because typed transaction identity, participant results, operation-specific payloads, atomic commit/recovery semantics and a concrete failure/replay acceptance matrix are specified. Executing the tests and implementing serialization remain separate gates.
+
+**Current status:** 93/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100 through 92/100 summaries are historical snapshots superseded by this current criterion table.
