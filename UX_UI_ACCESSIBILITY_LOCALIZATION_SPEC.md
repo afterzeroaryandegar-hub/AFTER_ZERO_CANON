@@ -400,6 +400,32 @@ Bindings are defaults, not hard locks. Every gameplay and UI action must be rebi
 - Automatic input-device switching updates glyphs only; it must not move focus, change selected inventory, or execute an action.
 - Camera rotation and aiming remain distinct semantic actions even when a controller shares the right stick by context.
 
+### 9.7 UI navigation and focus bindings — PROPOSED
+
+Gameplay bindings in §9.6 are not the entire input contract. Menus, inventory, map, journal, settings and management panels use a consistent focus model so keyboard/mouse and controller users can complete every essential flow without pointer-only interaction.
+
+| UI action | Keyboard / mouse default | Controller default | Required behavior |
+|---|---|---|---|
+| Move focus | Arrow keys; mouse hover may preview without stealing keyboard focus | D-pad or left stick | Stable directional focus; no unexpected focus jumps |
+| Confirm / activate | Enter or left click | A / primary face button | Activates the focused control once; held input cannot repeat destructive actions |
+| Back / close current layer | Esc; closes the topmost panel before pausing the game | B / secondary face button | Returns one layer; unsaved changes prompt before discard |
+| Previous / next tab | Q / E while a tabbed panel is focused | LB / RB | Changes only the active panel tab; does not trigger gameplay actions |
+| Scroll list / details | Mouse wheel or focused arrow navigation | Right stick vertical or D-pad | Preserves selected row and scroll position |
+| Inspect / secondary action | Right click or context prompt | X / context face button | Shows details or opens the explicit secondary action; no hidden destructive action |
+| Map zoom | Mouse wheel while map is focused | Triggers or right-stick vertical while map is focused | Zooms map only; does not rotate the world camera |
+| Text entry | Keyboard text input | Platform/controller virtual keyboard when available | Clear focus, submit and cancel behavior; no gameplay action fires while text entry owns focus |
+| Reset panel focus | Home / panel-specific default-focus command | View / panel-specific default-focus command | Returns to the documented first actionable control without committing a selection |
+
+**Focus and conflict rules:**
+- A focused UI panel owns its declared UI actions. The same physical key/button may have a different gameplay meaning only when the active context and visible prompt make the switch explicit.
+- Opening a modal panel moves focus to its first safe actionable control; closing it restores the previous gameplay/UI focus target when still valid.
+- Controller disconnect/reconnect preserves the selected item and current panel; reconnect never confirms or activates the focused control.
+- Every essential UI action remains reachable without a mouse. Pointer hover alone never changes the selected inventory item or commits a trade/management decision.
+- Destructive or irreversible actions require a distinct confirmation step; holding a button cannot repeat them.
+- The binding table in §9.6 remains rebindable with conflict detection, safe reset and device-specific glyph substitution.
+
+**Platform boundary:** this map completes the proposed PC keyboard/mouse and common-controller interaction contract. Touch-first Android controls remain a separate later-platform design task; do not treat the PC map as an Android touch specification.
+
 ## 10. Accessibility and comfort
 
 Accessibility options are a product requirement at the category level. The exact inventory of settings is proposed and should be prioritized through usability testing.
