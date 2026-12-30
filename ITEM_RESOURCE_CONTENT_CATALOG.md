@@ -519,7 +519,7 @@ The earlier candidate rows in Sections 6.1–6.5 are preserved for traceability.
 | item.material.wood.raw / wood.processed | Retain as item.material.wood.raw / item.material.wood.processed. |
 | item.material.metal.scrap / metal.component | Retain as item.material.metal.scrap / item.material.metal.component. |
 | item.material.fastener | Retain as item.material.fastener. |
-| item.material.fabric | Merge into item.material.textile; fabric/leather subtype metadata unless a real recipe requires separate behavior. |
+| item.material.fabric / item.material.leather | Merge both into item.material.textile; fabric/leather subtype metadata unless a real recipe requires separate behavior. |
 | item.material.glass / electrical / mechanical / fuel / lubricant | Retain under the same functional names in the active roster. |
 | item.tool.hand.tool.set | Map to item.tool.hand.general. |
 | item.tool.cutting / item.tool.fastening | Retain as item.tool.cutting / item.tool.fastening. |
