@@ -5,6 +5,36 @@
 
 ## Current checkpoint
 
+### Checkpoint AL — Bounded progression effects and domain ownership (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 4899ce540656bf6770a5d6eb830f5e2f74305897 (Checkpoint AK).
+
+**Work completed:**
+- Added Progression §5.4 to map bounded candidate skill effects to each of the six domains and their actual owners.
+- Constrained Survival/Fieldcraft to preparation and safe field assessment, not hidden-state revelation or essential-action gating.
+- Constrained Medical Care: proficiency cannot confer doctor status, alter approved treatment duration/deadlines, replace the facility-upgrade modifier or cure infection.
+- Constrained Combat/Defense to handling consistency and practiced options, not automatic hits, aim, damage, immunity or removal of stealth/escape.
+- Constrained Crafting/Construction to explicit recipe/work-order effects; no bypass of tools, inputs, labor, stations, time or transactions.
+- Constrained Agriculture/Animal Care to recognition/planning; no implied yield multipliers or bypass of seed, water, feed, care or time.
+- Constrained Social/Organization to negotiation, mediation, teaching and coordination options; no guaranteed agreement or direct mutation of Community/Vehicle/Logistics state.
+- Required each effect to declare one owner, action/state, preconditions, visible consequence, cap, interactions with equipment/traits/condition/facilities and a validation case. Added anti-stacking QA and W7 §46 / Audit §44.
+
+**Files changed and commits:**
+- PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md — 1fcd360089977c1b05cc2aa2f1b266f30dde16ff; b9d8ab14f0d91bd4973521322d764e241a882158.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 7c6cb79a30024de77abcc5f8d657d1bfdd8e6b03.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 4911bb2b2f7b6d032b932651e90ed813fa11c98a.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
+
+**Validation:** static effect/owner crosswalk only. No skill balance, combat, medical, crafting, agriculture, social simulation, runtime or playtest test was run.
+
+**Score/status:** documented design coverage remains 79/100; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All effects remain Proposed; approved Canon and MVP 0.1 unchanged.
+
+**Unresolved / exact next action:** review progression persistence fields and UI requirements against the finalized ownership/lifecycle model. Check that SkillState, KnowledgeState, learning history, teaching sessions, UI feedback and inactive-survivor abstraction are bounded, deterministic and do not duplicate state owned by Character/Social, Community, Narrative or other domains.
+
+---
+
 ### Checkpoint AK — Competency taxonomy and proficiency-band semantics (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
