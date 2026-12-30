@@ -179,6 +179,8 @@ def main() -> int:
     exported_binding_ids = [record.get("binding_key") for record in module_binding_records]
     if len(set(exported_binding_ids)) != 20:
         errors.append("module anchor binding IDs are not unique")
+    if any(not re.fullmatch(r"[a-z0-9][a-z0-9_-]*(?:\.[a-z0-9][a-z0-9_-]*)+", key or "") for key in exported_binding_ids):
+        errors.append("module anchor binding keys violate the catalog-local token grammar")
     if {record.get("module_definition_id") for record in module_binding_records} != set(active_modules):
         errors.append("module anchor export does not cover exactly the active module roster")
     source_binding_by_key = {
