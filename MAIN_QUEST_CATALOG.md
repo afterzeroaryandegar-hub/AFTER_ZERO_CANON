@@ -457,6 +457,25 @@ Scenario variation may alter what the player knows and which opportunities exist
 
 ---
 
+
+### 5.1 Building, actor and community availability safeguards
+
+The per-quest cards and Section 5 matrix must also be evaluated against the actual building and actor state, not merely the scenario label.
+
+| Main-quest range | Valid world/building anchors | Availability and fallback |
+|---|---|---|
+| MQ-01–02 | Starting home, residential Tier B houses, existing shelter and actual nearby resources | The opening shelter need remains, but if the starting structure is unusable the player can leave and seek another real shelter. No fixed household or named NPC is required. |
+| MQ-03–05 | Existing residential/commercial traces, records, message sources and actual contacts | Clues may be delayed, absent or replaced by another traceable medium. A community contact is optional; do not fabricate a signal/network or a new faction. |
+| MQ-06 | Existing route segments and any actual access authority | A blocked/destroyed route can be bypassed, negotiated or abandoned. No gatekeeper or watch post is mandatory. |
+| MQ-07 | Small medical center, local pharmacy, improvised care point or a real qualified caregiver | Clinic presence/access is not guaranteed. If no qualified provider or viable care path exists, record the limitation and allow partial, delayed or unavailable outcomes; do not invent a doctor or hospital. |
+| MQ-08 | Main workshop, garage/repair bay or a real capable repairer | If the workshop is absent/destroyed, allow trade, salvage, substitute equipment or abandonment where supported; no new depot/factory interior. |
+| MQ-09 | Small farmstead/garden, agricultural shed, stored food, foraging area or real trade source | Food continuity cannot depend on The Works or a farm always being accessible. Use the actual food sources and seasonal viability; otherwise retain an independent/short-term plan. |
+| MQ-10–12 | Real parties, contested access, actual collective decision and current community governance | If a community or leader is absent, use a legitimate existing representative/process or smaller-scale conflict; otherwise omit/defer. No automatic player leadership or new faction. |
+| MQ-13–14 | Existing persistent assets, services, places and accumulated world-state evidence | Use only assets and actors present in the save. If a landmark/building is lost, its recorded history remains but its physical function does not. |
+| MQ-15–16 | Actual player death/eligible successor state and persistent world record | Apply GDD/Character Bible successor rules. No generated successor, resurrection or reset to a default campaign. |
+
+A named character is never a hard prerequisite when their role can be performed by another real, capable, willing and authorized actor. If no such actor exists, the quest must permit delay, partial resolution, refusal, failure, invalidation or omission as its card specifies. A building's narrative importance does not grant it plot armor: occupancy, access, damage and destruction are real persistent states.
+
 ## 6. Character, community, and location reference policy
 
 The baseline full-game city uses exactly three primary communities:
