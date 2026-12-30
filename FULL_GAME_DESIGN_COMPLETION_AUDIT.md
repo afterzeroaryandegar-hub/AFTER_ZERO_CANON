@@ -75,7 +75,7 @@ The initial gap register above is retained for traceability, but the following d
 | W4 | Design-specified at bounded roster/input-contract level — 50 items, 18 building archetypes, three vehicles, four crops, two animal groups and nine recipe families; proposed irrigation and animal clean-water profiles are now explicit, with balance/simulation/assets as production gates |
 | W5 | Design-specified with director recommendations — community, membership, autonomy, economy/reserve, barter and succession proposals documented; Proposed pending Product Owner review and balance validation |
 | W6 | Design-specified with Proposed baselines — calendar/climate, weather, UX/accessibility, audio, visual identity and animation coverage documented; final mappings/usability and production evidence remain |
-| W7 | In progress — passes 1–11 reconcile selected cross-system interfaces; final remaining interface review and criterion-level weighted closure checklist remain |
+| W7 | In progress — passes 1–12 reconcile selected cross-system interfaces; final remaining interface review and criterion-level weighted closure checklist remain |
 
 This progress update does not change the completion gate: overall design remains **NOT 100%**, and implementation remains unauthorized until the full dossier is reviewed and approved by the Product Owner.
 
@@ -1320,3 +1320,16 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 **Validation:** targeted static cross-document units/ownership review only. No water simulation, crop/animal balance, weather/hydrology model, seed-level resource simulation or Product Owner approval. The values and rainfall offsets remain Proposed; no MVP change.
 
 **Status:** W4's roster and production-water input contracts are now design-specified at the documented level. Quantitative balance and production evidence remain open. W7 remains in progress; the 100-point checklist is still unscored pending criterion-level evidence grading. Overall full-game design remains NOT 100%.
+
+
+### 3.81 Criterion-level W1–W7 evidence grading (2026-12-30)
+
+- Replaced the unscored 100-point denominator with criterion-level rows that record maximum points, earned points, evidence source sections and withheld-credit rationale.
+- Documented design-coverage score: W1 10/10; W2 12/15; W3 16/20; W4 12/15; W5 11/15; W6 8/10; W7 10/15. Total: **79/100 points**.
+- Proposed content may earn design-coverage points only when its rule/contract is explicit. This score does not represent Product Owner approval, implementation, balance validation, QA, playtest, usability, performance or release readiness.
+- 21 points remain withheld for identified gaps: proposed cast/ending detail; selected numeric/balance/tuning work; incomplete content-field and scenario validation; governance/economy balance; concrete control and asset mapping; and remaining field-level persistence/transaction/interface closure.
+- W7 pass 12 records the grading method and outcome. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%.
+
+**Files changed:** FULL_GAME_DESIGN_COMPLETION_AUDIT.md; W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md.
+
+**Validation:** source-section/document review only. No executable or production evidence was counted. No MVP scope change.
