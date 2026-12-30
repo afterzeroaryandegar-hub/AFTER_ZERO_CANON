@@ -546,6 +546,39 @@ The GDD permits a living world and regional change, but the runtime must remain 
 - Off-screen outcomes must have a plausible source and bounded uncertainty; do not claim detailed witnessed facts without evidence.
 - When an area becomes active, reconcile the summary with persistent local state without duplicating resources, actors, or events.
 
+### 6.6 Concurrent-event arbitration, deduplication and stale-eligibility handling — PROPOSED
+
+The evaluation pipeline in §§6.1–6.5 must remain correct when multiple causes, events, quests or owner transactions become eligible in the same simulation interval. Event selection is not permission to reserve a person, route, item or service implicitly.
+
+**Identity and duplicate suppression**
+- Each event instance has a stable event_instance_id; each triggering occurrence has a stable source_cause_id owned by the system that observed the cause.
+- A candidate deduplication key is the tuple (world_id, event_definition_id, definition_version, source_cause_id, target_scope_ref). target_scope_ref is the smallest authoritative scope needed to distinguish independent occurrences (for example one shipment, one building or one community), not a display label or timestamp.
+- Re-evaluating the same cause/key returns the existing eligible, active or terminal event record. It does not create a second instance or reset its progress.
+- A new event may be created for the same definition and target only when its source cause is genuinely new and the definition's recurrence/cooldown rules permit it. Cooldown never deletes or rewrites an existing event.
+- Merged aliases and parent/child chain records resolve to one retained event identity; they cannot independently schedule the same causal episode.
+
+**Competing candidates and shared dependencies**
+- Eligibility is evaluated first. Priority/weight is applied only among candidates whose required actors, locations, route/access, resources and scenario conditions currently exist.
+- Candidates that require the same exclusive actor, unique item/stock lot, service slot, vehicle or one-time source claim are marked as competing claims. The scheduler may rank or defer candidates, but only the owning domain can reserve or commit the resource.
+- The scheduler must not reserve by ranking. A selected event requests a reservation from the authoritative owner; if reservation fails, it records a blocked/deferred outcome and arbitration proceeds to the next eligible candidate without consuming the resource.
+- Non-exclusive facts (a rumor being known, a route being visible, or a weather condition) may support multiple events. Do not impose artificial global exclusivity where the owner has no exclusive capacity rule.
+- No event can claim the same production output, reward entry, shipment portion, unique actor assignment or one-time evidence source after another committed transaction has consumed it.
+
+**Revalidation and atomic outcome**
+- Revalidate all required eligibility and references immediately before accepting a player choice, delegation, reservation, physical reward or world-state consequence. An eligibility snapshot from initial presentation is informative, not a permanent guarantee.
+- If a hard prerequisite disappears before commit, resolve through the card's declared invalidation, partial, delayed, refusal or fallback path. Do not silently substitute an absent actor, destroyed building, depleted stock or inaccessible route.
+- If a dependency changes after a transaction has committed, preserve the committed result and process only a new causal follow-up; never roll back a completed physical transfer because an optional presentation or narrative reference later disappears.
+- A multi-owner result is presented as complete only after all required owner acknowledgements reconcile under the shared transaction ID. Otherwise retain a recoverable pending state and block dependent follow-on events.
+- Simultaneous candidates are evaluated in a deterministic order derived from authored priority class, stable cause identity and stable candidate ID. Random weighting may break a tie only when the candidate set and seed are fixed and the result is persisted before any consequential commit.
+
+**Player-facing behavior and bounded cleanup**
+- The UI distinguishes available, active, waiting for dependency, blocked, resolved, expired and invalidated; it must not present a blocked candidate as accepted or completed.
+- Deferral is not failure and does not consume a one-time opportunity unless the card explicitly defines a causal expiry.
+- On restore, reconcile nonterminal event candidates against authoritative owner state before resuming progression. Existing committed/terminal results are immutable.
+- Keep only the active record, required deduplication keys, unresolved parent/child references and a bounded terminal summary. Compaction must retain enough identity/outcome data to prevent a supported replay from creating duplicates.
+
+**Acceptance cases to add to the runtime suite:** same cause evaluated repeatedly; two events compete for one source lot; two events request one unique actor/service slot; source stock disappears after presentation but before acceptance; actor dies during delegation; route closes after acceptance but before dispatch; transaction commits while optional dialogue reference is retired; save/load during reservation and during recovery; parent event expires while child is eligible; deterministic tie under identical seed and cause set. These are required future tests, not tests claimed as run.
+
 ## 7. Player freedom and fairness requirements
 
 - No side quest may be a hidden prerequisite for the main story unless a separate, explicit product decision approves it.
