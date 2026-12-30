@@ -202,3 +202,23 @@ The first draft of PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md introduced eigh
 - Community dissolution/departure/death closes support obligations once while preserving appropriate history and assigning people/stock explicit outcomes.
 
 **Commits:** Community 42a2995e65274888b9d6c8c34d6ca39f4040a1fa; Regional Simulation 0cdcce1d541aa940e0274e25e3959b935e3776c8; W5 packet fc013b9deefbb3bd1160cd687074429e5ba50a3d.
+
+### W7 pass 5 — W4 catalog bounds and resource-unit reconciliation (2026-12-30)
+
+**Static catalog checks:**
+- Parsed the active Item/Resource Catalog §6.6 roster: exactly 50 rows and 50 unique functional IDs.
+- Parsed the item weight/stack table §6.12: exactly 50 rows and 50 unique IDs. The two sets match exactly; no active item lacks a weight/stack row, and no weight/stack row refers to a retired/non-active ID.
+- Reconciled the city roster: WORLD_DISTRICT_BIBLE §7.4 defines 18 archetypes (8 Tier A, 8 Tier B, 2 Tier C). BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS §18 maps legacy candidates and seven level briefs into those 18; retired candidates, room grammars, landmarks and visual variants do not add archetypes.
+- Confirmed the Item Catalog, Building/Level Brief crosswalk, Specialist Register and prior W7 content-identity summary use the same 50-item / 18-building boundaries.
+
+**Resource-unit cross-check:**
+- Economy §7.1.2 defines 1 WDSU as 2.0 L of safe drinking-water equivalent per supported adult-day; a 0.5 L safe/treated bottle contributes 0.25 WDSU.
+- The personal item effect (+40 Thirst per 0.5 L bottle) remains separate from settlement planning units. WDSU does not silently include sanitation, bathing, cleaning or agricultural water.
+- The existing 1 WDSU/day community demand and two-day protected reserve therefore remain consistent with the physical conversion; no duplicate stock or additional water source is created.
+
+**Boundaries and validation:**
+- All 50 item definitions, proposed weights/stack limits, the 18 archetypes and the WDSU conversion remain Proposed where their source documents mark them Proposed.
+- This was a deterministic static document parse and cross-reference check, not an automated repository validator, seed-generation test, runtime test, balance test or Product Owner approval.
+- No MVP content or implementation scope was changed.
+
+**Finding:** W4's bounded roster and cross-document identity counts are internally consistent at document level. W4 remains open for final content/production review and later automated validation; W5 remains a specification-level closeout candidate; W7 remains IN PROGRESS pending the remaining system-ownership and completeness passes.
