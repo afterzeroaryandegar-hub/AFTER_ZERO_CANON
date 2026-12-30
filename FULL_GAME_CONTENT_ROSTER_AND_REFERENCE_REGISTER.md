@@ -23,10 +23,15 @@
 | Integrated service/work roles | 3 legacy trace IDs | FACTION_DOSSIERS.md; MAIN_NARRATIVE_OUTLINE.md | FAC_MED_003, FAC_SEC_005 and FAC_FIELD_006 are not independent factions, leaders, territories or diplomacy tracks. |
 | Named recurring character proposals | 7 | CHARACTER_BIBLE.md | CHR_NPC_001–007 are Proposed people, not guaranteed scenario participants; Character/Social owns person identity, private memory and relationships. |
 | Building archetypes | 18 (8 Tier A, 8 Tier B, 2 Tier C) | WORLD_DISTRICT_BIBLE.md §7.4; BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md §18 | Each has one unique Proposed building.def ID; placed occurrences still need separate world-scoped instance IDs. No 19th type through room, prop, landmark, POI or level brief. |
+| Landmark role definitions | 9 | BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md §8.1 | Reusable navigation roles only; no specific real-world feature or placed landmark is guaranteed. |
+| POI role definitions | 10 | BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md §8.2 | Reusable interaction/discovery roles; every placed POI needs a separate world-scoped instance ID. |
+| Room archetypes | 23 | BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md §7.1–7.4 | Semantic room definitions; placed rooms use owner-scoped local keys, not independent global instances. |
 | Active item/resource definitions | 50 across 8 categories | ITEM_RESOURCE_CONTENT_CATALOG.md §6.6 | Functional item/resource identities; services, site stock and world objects are not automatically carried items. |
 | Crop archetypes | 4 | AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md §6.4.1 | Potato, bean, cabbage and tomato; crop definition, plot instance and crop cycle are distinct identities. |
 | Animal group archetypes | 2 | AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md §8.3–8.5 | Poultry and goat groups; group identity is distinct from species definition; no baseline breeding or slaughter loop. |
 | Vehicle archetypes | 3 | VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §4 | Passenger car, utility pickup and light cargo van; archetype definition is distinct from each physical vehicle instance. |
+| Construction project-definition families | 5 | CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §11.2.1 | Job templates only; each accepted project has a separate world-scoped project instance and work-order record. |
+| Construction module definitions | 12 | CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §11.2.2 | Functional capability components; not extra building archetypes. Exact geometry/cost/capacity remain open validation tasks. |
 | Main narrative threads | 8 | MAIN_NARRATIVE_OUTLINE.md §7 | MN-01–MN-08 are narrative thread families, not eight mandatory quest chains. |
 | Main quest cards | 16 | MAIN_QUEST_CATALOG.md | MQ-01–MQ-16; scenario availability and real prerequisites control activation. |
 | Retained authored side-quest templates | 5 | SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md §4 | SQ-002, SQ-004, SQ-009, SQ-015 and SQ-016 only. |
