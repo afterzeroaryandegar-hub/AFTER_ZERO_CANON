@@ -1305,9 +1305,9 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 | W2.1 World constraints, truth provenance and unknowns | 3 | 3 | WORLD_DISTRICT_BIBLE §§2–3; WORLD_TIMELINE_TRUTH_LEDGER §§2–8; fictional compact-city rule is Approved. |
 | W2.2 Character roster, relationships, availability and fates | 3 | 3 | CHARACTER_BIBLE §§5–12, 20; seven named recurring profiles include identity, motivation, competence, limitations, relationships, knowledge boundaries, arcs, succession and content presence; relationship map and scenario/absence/fate rules are explicit. Proposed status remains a separate Product Owner approval gate and does not reduce design-coverage credit. |
 | W2.3 Primary faction/community roster and roles | 2 | 2 | FACTION_DOSSIERS §§4–9; FACTION_SIMULATION_COMMUNITY_MANAGEMENT §2; three primary communities are distinguished from service/work roles. |
-| W2.4 Quest/event lifecycle and consequence contracts | 4 | 3 | MAIN_QUEST_CATALOG §§2–7; SIDE_QUEST_DYNAMIC_EVENTS_CATALOG §§3, 6–12; reward ownership reconciled in Ownership Matrix §5.6. Some content and runtime edge cases remain Proposed/untested. |
+| W2.4 Quest/event lifecycle and consequence contracts | 4 | 4 | MAIN_QUEST_CATALOG §§2–7, 4.4; SIDE_QUEST_DYNAMIC_EVENTS_CATALOG §§3, 6–12, 6.6; Ownership Matrix §§5.6, 5.9. Lifecycle/outcome vocabulary, scenario and actor/building availability, required/optional references, reward ownership, causal deduplication, shared-dependency arbitration, stale-eligibility revalidation, deterministic concurrent ordering, recovery and acceptance cases are explicit. Runtime execution remains a separate QA gate. |
 | W2.5 Endings, succession and no-successor continuity | 3 | 3 | MAIN_NARRATIVE_OUTLINE §§11–12; CHARACTER_BIBLE §§11 and 20.4; GDD §12. Four ending families have observable eligibility conditions and multi-family resolution; post-ending continuation, successor eligibility/selection, no-successor run termination/legacy summary and institutional-versus-personal inheritance are explicit. Proposed status remains a separate Product Owner approval gate. |
-| **W2 subtotal** | **15** | **14** | |
+| **W2 subtotal** | **15** | **15** | |
 | W3.1 Survival needs, temperature/exposure and numeric baselines | 5 | 4 | PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN §§3, 5–7, 13; approved anchors exist, while selected mappings/tuning remain Proposed or require balance. |
 | W3.2 Injury, bite and infection state/treatment rules | 4 | 4 | Survival/Health §§8–10; COMBAT §10.5; explicit bite-only infection, thresholds, deadlines and treatment durations. |
 | W3.3 Combat, damage, weapon and defense interfaces | 4 | 4 | COMBAT §§4–16; five weapon-role damage bands, hit-region multipliers, condition/protection modifiers, bite exception and resolution order are explicit; SURVIVAL/HEALTH §8.3.1 now defines Proposed post-mitigation injury thresholds and single-event ownership. Remaining per-item tuning is prototype balance validation, not missing interface design. |
@@ -1340,16 +1340,16 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 | W7.4 Persistence, restore ordering and content compatibility | 3 | 2 | Persistence §§5–10, 9.4; Ownership Matrix §§6–9.1, 8.4; populated logical field-owner register and fail-closed compatibility rules are documented, but exact typed schemas and executable restore compatibility are not demonstrated. |
 | W7.5 Gap classification, ownership and closure gates | 3 | 1 | W7 §§16–28 and Recovery checkpoints I–Q record targeted reconciliations and major gaps; the final exhaustive interface/reference sweep and complete criterion closure remain open. |
 | **W7 subtotal** | **15** | **10** | |
-| **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **91** | **91 points earned; 9 withheld against the criterion-level evidence above.** |
+| **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **92** | **92 points earned; 8 withheld against the criterion-level evidence above.** |
 
 **Interpretation and exclusions:**
-- The 91/100 is a document-coverage score against this audit rubric, not a claim that 80% of the game is built, balanced, tested or production-ready.
+- The 92/100 is a document-coverage score against this audit rubric, not a claim that 80% of the game is built, balanced, tested or production-ready.
 - Proposed content earns design-coverage points only where a sufficiently explicit rule/contract exists. It remains unapproved until the Product Owner reviews it.
 - No implementation, simulation, save/load, replay, failure-injection, playtest, usability or performance evidence is counted.
 - The largest withheld areas are incomplete content-field validation and scenario simulation (W4), open economic/governance balance and transition coverage (W5), final control/asset mappings (W6), and incomplete exhaustive interface/field-schema closure (W7). W2/W3 also retain Proposed cast/ending/tuning values.
 - Product Owner approval and production evidence remain separate gates. The 80 points must not be read as overall project completion or as closure of those gates.
 
-**Current scoring:** 91/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
+**Current scoring:** 92/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
 
 
 ### 3.84 W7 food freshness ownership across custody states (2026-12-30)
@@ -2466,4 +2466,17 @@ Following the W6.4 regrade in §81, the current authoritative workstream scores 
 W6.4 receives full credit because the PC-first keyboard/mouse and common-controller input contract now includes gameplay defaults, semantic abstraction, rebinding/conflict/reset, UI focus/navigation and context-safe behavior. Touch-first Android mapping and device/hardware tests remain separate later-platform/validation work.
 
 **Current status:** 91/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100 through 90/100 summaries are historical snapshots superseded by this current criterion table.
+
+## 83. Quest/event lifecycle and concurrency design-coverage regrade — W2.4 full credit
+
+**Finding:** W2.4 previously withheld one point because content and runtime edge cases were considered incomplete. The core lifecycle, scenario adaptation, actor/building availability, required/optional dependency policy, reward ownership and persistence contract already existed. The missing design contract was concurrent content arbitration and revalidation when dependencies change between presentation and commit.
+
+**Corrections applied:**
+- MAIN_QUEST_CATALOG.md §4.4 defines cross-content causal identity, actor/resource/service exclusivity, shared-fact versus one-time-effect handling, explicit hard dependencies, restore revalidation and notification-only prioritization.
+- SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md §6.6 defines event deduplication keys, same-cause replay behavior, deterministic arbitration, reservation ownership, stale-eligibility revalidation, immutable terminal outcomes, bounded cleanup and ten explicit acceptance cases.
+- Existing Ownership Matrix §§5.6 and 5.9 continue to own physical reward transactions, participant commits, replay and failure recovery.
+
+**Regrade:** W2.4 changes from 3/4 to **4/4**. W2 subtotal changes from 14/15 to **15/15**. Total documented design coverage changes from 91/100 to **92/100**, with **8 points withheld**. Runtime concurrency, race, save/load, failure-injection and player-comprehension tests remain required future QA; no execution or pass is claimed. All new arbitration rules remain Proposed and do not create a global linear quest chain or change MVP 0.1.
+
+This point is earned by explicit design coverage and acceptance criteria, not by tests that have not been run.
 
