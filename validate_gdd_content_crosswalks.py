@@ -23,6 +23,7 @@ FILES = {
 }
 ITEM_EXPORT_FILE = "item_catalog_full_game_v1.proposed.json"
 RECIPE_EXPORT_FILE = "recipe_catalog_full_game_v1.proposed.json"
+MODULE_EXPORT_FILE = "construction_module_catalog_full_game_v1.proposed.json"
 
 
 def section(text: str, start: str, end: str | None = None) -> str:
@@ -54,6 +55,7 @@ def main() -> int:
     docs = {key: (root / name).read_text(encoding="utf-8") for key, name in FILES.items()}
     export_data = json.loads((root / ITEM_EXPORT_FILE).read_text(encoding="utf-8"))
     recipe_export_data = json.loads((root / RECIPE_EXPORT_FILE).read_text(encoding="utf-8"))
+    module_export_data = json.loads((root / MODULE_EXPORT_FILE).read_text(encoding="utf-8"))
     errors: list[str] = []
 
     building_doc = docs["buildings"]
@@ -130,6 +132,42 @@ def main() -> int:
     if set(active_modules) != set(binding_module_ids):
         errors.append(f"module/host binding mismatch: missing={sorted(set(active_modules)-set(binding_module_ids))}, extra={sorted(set(binding_module_ids)-set(active_modules))}")
 
+    module_export_records = module_export_data.get("records", [])
+    module_export_ids = [record.get("module_id") for record in module_export_records]
+    if module_export_data.get("schema_id") != "construction_module_catalog.full_game.v1" or len(module_export_records) != 12:
+        errors.append("module JSON export must declare construction_module_catalog.full_game.v1 and exactly 12 records")
+    if len(set(module_export_ids)) != 12 or set(module_export_ids) != set(active_modules):
+        errors.append("module JSON export IDs do not exactly match the 12-module source roster")
+    source_module_classes = {row[0]: row[1] for row in table_rows(module_roster) if len(row) > 1 and row[0].startswith("construction.module.def.")}
+    source_repair_rows = {row[0]: row for row in repair_rows if len(row) > 1}
+    for record in module_export_records:
+        module_id = record.get("module_id", "<missing>")
+        if record.get("definition_version") != 1 or record.get("status") != "PROPOSED":
+            errors.append(f"module JSON version/status mismatch: {module_id}")
+        if record.get("construction_class") != source_module_classes.get(module_id):
+            errors.append(f"module JSON construction class mismatch: {module_id}")
+        footprint = record.get("nominal_footprint", {})
+        if not isinstance(footprint.get("width_m"), (int, float)) or footprint.get("width_m", 0) <= 0 or not isinstance(footprint.get("depth_m"), (int, float)) or footprint.get("depth_m", 0) <= 0:
+            errors.append(f"module JSON footprint invalid: {module_id}")
+        capacity = record.get("capacity", {})
+        if not isinstance(capacity.get("value"), (int, float)) or capacity.get("value", 0) <= 0 or not capacity.get("unit"):
+            errors.append(f"module JSON capacity invalid: {module_id}")
+        if not isinstance(record.get("installation_work_duration_minutes"), int) or record.get("installation_work_duration_minutes", 0) <= 0:
+            errors.append(f"module JSON installation duration invalid: {module_id}")
+        if not isinstance(record.get("initial_integrity", {}).get("value"), int) or not 0 <= record["initial_integrity"]["value"] <= 100:
+            errors.append(f"module JSON initial integrity invalid: {module_id}")
+        repair = record.get("repair_profile", {})
+        source_repair = source_repair_rows.get(module_id, [])
+        source_profile_id = re.search(r"construction\\.module\\.repair\\.def\\.[a-z_.]+\\.v1", source_repair[1]) if len(source_repair) > 1 else None
+        source_faults = set(re.findall(r"fault\\.module\\.[a-z_.]+", source_repair[2])) if len(source_repair) > 2 else set()
+        if not source_profile_id or repair.get("repair_profile_id") != source_profile_id.group(0):
+            errors.append(f"module JSON repair profile mismatch: {module_id}")
+        if set(repair.get("fault_ids", [])) != source_faults or len(repair.get("fault_ids", [])) != len(source_faults):
+            errors.append(f"module JSON repair fault IDs mismatch: {module_id}")
+        if not isinstance(repair.get("work_duration_minutes"), int) or repair.get("work_duration_minutes", 0) <= 0:
+            errors.append(f"module JSON repair duration invalid: {module_id}")
+
+
     item_crosswalk = section(
         item_doc,
         "### 6.13 Per-entry common-field and condition-policy crosswalk",
@@ -143,6 +181,22 @@ def main() -> int:
         errors.append(f"expected 50 unique item IDs in §6.13; found {len(item_id_rows)} rows / {len(item_ids)} unique IDs")
     if not repair_item_refs.issubset(item_ids):
         errors.append(f"module repair references unknown item IDs: {sorted(repair_item_refs-item_ids)}")
+
+    for record in module_export_records:
+        module_id = record.get("module_id", "<missing>")
+        for field in ("installation_inputs",):
+            for requirement in record.get(field, []):
+                item_ref = requirement.get("item_id")
+                quantity = requirement.get("quantity", {})
+                if item_ref not in item_ids or not isinstance(quantity.get("value"), (int, float)) or quantity.get("value", 0) <= 0 or not quantity.get("unit"):
+                    errors.append(f"module JSON installation input invalid: {module_id}/{item_ref}")
+        repair = record.get("repair_profile", {})
+        for requirement in repair.get("repair_inputs", []):
+            item_ref = requirement.get("item_id")
+            quantity = requirement.get("quantity", {})
+            if item_ref not in item_ids or not isinstance(quantity.get("value"), (int, float)) or quantity.get("value", 0) <= 0 or not quantity.get("unit"):
+                errors.append(f"module JSON repair input invalid: {module_id}/{item_ref}")
+
 
     item_tags_section = section(
         item_doc,
