@@ -590,6 +590,8 @@ This manifest maps the minimum full-game audible event families to stable reusab
 | sfx.zombie.vocal.neutralized.v1 | Validated terminal zombie state | Optional stimulus only when the terminal event is authored as audible | One-shot | Silence is valid; no repeat on restore |
 | sfx.vehicle.engine.start_stop.v1 | Vehicle operational state / Vehicle | Yes for audible start/stop event | One-shot | Shared engine family with archetype mix variants |
 | sfx.vehicle.engine.loop.v1 | Vehicle running state / Vehicle | Yes as one persistent bounded source state, not per-frame event spam | Loop with distance/occlusion and priority rules | Three archetype mix profiles; stop/release on state change |
+
+Vehicle §4.0.4 owns Proposed gameplay stimulus-strength bands by archetype/event. This Audio Bible owns asset source, playback, mix, attenuation presentation and rights; playback gain, mute, compression or variant must never alter the gameplay stimulus.
 | sfx.vehicle.horn_alarm.v1 | Accepted horn/alarm action / Vehicle | Yes; bounded persistent event with cooldown | One-shot or bounded short loop | One generic horn family; no alarm system expansion |
 | amb.weather.rain.v1 | Environment weather state | Yes only as environmental masking context under the gameplay hearing model | Layered loop with intensity tiers | Low-cost loop fallback; weather state remains authoritative |
 | amb.weather.storm.v1 | Environment weather state | Yes only through declared wind/rain masking parameters | Layered loop; no arbitrary per-frame event | Reduced layer fallback |
