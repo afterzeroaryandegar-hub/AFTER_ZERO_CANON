@@ -56,7 +56,7 @@ These are approved product decisions:
 
 ### 2.2 Proposals introduced here
 
-The following remain proposals: vehicle classes; driving inputs and handling; fuel representation; mechanical condition bands; repair tiers and parts families; passenger seating and cargo capacity; collision and rollover behavior; keys, locks, and recovery; community fleets and transport jobs; UI, tuning values, persistence fields, and QA thresholds.
+The three vehicle archetypes, seat counts, cargo roles and common-fuel simplification are now proposed in Section 4. Remaining proposals include driving inputs/handling, exact fuel capacity/consumption, mechanical condition thresholds, repair-part quantities, collision/rollover tuning, keys/access, recovery, fleet jobs, UI, persistence details and QA thresholds.
 
 No proposal becomes canon merely by appearing in this document.
 
@@ -89,23 +89,25 @@ Every persistent vehicle field has one authoritative writer. Consumers may recei
 
 ## 4. Vehicle Role Taxonomy
 
-The full game should use three broad, role-based vehicle families, matching GDD 1.1. This is a compact proposed roster, not a commitment to include every family or every model in the first release.
+The full-game baseline contains **exactly three vehicle archetypes**, one per role family. All remain PROPOSED until final Product Owner review. Variations in color, body damage, trim and condition are not separate archetypes.
 
-| Proposed family | Included variants / primary utility | Trade-off |
-|---|---|---|
-| Passenger / سواری | Compact or general passenger cars; local travel and a small passenger group | Limited cargo and rough-route access |
-| Utility / pickup | Flexible cargo and equipment transport; selected utility variants | Exposed cargo and larger profile |
-| Cargo / van | Enclosed cargo and community logistics; light van or modest delivery variants | Bulkier handling, higher fuel demand or restricted access |
+| Archetype ID | Vehicle archetype | Seats (including driver) | Cargo role | Route capability | Main trade-off |
+|---|---|---:|---|---|---|
+| VEH_PASS_01 | Compact passenger car | 4 | Low, enclosed trunk | Standard roads; limited rough/narrow access | Best passenger balance, weakest cargo/rough-route capability |
+| VEH_UTIL_01 | Utility pickup | 4 | Medium, exposed cargo bed | Standard roads and moderate rough-surface tolerance | Flexible load role, exposed cargo and higher fuel burden |
+| VEH_CARGO_01 | Light cargo van | 3 | High, enclosed cargo space | Standard roads; restricted on rough/narrow routes | Best protected cargo, bulkier handling and limited passenger seats |
 
-A specialist role such as medical, maintenance or recovery should be a variant of one of these families where practical, not a fourth mandatory family. Two-wheeled vehicles and heavy trucks are excluded from the initial proposed roster unless a clear gameplay need justifies them.
+**Role rules:**
+- The compact passenger car is the ordinary travel option; it is not an armored shelter.
+- The pickup supports equipment, material and small-group transport; its exposed bed does not guarantee cargo protection.
+- The light van supports enclosed logistics and community delivery; it is not a heavy truck or bus.
+- Medical, maintenance and recovery roles are job/fit-out variants of these three archetypes where practical, not a fourth vehicle family.
+- Two-wheelers, heavy trucks, buses, ambulances as a separate class, armored vehicles and military vehicles are excluded from the baseline.
+- No cosmetic trim, fuel condition, damage state or interior layout creates a new gameplay archetype.
+- A rare vehicle is not a universal upgrade; each has clear route, cargo, passenger, noise and fuel trade-offs.
+- The city remains compact with a few main streets and short secondary routes; no highway network or oversized transport map is introduced.
 
-Roster rules:
-- Keep the active roster within the three broad families above; prefer strongly differentiated variants over many cosmetic models.
-- Each archetype must have a clear gameplay role.
-- Variants should share data and systems where possible.
-- A rare vehicle must not be a universal upgrade.
-- Distribution should reflect district identity, pre-collapse use, and post-collapse scarcity.
-- Do not introduce a vehicle solely to justify a new subsystem.
+**Fuel simplification:** the three baseline archetypes use one common vehicle-fuel resource family. Do not split petrol/diesel/grades or add alternative propulsion types in the baseline. Fuel quantity/capacity and consumption remain per-archetype balance data, but no exact rate is approved here.
 
 Each vehicle definition should identify a stable archetype ID and content version, display/localization data, role tags, visual/audio references, handling profile, seats, cargo capacity, fuel compatibility/capacity, condition profile, noise profile, collision/access tags, and world distribution constraints.
 
@@ -507,7 +509,7 @@ Any MVP change requires separate review and explicit Product Owner approval.
 ## 21. Open Design and Engineering Work
 
 Delegated future work:
-1. Establish a compact vehicle archetype catalogue aligned with district identity and world scale.
+1. Vehicle archetype catalogue completed as three baseline archetypes; remaining work is exact per-archetype data and distribution.
 2. Prototype simplified driving under the approved elevated camera.
 3. Define collision classes and obstacle interaction.
 4. Define the minimum useful fuel representation and validate range estimates.
