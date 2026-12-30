@@ -70,7 +70,7 @@ The initial gap register above is retained for traceability, but the following d
 | Package | Current status |
 |---|---|
 | W1 | Design-specified — scoped authority order, approval/coverage/evidence statuses, full-game vs GDD completion boundary, MVP protection and player-facing system inventory documented; W7 performs final integration |
-| W2 | In progress — three-scenario start-state matrix, shared opening baseline, seven-character cast, 16 main quests, 5 side-quest templates, 13 event archetypes and four ending families documented; final truth/continuity review remains |
+| W2 | Design-specified with Proposed values — fictional four-area city, three communities, three scenarios/shared opening, seven-character cast, 16 main quests, 5 side-quest templates, 13 event archetypes, four ending families, succession/continuation and Truth Ledger policy documented; W7 performs final integration |
 | W3 | Design-specified with Proposed values — survival, injury, infection, zombie behavior, combat, movement, inventory, vehicles and cross-system ownership have baselines; final integration is W7 work |
 | W4 | In progress — building archetypes drafted; item, weapon, equipment, vehicle, crop/animal and other finite catalogs remain |
 | W5 | Pending — community/economy/long-term simulation details |
@@ -425,6 +425,16 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Corrected the Main Quest Catalog's stale six-dossier/3–4-faction warning. It now states exactly three primary communities and treats medical/watch/food-production legacy dossier IDs only as integrated service/work-role trace references.
 - Confirmed no main quest requires a named character as a hard prerequisite; absent roles use a real capable actor or a documented unavailable/partial path, never a spawned replacement.
 - W2 remains in progress pending final truth/continuity scan. Overall design NOT 100%.
+
+### 3.35 W2 closeout — 2026-12-30
+
+- Completed the final W2 narrative/world continuity scan across GDD, World District, Truth Ledger, Narrative Outline, Narrative Content Bible, Character Bible, Main Quest Catalog, Side Quest/Dynamic Event Catalog, Faction Dossiers and Community Simulation.
+- Confirmed the city remains fictional, compact and four-area; exactly three primary communities; three starting scenarios on the same map/home; seven recurring named-character proposals; 16 main quest functions; 5 active side-quest templates; 13 active event archetypes; and exactly four ending families.
+- Opening baseline is Proposed and shared by all scenarios: 12 Mehr 1405 / 4 October 2026, 07:30 local, early autumn, 16°C, overcast, light breeze, dry/no precipitation; approximately four months after collapse. Exact collapse day/cause and infected origin remain UNKNOWN.
+- Removed stale extra ending labels and outdated 3–4 faction/six-dossier statements. Legacy medical/watch/food IDs are integrated service/work-role references only.
+- Confirmed player-character succession and NPC role succession are separate; no artificial successor, no prewritten character fate, no hard named-character quest/ending dependency.
+- Recorded a Proposed base-game mystery policy: no definitive reveal of collapse cause or infected origin; future reveal requires Product Owner approval and Truth Ledger update.
+- **W2 status: DESIGN-SPECIFIED WITH PROPOSED VALUES**, pending W7 integration and final Product Owner review. Overall design NOT 100%.
 
 ## 4. Director-led completion method
 
