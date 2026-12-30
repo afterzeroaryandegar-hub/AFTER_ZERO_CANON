@@ -290,3 +290,33 @@ A follow-up consistency audit found three stale references left behind by the ne
 **Current status:** the named-cast design and the identified stale references are reconciled. W2 remains in progress: complete the building/interior roster, scenario-by-scenario presence/absence checks, and ending/continuation integration. W1 remains in progress; W3–W7 remain pending. Full-game design remains **NOT 100%**. No implementation is authorized.
 
 **Exact next action:** inspect the current WORLD_DISTRICT_BIBLE.md topology, building-use families, access and MVP boundary. Replace the still-open broad building concepts with a compact, finite full-game building/interior roster mapped only to the four approved city areas. Keep medical in Central/Commercial, security as a distributed role rather than a military district, and avoid inventing additional map districts or elaborate city geography. Then reconcile the roster with MQ/SQ/DE and checkpoint.
+
+
+### Checkpoint J — Finite building/interior roster for the compact city (2026-12-30)
+
+Completed the next W2 world-content unit. The city document previously described broad building families and examples but did not provide a finite, reconciled roster. It now has a bounded roster of 18 building archetypes, mapped to the four existing city areas and the existing quest/event content.
+
+**Roster structure:**
+- **Tier A:** 8 authored interior anchors — starting home; small shared community hall/shelter; small medical center; general grocery; main workshop; warehouse/cargo storage; small municipal utility facility; small farmstead/garden.
+- **Tier B:** 8 modular building types — detached/row houses; small apartment block; local pharmacy; hardware/general-goods shop; small civic/service office; garage/vehicle repair; agricultural shed; small roadside service stop.
+- **Tier C:** 2 primarily exterior/limited-access types — optional small watch post (maximum one in the base map, never a separate district); large industrial shell (no full interior assumed).
+
+**Important constraints preserved:**
+- 18 is a count of building archetypes, not a promise of 18 buildings or a larger city.
+- The map remains exactly four connected areas: Residential, Central/Commercial, Industrial/Services and Outskirts.
+- The medical anchor remains one small medical center in Central/Commercial; no hospital campus.
+- Security remains a distributed role; only one small optional watch post may exist, with no military district, prison or base in the default map.
+- The Works' workshop and food-production roles do not create new factions or districts.
+- Repeated buildings use a limited modular kit; no full interior is required for every structure.
+- The roster is mapped to MQ/SQ/DE anchors. No new building archetype is added for one-off quest dressing.
+- GDD rules about walls/windows and zombie entry remain authoritative.
+
+**File changed:**
+- WORLD_DISTRICT_BIBLE.md — tightened broad medical, commercial, industrial and security descriptions; added Section 7.4 with the finite roster, tier counts, access rules and quest/event crosswalk.
+
+**Content commit:**
+- d56b65ec706a4cce5c2e266f01f28c2411b24697
+
+**Current status:** W2 has a named recurring cast and finite building archetype roster, but still needs full scenario-presence checks, building-to-community ownership/occupancy consistency, and final ending/continuation integration. W1 remains in progress; W3–W7 remain pending. Full-game design remains **NOT 100%**. No implementation is authorized.
+
+**Exact next action:** perform a cross-document audit of the four-area map, 18 building archetypes, seven named characters, three communities, 16 main quests, five retained side quests and 13 active dynamic-event archetypes. Identify and fix only concrete contradictions or orphan references. Then reconcile the four ending families and post-ending/legacy continuation with character deaths, role succession and community continuity; checkpoint each meaningful unit.
