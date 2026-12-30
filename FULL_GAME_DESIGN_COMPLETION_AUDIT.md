@@ -2794,3 +2794,12 @@ A read-only scan fetched all 56 Markdown files on the active branch and checked 
 Duplicate numbered H2 collisions were found in eight specialist documents and in the Audit/W7 integration records. The appended sections were disambiguated using decimal sub-section numbers. A targeted recheck confirmed no remaining duplicate H2 section numbers in those ten affected documents.
 
 **Limit:** this scan validates filename existence and heading-number uniqueness, not section anchors, every normative claim, value, ID owner, state transition or paragraph-level cross-reference. W7.1 remains **2/3**; this is a partial scan and does not close the exhaustive authority/reference criterion. Total design coverage remains **97/100**.
+
+
+## 109. W7.1 static-definition and runtime-owner reconciliation — partial, no score change
+
+CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §9.1 now names the placed building graph/anchor fields and expands the Crafting/Production, Construction/Building and Inventory reference families. New §9.4 maps immutable item, recipe, building graph, construction module/repair, crop/animal, vehicle and station definitions to their source catalogs and separates them from mutable instance/transaction owners.
+
+CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md now explicitly registers the Proposed `building.graph.*.v1` and `construction.module.repair.def.*` definition namespaces and defines graph/node/portal/fixture/placed-anchor identity. The module-anchor `binding_key` is explicitly catalog-local and non-persistent, avoiding an unregistered global namespace. The module export carries a separate repair-profile definition_version and the checker validates graph ID/version and repair-profile version consistency.
+
+**Evidence boundary:** this reconciles the four new exports with the identity and ownership contracts; it does not prove every specialist field in every document has been audited. Owner confirmation, full paragraph-level W7.1 sweep, local Python checker execution, runtime restore and transaction tests remain open. W7.1 remains **2/3**; total design coverage remains **97/100**. No MVP scope or approved Canon change.
