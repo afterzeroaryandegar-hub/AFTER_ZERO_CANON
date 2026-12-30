@@ -1521,3 +1521,17 @@ A targeted static crosswalk across nine current owner/consumer documents establi
 6. The reviewed documents do not yet provide a concrete, complete authored placement roster for buildings, landmarks and POIs. Their stable instance identity shape is documented, but actual placement keys, coordinates, final district assignment and generated-placement compatibility remain open level-design work.
 
 **Evidence boundary:** static unique-token inventory and cross-document example review across nine files. This is not an exhaustive repository-wide reference scan, executable resolver, generated-world determinism check, placement/geometry review, runtime/save-load/migration test, playtest or performance validation. No new ID is approved Canon and MVP 0.1 remains unchanged.
+
+---
+
+## 18. Recipe, equipment, vehicle and logistics identity audit — partial, PROPOSED
+
+A targeted static cross-document review produced the following findings:
+
+1. Crafting has nine distinct representative recipe IDs (RCP_*). Recipe definition version is already distinguished from work-order schema version and catalog revision. The item catalog's one RCP_GEAR_REPAIR_01 mention is a consumer cross-reference, not another recipe owner.
+2. Vehicle design has exactly three Proposed archetype IDs: VEH_PASS_01, VEH_UTIL_01 and VEH_CARGO_01. The physical vehicle instance identity remains separate and stable through movement, cargo, driver and ownership changes.
+3. The generic equipment_id field risked implying a second identity for carried items. Crafting now resolves carried/equippable equipment through ITEM_RESOURCE_CONTENT_CATALOG item_id, with equipment_profile_id reserved for behavior metadata. A separate equipment identity is allowed only for a non-inventory world device with its own explicit owner/catalog.
+4. Persistent journey, shipment/transfer, cargo-manifest, occupant-assignment, reservation and work-order records are owner-scoped records. Their record schema version is distinct from content-definition version. The shared identity contract records this boundary; Regional Simulation §8.1 now binds journey references to the World/District route graph tuple.
+5. Ownership remains separated: Vehicle owns physical vehicle state; Regional Simulation owns journey progress and outcome provenance; Inventory owns physical cargo quantity/custody; Economy/Storage owns site stock, reservations and transfer accounting. One journey cannot be advanced by both local and abstract simulation.
+
+**Evidence boundary:** targeted static identifier inventory and owner-text reconciliation only. No exhaustive global reference scan, executable resolver, transaction replay, local/abstract travel transition test, save/load, migration, runtime, playtest or performance test was run. All full-game additions remain Proposed and MVP 0.1 remains unchanged.
