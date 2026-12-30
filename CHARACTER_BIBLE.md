@@ -135,6 +135,7 @@ NPCهای مهم باید در نبود بازیکن نیز بر اساس اطل
 برای هر شخصیت سطح A و B این فیلدها ثبت شوند:
 
 - **Character ID / Version:** شناسه پایدار و نسخه پرونده.
+- **Identity/version separation — PROPOSED:** Character ID identifies one persistent person and is never reused for another person. The profile/document revision is editorial provenance; it is not the character's serialized record-schema version, the referenced authored-content definition version, the catalog/manifest revision, or the game build. Persisted character references must resolve through the shared `CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md` lifecycle and exact owner/version rules. Names, faction/role labels, roster order, scene paths and current location are never identity sources. A generated/background character receives a stable owner-scoped identity from its authored world-generation/roster record; reloading or changing presentation must not mint a second person.
 - **Working Name:** نام موقت؛ وضعیت نام مشخص شود.
 - **Canon Status:** Canon / Proposed / Unknown / Retired.
 - **Role & Function:** نقش اجتماعی و کارکرد در جهان.
