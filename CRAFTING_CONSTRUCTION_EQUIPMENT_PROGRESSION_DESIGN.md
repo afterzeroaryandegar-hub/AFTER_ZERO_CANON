@@ -103,7 +103,7 @@ The full-game baseline uses nine recipe/work-order families. This is a functiona
 | Water treatment | Make a verified safe-water batch from an eligible source | Food/water processing surface and valid inputs |
 | Food preservation | Preserve eligible produce/ingredients into a shelf-stable batch | Food/water processing surface; valid preservation inputs |
 | General tool repair | Restore a supported hand tool's usable condition | Hand work or general work surface; capability and parts as required |
-| Workshop repair / component assembly | Repair a supported portable utility device or assemble a supported utility component | Workshop repair bench; compatible parts and capability |
+| Workshop device repair | Clear a supported functional fault on an existing portable utility device | Workshop repair bench; compatible parts and capability |
 | Weapon maintenance | Repair/maintain an existing melee/firearm item | Hand work or workshop bench according to the weapon profile; no new weapon manufacture baseline |
 | Protective gear repair | Restore a supported clothing/protection item | Hand work or general work surface |
 | Basic shelter construction/repair | Build or repair bounded barriers, doors, storage fixtures and simple shelter components | General work surface or valid construction site |
@@ -123,19 +123,19 @@ The nine families in Section 4.1 receive one representative baseline recipe each
 
 | Recipe ID | Inputs (reserved before work) | Output / effect | Work time | Station / capability |
 |---|---|---|---:|---|
-| RCP_FOOD_MEAL_01 | 1 item.food.raw.ingredient + 1 item.water.treated OR 1 item.water.safe.drink + 0.10 unit item.material.fuel | 1 item.food.prepared.meal | 20 min | Food/water processing surface; basic food preparation |
-| RCP_WATER_TREAT_01 | 2 item.water.untreated + 0.25 unit item.material.fuel | 2 item.water.treated | 20 min | Food/water processing surface; safe heat/treatment capability |
+| RCP_FOOD_MEAL_01 | 1 item.food.raw.ingredient + 1 item.water.treated (only after the water system has committed a valid safe-treatment result) OR 1 item.water.safe.drink + 0.10 unit item.material.fuel | 1 item.food.prepared.meal | 20 min | Food/water processing surface; basic food preparation |
+| RCP_WATER_TREAT_01 | 2 item.water.untreated + 0.25 unit item.material.fuel | 2 item.water.treated, committed only after authoritative treatment/safety validation | 20 min | Food/water processing surface; safe heat/treatment capability |
 | RCP_FOOD_PRESERVE_01 | 2 item.food.fresh.produce + 0.25 unit item.material.fuel | 2 item.food.preserved | 45 min | Food/water processing surface; preservation capability |
 | RCP_TOOL_REPAIR_01 | 1 item.material.mechanical + 0.10 unit item.material.lubricant | Restore one condition band on one supported general/cutting/fastening/agricultural tool | 30 min | Hand work or general work surface; repair capability |
-| RCP_WORKSHOP_REPAIR_01 | 1 item.material.metal.component + 1 compatible subsystem pack (item.material.mechanical OR item.material.electrical; both only when the target profile requires both) | Assemble one supported catalogued utility device (such as a portable light or local communication device) from compatible parts, or clear one explicitly repairable functional fault on an existing compatible device; no routine durability is added | 60 min | Workshop repair bench; mechanical/electrical capability |
+| RCP_WORKSHOP_REPAIR_01 | 1 item.material.metal.component + 1 compatible subsystem pack (item.material.mechanical OR item.material.electrical; both only when the target profile requires both) | Clear one explicitly repairable functional fault on an existing item.utility.light.portable or item.utility.communication.local whose profile declares the required subsystem; no new device is assembled and no routine durability is added | 60 min | Workshop repair bench; mechanical/electrical capability |
 | RCP_WEAPON_MAINT_01 | 1 item.material.metal.component + 0.10 unit item.material.lubricant | Restore one condition band on one supported existing weapon; does not create ammunition or a new weapon | 45 min | Melee: hand/general work; firearm: workshop bench and relevant capability |
 | RCP_GEAR_REPAIR_01 | 1 item.material.textile + 0.50 unit item.material.fastener | Restore one condition band on one supported head/body protective-gear item whose profile declares textile/fastener repair compatibility | 30 min | Hand work or general work surface; textile repair capability |
-| RCP_SHELTER_BUILD_01 | 2 item.material.wood.processed + 1 item.material.fastener | Construct one small barrier/door/storage-fixture build segment at a valid site | 120 min | General work surface or valid construction site; general hand-tool capability |
+| RCP_SHELTER_BUILD_01 | 2 item.material.wood.processed + 1 item.material.fastener | Construct one construction.module.def.defense.barrier_segment at a valid site; doors/gates and storage modules use their own module definitions and the module-installation project, not this recipe | 120 min | General work surface or valid construction site; general hand-tool capability |
 | RCP_COMPOST_PLOT_01 | 1 item.agriculture.compost | Prepare one standard small plot for the next eligible planting cycle; no item output | 30 min | Eligible agricultural plot; agriculture system owns soil/plot state |
 
 **Quantity conventions:**
 - Item units follow ITEM_RESOURCE_CONTENT_CATALOG.md Section 6.12. Fractional units are allowed for bulk consumables such as fuel, lubricant and fasteners; the player UI presents a sensible measured quantity rather than hidden decimal noise.
-- No implicit material substitution is allowed. The only baseline alternatives are packaged safe water versus field-treated water in RCP_FOOD_MEAL_01, and mechanical versus electrical subsystem packs in RCP_WORKSHOP_REPAIR_01 when the target profile permits them.
+- No implicit material substitution is allowed. The only baseline alternatives are packaged safe water versus field-treated water after its authoritative safety validation in RCP_FOOD_MEAL_01, and mechanical versus electrical subsystem packs in RCP_WORKSHOP_REPAIR_01 when the target profile permits them.
 - Work time is in-game time and advances only while the work order is valid and its required worker/location/station conditions remain satisfied.
 - Repair restores one condition band at most per completed work order. It cannot restore an Inoperable item unless the item profile explicitly permits that repair.
 - Recipe outputs are existing catalogued items or condition/world-state changes. No recipe creates a new item identity outside the 50-item roster.
