@@ -471,27 +471,47 @@ If the player character dies and a qualified successor exists, the game continue
 
 The player may decline further main-story commitments and continue survival, exploration, community development or independent activity. This is a valid open-world state, not a fifth ending family and not a forced narrative conclusion. The world remains active and the player may choose to re-engage with narrative threads later.
 
-### 11.1 Ending evaluation
+### 11.1 Ending evaluation and family conditions
 
-Endings should be evaluated from a set of visible and explainable world-state facts, not a hidden good/evil score. Relevant variables may include:
-- Which communities and services remain functional.
-- Which relationships and agreements survived.
-- Which routes and locations remain accessible.
-- Which key people are alive, absent or replaced.
-- What resources and knowledge were preserved.
-- Whether a qualified successor exists.
-- What the player chose to prioritize or abandon.
+Endings are evaluated from visible, explainable world-state facts, never from a hidden good/evil score. The four families are thematic outcome modules, not mutually exclusive morality ranks. More than one family may be reflected in the same epilogue when the world supports it.
 
-A player may experience a blend of ending themes. The implementation may combine ending variants or epilogues rather than forcing every playthrough into exactly one exclusive label.
+**Shared evaluation facts:**
+- Functional status of Common Ground, Relay Network and The Works.
+- Number and type of cross-community agreements/services that are still being honored.
+- Condition and support capacity of the player's maintained shelter or other chosen base.
+- Availability of essential local capabilities (food, water, care, repair and safe access) as categorical world states.
+- Whether the player has chosen an independent or community-linked path.
+- Confirmed deaths/losses, broken agreements, preserved records and knowledge.
+- Which named or generated characters are alive, absent, missing or replaced.
+- Unresolved main/side threads and whether the player deliberately declined them.
+
+**Eligibility indicators for the four ending families (PROPOSED):**
+
+| Family | Minimum observable conditions | Exclusions / interpretation |
+|---|---|---|
+| END-A — A Connected Future | At least two primary communities remain functional, and at least one durable cross-community agreement or service link is operating in practice. | Does not require all three communities to unite, permanent peace, or elimination of all threats. |
+| END-B — Strongholds and Boundaries | At least one maintained shelter/stronghold remains viable and supports at least two essential local capabilities, such as food, water, care, repair or safe access. | Wider routes and inter-community links may be weak or deliberately limited; a single defensible site is sufficient. |
+| END-C — An Independent Path | The player has deliberately maintained an independent/mobile way of life and has a viable personal survival basis (a usable safe location or a reliable route/resource arrangement). | Does not require isolation, hostility to communities, or refusal of every trade/relationship. |
+| END-D — A Fractured Inheritance | At least one meaningful person, place, service or body of knowledge survives, while major links, agreements or community capacities remain broken, lost or unresolved. | This is not a simple failure label; it records what survived as well as what did not. |
+
+The word “functional” is supplied by the relevant community/system state, not inferred from a single population number. “Durable” means an agreement/service has been honored beyond its initial transaction and remains usable at the ending snapshot. Exact economy, settlement and resource thresholds belong to their authoritative system designs; they must be defined there before implementation and reused here rather than duplicated.
+
+**Resolution rule:**
+1. Evaluate each family independently from the ending snapshot and recorded player priorities.
+2. Record every family whose conditions are met; do not force a single winner when two or more are true.
+3. Build the epilogue from the eligible family modules and the specific facts that made them eligible. If none qualifies, the player may remain in the valid open-world continuation state under MQ-16; do not fabricate an ending.
+4. The record stores the evidence and world-state snapshot behind each family. No invisible score, arbitrary tie-breaker or single final dialogue choice overrides the accumulated state.
 
 ### 11.2 Ending and post-ending continuity
 
-After an ending:
-- The current world state is preserved.
-- The player may continue with the current character or a qualified successor, as permitted by the GDD.
-- The ending is recorded in the world's history.
-- Dynamic events continue within the established simulation rules.
-- The game must not silently reverse major consequences to restore a default campaign state.
+After a formal narrative ending:
+- The current world state, character states, unresolved threads and ending evidence are preserved.
+- If the player character is alive, the player may continue with that same character; succession is not forced.
+- If the player character has died, continuation is possible only through a real, eligible successor selected by the player under the GDD eligibility rules. The successor is a new person.
+- If no eligible successor exists, no artificial or automatically generated successor appears; the playable run ends with a summary of the surviving community and legacy.
+- The ending is recorded in the world's history. Dynamic events continue only when the playable run has a valid living player character and within the established simulation rules.
+- Major consequences are never silently reversed to restore a default campaign state.
+- A formal story ending does not itself kill the player character or terminate the world. Open-world continuation remains available while the player character or an eligible successor can continue.
 
 ## 12. Post-ending and generational narrative
 
