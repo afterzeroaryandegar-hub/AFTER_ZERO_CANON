@@ -101,11 +101,12 @@ For any quest with persistent consequences, save at minimum:
 - Trigger source and relevant scenario ID/version.
 - Choice/outcome IDs and the information available when chosen.
 - Referenced entity IDs and their current presence/death/role states.
-- World-state deltas already applied (to prevent duplicate rewards or repeated consequences).
+- World-state deltas already applied (to prevent duplicate rewards or repeated consequences), each with a stable applied-effect ID, owning-domain reference, source outcome and application status.
+- Required versus optional dependency references for each selected outcome and reward entry. Required references include anything needed to validate or commit the outcome/physical reward; optional references are ancillary dialogue, knowledge, relationship, presentation or follow-up content with an explicit deterministic skip/fallback.
 - Expiry/deadline state, if any.
 - Re-entry and replacement routing state.
 
-On load, resolve dependencies against current world state. Never resurrect a dead character, restore a destroyed location, or replay a one-time consequence merely because a quest node is re-entered. A replacement character may assume a responsibility only if the world supports it; they do not inherit the deceased person's memories or personal relationships.
+On load, resolve required dependencies before applying a pending outcome and resolve optional dependencies independently using their declared skip/fallback policy. A missing optional consequence must not invalidate or roll back a committed physical reward; the committed destination transaction and custody/stock record remain authoritative. Never resurrect a dead character, restore a destroyed location, or replay a one-time consequence merely because a quest node is re-entered. A replacement character may assume a responsibility only if the world supports it; they do not inherit the deceased person's memories or personal relationships.
 
 ---
 
