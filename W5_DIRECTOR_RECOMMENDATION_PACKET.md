@@ -31,7 +31,7 @@ Emergency authority is temporary, scoped to a recorded trigger, and subject to e
 
 ## 3. Membership overlap
 
-**Recommendation:** one primary community membership per character at a time. A character may hold service, trade, guest, family or work ties with other communities without becoming a second full member. Temporary hosted status is not membership. Transfers require explicit acceptance and a recorded change of obligations; no duplicate bed, food or water demand is created.
+**Recommendation:** one primary full-community membership per NPC survivor at a time. NPCs may hold service, trade, guest, family or work ties with other communities without becoming a second full member. Preserve the GDD exception for the player character: the player may join or leave a community and may establish an independent player community when world conditions allow; this is a later player-driven state, not a fourth initial community. Temporary hosted status is not membership. Transfers require explicit acceptance and a recorded change of obligations; no duplicate bed, food or water demand is created.
 
 This keeps population, housing, reserve and responsibility accounting tractable while preserving cross-community relationships.
 
