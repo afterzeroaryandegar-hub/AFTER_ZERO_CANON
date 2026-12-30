@@ -5,6 +5,34 @@
 
 ## Current checkpoint
 
+### Checkpoint AD — Construction module prerequisites and operating dependencies (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 1425cc999a85abb232dcd2534e0b09df67894481 (Checkpoint AC).
+
+**Work completed:**
+- Added a module-by-module prerequisite/operating-dependency crosswalk for all twelve modules, explicitly separating installation cost/time from ongoing operating inputs and owner-system effects.
+- Clarified no-free-effect rules: sleeping slots do not create occupants; shelving does not create stock; water storage adds capacity but not water/potability; medical station does not create staff or outcomes; workbench does not create tools/materials/labor; garden and husbandry output require valid inputs/care/time; observation does not create patrols or omniscience.
+- Separated water-treatment capability from food/water processing work surface. RCP_WATER_TREAT_01 requires both, plus valid untreated water, fuel and authoritative safety validation. Meal preparation/preservation use the processing surface under their own recipes.
+- Reconciled operating profiles: crop seed/irrigation/optional compost; poultry feed/water/care/output; goat feed/water/care/output via the authored farmstead host fixture, not a construction module.
+- Preserved the rule that only the barrier segment has a defined module-specific installation baseline; no other module costs/times were invented.
+- Updated the Construction module roster and readiness register, W7 and Full-Game Design Completion Audit.
+
+**Files changed and commits:**
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md — 2af750b37aad8d3fefcdb0c7fc840fc3105a3675; 6aa8e0ed07510fdf496762ef01e76f0a6b521376; c612ba546e721135889f7ba612ec1f06c6d40ff7.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 4037703eadd36ef7cb1e057e8fd313b05ecc6bf4.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 8783ab073d1254d19760a2a8884885a2e4ad1c72.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
+
+**Validation:** static recipe/owner/profile crosswalk only. No module placement, treatment execution, production simulation, work-order, water-quality, inventory transaction, runtime or playtest test was run.
+
+**Score/status:** documented design coverage remains 79/100; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All details remain Proposed; approved Canon and MVP 0.1 unchanged.
+
+**Unresolved / exact next action:** continue the remaining construction profile gaps (installation material/time/footprint/capacity/durability/salvage) only where supported by authored hosts and recipes; then move to other unclosed design criteria rather than inventing numbers.
+
+---
+
 ### Checkpoint AC — Optional watch-post and observation-module reconciliation (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
