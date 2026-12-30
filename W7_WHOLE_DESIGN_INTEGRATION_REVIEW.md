@@ -177,3 +177,12 @@ No other product-identity, narrative/faction-count, infection-timing or major ow
 The first draft of PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md introduced eight domains, conflicting with GDD §17's six-domain proposal. Corrected the specialist document to retain the six GDD domains and consolidate logistics under Social & Organization and construction under Crafting, Construction & Repair. No new skill domain or feature was added. Five proficiency bands remain Proposed. This is a documentation consistency correction, not Product Owner approval.
 
 **Correction commit:** 6a70671f36dbc14fa83b6540749d9969d14a8ae8.
+
+
+### W7 pass 3 — environment worklist and main-quest roster (2026-12-30)
+
+- Reconciled the Environment worklist with its existing Proposed climate and documented calendar/season model. The climate profile is no longer listed as an unstarted design task; remaining work is validation/prototyping, while opening date/season/weather remain narrative choices.
+- Added a director working recommendation to retain the 16 current main-quest functions as the bounded full-game baseline. Merge/split/removal is reserved for a demonstrated duplicate player decision/outcome, continuity contradiction or non-distinct function. This remains Proposed pending consolidated Product Owner review.
+- No new weather system, quest, district, faction or narrative fact was introduced.
+
+**Commits:** Environment 86684d71d2404ac5bec85293773e20b604eb5f96; Main Quest Catalog 3e741eb94acf8a1cf768bebbf22704312aefd42c.
