@@ -2683,3 +2683,20 @@ ITEM_RESOURCE_CONTENT_CATALOG.md §6.15 now assigns a Proposed functional_tags a
 **Remaining:** consumer-owner confirmation of accepted tag subsets and semantics; machine-exported typed arrays; actual localized text, production assets and rights evidence; remaining item/recipe/building/vehicle/crop/animal per-entry fields; and automated schema/reference validation. These tags remain Proposed.
 
 **Score:** W4.2 remains 2/3; total documented design coverage remains **97/100**. No score is added for metadata assignments without typed exports and owner validation. No runtime, balance or compatibility test is claimed.
+
+
+## 98. W4.2 vehicle collision, controller and acoustic profiles — no score change
+
+VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §4.0.4 now supplies Proposed per-archetype field baselines for all three existing vehicles: nominal visual/collision envelopes, wheelbase, ground clearance, turning-radius targets, simplified collision/physics constraints, acceleration-to-30 targets, service braking deceleration, steering-angle targets, derived braking-distance estimates, bounded fault-to-handling behavior, and event-specific relative acoustic stimulus bands for engine, movement, horn, alarm and collision events.
+
+The source/owner boundaries were reconciled:
+- Vehicle owns archetype-specific source-side gameplay stimulus bands and bounded vehicle movement/collision events.
+- Zombie AI owns audibility, listener eligibility, propagation/occlusion, stimulus arbitration, memory and search.
+- Audio owns asset playback/mix/rights and cannot change gameplay stimulus strength through gain, mute, compression or variant.
+- Physics/World reports bounded contact; Vehicle resolves its condition/fault once; Survival/Health resolves occupant injury once.
+
+**Arithmetic check:** proposed constant-deceleration braking estimates use (d=v^2/(2a)), excluding reaction time and environmental modifiers. At 30 km/h the targets are 6.9 m / 7.5 m / 7.9 m for car/pickup/van; at 50 km/h they are 19.3 m / 21.0 m / 21.9 m. The figures are internally consistent with the declared deceleration values.
+
+**Evidence boundary:** these are Proposed blockout/controller/gameplay-stimulus targets, not measured vehicle dimensions or final physics constants. Actual mesh/collision revisions, controller prototype results, surface/load/fault tuning, final acoustic strength and falloff, GDD hearing-distance compatibility, environment attenuation, target-hardware performance and collision/navigation QA remain unvalidated. No automotive simulation, new vehicle archetype, vehicle-combat expansion or MVP feature is added.
+
+W4.2 remains **2/3** and total documented design coverage remains **97/100**. The vehicle field crosswalk is more complete at design level, but production and prototype evidence remains a separate gate. All values remain Proposed pending Vehicle, Physics, AI, Audio and Product Owner review.
