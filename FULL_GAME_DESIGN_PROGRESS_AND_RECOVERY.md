@@ -9,9 +9,9 @@
 
 **Repository:** `afterzeroaryandegar-hub/AFTER_ZERO_CANON`  
 **Branch:** `docs/documentation-organization-2026-12-29`  
-**Verified source HEAD before this recovery-log update:** `4ccd2bc08f2567f902a9e327d53e619372a6e66c`  
+**Verified source HEAD before this recovery-log update:** `06b9a361c0db89bb41a19a0a271eaaa6a1a9b60a`  
 **Starting checkpoint:** AM — `eef678e2404b19330d9c19afe86ec312e1c02782`  
-**Branch comparison:** 16 commits ahead, 0 behind Checkpoint AM.
+**Branch comparison:** 20 commits ahead, 0 behind Checkpoint AM.
 
 **Work completed since AM:**
 - Reconciled the legacy Progression §7 taxonomy so personal learned procedures, institutional source records, personal memory/belief, faction reports and authoritative world truth are separate record classes with one owner each.
@@ -22,6 +22,8 @@
 - Corrected Vehicle occupant injury ownership to Survival/Health.
 - Aligned Community's succession/institutional-continuity summary with the distinction between institutional records and each individual's learned KnowledgeState.
 - Added W7 §53 and Full-Game Completion Audit §51 to record the cross-document ownership reconciliation and its static-only validation boundary; no coverage points were added.
+- Completed the next field-register pass: added a distinct Character/Progression logical persistence row plus institutional source/access and faction report/belief fields to the Community/Faction row in Ownership Matrix §9.1; kept Character/Social limited to personal social/memory/availability state.
+- Added W7 §54 and Full-Game Completion Audit §52 documenting this register-coverage correction. Persistence §4 was cross-checked and already contains the matching Character/Social vs Character/Progression split.
 
 **Changed source design files (10; plus this recovery log):**
 - `PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md`
@@ -35,7 +37,7 @@
 - `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md`
 - `FULL_GAME_DESIGN_COMPLETION_AUDIT.md`
 
-**Validation:** static document-level review and GitHub compare only. The compare confirms 16 commits ahead / 0 behind AM; the ten source design files above plus this recovery log are changed. Targeted cross-checks found Crafting and Community teaching/task-readiness contracts aligned with Progression's named-actor gates. No code, automated validator, runtime, save/load, transaction replay, failure-injection, balance simulation, playtest, usability or performance test was run.
+**Validation:** static document-level review and GitHub compare only. The compare confirms 20 commits ahead / 0 behind AM; the ten source design files above plus this recovery log are changed. Targeted cross-checks found Crafting and Community teaching/task-readiness contracts aligned with Progression's named-actor gates. No code, automated validator, runtime, save/load, transaction replay, failure-injection, balance simulation, playtest, usability or performance test was run.
 
 **Score/status:** documented design coverage remains **79/100**; W7 **IN PROGRESS**; full-game design **OPEN — NOT 100%**. No score change is justified by consistency corrections alone. Approved Canon and MVP 0.1 remain unchanged; all new full-game ownership refinements remain Proposed.
 
