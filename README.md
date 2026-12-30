@@ -117,3 +117,7 @@
 - اسناد تخصصی Proposed، Canon یا مجوز اجرای خودکار نیستند.
 - هویت شهر خیالی و جمع‌وجور طبق تأیید مالک محصول در 2026-12-29 در GDD و Decision Log ثبت شده است.
 - MVP 0.1 تغییر نکرده است.
+
+## Full-game design references
+
+- [Full-Game Content Roster & Reference Register](FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md) — bounded roster counts, authoritative source documents, merged aliases and identity/reference rules. This is a Proposed crosswalk, not Canon approval.
