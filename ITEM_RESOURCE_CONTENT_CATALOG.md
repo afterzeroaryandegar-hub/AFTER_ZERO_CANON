@@ -290,7 +290,7 @@ Physical notes, maps, manuals and records may be inventory items if the player c
 
 ## 6. Candidate first-pass catalog
 
-Sections 6.1–6.5 preserve legacy candidate vocabulary for traceability only; those candidate strings are not active item definitions and must not be used by implementation. The only active item IDs are the 50 definitions in §6.6, with legacy candidates dispositioned in §6.9. The MVP subset below uses active IDs only. No unapproved prices, drop rates or locations are implied.
+Sections 6.2–6.5 preserve legacy candidate vocabulary for traceability only; those candidate strings are not active item definitions and must not be used by implementation. Section 6.1 is the current MVP subset and uses active IDs only. The only active item IDs are the 50 definitions in §6.6, with legacy candidates dispositioned in §6.9. No unapproved prices, drop rates or locations are implied.
 
 ### 6.1 MVP item subset
 
