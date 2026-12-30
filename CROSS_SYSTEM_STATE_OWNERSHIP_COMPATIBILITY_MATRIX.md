@@ -272,7 +272,7 @@ One version number must not be overloaded to represent all content and persisten
 
 ### 8.2 Remaining integration checks before implementation
 
-- ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md and ITEM_RESOURCE_CONTENT_CATALOG.md align on lowercase ASCII dotted item IDs. A static review of the current candidate set found 43 unique item IDs with no malformed IDs; the framework's example now references an ID present in the catalog. A build-time validator must still reject future malformed or duplicate IDs before content is locked.
+- ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md and ITEM_RESOURCE_CONTENT_CATALOG.md align on lowercase ASCII dotted item IDs. A static review of the current active set confirms 50 unique item IDs with no malformed active IDs; all 50 have matching weight/stack rows, and the reviewed Economy, Agriculture and Crafting references resolve to the active roster. A build-time validator must still reject future malformed or duplicate IDs before content is locked.
 - BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md and BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md are reconciled at the documentation level by CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md: global definitions, world-scoped instances, and building-local floor/room/portal/fixture keys have separate scopes. The contract remains Proposed; runtime ID assignment and compatibility tests are still required.
 - Character progression and community simulation must distinguish personal skills from collective knowledge and role assignments.
 - Narrative facts, character knowledge, beliefs and rumors must remain separate.
@@ -280,7 +280,7 @@ One version number must not be overloaded to represent all content and persisten
 - Agriculture harvests, food processing and storage must share one item/stock transaction boundary.
 - Weather/time and survival exposure must not create parallel clocks or duplicate modifiers.
 
-A static review found 27 unique proposed building definition IDs with no unresolved definition references in the current catalog. The new identity contract resolves the documentation-level local-key/version model; a validator and runtime save/load tests are still required.
+The active city roster is exactly 18 building archetypes under WORLD_DISTRICT_BIBLE.md §7.4; legacy candidates and room/visual variants are not active archetypes. The building catalog's §18 crosswalk resolves its retained briefs and legacy candidates to that finite roster. The new identity contract resolves the documentation-level local-key/version model; a validator and runtime save/load tests are still required.
 
 These are design integration issues, not Product Owner decisions unless they alter approved product rules. A delegated technical/content owner may propose a resolution; product-level changes remain with the Product Owner.
 
@@ -363,15 +363,16 @@ The existence of a persistence contract for these domains does not authorize the
 ## 12. Open work and handoff
 
 Before implementation of any full-game domain:
-1. validate the lowercase dotted item ID grammar across every candidate entry and reference;
-2. implement a read-only validator for the proposed identity contract, then assign and validate the exact stable IDs for MVP doors, containers and Safehouse state;
-3. review every specialist system's persistent fields against the owner matrix;
-4. define exact transaction IDs and idempotency scope;
-5. define one clock basis for each scheduled process;
-6. build a cross-reference validator for content IDs and schema versions;
-7. define migration support only for an actual shipped compatibility need;
-8. add failure-injection tests for each transaction and restore dependency;
-9. benchmark representative save/restore data on the target hardware;
-10. update the register with evidence, not inferred completion.
+1. implement a read-only validator for the proposed identity contract and assign/validate the exact stable IDs for MVP doors, containers and Safehouse state;
+2. review every specialist system's persistent fields against the owner matrix;
+3. define exact transaction IDs and idempotency scope;
+4. define one clock basis for each scheduled process;
+5. build a cross-reference validator for content IDs and schema versions;
+6. define migration support only for an actual shipped compatibility need;
+7. add failure-injection tests for each transaction and restore dependency;
+8. benchmark representative save/restore data on the target hardware;
+9. update the register with evidence, not inferred completion.
+
+The documentation-level item/building identity and cross-reference pass is complete for the current proposed rosters: 50 active item IDs / 50 weight-stack rows and 18 active building archetypes. Automated validation and runtime compatibility remain production gates.
 
 **Final status:** Proposed integration matrix. It identifies ownership and compatibility requirements but does not change the approved MVP save architecture, authorize migrations, or approve full-game system implementation.
