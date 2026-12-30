@@ -5125,3 +5125,28 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Exact resume procedure:** First fetch this branch and this recovery log; verify the new Checkpoint BB commit and current HEAD. Then resume from Checkpoint BA's exact next action: complete the nine recipe rows' remaining labor, tool-condition, localization, asset, functional-tag, risk and quality fields; inspect exact building host/room/portal anchors and module repair profiles; materialize machine-readable item/recipe exports and run static ID/version/profile/tag/weight/stack/condition/persistence validation. Treat any Survival/Health interpolation draft from the interrupted turn as unsaved unless independently verified in the source file.
 
+### Checkpoint BB — Nine-recipe metadata, station IDs and output outcomes reconciled (2026-12-31)
+
+**Repository:** afterzeroaryandegar-hub/AFTER_ZERO_CANON  
+**Branch:** docs/documentation-organization-2026-12-29  
+**Verified content HEAD before this recovery-log update:** 4812172f746af420aaef42d558f46a8aad363a74.
+
+**Work completed since Checkpoint BA:**
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §4.2.2 now assigns Proposed common metadata for all nine recipes: definition version/status, deterministic localization and icon-reference keys, category tags, one eligible worker per work order, no hidden skill/knowledge prerequisite, and a shared physical-tool condition rule (Serviceable/Worn/Damaged allowed; Damaged adds +25% work duration; Unusable blocks). File commit: 1ee39cbe86cdbd7c1c5b5242cf37d30b21f17193.
+- Crafting §7.1 assigns stable versioned IDs for the three existing workstation classes and one standard agricultural plot site class, plus hand-work and valid-construction-site context aliases. The IDs are authoring references, not new items, buildings or modules. File commit: f2b38c30ce4b8a795d3a74488f1f74704620a7a0.
+- Crafting §4.2.1 now binds all nine recipe rows to those stable station/site context IDs. File commit: 99cc691257d1ef07db35ba0d35e748c921923db3.
+- Crafting §4.2.2 now specifies output-quality and risk resolution for all nine recipes: prepared-meal freshness/provenance, water-treatment safety/provenance, shelf-stable preservation, one-band repair, fault-clear behavior, module-owned initial integrity and plot-prepared state; risk is site/context-owned, not a fixed recipe penalty. File commit: 265ffc8c28eba221052891a461ef04ee24cf2e67.
+- Crafting §4.2.1 field matrix was reconciled with §4.2.2 so it no longer labels labor, tool condition, output quality and risk as wholly unspecified. File commit: 71157b8ef6c7d9f2268f2f79eabdcf82535e9101.
+- FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md §7 recipe row now references §§4.2.1–4.2.2 and §7.1 and distinguishes stable metadata from actual production assets/placed stations. File commit: df572011f79ad53c1fb31be2342384bdf41a9cc0.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md W4.2 evidence now reflects the completed recipe design-level labor/tool/station/output/risk fields and lists remaining actual localized text/assets, functional tags, machine export, placed stations and target-specific repair references. File commit: fe4521353ac3afeef7eea40e9cb6da81723bf54c.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md §89 W4.2 closure row and §97 now reflect the recipe metadata/station progress. File commit: da6c2345d1a2e9edbb076df498e79ff786e39360.
+- COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md §8.6.1 now explicitly maps each of the five weapon and two ammunition profile IDs to its physical catalog item_id, clarifying that WPN_*/AMMO_* are behavior/compatibility profiles, not duplicate physical item identities. File commit: 4812172f746af420aaef42d558f46a8aad363a74.
+
+**Validation:** documentation-level crosswalk and reference review only. No recipe runtime transaction, output-quality, station-instance, repair, localization, asset, schema-validator or playtest test was run. All proposals remain Proposed; station classes do not prove placed instances exist.
+
+**Score/status:** unchanged at **97/100 documented design coverage, 3 points withheld**. W4.2 remains 2/3; W7.1 2/3; W7.5 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%. Approved Canon and MVP 0.1 unchanged.
+
+**Exact next action:** complete W4.2 building/host data: define exact semantic local anchor keys and module repair profiles for the 12 modules; reconcile host compatibility and room/portal graphs for all 18 building archetypes; then validate placed-host/blockout evidence and static cross-references. Continue to keep nominal profiles separate from actual authored/validated geometry. After W4.2 closure, perform the exhaustive W7.1 authority/reference scan and W7.5 independent closeout.
+
+**Status:** active work may continue; this is a checkpoint, not a pause instruction.
+
