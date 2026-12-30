@@ -232,6 +232,23 @@ A crop definition should include:
 
 No species or exact value is approved by this template.
 
+### 6.4.1 Bounded crop roster — PROPOSED
+
+The full-game baseline uses four crop archetypes only. They are broad gameplay roles, not a commitment to simulate many cultivars or botanical sub-species.
+
+| Crop ID | Crop | Primary role | Broad seasonal fit | Output |
+|---|---|---|---|---|
+| CROP_POTATO | Potato | Staple/root crop; dependable stored food | Spring planting; warm-season growth; harvest later in the growing cycle | Fresh produce batch |
+| CROP_BEAN | Bean | Food diversity and dry-storage potential | Warm-season planting/growth | Fresh or dried produce batch |
+| CROP_CABBAGE | Cabbage | Cool-season leafy crop | Spring or autumn growing window where climate permits | Fresh produce batch; preservation optional |
+| CROP_TOMATO | Tomato | Warm-season fresh produce | Warm-season planting/growth | Fresh produce batch |
+
+- The calendar/season system owns the actual seasonal window and local climate eligibility; this table does not create a second calendar.
+- No daily farming calendar, cultivar tree, greenhouse simulation or per-plant state is required. Use plot-level batches and a few readable growth stages.
+- Crop identity is retained as metadata on seed and harvest batches; it does not create a unique inventory item for every growth stage.
+- Crop failure, spoilage and harvest quantities must come from actual plot/weather/storage state, not a scripted guarantee.
+- Additional species are excluded from the baseline roster unless they introduce a materially different gameplay role and receive Product Owner approval.
+
 ### 6.5 Growth model
 
 Growth should be advanced through bounded time steps or scheduled stage transitions, not per-frame simulation of every plant. Crop suitability should use broad seasonal windows and a small number of growth stages, not daily player-managed planting calendars.
@@ -310,6 +327,22 @@ Potential roles, subject to world and content review:
 - companion or utility animal only if it provides a meaningful approved experience.
 
 No specific species is selected by this document. Avoid introducing many species with near-identical mechanics.
+
+### 8.2.1 Bounded animal roster — PROPOSED
+
+The full-game baseline supports two optional animal group archetypes only:
+
+| Animal ID | Group archetype | Primary output | Care burden / constraints |
+|---|---|---|---|
+| ANM_POULTRY | Poultry group | Eggs; occasional meat only where the food model supports it | Small-group housing, feed, water, protection and periodic care |
+| ANM_GOAT | Goat group | Milk; occasional meat only where the food model supports it | Greater feed/water/space and handling burden than poultry; production is conditional |
+
+- Animals are optional and never required for minimum food viability; scavenging, trade, gathering and crop production remain alternatives.
+- No cattle, pigs, sheep, horses, work animals, pets, breeding sub-species or separate veterinary disease simulator are in the baseline roster.
+- Production is group/batch-based. Individual animals are simulated only when a specific narrative/gameplay reason exists.
+- No guaranteed reproduction or endless output: group size, feed, water, health, care, shelter and time constrain production.
+- Animal-derived food enters the existing food safety/storage system; it does not create a separate nutrition model.
+- If care capacity is lost, production falls or stops; the system must not silently generate replacement animals.
 
 ### 8.3 Animal group model
 
