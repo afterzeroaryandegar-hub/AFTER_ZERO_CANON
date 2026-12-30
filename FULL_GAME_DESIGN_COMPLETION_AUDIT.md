@@ -1392,3 +1392,13 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 - No new ID namespace, version dimension, schema, migration, MVP field, payload or approved MVP restore-order change. All full-game additions remain Proposed.
 - W7 pass 18 records this targeted reconciliation. Score remains 79/100; no points added because exhaustive typed-schema/reference closure and executable restore/recovery evidence remain open.
 - Targeted static document review only. No executable validator, implementation, runtime, save/load, replay, migration, failure-injection, simulation, playtest, usability or performance test was run.
+
+
+### 3.88 W7 Construction output claims and Narrative reward identity/version crosswalk (2026-12-30)
+
+- Clarified the distinction between authored definition version, domain record-schema version and catalog/manifest revision for recipes, main quests, side quests and dynamic events. Added quest/side-quest/dynamic-event definition version to the Matrix compatibility dimensions.
+- Crafting work orders now reference a stable work-order ID and exact recipe ID/definition version. Construction/crafting output claims are stable references scoped to the owning work order/project and output entry/stage; they identify committed output provenance and are not a second quantity ledger.
+- Narrative reward transaction identity now includes world scope, quest/event instance, exact definition ID/version, outcome ID and stable reward-entry ID. A physical reward must resolve to one real source lot/stock or one valid unconsumed production/recovery output claim; a claim cannot fund two reward transactions.
+- Non-physical knowledge/access rewards reference their owning domain and stable effect reference. No global namespace, migration, MVP field, payload or approved MVP restore-order change was introduced; all full-game additions remain Proposed.
+- W7 pass 19 records this targeted reconciliation. Score remains 79/100; no points added because typed schemas, exhaustive optional/required reference closure, validators and executable replay/recovery evidence remain open.
+- Targeted static document review only. No automated validator, runtime, save/load, reward/output replay, migration, failure-injection, simulation, playtest, usability or performance test was run.
