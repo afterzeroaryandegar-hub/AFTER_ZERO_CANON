@@ -5596,3 +5596,24 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Exact next action:** audit remaining specialist documents not yet represented in §118 (notably Dialogue, Narrative Content, Timeline Truth Ledger, Progression, UX/UI, Art, audio legacy overview, technical architecture and QA/production documents). Extract every normative value, ID family, owner and state transition, classify its cross-document references, and add rows or findings to the ledger only with exact source/target sections. Then complete repository-wide reference checks and run the full Python validator on an available repository checkout.
 
 **Status:** active work may continue; this is a checkpoint, not a pause instruction.
+
+
+### Checkpoint CV — W7.1 narrative, dialogue, asset, technical and QA identifier authority (2026-12-31)
+
+**Verified branch HEAD immediately before this recovery-log update:** 6380ac07cfb6504b56fd8bd93cc49fd88c705452.
+
+**Work completed since Checkpoint CU:**
+- Extended CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md §3.2 with dialogue content-node families (CONV/NODE/LINE/CHOICE/INFO/MEM/RUMOR), timeline/truth-record IDs (T/TR), art asset IDs (art.*), decision IDs (D-*), technical architecture trace IDs (TA-*), and MVP/full-product QA test IDs (MVP-AT/QA-FT). Each is explicitly distinguished from gameplay definition, world-instance and save-record identity. Commit 11e45c9bcba48b632d86d15d910d318172c6e308.
+- Audited the corresponding owner sources: DIALOGUE_CONVERSATION_BIBLE.md §12.4; WORLD_TIMELINE_TRUTH_LEDGER.md §§3–5/9; ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md §16.2; TECHNICAL_ARCHITECTURE.md §§2/4/8–9/14–16; QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md §§7–8/20; PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md §15.5; UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md §14; both audio overview/current soundscape sources.
+- Confirmed seven T-* timeline anchors, 15 TR-* truth records, 20 proposed art asset IDs, ten TA-* technical trace IDs, ten MVP-AT-* test IDs and ten QA-FT-* full-product test IDs. Dialogue ID families are documented as illustrative schema tokens only; no active dialogue roster is claimed.
+- Extended validate_gdd_content_crosswalks.py to validate timeline/truth, art, architecture and QA identifier counts and to require these families in the Identity Contract. The added Python block passed isolated syntax parsing; the full checker remains unexecuted against a repository checkout. Commits 8b52bfef1b51c9791e3aa47af83af901cf3508c9 and af47d1fad3002191fd5578d2443a0270ffa5113c.
+- Extended W7 §118 and recorded the new source/target comparisons in Audit §116 and W7 §120. Latest commits: W7 6380ac07cfb6504b56fd8bd93cc49fd88c705452; Audit 9460eea81029bc2721d941b20e13f2838bf09621.
+- An 11-document targeted numbered-H2 collision recheck found no duplicate numbered H2 headings.
+
+**Important boundary:** Technical Architecture §§8–9 remains the approved MVP save authority. The full-product Save/Load and Ownership Matrix proposals do not expand MVP 0.1. Art IDs are production asset references, dialogue sample IDs are not a delivered content roster, and QA IDs do not mean tests were executed. No Canon, numeric balance, save schema, implementation or MVP scope changed.
+
+**Score/status:** unchanged at **97/100 documented design coverage**. W7.1 remains 2/3; W7.5 remains 2/3; W4.2 remains 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%.
+
+**Exact next action:** continue the remaining registered-source sweep, especially GDD/DECISIONS/README/roadmap/production status and the full roster, and verify that every numeric value, decision ID, test ID, event/state transition and cross-reference has one authoritative owner and a correct Proposed/Approved/Unknown status. Then expand the explicit section-reference scan from 20 to all 56 Markdown files, add deterministic checks for any proven discrepancies, and only then consider W7.1 regrading. Full checker execution and runtime validation remain separate gates.
+
+**Status:** active work may continue; this is a checkpoint, not a pause instruction.
