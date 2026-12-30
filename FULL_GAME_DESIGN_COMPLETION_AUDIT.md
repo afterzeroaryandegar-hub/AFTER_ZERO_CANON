@@ -2425,7 +2425,7 @@ W4.5 receives full credit because the scenario-specific supply guarantees, finit
 
 These points are earned by explicit design coverage, not by commit volume or approval status.
 
-## 80. Current criterion score reconciliation — 90/100
+## 80. Historical criterion score reconciliation — 90/100 (superseded by §81)
 
 Following the W5 regrade in §79, the current authoritative workstream scores are:
 - W1 10/10
@@ -2439,7 +2439,7 @@ Following the W5 regrade in §79, the current authoritative workstream scores ar
 
 W5 receives full design-coverage credit because membership/guest/travel/supplier transitions, population/labor/sleeping capacity, FDSU/WDSU needs and reserves, governance, pairwise community interactions and autonomy/approval conditions are explicitly specified. Scenario simulation, UI comprehension and balance validation remain separate gates.
 
-**Current status:** 90/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100 through 87/100 summaries are historical snapshots superseded by this current criterion table.
+**Historical status at that checkpoint:** 90/100 documented design coverage. This was superseded by the W6.4 regrade in §81; the current score is 91/100 with 9 points withheld. Older 79/100 through 87/100 summaries are historical snapshots superseded by this current criterion table.
 
 ## 81. Input abstraction and concrete control-mapping design-coverage regrade — W6.4 full credit
 
@@ -2450,4 +2450,20 @@ W5 receives full design-coverage credit because membership/guest/travel/supplier
 **Regrade:** W6.4 changes from 1/2 to **2/2**. W6 subtotal changes from 8/10 to **9/10**. Total documented design coverage changes from 90/100 to **91/100**, with **9 points withheld**. Controller glyph assets, device-specific testing and touch-first Android controls remain separate production/platform tasks; the PC-first keyboard/mouse/controller design contract is complete. All defaults remain Proposed pending Product Owner review.
 
 This point is earned by the complete explicit input contract, not by implementation or hardware testing.
+
+## 82. Current criterion score reconciliation — 91/100
+
+Following the W6.4 regrade in §81, the current authoritative workstream scores are:
+- W1 10/10
+- W2 14/15
+- W3 19/20
+- W4 14/15
+- W5 15/15
+- W6 9/10
+- W7 10/15
+- **Total: 91/100; 9 points withheld.**
+
+W6.4 receives full credit because the PC-first keyboard/mouse and common-controller input contract now includes gameplay defaults, semantic abstraction, rebinding/conflict/reset, UI focus/navigation and context-safe behavior. Touch-first Android mapping and device/hardware tests remain separate later-platform/validation work.
+
+**Current status:** 91/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100 through 90/100 summaries are historical snapshots superseded by this current criterion table.
 
