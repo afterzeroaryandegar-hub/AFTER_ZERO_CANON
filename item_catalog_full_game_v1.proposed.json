@@ -1,0 +1,1562 @@
+{
+  "schema_id": "afterzero.item_catalog.export.v1",
+  "catalog_revision": "item_catalog.full_game.v1",
+  "status": "PROPOSED",
+  "source_document": "ITEM_RESOURCE_CONTENT_CATALOG.md",
+  "source_sections": [
+    "§6.13",
+    "§6.14",
+    "§6.15"
+  ],
+  "record_count": 50,
+  "records": [
+    {
+      "item_id": "item.food.basic.ration",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "food_drink",
+      "category_tag": "tag.category.food_drink",
+      "display_name_key": "loc.item.food.basic.ration.name",
+      "description_key": "loc.item.food.basic.ration.description",
+      "base_weight": {
+        "value": 0.5,
+        "unit": "kg",
+        "unit_label": "ration"
+      },
+      "max_stack": 10,
+      "stack_condition_policy": "Count stack; shelf-stable; no condition",
+      "domain_profile_or_disposition": "Approved +35 Hunger consumable profile",
+      "functional_tags": [
+        "tag.food.consumable",
+        "tag.food.shelf_stable",
+        "tag.survival.hunger_input"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "simple_stack",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.food.basic.ration.v1",
+        "world_visual_asset_id": "asset.world.item.food.basic.ration.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.food.preserved",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "food_drink",
+      "category_tag": "tag.category.food_drink",
+      "display_name_key": "loc.item.food.preserved.name",
+      "description_key": "loc.item.food.preserved.description",
+      "base_weight": {
+        "value": 0.5,
+        "unit": "kg",
+        "unit_label": "package"
+      },
+      "max_stack": 10,
+      "stack_condition_policy": "Count stack; shelf-stable; no condition",
+      "domain_profile_or_disposition": "Proposed +30 Hunger consumable profile",
+      "functional_tags": [
+        "tag.food.consumable",
+        "tag.food.shelf_stable",
+        "tag.survival.hunger_input"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "simple_stack",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.food.preserved.v1",
+        "world_visual_asset_id": "asset.world.item.food.preserved.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.food.fresh.produce",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "food_drink",
+      "category_tag": "tag.category.food_drink",
+      "display_name_key": "loc.item.food.fresh.produce.name",
+      "description_key": "loc.item.food.fresh.produce.description",
+      "base_weight": {
+        "value": 0.5,
+        "unit": "kg",
+        "unit_label": "batch"
+      },
+      "max_stack": 10,
+      "stack_condition_policy": "Homogeneous perishable batch: Fresh / Use Soon / Spoiled-Unsafe",
+      "domain_profile_or_disposition": "Proposed +25 Hunger; freshness/safety profile; crop identity metadata",
+      "functional_tags": [
+        "tag.agriculture.harvest_output",
+        "tag.food.perishable",
+        "tag.recipe.input.fresh_produce"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "batch_level",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.food.fresh.produce.v1",
+        "world_visual_asset_id": "asset.world.item.food.fresh.produce.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.food.raw.ingredient",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "food_drink",
+      "category_tag": "tag.category.food_drink",
+      "display_name_key": "loc.item.food.raw.ingredient.name",
+      "description_key": "loc.item.food.raw.ingredient.description",
+      "base_weight": {
+        "value": 0.5,
+        "unit": "kg",
+        "unit_label": "batch"
+      },
+      "max_stack": 10,
+      "stack_condition_policy": "Homogeneous perishable batch",
+      "domain_profile_or_disposition": "Recipe-input-only profile; not directly consumable",
+      "functional_tags": [
+        "tag.food.recipe_only",
+        "tag.recipe.input.raw_ingredient"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "batch_level",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.food.raw.ingredient.v1",
+        "world_visual_asset_id": "asset.world.item.food.raw.ingredient.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.food.prepared.meal",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "food_drink",
+      "category_tag": "tag.category.food_drink",
+      "display_name_key": "loc.item.food.prepared.meal.name",
+      "description_key": "loc.item.food.prepared.meal.description",
+      "base_weight": {
+        "value": 0.5,
+        "unit": "kg",
+        "unit_label": "package"
+      },
+      "max_stack": 5,
+      "stack_condition_policy": "Homogeneous perishable batch",
+      "domain_profile_or_disposition": "Proposed +40 Hunger; prepared-food freshness/safety profile",
+      "functional_tags": [
+        "tag.food.consumable",
+        "tag.food.perishable",
+        "tag.survival.hunger_input"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "batch_level",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.food.prepared.meal.v1",
+        "world_visual_asset_id": "asset.world.item.food.prepared.meal.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.water.safe.drink",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "food_drink",
+      "category_tag": "tag.category.food_drink",
+      "display_name_key": "loc.item.water.safe.drink.name",
+      "description_key": "loc.item.water.safe.drink.description",
+      "base_weight": {
+        "value": 0.5,
+        "unit": "kg",
+        "unit_label": "0.5 L bottle"
+      },
+      "max_stack": 10,
+      "stack_condition_policy": "Count stack; no routine condition",
+      "domain_profile_or_disposition": "Approved +40 Thirst; sealed-safe provenance",
+      "functional_tags": [
+        "tag.recipe.input.safe_water",
+        "tag.survival.thirst_input",
+        "tag.water.consumable_safe"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "simple_stack",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.water.safe.drink.v1",
+        "world_visual_asset_id": "asset.world.item.water.safe.drink.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.water.untreated",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "food_drink",
+      "category_tag": "tag.category.food_drink",
+      "display_name_key": "loc.item.water.untreated.name",
+      "description_key": "loc.item.water.untreated.description",
+      "base_weight": {
+        "value": 0.5,
+        "unit": "kg",
+        "unit_label": "0.5 L batch"
+      },
+      "max_stack": 10,
+      "stack_condition_policy": "Batch quality/safety state; no durability",
+      "domain_profile_or_disposition": "Water-source safety/contamination profile; consumption blocked unless validated safe or treated",
+      "functional_tags": [
+        "tag.recipe.input.untreated_water",
+        "tag.water.untreated"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "batch_level",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.water.untreated.v1",
+        "world_visual_asset_id": "asset.world.item.water.untreated.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.water.treated",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "food_drink",
+      "category_tag": "tag.category.food_drink",
+      "display_name_key": "loc.item.water.treated.name",
+      "description_key": "loc.item.water.treated.description",
+      "base_weight": {
+        "value": 0.5,
+        "unit": "kg",
+        "unit_label": "0.5 L bottle"
+      },
+      "max_stack": 10,
+      "stack_condition_policy": "Count stack with treatment provenance; no durability",
+      "domain_profile_or_disposition": "Approved +40 Thirst after valid treatment; treatment provenance profile",
+      "functional_tags": [
+        "tag.recipe.input.safe_water",
+        "tag.survival.thirst_input",
+        "tag.water.consumable_safe"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "batch_level",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.water.treated.v1",
+        "world_visual_asset_id": "asset.world.item.water.treated.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.medical.dressing",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "medical_care",
+      "category_tag": "tag.category.medical_care",
+      "display_name_key": "loc.item.medical.dressing.name",
+      "description_key": "loc.item.medical.dressing.description",
+      "base_weight": {
+        "value": 0.1,
+        "unit": "kg",
+        "unit_label": "packet"
+      },
+      "max_stack": 10,
+      "stack_condition_policy": "Count stack; consumable; no condition",
+      "domain_profile_or_disposition": "Wound-care use profile from Survival/Health",
+      "functional_tags": [
+        "tag.medical.wound_care"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "unique_reference_or_entitlement",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.medical.dressing.v1",
+        "world_visual_asset_id": "asset.world.item.medical.dressing.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.medical.general",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "medical_care",
+      "category_tag": "tag.category.medical_care",
+      "display_name_key": "loc.item.medical.general.name",
+      "description_key": "loc.item.medical.general.description",
+      "base_weight": {
+        "value": 0.1,
+        "unit": "kg",
+        "unit_label": "dose/package"
+      },
+      "max_stack": 5,
+      "stack_condition_policy": "Count stack; consumable; no condition",
+      "domain_profile_or_disposition": "General Illness treatment profile; never Zombie Infection cure",
+      "functional_tags": [
+        "tag.medical.general_illness"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "unique_reference_or_entitlement",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.medical.general.v1",
+        "world_visual_asset_id": "asset.world.item.medical.general.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.medical.special.infection",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "medical_care",
+      "category_tag": "tag.category.medical_care",
+      "display_name_key": "loc.item.medical.special.infection.name",
+      "description_key": "loc.item.medical.special.infection.description",
+      "base_weight": {
+        "value": 0.1,
+        "unit": "kg",
+        "unit_label": "dose"
+      },
+      "max_stack": 1,
+      "stack_condition_policy": "Non-stackable consumable; no condition",
+      "domain_profile_or_disposition": "Zombie Infection state-machine-only consumption profile",
+      "functional_tags": [
+        "tag.medical.infection_treatment"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "unique_reference_or_entitlement",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.medical.special.infection.v1",
+        "world_visual_asset_id": "asset.world.item.medical.special.infection.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.tool.medical.kit",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "medical_care",
+      "category_tag": "tag.category.medical_care",
+      "display_name_key": "loc.item.tool.medical.kit.name",
+      "description_key": "loc.item.tool.medical.kit.description",
+      "base_weight": {
+        "value": 1.5,
+        "unit": "kg",
+        "unit_label": "kit"
+      },
+      "max_stack": 1,
+      "stack_condition_policy": "Non-stackable reusable tool; no routine condition",
+      "domain_profile_or_disposition": "Medical capability/equipment profile; treatment supplies remain separate",
+      "functional_tags": [
+        "tag.medical.caregiver_equipment"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "non_stackable_equipment_without_condition",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.tool.medical.kit.v1",
+        "world_visual_asset_id": "asset.world.item.tool.medical.kit.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.material.wood.raw",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "materials_components",
+      "category_tag": "tag.category.materials_components",
+      "display_name_key": "loc.item.material.wood.raw.name",
+      "description_key": "loc.item.material.wood.raw.description",
+      "base_weight": {
+        "value": 2,
+        "unit": "kg",
+        "unit_label": "bundle"
+      },
+      "max_stack": 5,
+      "stack_condition_policy": "Count stack; no condition",
+      "domain_profile_or_disposition": "Exact recipe item_id references; raw-wood processing compatibility is owner-defined",
+      "functional_tags": [
+        "tag.material.wood.raw"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "simple_stack",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.material.wood.raw.v1",
+        "world_visual_asset_id": "asset.world.item.material.wood.raw.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.material.wood.processed",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "materials_components",
+      "category_tag": "tag.category.materials_components",
+      "display_name_key": "loc.item.material.wood.processed.name",
+      "description_key": "loc.item.material.wood.processed.description",
+      "base_weight": {
+        "value": 2,
+        "unit": "kg",
+        "unit_label": "bundle"
+      },
+      "max_stack": 5,
+      "stack_condition_policy": "Count stack; no condition",
+      "domain_profile_or_disposition": "Exact recipe item_id references; processed-wood compatibility is owner-defined",
+      "functional_tags": [
+        "tag.material.wood.processed"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "simple_stack",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.material.wood.processed.v1",
+        "world_visual_asset_id": "asset.world.item.material.wood.processed.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.material.metal.scrap",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "materials_components",
+      "category_tag": "tag.category.materials_components",
+      "display_name_key": "loc.item.material.metal.scrap.name",
+      "description_key": "loc.item.material.metal.scrap.description",
+      "base_weight": {
+        "value": 2,
+        "unit": "kg",
+        "unit_label": "bundle"
+      },
+      "max_stack": 5,
+      "stack_condition_policy": "Count stack; no condition",
+      "domain_profile_or_disposition": "Grouped salvage/material profile",
+      "functional_tags": [
+        "tag.material.metal.salvage"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "simple_stack",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.material.metal.scrap.v1",
+        "world_visual_asset_id": "asset.world.item.material.metal.scrap.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.material.metal.component",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "materials_components",
+      "category_tag": "tag.category.materials_components",
+      "display_name_key": "loc.item.material.metal.component.name",
+      "description_key": "loc.item.material.metal.component.description",
+      "base_weight": {
+        "value": 1,
+        "unit": "kg",
+        "unit_label": "pack"
+      },
+      "max_stack": 10,
+      "stack_condition_policy": "Count stack; no condition",
+      "domain_profile_or_disposition": "Processed component/repair compatibility profile",
+      "functional_tags": [
+        "tag.material.metal.component",
+        "tag.repair.material.metal"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "simple_stack",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.material.metal.component.v1",
+        "world_visual_asset_id": "asset.world.item.material.metal.component.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.material.fastener",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "materials_components",
+      "category_tag": "tag.category.materials_components",
+      "display_name_key": "loc.item.material.fastener.name",
+      "description_key": "loc.item.material.fastener.description",
+      "base_weight": {
+        "value": 0.5,
+        "unit": "kg",
+        "unit_label": "pack"
+      },
+      "max_stack": 10,
+      "stack_condition_policy": "Count stack; no condition",
+      "domain_profile_or_disposition": "Grouped fastener/assembly compatibility profile",
+      "functional_tags": [
+        "tag.material.fastener",
+        "tag.repair.material.fastener"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "simple_stack",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.material.fastener.v1",
+        "world_visual_asset_id": "asset.world.item.material.fastener.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.material.textile",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "materials_components",
+      "category_tag": "tag.category.materials_components",
+      "display_name_key": "loc.item.material.textile.name",
+      "description_key": "loc.item.material.textile.description",
+      "base_weight": {
+        "value": 1,
+        "unit": "kg",
+        "unit_label": "bundle"
+      },
+      "max_stack": 5,
+      "stack_condition_policy": "Count stack; no condition",
+      "domain_profile_or_disposition": "Textile material/repair compatibility profile",
+      "functional_tags": [
+        "tag.material.textile",
+        "tag.repair.material.textile"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "simple_stack",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.material.textile.v1",
+        "world_visual_asset_id": "asset.world.item.material.textile.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.material.glass",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "materials_components",
+      "category_tag": "tag.category.materials_components",
+      "display_name_key": "loc.item.material.glass.name",
+      "description_key": "loc.item.material.glass.description",
+      "base_weight": {
+        "value": 1,
+        "unit": "kg",
+        "unit_label": "protected pack"
+      },
+      "max_stack": 5,
+      "stack_condition_policy": "Count stack; no condition",
+      "domain_profile_or_disposition": "Glass material/repair compatibility profile",
+      "functional_tags": [
+        "tag.material.glass",
+        "tag.repair.material.glass"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "simple_stack",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.material.glass.v1",
+        "world_visual_asset_id": "asset.world.item.material.glass.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.material.electrical",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "materials_components",
+      "category_tag": "tag.category.materials_components",
+      "display_name_key": "loc.item.material.electrical.name",
+      "description_key": "loc.item.material.electrical.description",
+      "base_weight": {
+        "value": 0.5,
+        "unit": "kg",
+        "unit_label": "pack"
+      },
+      "max_stack": 5,
+      "stack_condition_policy": "Count stack; no condition",
+      "domain_profile_or_disposition": "Electrical component compatibility profile",
+      "functional_tags": [
+        "tag.material.electrical",
+        "tag.repair.material.electrical"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "simple_stack",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.material.electrical.v1",
+        "world_visual_asset_id": "asset.world.item.material.electrical.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.material.mechanical",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "materials_components",
+      "category_tag": "tag.category.materials_components",
+      "display_name_key": "loc.item.material.mechanical.name",
+      "description_key": "loc.item.material.mechanical.description",
+      "base_weight": {
+        "value": 1,
+        "unit": "kg",
+        "unit_label": "pack"
+      },
+      "max_stack": 5,
+      "stack_condition_policy": "Count stack; no condition",
+      "domain_profile_or_disposition": "Mechanical component compatibility profile",
+      "functional_tags": [
+        "tag.material.mechanical",
+        "tag.repair.material.mechanical"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "simple_stack",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.material.mechanical.v1",
+        "world_visual_asset_id": "asset.world.item.material.mechanical.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.material.fuel",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "materials_components",
+      "category_tag": "tag.category.materials_components",
+      "display_name_key": "loc.item.material.fuel.name",
+      "description_key": "loc.item.material.fuel.description",
+      "base_weight": {
+        "value": 0.75,
+        "unit": "kg",
+        "unit_label": "litre in valid container"
+      },
+      "max_stack": 10,
+      "stack_condition_policy": "Count stack by compatible/source-matched batch; no durability",
+      "domain_profile_or_disposition": "Shared vehicle-fuel transfer profile; source quality/provenance retained",
+      "functional_tags": [
+        "tag.material.fuel",
+        "tag.vehicle.fuel_input"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "simple_stack",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.material.fuel.v1",
+        "world_visual_asset_id": "asset.world.item.material.fuel.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.material.lubricant",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "materials_components",
+      "category_tag": "tag.category.materials_components",
+      "display_name_key": "loc.item.material.lubricant.name",
+      "description_key": "loc.item.material.lubricant.description",
+      "base_weight": {
+        "value": 0.45,
+        "unit": "kg",
+        "unit_label": "0.5 L container"
+      },
+      "max_stack": 5,
+      "stack_condition_policy": "Count stack; no condition",
+      "domain_profile_or_disposition": "Maintenance/repair recipe profile",
+      "functional_tags": [
+        "tag.material.lubricant",
+        "tag.repair.maintenance_lubricant"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "simple_stack",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.material.lubricant.v1",
+        "world_visual_asset_id": "asset.world.item.material.lubricant.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.tool.hand.general",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "tools_field_equipment",
+      "category_tag": "tag.category.tools_field_equipment",
+      "display_name_key": "loc.item.tool.hand.general.name",
+      "description_key": "loc.item.tool.hand.general.description",
+      "base_weight": {
+        "value": 2,
+        "unit": "kg",
+        "unit_label": "set"
+      },
+      "max_stack": 1,
+      "stack_condition_policy": "Non-stackable; Serviceable/Worn/Damaged/Unusable; one band after 10 completed heavy work orders",
+      "domain_profile_or_disposition": "General tool capability and shared heavy-work wear profile",
+      "functional_tags": [
+        "tag.tool.capability.general_hand",
+        "tag.tool.repair_eligible"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "per_instance_equipment",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.tool.hand.general.v1",
+        "world_visual_asset_id": "asset.world.item.tool.hand.general.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.tool.cutting",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "tools_field_equipment",
+      "category_tag": "tag.category.tools_field_equipment",
+      "display_name_key": "loc.item.tool.cutting.name",
+      "description_key": "loc.item.tool.cutting.description",
+      "base_weight": {
+        "value": 1,
+        "unit": "kg",
+        "unit_label": "tool"
+      },
+      "max_stack": 1,
+      "stack_condition_policy": "Non-stackable; Serviceable/Worn/Damaged/Unusable; one band after 10 completed heavy work orders",
+      "domain_profile_or_disposition": "Cutting capability and shared heavy-work wear profile",
+      "functional_tags": [
+        "tag.tool.capability.cutting",
+        "tag.tool.repair_eligible"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "per_instance_equipment",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.tool.cutting.v1",
+        "world_visual_asset_id": "asset.world.item.tool.cutting.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.tool.fastening",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "tools_field_equipment",
+      "category_tag": "tag.category.tools_field_equipment",
+      "display_name_key": "loc.item.tool.fastening.name",
+      "description_key": "loc.item.tool.fastening.description",
+      "base_weight": {
+        "value": 0.8,
+        "unit": "kg",
+        "unit_label": "tool"
+      },
+      "max_stack": 1,
+      "stack_condition_policy": "Non-stackable; Serviceable/Worn/Damaged/Unusable; one band after 10 completed heavy work orders",
+      "domain_profile_or_disposition": "Fastening/assembly capability and shared heavy-work wear profile",
+      "functional_tags": [
+        "tag.tool.capability.fastening",
+        "tag.tool.repair_eligible"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "per_instance_equipment",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.tool.fastening.v1",
+        "world_visual_asset_id": "asset.world.item.tool.fastening.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.tool.agriculture",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "tools_field_equipment",
+      "category_tag": "tag.category.tools_field_equipment",
+      "display_name_key": "loc.item.tool.agriculture.name",
+      "description_key": "loc.item.tool.agriculture.description",
+      "base_weight": {
+        "value": 1.5,
+        "unit": "kg",
+        "unit_label": "set"
+      },
+      "max_stack": 1,
+      "stack_condition_policy": "Non-stackable; Serviceable/Worn/Damaged/Unusable; one band after 10 completed heavy work orders",
+      "domain_profile_or_disposition": "Basic agricultural capability and shared heavy-work wear profile",
+      "functional_tags": [
+        "tag.tool.capability.agriculture",
+        "tag.tool.repair_eligible"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "per_instance_equipment",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.tool.agriculture.v1",
+        "world_visual_asset_id": "asset.world.item.tool.agriculture.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.weapon.melee.improvised",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "weapons_ammunition",
+      "category_tag": "tag.category.weapons_ammunition",
+      "display_name_key": "loc.item.weapon.melee.improvised.name",
+      "description_key": "loc.item.weapon.melee.improvised.description",
+      "base_weight": {
+        "value": 2,
+        "unit": "kg",
+        "unit_label": "weapon"
+      },
+      "max_stack": 1,
+      "stack_condition_policy": "Non-stackable; four discrete per-instance condition bands; one band after 8 valid impacts",
+      "domain_profile_or_disposition": "Improvised melee profile",
+      "functional_tags": [
+        "tag.combat.weapon.melee",
+        "tag.combat.weapon.role.improvised"
+      ],
+      "combat_profile_id": "WPN_MELEE_IMPROVISED",
+      "persistence_class": "per_instance_equipment",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.weapon.melee.improvised.v1",
+        "world_visual_asset_id": "asset.world.item.weapon.melee.improvised.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.weapon.melee.utility",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "weapons_ammunition",
+      "category_tag": "tag.category.weapons_ammunition",
+      "display_name_key": "loc.item.weapon.melee.utility.name",
+      "description_key": "loc.item.weapon.melee.utility.description",
+      "base_weight": {
+        "value": 1.5,
+        "unit": "kg",
+        "unit_label": "tool"
+      },
+      "max_stack": 1,
+      "stack_condition_policy": "Non-stackable; one shared work/combat condition record; 12 valid combat impacts or one wear event per 10 completed heavy work orders",
+      "domain_profile_or_disposition": "Dual-purpose utility-melee profile; work and combat wear share one record",
+      "functional_tags": [
+        "tag.combat.weapon.melee",
+        "tag.combat.weapon.role.utility",
+        "tag.tool.capability.dual_use"
+      ],
+      "combat_profile_id": "WPN_MELEE_UTILITY",
+      "persistence_class": "per_instance_equipment",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.weapon.melee.utility.v1",
+        "world_visual_asset_id": "asset.world.item.weapon.melee.utility.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.weapon.melee.purpose",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "weapons_ammunition",
+      "category_tag": "tag.category.weapons_ammunition",
+      "display_name_key": "loc.item.weapon.melee.purpose.name",
+      "description_key": "loc.item.weapon.melee.purpose.description",
+      "base_weight": {
+        "value": 2,
+        "unit": "kg",
+        "unit_label": "weapon"
+      },
+      "max_stack": 1,
+      "stack_condition_policy": "Non-stackable; four discrete per-instance condition bands; one band after 20 valid impacts",
+      "domain_profile_or_disposition": "Purpose-built melee profile",
+      "functional_tags": [
+        "tag.combat.weapon.melee",
+        "tag.combat.weapon.role.purpose_built"
+      ],
+      "combat_profile_id": "WPN_MELEE_PURPOSE",
+      "persistence_class": "per_instance_equipment",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.weapon.melee.purpose.v1",
+        "world_visual_asset_id": "asset.world.item.weapon.melee.purpose.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.weapon.firearm.compact",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "weapons_ammunition",
+      "category_tag": "tag.category.weapons_ammunition",
+      "display_name_key": "loc.item.weapon.firearm.compact.name",
+      "description_key": "loc.item.weapon.firearm.compact.description",
+      "base_weight": {
+        "value": 2.3,
+        "unit": "kg",
+        "unit_label": "firearm"
+      },
+      "max_stack": 1,
+      "stack_condition_policy": "Non-stackable; four discrete per-instance condition bands; one band after 150 rounds fired by that weapon",
+      "domain_profile_or_disposition": "Compact firearm handling/ammunition compatibility profile",
+      "functional_tags": [
+        "tag.combat.weapon.firearm",
+        "tag.combat.weapon.role.compact"
+      ],
+      "combat_profile_id": "WPN_FIREARM_COMPACT",
+      "persistence_class": "per_instance_equipment",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.weapon.firearm.compact.v1",
+        "world_visual_asset_id": "asset.world.item.weapon.firearm.compact.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.weapon.firearm.long",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "weapons_ammunition",
+      "category_tag": "tag.category.weapons_ammunition",
+      "display_name_key": "loc.item.weapon.firearm.long.name",
+      "description_key": "loc.item.weapon.firearm.long.description",
+      "base_weight": {
+        "value": 3.5,
+        "unit": "kg",
+        "unit_label": "firearm"
+      },
+      "max_stack": 1,
+      "stack_condition_policy": "Non-stackable; four discrete per-instance condition bands; one band after 150 rounds fired by that weapon",
+      "domain_profile_or_disposition": "Long firearm handling/ammunition compatibility profile",
+      "functional_tags": [
+        "tag.combat.weapon.firearm",
+        "tag.combat.weapon.role.long"
+      ],
+      "combat_profile_id": "WPN_FIREARM_LONG",
+      "persistence_class": "per_instance_equipment",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.weapon.firearm.long.v1",
+        "world_visual_asset_id": "asset.world.item.weapon.firearm.long.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.ammo.compact",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "weapons_ammunition",
+      "category_tag": "tag.category.weapons_ammunition",
+      "display_name_key": "loc.item.ammo.compact.name",
+      "description_key": "loc.item.ammo.compact.description",
+      "base_weight": {
+        "value": 0.25,
+        "unit": "kg",
+        "unit_label": "box of 20"
+      },
+      "max_stack": 5,
+      "stack_condition_policy": "Count stack; no condition",
+      "domain_profile_or_disposition": "Exact compatibility declared by weapon data; not inferred from family name",
+      "functional_tags": [
+        "tag.combat.ammunition",
+        "tag.combat.ammunition.family.compact"
+      ],
+      "combat_profile_id": "AMMO_COMPACT",
+      "persistence_class": "simple_stack",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.ammo.compact.v1",
+        "world_visual_asset_id": "asset.world.item.ammo.compact.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.ammo.long",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "weapons_ammunition",
+      "category_tag": "tag.category.weapons_ammunition",
+      "display_name_key": "loc.item.ammo.long.name",
+      "description_key": "loc.item.ammo.long.description",
+      "base_weight": {
+        "value": 0.4,
+        "unit": "kg",
+        "unit_label": "box of 20"
+      },
+      "max_stack": 5,
+      "stack_condition_policy": "Count stack; no condition",
+      "domain_profile_or_disposition": "Exact compatibility declared by weapon data; not inferred from family name",
+      "functional_tags": [
+        "tag.combat.ammunition",
+        "tag.combat.ammunition.family.long"
+      ],
+      "combat_profile_id": "AMMO_LONG",
+      "persistence_class": "simple_stack",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.ammo.long.v1",
+        "world_visual_asset_id": "asset.world.item.ammo.long.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.gear.clothing.weather",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "clothing_protection",
+      "category_tag": "tag.category.clothing_protection",
+      "display_name_key": "loc.item.gear.clothing.weather.name",
+      "description_key": "loc.item.gear.clothing.weather.description",
+      "base_weight": {
+        "value": 1,
+        "unit": "kg",
+        "unit_label": "layer"
+      },
+      "max_stack": 1,
+      "stack_condition_policy": "Non-stackable; no baseline wear",
+      "domain_profile_or_disposition": "Clothing/exposure profile; visual appearance alone grants no protection",
+      "functional_tags": [
+        "tag.equipment.clothing",
+        "tag.equipment.thermal_layer"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "non_stackable_equipment_without_condition",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.gear.clothing.weather.v1",
+        "world_visual_asset_id": "asset.world.item.gear.clothing.weather.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.gear.footwear",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "clothing_protection",
+      "category_tag": "tag.category.clothing_protection",
+      "display_name_key": "loc.item.gear.footwear.name",
+      "description_key": "loc.item.gear.footwear.description",
+      "base_weight": {
+        "value": 1.5,
+        "unit": "kg",
+        "unit_label": "pair"
+      },
+      "max_stack": 1,
+      "stack_condition_policy": "Non-stackable; no baseline wear",
+      "domain_profile_or_disposition": "Footwear/movement profile only where explicitly supported",
+      "functional_tags": [
+        "tag.equipment.footwear"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "non_stackable_equipment_without_condition",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.gear.footwear.v1",
+        "world_visual_asset_id": "asset.world.item.gear.footwear.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.gear.gloves",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "clothing_protection",
+      "category_tag": "tag.category.clothing_protection",
+      "display_name_key": "loc.item.gear.gloves.name",
+      "description_key": "loc.item.gear.gloves.description",
+      "base_weight": {
+        "value": 0.3,
+        "unit": "kg",
+        "unit_label": "pair"
+      },
+      "max_stack": 1,
+      "stack_condition_policy": "Non-stackable; no baseline wear",
+      "domain_profile_or_disposition": "Explicit hazard-protection profile only",
+      "functional_tags": [
+        "tag.equipment.gloves"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "non_stackable_equipment_without_condition",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.gear.gloves.v1",
+        "world_visual_asset_id": "asset.world.item.gear.gloves.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.gear.head.protective",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "clothing_protection",
+      "category_tag": "tag.category.clothing_protection",
+      "display_name_key": "loc.item.gear.head.protective.name",
+      "description_key": "loc.item.gear.head.protective.description",
+      "base_weight": {
+        "value": 0.8,
+        "unit": "kg",
+        "unit_label": "item"
+      },
+      "max_stack": 1,
+      "stack_condition_policy": "Non-stackable; four discrete per-instance condition bands; one band after 3 significant impacts where it mitigates damage",
+      "domain_profile_or_disposition": "Head protection profile; RCP_GEAR_REPAIR_01 compatibility",
+      "functional_tags": [
+        "tag.combat.protection.head",
+        "tag.equipment.protective_gear",
+        "tag.repair.target.gear"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "per_instance_equipment",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.gear.head.protective.v1",
+        "world_visual_asset_id": "asset.world.item.gear.head.protective.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.gear.body.protective",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "clothing_protection",
+      "category_tag": "tag.category.clothing_protection",
+      "display_name_key": "loc.item.gear.body.protective.name",
+      "description_key": "loc.item.gear.body.protective.description",
+      "base_weight": {
+        "value": 4,
+        "unit": "kg",
+        "unit_label": "item"
+      },
+      "max_stack": 1,
+      "stack_condition_policy": "Non-stackable; four discrete per-instance condition bands; one band after 3 significant impacts where it mitigates damage",
+      "domain_profile_or_disposition": "Body protection profile; RCP_GEAR_REPAIR_01 compatibility",
+      "functional_tags": [
+        "tag.combat.protection.body",
+        "tag.equipment.protective_gear",
+        "tag.repair.target.gear"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "per_instance_equipment",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.gear.body.protective.v1",
+        "world_visual_asset_id": "asset.world.item.gear.body.protective.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.gear.carry.pack",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "clothing_protection",
+      "category_tag": "tag.category.clothing_protection",
+      "display_name_key": "loc.item.gear.carry.pack.name",
+      "description_key": "loc.item.gear.carry.pack.description",
+      "base_weight": {
+        "value": 1,
+        "unit": "kg",
+        "unit_label": "backpack"
+      },
+      "max_stack": 1,
+      "stack_condition_policy": "Non-stackable; no baseline wear",
+      "domain_profile_or_disposition": "Equipment/carry profile; +10 kg only while equipped/usable",
+      "functional_tags": [
+        "tag.equipment.carry_capacity"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "non_stackable_equipment_without_condition",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.gear.carry.pack.v1",
+        "world_visual_asset_id": "asset.world.item.gear.carry.pack.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.utility.battery",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "utility_access_information",
+      "category_tag": "tag.category.utility_access_information",
+      "display_name_key": "loc.item.utility.battery.name",
+      "description_key": "loc.item.utility.battery.description",
+      "base_weight": {
+        "value": 0.25,
+        "unit": "kg",
+        "unit_label": "cell"
+      },
+      "max_stack": 5,
+      "stack_condition_policy": "Count stack; no durability; charge only if a supported device consumes it",
+      "domain_profile_or_disposition": "Charge/compatibility profile; no routine condition",
+      "functional_tags": [
+        "tag.utility.power_cell"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "simple_stack",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.utility.battery.v1",
+        "world_visual_asset_id": "asset.world.item.utility.battery.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.utility.light.portable",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "utility_access_information",
+      "category_tag": "tag.category.utility_access_information",
+      "display_name_key": "loc.item.utility.light.portable.name",
+      "description_key": "loc.item.utility.light.portable.description",
+      "base_weight": {
+        "value": 0.4,
+        "unit": "kg",
+        "unit_label": "device"
+      },
+      "max_stack": 1,
+      "stack_condition_policy": "Non-stackable; functional/battery state only; no routine durability",
+      "domain_profile_or_disposition": "Light/device compatibility; diagnosed fault repair only where authored",
+      "functional_tags": [
+        "tag.utility.device.light",
+        "tag.utility.repair_target.diagnosed_fault"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "per_instance_equipment",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.utility.light.portable.v1",
+        "world_visual_asset_id": "asset.world.item.utility.light.portable.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.utility.communication.local",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "utility_access_information",
+      "category_tag": "tag.category.utility_access_information",
+      "display_name_key": "loc.item.utility.communication.local.name",
+      "description_key": "loc.item.utility.communication.local.description",
+      "base_weight": {
+        "value": 0.3,
+        "unit": "kg",
+        "unit_label": "device"
+      },
+      "max_stack": 1,
+      "stack_condition_policy": "Non-stackable; functional/battery state only; no routine durability",
+      "domain_profile_or_disposition": "Local communication capability; no implied network coverage",
+      "functional_tags": [
+        "tag.utility.device.local_communication",
+        "tag.utility.repair_target.diagnosed_fault"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "per_instance_equipment",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.utility.communication.local.v1",
+        "world_visual_asset_id": "asset.world.item.utility.communication.local.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.utility.key.access",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "utility_access_information",
+      "category_tag": "tag.category.utility_access_information",
+      "display_name_key": "loc.item.utility.key.access.name",
+      "description_key": "loc.item.utility.key.access.description",
+      "base_weight": {
+        "value": 0.05,
+        "unit": "kg",
+        "unit_label": "key"
+      },
+      "max_stack": 1,
+      "stack_condition_policy": "Non-stackable; no condition",
+      "domain_profile_or_disposition": "Exact access-target reference; physical custody only",
+      "functional_tags": [
+        "tag.access.physical_key"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "unique_reference_or_entitlement",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.utility.key.access.v1",
+        "world_visual_asset_id": "asset.world.item.utility.key.access.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.document.field.record",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "utility_access_information",
+      "category_tag": "tag.category.utility_access_information",
+      "display_name_key": "loc.item.document.field.record.name",
+      "description_key": "loc.item.document.field.record.description",
+      "base_weight": {
+        "value": 0.1,
+        "unit": "kg",
+        "unit_label": "record"
+      },
+      "max_stack": 1,
+      "stack_condition_policy": "Non-stackable; no condition",
+      "domain_profile_or_disposition": "Physical document identity/provenance; learned knowledge remains a separate record",
+      "functional_tags": [
+        "tag.information.physical_record"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "unique_reference_or_entitlement",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.document.field.record.v1",
+        "world_visual_asset_id": "asset.world.item.document.field.record.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.agriculture.seed.batch",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "agriculture_animal",
+      "category_tag": "tag.category.agriculture_animal",
+      "display_name_key": "loc.item.agriculture.seed.batch.name",
+      "description_key": "loc.item.agriculture.seed.batch.description",
+      "base_weight": {
+        "value": 0.5,
+        "unit": "kg",
+        "unit_label": "one-plot batch"
+      },
+      "max_stack": 5,
+      "stack_condition_policy": "Batch/provenance-compatible stack; no condition or viability decay",
+      "domain_profile_or_disposition": "Crop species as batch metadata; sowing-input profile",
+      "functional_tags": [
+        "tag.agriculture.planting_input",
+        "tag.agriculture.seed_batch"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "batch_level",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.agriculture.seed.batch.v1",
+        "world_visual_asset_id": "asset.world.item.agriculture.seed.batch.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.agriculture.compost",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "agriculture_animal",
+      "category_tag": "tag.category.agriculture_animal",
+      "display_name_key": "loc.item.agriculture.compost.name",
+      "description_key": "loc.item.agriculture.compost.description",
+      "base_weight": {
+        "value": 2,
+        "unit": "kg",
+        "unit_label": "2 kg sack"
+      },
+      "max_stack": 5,
+      "stack_condition_policy": "Count stack; no condition",
+      "domain_profile_or_disposition": "Soil/plot amendment profile only where supported by a valid action",
+      "functional_tags": [
+        "tag.agriculture.soil_amendment"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "simple_stack",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.agriculture.compost.v1",
+        "world_visual_asset_id": "asset.world.item.agriculture.compost.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.animal.feed",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "agriculture_animal",
+      "category_tag": "tag.category.agriculture_animal",
+      "display_name_key": "loc.item.animal.feed.name",
+      "description_key": "loc.item.animal.feed.description",
+      "base_weight": {
+        "value": 2,
+        "unit": "kg",
+        "unit_label": "2 kg sack"
+      },
+      "max_stack": 5,
+      "stack_condition_policy": "Count stack; no condition",
+      "domain_profile_or_disposition": "Explicit group-compatibility/feed-input profile",
+      "functional_tags": [
+        "tag.husbandry.feed_input"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "simple_stack",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.animal.feed.v1",
+        "world_visual_asset_id": "asset.world.item.animal.feed.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.animal.product.egg",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "agriculture_animal",
+      "category_tag": "tag.category.agriculture_animal",
+      "display_name_key": "loc.item.animal.product.egg.name",
+      "description_key": "loc.item.animal.product.egg.description",
+      "base_weight": {
+        "value": 0.45,
+        "unit": "kg",
+        "unit_label": "six-egg carton"
+      },
+      "max_stack": 5,
+      "stack_condition_policy": "Homogeneous perishable batch",
+      "domain_profile_or_disposition": "Proposed +25 Hunger; poultry output and food-safety profile",
+      "functional_tags": [
+        "tag.food.consumable",
+        "tag.food.perishable",
+        "tag.husbandry.production_output",
+        "tag.survival.hunger_input"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "batch_level",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.animal.product.egg.v1",
+        "world_visual_asset_id": "asset.world.item.animal.product.egg.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    },
+    {
+      "item_id": "item.animal.product.milk",
+      "definition_version": 1,
+      "catalog_revision": "item_catalog.full_game.v1",
+      "status": "PROPOSED",
+      "category": "agriculture_animal",
+      "category_tag": "tag.category.agriculture_animal",
+      "display_name_key": "loc.item.animal.product.milk.name",
+      "description_key": "loc.item.animal.product.milk.description",
+      "base_weight": {
+        "value": 1.03,
+        "unit": "kg",
+        "unit_label": "1 L container"
+      },
+      "max_stack": 3,
+      "stack_condition_policy": "Homogeneous perishable batch",
+      "domain_profile_or_disposition": "Proposed +30 Hunger; goat output and food-safety profile",
+      "functional_tags": [
+        "tag.food.consumable",
+        "tag.food.perishable",
+        "tag.husbandry.production_output",
+        "tag.survival.hunger_input"
+      ],
+      "combat_profile_id": null,
+      "persistence_class": "batch_level",
+      "asset_refs": {
+        "icon_asset_id": "asset.icon.item.animal.product.milk.v1",
+        "world_visual_asset_id": "asset.world.item.animal.product.milk.v1",
+        "status": "UNASSIGNED_NOT_SHIP"
+      },
+      "audio_profile_id": null,
+      "localized_text_status": "UNASSIGNED"
+    }
+  ]
+}
