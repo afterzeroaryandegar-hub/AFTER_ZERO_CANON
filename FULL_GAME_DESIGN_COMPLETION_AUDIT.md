@@ -272,6 +272,13 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Confirmed GDD/source document blob SHAs and recorded the exact next audit action: locate movement/camera source and reconcile its numeric rules.
 - No new W3 design source edits in this recovery step. W3 remains partial; overall design remains NOT 100%.
 
+### 3.21 Progress update — 2026-12-30 (movement and camera audit)
+
+- Identified GDD Sections 4, 6 and 19.3.1 as the canonical movement/camera source; no separate specialist document was found by repository search.
+- Confirmed approved elevated oblique/isometric-readable camera, 360° rotation, contextual follow/zoom, indoor occlusion management and combat/fast-movement framing.
+- Normal/fast/stealth speed, camera angle/distance and encumbrance numbers remain Proposed; no contradiction found with stealth fatigue rules or no extra stamina meter.
+- W3 continues with inventory/item weights, vehicle movement/fuel and combat movement modifiers. Overall design remains NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
