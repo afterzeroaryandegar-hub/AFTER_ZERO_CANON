@@ -2552,3 +2552,31 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W4 remains IN PROGRESS. Food production, food effects, storage and FDSU/WDSU ownership are reconciled at specification level. Final Product Owner review, production-balance simulation, deterministic loot tuning and runtime validation remain. W5/W7 remain open; overall design is NOT 100%.
 
 **Exact next action:** audit the final cross-system production and stock loop: confirm crop/animal yields, FDSU/WDSU conversions, farmstead stock caps, spoilage and storage transfers reconcile without duplicated stock or hidden loss. Then identify any remaining stale content references before final W4 sign-off.
+
+
+### Checkpoint BQ — W4 production and stock-loop integrity (2026-12-30)
+
+**Work completed:**
+- Reconciled four crop archetypes to shared `item.food.fresh.produce` output and the existing `item.food.preserved` processing output; poultry/goat groups map to shared egg/milk item IDs.
+- Verified crop yields and animal outputs use the Economy FDSU conversions. One plot yields 15–30 FDSU depending on crop/range; each animal group yields 1.5–2.5 FDSU per valid seven-day interval. Community FDSU remains separate from player Hunger values.
+- Clarified raw ingredients as potential FDSU only when a valid preparation station/capability, safe water and fuel are available. Meal preparation and preservation preserve total FDSU; water treatment preserves physical volume and credits safe WDSU only after validation.
+- Clarified the 8 FDSU farmstead cap applies to harvested crop and committed animal-product stock held on site. Unharvested crop remains plot state and is not counted as stored stock; animal production pauses if no destination capacity exists.
+- Defined freshness-clock start at authoritative creation/production commit and preserved accumulated state through storage transfer. Economy and Item Catalog batch durations/cold-storage rules align.
+- Static checks found no duplicate food stock, missing crop/animal output IDs, FDSU mismatch or recipe output outside the 50-item roster.
+- Recorded the stock-loop audit in the completion audit.
+
+**Files changed:**
+- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md — raw ingredient readiness, freshness start and transfer integrity.
+- AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md — farmstead cap/harvest custody clarification.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — production/stock-loop integrity result.
+
+**Commits:**
+- Economy freshness/FDSU rule: `d1f91f93770f3b782780c2476754e8afea75b9ae`
+- Agriculture farmstead stock-cap clarification: `799a7a91e69e8302e1435ffbd463267310bf25c0`
+- W4 stock-loop audit update: `0b70f6a663074ef1d68129ea558ffb83fc16ede4`
+
+**Validation:** static cross-system checks only; no storage runtime, crop/animal simulation, route/seed validation or balance playtest was run.
+
+**Status:** W4 remains IN PROGRESS. Production, item identity, supply-unit conversion, storage cap, freshness and transfer ownership are reconciled at specification level. Final Product Owner review, yield/stock balance simulation, deterministic loot validation and runtime integration remain. W5/W7 remain open; overall design is NOT 100%.
+
+**Exact next action:** perform the final W4 stale-reference and completeness pass on the item, building, weapon, vehicle, recipe and loot catalogs; identify any unresolved product-owner decisions separately from implementation/playtest validation, then prepare the W4 closeout only if all content contracts are internally complete.
