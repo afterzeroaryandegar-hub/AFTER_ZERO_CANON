@@ -8,8 +8,8 @@
 - Last updated: 2026-12-30
 - Repository: `afterzeroaryandegar-hub/AFTER_ZERO_CANON`
 - Working branch: `docs/documentation-organization-2026-12-29`
-- Latest verified content commit before this recovery-log update: `1e96dc6048a57cd82912a5f9d68e8ab9d668c664` (dual Gregorian/Solar Hijri calendar specification).
-- Latest work package status: **Initial audit complete; complexity-control, calendar localization, compact city and three-community alignment passes are committed. W1 and W2 remain in progress; W3–W7 remain pending.**
+- Latest verified content commit before this recovery-log update: `f84e4f7daa2dfc7acdb406227a5331c7fb8ea1e1` (four-area city / building-function reconciliation).
+- Latest work package status: **Quest/event cross-catalog consolidation and four-area/three-community reconciliation are committed. W1 remains in progress; W2 remains in progress pending named recurring cast and full narrative alignment; W3–W7 remain pending.**
 - Overall full-game design completion: **NOT 100%**.
 - Implementation status: **Not authorized; do not start.**
 - Product Owner review: Required only after the full design dossier is complete.
@@ -190,3 +190,39 @@ The user requested that Persian-language UI display real Solar Hijri months as w
 **Current design status:** full-game design remains **NOT 100%**. W2 is still incomplete; quest/event reconciliation, recurring cast, building roster and ending conditions remain. No implementation is authorized.
 
 **Next exact action:** continue W2 by auditing `MAIN_QUEST_CATALOG.md` and `SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md` against the four-area city and three-community model; merge duplicates, define a compact recurring cast, and assign retained missions/events to established characters, places and communities. Then checkpoint the result immediately.
+
+
+### Checkpoint G — Quest, side-quest, event and city/faction reconciliation (2026-12-30)
+
+The main-quest and side-content catalogs were audited against the four-area fictional city and three-primary-community model. The goal was to remove duplicated authored content and prevent old role/faction IDs or building-use categories from expanding the map or faction roster.
+
+**Design decisions recorded as proposals pending final Product Owner review:**
+
+1. **Main quest references:** the baseline city has three primary communities only:
+   - Common Ground (`FAC_COMM_001`): shelter, care and basic community services.
+   - Relay Network (`FAC_LOG_002`): routes, communication, logistics and trade.
+   - The Works (`FAC_WORK_004`): repair, production, infrastructure and food-production support.
+   - Legacy IDs `FAC_MED_003`, `FAC_SEC_005`, and `FAC_FIELD_006` remain only as trace references for medical service, watch/security work, and food-production work. They are not independent factions, leaders, territories, diplomacy systems, or reputation tracks.
+2. **City/location crosswalk:** the map remains four connected areas: Residential; Central/Commercial; Industrial/Services; Outskirts. Medical, security, industrial, commercial and agricultural are building/service functions inside those areas, not additional districts. The key medical center is a building in Central/Commercial. No separate military/security district exists in the base map.
+3. **Main quest catalog:** MQ-01–MQ-16 remain the distinct full-game main-story functions. Their references now use the three communities and four-area location model; security is a distributed community role rather than a separate faction.
+4. **Side quests:** five distinct authored side-quest templates are retained: SQ-002 The Missing Load; SQ-004 The Quiet Generator; SQ-009 The Watch That Did Not Return; SQ-015 The Price of Quiet; SQ-016 What Remains. Eleven other IDs remain for traceability but are folded into main-quest approaches or reusable interactions: SQ-001→MQ-01; SQ-003→MQ-06/DE-002; SQ-005→MQ-07/DE-008; SQ-006→MQ-09; SQ-007→MQ-04; SQ-008→MQ-05; SQ-010→MQ-10; SQ-011→MQ-08; SQ-012→MQ-12/DE-016; SQ-013→MQ-06/DE-005; SQ-014→MQ-11/DE-014.
+5. **Dynamic events:** 13 active archetypes remain: DE-001, 002, 003, 004, 005, 006, 007, 008, 010, 011, 012, 014, 016. Three legacy patterns are aliases: DE-009 crop/food loss→DE-006 resource shortfall; DE-013 infrastructure outage→DE-007 equipment/infrastructure failure; DE-015 boundary/access change→DE-011 internal disagreement/access dispute. Merged aliases must not be scheduled as separate event families.
+6. **Complexity policy:** preserve meaningful player choices, but avoid duplicate quest wrappers for routine repair, trade, patient care, seeds, signals, access disputes, and promise fulfillment. These should be approaches, reusable interactions, or state-driven event outcomes where appropriate.
+7. All content remains Proposed/working draft unless separately approved by the Product Owner. This work does not change MVP 0.1 or authorize implementation.
+
+**Files changed in this checkpoint:**
+- `MAIN_QUEST_CATALOG.md` — main-story references aligned to the three communities and four city areas; legacy service-role IDs explicitly demoted from faction status.
+- `SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md` — five distinct side-quest templates retained; eleven duplicates folded; 13 active event archetypes retained; three duplicate event IDs converted to merged aliases.
+- `WORLD_DISTRICT_BIBLE.md` — six building/service-use families explicitly distinguished from the four actual map areas.
+
+**Content commits (in order):**
+- Main quest first alignment: `fd28d677e960551c97db430bfef1f30793f694ec`
+- Side quest/event consolidation: `72ae22467178e00a7e42d672f4118d792d544909`
+- Main quest community/location policy: `1c1bb46d21c296ba8c094ac0dc47f856241fb945`
+- Main quest security-role reference: `0f6a6a0407cb11c4bb690c2e269061049f144923`
+- Side quest roster count reconciliation: `ad397d9781531e98fc6ee7ab33d9092339cf0f0a`
+- District/building-use crosswalk: `f84e4f7daa2dfc7acdb406227a5331c7fb8ea1e1`
+
+**Current design status:** full-game design remains **NOT 100%**. W2 remains incomplete because the recurring named cast, their individual arcs/relationships, and full quest-to-character assignments still need to be authored and reconciled. No implementation is authorized.
+
+**Next exact action:** complete the compact recurring cast in `CHARACTER_BIBLE.md`: define only the people needed to carry the three communities and the retained main/side quest threads; give each a distinct motive, capability, limitation, relationship map, knowledge boundary, role succession behavior, and scenario availability. Then map MQ/SQ/event references to that cast and checkpoint the result.
