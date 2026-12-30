@@ -111,8 +111,8 @@ The environment system provides time-consistent environmental facts. It does not
 
 ### 4.1 Environment authority
 Owns:
-- Current world time and seasonal context reference.
-- Weather state and transition state.
+- Weather state and transition state, advanced from the authoritative Session/Time world clock.
+- Seasonal context derived from the approved world-calendar/time source; Environment does not create or advance a separate clock.
 - Ambient temperature by relevant world region or local zone.
 - Visibility conditions and broad atmospheric attenuation.
 - Wind and precipitation intensity bands.
