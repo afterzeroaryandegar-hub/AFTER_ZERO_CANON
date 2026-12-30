@@ -610,6 +610,14 @@ A delegated task needs:
 
 The player should be able to delegate broad goals (e.g. maintain water supply) while the responsible NPC chooses feasible sub-tasks within policy. Delegation is not guaranteed success. The system should surface blockers rather than silently stalling.
 
+### 9.3.1 Teaching as a delegated task — PROPOSED
+
+Community task delegation may schedule a teaching session when it has a legitimate objective and an eligible instructor/learner pair. The assignment records the named participants, subject, location, time window, priority, required resources, expected outcome and cancellation/fallback rule.
+
+Community/Faction owns the assignment and delegation status only. Character/Progression validates instructor and learner eligibility, tracks valid learning progress and commits each learner's acquisition once. The community cannot declare a character trained merely because a task was assigned, a manual is stored, or a session was scheduled.
+
+If the instructor or learner becomes unavailable, the session pauses, is reassigned to another independently qualified instructor, or is cancelled under its task policy. A completed learner result remains valid if another learner's participation fails. Resource reservations and releases remain with Inventory/Economy; location/access remains with Building/World. These rules prevent duplicate task ownership and false training completion.
+
 ### 9.4 Autonomy and player intervention
 
 Community members generally cooperate with legitimate shared plans; refusal should be exceptional and grounded in serious danger, conflicting duty, personal boundary, incapacity, or loss of legitimacy. This is consistent with the product's intended broad cooperation model. Do not use random disobedience as routine difficulty.
