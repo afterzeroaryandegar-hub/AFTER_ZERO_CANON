@@ -402,6 +402,22 @@ When a specialist dies or is absent:
 
 Community capability is a current, evidence-based assessment of available people, their relevant competencies, accessible knowledge, tools, facilities, supplies and time. It is recalculated from those inputs; it is not a permanent faction stat. A community may retain the procedure for a task while losing the only person currently capable of performing it. This distinction must be visible in work-order availability and failure reasons.
 
+### 11.5 Task capability and availability evaluation — PROPOSED
+
+A task's required capability is a conjunction of independent gates, not a single community skill score. Before assignment/start and whenever a paused task resumes, validate the named actor against:
+- **Competence:** required skill/proficiency and character-held procedural knowledge, owned by Character/Progression.
+- **Physical ability and condition:** injury, illness, fatigue and relevant physical limits, owned by Survival/Health. Apply these effects once; do not duplicate them as skill penalties.
+- **Availability:** current location, assigned duties, workload, willingness and roster status, owned by Character/Social and Community/Faction under their respective contracts.
+- **Tools and facilities:** actual tool custody/condition and supported facility capability, owned by Inventory and Building/World.
+- **Authority and access:** permission, host/role eligibility and site access, owned by Community/Faction and Building/World.
+- **Inputs and time:** valid materials/reservations and available world-time window, owned by Economy/Storage and Time.
+
+A task is ready only when every required gate passes. A blocker must identify the failed requirement and owning system; missing information is not treated as success. Reassignment requires a fresh evaluation of the new actor and does not transfer personal skill or knowledge. Work progress belongs to the task/work-order owner and may continue across a worker handoff only when the task contract permits it; no individual learning or proficiency transfers with that progress.
+
+Skill and condition are separate inputs to task suitability. A skilled but injured survivor may be unable to perform; a less-skilled survivor may perform a basic task with more time or assistance where the task definition permits it. Do not impose hidden checks or consume rare inputs before the player can understand a material prerequisite.
+
+This is a Proposed evaluation contract. Exact thresholds, weights and UI detail remain subject to domain validation; it does not create a global competency score or change MVP 0.1.
+
 ## 12. Teaching and knowledge transfer
 
 Teaching requires a capable instructor and a learner with time and access to the relevant materials. Teaching can transfer foundational knowledge and improve a skill gradually.
