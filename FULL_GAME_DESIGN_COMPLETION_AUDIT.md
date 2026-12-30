@@ -665,3 +665,15 @@ Created `W5_DIRECTOR_RECOMMENDATION_PACKET.md` as a Draft-only design closure ai
 The recommendations preserve the existing three-community base-city structure and do not create a fourth faction, universal currency, new survival meter, or expanded MVP scope. They remain Proposed and are not Product Owner-approved Canon.
 
 **W5 status:** The packet resolves the open questions at recommendation level, but W5 is not closed. The next pass must reconcile these proposals into the owning specialist documents and GDD, verify character/skill/succession and economy ownership, and distinguish remaining intentional abstractions from true design gaps. W7 remains open; overall design remains NOT 100%.
+
+
+### 3.48 W5 governance, membership, barter and ownership integration — 2026-12-30
+
+Integrated the first W5 director recommendations into their owning documents, retaining Proposed status:
+- Community Simulation now maps governance models to the three existing communities: council/delegated roles for Common Ground, distributed route coordinators for Relay Network, and role-based administration for The Works.
+- Community Simulation now defines one primary full membership per character, with service/work/trade/guest/personal ties kept distinct; population, bed and reserve demand cannot be double-counted.
+- Community Simulation now defines evidence-based relationship visibility and causal diplomacy escalation; violence cannot be triggered solely by a hidden relationship score.
+- Economy now recommends barter and negotiated service exchange as the default, with local debt/favor/work accounting but no universal currency item or global money system.
+- Cross-System Ownership Matrix now distinguishes Community-owned membership/governance/obligations from Character-owned private memory/relationships and Economy-owned physical stock/reservations; institutional continuity does not transfer personal memory or skills.
+
+**Validation:** static document integration only. The new rules preserve the three-community structure, existing economy transaction ownership and MVP boundary. W5 remains IN PROGRESS pending GDD-level synthesis and remaining cross-document checks; W7 remains open. No Product Owner approval or runtime validation is claimed.
