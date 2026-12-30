@@ -490,3 +490,24 @@ The first draft of PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md introduced eigh
 **Finding:** the previously underspecified construction project/module identities and narrative applied-effect references now have a consistent Proposed ownership and required/optional dependency contract. Documented design coverage remains 79/100; no points added because this pass closes a bounded documentation ambiguity but does not satisfy typed-schema, automated-validation or executable-evidence criteria. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%.
 
 **Exact next step:** continue the remaining specialist field-owner and compatibility sweep, especially stable instance/local-key compatibility and cross-domain reference retirement/fallback cases. Preserve MVP behavior and do not change the score without criterion-level evidence.
+
+
+### W7 pass 21 — Stable identity lifecycle, local-key retirement and compatibility resolution (2026-12-30)
+
+**Work completed:**
+- Expanded `CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md` with Proposed definition namespaces and world-scoped instance identity for construction projects and placed modules, keeping authored definitions distinct from placed instances.
+- Added an explicit identity lifecycle: Active, Deprecated, Retired and Unresolved/Incompatible. Deprecated identities remain resolvable for existing saves; retired identities require a recorded disposition and are never recycled. A `replaced_by` field is planning metadata, not an alias or automatic migration.
+- Defined exact compatibility mapping requirements: complete source/target identity and version tuples, owner scope, local-key/child-kind context, deterministic transformation, provenance, loss analysis, recovery behavior and test evidence. Ambiguous or lossy split/merge/many-to-one mappings fail closed.
+- Tightened building floor/room/portal/fixture references to the shared owner tuple and clarified that local keys may persist across versions only when semantic identity is unchanged. Retired local keys cannot be reassigned; missing mappings preserve dependent records unresolved.
+- Removed the regional simulation document's illustrative ID-family list as a potential parallel namespace. It now delegates persistent IDs to the shared identity contract and domain record owners. Updated Matrix §8.2 to remove its stale description of the former regional list.
+- Clarified item deprecation/replacement behavior: old exact IDs remain resolvable for saved instances; replacement metadata does not authorize automatic conversion of quantity, condition, provenance or quest-linked identity.
+- Strengthened Matrix §8.4 and Persistence §9.4 so required missing/ambiguous references block dependent restore before live mutation, unresolved source saves remain preserved, and optional references can suppress only their explicitly declared behavior.
+- Preserved MVP scope, approved save envelope/payload, synchronous behavior and approved MVP restore order. No ID namespace, serialized schema, migration or compatibility mapping was approved; all new rules remain Proposed.
+
+**Evidence:** CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md §§3–7; BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md §5.3; WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §3.5; ITEM_RESOURCE_CONTENT_CATALOG.md §3.3; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§8.2–8.4; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§9.3–10.
+
+**Validation:** targeted static cross-document identity/version/lifecycle review only. No automated ID/reference validator, save/load, migration, runtime, failure-injection, simulation, playtest, usability or performance test was run. Exhaustive repository-wide reference closure, typed schemas and executable compatibility evidence remain open.
+
+**Finding:** the previous ambiguity between deprecation, retirement, replacement metadata and actual compatibility mapping is now explicitly separated at the Proposed documentation-contract level. Regional identity no longer implies a competing namespace. Documented design coverage remains 79/100; no points added because the validator, exhaustive closure and executable compatibility/recovery evidence remain outstanding. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%.
+
+**Exact next step:** continue the broad owner-by-owner persistent reference sweep, including character/community, vehicle/logistics, agriculture/production and district/world-generated identities; reconcile any domain-specific ID patterns with the shared contract without inventing approved namespaces. Preserve MVP behavior and the current score absent criterion-level evidence.
