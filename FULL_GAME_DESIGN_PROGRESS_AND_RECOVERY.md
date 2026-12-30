@@ -5,95 +5,33 @@
 
 ## Current checkpoint
 
-### Checkpoint R — Local barter valuation and trade negotiation contract (2026-12-30)
+### Checkpoint R — Recipe-to-item profile compatibility closure (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
 
-**Starting verified HEAD:** da602e68fd1e00d96a7357667eb36e30d7502ffd (Checkpoint Q).
+**Starting verified checkpoint:** P — Route, recipe and production-water cross-system reconciliation (Recovery commit 9bbceb865c0cc9527635d7ae688eb00cc6aba804), with subsequent Q scenario-resource-path review retained in history.
+
+**Final verified content HEAD before this Recovery update:** 7579af07fc04f23a1bad26899ce865c03a1179b7.
 
 **Work completed:**
-- Added a bounded qualitative barter-evaluation rule in Economy §11.2.1 without introducing a universal currency or numeric market price.
-- Essential-consumable availability now uses existing reserve thresholds: Critical below 2-day reserve; Scarce from 2 to less than 3 days; Limited from 3 to less than 5 days; Common at 5+ days. Non-consumable capability items use active service dependency and accessible usable alternatives.
-- Defined evaluation order: hard authority/stock/condition/compatibility/route/reserve constraints first, then local need/surplus and Fair/Favorable/Unfavorable classification. Unfavorable exchanges require an explicit recorded emergency, political or relationship rationale.
-- Separated trust (credit/delivery confidence) and route risk (delivery terms) from item quantity/value; neither creates stock. Negotiation is limited to one initial offer and at most one counteroffer.
-- Updated W7 and Audit. W5.4 now earns 3/3 documented-design points because the qualitative valuation rule is explicit; systemic balance remains a separate validation gate.
-- Refreshed the current audit rubric and W7 evidence references; documented coverage is now 80/100, not 79/100.
+- Reconciled the nine representative recipe definitions against the 50 active Item Catalog definitions. All nine RCP IDs use Proposed definition_version 1; all 18 distinct item references in the recipe table resolve to active item IDs.
+- Added explicit Item Catalog crosswalk rows for meal preparation, water treatment, preservation, tool repair, workshop device repair, gear repair, weapon maintenance, barrier construction and compost application.
+- Clarified utility-device repair: portable light and local communication devices have battery/functional state only, no routine durability; RCP_WORKSHOP_REPAIR_01 clears only a diagnosed compatible fault and does not recharge batteries or create network coverage.
+- Clarified recipe ownership: RCP_SHELTER_BUILD_01 creates one barrier-segment module instance, not an inventory item or additional building archetype; tool/gear/weapon recipes repair only supported profiles.
+- Updated W7 and the Full-Game Design Completion Audit with the recipe/item profile crosswalk.
 
 **Files changed and commits:**
-- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md — bccbd53887a727159fd9d9b869f91d7267ce4093.
-- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — a60a68f671dc60c7aa86b4854cf3be98b18aec8c (W5.4 score update); e14d17c278d739700106480bc180b8ad3dedbae3 (rubric reference sync); ae8c5912531c0f4d20f191ffa4174ef175a5045f (trade audit section).
-- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 413eb3c98e7f7e0d94db6d40e3c115bd2506c1ed.
-- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint pointer update.
-
-**Validation:** document-level rule review only. No economy simulation, trade exploit test, balance test, scenario playtest or runtime validation was run. Barter/local accounting remains Proposed pending Product Owner review.
-
-**Score/status:** 80/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%. No MVP or approved Canon change.
-
-**Unresolved / exact next action:** continue the remaining W4/W5/W7 gaps: complete field-level content schema checks, authored scenario/source placements and seed validation, community transition coverage, exact serialized persistence schemas, and the exhaustive cross-document reference sweep.
-
----
-
-### Checkpoint Q — Scenario essential-resource path sufficiency gate (2026-12-30)
-
-**Branch:** docs/documentation-organization-2026-12-29
-
-**Starting verified HEAD:** 02b9f228e6956e6fb22928de723077a85623b0f4 (Checkpoint P).
-
-**Work completed:**
-- Strengthened Economy §7.1.4 so a source counts only when it provides at least 1 FDSU of usable food or 1 WDSU of human-safe water after reservations, with valid access and required actors/services.
-- Required at least one non-home food path and one non-home safe-water path reachable from the common starting home within two in-game days in every scenario; S03 also requires a second distinct path for each over intended progression.
-- Clarified that a production path counts only if its first usable output commits before the protected reserve is exhausted; long crop cycles do not count as immediate opening supply. Untreated water requires a reachable valid treatment path and inputs.
-- Required failed seeds to be rejected/regenerated rather than patched with spawned/teleported stock.
-- Updated W7 and Audit. The threshold is a Proposed design gate; the authored route/placement roster is not complete, so no real seed has been validated against it.
-
-**Files changed and commits:**
-- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md — 202fe8177f52ff52ec29434a3173031dca0d5698.
-- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — d7165a48c6be4749e05db3ea4ee6352a88d2928f.
-- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — cf8d66a3e58510bcdf9187055ebe0a20b71236fb.
-- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint pointer update.
-
-**Validation:** static design-contract review only. No authored seed, route graph, source placement, runtime, or playtest validation was run.
-
-**Score/status:** 79/100 documented design coverage unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. The new threshold remains Proposed; MVP unchanged.
-
-**Unresolved / exact next action:** reconcile opening-source path gates with the actual authored building/POI/route placement roster once those placements are authored; then continue the remaining economy valuation, scarcity and trade-transition baselines.
-
----
-
-### Checkpoint P — Route, recipe and production-water cross-system reconciliation (2026-12-30)
-
-**Branch:** docs/documentation-organization-2026-12-29
-
-**Starting verified checkpoint:** O — Community reserve and usable food/water accounting (commit be3023cff728c032f5f5cde5026896c0d8b62ace).
-
-**Final verified content HEAD before this Recovery update:** 02b9f228e6956e6fb22928de723077a85623b0f4.
-
-**Work completed:**
-- Aligned route identity ownership: World/District owns route topology; Vehicle, Regional Simulation, Quest and POI reference the exact owner-scoped route tuple; the cross-system matrix records the owner and version fields.
-- Added explicit Economy bulk site-water source classes, quality/suitability states, finite source/replenishment rules and the two-day protected human-water reserve gate for irrigation and animal-care reservations.
-- Agriculture now rejects production-water reservations that breach the protected human reserve; lack of suitable production water constrains/pauses output rather than creating water.
-- Reconciled the representative recipe roster: nine RCP recipes, each Proposed definition_version 1; 18 distinct item references in the recipe table all resolve to the 50 active Item Catalog IDs.
-- Tightened recipe semantics: water treatment output commits only after authoritative safety validation; food preparation accepts treated water only after validation; workshop repair repairs existing compatible devices rather than creating an under-specified new device; the shelter build recipe outputs only the explicit barrier-segment module.
-- Fixed duplicate W7/Audit section numbering after concurrent additions.
-- Recorded the identical physical starting-home opening stock across S01/S02/S03: two ration packages (2 FDSU) and eight 0.5 L safe-water bottles (2 WDSU); optional extras resolve deterministically once.
-
-**Files changed and commits:**
-- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md — ccdb4e2a5c336cae1029e4d1f05d49f206e7d607 (bulk-water source/reserve rules); 19e3867748f0a55d131549d191e1e480e57ebb7f (physical starting-home stock).
-- AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md — 0d9da76f1fc2676e7107abf76c2f2949ee746059; 1198dff6e102182a9ebf0aef80d5f89bf9928ffe.
-- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md — ead4eceb7369bfacd11cdfbf8b2e32a3f1f20433.
-- VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md — f94460e210077628ca12fee4938b4bcb6c8a30ef.
-- WORLD_DISTRICT_BIBLE.md — dec4d61e98809f205fb1382b1ecd961525cf58a3.
-- WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md — 6e9d72c6a522167421692947d913e2d1833d9d87.
-- CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md — 896a20fa54c742813b113b34732ca8298ce092e5.
-- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 2e0b31c0433737d73f4c05f295119380871cf71d.
-- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 82d7c1f9dc54934c368eefe776b65d2c1b2e40ed.
+- ITEM_RESOURCE_CONTENT_CATALOG.md — bb904bed63fba99d0b0b267f52271a9501515030 (utility-device functional repair profile); 4a80d541d0e8933ffc5b3c3c42ef833746b41436 (recipe-to-item crosswalk).
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md — ead4eceb7369bfacd11cdfbf8b2e32a3f1f20433 (recipe definition_version 1 and output alignment).
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — ac909530d68e2aac0eac10dc1c4f6c309fe76a7c.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 2df0e1534b994f494aa38cae7586d6aaabd525ce.
 - FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
 
-**Validation:** static route-owner reference review; recipe roster count/version check (9/9 at version 1); item-reference check (18 distinct recipe item IDs, zero unresolved); arithmetic cross-check of opening FDSU/WDSU composition and reserve policy. No recipe execution, water-source availability simulation, reserve stress test, seed generation, runtime, save/load, migration, playtest or performance test was run.
+**Validation:** static recipe table count/version check returned 9 unique RCP IDs, all at version 1; 18 distinct recipe item references resolved to the 50 active catalog IDs with zero unresolved references. No recipe execution, runtime, transaction replay, save/load, migration, balance test or playtest was run.
 
-**Score/status:** 79/100 documented design coverage unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All route, recipe, water-source and opening-stock additions remain Proposed; MVP and approved Canon are unchanged.
+**Score/status:** 79/100 documented design coverage unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All recipes and compatibility profiles remain Proposed. Approved Canon and MVP scope remain unchanged.
 
-**Unresolved / next action:** continue numeric and content reconciliation across trade, storage, crafting, vehicle logistics, construction capacity and scenario resource-path validation. Then audit remaining system-specific baselines and close intentional abstraction boundaries.
+**Unresolved / next action:** continue numerical and content reconciliation across construction capacity, vehicle cargo, logistics transfers and scenario resource-path validation; then audit remaining system-specific baselines and intentional abstractions.
 
 ---
 
