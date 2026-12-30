@@ -79,6 +79,15 @@ The initial gap register above is retained for traceability, but the following d
 
 This progress update does not change the completion gate: overall design remains **NOT 100%**, and implementation remains unauthorized until the full dossier is reviewed and approved by the Product Owner.
 
+### 3.2 Progress update — 2026-12-30 (scenario and content integration)
+
+Additional integration completed after the prior progress update:
+- A finite 18-archetype roster is now cross-referenced against the older building/interior catalog. Excess candidates (hospital wing, standalone lab, security compound, mid-rise apartment, standalone depot and similar) are retired or merged as variants.
+- All 16 main quests now have a building/actor/community availability crosswalk.
+- All five retained side-quest templates and 13 active dynamic-event archetypes have explicit evidence/asset eligibility and fallback rules; merged aliases are not scheduled independently.
+- A three-scenario building occupancy/access matrix covers all 18 archetypes. Optional buildings cannot be hard prerequisites; no actor, building, shipment, patrol, device, caravan or resource may be spawned/relocated to satisfy content.
+- W2 is substantially integrated at the content-availability level, but the named-character integrity audit and final narrative/world checks remain open. W2 must not yet be marked complete.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
