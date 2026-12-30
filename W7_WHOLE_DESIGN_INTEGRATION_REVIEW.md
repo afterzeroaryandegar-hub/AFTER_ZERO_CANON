@@ -1776,3 +1776,10 @@ Source clauses now clarify Environment/Session-Time/Survival/Agriculture ownersh
 Updated sources: WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md §16.4; FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md §14.4; ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md §17.6; ITEM_RESOURCE_CONTENT_CATALOG.md §14.5; CHARACTER_BIBLE.md §21.1; WORLD_DISTRICT_BIBLE.md §14.2.
 
 This remains a focused conceptual alignment, not full field-level closure. W7.1 remains **2/3**; W7 IN PROGRESS; Full Game Design OPEN and NOT 100%; overall coverage remains **97/100**.
+
+
+## 115. W7.1 production, construction, agriculture, vehicle and regional handoffs — partial, no score change
+
+Added owner handoff clauses in Crafting/Construction §19.1, Agriculture/Husbandry §17.1, Vehicle §15.1 and Regional Simulation §17.5. They separate immutable recipe/module/crop/vehicle definitions and mutable process/instance records from physical inventory/economy quantities, Logistics shipment progress, structural deltas, and regional aggregate projections.
+
+Logistics source audit and complete field-by-field matrix/save registry reconciliation remain open. W7.1 remains **2/3**; W7 IN PROGRESS; Full Game Design OPEN and NOT 100%; overall coverage remains **97/100**.
