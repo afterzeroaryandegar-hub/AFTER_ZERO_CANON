@@ -575,3 +575,15 @@ The design may be reported as 100% complete only after W1–W7 are authored and 
 - This is a static repository/document scan; it does not validate runtime catalog loading, save migration or balance.
 
 **W4 status:** IN PROGRESS. Item identity is repository-wide reconciled; numeric balance, loot/stock tuning, condition/loadout validation and final full-game catalog review remain.
+
+
+### 3.40 Progress update — 2026-12-30 (W4 weapon/equipment and vehicle baseline reconciliation)
+
+- Made firearm ammunition compatibility explicit and one-to-one: compact firearm accepts only compact ammunition; long firearm accepts only long ammunition. Cross-loading is not supported. The shared item crosswalk now repeats this rule after the complete table.
+- Reconciled the five weapon-role damage bands with GDD §19.3.1: improvised melee 15–20, utility melee 20–25, purpose-built melee 30–40, compact firearm 25–35 and long firearm 35–45. The combat document now correctly identifies five weapon roles, not three.
+- Existing proposed melee action timing, hit-region multipliers, wear thresholds and localized head/body protection remain the bounded baseline; final tuning remains a playtest task, not a missing content family.
+- Clarified vehicle design status: three archetypes already have proposed seats, cargo capacities, tank sizes, consumption rates, range estimates, speed bands and operating modifiers. Remaining work is instance distribution and prototype validation, not inventing a fourth class or a second condition system.
+- Updated stale open-task wording in Combat, Crafting, Item Catalog and Vehicle documents so completed role/ownership definitions are not listed as missing design work. Remaining tasks are validation, balancing and milestone sequencing.
+- All figures remain Proposed where marked; no playtest or target-hardware validation is claimed.
+
+**W4 status:** IN PROGRESS. The bounded weapon, ammunition, equipment-condition and vehicle archetype baselines are specified and cross-referenced. Representative loadout validation, deterministic stock tuning, runtime integration and final Product Owner review remain.
