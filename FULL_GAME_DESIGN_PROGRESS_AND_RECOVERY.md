@@ -5,31 +5,29 @@
 
 ## Current checkpoint
 
-### Checkpoint F — Domain identifier and building roster reconciliation (2026-12-30)
+### Checkpoint G — Building definition candidate disposition (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
 
-**Starting verified HEAD:** cc8db969754326f124c0da2d1f70448148292750.
+**Starting verified HEAD:** 2b8bda662fdffaeb4cbd8b81ae4b4eaece8c4367 (Checkpoint F).
 
-**Final verified content HEAD before Recovery pointer amendment:** 2ab118ff6a37011e026cfa1f25c676f79a300189. The prior Recovery commit was 9f9b33d1ee0acd5ba49bb74c38fcb6511bb1831e; this amendment updates the top-level checkpoint pointer.
+**Final verified content HEAD before Recovery pointer amendment:** 9272e87ad22e15b05e9858bb32b47b9a9a18c892. Prior Recovery content commit: 22f40cb16abf36c4c2282633d858283c170108f8; this amendment refreshes the top-level checkpoint pointer.
 
-**Work completed:** removed ambiguous FAC-prefixed relationship/event/rumor/asset ID families; assigned 18 unique Proposed building definition IDs; linked the district roster to the building crosswalk; clarified compact domain-owned IDs versus global definitions; statically reconciled 50 active item IDs against 11 consumer documents; checked FAC/CHR/VEH/CROP/ANM IDs across 14 relevant documents; updated the roster register, W7 and Audit.
+**Work completed:** dispositioned 27 historical building.def candidates against 18 Proposed roster definitions; marked one-to-one merges, ambiguous and semantically downgraded candidates; aligned starter-home brief and identity-contract example; linked district roster; updated W7 and Audit.
 
 **Files changed and commits:**
-- FACTION_DOSSIERS.md — 61084541041e24a9279d5abec5f1c8bd581a3de4
-- BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md — 64b6ed247cc3572e210b8cc4ce9e1a841c4e9167
+- BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md — d36b17e4829aec860798ef8a94bdb7b2107456ba and b6ae45e221062c192767f5df9a6ea014420c15ea
 - WORLD_DISTRICT_BIBLE.md — f4101d235de22706f09f7ef9d7a746fbb9d669d2
-- CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md — 8c62f5a1fa9340d55d100c8049bf113cd4c0b370
-- FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md — 162d868237d0f3ae941d4cf4497e902f565f9359
-- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 021b368363ce1e7d743fc15f13787af6609710c8
-- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 2ab118ff6a37011e026cfa1f25c676f79a300189
+- CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md — d2ce258f5fbebddea6d4fca47dc76925a450ae34
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 9a3036c448b18000651be559d0b4e06f8840ef67
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 9272e87ad22e15b05e9858bb32b47b9a9a18c892
 - FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this pointer amendment.
 
-**Validation:** targeted static identifier grammar/uniqueness checks and item-reference comparison described in W7 §17 and Audit §15. No exhaustive repository-wide reference scan, automated validator, runtime/save-load, migration, simulation, playtest, localization or performance test was run.
+**Validation:** targeted static count/disposition review of 27 legacy candidates and 18 current definitions; grammar/uniqueness check; 12-document scan for old building.def references. No exhaustive repository-wide reference scan, executable resolver, migration, save/load, runtime or playtest was run.
 
-**Score/status:** 79/100 documented design coverage, unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All new IDs and crosswalks remain Proposed. Approved Canon and MVP scope remain unchanged.
+**Score/status:** 79/100 documented design coverage, unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. No building identity or mapping is approved Canon; MVP remains unchanged.
 
-**Unresolved / next action:** continue the orphan/duplicate/retired-reference sweep for landmarks, POIs, rooms, construction, route, world-placement, quest-definition and save-reference families; then reconcile numerical baselines and remaining system behavior gaps.
+**Unresolved / next action:** audit landmark, POI, room, construction, route, world-placement and quest/event definition references; then continue remaining cross-system numerical baselines and explicit abstraction boundaries.
 
 ---
 
