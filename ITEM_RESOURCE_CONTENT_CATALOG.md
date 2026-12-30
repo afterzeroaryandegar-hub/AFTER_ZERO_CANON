@@ -1025,7 +1025,7 @@ Each sheet must state revision, owner, approval status, source authority and val
 
 - Review the 50-definition proposed full-game roster and approve/revise it at the final Product Owner review.
 - Validate the Section 6.12 weight/stack and Section 8.2 wear thresholds against representative loadouts/combat/repair loops; retain condition only on the selected item families.
-- Author a small MVP-only item roster against actual acceptance scenarios.
+- Validate the proposed MVP subset against acceptance scenarios and confirm at Product Owner review whether a physical melee weapon is included; the current minimal subset requires only food and safe-water items plus a searchable world-container object.
 - Validate the Proposed non-ration food restoration values and batch-freshness durations through representative survival scenarios; the Survival binding and safe-water effects are now explicitly cross-referenced.
 - Validate the explicit one-to-one weapon/ammunition compatibility mapping against Combat; no additional ammunition family or cross-loading is part of the baseline.
 - Define material substitutes and recipe chains against Crafting/Economy.
