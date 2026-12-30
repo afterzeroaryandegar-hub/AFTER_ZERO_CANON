@@ -298,6 +298,31 @@ Future management UI should emphasize decisions and consequences rather than raw
 - Respect the approved principle that survivors generally cooperate and disobedience is exceptional.
 - Never expose internal AI scores as if they were meaningful player-facing facts.
 
+**Proposed full-product information hierarchy (not MVP scope):**
+
+1. **Needs requiring attention:** show the affected community, the resource/service at risk, estimated days of coverage, and the next feasible response. Critical shortages and imminent failures appear first; stable resources remain summarized.
+2. **Commitments and blocked work:** show only agreements, deliveries, recruitment/hosting requests or delegated tasks whose cost, delay, missing input, unavailable person, route risk or authority requirement needs a decision. Each entry states owner, current status, known consequence, expected time and the next available player action.
+3. **People and capacity:** provide grouped counts for available, assigned, travelling, hosted and temporarily absent survivors. Show named individuals only when their identity, capability, request or condition changes a player decision. Display vacant/occupied sleeping capacity and guest capacity as a concise count; do not expose a per-person bed spreadsheet by default.
+4. **Travel and support responsibility:** show origin/destination and travel status when relevant. A supplier handoff appears as pending until accepted; the current supplier remains visible until the handoff commits. Never present an uncommitted transfer as complete.
+5. **Player authority:** distinguish routine autonomous actions from decisions reserved to the player or community governance. Confirmation names the concrete resource, obligation, risk and reversibility; do not ask the player to approve routine meals, ordinary assignments or every NPC action.
+
+**Presentation constraints:**
+- Default view is a short prioritized summary; detail is opened on demand and grouped by community or active issue.
+- Use actionable language (for example, “water coverage is below the protected reserve; one delivery is delayed”) rather than unexplained simulation numbers.
+- Days of coverage may be shown as a planning estimate with freshness/uncertainty where inputs are incomplete; do not imply exact future certainty.
+- Do not reveal private beliefs, hidden relationship scores, undiscovered stock or information without a valid knowledge source.
+- Coalesce repeated shortage/commitment alerts. A stable issue updates its existing entry rather than generating a notification every simulation tick.
+- No full-product panel becomes a permanent exploration HUD element.
+
+**Representative management acceptance scenarios:**
+- A stable community has no urgent exception: the summary stays compact and routine work proceeds without player approval.
+- Food or water falls toward the protected reserve: the panel identifies the affected community, coverage, known cause and feasible responses without listing every stock item.
+- A recruitment or guest request lacks a vacant slot or reserve: the request is shown as blocked with the specific unmet condition; no capacity is silently created.
+- A traveller's supplier handoff is pending: the UI continues to show the previous supplier as responsible until acceptance is confirmed.
+- A delegated task is delayed or blocked: the player sees the responsible owner, known blocker, expected delay and only the decisions they can actually make.
+
+These are proposed interaction contracts for the full game. They do not authorize a new simulation mechanic, change the approved three-community structure or expand MVP 0.1.
+
 ### 8.4 Trade and economy
 
 Future trade UI should:
