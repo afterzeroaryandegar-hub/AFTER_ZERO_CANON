@@ -1168,6 +1168,14 @@ No migration strategy is implemented by this document. Any ID rename, definition
 - failure behavior;
 - test fixtures and rollback strategy.
 
+### 14.5 Item definition versus instance-state ownership — PROPOSED
+
+Item Catalog owns immutable item identity, definition version/catalog revision, category and functional tags, stack policy, compatibility, authored behavior/effect profiles and presentation references. These fields are resolved by exact item ID/version and are not copied as mutable per-stack truth.
+
+Inventory owns player-carried stack/item instance identity, quantity, custody and non-food condition/durability. Economy/Storage owns site stock, reservations and the authoritative freshness batch/exposure/spoilage state for food regardless of custody; Inventory carries the food quantity/custody reference but never a second freshness timer. Crafting/Production owns recipe and work-order state, not source stock quantity. Combat resolves weapon behavior through the Item Catalog profile but does not own weapon condition or ammunition quantity.
+
+An item definition change requires a versioned compatibility disposition; renaming or replacing a mesh/icon/localized label does not by itself change item identity. Instance restore resolves exact definition/version/catalog revision before quantity, condition, custody and reservation references are activated. Missing required definitions fail safely and never silently substitute another physical item. These boundaries do not authorize a migration or save-schema change.
+
 ## 15. Localization and presentation
 
 Each item definition uses localization keys, not embedded player-facing strings. Presentation references may include:
