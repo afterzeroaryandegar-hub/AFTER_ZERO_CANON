@@ -110,20 +110,19 @@ A specialist document can contain approved constraints as references while the d
 
 ## 5. Initial repository inventory and static checks
 
-At the time of this review branch:
+At the latest review:
 
 - 33 specialist documents are present: 31 full-game specialist documents and 2 MVP support documents.
-- 12 core/operational documents are present, including the Persian GDD reading summary.
-- 45 Markdown files were present before this guide was added.
-- The 33 specialist files were checked for file presence, title/section structure, and common unresolved-marker terms.
-- Markdown links in all 32 fetched specialist documents were checked against the repository root inventory; no broken root-level Markdown file targets were found in that pass.
-- The register's previous root count of 44 is stale because `GDD_READING_SUMMARY_FA.md` was added afterward. It should be updated to 45 before this guide, and 46 including this guide.
+- 15 core/operational documents are present, including the Persian GDD reading summary, this guide, the content identity contract and the production readiness report.
+- The root inventory contains 48 Markdown files.
+- The 33 specialist files have been checked for presence, title/section structure and common unresolved-marker terms; six focused semantic-audit phases have also reconciled identified cross-document conflicts.
+- Static catalog checks found 43 unique item IDs and 27 unique building definition IDs, with current definition references resolving inside the respective catalogs.
 
-These are structural/static checks only. They are not a paragraph-by-paragraph content audit, semantic proof of every system rule, ID validator, code audit, runtime test, balance test, or approval of Proposed content.
+These checks are not a paragraph-by-paragraph proof of every system rule, an executable ID validator, a source-code audit, a runtime test, a balance test, or approval of Proposed content.
 
 ## 6. Work order after organization
 
-1. Complete the deeper cross-document audit: numeric rules, boundary conditions, IDs, references, event ownership, state ownership, transaction contracts, and persistence fields.
+1. Complete the remaining numeric and event review. The documentation-level identity/reference model is now in CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md; implement and run the catalog validator before production data is locked.
 2. Resolve only actual conflicts. Prefer the smallest correction in the lowest-authority document; escalate product identity/scope changes to the Product Owner.
 3. Convert Proposed content into bounded milestone deliverables. Keep the fictional city compact and avoid unnecessary worldbuilding.
 4. Review and approve only the content needed for the next authorized milestone; do not attempt to finalize every full-game catalog before MVP.
@@ -135,7 +134,7 @@ These are structural/static checks only. They are not a paragraph-by-paragraph c
 This guide and its reading order do not:
 - approve any Proposed content;
 - change the GDD, Canon decisions, MVP scope, technical architecture, or production phase;
-- authorize code changes, merges, runtime tests, or release actions;
+- authorize merges, runtime tests, or release actions;
 - require all 33 specialist documents to be completed before MVP work.
 
 The original GDD and specialist documents remain intact. Use this guide to navigate and prioritize review, not as a replacement specification.
