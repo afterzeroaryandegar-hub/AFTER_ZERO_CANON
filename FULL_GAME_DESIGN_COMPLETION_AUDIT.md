@@ -1586,3 +1586,13 @@ The nine representative recipe definitions carry proposed version 1. Treated-wat
 Route topology ownership is now consistently World/District across route references in World District, Vehicle, Regional Simulation and the cross-system matrix; the exact owner-scoped route tuple is used without a parallel route namespace.
 
 **Evidence boundary:** targeted static document and arithmetic review only. No source-availability simulation, reserve stress test, recipe execution, runtime, save/load, migration or playtest was run. All new water-source, recipe and construction definitions remain Proposed.
+
+---
+
+## 24. Deterministic physical starting-home stock — targeted, PROPOSED
+
+Economy §7.1.3's exact 2 FDSU + 2 WDSU opening balance was previously ambiguous because it did not identify physical item composition. It now resolves to 2 item.food.basic.ration packages (2 FDSU) and 8 item.water.safe.drink bottles of 0.5 L each (2 WDSU). The same composition is used in S01/S02/S03, matching WORLD_DISTRICT_BIBLE §13.1–13.2's shared starting home. Optional 0–1 general tool set and 0–1 dressing packet are resolved deterministically once.
+
+This removes ambiguity between abstract community ledger values and physical items at the player's starting location. The authored stock remains Proposed, is not rerolled on reload and does not change MVP 0.1.
+
+**Evidence boundary:** source-document and item-ID crosswalk only. No seed generation, inventory runtime, playtest or balance validation was run.
