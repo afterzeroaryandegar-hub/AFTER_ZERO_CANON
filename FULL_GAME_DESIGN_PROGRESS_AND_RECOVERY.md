@@ -4942,3 +4942,23 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Unresolved / next action:** continue W4.2 with exact host/local anchor and blockout geometry for the 12 modules and per-entry validation of buildings, vehicles and animal groups; then W6.6 event-to-asset production mapping and W3.1 survival/exposure numeric ownership reconciliation.
 
+### Checkpoint AT-2 — W6.6 visual/audio asset mapping closed; module host keys reconciled (2026-12-31)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Verified content HEAD before this recovery-log update:** 42c44186b2770c7db0a862aa864cc25b4225a23e.
+
+**Work completed:**
+- ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md §16.2 adds a bounded visual/animation asset manifest with stable Proposed asset IDs, source authority, coverage, readability, fallbacks and production gates for player, survivor, zombie, door, vehicle, combat feedback, breakage, weather, interaction and all four existing area kits. File commit: a4e5e56ee4cb633d8e9c8b23abac42484507146f.
+- AUDIO_MUSIC_SOUNDscape_BIBLE.md §15.4 maps core gameplay event families to Proposed audio asset IDs, source owners, stimulus status, playback contracts, variants and fallbacks. It preserves the separation between gameplay stimuli and audio playback/mute/voice culling. File commit: 1ec5c7f89d10ba57403df63e6f58b0523c5ed196.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md regraded W6.6 from 1/2 to 2/2; W6 is now 10/10 and total design coverage is **96/100**, with 4 points withheld. Audit §§91–92 are the current score authority. W7.5's gap row was reconciled to remove W6.6 from the remaining design-point list. Latest audit update: 42c44186b2770c7db0a862aa864cc25b4225a23e.
+- BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md §18.9 defines candidate host archetypes and stable building-local semantic anchor keys for all twelve modules. File commit: 5f63114187e988d63d0cf2961c0f1ae8c51eacf6.
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §11.2.9 defines the pre-reservation host/anchor resolver and failure reasons. File commit: 96201896d3265b640e00415848ae3018f62ebfa5.
+- FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md §7, Audit W4.2 and W7 §92 now reflect the module profile/host-key progress. Related file commits: c2f122d2452f6821991d3901fb817e004b899925; 85a82e0e75f9545b10bf7b7f9bb33ad92ad56721; aea4620ab2384e0a6bc080ab3adfd62551866740.
+
+**Validation:** documentation-level crosswalk only. No visual/audio assets, licenses, recordings, animations, imports, blockout geometry, collision/navigation, module repair recipe, hardware profiling or production tests were delivered or run. All asset IDs and module profiles remain Proposed; visual/audio assets remain UNASSIGNED_NOT_SHIP until rights and production evidence exist.
+
+**Score/status:** W1 10/10; W2 15/15; W3 19/20; W4 14/15; W5 15/15; W6 10/10; W7 13/15; **total 96/100, 4 points withheld**. W7 remains IN PROGRESS; full-game design OPEN and NOT 100%. Approved Canon and MVP 0.1 remain unchanged.
+
+**Unresolved / next action:** remaining withheld design points are W3.1 survival/exposure numeric mapping, W4.2 per-entry definition fields, W7.1 exhaustive authority/reference consistency and W7.5 final independent closure audit. Continue W4.2 with row-by-row building/vehicle/animal definition validation; then reconcile W3.1 modifiers and complete W7.1.
+
