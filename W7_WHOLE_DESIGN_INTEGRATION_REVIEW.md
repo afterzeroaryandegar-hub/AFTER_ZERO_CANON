@@ -1335,3 +1335,13 @@ All four ending families, successor criteria and cast outcomes remain Proposed p
 
 **Boundary:** score correction only. Final epilogue dialogue/production, implementation, playtest, approval and production evidence remain separate.
 
+## 69. W3.5 per-archetype vehicle handling and route-envelope coverage
+
+VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §4.0.2 now defines a Proposed relative handling/route profile for each of the three baseline vehicle archetypes: low-speed maneuverability, acceleration, braking, steering, turning envelope, rough-surface tolerance and supported route envelope. It also specifies shared speed bands, hard route exclusions, route-clearance validation and bounded fault-based handling degradation.
+
+W3.5 is regraded from 1/2 to **2/2** because the previously missing per-archetype design contract is now explicit. Numeric controller curves remain prototype tuning/validation, not design-coverage blockers. W3 subtotal becomes 17/20 and total documented design coverage becomes **83/100**, with 17 points withheld. All values remain Proposed; no vehicle archetype, route class or MVP feature is approved by this change.
+
+**Evidence:** VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §§4.0.1–4.0.2, 5–8, 13, 19 and 21; Audit §§4.1, 69 and 70.
+
+**Boundary:** documentation only. No vehicle controller, route traversal, physics, collision, performance or playtest validation was run.
+
