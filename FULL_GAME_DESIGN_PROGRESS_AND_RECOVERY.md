@@ -5064,3 +5064,24 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Status:** active work may continue; this is a checkpoint, not a pause instruction.
 
+### Checkpoint AZ — Nine representative recipe records crosswalked against typed schema (2026-12-31)
+
+**Repository:** afterzeroaryandegar-hub/AFTER_ZERO_CANON  
+**Branch:** docs/documentation-organization-2026-12-29  
+**Verified content HEAD before this recovery-log update:** 6d693fe3c185a2e25cf37eb91512848cc5eb2ed9.
+
+**Work completed since Checkpoint AY:**
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §4.2.1 now crosswalks all **9/9 representative recipes** against the §5 typed recipe schema: stable ID/version, input/reservation, output/target, duration, station/capability, labor, quality, environment, risk and transaction references. It explicitly records fields that remain UNKNOWN or N/A, including labor effort, minimum tool condition, exact profile/tag references, localization/assets and quality/risk details. File commit: 3e32abd7c2c219bb7c933c125460a1e500ebcf3c.
+- The nine matrix rows were checked by count and exact IDs: RCP_FOOD_MEAL_01, RCP_WATER_TREAT_01, RCP_FOOD_PRESERVE_01, RCP_TOOL_REPAIR_01, RCP_WORKSHOP_REPAIR_01, RCP_WEAPON_MAINT_01, RCP_GEAR_REPAIR_01, RCP_SHELTER_BUILD_01 and RCP_COMPOST_PLOT_01.
+- FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md §7 now references the recipe field crosswalk and lists remaining typed-profile fields. File commit: 935b91d79b1489d7ba045200d33dba76d4ef4f5e.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md W4.2 evidence now references Crafting §4.2.1 and names remaining recipe fields. W4.2 remains 2/3. File commit: 90bbc580fd9ba9ee1e2daf19703517a1cdf09396.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md §89 W4.2 closure row and §97 next action now record the nine-recipe crosswalk and remaining labor/tool/profile/localization/asset/risk/quality fields. File commit: 6d693fe3c185a2e25cf37eb91512848cc5eb2ed9.
+
+**Validation:** documentation-level crosswalk and exact nine-row ID count only. No static schema/reference validator, crafting runtime transaction test, balance simulation or playtest was run. The crosswalk does not claim the nine recipes are complete typed data records.
+
+**Score/status:** unchanged at **97/100 documented design coverage, 3 points withheld**. W1 10/10; W2 15/15; W3 20/20; W4 14/15; W5 15/15; W6 10/10; W7 13/15. Remaining gaps: W4.2 typed field/profile completion, W7.1 exhaustive authority/reference consistency, W7.5 independent final closure audit. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%. Approved Canon and MVP 0.1 unchanged.
+
+**Exact next action:** resolve the 50 item definitions' stable domain profile IDs, canonical tag arrays, localization keys, asset references and per-entry persistence/provenance. Complete recipe labor/tool-condition/profile/tag/localization/asset/risk/quality fields. Then close exact building host/room/portal anchors, module repair profiles and automated schema/reference validation. Do not award W4.2 credit until typed records and static validation evidence exist.
+
+**Status:** active work may continue; this is a checkpoint, not a pause instruction.
+
