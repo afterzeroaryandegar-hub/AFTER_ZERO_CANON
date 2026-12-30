@@ -701,7 +701,7 @@ Only the narrowest implementation necessary to support already-approved MVP inte
 - Validate the proposed 50-item equipment/resource catalog and nine representative recipe families against loadouts and resource fairness.
 - Validate the hand-work/general-work-surface/workshop-bench/food-processing boundaries; the proposed station roster is three actual workstation classes plus valid hand work.
 - Tune recipe input/output quantities and durations through representative scenario balance; do not expand the recipe families without a clear gameplay need.
-- Which equipment categories need condition tracking?
+- Validate the selected condition-tracking categories, wear thresholds and repair profiles against representative loadouts; the current category ownership is defined in ITEM_RESOURCE_CONTENT_CATALOG.md §8.2.
 - How many upgrade choices create meaningful decisions without excessive complexity?
 - What is the final bounded construction placement model?
 - Which safehouse capabilities are core, optional, or mutually exclusive?
