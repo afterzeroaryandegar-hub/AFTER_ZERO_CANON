@@ -2674,3 +2674,12 @@ ITEM_RESOURCE_CONTENT_CATALOG.md §6.15 now resolves the current tag arrays for 
 The legacy §6.6 compatibility wording and §6.12 material rows were reconciled to state exact item/profile/owner resolution rather than implying undeclared item-tag matchers. FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md §7 now indexes §§6.14–6.15.
 
 W4.2 remains **2/3** and total documented design coverage remains **97/100**. Actual typed item exports, automated validation, localization text, asset files/rights and remaining recipe/module/building/vehicle/crop/animal data remain open. All tag values remain Proposed pending owner/PO review; no gameplay behavior, MVP scope or approved Canon was changed.
+
+## 96. W4.2 item functional-tag assignment progress — no score change
+ITEM_RESOURCE_CONTENT_CATALOG.md §6.15 now assigns a Proposed functional_tags array to each of the 50 active item definitions and declares the complete 72-string vocabulary with consumer ownership in §6.15.1. Tags are explicitly metadata-only: exact item_id, domain behavior, batch state, safety, compatibility and eligibility remain authoritative in their owner systems. No item, recipe, weapon, medical or MVP behavior is created by a tag.
+
+**Focused crosswalk validation:** a read-only content comparison confirmed 50 item rows; 72 unique tags in the per-item assignments; 72 unique tags in the vocabulary registry; no missing or extra registry tags; and no duplicate tag strings within an item row. The repository validator was expanded to check these conditions, but it has not been executed against a local checkout.
+
+**Remaining:** consumer-owner confirmation of accepted tag subsets and semantics; machine-exported typed arrays; actual localized text, production assets and rights evidence; remaining item/recipe/building/vehicle/crop/animal per-entry fields; and automated schema/reference validation. These tags remain Proposed.
+
+**Score:** W4.2 remains 2/3; total documented design coverage remains **97/100**. No score is added for metadata assignments without typed exports and owner validation. No runtime, balance or compatibility test is claimed.
