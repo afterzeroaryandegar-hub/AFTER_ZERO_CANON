@@ -860,3 +860,19 @@ The following ledger binds every active building definition to its graph templat
 **Current disposition:** this section closes the missing *authoring and evidence contract* for placed anchors; it does not close the production geometry/evidence gap. All eighteen rows remain `EVIDENCE_NOT_LINKED` until actual artifact references and acceptance results are added. No coordinates, module placements, capacity quantities, new building types, new modules or MVP features are introduced. All proposed fields remain subject to domain-owner and Product Owner review.
 
 **End of document.**
+
+
+### 18.14 Proposed machine-readable graph and module-binding export
+
+The companion `building_graph_and_module_anchor_catalog_full_game_v1.proposed.json` exports the semantic topology and candidate bindings already defined in §§18.9, 18.11 and 18.12. It contains:
+- exactly 18 building graph records, each keyed by the existing building definition ID and versioned graph ID;
+- typed room/site endpoint nodes with stable local keys, existing room-archetype references, optionality and multiplicity scope;
+- typed portal edges with stable local portal keys, endpoint expressions, optional/restricted status and repeated-unit qualification;
+- exactly 20 candidate module-to-host/graph/local-key/fixture-anchor binding records, including conditional and authored-site/perimeter/portal cases;
+- the source table expressions for traceability.
+
+**Repeated-unit identity:** nodes/portals marked PER_UNIT or PER_AUTHORED_UNIT use the explicit placeholder expression `unit.<stable_unit_key>.<local_key>`. This is a namespace rule, not a generated unit ID. A level brief must author the actual stable unit key. Shared nodes such as an apartment-block lobby/corridor remain unqualified; per-unit endpoints resolve only within the corresponding unit namespace.
+
+**Validation:** the focused checker compares the 18 exported graph/building IDs and source node/edge expressions to §18.11, checks all room-archetype references against the 23-room grammar, validates portal endpoints against declared local keys, and compares all 20 exported binding records with §18.12 source rows. It checks module/host/graph references and local-key resolution. Read-only structural validation of the current export found 18 graphs, 20 bindings and no unresolved room, endpoint, host, graph or binding-key reference.
+
+**Evidence boundary:** this is semantic graph/anchor identity only. It does not provide placed building instances, exact transforms, coordinates, room dimensions, portal dimensions, collision/navigation meshes, access/egress test evidence, sightlines, camera reviews, capacity instances or runtime placement permission. All bindings remain Proposed and fail closed until exact placed-anchor evidence under §18.13 exists. No new room archetype, building archetype, module, anchor permission or MVP feature is introduced.
