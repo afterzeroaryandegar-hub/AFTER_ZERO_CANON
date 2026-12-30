@@ -71,9 +71,9 @@ This document does not:
 | Zombie and survivor movement | Navigation / AI | Supply navigation surfaces, blockers and traversal links |
 | Sound propagation | Audio / Perception | Supply material/portal transmission metadata; never infer from mix |
 | Loot and searchable contents | Inventory / Loot / Economy | Expose fixture/container anchors and stable content IDs |
-| Structural damage | Damage / Destruction | Accept bounded damage events and apply permitted component state changes |
+| Structural damage | Damage / Destruction resolves events; Building/World owns persistent building deltas | Resolve bounded damage events and submit supported component changes to Building/World; no parallel persistent building-state ledger |
 | Save and restore | Persistence | Serialize authoritative deltas, not transient visual state |
-| Construction and repair | Crafting / Construction | Consume compatible repair/build interfaces in later phases |
+| Construction and repair | Construction/Building | Own construction-project and placed-module identity, placement and work state; commit any authored building structural change through Building/World |
 | QA and telemetry | QA / Diagnostics | Verify identity, reachability, state consistency and budget |
 
 The building system is a content and state domain, not a replacement for global world, inventory, AI, camera, audio or persistence systems.
