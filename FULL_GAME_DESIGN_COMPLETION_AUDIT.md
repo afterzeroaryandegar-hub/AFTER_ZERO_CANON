@@ -1119,3 +1119,19 @@ Updated Community Simulation §21 to clarify that its bounded W5 recommendations
 **Validation:** governance-language review against DECISIONS.md G-006 and W5 Director Recommendation Packet §13. No product approval or runtime validation is claimed.
 
 **W5 status:** the core community/economy/transition/UI contracts are specified and cross-reconciled; W5 is now a specification-level closeout candidate pending final W7 integration. Crop/animal water and other numeric values remain Proposed/balance-data items, not unowned system rules. Runtime scenario/usability evidence remains a production gate.
+
+
+### 3.73 W7 population-baseline scope reconciliation (2026-12-30)
+
+**Ambiguity found:** the 18–28 organized-member baseline, 28 sleeping slots and 0–4 unaffiliated/transient survivors could be read as a global/lifetime cap, conflicting with GDD's dynamic population, independent survivors, later group formation and player-created community.
+
+**Correction:** scoped these numbers to the opening scenario roster of the three initial primary communities. The 28 slots are initial assigned capacity, not a lifetime cap; later capacity requires valid shelter/bed acquisition or construction and support. The 0–4 unaffiliated/transient range is an opening-content planning range, not a lifetime city-wide cap. Later arrivals and independent/player-created groups require recorded causal population transitions and valid route, shelter, resource and support constraints. The initial city still begins with exactly three primary communities.
+
+**Files changed and commits:**
+- FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md — 42a2995e65274888b9d6c8c34d6ca39f4040a1fa
+- WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md — 0cdcce1d541aa940e0274e25e3959b935e3776c8
+- W5_DIRECTOR_RECOMMENDATION_PACKET.md — fc013b9deefbb3bd1160cd687074429e5ba50a3d
+
+**Validation:** static cross-check against GDD's dynamic population/group formation and player-created-community exception. No population simulation or runtime validation.
+
+**W7 finding:** opening population baseline is now explicitly distinguished from later world population evolution; no additional initial faction or free capacity is created.
