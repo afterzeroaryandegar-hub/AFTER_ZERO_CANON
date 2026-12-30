@@ -1119,3 +1119,22 @@ The initial-state audit defines a common evidence-backed six-domain starting pro
 Character Bible's standard profile template now includes an evidence-backed six-domain starting profile and separate learned knowledge/credential fields. Community capability now derives labor from member profiles and current readiness.
 
 **Validation boundary:** static initial-profile and ownership crosswalk only. No named NPC numerical profile assignment, procedural generation, balance, runtime or performance test was run. All additions remain Proposed; MVP 0.1 unchanged.
+
+## 53. Character knowledge ownership and cross-domain labor-state reconciliation — Proposed
+
+The targeted ownership pass reconciled the remaining legacy descriptions that could be read as assigning the same persistent character facts to multiple systems.
+
+**Corrections verified across the specialist documents:**
+- Character/Progression is the sole owner of individual skill/proficiency and character-held procedural KnowledgeState, including recipient-specific acquisition outcomes and learning-event deduplication.
+- Character/Social owns personal relationships, episodic/private memory, subjective beliefs and evidence-backed roster availability; it does not persist skill/proficiency or procedural KnowledgeState.
+- Community/Faction owns institutional source-record custody/access, faction reports/beliefs, task assignment and delegation status. Inventory owns physical item custody; Narrative/World owns authoritative world/quest truth.
+- Survival/Health owns physical condition and occupant injury outcomes. Community/Faction coordinates task assignment but reads, rather than overwrites, individual competence, condition and availability.
+- Crafting and Agriculture labor summaries now distinguish competence, availability, physical condition and assignment owners. Agriculture's physical food quantity/freshness and transport interfaces follow Inventory, Economy/Storage, Logistics, Vehicle and World/District boundaries.
+- Vehicle occupant injury is resolved by Survival/Health; Vehicle retains vehicle condition/damage and physical vehicle state.
+
+**Documents reconciled:** PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md; CHARACTER_BIBLE.md; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md; CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md; FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md; AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md; VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md.
+
+**Cross-check:** Progression §§7.1–7.4, 11.5, 12.1, 13.1 and 15; Character Bible §§10–11 and 21; Ownership Matrix §§4.1 and 9.1; Persistence §§4 and 12; Crafting §3 and §6.3; Community §§9.3 and 12.4; Agriculture §4; Vehicle §§3.1 and 3.2.
+
+**Validation boundary:** static documentation and GitHub commit comparison only. No automated ownership/reference validator, implementation, runtime, save/load, learning/teaching replay, transaction, failure-injection, balance, scenario, usability or performance validation was run. No design-coverage points are added for consistency corrections alone. All full-game refinements remain Proposed; approved Canon and MVP 0.1 unchanged.
+
