@@ -5446,3 +5446,26 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Exact next action:** continue W4.2 with per-entry placed-instance/anchor evidence and owner-consumer confirmation. The semantic graph and binding records are now exported; the remaining work is actual level blockout, placed transforms/geometry, collision/navigation, access/egress, sightline/camera and capacity instances. Do not invent coordinates or claim geometry validation. Then complete W7.1 exhaustive authority/reference reconciliation and W7.5 independent closeout.
 
 **Status:** active work may continue; this is a checkpoint, not a pause instruction.
+
+
+### Checkpoint CM — W7.1 filename and heading consistency scan (2026-12-31)
+
+**Repository:** afterzeroaryandegar-hub/AFTER_ZERO_CANON  
+**Branch:** docs/documentation-organization-2026-12-29  
+**Verified branch HEAD immediately before this recovery-log update:** a21f50c2358689176ce90cc2dee9c5ec6eb16166.
+
+**Work completed since Checkpoint CL:**
+- Corrected duplicate numbered H2 collisions in the Audit and W7 records; appended sections now use unique decimal section numbers. Latest Audit/W7 numbering commits: Audit b8f7830fba982572d83939f9ccac17ed121ce7df; W7 02b0f266b7987c206f81a5816ef5d81d60566fcc.
+- Corrected duplicate numbered H2 collisions in eight specialist documents: Agriculture, Economy, Faction Dossiers, Main Narrative Outline, Save/Load, World District, Regional Simulation and Timeline Truth Ledger. Appended crosswalk sections now use decimal sub-section numbers. Latest commits respectively: d3cfa996581f43774faf448a46b050838b43e8ae; 7402e8b9b2295db4edc265aaa6d7a90bbe7a53be; 50a77a2be64df0bf28adfd1080f568c19ea62f0f; 78b08ad6e1be704f78e3f9d62c0dbd04ddbb9197; a3915f90b53c4ab7326c5c06f397065d46783b05; 8c9ff8876f7c22a3c6faea780cd6f87f74fc85bd; c70d2b5b1be9fbe67c21168975e819b1e2a3e99b; a1e9986eb75b2ab5f0d1d3512aef52073a1ee087.
+- Rechecked all ten affected documents; no duplicate numbered H2 section values remain.
+- Fetched all 56 Markdown files in the current branch and scanned uppercase Markdown filename references. Across 1,875 occurrences, 1,869 resolved to files in AFTER_ZERO_CANON; six references intentionally point to two documents in the separate AFTER_ZERO_GAME repository (`docs/ARCHITECTURE_CONTRACTS.md` and `docs/P0_CODE_REVIEW.md`). No unresolved in-repository filename reference was found.
+- Updated SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md §8 with the current 56-file inventory (33 specialist, 16 core/operational, 4 full-game audit/roster/recovery/review records, 2 director/PO review packets, 1 legacy audio overview), the four Proposed exports and the limited scan evidence. Commit: c7683248fd672ab6cc9a59b22f1eef8c6020f645.
+- Added Audit §108 and W7 §111 to record the W7.1 partial scan and its limits. Latest commits: Audit 3c4a73df818d0133732099df3a555804946060dd; W7 a21f50c2358689176ce90cc2dee9c5ec6eb16166.
+
+**Validation boundary:** filename references and heading-number uniqueness only. This scan does not verify section anchors, every normative value, single-writer ownership, state transitions, all stable IDs, paragraph-level source authority, runtime behavior or approval. The six cross-repository paths are valid references to AFTER_ZERO_GAME, not missing files in the Canon repository. The Python checker remains unexecuted against a local checkout.
+
+**Score/status:** unchanged at **97/100 documented design coverage, 3 points withheld**. W4.2 remains 2/3; W7.1 remains 2/3; W7.5 remains 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%. Approved Canon and MVP 0.1 unchanged.
+
+**Exact next action:** continue W7.1 at the authority/reference level: compare the populated single-writer register in CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §9.1 against each specialist document's explicit state ownership, transaction participant, persistence owner and version contract. Record source/target sections, mismatches, aliases/retirements, owner and disposition. Do not award W7.1 credit for filename/heading cleanup alone. Then extend the scan to section anchors and stable-ID definitions before W7.5 independent closeout.
+
+**Status:** active work may continue; this is a checkpoint, not a pause instruction.
