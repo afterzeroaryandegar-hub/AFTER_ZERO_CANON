@@ -183,6 +183,16 @@ Proposed baseline actions:
 
 The exact action set should be reduced if testing shows unnecessary complexity.
 
+**Proposed initial melee action timing (single clear timing profile per action):**
+
+| Action | Wind-up | Active hit window | Recovery |
+|---|---:|---:|---:|
+| Quick strike | 0.25–0.35 s | 0.12–0.18 s | 0.45–0.65 s |
+| Committed strike | 0.55–0.75 s | 0.12–0.18 s | 0.85–1.10 s |
+| Push / shove | 0.20–0.30 s | 0.12–0.18 s | 0.60–0.80 s |
+
+One action may resolve at most one hit per target. A committed strike cannot be freely cancelled after its active window begins. These values are Proposed and should be adjusted only as a coherent action profile during later animation/balance review.
+
 ### 6.2 Reach, arc, and facing
 
 Each melee weapon defines effective reach, attack arc, wind-up, active duration, recovery, and handling characteristics. The system should reward correct spacing and facing. Attacks must not automatically rotate the player through implausible angles to hit a target behind them.
@@ -459,6 +469,14 @@ The preferred defensive order is not a mandatory player script, but a design hie
 ### 11.2 Armor and protective clothing
 
 Protection should be localized or category-based only to the extent that it improves clarity. It may reduce selected damage or bite risk, but must not create invulnerability. Protection condition and fit can matter, but maintenance complexity must remain proportionate.
+
+**Proposed baseline protection values:**
+- Protective headgear reduces damage to the head from impact/cut/projectile channels by **15%**.
+- Body protective gear reduces damage to the torso from impact/cut/projectile channels by **15%**.
+- No other clothing item provides a generic armor value. No protection profile guarantees prevention of a bite or cancels the infection event; a validated bite still applies the separate 15 HP total and one infection-count increment.
+- Apply the relevant protection once before Health loss and injury-threshold evaluation. Do not stack multiple pieces over the same hit region; use the strongest single valid protection profile.
+- Worn gear retains full authored protection; Damaged gear provides 50% of its protection value; Unusable gear provides none, following the shared Item Catalog condition model.
+- These percentages are Proposed. Exact resistance tuning remains open for final review.
 
 ### 11.3 Blocking and pushing
 
