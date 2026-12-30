@@ -818,6 +818,18 @@ A resource may move through:
 
 Use provenance for high-value, progression-critical, perishable or batch-tracked resources. Common low-value items may use simple quantities. Provenance should explain origin and prevent duplication, not create excessive bookkeeping.
 
+### 9.1.1 Identity granularity
+
+| Granularity | Applies to | Required state |
+|---|---|---|
+| Per-instance | Condition-tracked weapons, tools and head/body protective gear; unique access keys; unique quest/evidence records | Stable instance ID; condition/wear only where §8.2 declares it; no duplicate subsystem-owned durability. |
+| Batch-level | Fresh produce, raw ingredients, prepared meals, eggs, milk, treated/untreated water, seeds, and any bulk stock whose provenance or quality affects use | Batch ID only where freshness, safety, production source or custody must persist; quantity and state move atomically. |
+| Simple stack | Shelf-stable ration/preserved food, ordinary ammunition, fuel, batteries, medical consumables and common materials without special provenance needs | Item ID plus quantity; do not create per-unit records without a gameplay reason. |
+| World entity | Buildings, searchable containers, crop plots, animal groups and vehicles | Stable world-entity ID and owning-system state; these are not carried item stacks. |
+| Single logical entitlement | Special infection medicine | One entitlement ID with one primary source and one fallback reservation; only one physical dose may exist at a time. |
+
+Crop species and animal-group identity remain metadata on their production batch/entity, not additional item IDs.
+
 ### 9.2 No free restocking
 
 A depleted site must not refill merely because the player exits, re-enters, reloads or advances time. Renewable resources require capacity, time, environment and access constraints from their owning systems.
