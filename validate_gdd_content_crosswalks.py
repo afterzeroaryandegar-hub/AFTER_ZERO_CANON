@@ -20,6 +20,16 @@ FILES = {
     "buildings": "BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md",
     "crafting": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md",
     "items": "ITEM_RESOURCE_CONTENT_CATALOG.md",
+    "factions": "FACTION_DOSSIERS.md",
+    "characters": "CHARACTER_BIBLE.md",
+    "vehicles": "VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md",
+    "agriculture": "AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md",
+    "narrative": "MAIN_NARRATIVE_OUTLINE.md",
+    "quests": "MAIN_QUEST_CATALOG.md",
+    "events": "SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md",
+    "world": "WORLD_DISTRICT_BIBLE.md",
+    "roster": "FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md",
+    "identity": "CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md",
 }
 ITEM_EXPORT_FILE = "item_catalog_full_game_v1.proposed.json"
 RECIPE_EXPORT_FILE = "recipe_catalog_full_game_v1.proposed.json"
@@ -63,6 +73,58 @@ def main() -> int:
     building_doc = docs["buildings"]
     craft_doc = docs["crafting"]
     item_doc = docs["items"]
+
+    # Domain-owned stable-ID roster checks. Mentions are counted only within
+    # each authoritative owner document; the consolidated roster separates
+    # active definitions from merged/retired aliases.
+    def id_set(pattern: str, text: str) -> set[str]:
+        return set(re.findall(pattern, text))
+
+    faction_ids = id_set(r"\bFAC_[A-Z]+_\d+\b", docs["factions"])
+    expected_factions = {
+        "FAC_COMM_001", "FAC_LOG_002", "FAC_WORK_004",
+        "FAC_MED_003", "FAC_SEC_005", "FAC_FIELD_006",
+    }
+    if faction_ids != expected_factions:
+        errors.append(f"faction/legacy trace ID roster mismatch: {sorted(faction_ids)}")
+
+    character_ids = id_set(r"\bCHR_NPC_\d+\b", docs["characters"])
+    if len(character_ids) != 7 or character_ids != {f"CHR_NPC_{i:03d}" for i in range(1, 8)}:
+        errors.append(f"expected CHR_NPC_001..007; found {sorted(character_ids)}")
+
+    vehicle_ids = id_set(r"\bVEH_[A-Z]+_\d+\b", docs["vehicles"])
+    if vehicle_ids != {"VEH_PASS_01", "VEH_UTIL_01", "VEH_CARGO_01"}:
+        errors.append(f"vehicle archetype ID roster mismatch: {sorted(vehicle_ids)}")
+
+    crop_ids = id_set(r"\bCROP_[A-Z0-9_]+\b", docs["agriculture"])
+    animal_ids = id_set(r"\bANM_[A-Z0-9_]+\b", docs["agriculture"])
+    if crop_ids != {"CROP_POTATO", "CROP_BEAN", "CROP_CABBAGE", "CROP_TOMATO"}:
+        errors.append(f"crop archetype ID roster mismatch: {sorted(crop_ids)}")
+    if animal_ids != {"ANM_POULTRY", "ANM_GOAT"}:
+        errors.append(f"animal-group archetype ID roster mismatch: {sorted(animal_ids)}")
+
+    main_quest_ids = id_set(r"\bMQ-\d{2}\b", docs["quests"])
+    if main_quest_ids != {f"MQ-{i:02d}" for i in range(1, 17)}:
+        errors.append(f"main quest ID roster mismatch: {sorted(main_quest_ids)}")
+    main_thread_ids = id_set(r"\bMN-\d{2}\b", docs["narrative"])
+    ending_ids = id_set(r"\bEND-[A-D]\b", docs["narrative"])
+    if main_thread_ids != {f"MN-{i:02d}" for i in range(1, 9)} or ending_ids != {f"END-{x}" for x in "ABCD"}:
+        errors.append(f"narrative thread/ending ID roster mismatch: threads={sorted(main_thread_ids)}, endings={sorted(ending_ids)}")
+    scenario_ids = id_set(r"\bS0[1-3]\b", docs["world"])
+    if scenario_ids != {"S01", "S02", "S03"}:
+        errors.append(f"starting scenario ID roster mismatch: {sorted(scenario_ids)}")
+
+    roster_rows = table_rows(docs["roster"])
+    retained_sq_row = next((row for row in roster_rows if row and row[0] == "Retained authored side-quest templates"), [])
+    active_de_row = next((row for row in roster_rows if row and row[0] == "Active dynamic-event archetypes"), [])
+    retained_sq_ids = id_set(r"\bSQ-\d{3}\b", " | ".join(retained_sq_row))
+    active_de_ids = id_set(r"\bDE-\d{3}\b", " | ".join(active_de_row))
+    if retained_sq_ids != {"SQ-002", "SQ-004", "SQ-009", "SQ-015", "SQ-016"}:
+        errors.append(f"retained side-quest roster mismatch: {sorted(retained_sq_ids)}")
+    if active_de_ids != {"DE-001", "DE-002", "DE-003", "DE-004", "DE-005", "DE-006", "DE-007", "DE-008", "DE-010", "DE-011", "DE-012", "DE-014", "DE-016"}:
+        errors.append(f"active dynamic-event roster mismatch: {sorted(active_de_ids)}")
+    if "SQ-005 is" not in docs["characters"] or "نباید به‌عنوان مأموریت مستقل فعال یا شمارش شود" not in docs["characters"]:
+        errors.append("Character Bible SQ-005 reference is not explicitly marked as a merged alias")
 
     building_profiles = section(
         building_doc,
