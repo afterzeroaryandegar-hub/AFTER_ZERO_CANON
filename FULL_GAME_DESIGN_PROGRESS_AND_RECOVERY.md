@@ -3959,3 +3959,28 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Score/status:** 79/100 documented design coverage, unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. No building identity or mapping is approved Canon; MVP remains unchanged.
 
 **Unresolved / next action:** audit landmark, POI, room, construction, route, world-placement and quest/event definition references; then continue remaining cross-system numeric baselines and explicit abstraction boundaries.
+
+---
+
+### Checkpoint H — Landmark, POI, room and construction identity rosters (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** fe80e770f3628fba468aab0d4cf0a9c43847c826 (Checkpoint G current Recovery pointer).
+
+**Work completed:** assigned ten Proposed POI definition IDs; confirmed nine landmark role IDs and 23 room archetypes; created five construction project-definition families and twelve functional construction-module definitions; clarified that placed landmarks/POIs require world-scoped instance IDs and rooms use building-local keys; updated the central content register, identity-contract examples, W7 and Audit.
+
+**Files changed in this checkpoint:**
+- BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md — 091d8a4a4790b81957fc0f863305aaec53cd396a.
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md — d7abf814c9eb7e28544b49bdf12409b6e9e68093.
+- CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md — 5af8b6c25ca2af5f0716ada887a0958f61806a34.
+- FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md — 7baed123a6799fd6e89fa5b91061ce884bd8981d.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — recorded in this checkpoint's commit history.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — recorded in this checkpoint's commit history.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update follows the verified content HEAD above.
+
+**Validation:** static unique-ID and grammar checks returned 9 landmark IDs, 10 POI IDs, 23 room IDs, 5 project definitions and 12 module definitions, with no duplicate or malformed values. No exact placement, geometry, balance, runtime, save/load or playtest validation was run.
+
+**Score/status:** 79/100 documented design coverage, unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All newly enumerated content remains Proposed. Approved Canon and MVP scope remain unchanged.
+
+**Unresolved / next action:** continue with construction/crafting recipe and equipment ID crosswalks, route/vehicle/shipment identities, then complete the remaining numerical/system baselines and explicit abstraction boundaries.
