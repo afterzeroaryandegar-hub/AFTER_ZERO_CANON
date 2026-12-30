@@ -826,3 +826,24 @@ This specification is ready for detailed systems review when:
 - Local player-controlled travel and abstract regional travel are mutually exclusive modes for a single journey identity. A fidelity transition preserves journey identity, elapsed progress, route decision, cargo custody and committed outcome; it cannot restart, duplicate or complete the journey twice.
 - Regional event/activity definition version, persistent event-record schema, route/region definition version, world-generation revision and game build are distinct. Required unresolved journey, shipment, owner or destination references fail closed; optional presentation/rumor references may be skipped only under a declared deterministic policy.
 - Deterministic macro simulation must record sufficient cause, time basis, inputs and committed result to prevent repeated evaluation from applying the same production, loss, delivery, threat or relationship consequence twice.
+
+### 12.1 Bounded shipment and manifest lifecycle — PROPOSED
+
+A shipment is one logical origin-to-destination custody operation; its shipment_id is distinct from journey_id, vehicle instance ID, trade-agreement ID and every transaction ID. A shipment has one active journey reference at a time. A journey may carry multiple shipment manifests subject to carrier capacity. Multi-leg transshipment, relay depots and autonomous freight-network routing are outside this bounded baseline.
+
+A manifest is a set of reference lines, not a second inventory. Each line resolves to one exact source lot/stack/cargo record, item definition/version, quantity/unit and condition/batch reference where applicable. The same quantity cannot be referenced by two active shipments. The vehicle stores only shipment/manifest references and a derived load summary.
+
+**Lifecycle:**
+1. **Prepared:** shipment terms, origin, destination, carrier/receiver and manifest lines are recorded; no stock has moved.
+2. **Reserved:** each source quantity is reserved by its owner; source stock remains at origin but is unavailable for other use.
+3. **In Transit:** source release and custody transfer have committed once; physical cargo is held by the named carrier/Inventory custody record and is no longer available at origin.
+4. **Partially Delivered:** one or more delivery portions have committed, while other declared quantity remains in transit or has a recorded exception.
+5. **Delivered:** all declared quantity has been delivered and credited to the destination exactly once.
+6. **Returned / Lost:** all remaining quantity has a committed return or causally supported loss disposition. If some quantity was already delivered, the shipment closes as **Partially Settled** with each portion's outcome preserved.
+7. **Cancelled:** permitted only before any source release. After dispatch, cancellation requires a return, loss or other explicit custody disposition; it cannot erase in-transit goods.
+
+For each manifest line, the declared quantity must reconcile across reserved, in-transit, delivered, returned and lost portions in the owning stock/custody records. A partial delivery creates a stable delivery transaction for the exact portion; it reduces in-transit custody and credits one destination once. Remaining quantity stays in transit until another delivery or an explicit return/loss transaction. Replaying any portion transaction returns its committed result and cannot credit it twice. Delay and diversion are journey/route conditions, not new cargo quantities or terminal shipment states.
+
+**Ownership:** Economy/Storage validates and commits site-stock reservations/debits/credits; Inventory owns physical stack quantity and custody while carried or in transit; Logistics owns shipment/manifest lifecycle and transition provenance; Vehicle owns physical vehicle state and capacity; World/District owns route topology; Trade owns agreement terms and obligations. Required source, destination, carrier, route and manifest references fail closed. A missing optional presentation reference cannot block or mutate physical custody.
+
+This is a minimal Proposed contract, not a distributed freight simulator. Exact serialized fields, line-allocation schema and transaction protocol remain implementation design work and must be failure-tested before runtime claims.
