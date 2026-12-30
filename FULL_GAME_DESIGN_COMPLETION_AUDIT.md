@@ -258,6 +258,14 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Encumbrance proposal: 20 kg base +10 kg backpack capacity, 10% speed reduction above capacity to 125%, then 25% and fast movement disabled; backpack's own weight counts.
 - Art Bible and UX camera/readability/comfort rules do not conflict with GDD anchors. W3 remains partial; overall design remains NOT 100%.
 
+### 3.21 Progress update — 2026-12-30 (environmental response and combat injury reconciliation)
+
+- Confirmed weather/zombie responses: wind masks hearing; fog limits sight only; heavy rain limits sight and may mask hearing; heat does not impair zombies; cold slows but does not immobilize; toxic gas does not harm zombies; smoke affects sight but not hearing.
+- Confirmed Inventory-owned condition profiles: melee wear after 8/12/20 valid impacts; firearm wear per 150 rounds; Damaged weapon effectiveness −15%; protective gear loses a band after 3 significant mitigated impacts and Damaged gear retains 50% authored protection.
+- Corrected Combat's four-tier Minor/Moderate/Severe/Critical injury taxonomy to the three Survival-owned tiers Minor/Serious/Critical and their 4/12/24-hour treatment anchors; bite wound remains separate 6h treatment.
+- Removed wording implying a separate stamina resource from the Item Catalog.
+- Combat damage formula/attack timings and selected armor/bleeding parameters remain open for a decision-value review. W3 remains partial; full design remains NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
