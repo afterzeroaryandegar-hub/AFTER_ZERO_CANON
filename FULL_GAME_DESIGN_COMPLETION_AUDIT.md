@@ -167,6 +167,16 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Medicine/special infection medicine crafting, ammunition/firearm manufacture, attachment trees and infinite resource loops remain excluded.
 - W4 remains in progress pending balance validation and vehicle quantitative data.
 
+### 3.10 Progress update — 2026-12-30 (consolidated W4 status)
+
+- Active item/resource catalog: 50 unique definitions; each has one proposed weight/stack row.
+- Economy resource distribution: 18 building archetypes mapped across the four city areas; finite/renewable/processed/recovered/service/knowledge source classes distinguished.
+- Vehicles: three archetypes, 4/4/3 seats, one common fuel family; no vehicle is mandatory to complete the main story.
+- Recipes: nine bounded work orders with representative inputs, outputs and in-game durations; all 15 referenced item IDs resolve to the active roster.
+- Combat, agriculture, animal products and vehicle repairs reuse the same item identities; no baseline animal breeding or slaughter system.
+- Quantitative values are proposed and require validation; vehicle capacity/fuel/repair and loot balance remain open.
+- W4 remains in progress; W1, W3, W5–W7 also remain open. Overall design remains NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
