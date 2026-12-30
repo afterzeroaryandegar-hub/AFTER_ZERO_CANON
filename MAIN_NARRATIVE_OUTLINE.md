@@ -323,19 +323,19 @@ The following threads are proposed content families. They can be represented by 
 
 ## 8. Character arcs and role mapping
 
-No named character is established by this outline. The roles below are placeholders to be assigned to approved or proposed characters in Character Bible revisions.
+The proposed recurring cast is defined in Section 20 of CHARACTER_BIBLE.md. The following role map links the earlier narrative-role framework to that compact seven-person cast. These assignments remain PROPOSED, not Canon.
 
-| Role ID | Narrative function | Arc pressure | Possible outcomes |
+| Role ID | Named character mapping | Narrative function | Arc pressure |
 |---|---|---|---|
-| ROLE-01: The Specialist | Makes a scarce service possible | Duty versus limited capacity | Shared practice, withdrawal, burnout or replacement |
-| ROLE-02: The Caregiver | Makes human costs visible | Loved ones versus wider need | Broader responsibility, protective retreat or grief |
-| ROLE-03: The Watcher | Provides local observation and risk assessment | Caution versus action | Better judgment, continued isolation or changed priorities |
-| ROLE-04: The Mediator | Connects conflicting interests | Compromise versus fairness | Durable agreement, exposed limits or loss of trust |
-| ROLE-05: The Newcomer | Tests community boundaries | Need for safety versus fear of dependence | Integration, independent departure or continued uncertainty |
-| ROLE-06: The Builder | Represents long-term investment | Future capacity versus immediate survival | Sustainable project, pragmatic compromise or project failure |
-| ROLE-07: The Leader | Embodies the cost of collective responsibility | Legitimacy versus urgent action | Delegation, reform, concentration of authority or succession |
+| ROLE-01: The Specialist | Sera Hale (CHR_NPC_004) | Makes constrained medical care possible | Duty versus limited capacity |
+| ROLE-02: The Caregiver | Mara Venn (CHR_NPC_001), with Sera where care is clinical | Makes human costs and shared responsibility visible | Individual needs versus wider community needs |
+| ROLE-03: The Watcher | Tomas Reed (CHR_NPC_005) | Provides local observation and risk assessment | Caution versus action |
+| ROLE-04: The Mediator | Mara Venn and, where relevant, Elias Rook (CHR_NPC_002) | Connects conflicting community interests | Compromise versus fairness and access |
+| ROLE-05: The Newcomer | Rowan Pike (CHR_NPC_007) | Tests community boundaries without a predetermined betrayal | Need for safety versus fear of dependence |
+| ROLE-06: The Builder | Niko Vale (CHR_NPC_003), with June Mercer (CHR_NPC_006) for food production | Represents repair, production and long-term investment | Future capacity versus immediate survival |
+| ROLE-07: The Leaders | Mara Venn, Elias Rook and Niko Vale | Embody the cost of collective responsibility across the three primary communities | Legitimacy versus urgent action |
 
-Each role must be assigned an individual identity, limitations, knowledge boundaries, relationships and independent motivation. A role is not a personality template to be copied unchanged across multiple NPCs.
+These are functional mappings, not seven extra NPCs or seven independent factions. One character may serve more than one narrative function, but each named person retains an individual identity, limitations, knowledge boundaries, relationships and motivation. If a mapped character is absent, dead or never instantiated in a scenario, use a credible alternate actor or let that narrative function remain unavailable; do not force the named character into the world.
 
 ### 8.1 Character death and absence
 
