@@ -5469,3 +5469,29 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Exact next action:** continue W7.1 at the authority/reference level: compare the populated single-writer register in CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §9.1 against each specialist document's explicit state ownership, transaction participant, persistence owner and version contract. Record source/target sections, mismatches, aliases/retirements, owner and disposition. Do not award W7.1 credit for filename/heading cleanup alone. Then extend the scan to section anchors and stable-ID definitions before W7.5 independent closeout.
 
 **Status:** active work may continue; this is a checkpoint, not a pause instruction.
+
+
+### Checkpoint CN — W7.1 combat, zombie, health and audio persistence handoffs (2026-12-31)
+
+**Repository:** afterzeroaryandegar-hub/AFTER_ZERO_CANON  
+**Branch:** docs/documentation-organization-2026-12-29  
+**Verified branch HEAD immediately before this recovery-log update:** ab9c992b15e7685be53a4253bd87dd37fa77b6d7.
+
+**Work completed since Checkpoint CM:**
+- Expanded the authoritative single-writer matrix. Combat now owns attack/hit resolution and causal event identity only; Inventory owns weapon condition/ammunition; Survival/Health owns injury/health/infection; Zombie/AI owns persistent zombie damage/capability; World/Building owns environmental structural damage. Zombie/AI's persistent register now names archetype, authoritative location/disposition, damage/capability, continuity behavior, bounded clue/stimulus and committed simulation-time references. Matrix changes are in commit f00bfbffaeb385c07edebf4c06f68830cbf99021.
+- Added a focused immutable-definition/runtime-owner crosswalk in matrix §9.4 and expanded graph/anchor, recipe, construction/repair and item reference fields. The Content Identity Contract now distinguishes building graph IDs/version, room/portal/fixture local keys, placed anchor instances, catalog-local non-persistent module binding keys, module repair profile IDs/version, station classes and owner-scoped fault IDs.
+- Updated the Proposed module-anchor export to use registry-local `binding_key` instead of an unregistered global-looking binding ID; exposed repair-profile `definition_version`; checker now validates binding-key grammar, graph ID/version suffix and repair-profile version. These remain Proposed data artifacts; checker has not been run locally.
+- Added explicit persistence/event handoff sections to four specialist sources:
+  - COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md §18.3: Combat cause/event versus Survival/Health, Inventory, Zombie/AI, World/Building and Audio consequence owners; presentation cannot commit effects.
+  - ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md §15.2: Zombie/AI sole-writer state, damage/event idempotency, transient reconstruction and restore boundary.
+  - PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md §12.4: Survival/Health case truth versus Treatment Coordinator job state, single-use completion and authoritative clock.
+  - AUDIO_MUSIC_SOUNDscape_BIBLE.md §17.1: presentation persistence versus one-shot gameplay stimulus identity, owner and replay boundary.
+- Specialist commits: Combat 10a7c166ffb331b7f232ceaf88c8e14b5f35c6d3; Zombie AI ec11df6aa62b4c574fbde7f89445df620f24c333; Survival e8bd65dd1afbf4ede1b7d591b44f3adeaba9e41f; Audio ab9c992b15e7685be53a4253bd87dd37fa77b6d7.
+
+**Validation boundary:** this is a focused document-level ownership alignment, not a complete paragraph-by-paragraph sweep of every specialist source. The new sections are Proposed clarification; no save schema, approved Canon, numeric balance, infection timing, treatment rules or MVP 0.1 scope was changed. No local Python checker, runtime save/restore, failure-injection or transaction test has been executed.
+
+**Score/status:** unchanged at **97/100 documented design coverage**. W7.1 remains 2/3; W7.5 remains 2/3; W4.2 remains 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%. Approved Canon and MVP 0.1 unchanged.
+
+**Exact next action:** continue the W7.1 source/target authority sweep with Environment, World/Building, Character/Social, Community/Faction, Economy/Storage, Inventory, Crafting/Production, Construction/Building, Agriculture/Husbandry, Vehicle and Logistics. For each, compare its actual persistence section and event/transaction ownership against Matrix §§9.1/9.4 and Save/Load §4; record precise field/owner/version mismatches, then update only demonstrated conflicts. After this, audit stable-ID definitions and section anchors; do not increase the score until the evidence is exhaustive and independently checked.
+
+**Status:** active work may continue; this is a checkpoint, not a pause instruction.
