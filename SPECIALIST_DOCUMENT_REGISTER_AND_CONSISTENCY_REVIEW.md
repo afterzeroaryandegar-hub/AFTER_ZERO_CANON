@@ -124,9 +124,9 @@ This is a document-level review of authority boundaries and major system interfa
 - Avoid parallel weather clocks or duplicate environmental modifiers.
 
 ### 4.5 Economy, items, crafting and agriculture
-- Item definitions are static content; quantity/custody is mutable inventory or storage state.
+- Item definitions are static content; Inventory owns physical item/stack quantity, condition and custody across carried, stored and in-transit locations.
 - Inventory remains weight/capacity-based, not grid/slot-based.
-- Economy/storage owns quantities, reservations and custody; crafting, agriculture and trade request transactions.
+- Economy/Storage owns site-stock projections, storage locations, reservations, transfer/trade ledger and spoilage scheduling; it references Inventory-owned item state and must not duplicate physical quantity, condition or custody. Crafting, agriculture and trade request transactions through the declared ownership boundary.
 - Food safety and infection treatment remain separate domain rules.
 - GDD 1.1 proposes direct barter and no mandatory universal currency; exact exchange values, prices, final loot tables and production yields are not approved.
 - ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md defines shared schema/validation; ITEM_RESOURCE_CONTENT_CATALOG.md proposes candidate IDs/entries.
