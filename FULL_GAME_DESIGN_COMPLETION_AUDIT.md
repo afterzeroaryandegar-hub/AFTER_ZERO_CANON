@@ -878,3 +878,20 @@ No arithmetic or ownership contradiction was found in the checked passages. The 
 **Commit:** `802b572f541591389ce2c4bd20064f4f71526460`.
 **Status:** W5 is a closeout candidate at specification level, awaiting Product Owner dispositions. Runtime scenario and usability evidence remain later implementation validation. W4/W7 remain open; overall design is not 100%.
 
+
+
+### 3.59 Autonomous GDD completion directive and W5 workflow update (2026-12-30)
+
+- The Product Owner directed the design director to complete remaining GDD work using professional recommendations without item-by-item approval pauses; the Product Owner will review the consolidated result later.
+- Recorded this execution-governance rule as G-006 in DECISIONS.md. G-006 authorizes autonomous drafting, reconciliation and proposal selection; it does not convert Proposed material into Approved Canon or authorize implementation/MVP expansion.
+- Updated W5_DIRECTOR_RECOMMENDATION_PACKET.md §13: its eight recommendations are the director's working proposals for completion, remain Proposed pending consolidated PO review, and no longer block continuation pending individual Accept/Revise/Defer responses.
+- This changes workflow only. Existing approved product decisions and the status boundaries of Proposed design remain intact.
+
+**Files changed:**
+- DECISIONS.md — commit `fe855f08cdbb77a7e14f7d6cfb7e5e994743c961`
+- W5_DIRECTOR_RECOMMENDATION_PACKET.md — commit `038bbe440129ffe59299d4ee0a827b61a9ade297`
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md
+
+**Validation:** textual governance and cross-reference review only. No runtime tests, simulations or implementation were performed.
+
+**Next action:** continue W5 closeout using the director's proposed baseline, then resume the remaining quantitative and whole-design integration gaps without requesting routine item-by-item approval.
