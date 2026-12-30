@@ -1281,7 +1281,7 @@ This checklist defines the denominator for a future completion score. Weights to
 | W4 — Content catalogs and production data | 15 | Stable IDs, finite active rosters, complete item/building/weapon/vehicle/crop/animal/recipe fields, source/destination mappings, stock/scarcity and scenario guarantees | Roster and proposed production-water input profiles are specified; production/balance validation pending |
 | W5 — Community, economy and long-term simulation | 15 | Membership/guest/supplier transitions, population/capacity/reserves, governance/autonomy, resource flows, trade, succession and non-duplication invariants | Design-specified with Proposed recommendations; PO review and balance evidence pending |
 | W6 — Environment and player experience | 10 | Time/calendar/weather, UI information architecture and critical flows, accessibility, controls, localization fallback, audio/visual/animation system contracts | Design-specified with Proposed baselines; mapping/usability/production evidence pending |
-| W7 — Whole-design integration | 15 | Cross-document authority and reference audit, single-writer ownership, transaction/persistence lifecycle, no scope contradictions, all gaps classified and traceable to owner/gate | In progress; passes 1–14 document selected integration reconciliations, while the exhaustive specialist reference sweep and final closure grading remain |
+| W7 — Whole-design integration | 15 | Cross-document authority and reference audit, single-writer ownership, transaction/persistence lifecycle, no scope contradictions, all gaps classified and traceable to owner/gate | In progress; passes 1–15 document selected integration reconciliations, while the exhaustive specialist reference sweep and final closure grading remain |
 
 **Scoring rules:**
 - Each workstream weight is subdivided only when its detailed criteria and evidence references are recorded; no fractional score is inferred from file count, commit count or prose volume.
@@ -1350,3 +1350,14 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 - Product Owner approval and production evidence remain separate gates. The 79 points must not be read as overall project completion or as closure of those gates.
 
 **Current scoring:** 79/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
+
+
+### 3.84 W7 food freshness ownership across custody states (2026-12-30)
+
+- Reconciled food freshness and physical custody ownership across the Ownership Matrix and Economy design.
+- Economy/Storage owns one persistent freshness record and elapsed-exposure accumulator per food batch, regardless of whether the batch is in site storage, player-carried inventory or tracked in transit. It advances from the authoritative SimulationClock and is not a competing clock.
+- Inventory owns player-carried physical quantity/custody and references the Economy-owned freshness record; it does not duplicate or independently advance freshness. Inventory continues to own non-food item durability/condition.
+- Transfers preserve accumulated exposure and never restart the batch timeline.
+- Updated Matrix §§4 and 9.1 and Economy §9.2. No MVP fields, save payload, restore order or product balance values changed.
+- W7 pass 15 records the targeted reconciliation. Score remains 79/100 because this closes a terminology/ownership ambiguity but does not satisfy the remaining exhaustive-reference, typed-schema or executable evidence criteria. No points added.
+- Targeted static document review only. No validator, implementation, runtime, save/load, replay, failure-injection, migration, simulation, playtest, usability or performance test was run.
