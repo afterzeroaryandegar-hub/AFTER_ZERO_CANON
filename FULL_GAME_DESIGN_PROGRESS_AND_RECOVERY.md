@@ -1895,3 +1895,34 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Exact next action:** mark W3 as design-specified in the audit matrix (not Canon-approved), then continue W6 UX/accessibility/controls/audio/visual/animation review. Preserve proposed status and do not implement.
 **Overall status:** full-game design NOT 100% complete. No implementation/Godot work is authorized.
+
+
+### Checkpoint AT — W6 city-art reconciliation and UX/accessibility/input baselines (2026-12-30)
+
+**Work completed:**
+- Audited the UX/UI/accessibility/localization specification and Art/Visual/Animation Bible against GDD and the compact fictional four-area city canon.
+- Corrected a material contradiction in ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md: it still described a large city and six map districts. It now describes one compact connected fictional city with exactly four map areas (Residential, Central/Commercial, Industrial/Services, Outskirts). Medical, security/watch, agriculture and logistics are building/service-use categories, not extra districts. Area-specific art replaces district-family sprawl.
+- Completed a Proposed full-product HUD baseline: compact Health/Hunger/Thirst/Fatigue group; no permanent Exposure bar; infection stage/timer only after a validated case and only when known; contextual weapon/ammo state; no permanent community/world dashboards.
+- Added Proposed default keyboard/mouse and controller bindings for movement, aim, camera, combat, interaction, evade, fast/stealth movement, reload, inventory, map, journal and pause. All are remappable; input switching must not alter focus or execute actions.
+- Added Proposed accessibility defaults/ranges: UI scale 80–140% (10% steps); subtitle size 90–150%; subtitle background 0–80%; non-critical HUD opacity 50–100%; camera shake Off/Reduced/Standard (default Reduced); motion blur Off; depth-of-field Off during active play; reduced flashing default; controller vibration presets; separate audio levels.
+- Reconciled language/calendar display: initial English + Persian; English first-run default; Gregorian/Western digits in English; Solar Hijri/Persian digits in Persian; language/calendar switching never changes authoritative world time, seasons, events, simulation or saves.
+- Existing approved GDD input/accessibility/cinematic-music decisions remain controlling. Proposed details do not expand MVP 0.1.
+
+**Files changed:**
+- ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md — removed large-city/six-district conflict; aligned four-area visual framework.
+- UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md — proposed HUD, bindings, accessibility and language/calendar defaults.
+
+**Content commits:**
+- Art Bible city-area correction: c4272e4554df1a57937e6b745aa29aeaee42be67
+- UX baseline completion: e3051f10b012dc0dd8e00bcf066180d72b52a719
+
+**Latest blobs:**
+- Art Bible: 77a0c57263e332681fe25a4c063ef0ed94c72a5a
+- UX spec: fe0c800fcdbfd045e31f2b39029419ea9e3a138e
+- GDD: 3b31ccf034dae0731556a25d3883afcf3dd35def
+- Recovery log before checkpoint: b941fb423b49e01071f667cbb7622047634918bd
+- Completion audit before checkpoint: 450e3968d32e6d8bd01759319115612b69489758
+
+**Open W6 tasks:** create the missing dedicated Audio Bible referenced by the UX spec; align animation coverage and art production profile with the four-area canon; review the exact visual palette and character/zombie readability rules. Do not invent real-world city references or additional districts.
+
+**Status:** W6 is in progress, not complete. W3 is design-specified with Proposed balance values. W1/W2/W4/W5/W7 remain open; overall full-game design NOT 100%. No implementation/Godot work is authorized.
