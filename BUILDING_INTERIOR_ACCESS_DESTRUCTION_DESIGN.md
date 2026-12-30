@@ -169,6 +169,9 @@ BuildingInstance
 - Random variation is derived from a deterministic seed and bounded catalog choices.
 - Runtime node paths, scene-tree order, mesh instance IDs and display names are not persistent identity.
 - A missing or incompatible definition must fail safely: preserve the save, mark the affected instance unresolved, and avoid silently substituting a different building with different gameplay meaning.
+- Persistent floor/room/portal/fixture references use the complete tuple `(building_instance_id, building_definition_id, definition_version, child_kind, local_key)` from `CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md`; this document must not introduce a second independent global identity for the same child.
+- A local key may survive a definition revision only when its semantic identity and compatibility role remain unchanged. Removed keys are retired and never reassigned. Split/merge/repurpose changes require an explicit exact compatibility disposition; without one, preserve the dependent saved record as unresolved rather than binding it to a different child.
+- Authored definition IDs and world-scoped building instance IDs are separate. A deterministic placement key must be sourced from the authored placement record; transform, scene path, room order or generated runtime node ID cannot replace it.
 
 ## 6. Structure, floors and rooms
 
