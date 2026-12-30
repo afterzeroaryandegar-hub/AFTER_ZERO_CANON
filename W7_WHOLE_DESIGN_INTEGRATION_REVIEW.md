@@ -1323,3 +1323,15 @@ W2.2 is therefore regraded to **3/3**. The workstream W2 subtotal becomes 13/15 
 
 **Boundary:** this is a documentation-coverage scoring correction only. It does not claim approved cast, final age/gender/appearance/voice/animation, implementation, playtest, usability or production readiness.
 
+## 68. W2.5 ending and succession design-coverage regrade
+
+The four ending families and successor/no-successor continuity were already explicit in MAIN_NARRATIVE_OUTLINE.md §§11–12, GDD.md §12 and CHARACTER_BIBLE.md §§11.3/20.4. The earlier 2/3 score withheld credit because the ending families and successor details remained Proposed. The rubric explicitly permits sufficiently explicit Proposed design to earn full coverage credit while remaining unapproved.
+
+W2.5 is regraded to **3/3**. W2 subtotal becomes 14/15 and overall documented design coverage becomes **82/100**, with 18 points withheld. The evidence includes observable eligibility conditions for END-A through END-D, multi-family resolution, open-world continuation, player selection among real eligible successors, no-successor run termination/legacy summary, and separate NPC role succession.
+
+All four ending families, successor criteria and cast outcomes remain Proposed pending Product Owner review. No ending, character fate or succession candidate is promoted to Canon.
+
+**Evidence:** MAIN_NARRATIVE_OUTLINE.md §§11–12; GDD.md §12; CHARACTER_BIBLE.md §§11.3 and 20.4; Audit §§4.1, 67 and 68.
+
+**Boundary:** score correction only. Final epilogue dialogue/production, implementation, playtest, approval and production evidence remain separate.
+
