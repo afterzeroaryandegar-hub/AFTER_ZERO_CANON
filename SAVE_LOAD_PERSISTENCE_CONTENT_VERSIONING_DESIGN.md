@@ -83,20 +83,20 @@ Every persistent system must publish a persistence contract.
 
 | System | Persistent state owned | State not owned |
 |---|---|---|
-| Session/time | world time, approved session progression | independent subsystem clocks |
+| Session/time | authoritative world/session clock and approved time-scale state | independent subsystem clocks |
 | World identity | world ID, seed, generator/content compatibility | mutable district stock |
 | World/buildings | stable building IDs, changed interactables, destruction state | player inventory |
 | Player | transform, identity/customization and player-owned state | community stock |
-| Survival/health | needs, health, injury, general-illness and infection case state when implemented | UI meter values; treatment-job scheduling state || Treatment Coordinator | treatment job identity, schedule/progress, required facility or staff reservations, completion status and idempotency reference | underlying health, injury, illness or infection case truth |
-
-| Inventory | item stacks, quantity, condition, custody | recipe definitions |
+| Survival/health | needs, health, injury, general-illness and infection case state when implemented | UI meter values; treatment-job scheduling state |
+| Treatment Coordinator | treatment job identity, schedule/progress, required facility or staff reservations, completion status and idempotency reference | underlying health, injury, illness or infection case truth |
+| Inventory | physical item/stack instances, quantity, condition and custody across carried, stored and in-transit locations | recipe definitions; site-level stock ledger and trade policy |
 | Zombie AI | active encounter state and bounded memory where needed | audio playback voices |
 | Survivor | stable identity, attributes, skills, needs, relationships/memory as scoped | faction-wide duplicate copies |
-| Community/faction | leadership, membership, policies, work assignments and shared stores | individual character private state |
-| Economy/storage | stock, reservations, transfers, spoilage and transaction ledger | duplicate site inventories |
-| Crafting/construction | work orders, progress basis, site/module state | raw stock quantities |
-| Agriculture/husbandry | crop/animal process state and job references | food stock quantity |
-| Vehicle/logistics | vehicle state, cargo custody, journey state | duplicate inventory items |
+| Community/faction | leadership, membership, policies, work assignments and shared obligations | individual character private state and duplicate physical stock |
+| Economy/storage | site-stock projections, storage locations, reservations, transfer/trade ledger and spoilage scheduling | duplicate item instances, item quantity or item condition |
+| Crafting/construction | work orders, progress basis, site/module state | raw stock quantities and item condition |
+| Agriculture/husbandry | crop/animal process state and job references | physical food item quantity or condition |
+| Vehicle/logistics | vehicle state, journey state and custody-transition records | duplicate cargo item instances or quantities |
 | Narrative | quest/event state, discovered knowledge and rumor provenance | world truth not yet discovered |
 | Preferences | UI/input/audio/language settings | gameplay world state |
 
@@ -106,8 +106,8 @@ A system may expose read-only projections to other systems. Those consumers must
 
 Examples:
 - UI displays Hunger; Survival owns Hunger.
-- A farm creates a harvest transaction; Economy owns the resulting food stock.
-- A vehicle carries cargo; Inventory/Logistics owns item custody according to one declared location state.
+- A farm creates a harvest transaction; Inventory creates/updates the resulting physical item stacks, while Economy/Storage updates site-stock accounting and transaction records.
+- A vehicle carries cargo; Inventory owns the physical item/stack quantity and custody state, while Logistics owns the journey and custody-transition record; the same cargo is not counted twice.
 - A quest panel displays objective state; Narrative owns quest progression.
 - A zombie audio cue is not persisted as an active voice; Zombie/World state owns the gameplay encounter.
 
