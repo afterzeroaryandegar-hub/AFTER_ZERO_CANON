@@ -2727,3 +2727,14 @@ BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md §10.8 now carries
 **Validation boundary:** cross-document identity/footprint/input/output consistency only. The nominal goat footprint is a Proposed level-design target, not measured enclosure geometry. Actual placed transforms, containment/collision/navigation/shelter tests, water-source placement, crop climate/soil suitability, output-distribution balance, animal health detail (excluded from baseline), storage edge cases and save/restore/runtime tests remain unvalidated. No crop or animal instance was simulated.
 
 W4.2 remains **2/3** and total documented design coverage remains **97/100**. All values remain Proposed pending Agriculture, World/Building, Economy/Storage and Product Owner review. Approved Canon and MVP 0.1 remain unchanged.
+
+## 98. W4.2 proposed item and recipe machine-export progress — no score change
+Two proposed machine-readable exports now accompany the Markdown crosswalks:
+- item_catalog_full_game_v1.proposed.json contains 50 ItemDefinition-style records sourced from Item Catalog §§6.13–6.15. Each record carries stable item_id/version, catalog revision, category/category tag, localization keys, numeric unit weight and stack cap, condition/domain disposition, functional tag array, optional Combat profile mapping, persistence class, planned asset references/status and audio disposition.
+- recipe_catalog_full_game_v1.proposed.json contains nine representative recipe records sourced from Crafting §§4.2–4.2.3. Each carries recipe_id/version/status, family tag, localization/icon references, input/output expressions and referenced item IDs, work duration, station/capability expression, tool/condition expression, one-worker labor, N/A skill/knowledge prerequisites and functional tags.
+
+**Focused JSON cross-check performed:** both files parse as JSON; item export has 50 unique IDs matching the 50-row Markdown item crosswalk and eight category counts (8/4/11/4/7/6/5/5); recipe export has nine unique IDs matching the nine baseline recipes; all 72 item tags and 43 recipe-used tags are preserved; all exported records remain Proposed and unassigned assets remain UNASSIGNED_NOT_SHIP. No mismatch was found in this focused check.
+
+**Limitations:** recipe inputs/outputs are still retained as source expressions plus extracted item references, not fully normalized typed quantity/alternative objects. Neither export has passed the repository validator on a local checkout, domain-owner approval, runtime, transaction, persistence, localization or asset-rights validation. No production assets are claimed.
+
+**Score:** W4.2 remains 2/3; total documented design coverage remains **97/100**. These exports improve machine readability but do not close typed-schema completeness or the remaining cross-family gaps.
