@@ -55,11 +55,17 @@ The existing item catalog contains candidate item IDs; their presence does not a
 
 Some existing specialist catalogs use compact domain-owned identifiers such as FAC_COMM_001, CHR_NPC_001, VEH_PASS_01, CROP_POTATO, ANM_POULTRY, RCP_FOOD_MEAL_01, MQ-01, SQ-002 and DE-001. Recipe IDs (RCP_*) are owned by the crafting/recipe catalog and require their own exact definition_version; they are not global item IDs. These compact identifiers are retained as owner-scoped domain identifiers in their current design documents; they are not all global definition namespaces and must not be reinterpreted as such.
 
-- Faction/community IDs identify community records; Character IDs identify people; vehicle IDs identify vehicle archetypes; crop and animal IDs identify domain definitions; MQ/SQ/DE IDs identify narrative content records.
+- Faction/community IDs identify community records; Character IDs identify people; VEH_PASS_01 / VEH_UTIL_01 / VEH_CARGO_01 identify vehicle archetypes; RCP_* identifiers identify recipe definitions; crop and animal IDs identify domain definitions; MQ/SQ/DE IDs identify narrative content records.
 - The owning specialist document remains responsible for the exact meaning, lifecycle, definition/version and reference contract of each family. A persisted reference must include sufficient owner and version context to resolve exactly.
 - These compact IDs must not be used as physical instance IDs, record-schema versions, catalog revisions, game-build identifiers or presentation labels.
 - Global reusable content definitions use the lowercase dotted namespaces in §3. A domain may adopt a new global namespace only through an explicit cross-document proposal and governance review; do not create a parallel prefix family locally.
 - Existing uppercase/compact identifiers are not silently renamed or converted. Any future normalization requires a complete reference inventory, compatibility disposition and separate approval; no migration is implied.
+
+Additional owner-specific rules:
+- Vehicle archetype IDs (VEH_*) are owned by the Vehicle system and identify reusable vehicle roles only; each physical vehicle is a separate world-scoped instance. Do not create a second global vehicle-definition namespace.
+- Recipe IDs (RCP_*) are owned by Crafting and identify reusable recipe definitions. Their positive recipe definition version is scoped to the exact recipe ID and is distinct from work-order record schema, catalog revision and game build.
+- A carried/equippable equipment item resolves through its ITEM_RESOURCE_CONTENT_CATALOG item_id and applicable equipment_profile_id. The profile is behavior metadata, not a second physical item identity. Do not create an equipment.def namespace for an item already represented by item_id.
+- Journey, shipment/transfer, cargo-manifest, occupant-assignment, reservation and work-order records are persistent owner-scoped records, not reusable content definitions. Their reference shape is (world_id, record_owner_domain, record_key, record_schema_version). The owner assigns a stable record_key and lifecycle; schema version is not a content-definition version. Exact field names remain implementation-neutral and Proposed.
 
 This distinction preserves current domain vocabulary while keeping the global identity contract unambiguous. It does not approve new namespaces or change MVP identifiers.
 
