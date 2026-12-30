@@ -3351,3 +3351,30 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W7 IN PROGRESS; W5 specification-level closeout candidate; W4 specification-level closeout candidate; overall full-game design is not 100%.
 
 **Exact next step:** continue W7 integration on regional population transitions, character succession, faction dissolution and world-state persistence to ensure later population growth never duplicates people, beds or support obligations.
+
+
+### Checkpoint BAU — W7 narrative and succession integration (2026-12-30)
+
+**Work completed:**
+- Verified narrative content bounds: eight narrative threads, 16 main-quest functions, five side-quest templates and 13 dynamic-event archetypes.
+- Confirmed main quests, optional side quests and state-driven events are distinct; event cards require real source state and cannot fabricate NPCs, cargo, threats, stock or obligations.
+- Reconciled the 18–28 organized-member / 28-bed / 0–4 transient baseline as an opening scenario envelope only, not a global/lifetime population cap.
+- Cross-checked succession continuity across GDD, Character Bible, Community Simulation and Narrative Outline: successor is real, eligible and distinct; no artificial successor or automatic transfer of personal memory, skills or all relationships.
+- Rechecked community dissolution/departure/death accounting for one-time support closure and explicit person/stock outcomes.
+- Updated W7 integration dossier and Audit.
+
+**Files changed:**
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md
+
+**Commits:**
+- W7 dossier: fb22e967de0935047cfe6809ed1f1455c6aec0d3
+- Audit: a5734ed06b617180b357e30d052db6690ea05378
+- Recovery: recorded below.
+
+**Validation:** static cross-document review only; no simulation or runtime test.
+
+**Status:** W7 IN PROGRESS; W4 and W5 are specification-level closeout candidates; overall full-game design is not 100%.
+
+**Exact next step:** review remaining numeric abstractions and system ownership boundaries, then perform the final W1–W7 completeness pass.
