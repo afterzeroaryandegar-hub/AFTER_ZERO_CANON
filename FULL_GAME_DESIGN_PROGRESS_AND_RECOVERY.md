@@ -3111,3 +3111,28 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W4 remains open pending final content-contract/W7 integration; W5 remains open; overall full-game design is not 100%.
 
 **Exact next step:** map each W4 content deliverable to its owning document and acceptance criterion, then run the final content-contract consistency pass before W7 integration.
+
+
+### Checkpoint BAL — W4 content ownership and acceptance map (2026-12-30)
+
+**Work completed:**
+- Added a W4 acceptance map assigning each bounded content deliverable to its authoritative document, specification acceptance condition, current status and later production/evidence gate.
+- Covered the 50-item roster, 18 building archetypes/interiors, weapons/ammunition, three vehicle archetypes, four crops/two animal groups, nine recipe families, deterministic stock/scenario fairness, and art/localization/level-placement handoff.
+- Clarified that static specification completion is distinct from runtime/seed simulation, playtests, asset/localization production, save compatibility and authored level prototypes.
+- Recorded W4 as a specification-level closeout candidate, not a final closure, pending W7 integration.
+
+**Files changed:**
+- W4_PRODUCT_OWNER_REVIEW_PACKET.md
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md
+
+**Commits:**
+- W4 packet: 71beca16b7d80c064d86bd1deda70abd90164b8a
+- Audit: 38af8bfbf2dd2a27759bf707f35756c44f11c82a
+- Recovery: recorded below.
+
+**Validation:** static ownership and acceptance mapping only; no runtime, seed simulation, playtest, asset production or Product Owner approval.
+
+**Status:** W4 is a specification-level closeout candidate pending W7 integration; W5 remains open; W7 remains open; overall full-game design is not 100%.
+
+**Exact next step:** begin W7 whole-design integration across product identity, player loop, system ownership, numeric baselines, narrative continuity, world scale, persistence and UX.
