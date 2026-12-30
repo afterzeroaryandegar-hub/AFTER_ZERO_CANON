@@ -798,3 +798,38 @@ Completed the vehicle roster integration against the three-family GDD direction,
 **Current status:** W4 now has a proposed 50-definition item/resource roster, four crop archetypes, two optional animal group archetypes, three vehicle archetypes, a compact weapon/ammunition roster, nine recipe families, three crafting workstation classes, 18-building distribution matrix and finite/renewable source classes. W4 remains in progress for exact item/vehicle data, recipe inputs/outputs/durations, loot placement balancing and production/capacity values. W3 and W5–W7 remain incomplete; W1 remains in progress. Overall full-game design remains NOT 100%. No implementation is authorized.
 
 **Exact next action:** audit the remaining W4 catalogs for cross-system completeness: weapon item definitions against combat roles, agriculture outputs against item categories, crafting recipes against actual inputs/outputs, and vehicle repair/fuel/cargo against economy ownership. Then identify the next largest content gap without reopening already bounded categories or expanding the city/rosters. Checkpoint each meaningful completion.
+
+
+### Checkpoint Y — W4 cross-system identity and output crosswalk (2026-12-30)
+
+Completed the next W4 consistency pass across item IDs, combat roles, crop/animal outputs, crafting, vehicle repair and economy ownership.
+
+**Validated mappings:**
+- Three melee roles and two firearm roles map to the five weapon item definitions; two ammunition families map to the two ammunition item definitions.
+- Four crop archetypes output into existing food categories. Crop identity and batch state are metadata, not four new item families.
+- Poultry outputs eggs; goats output milk. Both use existing animal-product IDs and the existing food safety/storage model.
+- Removed animal meat/slaughter from the baseline husbandry loop. No animal breeding/reproduction simulation is included; group counts change only through explicit acquisition, transfer, loss or death.
+- Seeds, compost and feed use the three existing agricultural/animal input IDs.
+- Vehicle repair uses shared mechanical, metal, electrical, battery, glass, lubricant and fuel resources; no separate vehicle-only component catalog.
+- The three vehicle archetypes share the common vehicle-fuel family.
+- Meal preparation, water treatment and preservation map to existing prepared-meal, treated-water and preserved-food IDs. Repair recipes update existing item condition rather than creating duplicate output IDs.
+- Special/general medicine crafting remains excluded.
+
+**Static consistency check:**
+- Active item/resource roster: 50 definitions; 50 unique IDs; no duplicates in Section 6.6.
+- Building distribution matrix: 18 rows, matching the 18 approved archetypes.
+- Combat role table: 5 weapon roles + 2 ammunition roles.
+- Vehicle roster: 3 unique archetype IDs (repeated in distribution/cross-reference tables, not extra archetypes).
+
+**Files changed:**
+- ITEM_RESOURCE_CONTENT_CATALOG.md — added Section 6.11 domain archetype/output crosswalk and refined legacy animal-product disposition.
+- AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md — clarified that baseline animal outputs are eggs/milk only and removed breeding/slaughter simulation.
+
+**Content commits:**
+- Item/domain crosswalk: e7ad46602977d44c8518a2f1040d3b7f128b0fbb
+- Animal output/reproduction boundary: 6fae74a044e7503b2585252e620eeb738eceab3d
+- No breeding simulation clarification: 8c9cd73b1bdf3a57a58bf83cc11f4a1d979566da
+
+**Current status:** W4's core roster and identity crosswalk is consistent. Remaining W4 work: exact per-item weights/stack/condition data, individual recipe input/output quantities and durations, loot placement balancing, and vehicle capacities/fuel/condition values. W3 and W5–W7 remain incomplete; W1 remains in progress. Full-game design remains NOT 100%. No implementation is authorized.
+
+**Exact next action:** define the remaining quantitative content baselines only where they affect player decisions: inventory weights/stack policy, core recipe input/output/duration bands, vehicle fuel/cargo/seat capacity and repair thresholds. Coordinate each value with GDD and system owners; use bounded tables, not dozens of near-identical variants. Then checkpoint.
