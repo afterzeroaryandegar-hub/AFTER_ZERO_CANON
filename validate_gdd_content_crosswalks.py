@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Focused static consistency checks for AFTER ZERO's proposed content crosswalks.
+
+Run from any directory:
+    python validate_gdd_content_crosswalks.py [repository-root]
+
+This validates selected Markdown registries only. It does not validate game runtime,
+balance, geometry, assets/licensing, localization completeness, save compatibility,
+or Product Owner approval.
+"""
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+
+FILES = {
+    "buildings": "BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md",
+    "crafting": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md",
+    "items": "ITEM_RESOURCE_CONTENT_CATALOG.md",
+}
+
+
+def section(text: str, start: str, end: str | None = None) -> str:
+    if start not in text:
+        raise ValueError(f"missing section heading: {start}")
+    tail = text.split(start, 1)[1]
+    if end is not None:
+        if end not in tail:
+            raise ValueError(f"missing end heading after {start}: {end}")
+        tail = tail.split(end, 1)[0]
+    return tail
+
+
+def table_rows(text: str) -> list[list[str]]:
+    rows: list[list[str]] = []
+    for line in text.splitlines():
+        line = line.strip()
+        if not line.startswith("|") or line.count("|") < 2:
+            continue
+        cells = [cell.strip() for cell in line.strip("|").split("|")]
+        if not cells or all(re.fullmatch(r":?-{3,}:?", cell or "") for cell in cells):
+            continue
+        rows.append(cells)
+    return rows
+
+
+def main() -> int:
+    root = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent
+    docs = {key: (root / name).read_text(encoding="utf-8") for key, name in FILES.items()}
+    errors: list[str] = []
+
+    building_doc = docs["buildings"]
+    craft_doc = docs["crafting"]
+    item_doc = docs["items"]
+
+    building_profiles = section(
+        building_doc,
+        "### 18.10 Proposed per-archetype blockout and capacity profiles",
+        "**Shared definition fields for every row**",
+    )
+    graph_templates = section(
+        building_doc,
+        "### 18.11 Proposed semantic room/portal graph templates",
+        "### 18.12 Construction-module anchor-to-room-graph binding",
+    )
+    binding_matrix = section(
+        building_doc,
+        "### 18.12 Construction-module anchor-to-room-graph binding",
+        "**Resolver binding requirements**",
+    )
+
+    building_ids = [row[0] for row in table_rows(building_profiles) if row and row[0].startswith("building.def.")]
+    graph_rows = [row for row in table_rows(graph_templates) if row and row[0].startswith("building.def.")]
+    graph_building_ids = [row[0] for row in graph_rows]
+    graph_ids = set(re.findall(r"\bbuilding\.graph\.[a-z_.]+\.v1\b", graph_templates))
+    binding_rows = [row for row in table_rows(binding_matrix) if row and row[0].startswith("construction.module.def.")]
+    binding_module_ids = [row[0] for row in binding_rows]
+    binding_graph_ids = set(re.findall(r"\bbuilding\.graph\.[a-z_.]+\.v1\b", binding_matrix))
+
+    if len(building_ids) != 18 or len(set(building_ids)) != 18:
+        errors.append(f"expected 18 unique active building profile rows; found {len(building_ids)}")
+    if len(graph_building_ids) != 18 or len(set(graph_building_ids)) != 18:
+        errors.append(f"expected 18 unique building graph rows; found {len(graph_building_ids)}")
+    if set(building_ids) != set(graph_building_ids):
+        errors.append(f"building/graph roster mismatch: missing={sorted(set(building_ids)-set(graph_building_ids))}, extra={sorted(set(graph_building_ids)-set(building_ids))}")
+    if not binding_graph_ids.issubset(graph_ids):
+        errors.append(f"module binding references unknown graph IDs: {sorted(binding_graph_ids-graph_ids)}")
+
+    room_grammar = section(building_doc, "## 7. Candidate interior and room archetypes", "## 8. Landmark and POI catalog")
+    known_rooms = set(re.findall(r"room\.[a-z.]+", room_grammar))
+    used_rooms = set(re.findall(r"room\.[a-z.]+", graph_templates))
+    if not used_rooms.issubset(known_rooms):
+        errors.append(f"graph templates reference unknown room archetypes: {sorted(used_rooms-known_rooms)}")
+
+    module_roster = section(
+        craft_doc,
+        "### 11.2.2 Bounded functional construction-module roster",
+        "### 11.2.3 Construction identity and placement limits",
+    )
+    active_modules = sorted(set(re.findall(r"construction\.module\.def\.[a-z_.]+", module_roster)))
+    repair_profiles = section(
+        craft_doc,
+        "### 11.2.10 Module-specific diagnosed repair profiles",
+        "### 11.3 Site suitability",
+    )
+    repair_rows = [row for row in table_rows(repair_profiles) if row and row[0].startswith("construction.module.def.")]
+    repair_module_ids = [row[0] for row in repair_rows]
+    if len(active_modules) != 12:
+        errors.append(f"expected 12 active module definitions; found {len(active_modules)}")
+    if len(repair_module_ids) != 12 or len(set(repair_module_ids)) != 12:
+        errors.append(f"expected exactly one repair profile for each of 12 modules; found {len(repair_module_ids)} rows")
+    if set(active_modules) != set(repair_module_ids):
+        errors.append(f"module/repair profile mismatch: missing={sorted(set(active_modules)-set(repair_module_ids))}, extra={sorted(set(repair_module_ids)-set(active_modules))}")
+    if set(active_modules) != set(binding_module_ids):
+        errors.append(f"module/host binding mismatch: missing={sorted(set(active_modules)-set(binding_module_ids))}, extra={sorted(set(binding_module_ids)-set(active_modules))}")
+
+    item_crosswalk = section(
+        item_doc,
+        "### 6.13 Per-entry common-field and condition-policy crosswalk",
+        "### 6.14 Stable profile, localization, asset and persistence binding policy",
+    )
+    item_rows = table_rows(item_crosswalk)
+    item_ids = {row[1] for row in item_rows if len(row) > 1 and row[1].startswith("item.")}
+    repair_item_refs = set(re.findall(r"item\.(?:material|tool)\.[a-z.]+", repair_profiles))
+    if len(item_ids) != 50:
+        errors.append(f"expected 50 item IDs in §6.13; found {len(item_ids)}")
+    if not repair_item_refs.issubset(item_ids):
+        errors.append(f"module repair references unknown item IDs: {sorted(repair_item_refs-item_ids)}")
+
+    if len(binding_rows) != 20:
+        errors.append(f"expected 20 module candidate-binding rows; found {len(binding_rows)}")
+
+    print("AFTER ZERO focused content crosswalk validation")
+    print(f"  active buildings: {len(building_ids)}; graph templates: {len(graph_building_ids)}")
+    print(f"  active modules: {len(active_modules)}; repair profiles: {len(repair_module_ids)}; candidate bindings: {len(binding_rows)}")
+    print(f"  room archetypes referenced: {len(used_rooms)}; item definitions: {len(item_ids)}")
+    if errors:
+        print("FAIL")
+        for error in errors:
+            print(f"  - {error}")
+        return 1
+    print("PASS — selected ID/count/reference crosswalks are internally consistent.")
+    print("NOTE — this is not runtime, geometry, balance, asset-rights, localization or save-compatibility validation.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
