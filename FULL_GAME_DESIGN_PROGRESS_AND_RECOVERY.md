@@ -1956,3 +1956,27 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 - No implementation, Godot, production or QA execution is authorized before the complete design dossier is presented and approved.
 
 **Exact next action:** continue vehicle fuel arithmetic check against Section 4 tank capacities; then inspect the full driving/condition/cargo/route crosswalk for duplicated modifiers. After that resume W6 open items from Checkpoint AT. Keep this work on the same branch and checkpoint each substantial batch.
+
+
+### Checkpoint AV — Vehicle fuel arithmetic and modifier ownership verified (2026-12-30)
+
+**Work completed:**
+- Verified all three archetypes' tank/consumption arithmetic:
+  - Passenger car: 20 L ÷ 8 L/100 km = 250 km.
+  - Pickup: 30 L ÷ 12 L/100 km = 250 km.
+  - Light cargo van: 25 L ÷ 10 L/100 km = 250 km.
+- Confirmed the stated 250 km is a consistent standard-road planning baseline, not a guaranteed range.
+- Confirmed the vehicle system is the sole owner of its fuel-consumption modifiers: rough surface +20%; cargo above 75% of cargo limit +10%; sustained aggressive driving +10%; diagnosed fault below condition 50 +10%; total additive cap +40%.
+- Confirmed fuel consumption is based on actual distance and authoritative movement intervals, not rendered frames; baseline idling consumes no fuel.
+- Confirmed Environment provides surface/visibility context and does not define a second fuel multiplier. Navigation/regional simulation supplies route distance/access/travel estimates. No second route-level consumption modifier was found in the reviewed vehicle contract.
+- Confirmed condition is one 0–100 index with the five established bands; a diagnosed fault is a discrete explanatory flag, not a second durability meter.
+- No source design changes were necessary; the values and ownership rules were already consistent.
+
+**Verified source blobs:**
+- Vehicle design: 3ce25d2c54544855189d65c771b31d34972a1a3c
+- Recovery log before checkpoint: 0a4dcf4cba30f390ec83b1c1fb7cbddfb352a200
+- Completion audit before checkpoint: 335cfbd8525f9fc59e2a74baa9dc9bf8d3458eb3
+
+**Current status:** W3 remains design-specified with Proposed values, pending W7 contradiction audit and Product Owner review. W6 remains in progress. W1/W2/W4/W5/W7 remain open. Overall design NOT 100%. No implementation is authorized.
+
+**Exact next action:** resume W6 from Checkpoint AT. Inspect Art Bible and UX spec against the current GDD; complete the dedicated Audio Bible only if no existing authoritative audio document already covers it. Then reconcile animation coverage and visual palette/readability against the four-area compact-city and stylized-realistic 3D canon. Do not invent new districts or excessive art-production minutiae.
