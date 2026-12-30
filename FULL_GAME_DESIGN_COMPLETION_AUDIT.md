@@ -553,3 +553,14 @@ The design may be reported as 100% complete only after W1–W7 are authored and 
 - These checks are static specification reconciliation only; distribution probability, playtest fairness, item/recipe balance and runtime transaction behavior remain unvalidated.
 
 **W4 status:** IN PROGRESS. Quantitative unit conventions and the special-medicine source contract are reconciled at the document level. Remaining work includes deterministic loot/stock balancing, condition-profile validation, representative loadout checks and final catalog integration.
+
+
+### 3.38 Progress update — 2026-12-30 (W4 deterministic essential-resource fairness)
+
+- Made the food/water fairness rules operationally testable at the design level: a path counts only when its source exists, usable stock or valid production is non-zero, access/routes permit acquisition, and any required actor/service is available. Untreated water counts only with a reachable valid treatment path and inputs.
+- Clarified path independence: two paths must use different source locations and cannot share the same single blocked route or unavailable actor/service dependency.
+- Preserved the existing scenario minimums: S01 and S02 each require at least one reachable non-home path for food and safe water; S03 requires at least two distinct reachable non-home paths for each, in addition to the protected starting-home balance.
+- Added seed rejection/regeneration when the minimums fail. The system must not spawn supplies, teleport stock or silently reopen a blocked site to satisfy fairness.
+- This is a design-level validation contract. Actual per-seed route reachability and stock outcomes still require later deterministic simulation/production validation and are not claimed as tested.
+
+**W4 status:** IN PROGRESS. Essential-resource fairness rules are now explicit and testable; actual seed-level balance and loot/stock tuning remain unvalidated.
