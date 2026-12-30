@@ -140,6 +140,8 @@ The nine families in Section 4.1 receive one representative baseline recipe each
 - Repair restores one condition band at most per completed work order. It cannot restore an Inoperable item unless the item profile explicitly permits that repair.
 - Recipe outputs are existing catalogued items or condition/world-state changes. No recipe creates a new item identity outside the 50-item roster.
 - Meal preparation and preservation do not create net food quantity. Water treatment preserves source quantity. Compost preparation changes plot readiness, not crop yield directly.
+- Water consumed by a recipe is reserved from physical stock before work begins and is unavailable for drinking or another job while reserved. If that stock contributes to a community WDSU projection, the reserved quantity is excluded from accessible/unreserved WDSU exactly once; recipe completion consumes it, while valid cancellation releases only unconsumed water.
+- A 0.5 L safe/treated bottle represents 0.25 WDSU only while it remains available as safe drinking water. Its use as a recipe input removes that drinking-water equivalent from the community projection; it does not create or destroy physical water outside the declared recipe transaction.
 - Survival §3.8 owns per-item Hunger/Thirst values. Basic ration and safe-water anchors are approved; other food restoration values are Proposed and require balance validation.
 
 **Transaction and interruption rules:**
