@@ -1361,3 +1361,13 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 - Updated Matrix §§4 and 9.1 and Economy §9.2. No MVP fields, save payload, restore order or product balance values changed.
 - W7 pass 15 records the targeted reconciliation. Score remains 79/100 because this closes a terminology/ownership ambiguity but does not satisfy the remaining exhaustive-reference, typed-schema or executable evidence criteria. No points added.
 - Targeted static document review only. No validator, implementation, runtime, save/load, replay, failure-injection, migration, simulation, playtest, usability or performance test was run.
+
+
+### 3.85 W7 content identity and persistence owner crosswalk (2026-12-30)
+
+- Compared CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md §9 with the food-freshness ownership contract established in Matrix §§4 and 9.1 and Economy §9.2.
+- Corrected the identity handoff: Inventory owns physical item quantity/custody and non-food condition/durability; Economy/Storage owns one perishable-food freshness batch record and elapsed-exposure accumulator independent of custody. Inventory references that record and does not own or advance freshness.
+- Corrected Persistence §4 owner rows: Economy/Storage explicitly owns the persistent food freshness record; Agriculture owns crop/animal process state and production claims, not post-harvest physical food quantity/custody/freshness.
+- No namespace, catalog revision, serialized schema, migration, MVP field, save payload or restore-order change was introduced. Version dimensions remain separate.
+- W7 pass 16 records the targeted crosswalk. Score remains 79/100; no points added because the exhaustive specialist sweep, typed schemas, executable reference validation and restore/recovery evidence remain open.
+- Targeted static document comparison only. No executable validator, implementation, runtime, save/load, migration, failure-injection, simulation, playtest, usability or performance test was run.
