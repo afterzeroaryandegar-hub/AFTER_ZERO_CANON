@@ -1316,7 +1316,7 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 | W3.6 Inventory, progression and cross-system player interfaces | 2 | 1 | ITEM CATALOG §§2–4, 6–10; PROGRESSION §§3–15; ownership and competency models exist, but final values and integrated balance remain incomplete. |
 | **W3 subtotal** | **20** | **16** | |
 | W4.1 Stable IDs and finite active item/building rosters | 3 | 3 | ITEM CATALOG §§3, 6.6, 6.9–6.12; WORLD_DISTRICT_BIBLE §7.4; static 50-item/18-building checks recorded in Audit §3.75. |
-| W4.2 Required definition fields, weights/stacks and variants | 3 | 2 | ITEM CATALOG §§4, 6.12; building/vehicle/crop/animal schemas exist, but complete field-level validation across every content family is not yet evidenced. |
+| W4.2 Required definition fields, weights/stacks and variants | 3 | 2 | ITEM CATALOG §§4, 6.12; WORLD_DISTRICT_BIBLE §7.4; BUILDING_INTERIOR catalog §§9.1, 18.1–18.3; VEHICLE §4; AGRICULTURE §§6.4, 8.3; CRAFTING §§4–5, 11.2; FULL_GAME_CONTENT_ROSTER §7. Common templates and bounded rosters exist, but per-entry building/vehicle/animal validation and most construction-module geometry/cost/capacity/labor/durability fields remain open. |
 | W4.3 Weapon, vehicle, crop, animal and recipe content mappings | 3 | 2 | COMBAT §8.6; VEHICLE §4; AGRICULTURE §§6.4, 8.2–8.5; CRAFTING §4; rosters are bounded, but several detailed entries remain Proposed. |
 | W4.4 Source/destination, stock, quality and production inputs | 3 | 3 | ITEM CATALOG §§2, 9–14; ECONOMY §§6–9; AGRICULTURE §§6.6.1, 8.5.2; W7 pass 11 and Audit §3.80. |
 | W4.5 Scenario guarantees, scarcity and deterministic supply | 3 | 2 | ECONOMY §§7.1.4–7.1.5; scenario fairness and deterministic stock contracts exist, but seed/scenario simulation and full cross-catalog validation remain open. |
@@ -2193,4 +2193,23 @@ The one-point difference is the W5.5 criterion (succession, causal ledger and no
 The §3.81 summary has been corrected to match the detailed criterion table. Older W7 pass notes that state 79/100 are historical snapshots and are superseded by the current §4.1 calculation; recent terminology/ownership edits did not earn this point. The score remains a document-coverage measure, not implementation, balance, QA, approval or project-completion percentage.
 
 **Current status:** 80/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; production evidence gates remain separate.
+
+## 64. Content-family definition-field coverage crosswalk — Proposed
+
+**Finding:** W4.2 was partially earned because common templates and bounded rosters existed, but the exact scope of missing per-entry fields across content families was not consolidated in one traceable register. The absence of a single crosswalk made it difficult to distinguish a defined template from a complete set of content records.
+
+**Correction applied:** FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md §7 now maps the required definition/record fields, authoritative sources, current documented coverage and remaining gaps for:
+- 50 item/resource definitions;
+- 18 building archetypes;
+- 3 vehicle archetypes;
+- 4 crop archetypes;
+- 2 animal group archetypes;
+- 9 recipe families and 9 representative recipes;
+- 5 construction project families and 12 construction modules.
+
+The roster index now also includes the nine recipe/work-order families. The crosswalk explicitly records that the 12 construction modules are not content-ready: most geometry, footprint, material costs, labor/time, capacity/effect, durability and host details remain open. Building, vehicle and animal per-entry validation also remains incomplete.
+
+**Scoring:** W4.2 remains 2/3. The new crosswalk improves traceability but does not populate missing content fields or validate every active entry; no point is added. The total documented design coverage remains 80/100, with 20 withheld.
+
+**Validation boundary:** static source-document comparison only. No generated data schema, automated catalog validator, content-reference scan, scenario simulation, asset validation, balance simulation or runtime test was run. No new content ID, recipe, module, building, archetype or MVP feature was created.
 
