@@ -1374,3 +1374,51 @@ Completed a targeted contradiction scan across GDD, Survival, Item Catalog, Craf
 **Current status:** W4/W5 quantitative baselines are substantially integrated but still require balance validation and final W7 audit. W1, W3, W6 and W7 remain open; W2 requires final story/ending integration. Full-game design remains **NOT 100% complete**. No implementation or Godot work is authorized.
 
 **Exact next action:** begin W3 quantitative integration audit. Fetch and reconcile GDD Sections 6–9 and 19.3.1 with Survival/Health/Medical, Zombie AI/Perception, Combat/Weapons, Movement/Camera and Environmental Exposure. Preserve bite-only infection, 24-hour active + 48-hour critical window, special medicine rules, zombie slow movement/no running, and no additional survival micro-meters. Identify stale values, undefined decision-critical thresholds and duplicate ownership; correct only what the existing approved design supports, then checkpoint.
+
+
+### Checkpoint AJ — Network interruption recovery point; W3 source audit staged (2026-12-30)
+
+**Reason for checkpoint:** the connection became unstable during the W3 quantitative integration audit. No W3 content edits were made in this interrupted pass. This checkpoint records the exact staged source set so work can resume without repeating the discovery phase.
+
+**Current working branch:** \`docs/documentation-organization-2026-12-29\`
+
+**Latest completed checkpoint before this interruption:** Checkpoint AI, recovery commit \`500a7cb71b628498aa3fac0f9e7d06dcdb91cfe6\`, audit commit \`043635b651925fd4d1795d7649c5d4bf29ffce08\`.
+
+**W3 source documents fetched and staged for audit:**
+- GDD.md — SHA \`5a71604522d86f8b652ee6aa02cc528b0ecd3e0a\`
+- PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md — SHA \`0f1e5bafc757eaec9a584f54f0650a66a31d0591\`
+- ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md — SHA \`9941aa8e2d1dfa397c5e02e5539d42e745ef5bb2\`
+- COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md — SHA \`64564c31093acdb401209d78478032f149111c88\`
+- WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md — SHA \`29c082c94e2f77051d115a54618c91460c8ce855\`
+- PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md — SHA \`b9423e9f7ab7d7eed5d332830316ffc67f6db0f3\`
+
+**Recovery/audit document versions at the start of this checkpoint:**
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — SHA \`186fb00f5da3b955bd62ac5ef4969c9f9c8b8ba4\`
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — SHA \`e0e62705c5cdf1498538ab1fcb8cfcddd759ab91\`
+
+**What was done before interruption:**
+- Retrieved the seven source documents above from the working branch.
+- Began extracting decision-critical quantitative rules for GDD Sections 6–9 and 19.3.1, survival/health/infection, zombie perception/behavior, combat/weapons, environmental exposure and progression.
+- No edits were made to W3 source documents during this interrupted pass; no unsupported numeric values were introduced.
+
+**Preserved design constraints for the next audit:**
+- Infection is bite-caused only.
+- Active infection window: 24 hours; critical window: 48 hours; special medicine is required under the already-authored treatment rules.
+- No fever/weakness progression states.
+- Cold boundary below 5°C; heatstroke boundary above 30°C.
+- Zombies do not run; retain the approved slow movement profile.
+- Zombies cannot enter buildings through windows.
+- Combat is not the only valid response; stealth, evasion and rerouting remain meaningful.
+- Do not add survival micro-meters or unnecessary simulation complexity.
+- This pass is an audit of existing authored values and contradictions, not authorization to invent new canon.
+
+**Exact next action on resume:** fetch the latest versions of the six W3 source documents and this recovery log again (do not rely on the SHAs above if branch head has moved). Then inspect and compare:
+1. GDD Sections 6–9 and 19.3.1.
+2. Survival/Health/Medical numeric thresholds and infection timeline.
+3. Zombie speed, perception ranges, memory/search/attack rules and building-entry restrictions.
+4. Combat damage/weapon durability/noise/recovery rules.
+5. Cold/heat exposure thresholds and environmental modifiers.
+6. Progression effects and whether any duplicate ownership or conflicting numeric rule exists.
+Correct only proven contradictions; otherwise document the open decision-critical gaps. Commit each meaningful correction, then immediately update this recovery log and completion audit.
+
+**Status:** W3 audit is staged but not completed. W1, W3, W5, W6 and W7 remain open; W2 still requires final story/ending integration. Overall full-game design remains **NOT 100% complete**. No implementation, Godot work or production work is authorized.
