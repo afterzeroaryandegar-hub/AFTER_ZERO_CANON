@@ -249,6 +249,27 @@ The full-game baseline uses four crop archetypes only. They are broad gameplay r
 - Crop failure, spoilage and harvest quantities must come from actual plot/weather/storage state, not a scripted guarantee.
 - Additional species are excluded from the baseline roster unless they introduce a materially different gameplay role and receive Product Owner approval.
 
+### 6.4.2 Crop cycle and yield baselines — PROPOSED
+
+A **standard plot** is one fixed gameplay planting unit; do not expose square metres, per-row spacing or per-plant inventory. A small farmstead/garden supports one or two standard plots. Each plot grows one crop archetype per cycle.
+
+| Crop | Valid growth window | Typical cycle | Successful standard-plot output |
+|---|---|---:|---:|
+| CROP_POTATO | Spring planting; warm-season growth | 70–90 in-game days | 8–12 fresh-produce batches (4–6 FDSU) |
+| CROP_BEAN | Warm-season planting/growth | 50–70 in-game days | 6–10 batches (3–5 FDSU); may be preserved/dried |
+| CROP_CABBAGE | Spring or autumn where climate permits | 60–80 in-game days | 6–10 batches (3–5 FDSU) |
+| CROP_TOMATO | Warm-season planting/growth | 60–80 in-game days | 6–10 batches (3–5 FDSU) |
+
+**Yield outcomes:**
+- Failed cycle: 0 output, only when a visible major cause invalidates production (wrong season/climate, prolonged water failure, severe plot damage or loss of required labor).
+- Poor cycle: lower end of the crop's output range, caused by a visible/manageable shortage such as limited water or delayed care.
+- Normal cycle: middle of the range under adequate conditions.
+- Strong cycle: upper end of the range when conditions and care are favorable; no yield beyond the table maximum.
+- One seed batch is consumed per planting cycle. No guaranteed seed return or self-replicating crop loop.
+- One compost sack prepares one plot for a cycle; compost does not directly multiply yield. Any fertility effect must remain within the stated crop output maximum.
+- A farmstead's on-site food stock is capped at 8 FDSU at one time. If storage is full, output remains unharvested or is transferred to a valid alternate store; it is never deleted or silently created.
+- These are seasonal/plot-level cycles, not daily player-managed farming schedules.
+
 ### 6.5 Growth model
 
 Growth should be advanced through bounded time steps or scheduled stage transitions, not per-frame simulation of every plant. Crop suitability should use broad seasonal windows and a small number of growth stages, not daily player-managed planting calendars.
@@ -378,6 +399,21 @@ The player should primarily set a care policy and respond to exceptions. Routine
 - Population cannot grow without limit; enclosure, feed, water and labor constrain it.
 - Production must not create a self-sufficient infinite loop without ongoing inputs and maintenance.
 - Exact yield, intervals and reproduction rules remain unresolved.
+
+### 8.5.1 Animal group output and care baseline — PROPOSED
+
+Animal production is a small supplemental source, not a replacement for scavenging, trade or crops.
+
+| Group | Standard group abstraction | Feed use | Output per valid 7-day interval |
+|---|---|---|---|
+| ANM_POULTRY | One small group of 4–6 laying birds; group state, not individual simulation | 1 item.animal.feed sack (2 kg) | 1–2 six-egg cartons (0.5–1 FDSU) |
+| ANM_GOAT | One small group of 2 goats; group state, not individual simulation | 2 item.animal.feed sacks (4 kg) | 1–2 one-litre milk containers (0.5–1 FDSU) |
+
+- Both groups require reliable clean-water access, shelter/enclosure, basic care and available feed. If any critical requirement fails, output pauses; no free output is generated.
+- Care is represented as one routine group-level task per in-game day, delegated where possible. Do not simulate individual feeding, milking, egg-laying or veterinary schedules.
+- Output is committed once per seven in-game days only while the group is production-ready. Partial intervals do not create fractional output.
+- No breeding, slaughter, meat output, individual animal inventory or hidden animal replacement occurs.
+- The farmstead's 8 FDSU on-site stock cap applies to combined crop and animal food stock. Overflow requires valid storage/transfer; production pauses if no destination exists.
 
 ### 8.6 Animal welfare and tone
 
