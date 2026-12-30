@@ -5,6 +5,33 @@
 
 ## Current checkpoint
 
+### Checkpoint M — Community FDSU/WDSU and player-meter scale boundary (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 1900ec84649963e36e1e9142dca7a71e8e02bd55 (Checkpoint L).
+
+**Work completed:**
+- Compared approved personal survival rates (Hunger −1/hour; Thirst −2/hour; basic food +35; safe water +40) with proposed community planning units and item restoration values.
+- Identified and quantified the distinct simulation scales: one 0.5 L water unit restores 20 hours of the player's abstract Thirst depletion, while community WDSU is 2.0 L/adult-day; food package restoration values also do not map one-to-one to FDSU coefficients.
+- Preserved the approved GDD meters and clarified in Economy §7.1.2 that FDSU is a coarse mixed-diet planning equivalent and WDSU is a physical 2.0 L allowance, neither directly derived from player meters.
+- Recorded the remaining nutritional-adequacy and cross-scale balance review as Proposed, rather than claiming it is resolved.
+- Updated W7 and the Full-Game Design Completion Audit.
+
+**Files changed and commits:**
+- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md — cb27bf03db6d6afbe3b3482803c86c8cc0d4f3e0.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 00912d04845baa7391936d1c26dd25e007340d39.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 55aa8af8afea4482ad696d78e62813cf94f30723.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint pointer update.
+
+**Validation:** arithmetic and document-level abstraction review only. No nutrition analysis, simulation, playtest or balance validation was run. No approved GDD values were changed.
+
+**Score/status:** 79/100 documented design coverage unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. Community-unit details remain Proposed; MVP unchanged.
+
+**Unresolved / exact next action:** review crop/animal production yields and water/labor input profiles against the FDSU/WDSU planning scale, then continue the remaining numerical baselines and explicit abstraction boundaries.
+
+---
+
 ### Checkpoint L — Vehicle fuel item and litre-unit reconciliation (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
