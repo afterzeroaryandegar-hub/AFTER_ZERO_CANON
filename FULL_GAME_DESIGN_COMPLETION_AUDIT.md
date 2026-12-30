@@ -1572,3 +1572,17 @@ At the 22-person initial planning baseline, Economy's 1 FDSU + 1 WDSU per adult-
 Economy §7.1.2 now defines usable-supply gating: Fresh/Use Soon perishable food counts; Spoiled/Unsafe food contributes zero; raw ingredients are potential supply only with valid processing; WDSU excludes untreated/animal-care-only water and reserved or in-transit stock. Agricultural and animal-care water remains a separate physical-litre production draw, not a second human WDSU debit.
 
 **Evidence boundary:** arithmetic and document-level ownership/state review only. No scenario stock simulation, spoilage simulation, reserve-coverage playtest, nutrition validation or runtime test was run. FDSU/WDSU and stock bands remain Proposed.
+
+---
+
+## 24. Production-water source, reserve and recipe-output audit — 2026-12-30
+
+The latest cross-system pass formalizes a single Economy-owned bulk site-water ledger for irrigation and animal care. Source classes are finite stored water, explicitly authored finite/residual utility supply, authored natural sources, committed deliveries and captured rainfall only through an explicit capture/storage transaction. Rainfall demand offsets are not stock deposits. Water suitability does not create a second physical stock; only validated human-safe water contributes WDSU.
+
+Production reservations may use dedicated production-water stock or accessible water above the two-day protected human reserve. A draw that breaches that reserve is rejected absent explicit emergency authorization; falling below the three-day operating target triggers the existing warning. Agriculture's irrigation and animal-care rules now state this constraint directly.
+
+The nine representative recipe definitions carry proposed version 1. Treated-water output requires authoritative safety validation before use as WDSU or food-preparation input. Workshop repair no longer ambiguously creates new devices from incomplete component profiles; it repairs an existing compatible device. The shelter build recipe resolves to one explicit barrier-segment module definition.
+
+Route topology ownership is now consistently World/District across route references in World District, Vehicle, Regional Simulation and the cross-system matrix; the exact owner-scoped route tuple is used without a parallel route namespace.
+
+**Evidence boundary:** targeted static document and arithmetic review only. No source-availability simulation, reserve stress test, recipe execution, runtime, save/load, migration or playtest was run. All new water-source, recipe and construction definitions remain Proposed.
