@@ -65,8 +65,8 @@ Do not assume:
 - that all communities accept the same exchange medium;
 - that any specific faction controls a particular supply chain;
 - exact authored city layout or district placement; the city itself is fictional and compact;
-- exact stock levels and population sizes; GDD 1.1 proposes an abstract starting baseline of 1 food unit and 1 clean-water unit per adult per in-game day, but this is Proposed and does not define final item quantities, nutrition, or production yields;
-- a guaranteed source of fuel, ordinary medicine, ammunition, food, or clean water. The special Zombie Infection medicine is the exception: Survival/Medical requires one valid, discoverable access path per valid World Seed, with a non-duplicating fallback rule;
+- exact community population sizes and scenario-specific final stock instances; the 1 FDSU + 1 WDSU per adult/day demand baseline, physical-item conversion, and bounded per-building stock ranges are proposed in Sections 7.1.2–7.1.4; final population totals and production yields remain open;
+- a guaranteed source of fuel, ordinary medicine or ammunition. Food and safe-water access follow the protected opening balance and multi-route fairness rules in Section 7.1.4. The special Zombie Infection medicine has its separate one-entitlement discoverable path and non-duplicating fallback;
 - that pre-collapse commercial prices remain meaningful after collapse.
 
 ## 3. Economy architecture: five connected layers
@@ -337,7 +337,7 @@ The following ranges are starting content bands for one building instance. They 
 | Main workshop | 0–1 FDSU + 0–1 WDSU | 1–3 general tool sets; 2–5 each across wood/metal/mechanical components; 1–3 lubricant units; 0–5 L fuel | Stock follows workshop use and recorded deliveries. |
 | Warehouse/cargo storage | 0–20 FDSU + 0–20 WDSU, only if manifest supports it | One primary manifest category 6–20 standard units; optional secondary category 0–8 | One or two coherent cargo categories, not a random warehouse of every rare item. |
 | Small municipal utility facility | 0–1 FDSU + 0–2 WDSU | 2–5 electrical packs; 2–4 batteries; 1–3 mechanical packs; 0–8 L fuel | Tied to the actual utility node and its recorded service stock. |
-| Small farmstead/garden | 0–8 FDSU + 0–2 WDSU, depending on actual harvest/water | 1–3 seed batches; 1–4 compost sacks; 1–4 feed sacks; 0–3 FDSU of eggs/milk from actual group output | No harvest or animal output without valid season, plot/group, labor, water/feed and storage. |
+| Small farmstead/garden | 0–8 FDSU total from actual crop and animal output; 0–2 WDSU only where a safe source exists | 1–3 seed batches; 1–4 compost sacks; 1–4 feed sacks | No harvest or animal output without valid season, plot/group, labor, water/feed and storage; crop and animal output share the 0–8 FDSU cap. |
 | Detached/row houses | 1–3 FDSU + 1–2 WDSU | 0–1 household tool set; 0–1 dressing; 0–2 clothing items | Small finite household stock; occupancy/history can reduce it to zero. |
 | Small apartment block | 3–8 FDSU + 2–6 WDSU aggregate | 0–2 general tool sets; 0–2 dressings; 0–3 physical records | Aggregate household/shared storage; do not generate stock per floor or every apartment automatically. |
 | Local pharmacy | 0–1 FDSU + 0–1 WDSU | 2–5 general medicine doses; 1–4 dressings; 0–1 medical kit | Special medicine only if selected as the one entitlement source. |
