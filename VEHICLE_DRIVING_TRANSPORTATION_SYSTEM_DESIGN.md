@@ -72,7 +72,7 @@ No proposal becomes canon merely by appearing in this document.
 | Zombie hearing | Zombie AI/perception | Receives engine, impact, horn, and alarm sound events |
 | Weather/surface context | Environment | Supplies surface and visibility context |
 | Collision geometry | Physics/world | Reports bounded contact and impact context |
-| Occupant health | Character/health | Resolves occupant injury exactly once |
+| Occupant health | Survival/Health | Resolves occupant injury and health consequences exactly once; Vehicle owns only vehicle damage/condition |
 | Routes and estimates | World/District owns route topology; Navigation/Regional Simulation resolves status | Supplies route status, distance, access, and travel estimates; vehicle journeys reference the owner-scoped route tuple |
 | Community authority | Community/faction | Validates driver, passenger, ownership, permissions, and assignments |
 | Persistence | Save layer | Serializes authoritative state once |
