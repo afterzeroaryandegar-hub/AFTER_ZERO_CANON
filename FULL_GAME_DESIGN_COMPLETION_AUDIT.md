@@ -134,6 +134,14 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Landmark guidance is bounded to one principal landmark per map area; old references to large markets, towers, transit hubs and dense districts have been removed as default assumptions.
 - W4 remains in progress; vehicle archetype detail, item values, recipe data and loot balancing remain open.
 
+### 3.8 Progress update — 2026-12-30 (vehicle roster)
+
+- The vehicle roster is bounded to three proposed archetypes: compact passenger car (4 seats), utility pickup (4 seats) and light cargo van (3 seats).
+- All three use one common vehicle-fuel family; no grade split, alternative propulsion or additional vehicle class is included in the baseline.
+- Vehicle availability is mapped to the four city areas and three starting scenarios. No working vehicle is guaranteed near the starting home, and no main quest requires vehicle ownership.
+- Vehicle repair parts reuse the 50-definition shared item/resource roster rather than creating a separate component catalog.
+- W4 remains in progress for exact capacities, fuel/condition balance, item weights, recipe data and loot placement.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
