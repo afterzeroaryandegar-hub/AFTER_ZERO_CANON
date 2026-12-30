@@ -770,3 +770,14 @@ No arithmetic or ownership contradiction was found in the checked passages. The 
 **Status:** W5's core population/support ownership is aligned with persistence and regional travel at specification level. W5 remains IN PROGRESS pending UI/management readability review, scenario validation and Product Owner review; W4 and W7 remain open; overall design is NOT 100%.
 
 **Exact next action:** inspect the community-management UI contract and representative scenarios for actionable shortage/commitment feedback without micromanagement; then compile W5 closeout evidence and remaining validation gates for W7.
+
+
+### 3.54 W5 closeout validation scope correction (2026-12-30)
+
+- Updated Community Simulation §21 to include the new §4.8 transition contract and the Persistence/Regional Travel ownership reconciliation.
+- Made the remaining scenario-validation requirement explicit: recruitment, guest hosting, travel handoff, return/cancellation and player-community creation must be checked against one-member/one-bed/one-supplier accounting. This remains a validation gate, not a completed simulation result.
+- UI review remains limited to actionable shortages, commitments and blocked work without per-survivor micromanagement.
+
+**File changed:** `FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md`.
+**Commit:** `cf6016605fd0cba5f7e75bfc1e4f74b886984056`.
+**Status:** W5 remains open; no Product Owner approval or scenario/runtime validation is claimed.
