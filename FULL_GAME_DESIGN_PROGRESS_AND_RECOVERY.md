@@ -5258,3 +5258,25 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Exact next action:** materialize typed records from their existing authoritative owner documents without creating duplicate sources of truth. Start with the 50 ItemDefinition records using §4, §§6.12–6.15, §8 and §9; include exact IDs/versions, weights/stacks/condition, category tag, empty functional arrays, profile/persistence/provenance bindings and deterministic localization/asset keys. Then build the deterministic static validator required by §16.1 and expand the same validation contract to nine recipes, twelve modules and eighteen building definitions. Keep actual localized text/assets/rights and unlinked placed geometry as explicit open evidence; do not invent them.
 
 **Status:** active work may continue; this is a checkpoint, not a pause instruction.
+
+### Checkpoint CF — Functional tags assigned to all 50 item definitions (2026-12-31)
+
+**Repository:** afterzeroaryandegar-hub/AFTER_ZERO_CANON  
+**Branch:** docs/documentation-organization-2026-12-29  
+**Verified branch HEAD before this recovery-log update:** 9b9d1cdef16ae6229b1618f02c9c0ca807c8e997.  
+**Recovery-log blob SHA before this update:** cfdc39d3c1da8ceaf7f7e430011a42ae21ef304b.
+
+**Work completed since Checkpoint CE:**
+- ITEM_RESOURCE_CONTENT_CATALOG.md §6.15 assigns functional_tags arrays to all 50 active item IDs; §6.15.1 declares the complete 72-string proposed tag vocabulary, consumer owner and scope. Exact item_id and domain-owner rules remain authoritative; tags do not create compatibility or gameplay behavior. File commits: 5a834ba21795802f18f9b1f155e5bf4da9c43064 and 8e6ef3c641324c2c385d784676a5aeb3fe614333.
+- Focused static cross-document comparison confirmed exactly 50 item rows in §6.13 and 50 tag rows in §6.15 with identical item ID sets, no duplicates, 72 assigned unique tag strings and 72 registered unique tag strings, with no missing or extra tags.
+- validate_gdd_content_crosswalks.py was expanded to validate the item/tag row identity match, 72-tag registry equality, and per-row duplicate tags in addition to the existing building/module/repair/graph/item/recipe checks. Latest script commit: 9b9d1cdef16ae6229b1618f02c9c0ca807c8e997.
+- FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md §7, FULL_GAME_DESIGN_COMPLETION_AUDIT.md §96 and W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md §99 record this progress. Latest commits: roster 864f919f63a04dcea141791f72bafdb21a5fe355; Audit f37597c32beaab1d33a73085b2d8af72089f18e4; W7 84ccc6903d9360563e82364af79f734c2bc371a0.
+
+**Validation limits:** the content equality checks above were performed from fetched Markdown text; the repository validator has not been executed against a local checkout. Consumer-owner confirmation of accepted tag subsets, typed machine exports, recipe functional-tag arrays, localization strings, actual assets/rights, and runtime compatibility remain open.
+
+**Score/status:** unchanged at **97/100 documented design coverage, 3 points withheld**. W4.2 remains 2/3; W7.1 2/3; W7.5 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%. Approved Canon and MVP 0.1 unchanged.
+
+**Exact next action:** define the nine representative recipe functional tag arrays and the exact owner vocabulary/acceptance semantics; then extend the focused validator to check recipe tag sets and the remaining vehicle/crop/animal/building references. Keep asset/localization production and geometry/runtime validation separate from design coverage. After W4.2 evidence is complete, execute W7.1 exhaustive authority/reference reconciliation and W7.5 independent closeout.
+
+**Status:** active work may continue; this checkpoint is not a pause instruction.
+
