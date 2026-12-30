@@ -2090,3 +2090,17 @@ Persistence §4 already contains the matching split between Character/Social and
 
 **Validation boundary:** targeted static field-owner/restore review only. Exact schema types, nullability, versioning, local-to-regional journey transitions, transaction participant ordering, save/load and failure-injection tests remain open. The 79/100 documented design-coverage score is unchanged; this consistency correction does not independently earn points. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged.
 
+## 56. Player-control and persistent character identity separation audit — Proposed
+
+**Finding:** the Ownership Matrix and Persistence registry used a stable player ID/identity-customization row alongside a stable Character/Social person identity. The intended relationship was not explicit enough to prevent a future implementation from treating player-control identity and the persistent person as duplicate identities.
+
+**Correction applied:**
+- Player/Character now owns player-control identity, the controlled-character reference, player-actor transform and player-specific control state.
+- Character/Social owns the persistent person's stable `character_id`, attributes, persistent appearance state where applicable, relationships, episodic memory, beliefs and roster lifecycle.
+- The control reference resolves to exactly one Character/Social person. It is not a second person ID, alias or replacement.
+- Ownership Matrix §§4 and 9.1 and Persistence §4 now use matching field families and owner boundaries.
+
+**Sources:** CHARACTER_BIBLE.md §§4, 6, 10 and 21; TECHNICAL_ARCHITECTURE.md §5; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§4 and 9.1; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §4.
+
+**Validation boundary:** targeted static identity/ownership review only. Character switching, player/NPC transform persistence, exact serialized IDs, restore dependency and duplicate-person tests remain open. No runtime, save/load or identity-migration test was run. The 79/100 documented design-coverage score is unchanged; this clarification does not independently earn points. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged.
+
