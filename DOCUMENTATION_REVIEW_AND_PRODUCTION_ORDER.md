@@ -116,7 +116,7 @@ Approval, design coverage and evidence are separate status axes; never collapse 
 - **Needs Validation:** a rule or value requires prototype, measurement, automated checks or documented evidence.
 - **Implemented / Tested:** use only when the relevant code/build and test evidence exist. A completed document is not implementation evidence.
 
-A specialist document may quote approved constraints while its new content remains Proposed. A full-game design package can be 100% design-specified while its recommendations still await Product Owner approval. Full-game design completion is not implementation, balance proof, QA completion or release approval.
+A specialist document may quote approved constraints while its new content remains Proposed. Under G-006, the design director may complete and reconcile Proposed recommendations without item-by-item approval pauses; the Product Owner reviews the consolidated package later. A full-game design package can be 100% design-specified while recommendations remain Proposed pending that review. Proposed status must never be represented as Approved Canon. Full-game design completion is not implementation, balance proof, QA completion or release approval.
 
 ## 5. Initial repository inventory and static checks
 
@@ -126,7 +126,7 @@ At the latest review:
 - 16 core/operational documents are present, including the Persian GDD reading summary, this guide, the content identity contract, production readiness report and MVP acceptance traceability register.
 - The root inventory contains 52 Markdown files: 33 specialist documents, 16 core/operational documents, 2 full-game design audit/recovery records and 1 legacy audio overview retained for traceability.
 - The 33 specialist files have been checked for presence, title/section structure and common unresolved-marker terms; six focused semantic-audit phases have also reconciled identified cross-document conflicts.
-- Static catalog checks found 43 unique item IDs and 27 unique building definition IDs, with current definition references resolving inside the respective catalogs.
+- Static catalog checks confirm 50 unique active item IDs with 50 matching weight/stack rows, and exactly 18 active city building archetypes. Legacy candidate IDs and room/visual variants are excluded from the active counts; current reviewed cross-domain item references resolve to the active roster.
 
 These checks are not a paragraph-by-paragraph proof of every system rule, an executable ID validator, a source-code audit, a runtime test, a balance test, or approval of Proposed content.
 
@@ -134,8 +134,8 @@ These checks are not a paragraph-by-paragraph proof of every system rule, an exe
 
 1. Complete the remaining numeric and event review. The documentation-level identity/reference model is now in CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md; implement and run the catalog validator before production data is locked.
 2. Resolve only actual conflicts. Prefer the smallest correction in the lowest-authority document; escalate product identity/scope changes to the Product Owner.
-3. Convert Proposed content into bounded milestone deliverables. Keep the fictional city compact and avoid unnecessary worldbuilding.
-4. Review and approve only the content needed for the next authorized milestone; do not attempt to finalize every full-game catalog before MVP.
+3. For the current full-game GDD completion task, complete and reconcile the bounded full-game catalogs and system contracts now, using director recommendations where needed and retaining Proposed status for consolidated Product Owner review. Keep the fictional city compact and avoid unnecessary worldbuilding.
+4. Preserve the separate implementation boundary: completing full-game design does not authorize full-game implementation or change the approved MVP 0.1 scope.
 5. Validate with prototypes, automated checks, runtime tests, usability tests, and target-machine benchmarks when those activities are authorized and available.
 6. Update the register and open-questions list with evidence, exact status, and links after each review.
 
