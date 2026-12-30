@@ -2859,3 +2859,12 @@ CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md §3.2 now includes dialogue content-n
 The source scan confirmed seven T-* timeline anchors and 15 TR-* truth records; 20 proposed art asset IDs; ten TA-* architecture trace IDs; ten MVP-AT-* acceptance IDs and ten QA-FT-* future QA IDs. DIALOGUE_CONVERSATION_BIBLE.md §12.4 defines the CONV/NODE/LINE/CHOICE/INFO/MEM/RUMOR families; its sample tokens remain illustrative rather than an active content roster. UX/UI §14 remains presentation/settings only; Technical Architecture §§8–9 remains the controlling MVP save contract; full-product Save/Load proposals do not expand MVP.
 
 W7 §118 now records these source/target comparisons and remaining evidence. An 11-document targeted H2 collision recheck found no duplicate numbered H2 headings. The new Python checker block passed isolated syntax parsing only; full checker execution remains open. W7.1 remains **2/3**; total documented design coverage remains **97/100**.
+
+
+## 117. W7.1 authority/status document reconciliation — partial, no score change
+
+The top-level authority/status documents were compared against the current design and production records. GDD.md now clarifies that its product-level draft is complete while whole-design integration remains 97/100 and W7 IN PROGRESS. README and Production Readiness carry the same status boundary. DECISIONS.md continues to preserve D-001–D-014 and G-001–G-006; G-006 authorizes Proposed drafting, not Canon promotion. MVP.md remains the exclusive MVP 0.1 scope authority; Technical Architecture §§8–9 remains the MVP save contract.
+
+A stale root inventory in DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md was corrected from 52 to 56 Markdown files and the category split was aligned with the Specialist Register. The register's earlier W4/W5/W7 packet classification and fixed “six audit phases” count were corrected. OPEN_QUESTIONS.md now distinguishes the already-authored Narrative & Content Bible from remaining production-detail work and correctly records that the focused validator exists but has not been run locally.
+
+These are status/authority consistency corrections, not product or scope changes. W7.1 remains **2/3**; overall design coverage remains **97/100**.
