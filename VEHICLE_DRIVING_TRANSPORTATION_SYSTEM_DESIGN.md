@@ -115,6 +115,7 @@ The Section 4 archetype table is the single source of truth for seats, cargo lim
 
 **Cargo and passenger rules:**
 - Cargo limits are cargo-only: 120 kg passenger car, 350 kg pickup, 450 kg light van.
+- Fuel already held inside the vehicle's tank is excluded from cargo weight; portable fuel containers carried in the cabin/cargo area count toward the applicable cargo limit using their standardized item weight. Refueling transfers fuel from inventory/site stock into the tank atomically; it does not create or duplicate cargo.
 - The seat count includes the driver: passenger car 3 passenger seats, pickup 3 passenger seats, van 2 passenger seats.
 - Passenger seating does not consume the cargo weight allowance. This is a deliberate abstraction; do not calculate each survivor's body weight or introduce a separate total-payload simulation.
 - Cargo above 75% of the archetype limit applies the existing +10% fuel modifier. The cargo limit itself is a hard limit; oversized objects require a separately authored handling rule.
