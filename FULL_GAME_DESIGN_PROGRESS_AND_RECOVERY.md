@@ -432,3 +432,65 @@ Completed the scenario-presence design unit using the three existing GDD startin
 **Current status:** W2 is closer to completion but remains in progress. Scenario presence, cast, city archetypes, ending-family conditions and succession rules are drafted; remaining integration includes verifying community functional-state definitions, scenario-specific building occupancy/ownership, event and quest fallback behavior, and consistency with W5 community/economy systems. W1 remains in progress; W3–W7 remain pending/in progress as shown in the audit. Overall design remains **NOT 100%**. No implementation is authorized.
 
 **Exact next action:** cross-check the newly defined ending-family indicators (functional communities, durable links, maintained shelter, essential local capabilities) against the GDD's existing community crisis/settlement rules. Define one shared categorical vocabulary for community viability and local capability without duplicating economy or population formulas. Then map those states to the three scenarios and ending evaluation.
+
+
+### Checkpoint O — Shared community, service, settlement and ending-state vocabulary (2026-12-30)
+
+Completed the next integration unit: the four ending-family conditions now consume the same categorical state vocabulary as the community and settlement design instead of using informal undefined terms.
+
+**Shared community states added to FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md:**
+- Operational — organized community can sustain core operations / at least one core service.
+- Strained — organized but one or more critical capabilities are limited or dependent.
+- Dispersed — shared coordination/base is lost; members may survive independently or elsewhere.
+- Dissolved — the institution no longer functions; this does not imply every member is dead.
+- Functional community for ending evaluation = Operational or Strained while at least one core operation/service remains actually available.
+
+**Shared local capability states:**
+- Available
+- Constrained
+- Unavailable
+
+**Shared cross-community link states:**
+- Active
+- At Risk
+- Suspended
+- Broken
+
+An Active link requires evidence of actual use/fulfilled obligation; a signed but unused agreement or a merely known route is insufficient.
+
+**Settlement occupancy states added:**
+- Occupied & Maintained
+- Occupied & Degraded
+- Vacant / Abandoned
+- Unusable / Destroyed
+
+A settlement becoming vacant/abandoned never implies all former occupants are dead.
+
+**Ending-family integration:**
+- END-A requires at least two Operational/Strained functional communities and at least one Active cross-community link.
+- END-B requires an Occupied & Maintained shelter/stronghold and at least two essential local capabilities Available or Constrained, with at least one Available.
+- END-C remains a viable independent survival path, without requiring isolation or hostility.
+- END-D requires meaningful surviving people/place/service/knowledge plus a Dispersed/Dissolved community or Broken major link and consequential unresolved loss.
+- Multiple eligible families can contribute to one evidence-based epilogue; no hidden moral score or arbitrary tie-breaker.
+- Exact resource/settlement thresholds remain owned by the relevant system documents and are not duplicated in narrative design.
+
+**Scenario alignment:** WORLD_DISTRICT_BIBLE.md now gives actual starting operational states for the three communities in each of the three scenarios, distinct from what the player knows or has discovered:
+- S01: Common Ground Operational but distant; Relay Network Strained; The Works Operational but distant.
+- S02: all three Operational, with selected services/capacities Constrained.
+- S03: all three Strained under local threat, route disruption and service damage.
+
+**Files changed:**
+- FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md — Sections 3.4–3.5 define shared community, capability, link and settlement states; base roster open question updated to exactly three primary communities.
+- MAIN_NARRATIVE_OUTLINE.md — END-A/END-B/END-D conditions now use shared states and reference settlement occupancy.
+- WORLD_DISTRICT_BIBLE.md — scenario start matrix now uses the shared operational states.
+
+**Content commits (in order):**
+- Community operational/capability states: ef942572e9e1bf3d53fd623adc775f990faa2c3f
+- Settlement occupancy states: 987ce31263d13d802bf60786c5066af1e7fa48e5
+- Ending-state alignment: 6045e983988e550248d95229c9d89f89c550a907
+- Stronghold settlement-state binding: 99a60f1aca942675baeb7b751d3d367dde6d3a8b
+- Scenario-state alignment: e8b0844cd567d6ba49d9e927988a70b58d38ab7e
+
+**Current status:** W2's scenario, cast, city and ending structure is now more coherent, but W2 remains in progress pending building catalog reconciliation, exact scenario occupancy/actor states, and event/quest fallback checks. W5 is now in progress because the shared community state vocabulary is drafted; economy, needs, governance and simulation values remain incomplete. W1 remains in progress; W3–W7 remain pending/in progress. Overall full-game design remains **NOT 100%**. No implementation is authorized.
+
+**Exact next action:** reconcile BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md against the new 18-archetype roster in WORLD_DISTRICT_BIBLE.md. Retire or merge candidate building types that exceed the bounded roster, preserve useful interior/landmark/level briefs only where they map to an approved archetype, and update document authority so the two catalogs cannot diverge. Then checkpoint.
