@@ -712,6 +712,20 @@ These are proposed event names; implementation naming must follow the project's 
 - A weapon must retain its stable content identity and compatible version.
 - Interrupted actions must resume in a safe, valid state rather than replaying an attack or reload unexpectedly.
 
+### 18.3 Single-writer persistence and causal consequence boundary — PROPOSED
+
+Combat is the authoritative resolver for attack intent, hit validation, contact cause and the unique causal combat event. It is not a second owner of the durable consequences. On a confirmed hit, Combat emits a uniquely identified, versioned consequence request; each receiving owner validates and commits only its own state exactly once:
+
+- **Survival/Health** commits player/other applicable actor injury, health, physical bite wound and infection case state. Combat records the cause/event reference only; it does not maintain health, injury severity, treatment or infection timers.
+- **Inventory** commits weapon condition and ammunition quantity/custody using the shared item-instance and condition records. Combat requests an expenditure/wear consequence and reads the authoritative result; it does not maintain duplicate weapon durability, magazine stock or carried ammunition ledgers.
+- **Zombie/AI** commits persistent zombie damage/capability state and the corresponding high-level actor state. Combat supplies the validated damage cause and target reference; it does not own a parallel zombie health/capability ledger.
+- **World/Building** commits persistent environmental structural damage/destruction and access-state changes. Combat supplies the impact/cause reference; it does not store an independent building-integrity or barrier-destruction record.
+- **Audio** presents combat sounds. If a sound is a gameplay stimulus, the stimulus is emitted once through the declared source/AI event contract; playback, emitter recreation and mix changes cannot create a second stimulus.
+
+Animation, VFX, hit markers and audio playback are presentation/feedback consumers. They may acknowledge a committed event but never independently apply damage, consume ammunition, change condition, create infection, destroy a barrier or replay a gameplay stimulus. Event replay uses the original event/transaction identity and must be idempotent at every consequence owner. A save taken between cause resolution and consequence commit must restore either a pending, uniquely replayable consequence or the fully committed outcome, never a partial duplicate.
+
+This section clarifies ownership only; it does not authorize a save-schema expansion, alter combat balance, add new damage channels or change MVP 0.1 scope.
+
 ## 19. Performance and Technical Constraints
 
 The game targets modest hardware and Godot 4.8 Stable with Compatibility Renderer and GDScript, according to the approved technology baseline. The target of approximately 40 FPS minimum and 50 FPS preferred on the reference hardware is a validation objective, not a guarantee.
