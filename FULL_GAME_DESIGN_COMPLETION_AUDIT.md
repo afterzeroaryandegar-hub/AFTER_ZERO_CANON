@@ -1177,3 +1177,17 @@ Updated Community Simulation §21 to clarify that its bounded W5 recommendations
 **Commits:** Economy `3d98c7380c1a386a7cb4c21e1e2a004bd91b5f9b`; W7 dossier `efa89d745bfd0bfff62bf91634ab701c55151fb9`.
 
 **Validation:** targeted static terminology/ownership review only. Exact runtime transaction-ID schema, commit protocol, interruption recovery, failure injection and save/load behavior remain future implementation/QA gates. No runtime test or MVP persistence change is claimed.
+
+### 3.77 Persistence ownership registry reconciliation (2026-12-30)
+
+- Persistence §4 had conflicting single-writer declarations: Inventory included stored/site stock while Economy/Storage also owned site-stock quantity; Survivor included needs while Survival/Health owned needs; Crafting/Construction included placed module state; and the farm example always assigned harvest stack creation to Inventory.
+- Corrected Persistence §4 so Inventory owns player-carried and individually tracked in-transit item instances, while Economy/Storage owns site/settlement stock quantity, storage and reservations.
+- Corrected harvest output routing: shared-store output is created once by Economy/Storage; Inventory creates/updates stacks only after physical transfer into player/in-transit custody.
+- Assigned needs/health to Survival/Health; Survivor retains identity, attributes, skills, relationships and memory. Crafting owns work orders/output claims until commit; Construction owns placed modules/structural state; World/Buildings owns world/building identity.
+- Cross-checked against Economy §17.1 and Ownership Matrix §§4.1, 5.1, 5.4 and 5.5. MVP payload and restore order unchanged.
+
+**Files changed:** SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md; W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md.
+
+**Commits:** Persistence `7f9a1547ff72a0df02d209585d956ccec64eaea1`; W7 dossier `d89398a11c7eb9b57b1b57320afdce6056401d85`.
+
+**Validation:** targeted static document reconciliation only. No implementation, runtime, save/load, replay, or failure-injection tests. The full-game persistence registry remains Proposed pending per-domain field contracts and executable evidence.
