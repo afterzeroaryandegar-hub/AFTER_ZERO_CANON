@@ -114,23 +114,23 @@ Population size alone must not guarantee military strength, productivity, or pol
 
 ### 3.3.1 Local population, membership and housing capacity — PROPOSED
 
-The compact city uses three organized communities only. Their baseline population is deliberately small; named recurring characters are a limited subset, while other residents may be represented as aggregate/background population groups.
+At the opening of the base-city scenarios, the city has exactly three primary organized communities. The population/capacity table below is the initial scenario planning envelope for those three communities, not a global or lifetime population cap. Named recurring characters are a limited subset; other residents may be represented as aggregate/background population groups. Later arrivals, independent groups and the player-created community are valid later world states only when supported by recorded causes, available shelter/capacity, resources and population transitions; they do not create a fourth initial community.
 
-| Community | Proposed active members | Initial planning value | Maximum assigned members | Assigned sleeping capacity |
+| Community | Proposed active members | Initial planning value | Initial assigned capacity | Assigned sleeping capacity |
 |---|---:|---:|---:|---|
 | Common Ground | 8–12 | 10 | 12 | One shared shelter, up to 12 bed slots |
 | Relay Network | 5–8 | 6 | 8 | 4 hub beds + up to 4 reserved slots in existing residential buildings |
 | The Works | 5–8 | 6 | 8 | 6 worksite rest slots + up to 2 reserved slots in existing residential buildings |
-| **Total** | **18–28** | **22** | **28** | **28 assigned slots** |
+| **Total** | **18–28** | **22** | **28** | **28 initial assigned slots** |
 
-- The city may also contain up to four unaffiliated/transient survivors at a time. They are individuals, not a fourth faction, and any hosted person occupies an existing guest/bed slot and is included in food/water demand while supported.
+- The initial scenario may include 0–4 unaffiliated/transient survivors. This is an opening-content planning range, not a lifetime city-wide cap; later arrivals require a valid population event and must obey route, shelter, capacity and support constraints. They are individuals, not a fourth initial faction. Any hosted person occupies an existing guest/bed slot and is included in food/water demand while supported.
 - One universal shelter-capacity model applies to all existing buildings. A bed slot is an abstract assigned sleeping place; do not simulate furniture, room dimensions or per-bed comfort scores.
 - Every resident has at most one assigned sleeping place. A travelling member retains that assignment unless a valid transfer changes it; if another community supplies the traveller, the supply obligation transfers and is not counted twice.
 - Relay Network's distributed rest slots are agreements/assignments in existing residential buildings, not new districts or new building archetypes. The Works uses existing workshop/residential space; no industrial dormitory building is added.
 - Recruitment requires a valid invitation/acceptance, a vacant assigned bed slot, an available role or support capacity, and sufficient projected food/water reserve. Membership never grows automatically with elapsed time.
 - A new member is deferred if adding their daily demand would reduce either food or safe-water coverage below the two-day protected reserve, unless a specifically authored rescue/emergency event overrides the rule with visible consequences.
 - Population changes only through recorded arrival, recruitment, departure, relocation, death or a specific authored life event. No hidden population growth curve.
-- The 18–28 member range is the full-game city baseline, not a military strength formula. Headcount alone never determines combat power, productivity, influence or story success.
+- The 18–28 member range is the initial three-community planning baseline, not a lifetime population cap or a military strength formula. Headcount alone never determines combat power, productivity, influence or story success.
 
 ### 3.4 وضعیت عملیاتی اجتماع — واژگان مشترک
 
