@@ -128,6 +128,32 @@ Proposed palette families:
 
 Exact hue families and color scripts remain open until the city geography, climate and art prototype are established.
 
+**Proposed compact reference palette — full-game starting point, not a rigid color code for map areas:**
+
+| Role | Reference color | Hex |
+|---|---|---|
+| Weathered structural concrete | Warm neutral stone | #8D8B82 |
+| Asphalt / deep structural shadow | Charcoal slate | #454B4D |
+| Aged metal | Muted steel | #69716E |
+| Weathered brick | Desaturated brick | #8A6658 |
+| Timber / worn wood | Dark natural wood | #77634E |
+| Healthy / unmanaged vegetation | Muted olive | #687550 |
+| Dry soil / dust | Earth ochre | #927B59 |
+| Water / cool reflections | Muted blue-grey | #617F89 |
+| Human-made repairs / lived-in fabric | Faded teal | #5F8581 |
+| Rust / aged signage accent | Muted rust | #A06C55 |
+| Human warmth / practical light accent | Warm ochre | #C49A5C |
+| Interaction/focus accent | Clear amber | #D7AA62 |
+
+Area identity uses material/context first and palette second:
+- Residential: warm stone, weathered brick and timber; small human-made color traces.
+- Central/Commercial: neutral concrete, glass and muted blue-grey/faded signage.
+- Industrial/Services: muted steel, charcoal, concrete and localized rust.
+- Outskirts: dry earth, muted olive vegetation, timber and open-sky blue-grey.
+
+These values are reference swatches, not mandatory per-object colors. Do not apply a global brown/grey filter, paint all infected green, or make any area identifiable only by color. Critical interaction and threat readability must also use silhouette, value contrast, shape, posture, iconography and placement. Palette variants must preserve readability under daylight, night, rain, fog and indoor lighting. Color-vision accessibility must not rely on red/green distinction.
+
+
 ### 6.2 Value hierarchy
 
 - Walkable surfaces should separate from vertical walls and blocking geometry.
@@ -372,6 +398,20 @@ Proposed core set:
 - death and session end.
 
 Only the animations required by the current production stage should be created. MVP needs a minimum coherent subset.
+
+**Proposed full-game coverage tiers (shared reusable animation library):**
+
+| Actor | Required gameplay-readable coverage |
+|---|---|
+| Player | Idle; start/stop/turn; walk, fast and stealth locomotion; aim/ready; quick melee, committed melee and shove; firearm fire/reload; interact/pickup/open; evade; hit reaction, fall and recovery; rest/sleep; death/session end. |
+| Zombie | Idle variation; slow shuffle; detection/turn; approach/pursuit; attack anticipation/contact/recovery; broad hit reactions; impaired locomotion; fall/downed/recovery; neutralized/death. |
+| Survivor NPC | Idle and locomotion; work; interact/use; dialogue/listen; alert/evade; broad injury/fall/recovery; death where the gameplay state requires it. |
+
+- Reuse shared base sets for ordinary survivors; only recurring named characters receive selected identity-specific gestures or performance.
+- Zombie damage/capability states must change posture/locomotion only where the authoritative Zombie AI state changes. Do not add a new zombie archetype or cosmetic injury state that has no gameplay counterpart.
+- Combat timing is owned by Combat/Weapon systems. Animation must visually communicate anticipation, active contact and recovery without becoming the authority for hit/damage resolution.
+- No requirement exists to author every animation variant, frame, facial micro-expression, or unique NPC work loop.
+
 
 ### 11.3 Zombie animation coverage
 
