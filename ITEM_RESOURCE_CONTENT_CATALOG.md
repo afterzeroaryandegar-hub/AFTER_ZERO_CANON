@@ -368,6 +368,138 @@ These are resource categories, not a claim that every category must be a distinc
 
 Species, exact food types, crop yields, feed requirements and animal outputs remain subject to the Agriculture specification and future content approval.
 
+### 6.6 Bounded full-game item/resource roster — PROPOSED
+
+This is the selected compact full-game content roster for design review. It replaces the open-ended candidate subcategory lists as the active planning target. It defines functional item/resource identities, not brands, visual variants, exact quantities, prices, weights, drop rates or final balance. All entries remain PROPOSED until the final Product Owner review.
+
+**Roster policy:**
+- One definition represents a meaningful gameplay function. Cosmetic skins, packaging, material color and minor quality differences are variants or instance metadata, not new item IDs.
+- Food and resource stocks use batch/group states where practical; no per-unit expiry countdown or unnecessary individual simulation.
+- A resource may be a carried item, a site/settlement stock, a service or a knowledge/access record. Do not force non-physical services into inventory.
+- Only items with a meaningful use, trade, repair, crafting, protection or narrative role belong in the active roster.
+- Special infection medicine is a distinct item and follows the Survival system's exact infection rules; general medicine never cures Zombie Infection.
+- The roster is not an MVP scope change. MVP uses only the approved subset in MVP.md.
+
+#### A. Food and drink — 8 definitions
+
+| Proposed ID | Display/function identity | Key rule |
+|---|---|---|
+| item.food.basic.ration | Basic food ration | Uses the approved basic-food restoration value (+35 Hunger). |
+| item.food.preserved | Preserved food | Shelf-stable category; avoid routine spoilage micromanagement. |
+| item.food.fresh.produce | Fresh produce | Batch quality: Fresh / Use Soon / Spoiled-Unsafe. |
+| item.food.raw.ingredient | Raw cooking ingredient | Not directly consumable unless a specific safe-use profile is assigned. |
+| item.food.prepared.meal | Prepared meal | A prepared-food category; no automatic bonus beyond its declared profile. |
+| item.water.safe.drink | Safe drinking water | Uses the approved safe-water restoration value (+40 Thirst). |
+| item.water.untreated | Untreated water | Requires authoritative safety/contamination state; never silently treated as safe. |
+| item.water.treated | Treated water | Safe only after a valid treatment process and recorded state. |
+
+#### B. Medical and care — 5 definitions
+
+| Proposed ID | Display/function identity | Key rule |
+|---|---|---|
+| item.medical.dressing | Wound dressing | Supports only the wound-care effects defined by the injury system. |
+| item.medical.antiseptic | Cleaning/antiseptic supply | No unsupported cure or infection-prevention guarantee. |
+| item.medical.general | General medicine | Supports General Illness recovery; doubles recovery speed per approved Survival rule; never cures Zombie Infection. |
+| item.medical.special.infection | Special infection medicine | Only the approved Zombie Infection state machine may consume it. |
+| item.tool.medical.kit | Reusable medical tool kit | A tool/capability item; supplies consumed during treatment remain separate. |
+
+#### C. Materials, components and maintenance — 11 definitions
+
+| Proposed ID | Display/function identity | Key rule |
+|---|---|---|
+| item.material.wood.raw | Raw wood | Requires processing where a recipe demands processed wood. |
+| item.material.wood.processed | Processed wood | Separate from raw wood only where recipes/building uses require it. |
+| item.material.metal.scrap | Mixed metal salvage | A grouped salvage resource, not many metal grades. |
+| item.material.metal.component | Processed metal component | Used only by compatible repair/crafting recipes. |
+| item.material.fastener | Grouped fasteners | Nails/screws are one functional family unless a real compatibility difference exists. |
+| item.material.textile | Fabric/leather material | Textile and leather variants are metadata/subtypes unless a recipe needs distinct behavior. |
+| item.material.glass | Glass material | Include only where repair/crafting has a meaningful use. |
+| item.material.electrical | Electrical component | Compatibility tags identify supported devices/repairs. |
+| item.material.mechanical | Mechanical component | Compatibility tags identify supported mechanical repairs. |
+| item.material.fuel | General fuel stock | Fuel type/compatibility is explicit; no universal fuel assumption. |
+| item.material.lubricant | Maintenance lubricant | Used only by equipment/vehicle maintenance profiles that require it. |
+
+#### D. Tools and field equipment — 4 definitions
+
+| Proposed ID | Display/function identity | Key rule |
+|---|---|---|
+| item.tool.hand.general | General hand-tool set | Supports a bounded range of repair/utility work; capability tags define limits. |
+| item.tool.cutting | Cutting tool | Work function does not automatically grant weapon stats. |
+| item.tool.fastening | Fastening/assembly tool | Used only by recipes that declare the capability. |
+| item.tool.agriculture | Basic agricultural tool set | Supports small-scale cultivation; no specialized tool for every crop. |
+
+#### E. Weapons and compatible ammunition — 7 definitions
+
+| Proposed ID | Display/function identity | Key rule |
+|---|---|---|
+| item.weapon.melee.improvised | Improvised melee weapon | Low reliability/condition profile; early defensive option, not a best-in-slot weapon. |
+| item.weapon.melee.utility | Dual-purpose utility melee tool | Work wear and combat wear affect the same item condition. |
+| item.weapon.melee.purpose | Purpose-built melee weapon | Better-defined handling, still limited by reach, noise, stamina/action cost and condition. |
+| item.weapon.firearm.compact | Compact firearm family | One compact role; no brand/model catalog at design stage. |
+| item.weapon.firearm.long | Long firearm family | One long-gun role; distinct handling/noise/carry trade-offs. |
+| item.ammo.compact | Compatible compact-firearm ammunition | Generic family; exact cartridge compatibility is declared by weapon data, not implied. |
+| item.ammo.long | Compatible long-firearm ammunition | Generic family; no many near-identical ammo types without a meaningful system difference. |
+
+#### F. Clothing, protection and carrying — 6 definitions
+
+| Proposed ID | Display/function identity | Key rule |
+|---|---|---|
+| item.gear.clothing.weather | Weather-protective clothing layer | Exposure effects depend on an explicit profile; visual clothing alone grants no protection. |
+| item.gear.footwear | Footwear | Affects only defined movement/exposure/condition dimensions. |
+| item.gear.gloves | Gloves | Protection only against explicitly supported hazards. |
+| item.gear.head.protective | Protective headgear | Damage reduction requires a declared combat profile. |
+| item.gear.body.protective | Body protective gear | Trade-offs may include weight, heat, noise, mobility and condition. |
+| item.gear.carry.pack | Carrying pack | Modifies weight/carry capacity only within the approved inventory model; no grid/slot inventory. |
+
+#### G. Utility, access and physical information — 5 definitions
+
+| Proposed ID | Display/function identity | Key rule |
+|---|---|---|
+| item.utility.battery | Battery/power cell | Charge state only if a supported device consumes it. |
+| item.utility.light.portable | Portable light source | Battery/condition model only where meaningful. |
+| item.utility.communication.local | Local communication device | No assumed citywide network or guaranteed connectivity. |
+| item.utility.key.access | Physical key/access credential | References a stable lock/access target; no implied universal lockpicking feature. |
+| item.document.field.record | Physical note/map/record | Physical custody is separate from knowledge already learned by the player. |
+
+#### H. Agriculture and animal-care inputs/outputs — 5 definitions
+
+| Proposed ID | Display/function identity | Key rule |
+|---|---|---|
+| item.agriculture.seed.batch | Seed batch | Crop species is batch metadata; batch quantities are not individual seed entities. |
+| item.agriculture.compost | Compost/soil amendment | Used only where soil/fertility rules support it. |
+| item.animal.feed | Animal feed | Feed type and group compatibility are explicit; no feed variants without functional difference. |
+| item.animal.product.egg | Eggs | Output from eligible poultry groups; batch quality/safety rules apply. |
+| item.animal.product.milk | Milk | Output from eligible dairy groups; requires safe handling/storage. |
+
+**Roster size:** 51 functional item/resource definitions across eight categories. This is a bounded content target, not 51 mandatory loot drops, not a count of visual assets and not an MVP requirement. Resource stocks such as water, food, fuel and construction material may be represented as site/settlement quantities where they are not carried by the player.
+
+### 6.7 Compact crop and animal archetype proposal
+
+The item roster does not itself select crop species or animals. To close the content gap without creating a large agriculture simulator, the proposed full-game roster is:
+
+**Four crop archetypes:**
+1. Potato — staple/root crop; stored yield and seasonal planting window.
+2. Bean — protein/legume crop; supports dry storage and soil rotation where the agriculture system models it.
+3. Cabbage — cool-season leafy crop; useful fresh/preserved output.
+4. Tomato — warm-season produce crop; fresh output and simple preservation.
+
+Crop species are not separate item definitions for every stage; harvested output maps to food categories with crop identity as metadata.
+
+**Two optional animal group archetypes:**
+1. Poultry group — eggs and occasional meat; small group-based care.
+2. Goat group — milk and occasional meat; requires suitable feed/water/space and more care than poultry.
+
+Animal husbandry remains optional and never a mandatory path to adequate food. No cattle, pigs, sheep, horses, pets, breeding sub-species or complex veterinary system are included in the baseline roster. Individual animal identity is reserved for rare narrative cases.
+
+### 6.8 Vehicle roster reference
+
+Vehicle entities are not ordinary inventory items. The full-game vehicle roster remains exactly the three role families defined by VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md Section 4:
+- Passenger car.
+- Utility pickup.
+- Cargo/light van.
+
+Specialist roles are variants of these families where justified. Two-wheelers, heavy trucks and a fourth mandatory family are excluded from the baseline proposal. Vehicle archetype IDs, capacities, fuel compatibility and handling data remain owned by the vehicle system, not duplicated here.
+
 ## 7. Consumable effect profiles
 
 A consumable definition references a profile owned by the relevant gameplay system. The item catalog does not directly mutate hunger, thirst, health, infection or fatigue.
