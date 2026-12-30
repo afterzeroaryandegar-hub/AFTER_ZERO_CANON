@@ -132,7 +132,7 @@ These checks are not yet a paragraph-by-paragraph proof of every system rule, a 
 
 ## 6. Work order after organization
 
-1. Complete the remaining numeric and event review. The documentation-level identity/reference model is now in CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md; implement and run the catalog validator before production data is locked.
+1. Complete the remaining numeric and event review. The documentation-level identity/reference model is now in CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md; run the focused catalog and stable-ID validator against a repository checkout, reconcile any reported errors, and record its exact result before production data is locked.
 2. Resolve only actual conflicts. Prefer the smallest correction in the lowest-authority document; escalate product identity/scope changes to the Product Owner.
 3. For the current full-game GDD completion task, complete and reconcile the bounded full-game catalogs and system contracts now, using director recommendations where needed and retaining Proposed status for consolidated Product Owner review. Keep the fictional city compact and avoid unnecessary worldbuilding.
 4. Preserve the separate implementation boundary: completing full-game design does not authorize full-game implementation or change the approved MVP 0.1 scope.
