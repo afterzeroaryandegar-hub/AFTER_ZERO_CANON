@@ -122,7 +122,7 @@ The Section 4 archetype table is the single source of truth for seats, cargo lim
 - Passenger seating does not consume the cargo weight allowance. This is a deliberate abstraction; do not calculate each survivor's body weight or introduce a separate total-payload simulation.
 - Cargo above 75% of the archetype limit applies the existing +10% fuel modifier. The cargo limit itself is a hard limit; oversized objects require a separately authored handling rule.
 - Enclosed passenger-car trunk and van cargo receive basic weather/visibility protection; pickup cargo is exposed. None is invulnerable or protected from every authored hazard.
-- Cargo condition/provenance and unique custody remain owned by Inventory/Economy; vehicle system only enforces capacity and access.
+- Inventory owns carried cargo quantity, item condition and physical custody; Economy/Storage owns site-stock quantity, reservations, source/destination accounting and food-freshness batches; Logistics owns shipment lifecycle/provenance. Vehicle only enforces vehicle capacity and access.
 
 **Fuel and practical range:**
 - Tank capacities: passenger car 20 L; pickup 30 L; van 25 L.
@@ -137,7 +137,7 @@ The Section 4 archetype table is the single source of truth for seats, cargo lim
 - Compact passenger car: moderate enclosed protection; ordinary seating, no armor.
 - Utility pickup: moderate front-cabin protection; exposed cargo bed and no protected rear passenger compartment beyond its authored seats.
 - Light cargo van: moderate enclosed-cabin/cargo protection; fewer passenger seats. Cargo enclosure is not a substitute for occupant protection.
-- A severe impact produces one occupant injury event through Character/Health. Vehicle condition and character injury are resolved by their respective single owners.
+- A severe impact produces one occupant injury event through Survival/Health. Vehicle condition and character injury are resolved by their respective single owners.
 
 **Driving speed bands:**
 - Low-speed maneuvering: 0–15 km/h.
@@ -168,7 +168,7 @@ The Section 4 archetype table is the single source of truth for seats, cargo lim
 - Operational state is derived from fuel, access permission, condition and active fault; do not create a second generic health meter.
 - Ownership/access may be: unclaimed/abandoned, player-controlled, community-owned, reserved/in-use, or restricted/secured.
 - Mechanical condition bands remain Good / Worn / Damaged / Critical / Inoperable. A vehicle may be mechanically sound but locked/reserved, or accessible but inoperable.
-- Fuel quantity is finite. A common vehicle-fuel family is used by all three baseline archetypes; compatible transfer is validated once through Inventory/Economy.
+- Fuel quantity is finite. A common vehicle-fuel family is used by all three baseline archetypes; portable carried fuel is Inventory-owned, site fuel stock/reservations are Economy/Storage-owned, and Vehicle owns the in-tank quantity. Refueling reconciles the source debit and tank credit once.
 - A disabled vehicle remains a persistent world object and obstacle unless a valid recovery/removal event changes it.
 
 Each vehicle definition should identify a stable archetype ID and content version, display/localization data, role tags, visual/audio references, handling profile, seats, cargo capacity, fuel compatibility/capacity, condition profile, noise profile, collision/access tags, and world distribution constraints.
@@ -408,7 +408,7 @@ Collision communicates mass, speed, and consequence without punishing routine na
 
 Potential classes: low-speed contact with small obstacles; contact with barriers or vehicles; high-energy impact; collision with zombies; and rollover only if separately justified.
 
-The physics/world layer reports a bounded impact event: vehicle identity, impact location, obstacle class, relative-speed band, direction/severity, condition, and load context. The vehicle system resolves vehicle condition once. The character/health system resolves occupant consequences once. Neither duplicates the other's damage.
+The physics/world layer reports a bounded impact event: vehicle identity, impact location, obstacle class, relative-speed band, direction/severity, condition, and load context. The vehicle system resolves vehicle condition once. Survival/Health resolves occupant consequences once. Neither duplicates the other's damage.
 
 Zombie interaction must preserve approved rules:
 - Engine and movement sounds can attract zombies.
@@ -478,7 +478,7 @@ Persistent state may include:
 - Fuel type and quantity.
 - Mechanical condition domains.
 - Damage and accessory state.
-- Cargo-manifest reference and derived load/capacity summary only; physical cargo contents and quantities resolve through Inventory/Economy custody records.
+- Cargo-manifest reference and derived load/capacity summary only; physical carried/in-transit cargo quantity and custody resolve through Inventory, while site-stock and reservation state resolve through Economy/Storage.
 - Occupants and reservations.
 - Ownership/access state.
 - Last meaningful state-change event and version.
