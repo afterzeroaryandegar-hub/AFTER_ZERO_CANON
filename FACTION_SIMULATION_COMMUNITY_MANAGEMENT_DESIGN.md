@@ -944,6 +944,7 @@ Remaining work is validation and integration, not an invitation to invent additi
 - Validate the proposed 18–28 organized-member baseline and 0–4 unaffiliated/transient range against scenario content and simulation budgets.
 - Validate qualitative relationship feedback and diplomacy gates in representative scenarios.
 - Validate that the community UI surfaces actionable shortages, commitments and blocked work without excessive management.
+- Validate the full-product UI information hierarchy and representative management scenarios in UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md §8.3; confirm that coverage estimates, blocked reasons, pending handoffs and authority boundaries are understandable without exposing hidden information or requiring routine approvals.
 - Validate representative admission, guest hosting, travel handoff, return/cancellation and player-community scenarios for one-member/one-bed/one-supplier accounting; no scenario simulation is claimed by the document-only pass.
 - Confirm the three-community model, player-created community exception and all Proposed values in the final Product Owner review.
 - Determine release scheduling for the already-defined full-game systems without changing the approved MVP boundary.
