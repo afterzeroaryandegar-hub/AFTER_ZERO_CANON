@@ -40,6 +40,7 @@
 - [P0 Execution Plan](P0_EXECUTION_PLAN.md)
 - [MVP Implementation Execution Plan](MVP_IMPLEMENTATION_EXECUTION_PLAN.md)
 - [Production Readiness & Remaining Work Report](PRODUCTION_READINESS_AND_REMAINING_WORK_REPORT.md)
+- [MVP Acceptance Test Traceability](MVP_ACCEPTANCE_TEST_TRACEABILITY.md)
 - [Content Identity & Stable Reference Contract](CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md)
 - [Roadmap](ROADMAP.md)
 - [Open Questions](OPEN_QUESTIONS.md)
