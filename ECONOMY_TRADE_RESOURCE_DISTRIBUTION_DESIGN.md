@@ -949,6 +949,14 @@ Persist authoritative stock, condition, location, reservations, commitments, tra
 
 This design does not authorize a save schema change, migration, or persistence implementation. Such work requires separate technical design, compatibility tests, and approval.
 
+### 17.6 Food-batch, carried-custody and cross-domain transaction ownership — PROPOSED
+
+Economy/Storage is the sole writer of physical site/settlement stock quantities, storage custody, reservations, transfer/delivery ledger, food-freshness batch identity, elapsed exposure accumulator and spoilage scheduling. Inventory owns player-carried item/stack quantity, custody and non-food item condition; carried food references the Economy-owned freshness batch and does not run a second freshness clock. When food crosses the site/player custody boundary, the transaction changes custody and quantity atomically while preserving one batch identity and one exposure history.
+
+Agriculture/Husbandry owns crop/animal process state and emits one production claim; Crafting/Production owns work-order progress and output claims until commit. The destination owner creates or updates the physical quantity exactly once: Economy/Storage for site stock, Inventory for player-carried custody. Logistics owns journey/shipment progress and custody-transition provenance, not a duplicate cargo quantity. Community/Faction owns policy and support obligation, not stock. Regional Simulation owns aggregate activity and scheduling, not a second local stock ledger.
+
+Each transfer/consumption/spoilage/production event is uniquely identified and idempotent. A save/restore boundary must represent either a pending transaction with its original identity or the committed source/destination state, never both a debit and missing destination, or duplicate stock/freshness. This clarifies current design; it does not change approved food quantities, freshness rates or MVP scope.
+
 ## 18. UI and player communication
 
 The economy UI should answer:
