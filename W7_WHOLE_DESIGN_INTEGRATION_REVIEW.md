@@ -597,3 +597,18 @@ The building/content catalog now has explicit reusable identity rosters for non-
 - Construction modules are capability components within existing approved buildings/sites, not extra building types. Module ownership remains with Building, Economy/Storage, Survival/Health, Crafting, Agriculture/Husbandry and access/defense owners as declared.
 
 **Open boundary:** exact landmark/POI placements, room graphs, module geometry/footprints, capacities, costs, work times, durability and upgrade mutual-exclusion/balance remain content-production or validation work. The module roster is a Proposed bounded baseline, not final geometry or approved construction freedom. No runtime, save/load, placement simulation or playtest was run.
+
+---
+
+## 19. Landmark, POI, room, construction and route identity crosswalk — partial, PROPOSED
+
+A targeted static review fetched the current owner documents and checked identity examples and roster tokens across nine files: the building/interior/landmark catalog, construction design, shared identity contract, world/district bible, ownership matrix, persistence design, main-quest catalog, side-quest/event catalog and central content register.
+
+- The active city roster remains 18 building archetypes. The building catalog also retains 27 historical candidate IDs for explicit merge/retirement traceability; those historical candidates are not additional active archetypes.
+- The owner catalog contains 9 unique landmark role definitions, 10 unique POI role definitions and 23 unique room archetypes. Landmark/POI roles are not guaranteed placed locations; each actual placement still requires a distinct world-scoped instance identity. Room identity remains a building-definition/version plus child-kind/local-key tuple.
+- Construction contains 5 unique project-definition families and 12 unique functional module definitions. These do not expand the building archetype roster. Project/work-order/module instance identities and the Inventory/Economy/World ownership boundaries remain separate.
+- The shared identity contract contained stale illustrative examples (landmark.def.water_tower, poi.def.resource.medical_cache, room.storage.small) that were absent from the current owner catalogs. They were replaced with existing owner-catalog examples (landmark.def.tall.silhouette, poi.def.resource.discovery, room.storage).
+- No active route.def or route.inst namespace exists in the reviewed documents. Rather than invent a global route namespace, the identity contract now defines a Proposed owner-scoped route reference tuple (world_id, route_graph_owner_id, route_key, route_definition_version). Route topology remains World/District-owned; journey/itinerary records reference it without duplicating it.
+- No concrete world-scoped landmark/POI/building placement roster was present in the reviewed source set. This is an intentional production-content gap, not evidence of zero required placements or proof of placement uniqueness. Exact placement keys and coordinates remain a later authored level-design deliverable.
+
+**Validation boundary:** static token inventory and owner-example reconciliation only. No automated repository-wide resolver, exhaustive scan of every Markdown file, geometry/placement validation, generated-world determinism test, runtime, save/load, migration, playtest or performance test was run. All additions remain Proposed; approved Canon and MVP 0.1 remain unchanged.
