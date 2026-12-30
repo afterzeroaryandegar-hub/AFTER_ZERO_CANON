@@ -90,7 +90,7 @@ Every SQ and DE record must include the fields below. Use `null` or an explicit 
 
 **Retained as distinct authored side-quest templates:** SQ-002, SQ-004, SQ-009, SQ-015 and SQ-016. The other eleven IDs remain below for traceability but are merged as stated in their disposition notes; they must not be produced as separate authored quests or counted toward the five-template roster.
 
-The following 16 cards are an initial content-design pool, not a quota or production commitment. Cards may be combined, split, rewritten, omitted, or replaced after scenario and systems validation. All are PROPOSED and outside MVP 0.1.
+The 16 IDs below preserve the original brainstorm for traceability. Only the five retained templates identified above are distinct authored side quests; eleven are folded into main-quest approaches or reusable interactions. All remain PROPOSED and outside MVP 0.1.
 
 ### SQ-001 — A Place to Sleep
 
@@ -732,7 +732,7 @@ A card is ready for implementation review only when:
 ## 14. MVP 0.1 exclusion — explicit
 
 The following are excluded from MVP 0.1:
-- The 16 side-quest concepts in this document.
+- The five retained side-quest templates; merged legacy IDs are not separate production commitments.
 - The 16 dynamic-event patterns and their scheduler/lifecycle.
 - Multi-stage optional quest chains and persistent social consequences.
 - Faction event/reputation/obligation simulation.
