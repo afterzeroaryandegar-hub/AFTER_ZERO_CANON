@@ -1390,7 +1390,7 @@
         },
         {
           "local_portal_key": "unit.entry.living",
-          "qualified_local_portal_key_expression": "unit.<stable_unit_key>.unit.entry.living",
+          "qualified_local_portal_key_expression": "unit.<stable_unit_key>.entry.living",
           "from_endpoint": "unit.entry",
           "from_endpoint_expression": "unit.<stable_unit_key>.entry",
           "to_endpoint": "unit.living",
@@ -1402,7 +1402,7 @@
         },
         {
           "local_portal_key": "unit.living.kitchen",
-          "qualified_local_portal_key_expression": "unit.<stable_unit_key>.unit.living.kitchen",
+          "qualified_local_portal_key_expression": "unit.<stable_unit_key>.living.kitchen",
           "from_endpoint": "unit.living",
           "from_endpoint_expression": "unit.<stable_unit_key>.living",
           "to_endpoint": "unit.kitchen",
@@ -1414,7 +1414,7 @@
         },
         {
           "local_portal_key": "unit.living.bedroom",
-          "qualified_local_portal_key_expression": "unit.<stable_unit_key>.unit.living.bedroom",
+          "qualified_local_portal_key_expression": "unit.<stable_unit_key>.living.bedroom",
           "from_endpoint": "unit.living",
           "from_endpoint_expression": "unit.<stable_unit_key>.living",
           "to_endpoint": "unit.bedroom",
@@ -1426,7 +1426,7 @@
         },
         {
           "local_portal_key": "unit.entry.storage",
-          "qualified_local_portal_key_expression": "unit.<stable_unit_key>.unit.entry.storage",
+          "qualified_local_portal_key_expression": "unit.<stable_unit_key>.entry.storage",
           "from_endpoint": "unit.entry",
           "from_endpoint_expression": "unit.<stable_unit_key>.entry",
           "to_endpoint": "unit.storage",
