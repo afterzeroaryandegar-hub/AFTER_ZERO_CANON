@@ -1006,3 +1006,19 @@ No arithmetic or ownership contradiction was found in the checked passages. The 
 **Validation:** static document ownership/acceptance mapping only; no runtime tests, seed simulation, playtests or asset production.
 
 **Exact next action:** begin W7 whole-design integration by checking product identity, player loop, system ownership, numerical baselines, narrative continuity, world scale and persistence/UX boundaries against the current specialist specifications.
+
+
+### 3.66 W7 correction — stale catalog counts in governance/status documents (2026-12-30)
+
+**Conflict found:** the Specialist Document Register and Production Readiness Report still described 43 unique item IDs and 27 building definitions, while the current active catalog contracts specify 50 active item IDs and exactly 18 active city building archetypes. The older counts mixed legacy/candidate references with active definitions and could mislead W4/W7 status reporting.
+
+**Correction:**
+- Updated SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md to report 50 active item definitions, 50 matching weight/stack rows, and 18 active building archetypes. Retired/merged legacy candidates and room/visual variants are explicitly excluded from the active building count.
+- Updated PRODUCTION_READINESS_AND_REMAINING_WORK_REPORT.md to use the same active roster counts.
+- The authoritative 50-item roster and 18-building crosswalk were not changed.
+
+**Commits:** Register 4efc34a28480b8156c7ca5710cd814395bb8f2d2; Production Readiness Report f446e74197c9879ebad4dd91e743253da1907e5d.
+
+**Validation:** static count reconciliation against Item Catalog §6.6/§6.12 and World District §7.4 / Building Catalog §18. No automated validator or runtime content load was executed.
+
+**W7 finding:** stale summary counts are corrected. Continue checking other status documents for outdated counts and obsolete item-by-item approval gates.
