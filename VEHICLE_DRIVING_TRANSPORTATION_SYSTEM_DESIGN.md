@@ -146,6 +146,25 @@ The Section 4 archetype table is the single source of truth for seats, cargo lim
 - Reverse is limited to 0–10 km/h. These are proposed caps/bands, not a promise that every street supports the top speed.
 - Narrow/rough routes, obstructions, weather and vehicle condition may lower safe speed. No highway network is added.
 
+### 4.0.2 Per-archetype handling and route envelope — PROPOSED
+
+The three vehicle archetypes use the same simplified handling model, but each receives an explicit relative profile so route access and handling differences are not left to implementation guesswork. These are design tiers, not simulation-grade physics constants; numeric acceleration, braking distance and steering curves remain prototype-tuning parameters.
+
+| Archetype | Low-speed maneuverability | Acceleration response | Braking response | Steering response | Turning envelope | Rough-surface tolerance | Supported route envelope |
+|---|---|---|---|---|---|---|---|
+| VEH_PASS_01 — Compact passenger car | High | Medium | High | High | Tight | Low | Standard roads and narrow urban routes; uneven surfaces only at reduced speed; no severe rubble, deep water or blocked routes |
+| VEH_UTIL_01 — Utility pickup | Medium | Medium | Medium | Medium | Medium | Medium | Standard roads and moderate rough-surface routes; wider service/rural paths where clearance permits; no deep water, severe rubble or blocked routes |
+| VEH_CARGO_01 — Light cargo van | Low | Low | Medium | Low | Wide | Low | Standard roads and wide service routes; narrow alleys and rough surfaces restricted; no severe rubble, deep water or blocked routes |
+
+**Shared interpretation and constraints:**
+- High/Medium/Low are relative authored handling tiers. They map to bounded acceleration, braking, steering and grip parameters in the vehicle controller; they are not player-facing numeric meters.
+- The passenger car is easiest to maneuver in tight urban space but least tolerant of rough surfaces. The pickup trades tighter handling for moderate rough-surface tolerance. The van trades maneuverability for enclosed cargo capacity.
+- All archetypes use the global speed bands in §4.0.1. High-speed travel is available only on suitable clear standard-road segments; a vehicle's access tag never overrides an obstruction or route closure.
+- A route must satisfy both the vehicle's access tags and the route's clearance, turning-space, surface, load and obstruction data. If any hard constraint fails, the route is invalid; the system may offer a documented detour or a clearly labeled risky route only where the route rules permit it.
+- Stairs, deep water, severe rubble, impassable barriers and blocked routes are hard exclusions for all three baseline archetypes. No vehicle can drive through building interiors or teleport across a disconnected route graph.
+- Damage/fault flags may reduce the relevant handling tier by one bounded step only when the diagnosed fault justifies it; the single 0–100 condition index remains authoritative. No separate steering/brake durability meters are introduced.
+- Prototype testing may tune the mapping from tiers to controller values, but it must preserve the relative role trade-offs and hard route exclusions above. Any change to the three-archetype roster or addition of a new route class requires explicit scope review.
+
 ### 4.1 Bounded vehicle distribution and availability — PROPOSED
 
 **Relative area distribution (tendencies only):**
