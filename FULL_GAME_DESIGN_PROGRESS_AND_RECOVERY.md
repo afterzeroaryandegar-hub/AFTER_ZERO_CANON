@@ -4907,3 +4907,20 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Unresolved / next action:** W7.1 still needs the exhaustive authority/reference sweep; W7.5 needs final gap ownership and closure evidence. W4.2 per-entry content fields and W6.6 visual/audio asset mapping remain open. W7.4's design contract is complete, but executable compatibility and restore validation remain future QA.
 
+### Checkpoint AR — Remaining GDD gaps assigned and closure-gated (2026-12-31)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Verified content HEAD before this recovery-log update:** 1c884d3136abbd589a8b53794d86dedcadc9a2cc.
+
+**Work completed:**
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md §89 now lists every remaining withheld design point under W3.1, W4.2, W6.6, W7.1 and W7.5, with accountable owners, exact closure artifacts, acceptance evidence, dependencies, approval authorities and separate validation gates. It explicitly distinguishes design-coverage points from non-score implementation/QA evidence.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md regraded W7.5 from 1/3 to 2/3 because the remaining gap classes now have actionable ownership and closure gates. W7 subtotal is 13/15 and total documented design coverage is **95/100**, with 5 points withheld. Current criterion reconciliation is Audit §90. File commit: cccfb4e389d6e86b4eabbfd6fdf2b7b6d4f3cf9c.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md records the W7.5 partial regrade in §90 and current 95/100 score in §91. File commit: 1c884d3136abbd589a8b53794d86dedcadc9a2cc.
+
+**Validation:** documentation-only gap ownership and acceptance-gate review. No exhaustive paragraph-level reference sweep, independent final closure audit, implementation, runtime, save/load, balance, seed simulation, usability or performance tests were run.
+
+**Score/status:** W1 10/10; W2 15/15; W3 19/20; W4 14/15; W5 15/15; W6 9/10; W7 13/15; **total 95/100, 5 points withheld**. This is documented design coverage, not implementation or production readiness. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. Proposed material remains unapproved; approved Canon and MVP 0.1 are unchanged.
+
+**Unresolved / next action:** the five remaining points are W3.1 survival/exposure numeric mapping; W4.2 per-entry definition fields; W6.6 visual/audio/animation asset mapping; W7.1 exhaustive authority/reference sweep; and the final W7.5 independent closure audit. Begin with W4.2 row-by-row content schema completion, then map W6.6 assets and complete W3.1 numeric ownership reconciliation.
+
