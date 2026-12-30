@@ -2453,3 +2453,36 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W4 remains IN PROGRESS. Item identity is repository-wide reconciled. Quantitative balance, loot/stock tuning, condition/loadout validation and final full-game catalog review remain. W5 and W7 remain open. Overall design is NOT 100%. No implementation is authorized before final Product Owner review.
 
 **Exact next action:** review the remaining weapon/equipment numerical baselines and any open content-profile values; decide a minimal complete set of stats that supports meaningful choices without creating unnecessary micro-management. Then reconcile those values with combat damage, survival, inventory, repair and vehicle rules.
+
+
+### Checkpoint BN — W4 weapon/ammunition and vehicle baseline reconciliation (2026-12-30)
+
+**Work completed:**
+- Made the baseline firearm/ammunition pairing explicit: compact firearm accepts only compact ammunition; long firearm accepts only long ammunition. No cross-loading. Updated Combat and the shared Item Catalog crosswalk.
+- Reconciled the five weapon-role damage bands with GDD §19.3.1: improvised melee 15–20, utility melee 20–25, purpose-built melee 30–40, compact firearm 25–35, long firearm 35–45. Corrected stale wording that said the table contained three roles.
+- Confirmed the existing proposed baseline includes melee action timings, hit-region multipliers, weapon wear thresholds and localized head/body protection. These are Proposed anchors pending playtests, not missing content families.
+- Confirmed three vehicle archetypes already have proposed seats, cargo limits, tank capacities, consumption, approximate range, speed bands and operating modifiers. Updated the vehicle open-task list to focus on distribution and validation rather than re-defining these values.
+- Updated stale open-task wording in Combat, Crafting, Item Catalog and Vehicle to distinguish completed ownership/roster definitions from remaining prototype, balance and milestone-sequencing work.
+- Recorded the baseline reconciliation in the completion audit.
+
+**Files changed:**
+- COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md — explicit ammunition pairing, role wording and remaining validation tasks.
+- ITEM_RESOURCE_CONTENT_CATALOG.md — one-to-one ammo compatibility crosswalk and status cleanup.
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md — condition question converted to validation task.
+- VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md — completed vehicle baselines distinguished from remaining validation/distribution.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — W4 baseline reconciliation record.
+
+**Commits:**
+- Combat ammunition mapping and role wording: `aa3d696b6b591d9d16c4b45a4d9f29dd1650338a`
+- Item Catalog ammo mapping: `2192bb074003fd236e859beaa5ed680c6231cf48`
+- Crafting condition task update: `dd437513d75950f65ed4aec7c1561514b6ed1082`
+- Item Catalog task update: `91f03bcd869f57fa876d9ef2ef180e1c441eb7f0`
+- Vehicle baseline task update: `210d13cacac70645738758b669fc5325ae52a1df`
+- Combat open-task cleanup: `1cbd6e0ca63b3accc39cd63e7a634dfa0660f713`
+- W4 audit update: `e5a8b2d3446cb339d3541dd9e3f74690219e174e`
+
+**Validation:** weapon role damage bands align with GDD; ammo pairing is one-to-one; vehicle baseline values are present in one controlling table. Static document review only; no combat playtest, vehicle prototype or hardware benchmark was run.
+
+**Status:** W4 remains IN PROGRESS. Weapon/ammo/equipment and vehicle identity baselines are specified. Representative loadout validation, deterministic stock tuning, runtime integration and final Product Owner review remain. W5/W7 remain open; overall design is NOT 100%.
+
+**Exact next action:** review the remaining condition/loadout and recipe-resource interactions using representative player kits, then validate the item weights, carry thresholds, protection trade-offs, weapon wear and repair inputs as one coherent balance package. Do not add extra equipment or stats unless a demonstrated gap requires them.
