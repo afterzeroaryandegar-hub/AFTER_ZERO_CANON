@@ -717,3 +717,32 @@ Static reconciliation across Community Simulation §§3.3.1/5.4.1, Economy §§9
 No arithmetic or ownership contradiction was found in the checked passages. The 28-bed ceiling means the four unaffiliated/transient survivors are not guaranteed accommodation when all assigned slots are occupied; hosting requires an available existing slot. This is consistent with the documented capacity rule and must not be interpreted as extra beds.
 
 **Remaining W5 work:** verify recruitment/guest transitions and support-responsibility transfer at state-change level; verify player-created community resource/bed accounting; then finish W5 closeout evidence and proceed to W7. Proposed population and reserve values remain subject to Product Owner review and balance validation.
+
+
+### 3.52 W5 admission, guest, travel and player-community transition audit (2026-12-30)
+
+**Work completed:**
+- Defined recruitment as a validated, atomic logical transition: acceptance, one existing vacant bed, role/support capacity and post-admission two-day food and safe-water coverage must all pass before membership, bed and supplier-ledger state changes.
+- Defined guest hosting as non-membership with exactly one host, one existing bed/guest slot and one support owner; guest demand is counted once and closed/reassigned on departure or conversion.
+- Defined travel support handoff: the previous supplier remains responsible until a receiving supplier accepts; the handoff changes the single demand ledger atomically. Failure/interruption preserves the previous supplier, preventing both double charge and an unsupported gap.
+- Defined player-created community as a later player-driven identity with no automatic population, bed, stock, reserve, building or service allocation. Accepted members, existing sleeping slots and physically transferred stock are the only valid starting basis; source ledgers must be debited in the same committed transition.
+- Added corresponding ownership rules to the Cross-System State Ownership Matrix and a concise summary to GDD.
+
+**Files changed:**
+- FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md — §4.8 transition rules.
+- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md — §8.4.2 supplier handoff and guest/player-community accounting invariants.
+- CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md — §4.1 membership/support ownership.
+- GDD.md — §17.5 summary.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — this audit entry.
+
+**Commits:**
+- Community transition rules: `fab051ff10477fe51c23b77311a2b7cb4fa8f0cb`
+- Economy accounting invariants: `a285f1452fa891b3e63e3d3a06c9a54522c7e683`
+- Ownership matrix: `119ba6c9af1e008ab46046957ffb38d032bf51f9`
+- GDD summary: `6c469bd13765dab8dccf4ad3acc0ef1d5725ff20`
+
+**Validation:** targeted static cross-document review. No runtime simulation, save/load test, UI test, economy balance test or Product Owner approval is claimed. The transition rules remain Proposed and do not grant extra capacity or stock.
+
+**Status:** the specified recruitment/guest/travel/player-community accounting gaps are now bounded at document level. W5 remains IN PROGRESS pending remaining validation and final W7 integration. W4 and W7 remain open; overall design is NOT 100%.
+
+**Exact next action:** run a targeted consistency audit against Persistence/Save, Logistics/Travel, Shelter/Building and UI/Community presentation to verify stable IDs, interruption/replay behavior and the absence of duplicate bed or supplier ledgers; then prepare W5 closeout evidence only if those owners are compatible.
