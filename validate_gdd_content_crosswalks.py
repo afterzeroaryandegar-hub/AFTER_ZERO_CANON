@@ -174,7 +174,7 @@ def main() -> int:
     module_binding_records = building_graph_export_data.get("module_anchor_bindings", [])
     if len(module_binding_records) != 20 or building_graph_export_data.get("module_anchor_binding_count") != 20:
         errors.append("building graph JSON export must contain exactly 20 module anchor bindings")
-    exported_binding_ids = [record.get("binding_id") for record in module_binding_records]
+    exported_binding_ids = [record.get("binding_key") for record in module_binding_records]
     if len(set(exported_binding_ids)) != 20:
         errors.append("module anchor binding IDs are not unique")
     if {record.get("module_definition_id") for record in module_binding_records} != set(active_modules):
