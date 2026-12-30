@@ -587,7 +587,7 @@ A transfer requires:
 - risk and interruption handling;
 - delivery verification.
 
-Goods are not available at the destination until delivery is completed. Goods in transit are not available at the source. Partial delivery must reconcile delivered, remaining, damaged, lost, and returned quantities.
+Goods are not available at the destination until delivery is completed. Goods in transit are not available at the source. Partial delivery must reconcile delivered, remaining, damaged, lost, and returned quantities. Each delivered portion uses a stable idempotent transaction for its exact quantity; remaining cargo stays in transit until delivered, returned or causally recorded lost. Cancellation after source release cannot erase cargo. The shipment lifecycle and manifest references are owned by Logistics; Economy/Storage remains the sole writer for site-stock reservation, debit and destination credit. See WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §12.1.
 
 ### 9.4 Route reliability
 
