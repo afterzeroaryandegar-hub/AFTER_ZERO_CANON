@@ -1759,3 +1759,11 @@ Matrix §9.1 now includes the placed building graph/anchor reference families an
 The Content Identity Contract now registers the Proposed building-graph and module-repair-profile definition namespaces and distinguishes graph-local keys, placed anchor instances and non-persistent registry-local `binding_key`. The module export records repair-profile version separately; the checker checks graph ID/version and repair-profile version tuples.
 
 This closes a focused ownership/identity alignment for the four new exports, not the entire paragraph-level audit. W7.1 remains **2/3**; W7 remains IN PROGRESS; Full Game Design remains OPEN and NOT 100%; total design coverage remains **97/100**. Runtime restore, transaction tests, local checker execution and owner review remain open.
+
+## 113. W7.1 combat/zombie/health/audio persistence handoffs — partial, no score change
+
+The ownership matrix now defines Combat as attack/hit resolver and causal-event owner only. Durable consequences are assigned to Inventory (weapon condition/ammunition), Survival/Health (injury/health/infection), Zombie/AI (zombie damage/capability) and World/Building (structural damage). The persistent zombie register is more explicit about authoritative actor identity/location/disposition, damage/capability, bounded memory/stimulus and simulation-time references.
+
+Specialist source clauses were added to Combat §18.3, Zombie AI §15.2, Survival/Health §12.4 and Audio §17.1. They define single-writer handoffs, idempotent event/transaction application, restore behavior and the boundary between presentation and durable gameplay state/stimulus.
+
+This closes a focused ownership alignment only. W7.1 remains **2/3**; W7 remains IN PROGRESS; Full Game Design remains OPEN and NOT 100%; total design coverage remains **97/100**. Full source sweep, local checker, runtime restore/failure tests and independent closeout remain open.
