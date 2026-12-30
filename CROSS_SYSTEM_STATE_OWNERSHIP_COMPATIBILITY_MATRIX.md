@@ -471,3 +471,23 @@ Before implementation of any full-game domain:
 The documentation-level item/building identity and cross-reference pass is complete for the current proposed rosters: 50 active item IDs / 50 weight-stack rows and 18 active building archetypes. Automated validation and runtime compatibility remain production gates.
 
 **Final status:** Proposed integration matrix. It identifies ownership and compatibility requirements but does not change the approved MVP save architecture, authorize migrations, or approve full-game system implementation.
+
+---
+
+### 9.2 Persistent identity coverage for character, logistics, production and world generation — PROPOSED
+
+The field-owner register in §9.1 is extended by the following identity families. These are logical owner-scoped references, not approved global ID namespaces or frozen serialized field names.
+
+| Persistent record family | Identity / owner | Required relationship and invariant |
+|---|---|---|
+| Character lifecycle | character_id / Character-Social; terminal death event / Survival-Health | One person per world-scoped identity; availability references evidence; missing is not dead; successor is a different character identity. |
+| Community transition | membership_transition_id / Community-Faction | Admission, guest-hosting, slot assignment, support handoff and departure commit atomically; retries return the same result. |
+| Vehicle and journey | vehicle_instance_id, journey_id / Vehicle and Logistics | Vehicle identity survives movement/ownership changes; one journey mode at a time; cargo remains Inventory/Economy custody. |
+| Cargo and shipment | cargo_manifest_id, shipment_id / Logistics; physical quantity / Inventory-Economy | One source debit, one in-transit custody and one terminal destination outcome; no parallel stock ledger. |
+| Crop production | plot_instance_id, crop_cycle_id / Agriculture | Plot, crop definition and planting cycle are distinct; harvest/output claim commits once. |
+| Animal production | animal_group_id / Husbandry | Group identity is distinct from species definition; count changes only through explicit transactions; named animals use separate individual identity. |
+| Food freshness | food_batch_id / Economy-Storage | One authoritative freshness/exposure record independent of custody; Inventory holds only the reference. |
+| District/world placement | district_instance_id, authored placement key / World-District | Authored definition, world instance and placement identity remain distinct; no ID from display label, array order, transform or runtime node. |
+| Regional activity | regional_activity_id, shipment_id / Regional Simulation-Logistics | Macro outcomes preserve cause/time/provenance and cannot reapply committed transfers or consequences. |
+
+All listed IDs remain subject to the shared CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md lifecycle and exact owner/version rules. A reference must carry sufficient world/owner/definition/version context to resolve unambiguously. These rows do not approve namespaces, schema migrations, automatic aliases or MVP fields.
