@@ -864,3 +864,15 @@ Construction §11.2.6 maps all twelve module definitions to bounded candidate ho
 No building name, room label or visual resemblance grants compatibility. A candidate becomes usable only after the actual placed host instance, stable local key, geometry, capacity, access and navigation/egress are authored and validated. Archetypes not listed have no implied compatibility.
 
 **Validation boundary:** static roster/brief crosswalk only. No scene graph, portal, collision, navigation, structural support, module placement, runtime or playtest test was run. No building archetype or module was added; all host mappings remain Proposed and MVP unchanged.
+
+---
+
+## 38. Optional watch-post and observation-module host reconciliation — Proposed
+
+The legacy `level_brief.sec.checkpoint` is now explicitly mapped only to `building.def.security.small_watch_post`, the single optional Tier C exterior/limited-access archetype. It is not a separate checkpoint building, security station, base, military compound or security faction.
+
+The brief now proposes one compact sheltered post and limited service area, with a candidate `fixture.observation.primary` anchor only where sightline and safe access validate. The optional `construction.module.def.defense.observation_point` may use that anchor but is not pre-installed. Barrier/gate pieces must attach to existing authored perimeter/portal anchors. No patrol or guard roster is created; any survivor presence must be supported by existing character/community assignment or narrative content.
+
+Construction §11.2.6 now maps the observation module to this single candidate host and anchor. The checkpoint brief remains a retained legacy traceability ID, not a new archetype.
+
+**Validation boundary:** static roster/brief/anchor reconciliation only. No sightline, collision, navigation, portal, module placement, staffing, runtime or playtest test was run. Tier C optional status and all Proposed boundaries remain; MVP unchanged.
