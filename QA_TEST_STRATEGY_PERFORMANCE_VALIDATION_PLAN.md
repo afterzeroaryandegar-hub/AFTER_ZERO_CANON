@@ -492,6 +492,18 @@ Test:
 
 Accessibility testing must distinguish a presentation accommodation from a gameplay rule change.
 
+**Full-product community-management UI cases — FUTURE, NOT MVP:**
+
+| Test ID | Scenario | Required result |
+|---|---|---|
+| QA-FT-UI-COM-01 | Stable community with no urgent exception | Summary remains compact; routine NPC work proceeds without unnecessary player approvals. |
+| QA-FT-UI-COM-02 | Food/water approaches protected reserve | UI identifies affected community, coverage estimate, known cause and feasible responses; no raw stock spreadsheet is required. |
+| QA-FT-UI-COM-03 | Recruitment/guest request is blocked | UI states the missing bed/reserve condition; it does not imply admission or create capacity. |
+| QA-FT-UI-COM-04 | Traveller support handoff is pending | Previous supplier remains visibly responsible until acceptance is confirmed. |
+| QA-FT-UI-COM-05 | Delegated work is delayed/blocked | Owner, blocker, expected delay and actionable player decision are clear without exposing hidden AI scores. |
+
+These cases validate the proposed full-game UX §8.3 contract and are not MVP acceptance requirements.
+
 ## 12. Audio QA
 
 Use the Audio Bible for detailed audio event requirements.
