@@ -571,7 +571,7 @@ Any proposed MVP narrative addition must be checked against `MVP.md` and escalat
 
 These are not blockers for this first-pass catalog:
 
-- Which of the 16 concepts should be merged, split, or removed after narrative and production review?
+- **Director working recommendation:** retain the current 16 main-quest functions as the bounded full-game baseline. Do not merge, split or remove a quest solely to optimize production count; change the roster only if W7 identifies a duplicate player decision/outcome, a continuity contradiction or a quest with no distinct gameplay/narrative function. This recommendation remains Proposed pending consolidated Product Owner review.
 - Which scenarios support each card without requiring a fixed cast?
 - Which quests need bespoke locations versus reusable authored anchors?
 - Which world-state consequences can be simulated cheaply and readably?
