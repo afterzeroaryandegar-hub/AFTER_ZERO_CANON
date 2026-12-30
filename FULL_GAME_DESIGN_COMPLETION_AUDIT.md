@@ -1844,3 +1844,25 @@ All required gates must pass. A failed or unresolved gate blocks start/resume an
 Crafting §6.3 applies this to work orders. Community §9.3.2 applies it to delegated tasks. Progression §11.5 defines the shared contract and adds a QA case.
 
 **Validation boundary:** static cross-domain readiness and ownership review only. No scheduler, worker simulation, inventory reservation, condition calculation, work-order execution, save/load or runtime test was run. Numeric thresholds and handoff policy remain OPEN; MVP 0.1 unchanged.
+
+---
+
+## 41. Learning-source provenance and domain prerequisite audit — Proposed
+
+Progression §6.6 now defines a single evidence-based learning-event contract across meaningful practice, formal instruction, manual/record study, observation, experimentation, learning from failure and challenging tasks.
+
+Each event has a stable identity, recipient, target skill/knowledge definition and version, method, source/evidence references, world-time reference, preconditions and bounded outcome. The same event cannot grant progress twice.
+
+Crucially, **proficiency growth and procedural unlocks are distinct**:
+- Practice may improve proficiency without unlocking a new procedure.
+- A procedural unlock requires an explicit authored knowledge definition and satisfied evidence/prerequisites.
+- Studying a manual may grant a specific knowledge record but does not instantly raise broad proficiency.
+- Possession/visibility of a manual is not study; observation cannot reveal hidden facts; experimentation is not a guaranteed recipe generator; repeated unchanged failure cannot farm progress.
+
+Domain reconciliations:
+- Medical proficiency does not certify doctor/staff eligibility; Medical/Treatment Coordinator rules remain authoritative.
+- Agriculture retains no mandatory skill gate for basic gathering; any future explicit task prerequisite uses the shared readiness contract.
+- Combat progression remains bounded and cannot make basic controls unusable; any declared prerequisite uses the same evidence/readiness contract.
+- The progression QA matrix now includes learning provenance and event idempotency.
+
+**Validation boundary:** static source/evidence and domain-ownership crosswalk only. No learning simulation, progression balance, manual study, observation, experimentation, combat, medical, agriculture, save/load or runtime tests were run. Numeric progress/duration/thresholds remain OPEN; MVP 0.1 unchanged.
