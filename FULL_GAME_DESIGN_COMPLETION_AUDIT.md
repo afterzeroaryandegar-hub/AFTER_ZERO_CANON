@@ -746,3 +746,27 @@ No arithmetic or ownership contradiction was found in the checked passages. The 
 **Status:** the specified recruitment/guest/travel/player-community accounting gaps are now bounded at document level. W5 remains IN PROGRESS pending remaining validation and final W7 integration. W4 and W7 remain open; overall design is NOT 100%.
 
 **Exact next action:** run a targeted consistency audit against Persistence/Save, Logistics/Travel, Shelter/Building and UI/Community presentation to verify stable IDs, interruption/replay behavior and the absence of duplicate bed or supplier ledgers; then prepare W5 closeout evidence only if those owners are compatible.
+
+
+### 3.53 W5 persistence and regional-travel ownership cross-check (2026-12-30)
+
+**Work completed:**
+- Reconciled the new community transition rules with the persistence owner table: Community/Faction retains primary membership, sleeping-assignment reference, guest/support responsibility and travel-supply responsibility; Economy/Storage retains physical stock, reservations and transaction ledger state.
+- Added admission, guest-hosting, sleeping-assignment, support handoff, travel departure/arrival/return and dissolution to the full-game save safe-boundary list.
+- Reconciled regional population/travel representation: each person has one movement state and one support owner; travel alone does not transfer the supplier; the accepted handoff is explicit; missing status alone does not release support or bed assignment.
+- Confirmed the building catalog's bedroom/room archetypes remain spatial content only. The bed assignment is an abstract community capacity reference, not a furniture or per-bed comfort simulation; no new building archetype or physical bed object is required.
+
+**Files changed:**
+- SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md — persistence ownership and safe transaction boundaries.
+- WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md — population accounting and travel participant/support references.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — this audit entry.
+
+**Commits:**
+- Persistence ownership/boundaries: `ddc0dc0228038ceccf13e30afb934158d6627de3`
+- Regional population/travel: `318092069dae9b76facd61aa71bf5bc2ad07a71b`
+
+**Validation:** static cross-document review only. No runtime save/replay test, travel simulation, UI test or balance validation was performed. Stable ID schema and exact idempotency-key format remain to be specified in the later technical integration phase; no implementation is authorized by this audit.
+
+**Status:** W5's core population/support ownership is aligned with persistence and regional travel at specification level. W5 remains IN PROGRESS pending UI/management readability review, scenario validation and Product Owner review; W4 and W7 remain open; overall design is NOT 100%.
+
+**Exact next action:** inspect the community-management UI contract and representative scenarios for actionable shortage/commitment feedback without micromanagement; then compile W5 closeout evidence and remaining validation gates for W7.
