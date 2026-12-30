@@ -6,7 +6,7 @@
 - Scope: Full-game authored main-story mission framework only.
 - Authority: `GDD.md`, `DECISIONS.md`, `MVP.md`, `MAIN_NARRATIVE_OUTLINE.md`, `NARRATIVE_CONTENT_BIBLE.md`, `WORLD_TIMELINE_TRUTH_LEDGER.md`, `WORLD_DISTRICT_BIBLE.md`, `CHARACTER_BIBLE.md`, and `FACTION_DOSSIERS.md`.
 
-> **Canon and scope warning:** Every quest, title, event, character assignment, community appearance, location use, trigger, and outcome in this catalog is a production proposal. Nothing here establishes a new historical fact, named city, country, collapse cause, infection origin, named character, named leader, or mandatory player destiny. The six faction dossiers remain optional proposed social-role templates; GDD 1.1 targets only 3–4 major groups in the compact fictional city. Character roles remain proposed design references. Unknowns in the Truth Ledger remain unknown. This catalog is not an MVP 0.1 deliverable and does not authorize adding campaign content or systems to the MVP.
+> **Canon and scope warning:** Every quest, title, event, character assignment, community appearance, location use, trigger, and outcome in this catalog is a production proposal. Nothing here establishes a new historical fact, named city, country, collapse cause, infection origin, named character, named leader, or mandatory player destiny. The full-game baseline has exactly three primary communities: Common Ground, Relay Network and The Works. Legacy faction-dossier IDs for medical, watch/security and food-production are trace references to integrated service/work roles; they do not create additional factions or independent territories. Character roles remain Proposed design references. Unknowns in the Truth Ledger remain unknown. This catalog is not an MVP 0.1 deliverable and does not authorize adding campaign content or systems to the MVP.
 
 ---
 
@@ -433,8 +433,8 @@ Do not implement a single global quest chain. The main narrative should behave a
 | END-D — A Fractured Inheritance | Important losses or unresolved conflicts remain alongside meaningful preservation. |
 
 Generational succession and open-world continuation are **continuation states**, not additional ending families:
-- **Generational Succession:** after player-character death, a qualified successor may continue the run under the rules in MAIN_NARRATIVE_OUTLINE.md; this is not END-E.
-- **Open-World Continuation:** the player may leave the main narrative unresolved and continue sandbox activities; this is not END-F.
+- **Generational Succession:** after player-character death, a qualified successor may continue the run under the rules in MAIN_NARRATIVE_OUTLINE.md; this is a continuation state, not an ending family.
+- **Open-World Continuation:** the player may leave the main narrative unresolved and continue sandbox activities; this is a continuation state, not an ending family.
 
 The four ending families may blend. No ending should require all 16 quests or a fixed number of faction alliances.
 
