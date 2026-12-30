@@ -5,6 +5,29 @@
 
 ## Current checkpoint
 
+### Checkpoint AE — Skill/knowledge document hierarchy repair (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 73ed84c77bc8622113073e755302da9dffbdf134 (Checkpoint AD).
+
+**Work completed:**
+- Repaired section placement in `PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md`: moved Community Capability and Role Continuity under Section 11 (Survivor competency model), rather than leaving it nested under Teaching and Knowledge Transfer.
+- Moved Knowledge Continuity after Death or Succession under Section 13 (Legacy, death and succession), rather than leaving it under the later MVP boundary section.
+- Preserved the text and intent; this is a hierarchy/organization correction, not a new progression feature or canon change.
+
+**Files changed and commits:**
+- PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md — e0eca9f21c7f12204e6b613dd57e01d63cfbff7b.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
+
+**Validation:** inspected the exact GitHub commit patch and confirmed both subsections moved to their semantically correct parent sections. No gameplay, progression balance, runtime, save/load or playtest validation was performed.
+
+**Score/status:** documented design coverage remains 79/100; W7 IN PROGRESS; full-game design OPEN and NOT 100%. No approved Canon or MVP 0.1 behavior changed.
+
+**Unresolved / exact next action:** resume the skills/knowledge review from the corrected hierarchy. Inspect the rest of Sections 11–18 for remaining misplaced headings and cross-document ownership conflicts before adding new design content. The next likely substantive review is whether community capability, task delegation and knowledge persistence share one consistent evidence/authority model.
+
+---
+
 ### Checkpoint AD — Construction module prerequisites and operating dependencies (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
