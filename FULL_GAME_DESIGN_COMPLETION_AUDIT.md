@@ -1261,9 +1261,17 @@ Updated Community Simulation §21 to clarify that its bounded W5 recommendations
 - Updated W7 criterion evidence references. W7.3 remains 2/3 because exact serialized domain schemas and failure-injection evidence remain open. W7.4 remains 2/3 because the logical field register is Proposed and executable restore compatibility is not demonstrated. Total remains 79/100; no points added in this pass.
 - No executable validator, runtime, save/load, replay, migration, failure-injection, playtest, usability or performance test was run. No MVP change and no Product Owner approval implied.
 
+### 3.83 Storage ownership and persistence-contract terminology reconciliation (2026-12-30)
+
+- Corrected ITEM_RESOURCE_CONTENT_CATALOG.md §2.2: Economy/Storage owns physical site/settlement stock, storage locations/capacity, reservations and the shared stock ledger; Inventory owns player-carried and individually tracked in-transit item/stack custody only.
+- Aligned Persistence §§11.1–11.2 with the single bounded transaction state vocabulary in Ownership Matrix §5.9 and removed the conflicting alternate status names and duplicate transaction subsection.
+- Confirmed one transaction contract in Matrix §5.9, required-reference rules in §8.4, and the populated logical field-owner register in §9.1. Field labels remain Proposed logical contracts, not frozen serialized schemas.
+- W7 pass 14 records the correction. Criterion score remains 79/100; no points added because typed domain schemas, exhaustive reference validation and executable recovery evidence remain open.
+- Targeted static document review only. No automated validator, implementation, runtime, save/load, replay, failure-injection, migration, playtest, usability or performance test. MVP unchanged.
+
 ## 4. Evidence-weighted full-game design closure checklist
 
-This checklist defines the denominator for a future completion score. Weights total 100 points. A point is earned only when the stated document evidence is present, internally consistent and traceable; a Proposed value can earn design-coverage credit but never approval or production-evidence credit. No score is reported in this pass because the detailed subcriteria have not all been individually graded.
+This checklist defines the denominator for a future completion score. Weights total 100 points. A point is earned only when the stated document evidence is present, internally consistent and traceable; a Proposed value can earn design-coverage credit but never approval or production-evidence credit. The current criterion-level grading is recorded in §4.1: 79/100 documented design-coverage points. This is not a project-completion percentage, approval score or production-readiness measure.
 
 | Workstream | Weight | Evidence required to earn its points | Current status |
 |---|---:|---|---|
@@ -1273,7 +1281,7 @@ This checklist defines the denominator for a future completion score. Weights to
 | W4 — Content catalogs and production data | 15 | Stable IDs, finite active rosters, complete item/building/weapon/vehicle/crop/animal/recipe fields, source/destination mappings, stock/scarcity and scenario guarantees | Roster and proposed production-water input profiles are specified; production/balance validation pending |
 | W5 — Community, economy and long-term simulation | 15 | Membership/guest/supplier transitions, population/capacity/reserves, governance/autonomy, resource flows, trade, succession and non-duplication invariants | Design-specified with Proposed recommendations; PO review and balance evidence pending |
 | W6 — Environment and player experience | 10 | Time/calendar/weather, UI information architecture and critical flows, accessibility, controls, localization fallback, audio/visual/animation system contracts | Design-specified with Proposed baselines; mapping/usability/production evidence pending |
-| W7 — Whole-design integration | 15 | Cross-document authority and reference audit, single-writer ownership, transaction/persistence lifecycle, no scope contradictions, all gaps classified and traceable to owner/gate | In progress; passes 1–10 complete, final interface audit remains |
+| W7 — Whole-design integration | 15 | Cross-document authority and reference audit, single-writer ownership, transaction/persistence lifecycle, no scope contradictions, all gaps classified and traceable to owner/gate | In progress; passes 1–14 document selected integration reconciliations, while the exhaustive specialist reference sweep and final closure grading remain |
 
 **Scoring rules:**
 - Each workstream weight is subdivided only when its detailed criteria and evidence references are recorded; no fractional score is inferred from file count, commit count or prose volume.
