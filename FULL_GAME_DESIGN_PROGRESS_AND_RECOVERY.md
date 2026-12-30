@@ -2615,3 +2615,25 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **W4 status:** Content contracts are internally reconciled at specification level, but W4 is NOT CLOSED. Pending: Product Owner approval of the 50-item roster and MVP physical-weapon choice; playtest/balance validation; deterministic seed simulation; asset/localization keys; save-version compatibility; exact building-instance placement and room-graph prototypes. W5/W7 remain open. Overall full-game design is NOT 100%. No implementation is authorized before final Product Owner review.
 
 **Exact next action:** prepare the concise W4 Product Owner review packet containing only the decisions that require approval (50-item roster, MVP physical weapon, proposed food/freshness and stock values), while keeping simulation, save compatibility, localization and level-prototype work clearly marked as validation/production tasks. Do not mark W4 complete until the Product Owner review and required validation gates are satisfied.
+
+
+### Checkpoint BS — W4 Product Owner review packet prepared (2026-12-30)
+
+**Work completed:**
+- Created `W4_PRODUCT_OWNER_REVIEW_PACKET.md` as a Draft-only review artifact.
+- The packet isolates four Product Owner decisions: approve/revise the 50-item roster; include or exclude a physical melee weapon in MVP; retain/revise proposed food restoration and freshness baselines; approve/revise the deterministic building-stock model.
+- It separates those product decisions from validation/production tasks: prototype balance tests, S01/S02/S03 seed simulation, save compatibility, asset/localization keys and exact building-instance/room-graph work.
+- No product decision was treated as approved and no implementation was authorized.
+- Recorded the packet in the completion audit.
+
+**Files changed:**
+- W4_PRODUCT_OWNER_REVIEW_PACKET.md — new review packet.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — packet creation/status entry.
+
+**Commits:**
+- Review packet: `21cc663921d62ad2dac657500722af1e4c5f01cc`
+- Audit entry: `9c7f78588a6e4b792e48198584c1b6efca3e1bb5`
+
+**Status:** W4 remains IN PROGRESS and is not closed. The next blocking action is Product Owner review of the packet; technical validation and production gates remain separate. W5/W7 remain open; overall full-game design is NOT 100%.
+
+**Exact next action:** receive Product Owner direction on the four decisions in `W4_PRODUCT_OWNER_REVIEW_PACKET.md`; apply only explicitly approved changes, then continue the validation gates without expanding scope.
