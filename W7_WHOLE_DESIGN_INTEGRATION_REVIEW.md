@@ -1405,7 +1405,7 @@ The current criterion-level score is W1 10/10, W2 14/15, W3 19/20, W4 13/15, W5 
 
 The score measures documented design coverage only. Proposed material can earn coverage credit when explicit and traceable, but remains unapproved pending Product Owner review. Per-entry field completion, scenario/seed simulation, numeric balance, runtime, QA, playtest, usability, performance and release readiness remain separate evidence gates.
 
-W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. Further work must close actual missing contracts and validation/reference gaps, not add points for commit volume or wording cleanup.
+W7 remained IN PROGRESS at that checkpoint; the score was superseded by the W2.4 regrade in §83. Full-game design remains OPEN and NOT 100%.
 
 ## 77. W4.5 scenario fairness, scarcity and deterministic-supply design-coverage regrade
 
@@ -1457,7 +1457,7 @@ W6.4 is regraded from 1/2 to **2/2**. W6 subtotal becomes 9/10 and total documen
 
 **Boundary:** documentation only; no keyboard/controller hardware test, input implementation, glyph production or Android touch prototype was performed.
 
-## 82. Current documented design-coverage score — 91/100
+## 82. Historical documented design-coverage score — 91/100 (superseded by §83)
 
 The current criterion-level score is W1 10/10, W2 14/15, W3 19/20, W4 14/15, W5 15/15, W6 9/10 and W7 10/15: **91/100, with 9 points withheld**. This follows the W2.2, W2.5, W3.5, W3.6, W3.3, W4.3, W4.5, W5.1–W5.3 and W6.4 evidence/rubric regrades recorded in Audit §§65, 67, 69, 71, 73, 75, 77, 79 and 81.
 
@@ -1465,3 +1465,23 @@ The score measures documented design coverage only. Proposed material can earn c
 
 W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. Further work must close actual missing contracts and validation/reference gaps, not add points for commit volume or wording cleanup.
 
+## 83. W2.4 quest/event concurrency and stale-eligibility design closure
+
+Quest and event lifecycle, scenario adaptation, actor/building availability, required/optional dependency policy, reward ownership and persistence were already defined. The missing integration was arbitration when multiple content records compete for one exclusive actor, service, source lot, one-time claim or consequence, and revalidation when prerequisites change between presentation and commit.
+
+- MAIN_QUEST_CATALOG.md §4.4 now defines shared causal identity, cross-content dependencies, actor/resource/service arbitration, shared-fact versus one-time-effect handling, restore revalidation and notification-only prioritization.
+- SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md §6.6 defines a stable event deduplication key, same-cause replay, competing candidate rules, owner-controlled reservation, deterministic ordering, stale-eligibility revalidation, immutable terminal outcomes, bounded cleanup and ten explicit future acceptance cases.
+- Ownership Matrix §§5.6 and 5.9 remain authoritative for physical reward commits, participant acknowledgement, idempotency and recovery.
+
+W2.4 is regraded from 3/4 to **4/4**. W2 subtotal becomes 15/15 and total documented design coverage becomes **92/100**, with 8 points withheld. Runtime concurrency/race, save/load, failure-injection and player-comprehension tests remain future QA; no execution is claimed. New rules remain Proposed and do not create a global linear quest chain or change MVP 0.1.
+
+**Evidence:** MAIN_QUEST_CATALOG.md §§2–7; SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md §§3, 6–12; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§5.6, 5.9; Audit §§83–84.
+
+
+## 84. Current documented design-coverage score — 92/100
+
+The current criterion-level score is W1 10/10, W2 15/15, W3 19/20, W4 14/15, W5 15/15, W6 9/10 and W7 10/15: **92/100, with 8 points withheld**. This follows the criterion-level regrades recorded in Audit §§65, 67, 69, 71, 73, 75, 77, 79, 81 and 83.
+
+The score measures documented design coverage only. Proposed material can earn coverage credit when explicit and traceable, but remains unapproved pending Product Owner review. Per-entry field completion, seed/scenario simulation, numeric balance, runtime, QA, playtest, usability, performance and release readiness remain separate evidence gates.
+
+W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. Further work must close actual missing contracts and validation/reference gaps, not add points for commit volume or wording cleanup.
