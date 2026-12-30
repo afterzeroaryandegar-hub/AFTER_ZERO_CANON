@@ -3037,3 +3037,26 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W5 remains open; W4/W7 remain open; overall full-game design is not 100%.
 
 **Exact next step:** review the 50-item catalog against Economy/Crafting/Agriculture crosswalks for missing IDs, units and ownership mismatches.
+
+
+### Checkpoint BAI — W5 50-item catalog crosswalk integrity (2026-12-30)
+
+**Work completed:**
+- Audited the 50 active definitions in ITEM_RESOURCE_CONTENT_CATALOG.md §6.6 against Economy, Agriculture/Animal Husbandry and Crafting references.
+- Verified that all cross-domain item IDs resolve to the active roster; no missing active ID was found.
+- Verified §6.12 contains exactly 50 unique weight/stack rows matching the 50 active definitions one-to-one; no missing, extra or duplicate rows.
+- Confirmed legacy candidate IDs are excluded from the active roster and are not accidentally counted as new item definitions.
+- No item IDs or catalog definitions were changed because the static identity/weight crosswalk passed.
+
+**Files changed:**
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md
+
+**Audit commit:** ad22bf22fd22bf7415031983803e6f70c668d581
+**Recovery:** recorded below.
+
+**Validation:** static ID-set and weight/stack row comparison only; no balance, runtime inventory, recipe, save compatibility or usability test.
+
+**Status:** item identity crosswalk passes at specification level. W5 remains open for food/animal-product FDSU balance and W7 integration; W4/W7 remain open; overall full-game design is not 100%.
+
+**Exact next step:** audit proposed food and animal-product FDSU conversions against crop yields, recipe outputs and community demand.
