@@ -379,6 +379,32 @@ Every new system must submit a row with:
 
 No system is production-ready for persistence until this contract is complete.
 
+
+
+### 9.1 Populated logical field-owner register — PROPOSED
+
+The following register makes the existing ownership table actionable at field-family level. These are logical field paths for review, not a frozen serialized schema. Each domain must refine exact types, nullability, bounds, schema version and capture/validate/restore method before implementation. No row adds an MVP field.
+
+| Domain | Candidate persistent field families | Sole writer | Required validation / restore dependency |
+|---|---|---|---|
+| Session/Time | `world_time`, `session_time`, approved `time_scale_state` | Session/Time | finite/range checks; restore before scheduled work and environment evaluation |
+| World identity | `world_id`, `seed`, `world_content_version`, `generator_version` when used | World Identity | identity and compatibility tuple validated before world instances |
+| World/Building | `building_instance_id`, `definition_ref`, `portal_state[]`, `fixture_state[]`, supported `structural_delta[]` | World/Building | instance/definition/local-key tuple resolves; authored world skeleton exists first |
+| Player | `player_id`, `transform`, approved `identity_state` | Player/Character | transform bounds and authored spawn/world references validated |
+| Survival/Health | `health`, `hunger`, `thirst`, `injury_case[]`, `infection_case[]`, validated `terminal_health_outcome` | Survival/Health | ranges, case state machine, unique effect IDs and authoritative time validated |
+| Treatment | `treatment_job_id`, `target_case_ref`, `schedule`, `progress_basis`, `staff_facility_reservation_ref`, `completion_state` | Treatment Coordinator | target case exists; job cannot commit an outcome twice; health owner restored first |
+| Inventory | `stack_instance_id`, `item_definition_ref`, `quantity`, `condition`, `custody_location_ref` | Inventory | definition/version resolves; quantity/condition bounds; unique custody; no duplicate site stock |
+| Economy/Storage | `stock_record_id`, `resource_ref`, `quantity`, `quality`, `site_location_ref`, `reservation[]`, `transfer_record[]`, `provenance_ref` | Economy/Storage | nonnegative reconciled stock; reservations and transfer IDs unique; player/in-transit custody excluded |
+| Character/Social | `character_id`, `skill_state`, `relationship_record[]`, `memory_record[]`, `roster_availability`, `availability_evidence_ref` | Character/Social | identity unique; deceased availability references validated Health outcome; missing is not dead |
+| Community/Faction | `community_id`, `membership_record[]`, `leadership_state`, `policy_state`, `sleeping_slot_assignment[]`, `guest_host_obligation[]`, `support_responsibility[]` | Community/Faction | slot resolves against authored capacity; transition IDs unique; stock effects reconcile through Economy |
+| Crafting/Construction | `work_order_id`, `recipe_definition_ref`, `progress_basis`, `input_reservation_ref[]`, `output_claim_ref`, `placed_module_ref` | Crafting/Production for work; Construction for placed modules | recipe version resolves; inputs/output commit once; module identity unique |
+| Agriculture/Husbandry | `plot_instance_id`, `crop_definition_ref`, `growth_state`, `animal_group_id`, `care_state`, `production_job_ref` | Agriculture/Husbandry | definition references resolve; time/progress basis valid; outputs reconcile to Economy/Inventory destination |
+| Vehicle/Logistics | `vehicle_instance_id`, `vehicle_definition_ref`, `condition`, `fuel_state`, `journey_id`, `route_state`, `custody_transition_ref` | Vehicle owns vehicle state; Logistics owns journey | cargo quantity remains Inventory-owned; journey and route references resolve; no duplicate cargo |
+| Narrative | `quest_instance_id`, `quest_definition_ref`, `objective_state`, `event_instance_id`, `resolution_state`, `reward_transaction_ref`, `knowledge_provenance_ref` | Narrative | content versions and domain consequence references resolve; physical rewards point to committed Economy/Inventory transactions |
+| Zombie/AI | `actor_instance_id`, `durable_damage_state`, bounded `encounter_memory` where needed | Zombie/AI for AI memory; Health for durable health/injury facts | actor identity unique; no duplicate health owner; memory bounded and time-valid |
+
+**Register acceptance gate:** every persisted field in an implemented domain must map to exactly one row/owner or receive a reviewed new row. The owning domain must publish a versioned record schema and capture/validate/restore contract; all cross-domain references must be validated before live mutation. A table entry is not proof that the field is implemented or tested.
+
 ## 10. QA and consistency checks
 
 ### 10.1 Static document checks
