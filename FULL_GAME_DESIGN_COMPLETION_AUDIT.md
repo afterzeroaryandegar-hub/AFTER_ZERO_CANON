@@ -204,6 +204,15 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Seeded stock is deterministic and cannot reroll through reload, revisit, waiting or repeated search.
 - W4 remains open for production/consumption and recipe/scarcity reconciliation; overall design remains NOT 100%.
 
+### 3.14 Progress update — 2026-12-30 (crop/animal production and supply balance)
+
+- Four crop archetypes now have plot-level cycle times and yield ranges; one or two plots per small farmstead, no per-plant simulation.
+- One seed batch is consumed per cycle; no seed return, breeding or slaughter in the baseline.
+- Poultry and goat groups have bounded weekly feed/output quantities and group-level care; they remain supplemental food sources.
+- FDSU conversion was corrected so meal preparation/preservation do not create net food supply; water treatment only changes safety, not volume.
+- Farmstead on-site food stock cap is 8 FDSU; storage overflow pauses/redirects output rather than deleting it.
+- W4/W5 still require community capacity/reserve sizing, recipe scarcity validation and loot placement reconciliation; overall design remains NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
