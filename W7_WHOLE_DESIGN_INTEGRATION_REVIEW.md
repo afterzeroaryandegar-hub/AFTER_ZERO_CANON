@@ -1291,3 +1291,13 @@ Ownership Matrix §9.2 described `regional_activity_id` as owned by "Regional Si
 
 **Validation boundary:** static identity/ownership review only. Exact activity schemas, scheduler cursor/recovery, cross-fidelity due-work replay, activity cancellation and executable idempotency tests remain open. No regional simulation or runtime test was run. No design-coverage points are added for this wording correction.
 
+## 65. Current criterion score reconciliation — 80/100 documented coverage
+
+A cross-check found that the detailed W1–W7 criterion table in FULL_GAME_DESIGN_COMPLETION_AUDIT.md §4.1 totals 80/100, while the earlier summary and several historical pass notes still stated 79/100.
+
+The authoritative current workstream scores are W1 10/10, W2 12/15, W3 16/20, W4 12/15, W5 12/15, W6 8/10 and W7 10/15: **80/100, with 20 points withheld**. The corrected W5.5 score (3/3) is supported by Community §§11, 13–14, Regional Simulation §§14–17 and Ownership Matrix §§5.6/5.8: succession/no-successor outcomes, institutional versus personal memory, causal records, owner boundaries, atomic transitions and replay prevention are explicitly documented.
+
+This is a correction of the score summary to match the existing detailed criterion evidence, not a new point earned by recent W7 terminology/ownership edits. Historical 79/100 notes are superseded snapshots. The score remains documentation coverage only; it does not indicate Product Owner approval, implementation, balance, QA, runtime, usability, performance or release readiness.
+
+**Current status:** W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; 20 points remain withheld; Proposed material still requires consolidated Product Owner review; production evidence gates remain separate.
+
