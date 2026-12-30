@@ -564,3 +564,14 @@ The design may be reported as 100% complete only after W1–W7 are authored and 
 - This is a design-level validation contract. Actual per-seed route reachability and stock outcomes still require later deterministic simulation/production validation and are not claimed as tested.
 
 **W4 status:** IN PROGRESS. Essential-resource fairness rules are now explicit and testable; actual seed-level balance and loot/stock tuning remain unvalidated.
+
+
+### 3.39 Progress update — 2026-12-30 (W4 repository-wide item-ID audit)
+
+- Scanned the four core authority documents and all 33 specialist documents on the working branch for concrete `item.*` references.
+- All concrete item references in the Survival, Economy, Crafting, Agriculture and Vehicle documents resolve to the 50-definition active roster; narrative, world, UX, audio, art, persistence and QA documents introduce no additional concrete item IDs.
+- The Item Catalog's earlier candidate vocabulary remains traceable: all 30 non-active candidate IDs are mapped, merged, retired or explicitly treated as a world-object/stock abstraction in §6.9. The two remaining generic prefixes (`item.ammo.*`, `item.part.*`) are namespace/schema patterns, not concrete active item IDs.
+- No orphaned concrete item ID or duplicate active definition was found in this scan.
+- This is a static repository/document scan; it does not validate runtime catalog loading, save migration or balance.
+
+**W4 status:** IN PROGRESS. Item identity is repository-wide reconciled; numeric balance, loot/stock tuning, condition/loadout validation and final full-game catalog review remain.
