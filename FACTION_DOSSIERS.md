@@ -544,3 +544,19 @@ MVP 0.1 یک Vertical Slice محدود برای حلقه بقاست. طبق MVP.
 ## پیوست B — اصل بنیادین طراحی گروه‌ها
 
 **هر گروه باید راه متفاوتی برای زنده‌ماندن و ساختن آینده ارائه کند؛ اما هیچ‌کدام نباید از نیاز، محدودیت، اختلاف و پیامد تصمیم‌های انسانی معاف باشند.**
+
+---
+
+## 11. Roster authority and scenario continuity crosswalk — PROPOSED
+
+The proposed city roster is fixed at three primary communities for the current full-game design baseline:
+
+- FAC_COMM_001 — Common Ground.
+- FAC_LOG_002 — Relay Network.
+- FAC_WORK_004 — The Works.
+
+The legacy references FAC_MED_003, FAC_SEC_005 and FAC_FIELD_006 remain service/work-role trace IDs only: medical service within Common Ground; distributed watch/security duties within communities; and food-production work associated with The Works/local partners. They are not independent communities, faction leaders, territorial owners, or separate diplomacy/reputation tracks.
+
+WORLD_DISTRICT_BIBLE.md §13.1 is the sole authority for S01/S02/S03 starting community and named-character availability. This dossier describes proposed identity, capability, governance and role; it must not override the scenario start-state matrix. An uncontacted, undiscovered, strained, absent, dispersed or dissolved community is not silently re-created to satisfy a quest or story beat.
+
+Leadership and service succession follows two distinct authorities: Community/Faction validates the transfer of a social role or institutional responsibility; Character/Social records person availability and relationship/knowledge continuity; Survival/Health alone validates death. A successor receives only the explicitly transferred role/authority and eligible shared records, never the predecessor's identity, private memory or personal trust.
