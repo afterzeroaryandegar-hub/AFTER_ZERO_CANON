@@ -9,9 +9,9 @@
 
 **Repository:** `afterzeroaryandegar-hub/AFTER_ZERO_CANON`  
 **Branch:** `docs/documentation-organization-2026-12-29`  
-**Verified source HEAD before this recovery-log update:** `df21ba340a163df191fa78f10d095ffe9653cc37`  
+**Verified source HEAD before this recovery-log update:** `52a2256102ee399eccf2e510e98cc04ce41e6f40`  
 **Starting checkpoint:** AM — `eef678e2404b19330d9c19afe86ec312e1c02782`  
-**Branch comparison:** 62 commits ahead, 0 behind Checkpoint AM.
+**Branch comparison:** 66 commits ahead, 0 behind Checkpoint AM.
 
 **Work completed since AM:**
 - Reconciled the legacy Progression §7 taxonomy so personal learned procedures, institutional source records, personal memory/belief, faction reports and authoritative world truth are separate record classes with one owner each.
@@ -54,7 +54,7 @@
 - `WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md`
 - `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md`
 
-**Validation:** static document-level review and GitHub compare only. The compare confirms 62 commits ahead / 0 behind AM; the twelve source design files above plus this recovery log are changed. Targeted cross-checks found Crafting and Community teaching/task-readiness contracts aligned with Progression's named-actor gates. No code, automated validator, runtime, save/load, transaction replay, failure-injection, balance simulation, playtest, usability or performance test was run.
+**Validation:** static document-level review and GitHub compare only. The compare confirms 66 commits ahead / 0 behind AM; the twelve source design files above plus this recovery log are changed. Targeted cross-checks found Crafting and Community teaching/task-readiness contracts aligned with Progression's named-actor gates. No code, automated validator, runtime, save/load, transaction replay, failure-injection, balance simulation, playtest, usability or performance test was run.
 
 **Score/status:** documented design coverage remains **79/100**; W7 **IN PROGRESS**; full-game design **OPEN — NOT 100%**. No score change is justified by consistency corrections alone. Approved Canon and MVP 0.1 remain unchanged; all new full-game ownership refinements remain Proposed.
 
