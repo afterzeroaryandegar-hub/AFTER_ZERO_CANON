@@ -854,3 +854,13 @@ A new Proposed full-game brief, `level_brief.out.small_farmstead`, is now record
 - Agriculture and Construction now cross-reference the brief. The module readiness matrix marks one standard plot per garden-plot module instance and one poultry group per pen; physical containment, geometry, installation costs and blockout validation remain open.
 
 **Validation boundary:** static identity/ownership/scale crosswalk only. The proposed child keys are semantic and unique within the brief; they have not been tested against an authored scene, room/portal graph, collision, navigation, containment or save/load implementation. All content remains Proposed; MVP 0.1 and the 18-building/12-module rosters are unchanged.
+
+---
+
+## 37. Twelve-module to eighteen-building host candidate crosswalk — Proposed
+
+Construction §11.2.6 maps all twelve module definitions to bounded candidate hosts in the existing 18-building roster. The map distinguishes strong role-fit candidates backed by level briefs (clinic treatment room, main workshop, small farmstead garden/animal anchors), roster-only candidates without site/room/fixture briefs (community shelter, warehouse, municipal utility, garage/vehicle repair, community food surface), site/portal-bound modules (barrier, reinforced gate), and the observation-point candidate whose checkpoint brief must be reconciled to the merged small-watch-post archetype.
+
+No building name, room label or visual resemblance grants compatibility. A candidate becomes usable only after the actual placed host instance, stable local key, geometry, capacity, access and navigation/egress are authored and validated. Archetypes not listed have no implied compatibility.
+
+**Validation boundary:** static roster/brief crosswalk only. No scene graph, portal, collision, navigation, structural support, module placement, runtime or playtest test was run. No building archetype or module was added; all host mappings remain Proposed and MVP unchanged.
