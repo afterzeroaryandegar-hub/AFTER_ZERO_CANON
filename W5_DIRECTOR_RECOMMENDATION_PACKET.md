@@ -141,9 +141,9 @@ This register is the W5 closeout review surface. The items below remain Proposed
 ### Decision 6 — Population and reserve planning baseline
 
 **Director recommendation:** retain the Proposed baseline already reconciled across Community and Economy:
-- 18–28 organized members; planning value 22.
-- Maximum 28 assigned sleeping slots.
-- Up to 4 unaffiliated/transient survivors, hosted only when an existing slot is available.
+- Initial opening roster of 18–28 organized members across the three primary communities; planning value 22. This is not a global or lifetime population cap.
+- 28 initial assigned sleeping slots across those three communities; later capacity requires explicit valid shelter/bed acquisition or construction and support.
+- Initial scenario range of 0–4 unaffiliated/transient survivors; not a lifetime city-wide cap. Hosting requires an existing available slot.
 - Daily support: 1 FDSU + 1 WDSU per supported adult-equivalent.
 - Protected reserve: 2 days; operating target: 3 days; tradeable surplus only above 4 days after reservations/commitments.
 - Recruitment must preserve at least 2 days of projected food and safe-water coverage, except a specifically authored emergency override.
