@@ -75,16 +75,7 @@ A summary is not a second independent world. It is a bounded projection of autho
 
 Persistent entities and records use stable IDs and explicit versions. Display names, translated labels, scene paths, and array positions are not persistent identity.
 
-Recommended identity families (proposed naming patterns only):
-
-- World / Scenario: WORLD, SCN
-- District / Route / Building / Service: DST, RTE, BLD, SRV
-- Population group / Household / Character: POP, HHD, CHR
-- Resource stock / Shipment / Work order: RSC, SHP, WRK
-- Threat observation / Threat cluster: THR
-- Regional activity / Event / Causal record: ACT, EVT, CAUSE
-
-Final ID namespaces must be reconciled with the project's existing identity and save architecture before implementation. These examples do not reserve or silently create production IDs.
+This document does not define a parallel ID namespace. All persistent definition IDs, world-scoped instance IDs, owner-scoped local keys and compatibility dispositions must follow `CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md` and the owning domain's record contract. The abbreviations and family labels used elsewhere in this regional design are descriptive domain labels only; they are not reserved prefixes, serialized IDs or permission to infer IDs from display names. Regional activity, shipment, population and causal-record identities require their own explicit owner-scoped contracts before implementation. World-generation revision and regional simulation revision remain distinct compatibility dimensions.
 
 ## 4. Simulation fidelity levels
 
