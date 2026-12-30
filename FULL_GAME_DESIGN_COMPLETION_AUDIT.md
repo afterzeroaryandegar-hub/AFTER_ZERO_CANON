@@ -74,7 +74,7 @@ The initial gap register above is retained for traceability, but the following d
 | W3 | Pending — gameplay system baselines and cross-system rules |
 | W4 | In progress — building archetypes drafted; item, weapon, equipment, vehicle, crop/animal and other finite catalogs remain |
 | W5 | Pending — community/economy/long-term simulation details |
-| W6 | In progress — calendar foundation drafted; climate, weather, UX, controls, accessibility and audio/visual behavior remain |
+| W6 | In progress — calendar and UX/accessibility/control baselines drafted; audio authority consolidated; visual/animation and climate/weather cross-system review remain |
 | W7 | Pending — whole-design integration and final review dossier |
 
 This progress update does not change the completion gate: overall design remains **NOT 100%**, and implementation remains unauthorized until the full dossier is reviewed and approved by the Product Owner.
@@ -335,7 +335,7 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Corrected Art Bible's stale large-city/six-district language to the compact fictional four-area city model; service-use categories are not extra map areas.
 - Added proposed full-product HUD, default keyboard/controller mappings, accessibility ranges and English/Persian calendar/number presentation.
 - Preserved the approved rules: minimal contextual HUD, input remapping, accessibility without gameplay-rule changes, Persian RTL, Gregorian English display, Solar Hijri Persian display and shared authoritative world time.
-- Dedicated Audio Bible is missing despite being referenced by the UX specification; create it next. W6 remains in progress; overall design NOT 100%.
+- Two audio documents were found and reconciled: AUDIO_MUSIC_SOUNDscape_BIBLE.md is the controlling detailed specification; AUDIO_MUSIC_SOUND_DESIGN_BIBLE.md is retained as a subordinate legacy overview. W6 remains in progress pending visual/animation, climate/weather and whole-design integration; overall design NOT 100%.
 
 ### 3.24 Progress update — 2026-12-30 (connection recovery; fuel and repair unit crosswalk)
 
@@ -351,6 +351,14 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Environment supplies surface context; Navigation supplies route distance/access/travel estimates. No duplicate environment/route fuel modifier was found in the reviewed contract.
 - Fuel use is distance/authoritative-time based; no per-frame consumption and no baseline idling cost.
 - No source changes required. W3 design-specified with Proposed values; W6 in progress; overall design NOT 100%.
+
+### 3.26 Progress update — 2026-12-30 (audio authority and soundscape consolidation)
+
+- Found both audio documents already present; corrected the stale audit claim that the Audio Bible was missing.
+- Designated AUDIO_MUSIC_SOUNDscape_BIBLE.md as the controlling detailed specification and AUDIO_MUSIC_SOUND_DESIGN_BIBLE.md as a subordinate legacy overview.
+- Added the four-area ambience profile, Proposed 2–4 second adaptive-music crossfade, default-on dialogue subtitles, and a player-facing Effects control that groups internal Combat/Infected sub-buses.
+- Preserved independent gameplay sound stimuli and audio presentation; volume/mute/accessibility cannot alter zombie hearing or disclose unseen threats.
+- Audio is design-specified with Proposed production choices. W6 remains in progress; overall design NOT 100%.
 
 ## 4. Director-led completion method
 
