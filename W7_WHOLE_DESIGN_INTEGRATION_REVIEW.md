@@ -1439,3 +1439,11 @@ W5 subtotal becomes **15/15** and total documented design coverage becomes **90/
 
 **Evidence:** FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md §§3–6, 9–10, 13–16; Ownership Matrix; Economy; Audit §§4.1, 79 and 80.
 
+## 80. Current documented design-coverage score — 90/100
+
+The current criterion-level score is W1 10/10, W2 14/15, W3 19/20, W4 14/15, W5 15/15, W6 8/10 and W7 10/15: **90/100, with 10 points withheld**. This follows the W2.2, W2.5, W3.5, W3.6, W3.3, W4.3, W4.5 and W5.1–W5.3 evidence/rubric regrades recorded in Audit §§65, 67, 69, 71, 73, 75, 77 and 79.
+
+The score measures documented design coverage only. Proposed material can earn coverage credit when explicit and traceable, but remains unapproved pending Product Owner review. Per-entry field completion, seed/scenario simulation, numeric balance, runtime, QA, playtest, usability, performance and release readiness remain separate evidence gates.
+
+W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. Further work must close actual missing contracts and validation/reference gaps, not add points for commit volume or wording cleanup.
+
