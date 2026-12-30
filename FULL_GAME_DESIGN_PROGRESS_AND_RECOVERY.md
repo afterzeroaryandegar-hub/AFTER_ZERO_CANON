@@ -8,7 +8,7 @@
 - Last updated: 2026-12-30
 - Repository: `afterzeroaryandegar-hub/AFTER_ZERO_CANON`
 - Working branch: `docs/documentation-organization-2026-12-29`
-- Latest known commit: `7aaa553927230dbe4266a0d96f42cd76cd0416f1`
+- Latest known commit: `1100598463a9b447ef3beb0a22c9c61d97898f33` (README now links this recovery log).
 - Latest work package status: **Initial full-game design audit recorded; detailed design completion not yet started.**
 - Overall full-game design completion: **NOT 100%**.
 - Implementation status: **Not authorized; do not start.**
