@@ -5,242 +5,40 @@
 
 ## Current checkpoint
 
-### Checkpoint P — Production-water, recipe-output and physical starting-home reconciliation (2026-12-30)
+### Checkpoint P — Route, recipe and production-water cross-system reconciliation (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
 
-**Starting verified HEAD:** be3023cff728c032f5f5cde5026896c0d8b62ace (Checkpoint O).
+**Starting verified checkpoint:** O — Community reserve and usable food/water accounting (commit be3023cff728c032f5f5cde5026896c0d8b62ace).
+
+**Final verified content HEAD before this Recovery update:** 02b9f228e6956e6fb22928de723077a85623b0f4.
 
 **Work completed:**
-- Integrated the branch's production-water/recipe reconciliation recorded in W7 §26 and Audit §24: finite site-water source classes; one physical-litre ledger with quality states; production reservations above the two-day protected human reserve; no double-counting rainfall or WDSU; nine recipe definitions at Proposed version 1; treated-water safety validation before use; workshop repair targets existing compatible devices; shelter construction maps to one explicit barrier-segment module.
-- Resolved the previously ambiguous starting-home balance. The fixed 2 FDSU + 2 WDSU is now materialized as 2 item.food.basic.ration packages and 8 item.water.safe.drink bottles (0.5 L each), identical across S01/S02/S03. Optional tool/dressing extras are resolved deterministically once.
-- Recorded the production-water/recipe integration in W7 and Audit; added the physical starting-home stock crosswalk and normalized duplicate section numbering.
+- Aligned route identity ownership: World/District owns route topology; Vehicle, Regional Simulation, Quest and POI reference the exact owner-scoped route tuple; the cross-system matrix records the owner and version fields.
+- Added explicit Economy bulk site-water source classes, quality/suitability states, finite source/replenishment rules and the two-day protected human-water reserve gate for irrigation and animal-care reservations.
+- Agriculture now rejects production-water reservations that breach the protected human reserve; lack of suitable production water constrains/pauses output rather than creating water.
+- Reconciled the representative recipe roster: nine RCP recipes, each Proposed definition_version 1; 18 distinct item references in the recipe table all resolve to the 50 active Item Catalog IDs.
+- Tightened recipe semantics: water treatment output commits only after authoritative safety validation; food preparation accepts treated water only after validation; workshop repair repairs existing compatible devices rather than creating an under-specified new device; the shelter build recipe outputs only the explicit barrier-segment module.
+- Fixed duplicate W7/Audit section numbering after concurrent additions.
+- Recorded the identical physical starting-home opening stock across S01/S02/S03: two ration packages (2 FDSU) and eight 0.5 L safe-water bottles (2 WDSU); optional extras resolve deterministically once.
 
 **Files changed and commits:**
-- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md — 19e3867748f0a55d131549d191e1e480e57ebb7f (fixed physical starting-home composition).
-- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — fc761155e06e783e7b271d8b926dddc46147e40e (starting-home crosswalk); production-water/recipe crosswalk is also present in current §26.
-- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — d998c78a2b1cf3a99f0db4f7d5cd9a4f955b8f08 (starting-home crosswalk); section numbering subsequently verified at §25 in commit 82d7c1f9dc54934c368eefe776b65d2c1b2e40ed.
-- W7 production-water/recipe summary commit — bdddd67b20bd1ab38b42fcc170d44af3dd7b246e.
-- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint pointer update.
-
-**Validation:** static item-ID/unit and scenario-authority crosswalk only. No world-seed generation, source availability simulation, water-reserve stress test, recipe execution, inventory runtime, save/load or playtest was run.
-
-**Score/status:** 79/100 documented design coverage unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All additions remain Proposed; MVP 0.1 unchanged.
-
-**Unresolved / exact next action:** complete seed-level source-path and starting-stock validation design, then continue remaining trade valuation, scarcity and economic transition baselines. Keep runtime/production evidence separate from documentation coverage.
-
----
-
-### Checkpoint O — Community reserve and usable food/water accounting (2026-12-30)
-
-**Branch:** docs/documentation-organization-2026-12-29
-
-**Starting verified HEAD:** 0303d97245ca226e67d9ff6d7a5b083877c8b775 (Checkpoint N).
-
-**Work completed:**
-- Added explicit usable-stock gates to Economy §7.1.2: Fresh/Use Soon perishable food counts; Spoiled/Unsafe food counts as zero; raw ingredients remain potential supply until valid processing; WDSU excludes untreated/animal-care-only water and reserved/in-transit quantities.
-- Reconciled the 22-person planning baseline: 22 FDSU + 22 WDSU/day; two-day reserve = 44 of each, including 88 L human-safe water. Community stock bands of 2–4 units per assigned adult yield two to four days at that baseline.
-- Checked the 32-person upper opening envelope (28 community members plus four hosted/transient survivors): the two-day reserve scales to 64 FDSU and 64 WDSU. Existing community rules require hosted people to be included in demand.
-- Confirmed agricultural irrigation and animal-care water remain separate physical-litre production draws, without duplicate human WDSU debit.
-- Updated W7 and the Full-Game Design Completion Audit.
-
-**Files changed and commits:**
-- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md — c9b1bd974380d3237e32c78e0e1440c3fbca4425.
-- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — fc9df3dfc974e8ed9ad7902853f1f29772e1093d.
-- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 146bb096749260e8ab8027f2f08bc64ccee5c565.
-- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint pointer update.
-
-**Validation:** arithmetic and document-level stock-state/ownership review only. No full scenario stock simulation, spoilage simulation, reserve-coverage playtest, nutrition validation or runtime test was run.
-
-**Score/status:** 79/100 documented design coverage unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. FDSU/WDSU and stock bands remain Proposed; MVP unchanged.
-
-**Unresolved / exact next action:** continue numeric reconciliation across trade, storage, production, survival and community transitions; then review remaining system-specific baselines and close intentional abstraction boundaries.
-
----
-
-### Checkpoint N — Crop and animal production yield/input arithmetic (2026-12-30)
-
-**Branch:** docs/documentation-organization-2026-12-29
-
-**Starting verified HEAD:** 1e50adfec44b5ec2034b401ed73a40e68467e8cf (Checkpoint M).
-
-**Work completed:**
-- Cross-checked crop yields against 0.5 kg batch and 0.5 FDSU definitions. The documented annualized output range of approximately 0.19–0.45 FDSU per standard plot/day is consistent; two plots at the upper bound supply 0.90 FDSU/day, 4.1% of the 22-member community's 22 FDSU/day demand.
-- Cross-checked animal group output: 1.5–2.5 FDSU per seven-day interval (0.214–0.357/day), with explicit poultry/goat feed and clean-water inputs.
-- Verified irrigation and animal-care water are physical production inputs rather than human WDSU, and the reservation rules prevent double-counting.
-- Checked the 8 FDSU on-site stock cap against crop yields that may exceed it; the design requires valid partial harvest/transfer or leaves produce unharvested, rather than deleting or overfilling stock.
-- Updated W7 and the Full-Game Design Completion Audit with the arithmetic and evidence boundaries.
-
-**Files changed and commits:**
-- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 948f2a45a4202e6afb9c52c16b3167bff9a1a4b0.
-- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — ddc3fc7bff577089e0db8cc62a78e188a2bd9f89.
-- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint pointer update.
-
-**Validation:** arithmetic and document-level unit review only. No agronomy/nutrition review, simulation, playtest, runtime or performance test was run. All production values remain Proposed.
-
-**Score/status:** 79/100 documented design coverage unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. No Canon or MVP change.
-
-**Unresolved / exact next action:** continue numeric reconciliation across survival item effects, community demand, storage/spoilage and trade/production flows; then review remaining gameplay system baselines.
-
----
-
-### Checkpoint M — Community FDSU/WDSU and player-meter scale boundary (2026-12-30)
-
-**Branch:** docs/documentation-organization-2026-12-29
-
-**Starting verified HEAD:** 1900ec84649963e36e1e9142dca7a71e8e02bd55 (Checkpoint L).
-
-**Work completed:**
-- Compared approved personal survival rates (Hunger −1/hour; Thirst −2/hour; basic food +35; safe water +40) with proposed community planning units and item restoration values.
-- Identified and quantified the distinct simulation scales: one 0.5 L water unit restores 20 hours of the player's abstract Thirst depletion, while community WDSU is 2.0 L/adult-day; food package restoration values also do not map one-to-one to FDSU coefficients.
-- Preserved the approved GDD meters and clarified in Economy §7.1.2 that FDSU is a coarse mixed-diet planning equivalent and WDSU is a physical 2.0 L allowance, neither directly derived from player meters.
-- Recorded the remaining nutritional-adequacy and cross-scale balance review as Proposed, rather than claiming it is resolved.
-- Updated W7 and the Full-Game Design Completion Audit.
-
-**Files changed and commits:**
-- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md — cb27bf03db6d6afbe3b3482803c86c8cc0d4f3e0.
-- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 00912d04845baa7391936d1c26dd25e007340d39.
-- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 55aa8af8afea4482ad696d78e62813cf94f30723.
-- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint pointer update.
-
-**Validation:** arithmetic and document-level abstraction review only. No nutrition analysis, simulation, playtest or balance validation was run. No approved GDD values were changed.
-
-**Score/status:** 79/100 documented design coverage unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. Community-unit details remain Proposed; MVP unchanged.
-
-**Unresolved / exact next action:** review crop/animal production yields and water/labor input profiles against the FDSU/WDSU planning scale, then continue the remaining numerical baselines and explicit abstraction boundaries.
-
----
-
-### Checkpoint L — Vehicle fuel item and litre-unit reconciliation (2026-12-30)
-
-**Branch:** docs/documentation-organization-2026-12-29
-
-**Starting verified HEAD:** e573d7d8c212462eba856745a78c94c9dd408762 (Checkpoint K).
-
-**Work completed:**
-- Explicitly bound all three vehicle archetypes to the single active item definition item.material.fuel; no per-vehicle fuel IDs or additional fuel grades were introduced.
-- Aligned the vehicle design to the item catalog's standard fuel unit: one carried unit is one litre in a valid container, 0.75 kg, stack limit ten.
-- Rechecked the proposed full-tank range arithmetic: 20 L at 8 L/100 km, 30 L at 12 L/100 km and 25 L at 10 L/100 km each yield 250 km nominal range.
-- Recorded the source-level reconciliation and validation limits in W7 and the completion audit.
-
-**Files changed and commits:**
+- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md — ccdb4e2a5c336cae1029e4d1f05d49f206e7d607 (bulk-water source/reserve rules); 19e3867748f0a55d131549d191e1e480e57ebb7f (physical starting-home stock).
+- AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md — 0d9da76f1fc2676e7107abf76c2f2949ee746059; 1198dff6e102182a9ebf0aef80d5f89bf9928ffe.
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md — ead4eceb7369bfacd11cdfbf8b2e32a3f1f20433.
 - VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md — f94460e210077628ca12fee4938b4bcb6c8a30ef.
-- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 96abc9e7e068738d9a540e4d309b55110335d2c6.
-- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 098b98392255cad8dbdd46c0b0343496ea40acfb.
-- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint pointer update.
+- WORLD_DISTRICT_BIBLE.md — dec4d61e98809f205fb1382b1ecd961525cf58a3.
+- WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md — 6e9d72c6a522167421692947d913e2d1833d9d87.
+- CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md — 896a20fa54c742813b113b34732ca8298ce092e5.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 2e0b31c0433737d73f4c05f295119380871cf71d.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 82d7c1f9dc54934c368eefe776b65d2c1b2e40ed.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
 
-**Validation:** static document reconciliation and arithmetic only. No fuel-transfer, weight/capacity, vehicle simulation, save/load, runtime, playtest or balance test was run.
+**Validation:** static route-owner reference review; recipe roster count/version check (9/9 at version 1); item-reference check (18 distinct recipe item IDs, zero unresolved); arithmetic cross-check of opening FDSU/WDSU composition and reserve policy. No recipe execution, water-source availability simulation, reserve stress test, seed generation, runtime, save/load, migration, playtest or performance test was run.
 
-**Score/status:** 79/100 documented design coverage unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. Proposed values remain Proposed; MVP unchanged.
+**Score/status:** 79/100 documented design coverage unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All route, recipe, water-source and opening-stock additions remain Proposed; MVP and approved Canon are unchanged.
 
-**Unresolved / exact next action:** continue numerical cross-checks for fuel/cargo, resource conversion, recipe yields and community consumption, then move to other remaining system baselines and explicit abstraction boundaries.
-
----
-
-### Checkpoint K — Active item-definition reference crosswalk (2026-12-30)
-
-**Branch:** docs/documentation-organization-2026-12-29
-
-**Starting verified HEAD:** e1939d0159155324a049b13b78ffa83191912453 (Checkpoint J).
-
-**Work completed:**
-- Extracted the 50 unique active item/resource definitions from ITEM_RESOURCE_CONTENT_CATALOG.md §6.6.
-- Compared item.* references in five consumer specifications: Crafting/Construction, Vehicle, Economy/Trade, Agriculture/Husbandry and Survival/Health. Every item reference in the checked set resolved to the active roster; no unresolved or retired item ID was found.
-- Recorded consumer reference counts (16, 7, 10, 5 and 14 respectively; overlapping sets, not additive) and clarified that narrative catalogs do not duplicate item authority with literal item IDs.
-- Updated W7 and the Full-Game Design Completion Audit with the exact review boundary.
-
-**Files changed and commits:**
-- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 2faceabba5977476d79a38272b6b84949bcf5c0b.
-- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 708ef967a7a2387b0c98d06916334816f012e957.
-- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint pointer update.
-
-**Validation:** deterministic text-token crosswalk over the active item roster and five consumer documents. No exhaustive all-file scan, typed schema validation, recipe execution, loot generation, transaction replay, runtime, save/load, migration, balance test or playtest was run.
-
-**Score/status:** 79/100 documented design coverage unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. No Canon or MVP change.
-
-**Unresolved / exact next action:** continue checking recipe input/output references and item profile compatibility against the active catalog, then reconcile vehicle fuel/cargo/journey references and remaining numerical baselines.
-
----
-
-### Checkpoint J — Recipe, equipment, vehicle and logistics identity reconciliation (2026-12-30)
-
-**Branch:** docs/documentation-organization-2026-12-29
-
-**Starting verified HEAD:** 6e9d72c6a522167421692947d913e2d1833d9d87. This head also contained the route-graph/journey reference alignment in WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §8.1.
-
-**Work completed:**
-- Added RCP_* recipe definitions and VEH_* vehicle archetypes to the shared owner-scoped identifier contract without creating new global namespaces.
-- Clarified that carried/equippable equipment resolves through the item catalog item_id; equipment_profile_id is behavior metadata, not a second physical identity. A separate equipment identity is allowed only for a separately catalogued non-inventory world device.
-- Clarified owner-scoped persistent record identity for journey, shipment/transfer, cargo manifest, occupant assignment, reservation and work-order records, separating record schema version from content-definition version.
-- Reconciled owner responsibilities: Vehicle owns physical vehicle state; Regional Simulation owns journey progress/outcome provenance; Inventory owns physical cargo custody; Economy/Storage owns site stock, reservations and transfer accounting; World/District owns route topology.
-- Recorded the nine-recipe and three-vehicle ID inventory and remaining runtime/transaction validation gaps in W7 and the Full-Game Design Completion Audit.
-
-**Files changed and commits:**
-- CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md — 697ac3b86ba491c1eacdaddb2e1bdee5f444b3c4.
-- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md — 4ba981f1e05f5cc855edc4aeced41190e8a14c69.
-- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — a7fd9f9916044744b94eda3df51220f4a77628fe.
-- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 96512fa526130e85069bf6402b5daa662f2b6aff.
-- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint pointer update.
-
-**Validation:** targeted static inventory found nine distinct recipe IDs and three vehicle archetype IDs across the reviewed owner/consumer documents. No duplicate IDs were found in the checked owner rosters. No executable resolver, transaction replay, cargo-transfer, local/abstract journey-transition, save/load, migration, runtime, playtest or performance test was run.
-
-**Score/status:** 79/100 documented design coverage unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All full-game additions remain Proposed. Approved Canon and MVP 0.1 remain unchanged.
-
-**Unresolved / exact next action:** continue a complete item/recipe/equipment reference crosswalk and inspect vehicle/journey/shipment custody edge cases against the persistence transaction contract. Then close remaining numerical baselines and explicit abstraction boundaries without adding unnecessary micro-management.
-
----
-
-### Checkpoint I — Route, landmark, POI, room and construction reference integrity (2026-12-30)
-
-**Branch:** docs/documentation-organization-2026-12-29
-
-**Starting verified HEAD:** 7baed123a6799fd6e89fa5b91061ce884bd8981d. This was the live branch head fetched at the start of the resumed session; 44 commits were present after the earlier 005a36140f4736f189bf265085ef9b5b7bc8592e anchor.
-
-**Work completed:**
-- Reconciled the shared identity-contract examples against the actual owner catalogs. Replaced three stale examples: landmark.def.water_tower, poi.def.resource.medical_cache and room.storage.small.
-- Added a Proposed owner-scoped route identity tuple (world_id, route_graph_owner_id, route_key, route_definition_version). No parallel global route namespace was invented.
-- Audited nine owner/consumer documents and confirmed 18 active building archetypes (plus 27 historical candidate IDs for merge/retirement traceability), 9 landmark roles, 10 POI roles, 23 room archetypes, 5 construction project-definition families and 12 construction module definitions. No duplicate IDs were found within these checked owner rosters.
-- Recorded that actual world-scoped building/landmark/POI placement keys and final placement data are not yet enumerated; this remains a content/level-design gap rather than an assumed pass.
-- Updated the W7 integration review and Full-Game Design Completion Audit with evidence boundaries and remaining gaps.
-
-**Files changed and commits:**
-- CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md — 88ab405a4a39eecc73d6298f9f31b2d96a93624b.
-- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — bb7c0eadb93daddc5c4899857792f505f6032b0a.
-- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — ee5c12afdb5b5018c923c5a908ae4f9ba1b67e4e.
-- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint pointer update.
-
-**Validation:** static token inventory and example-resolution review across nine documents. No exhaustive repository-wide scan, automated resolver, authored placement/geometry validation, generator determinism, runtime, save/load, migration, playtest or performance test was run.
-
-**Score/status:** 79/100 documented design coverage unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All additions remain Proposed; approved Canon and MVP 0.1 are unchanged.
-
-**Unresolved / exact next action:** reconcile crafting recipe and equipment definition/reference identities, then vehicle/journey/cargo/shipment identity and custody references. Continue with remaining cross-system numerical baselines and explicit abstraction boundaries. Do not increase the coverage score without criterion-level evidence.
-
----
-
-### Checkpoint H — Landmark, POI, room and construction identity rosters (2026-12-30)
-
-**Branch:** docs/documentation-organization-2026-12-29
-
-**Starting verified HEAD:** fe80e770f3628fba468aab0d4cf0a9c43847c826 (Checkpoint G).
-
-**Final verified content HEAD before Recovery pointer amendment:** ca1782da5ddffa837139985d0b5c792361140a22. Previous Recovery content commit: eebfe0b274873ab6bc81d5afcbcdab231d27bbb9; this amendment updates the top-level checkpoint pointer.
-
-**Work completed:** defined ten Proposed POI role IDs; confirmed nine landmark role IDs and 23 room archetypes; created five construction project-definition families and twelve functional module definitions; clarified world-scoped landmark/POI instances and building-local room keys; updated central roster, identity-contract examples, W7 and Audit.
-
-**Files changed and commits:**
-- BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md — 091d8a4a4790b81957fc0f863305aaec53cd396a.
-- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md — d7abf814c9eb7e28544b49bdf12409b6e9e68093.
-- CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md — 5af8b6c25ca2af5f0716ada887a0958f61806a34.
-- FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md — 7baed123a6799fd6e89fa5b91061ce884bd8981d.
-- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — f01dd6e93941aa997fb085679546987a79bd5ee2.
-- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — ca1782da5ddffa837139985d0b5c792361140a22.
-- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this pointer amendment.
-
-**Validation:** static unique-ID and grammar checks returned 9 landmark IDs, 10 POI IDs, 23 room IDs, 5 project definitions and 12 module definitions, with no duplicate or malformed values. No exact placement, geometry, balance, runtime, save/load or playtest validation was run.
-
-**Score/status:** 79/100 documented design coverage, unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All newly enumerated content remains Proposed. Approved Canon and MVP scope remain unchanged.
-
-**Unresolved / next action:** continue with construction/crafting recipe and equipment ID crosswalks, route/vehicle/shipment identities, then complete remaining numerical/system baselines and explicit abstraction boundaries.
+**Unresolved / next action:** continue numeric and content reconciliation across trade, storage, crafting, vehicle logistics, construction capacity and scenario resource-path validation. Then audit remaining system-specific baselines and close intentional abstraction boundaries.
 
 ---
 
