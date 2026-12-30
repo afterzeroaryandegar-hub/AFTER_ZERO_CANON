@@ -3450,3 +3450,28 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** four persistence ownership overlaps are resolved at document level. Remaining work includes exact field-level registry coverage, transaction commit/recovery details, cross-system lifecycle transitions, and evidence from executable validation. W4/W5 remain specification-level closeout candidates; W7 IN PROGRESS; full-game design NOT 100%.
 
 **Exact next step:** continue W7 lifecycle audit for character death/absence/succession, community membership/guest/bed/support handoffs, and quest/event reward ownership. Verify that each transition has one lifecycle owner, one transaction boundary, and deterministic restore behavior without changing MVP scope.
+
+### Checkpoint BAY — W7 lifecycle and community transition ownership (2026-12-30)
+
+**Branch:** `docs/documentation-organization-2026-12-29`
+
+**Work completed:**
+- Corrected the Ownership Matrix's remaining Inventory row so stored/site stock is not also owned by Inventory; Inventory covers carried and individually tracked in-transit items, Economy/Storage covers site stock.
+- Clarified lifecycle authority: Survival/Health validates terminal death; Character/Social owns evidence-backed roster availability/absence and references that outcome.
+- Assigned authored sleeping-slot capacity and stable slot identity to Building/World; Community owns character-to-slot assignments and membership/guest/supplier transition records; Economy/Storage owns physical stock and support-demand settlement.
+- Added a proposed lifecycle/transition contract covering stable transition IDs, failed-transition rollback, one-time replay, death versus missing, travel handoff and safe save boundaries.
+- Updated Persistence §4, Community Management §4.8.1, Ownership Matrix §5.8 and W7 pass 8; added Audit entry 3.78.
+
+**Files changed:**
+- `CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md` — `0dbf4708705fa6c74ca558c89cc7f7d341d947c0`
+- `SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md` — `9038da3553075eab220b0322d28c57d1b2bea3fe`
+- `FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md` — `ded574705151fbe85b4c9790bd4e53cdff720ec8`
+- `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md` — `2423d03a78acaf9fb1a6424d20f402bd62aa88c1`
+- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md` — `2183e63ff57bc015eb78b121cb2fa1e132a4445c`
+- `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md` — this checkpoint.
+
+**Validation:** targeted static document ownership/transition reconciliation only. No runtime, scenario simulation, save/load, replay or failure-injection test. No bed furniture, new capacity, MVP field or implementation scope added. Full-game values/contracts remain Proposed.
+
+**Status:** lifecycle, bed-slot capacity/assignment and community support ownership are explicit at document level. Remaining work includes quest/event reward lifecycle cross-check, exact transition-field schema, scenario simulation, and executable validation. W4/W5 remain specification-level closeout candidates; W7 IN PROGRESS; overall full-game design NOT 100%.
+
+**Exact next step:** inspect quest/event reward and consequence transitions against narrative, inventory, economy and persistence owners; then perform a final cross-reference pass for unresolved lifecycle or duplicate-state ownership. Do not change MVP scope.
