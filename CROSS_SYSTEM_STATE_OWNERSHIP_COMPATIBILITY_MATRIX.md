@@ -97,13 +97,13 @@ Owner labels are proposed integration assignments unless already explicit in app
 
 ### 5.1 Item pickup
 
-**Owner:** Inventory/Economy transaction boundary.
+**Owner:** Inventory commits physical item/stack quantity and custody; Economy/Storage validates site-stock availability and records the site-level reservation/transaction ledger. Both participate in one atomic logical transfer, with no duplicate stock record.
 
 1. World container validates access and available stock.
 2. Inventory validates item ID/version, stack compatibility, capacity, and destination.
 3. A stable pickup transaction ID is reserved.
-4. Source quantity is debited and player custody credited atomically.
-5. Container depletion and transaction result are committed.
+4. Inventory transfers the physical item/stack quantity and custody from the source container to the player exactly once.
+5. Economy/Storage updates the source site's stock projection and transaction ledger from the committed Inventory result; it does not maintain a second physical quantity.
 6. UI updates only after confirmation.
 
 Invariant: after success, the item exists in player custody exactly once; after failure, source stock remains available or a recorded recovery state explains it.
@@ -134,7 +134,7 @@ Invariant: neither effect nor item consumption can occur twice if the event is r
 
 ### 5.4 Crafting, repair, harvest and construction
 
-**Owner:** Crafting/Production owns work orders; Economy owns stock; Construction owns placed modules; Agriculture owns crop/animal process state.
+**Owner:** Crafting/Production owns work orders; Inventory owns physical item/stack quantity and condition; Economy/Storage owns site-stock accounting, reservations and transaction ledger; Construction owns placed modules; Agriculture owns crop/animal process state.
 
 - Validate inputs, tools, site, labor, time and output destination before starting.
 - Reserve inputs under a stable work-order ID.
@@ -144,7 +144,7 @@ Invariant: neither effect nor item consumption can occur twice if the event is r
 
 ### 5.5 Trade, transport and cargo
 
-**Owner:** Economy owns stock transactions; Logistics owns journey/custody transition.
+**Owner:** Inventory owns physical cargo item/stack quantity and current custody; Economy/Storage owns trade and site-stock transaction records; Logistics owns journey and in-transit transition records. One atomic contract coordinates all three without duplicate physical stock.
 
 - Trade quotes do not mutate stock.
 - Accepted exchange creates a transaction with explicit source/destination custody.
@@ -154,7 +154,7 @@ Invariant: neither effect nor item consumption can occur twice if the event is r
 
 ### 5.6 Quest and event rewards
 
-**Owner:** Narrative owns objective completion; Inventory/Economy owns reward stock.
+**Owner:** Narrative owns objective completion; Inventory owns physical reward item/stack creation and quantity; Economy/Storage updates site-stock accounting when the reward is placed in a shared store.
 
 - Quest completion emits a unique reward transaction request.
 - Reward is granted once only after inventory/economy validation.
