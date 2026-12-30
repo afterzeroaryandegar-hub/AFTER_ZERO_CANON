@@ -287,6 +287,13 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Confirmed the player carry model remains weight-based: 20 kg base, +10 kg equipped standard backpack with its own 1 kg weight counted, 10% overload penalty through 125%, and 25% plus fast-movement lock above 125%.
 - No contradiction found among item weights, encumbrance, vehicle cargo and fuel accounting. New firearm aim values remain Proposed. W3 partial; full design NOT 100%.
 
+### 3.23 Progress update — 2026-12-30 (movement modifier ownership)
+
+- Added a proposed cross-system rule preventing Hunger/Thirst/Fatigue/Exposure generic penalties from stacking across every action or directly slowing ordinary walking.
+- Mapped those Survival states to sustained exertion; proposed Fatigue effects are 10% at 10–29 and 20% at 0–9.
+- Defined single-owner, no-double-application rules; load, aiming, relevant injury and terrain remain independent capability modifiers combined multiplicatively when applicable.
+- Injury body/function mapping and terrain/vehicle cross-check remain open. W3 partial; overall design NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
