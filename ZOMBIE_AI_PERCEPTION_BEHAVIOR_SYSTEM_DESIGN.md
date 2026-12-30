@@ -193,7 +193,7 @@ Approved sound relationships:
 - Vehicle alarms can attract many zombies from farther away.
 - Once an alarm stops, zombies investigate the last audible source location for a bounded period.
 
-Exact loudness, falloff, and hearing thresholds remain tuning work. The proposed starting distance bands in GDD.md section 19.3.1 must be retained as the current proposal reference for ordinary movement, loud sounds, and open-air gunshots; building/obstacle attenuation and final values require prototype validation. The proposed memory duration and search radius in that same section are likewise starting points, not final values.
+Exact loudness, falloff, and hearing thresholds remain tuning work. The proposed starting distance bands in GDD.md section 19.3.1 must be retained as the current proposal reference for ordinary movement, loud sounds, and open-air gunshots; building/obstacle attenuation and final values require prototype validation. The proposed memory duration and search radius in that same section are likewise starting points, not final values. Vehicle archetype source-side event bands are proposed in VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §4.0.4; this AI document remains authoritative for audibility, listener eligibility, propagation/occlusion, stimulus arbitration, memory and search behavior. Vehicle bands do not set a detection radius or override the GDD hearing-distance proposal.
 
 ### 5.6 Sound propagation and obstruction
 
