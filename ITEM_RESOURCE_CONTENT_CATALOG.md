@@ -422,14 +422,18 @@ Quality, freshness and safety are different concepts. An item can be old but saf
 
 ### 8.4 Perishability
 
-Perishability requires:
-- a defined time basis;
-- storage modifiers;
-- valid offline time progression;
-- deterministic save/restore;
-- no surprise loss while the game is closed unless the approved offline-time model explicitly permits it.
+**Selected design direction — simple batch freshness, not individual expiry tracking:**
 
-The full spoilage model is not approved by this catalog.
+- Do not assign a visible expiry date, exact countdown, or unique spoilage timer to every food item.
+- Perishability applies only to food categories for which spoilage creates a meaningful survival decision. Shelf-stable packaged or preserved food does not require routine freshness micromanagement.
+- Perishable food is tracked in a small number of readable batch states: **Fresh**, **Use Soon**, and **Spoiled/Unsafe**. The UI communicates the state, not a fabricated exact expiry date.
+- Items of the same type stored together may share one batch state. Do not track every unit separately unless a rare authored quest item genuinely requires it.
+- Storage has only a small number of meaningful classes, such as ordinary storage and powered cold storage. Avoid detailed temperature curves, container-by-container modifiers, or electricity accounting solely to preserve food.
+- The owning Economy/Storage system advances batch state in coarse, deterministic world-time intervals. It must not create a second calendar or a competing spoilage clock.
+- When the game is closed, food state follows the existing authoritative world-time/offline progression policy; never surprise the player with arbitrary spoilage unrelated to elapsed in-game time.
+- Spoiled/unsafe food is clearly marked and cannot be consumed as ordinary safe food. Contamination remains a separate state only where it creates a meaningful decision.
+
+The exact duration of each state is a balance value to be set consistently for broad food families, not an individual date printed on each item. This policy is a director-selected proposal pending final Product Owner review.
 
 ## 9. Resource provenance and lifecycle
 
