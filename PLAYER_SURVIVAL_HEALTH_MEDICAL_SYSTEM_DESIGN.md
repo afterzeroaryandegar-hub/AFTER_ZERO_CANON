@@ -387,6 +387,27 @@ The exact injury-to-capability mapping is delegated design work and should be va
 - Serious/Critical severity applies the approved 10%/20% reduction to the mapped capability only. Minor remains penalty-free.
 - This is a Proposed mapping; injury records, treatment and Health ownership remain unchanged.
 
+### 8.3.1 Injury severity threshold mapping — PROPOSED
+
+For a persistent injury candidate, Survival/Health classifies severity from the **final post-mitigation damage of one validated event**, using the approved 0–100 Health scale. This threshold proposal is separate from the already approved capability effects and treatment durations in §§8.3 and 8.6.
+
+| Resolved event damage after protection/mitigation | Injury result | Capability/treatment consequence |
+|---:|---|---|
+| 0–14 HP | No persistent injury by default | Apply Health loss only; a persistent injury requires an explicit authored injury-event tag with a justified cause |
+| 15–24 HP | Minor | No performance penalty; 4-hour base treatment, except the dedicated physical bite-wound path |
+| 25–39 HP | Serious | 10% reduction to the single relevant mapped capability; 12-hour base treatment |
+| 40–100 HP | Critical | 20% reduction to the single relevant mapped capability; 24-hour base treatment and a rescue opportunity if the character remains alive |
+
+**Resolution rules:**
+- Classify from the event's final damage after hit-region, obstruction, armor and other valid mitigation; do not classify from remaining Health or cumulative unrelated damage.
+- A named catastrophic injury profile (for example, a specifically authored crush or severe-burn event) may explicitly elevate severity below the numeric threshold. The profile must identify the cause, affected function and owner; there is no generic hidden override.
+- Health reaching zero resolves death under the authoritative death rules; it does not start a Critical-injury rescue timer.
+- A validated bite always creates its separate physical bite-wound record and fixed 15 HP event. At the baseline damage this falls in Minor, but its treatment remains the dedicated 6-hour bite-wound path in §8.5; it does not use the generic 4-hour Minor treatment. Infection is a separate once-only event.
+- Repeated callbacks/retries for one event ID cannot create another injury or reclassify severity. Environmental damage ticks do not create repeated injury records unless an authored injury event/profile explicitly qualifies.
+- Existing strongest-single-modifier rules continue to prevent multiple injuries from stacking penalties to the same capability.
+
+All thresholds and overrides in this subsection are Proposed and require representative combat/survival scenario validation. They do not change approved Health, bite, infection or treatment values.
+
 ### 8.4 Critical injury and rescue opportunity
 
 Critical Injury must allow a rescue opportunity. Do not implement one identical immediate-death timer for all Critical injuries.
