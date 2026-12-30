@@ -1723,3 +1723,12 @@ The new Proposed module export contains exactly the twelve source module definit
 Read-only structural comparison matched all twelve IDs/classes, all twelve repair-profile/fault sets, item material references and populated footprint/capacity/duration fields. The roster and Crafting §11.2.11 now index the export; the focused Python checker includes module export validation. Exact placed anchors/transforms, collision/navigation, access/egress, live capacities, cost/balance review, runtime repair transactions and save/restore remain unvalidated. All values remain Proposed.
 
 W4.2 remains **2/3** and total documented design coverage remains **97/100**. W7 remains IN PROGRESS; Full Game Design remains OPEN and NOT 100%. No additional module or MVP feature is added.
+
+
+## 106. Building graph and module anchor machine-readable crosswalk — no score change
+
+A companion Proposed JSON export now contains all 18 semantic building room/portal graphs and 20 module-to-host/graph/local-key/fixture-anchor bindings. Repeated-unit local keys and portal endpoints are qualified through the explicit stable-unit-key namespace. The source graph expressions and binding rows are retained for traceability.
+
+Read-only structural checks matched graph/building IDs, the 23-room grammar, portal endpoints, all 20 binding source rows, module IDs, explicit hosts, graph IDs and local keys. This closes machine-readable semantic topology and candidate binding export only. Placed geometry, transforms, collision/navigation, access/egress, sightlines, camera reviews, capacity instances and runtime placement evidence remain OPEN. All exports remain Proposed.
+
+W4.2 remains **2/3** and documented design coverage **97/100**. W7 remains IN PROGRESS; Full Game Design remains OPEN and NOT 100%. No new room, building, module or MVP feature is added.
