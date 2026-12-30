@@ -2032,3 +2032,17 @@ Character Bible's standard profile template now includes an evidence-backed six-
 
 **Validation boundary:** static document-level review and GitHub compare only. No automated validator, runtime, save/load, transaction replay, failure-injection, balance simulation, playtest, usability or performance evidence was produced. The 79/100 documented design-coverage score is unchanged: wording/ownership consistency corrections do not independently earn coverage points. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged. All proposed full-game contracts remain Proposed.
 
+## 52. Character progression and institutional-knowledge persistence field coverage — Proposed
+
+**Finding:** the ownership and persistence contracts separated individual learned knowledge from institutional records, but the populated logical field-owner register did not yet list Character/Progression as its own row and did not name institutional source/report record families under Community/Faction. This was a registry coverage omission, not a new system or product feature.
+
+**Correction applied:** CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §9.1 now contains:
+- a Character/Progression row for per-character `skill_state[]`, `knowledge_state[]`, the owner-scoped learning-event cursor and recipient-specific training outcomes;
+- a Community/Faction row for institutional source records, access policy, faction reports and faction beliefs;
+- a Character/Social row limited to relationships, episodic memory, personal beliefs and evidence-backed availability, explicitly excluding skill/proficiency and procedural KnowledgeState;
+- an explicit note that physical manual/document item custody remains Inventory-owned while institutional record custody/access remains Community/Faction-owned.
+
+Persistence §4 already contains the matching split between Character/Social and Character/Progression. The matrix now provides a logical field-family register for those owners, with idempotent acquisition and exact holder/definition resolution requirements.
+
+**Validation boundary:** targeted static comparison of the ownership matrix and Persistence registry. Exact field types, nullability, bounds, per-domain schema versions, event compaction, restore dependencies and executable validator/tests remain open. No runtime, serialization, save/load, replay or failure-injection test was run. The 79/100 documented design-coverage score is unchanged; this register correction does not independently earn points. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged.
+
