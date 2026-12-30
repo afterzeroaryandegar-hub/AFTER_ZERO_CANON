@@ -306,7 +306,7 @@ Harvest is an explicit transaction:
 3. Determine output from crop definition, stage and approved modifiers.
 4. Commit output into inventory or storage.
 5. Mark the crop cycle harvested.
-6. Record seed/by-product outputs if the crop definition supports them.
+6. No seed return is generated in the baseline; record only by-products explicitly listed in the crop definition.
 
 If storage is full, the system must offer a valid alternative or leave the crop unharvested. It must not silently delete output or create items in an invalid location.
 
