@@ -230,7 +230,7 @@ A crop definition should include:
 - failure conditions and recovery options;
 - seed return or propagation behavior, if applicable.
 
-No species or exact value is approved by this template.
+This template does not approve species as Canon. The current selected proposal is the four-archetype roster in Section 6.4.1; exact values and local climate tuning remain Proposed.
 
 ### 6.4.1 Bounded crop roster — PROPOSED
 
@@ -326,7 +326,7 @@ Potential roles, subject to world and content review:
 - work/transport animal only if consistent with world design;
 - companion or utility animal only if it provides a meaningful approved experience.
 
-No specific species is selected by this document. Avoid introducing many species with near-identical mechanics.
+The current selected animal proposal is the two-group roster in Section 8.2.1. It remains Proposed; avoid introducing many species with near-identical mechanics.
 
 ### 8.2.1 Bounded animal roster — PROPOSED
 
