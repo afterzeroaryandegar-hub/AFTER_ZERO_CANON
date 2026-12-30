@@ -130,7 +130,7 @@ Potential competencies:
 - animal handling and husbandry;
 - harvest timing and handling.
 
-These skills remain full-game proposals. Species, crop yields and production formulas belong to Agriculture content and balancing. Recipe-based cooking and food preservation remain Crafting/Food Processing competencies; Agriculture owns crop/animal process state and harvest claims, not the downstream processing recipe.
+These skills remain full-game proposals. Species, crop yields and production formulas belong to Agriculture content and balancing. Agriculture-domain preservation awareness covers post-harvest handling and recognizing suitable preservation needs; recipe-based cooking/preservation execution and its work orders remain Crafting/Food Processing-owned. Agriculture owns crop/animal process state and harvest claims, not downstream recipe execution.
 
 ### 4.6 Social and organizational competencies
 
@@ -146,13 +146,13 @@ These should influence the quality or options of an interaction only when the re
 
 ### 4.7 Selected bounded skill-domain baseline — PROPOSED
 
-Use the six broad domains already specified in GDD §17 as the full-game planning taxonomy:
+Use the six broad domains already specified in GDD §5, under “Skill domains and proficiency bands”, as the full-game planning taxonomy:
 
 1. **Survival & Fieldcraft** — awareness, route assessment, concealment, orientation, shelter/weather preparation and safe field handling.
 2. **Medical Care** — first aid, wound assessment, treatment preparation and care coordination; never changes the approved infection state machine.
 3. **Combat & Defense** — melee/firearm handling, defensive positioning, threat awareness and weapon maintenance; never grants automatic hits or removes stealth/escape viability.
 4. **Crafting, Construction & Repair** — tool use, fabrication, mechanical/electrical repair, structural work, barriers, shelter maintenance and safehouse improvements; cannot bypass recipe inputs, tools, time or compatibility.
-5. **Agriculture & Animal Care** — cultivation, soil/crop care, animal handling, harvest and food preservation.
+5. **Agriculture & Animal Care** — cultivation, soil/crop care, animal handling, harvest handling and post-harvest preservation awareness; recipe execution remains Crafting-owned.
 6. **Social & Organization** — negotiation, mediation, teaching, leadership, delegation, morale support, logistics, transport/cargo handling, route scheduling and task coordination.
 
 These six domains are the six independent proficiency tracks specified by GDD: each character has one human-readable proficiency band per domain. They are not mandatory classes and are not six permanent HUD meters; the detailed character profile may show the six domain bands, while moment-to-moment UI remains contextual. The listed competencies are internal capabilities/tags within their parent domain, not separate proficiency tracks by default. A separate sub-skill track requires a demonstrated player-facing decision and later approval. The taxonomy groups competencies for readability; it does not transfer authoritative state ownership from Agriculture, Crafting, Medical, Combat, Vehicle/Logistics, Character/Social or other domain systems. Each concrete effect still requires one defined owner and a specific, testable contract. Field food/water handling is not recipe processing; Agriculture owns crop/animal process and harvest handoff; post-harvest preservation awareness may sit within Agriculture, while recipe execution belongs to Crafting; social/logistics competence does not own cargo or journey state; perception/awareness does not write combat or world truth.
