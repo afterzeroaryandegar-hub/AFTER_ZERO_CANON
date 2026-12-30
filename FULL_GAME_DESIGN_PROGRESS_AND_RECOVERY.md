@@ -5237,3 +5237,24 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Status:** active work may continue; this checkpoint is not a pause instruction.
 
+
+### Checkpoint CF — Active item category and functional-tag resolution (2026-12-31)
+
+**Repository:** afterzeroaryandegar-hub/AFTER_ZERO_CANON  
+**Branch:** docs/documentation-organization-2026-12-29  
+**Verified branch HEAD immediately before this recovery-log update:** cf877613b657e1033d0fc630f3c73c0b7538aac7.
+
+**Work completed since Checkpoint CE:**
+- ITEM_RESOURCE_CONTENT_CATALOG.md §6.15 now assigns exactly one canonical broad category tag to each of the 50 active item definitions across the eight existing categories. It resolves all four optional functional arrays (`recipe_tags`, `trade_tags`, `loot_tags`, `storage_tags`) as empty for the current catalog revision because current owners use exact item IDs/quantities, owner-domain profiles and Economy's category/manifest resolver; no current owner consumer requires item-tag filtering. File commit: 740ba7e605f0dbce1755e9e21fed6deaeb03a152.
+- Item Catalog §§6.6 and 6.12 compatibility language was reconciled to remove implied undeclared tag matchers and point to exact item/profile/owner resolution. File commit: e8406e94e6581c7486e44c8e397f1f6e20dad973.
+- FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md §7 now indexes Item Catalog §§4, 6.6 and 6.14–6.15 and distinguishes tag resolution from typed exports. File commit: 123c602d224d17c28f286f9b8badcfc884bddab3.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md §97 records the tag-authority finding and validation boundary. File commit: 83af44d526193525d96adfbaa16689d21538b871.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md §100 records the owner-consumer audit and cross-document alignment. File commit: cf877613b657e1033d0fc630f3c73c0b7538aac7.
+
+**Static validation:** parsed active §6.6 and §6.15: 50 active rows, 50 unique active IDs, 50 category-tag memberships, 50 unique tag IDs, zero missing IDs, zero extra IDs and zero duplicate memberships. This validates the documentation matrix only; it is not an exported-data or repository-wide automated validator.
+
+**Score/status:** unchanged at **97/100 documented design coverage, 3 points withheld**. W4.2 remains 2/3; W7.1 2/3; W7.5 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%. Approved Canon and MVP 0.1 unchanged. No runtime/Godot/Python/save/restore/playtest validation was run.
+
+**Exact next action:** materialize typed records from their existing authoritative owner documents without creating duplicate sources of truth. Start with the 50 ItemDefinition records using §4, §§6.12–6.15, §8 and §9; include exact IDs/versions, weights/stacks/condition, category tag, empty functional arrays, profile/persistence/provenance bindings and deterministic localization/asset keys. Then build the deterministic static validator required by §16.1 and expand the same validation contract to nine recipes, twelve modules and eighteen building definitions. Keep actual localized text/assets/rights and unlinked placed geometry as explicit open evidence; do not invent them.
+
+**Status:** active work may continue; this is a checkpoint, not a pause instruction.
