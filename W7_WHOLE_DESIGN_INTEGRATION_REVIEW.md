@@ -1767,3 +1767,12 @@ The ownership matrix now defines Combat as attack/hit resolver and causal-event 
 Specialist source clauses were added to Combat §18.3, Zombie AI §15.2, Survival/Health §12.4 and Audio §17.1. They define single-writer handoffs, idempotent event/transaction application, restore behavior and the boundary between presentation and durable gameplay state/stimulus.
 
 This closes a focused ownership alignment only. W7.1 remains **2/3**; W7 remains IN PROGRESS; Full Game Design remains OPEN and NOT 100%; total design coverage remains **97/100**. Full source sweep, local checker, runtime restore/failure tests and independent closeout remain open.
+
+
+## 114. W7.1 domain ownership sweep: environment through item catalog — partial, no score change
+
+Source clauses now clarify Environment/Session-Time/Survival/Agriculture ownership; Faction/Community versus Economy stock and Character state; Economy versus Inventory food freshness/custody; Item Catalog definition versus instance state; Character/Social versus Progression/Health/Community/Narrative; and World/District aggregate versus World/Building and individual domain instances.
+
+Updated sources: WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md §16.4; FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md §14.4; ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md §17.6; ITEM_RESOURCE_CONTENT_CATALOG.md §14.5; CHARACTER_BIBLE.md §21.1; WORLD_DISTRICT_BIBLE.md §14.2.
+
+This remains a focused conceptual alignment, not full field-level closure. W7.1 remains **2/3**; W7 IN PROGRESS; Full Game Design OPEN and NOT 100%; overall coverage remains **97/100**.
