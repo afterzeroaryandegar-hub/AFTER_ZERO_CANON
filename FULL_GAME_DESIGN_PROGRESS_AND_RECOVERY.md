@@ -1980,3 +1980,40 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Current status:** W3 remains design-specified with Proposed values, pending W7 contradiction audit and Product Owner review. W6 remains in progress. W1/W2/W4/W5/W7 remain open. Overall design NOT 100%. No implementation is authorized.
 
 **Exact next action:** resume W6 from Checkpoint AT. Inspect Art Bible and UX spec against the current GDD; complete the dedicated Audio Bible only if no existing authoritative audio document already covers it. Then reconcile animation coverage and visual palette/readability against the four-area compact-city and stylized-realistic 3D canon. Do not invent new districts or excessive art-production minutiae.
+
+
+### Checkpoint AW — Audio authority consolidation and W6 soundscape completion (2026-12-30)
+
+**Work completed:**
+- Confirmed the repository already contained two audio documents; no new Audio Bible was needed.
+- Set \`AUDIO_MUSIC_SOUNDscape_BIBLE.md\` as the detailed controlling audio specification.
+- Reclassified \`AUDIO_MUSIC_SOUND_DESIGN_BIBLE.md\` as a legacy overview subordinate to the Soundscape Bible. It is retained for traceability; it no longer creates an independent or conflicting authority.
+- Consolidated the following product-facing details in the controlling Soundscape Bible:
+  - restrained ambience profiles for the existing four map areas (Residential, Central/Commercial, Industrial/Services, Outskirts); explicitly no new districts;
+  - proposed adaptive music transition crossfade of approximately 2–4 seconds, shortened only for a major authored event;
+  - dialogue subtitles enabled by default, with a user option to disable;
+  - internal Combat and Infected mix subgroups map to the single player-facing Effects control, avoiding extra required sliders. Player-facing levels remain Master, Music, Ambience, Effects, Dialogue and UI.
+- Preserved the key separation: gameplay sound stimuli are emitted by authoritative systems and drive zombie hearing independently from audio playback, mix volume, mute, subtitles or accessibility presentation.
+- Preserved GDD music intent: cinematic/prominent when meaningful, contextual rather than continuous; silence and world ambience remain part of pacing.
+- Confirmed README and documentation order already link the Soundscape Bible, so no index change was needed.
+
+**Files changed:**
+- AUDIO_MUSIC_SOUNDscape_BIBLE.md — consolidated controlling audio behavior and cross-system rules.
+- AUDIO_MUSIC_SOUND_DESIGN_BIBLE.md — marked as subordinate legacy overview.
+
+**Content commits:**
+- Controlling Soundscape Bible update: 7038ad1ca2881cba69d7d4b9c01a5bf78b0535bb
+- Legacy overview authority update: 1f9a52a0f19b3b436bf91b59481a5f345b3e9987
+
+**Latest source blobs:**
+- Soundscape Bible: 44ad004bdb6a1eb4533b962c38941408cf3ffd3b
+- Legacy audio overview: 21e57aa5693c71003bb70c3e6ede221075a7bf00
+- Art Bible reviewed: fb63f53aa6633d86c62602f36855cca619481ed9
+- Recovery log before checkpoint: 24b7976786132d681e3e1250997dc385b624d97f
+- Completion audit before checkpoint: 135c9657002cf85158e18e1e9abd6d5af137beb9
+
+**W6 assessment:** audio now has one detailed controlling specification and one clearly subordinate historical overview. Audio behavior is design-specified with Proposed production details; this does not mean audio assets, final mix, score or voice recordings are complete. Art/animation remain in progress: exact palette and concise minimum animation coverage/readability still need reconciliation. Climate/weather and W6 integration also remain subject to W7 review.
+
+**Current status:** W3 design-specified with Proposed balance values. W6 in progress. W1/W2/W4/W5/W7 open. Overall full-game design NOT 100%. No implementation or production execution authorized.
+
+**Exact next action:** continue W6 with Art Bible: define a compact proposed palette and visual hierarchy/readability rules that do not depend on color alone; then reconcile minimum player/zombie animation states against Combat/Zombie AI timing and avoid authoring every animation frame. Continue cross-checking climate/weather and audio behavior against GDD.
