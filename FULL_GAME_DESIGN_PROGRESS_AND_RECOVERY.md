@@ -2637,3 +2637,33 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W4 remains IN PROGRESS and is not closed. The next blocking action is Product Owner review of the packet; technical validation and production gates remain separate. W5/W7 remain open; overall full-game design is NOT 100%.
 
 **Exact next action:** receive Product Owner direction on the four decisions in `W4_PRODUCT_OWNER_REVIEW_PACKET.md`; apply only explicitly approved changes, then continue the validation gates without expanding scope.
+
+
+### Checkpoint BT — W5 director recommendation packet prepared (2026-12-30)
+
+**Work completed:**
+- Reviewed the current W5 authority documents: Community Simulation, Economy, Progression/Skills, Faction Dossiers, Character Bible and GDD.
+- Confirmed W5 has substantial existing mechanics; its main gaps are unresolved design choices and cross-document integration, not a missing system foundation.
+- Created `W5_DIRECTOR_RECOMMENDATION_PACKET.md` with bounded recommendations for:
+  - three-community governance models;
+  - one primary membership with cross-community ties;
+  - qualitative/evidence-based player visibility for relationships;
+  - causal diplomacy escalation without universal hidden hostility thresholds;
+  - barter as default and no universal currency;
+  - institutional continuity without transferring private memories or personal skills;
+  - player priorities/delegation instead of survivor micromanagement.
+- Preserved the three-community structure and existing MVP boundary. All recommendations remain Draft/Proposed; none is treated as Product Owner-approved Canon.
+
+**Files changed:**
+- `W5_DIRECTOR_RECOMMENDATION_PACKET.md` — new Draft recommendation packet.
+- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md` — W5 recommendation packet status entry.
+
+**Commits:**
+- W5 recommendation packet: `999a7ec8c04dc149f28516b7feff318c1e8efab6`
+- Audit update: `e8e2aa2d3f392a55f8bcdc92d00b3ed0d9b213fe`
+
+**Validation:** document-level review only. No implementation, runtime simulation, balance test or Product Owner approval was performed.
+
+**Status:** W5 remains IN PROGRESS. The recommendation gaps are now explicit and bounded, but they must be reconciled into their owning documents and checked against GDD, DECISIONS and the cross-system ownership matrix. W4 remains open pending its review/validation gates; W7 remains open; overall design is NOT 100%.
+
+**Exact next action:** integrate the W5 recommendations into the Community Simulation and Economy documents, then reconcile membership, knowledge, succession and transaction ownership across Progression, Character, Persistence and the Cross-System State Ownership Matrix. Do not mark W5 closed until the final W7 integration confirms no contradictions.
