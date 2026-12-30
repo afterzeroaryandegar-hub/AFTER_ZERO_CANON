@@ -266,8 +266,8 @@ A proposed implementation may represent a season as a sequence of phases such as
 - The opening date and starting season remain a separate narrative choice; no opening date is invented by this calendar decision.
 - The in-world calendar does not need to match the player's real current date or real-world clock.
 
-### 7.4 No canonized opening season
-The broad fictional climate profile is proposed in Section 7.7. The opening season, initial weather and date remain unspecified. The city is fictional; no real-world location needs to be chosen. Level design and narrative content must use neutral placeholders or explicitly labeled test scenarios until an opening condition is deliberately selected.
+### 7.4 Proposed shared opening state
+The broad fictional climate profile is proposed in Section 7.7. The shared opening state is 12 Mehr 1405 / 4 October 2026, 07:30 local, early autumn, 16°C, overcast, light breeze and dry/no precipitation. It applies to S01–S03; scenario differences remain in resources, threats, community/service condition, routes and information access. This baseline is Proposed pending Product Owner review. The city remains fictional; no real-world location is implied.
 
 ### 7.5 Seasonal transitions
 A seasonal transition should update the environment context and notify dependent systems. It must not:
@@ -300,7 +300,7 @@ Rules:
 - Snow is occasional and limited. Snow cover may persist briefly during sustained freezing conditions but does not become a deep-snow survival subsystem.
 - Fog is occasional, most plausible during cool/moist periods; strong wind and severe storms are uncommon events.
 - The baseline excludes tropical cyclones, monsoon seasons, desert climate, extreme blizzards and persistent catastrophic weather.
-- The opening date, starting season, initial temperature and first weather state remain separate narrative decisions and are not selected by this climate profile.
+- The shared opening state is defined in GDD §13.2 and WORLD_DISTRICT_BIBLE.md §13.1; it is a scenario baseline, not a change to the general climate profile.
 - Environment owns the climate/weather context; Health, Zombie AI, Navigation, Agriculture, Economy and Audio own their respective consequences. No consequence is applied twice.
 
 
