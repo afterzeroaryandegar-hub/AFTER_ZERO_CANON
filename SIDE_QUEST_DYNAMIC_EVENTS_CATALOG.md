@@ -813,3 +813,32 @@ This catalog is ready for a production planning review when:
 - No proposed name, event, actor, or historical claim has been silently promoted to Canon.
 
 **Guiding principle: An optional story should feel like something that could happen in this world, whether or not the player chooses to become part of it.**
+
+---
+
+### 10.2 Scenario availability matrix for retained SQ and active DE content — PROPOSED
+
+The scenario is a starting-state profile, not an event quota. All entries below remain conditional on the real trigger and eligibility record. S01 tends to delay contact and logistics opportunities; S02 makes more services/routes discoverable; S03 raises local pressure while potentially reducing service capacity. None guarantees an event, named actor, shipment, or casualty.
+
+| Active content | S01 — Quiet Neighborhood | S02 — Signs of Life | S03 — Local Siege | Suppression rule |
+|---|---|---|---|---|
+| SQ-002 The Missing Load | Deferred; requires a real shipment record | Conditional; a traceable movement may exist | Conditional; disruption may affect an existing load | Never invent cargo, carrier, source or lead. |
+| SQ-004 The Quiet Generator | Conditional; device/service must exist | Conditional; an operational or constrained service may be found | Conditional; actual damage/fuel/noise may create the opportunity | No replacement generator is spawned for the quest. |
+| SQ-009 The Watch That Did Not Return | Conditional; patrol/check-in record required | Conditional; real watch assignment required | Conditional; disrupted check-in may be plausible | Missing check-in is not death; no patrol record means no event. |
+| SQ-015 The Price of Quiet | Conditional; actual noise source and threat response | Conditional; actual device/activity and threat | Conditional; only if source and threat overlap | No artificial noise source or zombie response. |
+| SQ-016 What Remains | Conditional; confirmed loss and consenting survivor | Conditional; confirmed loss provenance | Conditional; confirmed loss only, never assumed from siege | No grief loop; no confirmed loss or willing participant means omit. |
+| DE-001 Shelter Distress | Conditional | Conditional | Conditional; elevated pressure may qualify | Existing occupied shelter and verified distress required. |
+| DE-002 Route Disruption | Conditional | Conditional | Conditional; route pressure may qualify | Existing route segment and causal obstruction required. |
+| DE-003 Unconfirmed Patrol | Conditional | Conditional | Conditional | Real patrol assignment and missed check-in required. |
+| DE-004 Local Zombie Pressure | Conditional | Conditional | Conditional; only from actual infected presence | No event-driven spawning. |
+| DE-005 Weather Window | Conditional | Conditional | Conditional | Actual weather threshold and affected activity required. |
+| DE-006 Resource Shortfall | Conditional | Conditional | Conditional; strained supply may qualify | Valid stock/demand ledger and measurable shortfall required. |
+| DE-007 Equipment/Infrastructure Failure | Conditional | Conditional | Conditional; damaged service may qualify | Existing tracked node and supported failure required. |
+| DE-008 Medical Capacity Pressure | Conditional | Conditional | Conditional; service may be strained | Real patient demand and provider capacity required. |
+| DE-010 Traveler Arrival | Conditional | Conditional | Conditional | Real traveler/group and viable route/destination required. |
+| DE-011 Internal Disagreement | Conditional | Conditional | Conditional | Actual parties and a bounded dispute required. |
+| DE-012 Caravan/Supply Movement | Conditional | Conditional | Conditional | Real shipment/participants/route and custody record required. |
+| DE-014 Evidence Contradiction | Conditional | Conditional | Conditional | Two attributable, plausibly independent sources required. |
+| DE-016 Consequence Comes Due | Conditional | Conditional | Conditional | A prior recorded commitment/consequence must reach its valid condition. |
+
+DE-009, DE-013 and DE-015 remain merged aliases under DE-006, DE-007 and DE-011 respectively. The matrix does not create extra event types or additional scenario-specific IDs. No active SQ/DE content is part of MVP 0.1.
