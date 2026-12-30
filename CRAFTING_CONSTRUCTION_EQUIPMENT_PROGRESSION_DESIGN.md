@@ -444,6 +444,21 @@ Represent only meaningful structural states, for example:
 
 Structural integrity should affect permitted upgrades, safety, access, and vulnerability. Avoid simulating every wall component independently unless a specific gameplay feature requires it.
 
+### 11.6 Construction project and module identity — PROPOSED
+
+This section defines logical persistence identity for full-game construction; it does not freeze serialized field names, approve an ID namespace, or expand MVP 0.1.
+
+- Each active construction effort has a stable world-scoped `construction_project_id`. It identifies one project lifecycle and is not derived from a site label, scene path, array index or display name.
+- A project references the exact site/world instance and the authored project/module definition ID plus positive `definition_version` used when the project was accepted. That authored definition version is distinct from the construction-project record schema version, content catalog/manifest revision, save schema version and game build.
+- Each placed result has a stable world-scoped `module_instance_id` and an exact module definition ID/version. Repeated modules may share a definition but never an instance identity. A module's identity survives save/load, relocation where supported, damage, repair and presentation rebuild; a destroyed/retired instance ID is not reassigned.
+- Construction owns project lifecycle, placement validation and placed-module structural state. World/Building owns authoritative world/building identity and authored anchors; Economy/Storage owns site stock, material reservations and transfers; Inventory owns player-carried material custody; Crafting/Production owns work-order lifecycle and production output claims. These references coordinate one operation and do not create duplicate material quantities or module state.
+- Required project/module references include the world/site owner, exact definition ID/version, required anchor/local-key tuple, accepted material reservation/consumption transaction and any required structural dependency. Missing or incompatible required references fail validation before mutation; never substitute a visually similar module or a different anchor.
+- Optional references (for example a presentation variant, optional descriptive label, nonessential narrative hook or cosmetic attachment) may be skipped only under an explicit deterministic fallback. Their absence must not invalidate a structurally committed module or reopen its material transaction.
+- A production output claim remains scoped to its owning work order/project and output entry/stage. It proves the committed output and provenance; it is not physical stock. The destination owner records the physical result once. Replaying a committed claim returns the same result and cannot place a second module or recreate consumed materials.
+- Restore validates project and module identities, required site/anchor/definition references, material transaction and output-claim links before enabling construction work. It rebuilds derived placement/collision/navigation presentation from the authoritative module instance; it does not replay completed placement or material consumption.
+
+Exact field types, nullability, record schema and retirement/compatibility mappings require a later typed-schema and validator pass. All rules here remain Proposed.
+
 ## 12. Safehouse development
 
 The main safehouse is the community's central support location. Its development should be legible through functional capabilities rather than an overwhelming list of decorative upgrades.
