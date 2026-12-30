@@ -1319,8 +1319,8 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 | W4.2 Required definition fields, weights/stacks and variants | 3 | 2 | ITEM CATALOG §§4, 6.12; WORLD_DISTRICT_BIBLE §7.4; BUILDING_INTERIOR catalog §§9.1, 18.1–18.3; VEHICLE §4; AGRICULTURE §§6.4, 8.3; CRAFTING §§4–5, 11.2; FULL_GAME_CONTENT_ROSTER §7. Common templates and bounded rosters exist, but per-entry building/vehicle/animal validation and most construction-module geometry/cost/capacity/labor/durability fields remain open. |
 | W4.3 Weapon, vehicle, crop, animal and recipe content mappings | 3 | 3 | ITEM CATALOG §§6.6–6.12; COMBAT §8.6; VEHICLE §§4, 6, 8, 9 and 13; AGRICULTURE §§6.4, 8.2–8.5; CRAFTING §§4 and 11.2.6; FULL_GAME_CONTENT_ROSTER §7. Weapon/ammunition, crop/animal outputs, feed, recipe inputs/outputs, vehicle fuel/repair and module-host mappings are explicit; Proposed status is a separate approval gate. |
 | W4.4 Source/destination, stock, quality and production inputs | 3 | 3 | ITEM CATALOG §§2, 9–14; ECONOMY §§6–9; AGRICULTURE §§6.6.1, 8.5.2; W7 pass 11 and Audit §3.80. |
-| W4.5 Scenario guarantees, scarcity and deterministic supply | 3 | 2 | ECONOMY §§7.1.4–7.1.5; scenario fairness and deterministic stock contracts exist, but seed/scenario simulation and full cross-catalog validation remain open. |
-| **W4 subtotal** | **15** | **13** | |
+| W4.5 Scenario guarantees, scarcity and deterministic supply | 3 | 3 | ECONOMY §§5–7.1.6, 8, 17, 20; WORLD_DISTRICT §13; exact opening FDSU/WDSU balance, S01–S03 food/water path guarantees, special-medicine primary/fallback, two-day path checks, seed rejection, deterministic stock resolution, no-respawn and provenance/transaction rules are explicit. Seed simulation is a separate validation gate. |
+| **W4 subtotal** | **15** | **14** | |
 | W5.1 Membership, guest, supplier and travel handoffs | 3 | 2 | COMMUNITY §§3–4.8.1; Ownership Matrix §5.8; transition authority is specified, but detailed scenario coverage and executable transition evidence are absent. |
 | W5.2 Population, sleeping capacity, needs and protected reserves | 3 | 2 | COMMUNITY §§3.3.1, 5.4.1–5.5; bounded planning baselines exist, but population/resource balance remains Proposed. |
 | W5.3 Governance, autonomy, delegation and dispute handling | 3 | 2 | COMMUNITY §§4, 9, 16; core authority and autonomy model exists; final governance mappings remain Proposed. |
@@ -1340,16 +1340,16 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 | W7.4 Persistence, restore ordering and content compatibility | 3 | 2 | Persistence §§5–10, 9.4; Ownership Matrix §§6–9.1, 8.4; populated logical field-owner register and fail-closed compatibility rules are documented, but exact typed schemas and executable restore compatibility are not demonstrated. |
 | W7.5 Gap classification, ownership and closure gates | 3 | 1 | W7 §§16–28 and Recovery checkpoints I–Q record targeted reconciliations and major gaps; the final exhaustive interface/reference sweep and complete criterion closure remain open. |
 | **W7 subtotal** | **15** | **10** | |
-| **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **86** | **86 points earned; 14 withheld against the criterion-level evidence above.** |
+| **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **87** | **87 points earned; 13 withheld against the criterion-level evidence above.** |
 
 **Interpretation and exclusions:**
-- The 86/100 is a document-coverage score against this audit rubric, not a claim that 80% of the game is built, balanced, tested or production-ready.
+- The 87/100 is a document-coverage score against this audit rubric, not a claim that 80% of the game is built, balanced, tested or production-ready.
 - Proposed content earns design-coverage points only where a sufficiently explicit rule/contract exists. It remains unapproved until the Product Owner reviews it.
 - No implementation, simulation, save/load, replay, failure-injection, playtest, usability or performance evidence is counted.
 - The largest withheld areas are incomplete content-field validation and scenario simulation (W4), open economic/governance balance and transition coverage (W5), final control/asset mappings (W6), and incomplete exhaustive interface/field-schema closure (W7). W2/W3 also retain Proposed cast/ending/tuning values.
 - Product Owner approval and production evidence remain separate gates. The 80 points must not be read as overall project completion or as closure of those gates.
 
-**Current scoring:** 86/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
+**Current scoring:** 87/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
 
 
 ### 3.84 W7 food freshness ownership across custody states (2026-12-30)
@@ -2381,4 +2381,18 @@ Following the W4.3 regrade in §75, the current authoritative workstream scores 
 W4.3 receives full credit because the weapon/ammunition, vehicle/fuel/repair, crop/animal output/feed, recipe input/output and module-host cross-catalog mappings are explicit and traceable. Per-entry field completion remains partial under W4.2; scenario/seed validation remains partial under W4.5. Proposed status is separate from design coverage.
 
 **Current status:** 86/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100 through 85/100 summaries are historical snapshots superseded by this current criterion table.
+
+## 77. Scenario fairness, scarcity and deterministic-supply design-coverage regrade — W4.5 full credit
+
+**Finding:** W4.5 previously withheld one point because seed/scenario simulation and full cross-catalog validation had not been executed. Those are important QA gates, but the criterion measures design coverage; the underlying guarantee, scarcity and deterministic-supply contracts were already explicit.
+
+**Evidence rechecked:**
+- ECONOMY §7.1.3 defines bounded per-building stock quantities and the exact fixed starting-home balance of 2 FDSU + 2 WDSU across S01/S02/S03.
+- ECONOMY §7.1.4 defines S01/S02/S03 food/water guarantees, two distinct acquisition paths in S03, a non-duplicating special-medicine entitlement/fallback, exact path-validity conditions, the two-in-game-day non-home path requirement, and seed rejection rather than spawning/teleporting/reopening stock.
+- ECONOMY §7.1.5 defines deterministic seed/scenario/building/category keys, stable integer/half-unit resolution, persistence before play, no reroll on reload/search order, no generic respawn and post-resolution guarantee validation.
+- ECONOMY §§5–6, 8, 17 and 20 define scarcity, provenance, renewable/finite sources, transaction and QA boundaries; WORLD_DISTRICT_BIBLE §13 defines the three scenario start states.
+
+**Regrade:** W4.5 changes from 2/3 to **3/3**. W4 subtotal changes from 13/15 to **14/15**. Total documented design coverage changes from 86/100 to **87/100**, with **13 points withheld**. Seed/scenario simulation and cross-catalog execution remain open QA/validation tasks; no run or pass is claimed.
+
+This point is earned by the explicit guarantee and deterministic resolver contract, not by the absence of testing or by approval status. All scenario/stock details remain Proposed.
 
