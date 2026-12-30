@@ -165,6 +165,41 @@ The three vehicle archetypes use the same simplified handling model, but each re
 - Damage/fault flags may reduce the relevant handling tier by one bounded step only when the diagnosed fault justifies it; the single 0–100 condition index remains authoritative. No separate steering/brake durability meters are introduced.
 - Prototype testing may tune the mapping from tiers to controller values, but it must preserve the relative role trade-offs and hard route exclusions above. Any change to the three-archetype roster or addition of a new route class requires explicit scope review.
 
+### 4.0.3 Per-archetype definition-field validation — PROPOSED
+
+This register consolidates the typed fields already defined across §§3–4, 6–8, 10–13, 15–16 and 19. It is a content-completeness crosswalk, not an approval of the vehicle roster or proof of a production-ready controller.
+
+| Required definition field | VEH_PASS_01 — Compact passenger car | VEH_UTIL_01 — Utility pickup | VEH_CARGO_01 — Light cargo van |
+|---|---|---|---|
+| Stable identity / revision | ID VEH_PASS_01; definition revision v1 Proposed | ID VEH_UTIL_01; definition revision v1 Proposed | ID VEH_CARGO_01; definition revision v1 Proposed |
+| Role / gameplay trade-off | Passenger travel; tight handling; lowest rough-route tolerance and cargo | Flexible equipment/material/small-group transport; exposed cargo; highest fuel burden | Protected logistics cargo; bulkier handling; fewest passenger seats |
+| Seats incl. driver | 4 | 4 | 3 |
+| Cargo capacity | 120 kg, enclosed trunk | 350 kg, exposed bed | 450 kg, enclosed cargo space |
+| Fuel family / tank | Shared item.material.fuel; 20 L | Shared item.material.fuel; 30 L | Shared item.material.fuel; 25 L |
+| Baseline consumption / nominal range | 8 L/100 km; ~250 km standard-road full tank | 12 L/100 km; ~250 km standard-road full tank | 10 L/100 km; ~250 km standard-road full tank |
+| Fuel modifiers / warnings | Shared modifiers; cargo >75% adds +10%; low warning 20%, critical 10%, disabled at 0% | Same shared rules | Same shared rules |
+| Global speed bands | 0–15 / 15–40 / 40–60 km/h; reverse 0–10 | Same | Same |
+| Relative handling | Maneuverability High; acceleration Medium; braking High; steering High; tight turning | Medium across maneuverability, acceleration, braking and steering; medium turning | Maneuverability Low; acceleration Low; braking Medium; steering Low; wide turning |
+| Rough-surface tolerance | Low | Medium | Low |
+| Route envelope / hard exclusions | Standard and narrow urban roads; rough/uneven only at reduced speed; no severe rubble, deep water, blocked route, stairs or building interior | Standard and moderate rough-surface roads; wider service/rural paths if clearance permits; same hard exclusions | Standard and wide service routes; narrow alleys/rough surfaces restricted; same hard exclusions |
+| Occupant protection | Moderate enclosed protection; no armor | Moderate front-cabin protection; no protected rear compartment beyond authored seats | Moderate enclosed cabin protection; no armor |
+| Cargo protection | Basic weather/visibility protection | Exposed cargo bed | Basic weather/visibility protection |
+| Condition / fault state | Shared 0–100 condition index; discrete diagnosed fault flags | Same | Same |
+| Repair / maintenance | Shared item/recipe/facility capability contract; no vehicle-only parts catalog | Same | Same |
+| Cargo / passenger authority | Inventory custody; Vehicle capacity enforcement; Community validates access; Survival/Health owns injury | Same | Same |
+| Noise / zombie response | Engine/surface/horn/alarm events resolved through AI perception contract; exact emission strength remains prototype tuning | Same; archetype may select authored relative profile, exact strength unassigned | Same |
+| Persistence / lifecycle | Identity, condition, fuel, position, access and references persisted once; cargo/journey records remain in their owning systems | Same | Same |
+| UI / warnings | Fuel, estimated range, condition, access, capacity and known faults | Same | Same |
+
+**Shared unresolved per-entry fields — explicitly UNKNOWN until authored or prototype-validated**
+- Exact exterior length/width/height, collision-envelope revision, ground clearance, turning radius and measured stopping distance.
+- Numeric acceleration/braking/steering/grip controller curves and fault-to-handling mapping.
+- Exact archetype-specific engine-noise strength, acoustic falloff and surface-event profile.
+- Exact spawn/placement weights, world-instance counts, condition/fuel distributions and authored service/repair placement.
+- Final production mesh, collision/navigation acceptance, target-hardware physics budget and measured performance.
+
+**Acceptance rule:** each vehicle instance references exactly one stable archetype ID and definition revision. A field marked UNKNOWN cannot be silently defaulted by code or level content. Prototype-only physical values must be labeled as tuning data and may not alter the three-role trade-offs, common-fuel rule, capacity limits or hard route exclusions without review. No fourth archetype is introduced.
+
 ### 4.1 Bounded vehicle distribution and availability — PROPOSED
 
 **Relative area distribution (tendencies only):**
