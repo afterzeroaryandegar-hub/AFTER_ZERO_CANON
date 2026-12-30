@@ -616,13 +616,13 @@ Community task delegation may schedule a teaching session when it has a legitima
 
 Community/Faction owns the assignment and delegation status only. Character/Progression validates instructor and learner eligibility, tracks valid learning progress and commits each learner's acquisition once. The community cannot declare a character trained merely because a task was assigned, a manual is stored, or a session was scheduled.
 
-If the instructor or learner becomes unavailable, the session pauses, is reassigned to another independently qualified instructor, or is cancelled under its task policy. A completed learner result remains valid if another learner's participation fails. Resource reservations and releases remain with Inventory/Economy; location/access remains with Building/World. These rules prevent duplicate task ownership and false training completion.
+If the instructor or learner becomes unavailable, the session pauses, is reassigned to another independently qualified instructor, or is cancelled under its task policy. A completed learner result remains valid if another learner's participation fails. Resource reservations and releases remain with the source owner: Inventory for carried item stacks, or Economy/Storage for site stock and its reservations. Location/access remains with Building/World. These rules prevent duplicate task ownership and false training completion.
 
 ### 9.3.2 Delegated-task readiness and reassignment — PROPOSED
 
 Assigning a person to a task is not proof that the task is executable. Before acceptance/start and after any material change, the task coordinator must resolve the shared readiness gates in PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md §11.5: competence/knowledge, physical condition, availability/workload, tools/facilities, authority/access, inputs and time.
 
-Community/Faction owns the delegated assignment, priority, policy, blocker presentation and reassignment decision. It reads, but does not overwrite, Character/Progression competence, Survival/Health condition, Character/Social availability, Building/World access or Inventory/Economy stock. If a gate fails, report the specific blocker and owning system; do not silently mark the task active or consume reserved stock.
+Community/Faction owns the delegated assignment, priority, policy, blocker presentation and reassignment decision. It reads, but does not overwrite, Character/Progression competence, Survival/Health condition, Character/Social availability, Building/World access, Inventory carried/in-transit custody or Economy/Storage site stock/reservations. If a gate fails, report the specific blocker and owning system; do not silently mark the task active or consume reserved stock.
 
 Reassignment requires a fresh full readiness check for the new named actor. Task progress may persist only under the task's explicit handoff rule; the replacement does not inherit the former worker's personal skill, knowledge, condition or learning progress. The task may be delayed, paused, split or cancelled according to its declared fallback policy.
 
@@ -803,8 +803,8 @@ The ledger supports save/load, debugging, narrative continuity, and prevention o
 ### 13.4 Authority and subsystem boundaries
 
 Faction simulation may request or schedule work, but must not become the owner of other systems' state:
-- character system owns character identity, health, location, and death;
-- inventory/economy owns item and stock transactions;
+- Character/Social owns persistent character identity and evidence-backed roster availability; Survival/Health owns health, injury and terminal-death truth; world/actor movement and Logistics own their respective location/travel state;
+- Inventory owns carried/in-transit item quantity and custody; Economy/Storage owns site stock, reservations and stock transactions;
 - world/region system owns district state and infected pressure;
 - time system owns simulation time;
 - quest/event system owns quest and event lifecycle;
