@@ -818,7 +818,7 @@ This specification is ready for detailed systems review when:
 
 ---
 
-## 12. Persistent regional activity and shipment identity — PROPOSED
+## 12.1 Persistent regional activity and shipment identity — PROPOSED
 
 - Regional summaries are projections of authoritative domain records, not independent copies of inventory, character, vehicle, community or district state. A regional update may change only fields owned by the domain that commits the underlying event.
 - Persistent activity, shipment, route commitment, encounter and regional event records require stable owner-scoped identities. Their IDs must not be derived from district labels, display text, array order, simulation tick, runtime node IDs or current coordinates.
