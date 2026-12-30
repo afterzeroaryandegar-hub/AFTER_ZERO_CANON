@@ -1163,3 +1163,17 @@ Updated Community Simulation §21 to clarify that its bounded W5 recommendations
 **Validation:** deterministic static parsing and document cross-check only. No automated repository validator, seed-generation, runtime, balance, usability or Product Owner validation is claimed.
 
 **Status:** W4 bounded roster consistency is confirmed at document level, but W4 remains open for final production/content review and later automated validation. W5 remains a specification-level closeout candidate; W7 remains IN PROGRESS. Overall full-game design is NOT 100%.
+
+### 3.76 W7 Inventory/Economy single-writer clarification (2026-12-30)
+
+- Found an ownership ambiguity in Economy §17.1: “Inventory/economy owns physical stock” could be read as two owners for the same quantity/custody.
+- Rewrote the Economy ownership block to separate player-carried item instances (Inventory) from site/settlement stock, reservations and site custody (Economy/Storage).
+- Clarified one-custody-location semantics and atomic source-debit/destination-credit transfer; transaction/provenance records do not duplicate physical stock.
+- Aligned Production output claims, Community reserve policy and Regional aggregate simulation with the same single-writer boundary.
+- Cross-checked against Item Catalog §6.10, Ownership Matrix §§4.1/5.1, Economy §§17.2–17.4 and Persistence §11.
+
+**Files changed:** ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md; W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md.
+
+**Commits:** Economy `3d98c7380c1a386a7cb4c21e1e2a004bd91b5f9b`; W7 dossier `efa89d745bfd0bfff62bf91634ab701c55151fb9`.
+
+**Validation:** targeted static terminology/ownership review only. Exact runtime transaction-ID schema, commit protocol, interruption recovery, failure injection and save/load behavior remain future implementation/QA gates. No runtime test or MVP persistence change is claimed.
