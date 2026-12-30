@@ -2129,3 +2129,18 @@ The save/load invariants prohibit duplicate transition application, duplicate el
 
 **Validation boundary:** targeted static field-owner review only. Exact schema types, structural-delta schema, output-claim recovery, actor health-case references, runtime and executable restore/failure tests remain open. The 79/100 documented design-coverage score is unchanged; owner-row granularity alone does not independently earn points. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged.
 
+## 59. Building damage/destruction and construction-module persistence ownership audit — Proposed
+
+**Finding:** the populated logical register listed generic structural deltas under both World/Building and Construction/Building. The Building/Interior specialist contract assigns persistent authored-building damage/destruction changes to Building/World, while Construction/Building owns project and placed-module identity/placement/work state. The duplicate generic field label could imply two writers.
+
+**Correction applied:**
+- World/Building owns authored building identity/layout, door/fixture/interactable state and persistent building damage/destruction deltas.
+- Construction/Building owns construction projects, module definitions/instances, module placement and module-specific work/operational state; it does not write a second authored-building structural-delta ledger.
+- Damage/Destruction resolves bounded damage events and submits persistent building changes through Building/World.
+- Construction changes to an authored building are committed through World/Building; the constructed module's identity and placement remain Construction/Building-owned.
+- Ownership Matrix §9.1, Persistence §4 and BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md §3 now reflect this boundary.
+
+**Sources:** BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md §§2–3 and persistence sections; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§4.1 and 9.1; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§4 and 12; CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§3 and 11.
+
+**Validation boundary:** targeted static ownership review only. Structural-delta schema, module/building commit protocol, damage/construction ordering, rollback/recovery and executable restore/failure tests remain open. The 79/100 documented design-coverage score is unchanged; this consistency correction does not independently earn points. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged.
+
