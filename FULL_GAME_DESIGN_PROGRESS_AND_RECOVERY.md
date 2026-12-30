@@ -3500,3 +3500,29 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** quest/event reward destination ownership is aligned at document level. Remaining W7 work: exact cross-system transition schema where genuinely needed, final W1–W7 cross-reference/completeness pass, and evidence-weighted closeout checklist. W4/W5 remain specification-level closeout candidates; W7 remains IN PROGRESS; overall GDD is NOT 100%.
 
 **Exact next step:** final cross-reference pass over W1–W7 authority, scope, numeric baselines, content identities, ownership and persistence; then build the evidence-weighted completion checklist without claiming runtime validation.
+
+
+### Checkpoint BAA — W1–W7 status reconciliation and weighted closure denominator (2026-12-30)
+
+**Branch:** `docs/documentation-organization-2026-12-29`
+
+**Work completed:**
+- Re-verified the branch at the prior BAZ recovery commit before beginning this bundle.
+- Completed a targeted W1–W7 cross-reference against product authority, MVP, decisions, workstream review packets, specialist design documents, W7 dossier and audit.
+- Found the audit's original W1–W7 table was stale: it still labeled W5 and W7 Pending and W4 In Progress despite later design/reconciliation work. Replaced it with current evidence-based statuses.
+- Reconciled statuses: W1 design-specified; W2 design-specified with Proposed content; W3 design-specified with Proposed baselines and validation gaps; W4 design-specified at roster/contract level with a remaining irrigation/animal clean-water input gap; W5 design-specified with Proposed director recommendations; W6 design-specified with Proposed baselines; W7 remains in progress.
+- Explicitly retained the unresolved Agriculture/Economy quantitative design gap: irrigation water per standard plot/cycle and clean water per standard animal group/day, with source-stock and rainfall/replenishment treatment. WDSU remains drinking-water planning only; these uses cannot be silently inferred from it.
+- Added a 100-point weighted design-coverage denominator across W1–W7. It is NOT SCORED yet; no completion percentage is claimed. Approval and production evidence remain separate axes.
+- Reconciled the repository root inventory from 52 to 55 Markdown files: 33 specialist documents, 16 core/operational documents, 3 review packets, 2 audit/recovery records and 1 retained legacy audio overview.
+
+**Files changed:**
+- `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md` — pass 10 (exact commit recorded in sequential history).
+- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md` — updated W1–W7 status table and added §4 weighted closure checklist.
+- `SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md` — reconciled root inventory counts.
+- `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md` — this checkpoint.
+
+**Validation:** targeted static document cross-reference and Git tree inventory only. No exhaustive paragraph-level audit, executable validator, simulation, implementation, runtime, save/load, replay, playtest, usability or performance benchmark. MVP scope unchanged; all director proposals remain Proposed.
+
+**Status:** the weighted denominator is now defined but not scored. W7 remains IN PROGRESS. Overall full-game design remains NOT 100%.
+
+**Exact next step:** grade the weighted checklist criterion by criterion using source evidence; resolve or explicitly bound the Agriculture/Economy water-input gap and any other material design gaps found; then perform the final W7 reference/ownership pass. Do not report a completion percentage until the weighted evidence is actually scored.
