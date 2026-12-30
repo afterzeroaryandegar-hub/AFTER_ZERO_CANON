@@ -365,6 +365,20 @@ Save/load is a high-risk system because it can corrupt long-running play or dupl
 - The last known-good generation is not deleted before a new generation is validated.
 - Corrupt data produces a controlled error, not a partial world.
 
+### 8.3 Full-product community transition persistence cases — FUTURE, NOT MVP
+
+The following cases are required when the full-product community systems are implemented. They do not expand the approved MVP save contract.
+
+| Test ID | Transition | Required result |
+|---|---|---|
+| QA-FT-COM-01 | Recruitment commit / rejected admission | Accepted recruitment updates membership, one sleeping assignment and one supplier ledger once. Rejection or failed validation changes none of them. |
+| QA-FT-COM-02 | Guest admission / departure / conversion | Guest is not a full member; exactly one host, slot and support owner exist. Departure releases the slot/obligation once; conversion atomically replaces guest status with membership. |
+| QA-FT-COM-03 | Travel support handoff | Before acceptance, previous supplier remains responsible. Successful handoff changes owner once; retry, duplicate event or interruption cannot create double charge or an unsupported gap. |
+| QA-FT-COM-04 | Player-created community formation | Only accepted members and physically transferred stock enter the new community. Source membership, bed and stock ledgers are debited once; no inherited or duplicate reserve appears. |
+| QA-FT-COM-05 | Save/load across transition boundary | Restore yields the complete pre-commit or post-commit state. No partial membership, duplicate bed, duplicate stock, duplicated demand or lost support obligation is permitted. |
+
+These cases require stable transition/event identity, deterministic restore ordering and idempotent replay. Exact ID/key schema is a technical integration deliverable; this document does not invent its implementation format.
+
 ### 8.3 Future content compatibility
 
 For full-product content:
