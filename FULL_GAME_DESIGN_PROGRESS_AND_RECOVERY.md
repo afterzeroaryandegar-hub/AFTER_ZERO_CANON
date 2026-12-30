@@ -5,6 +5,37 @@
 
 ## Current checkpoint
 
+### Checkpoint W — Bounded shipment/manifest lifecycle and partial-delivery reconciliation (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 1c50788401f5f91f67fb29fac761d19578fa32ba (Checkpoint V).
+
+**Work completed:**
+- Defined a bounded shipment identity distinct from journey, vehicle, trade-agreement and transaction identity. One shipment has at most one active journey reference; one journey may carry multiple manifests within capacity. Multi-leg transshipment and relay depots remain outside scope.
+- Defined manifest as reference/provenance lines, not a second quantity ledger; each line resolves to an exact Inventory stack/cargo record or Economy/Storage site-stock lot, item definition/version, quantity/unit and applicable condition/batch reference.
+- Added the minimal lifecycle: Prepared, Reserved, In Transit, Partially Delivered, Delivered, Returned/Lost, Partially Settled and pre-release Cancelled. Delay/diversion remain journey conditions.
+- Added the quantity conservation invariant across unreserved, reserved, in-transit, delivered, returned and lost portions. Aggregate shipment status is derived from line outcomes, not a second quantity counter.
+- Defined partial delivery as an idempotent transaction for an exact portion; remaining quantity stays in transit or receives a separate return/loss disposition. Cancellation after source release cannot erase cargo.
+- Clarified trade agreement delivery status as a projection of Logistics shipment outcomes, not a second custody/movement state machine.
+- Updated Regional Simulation, ownership matrix and Economy transport sections, then recorded the integration result in W7 and the Full-Game Design Completion Audit.
+
+**Files changed and commits:**
+- WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md — 4484889cdfcb1fb661b76bb52bb203fc530ae404 and a27275be7dd2e35fa7d0eb05063e8df94abd8044.
+- CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md — 43eba1f61424277eef39f8f1f3c8f4cc40d98f2f.
+- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md — 3ecbc4472e9b291c74a973d17b41a54aea492ad0.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 64ca01023f8032c7c6aa47e7f829d29a594fa6a6.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 61933d777fc8266702769d428c493960c5b4b80c.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
+
+**Validation:** static cross-document contract reconciliation only. Exact serialized manifest-line schema and participant commit protocol remain open. No runtime shipment, partial-delivery, return/loss, crash-recovery, save/load or multi-leg test was run.
+
+**Score/status:** documented design coverage remains 79/100; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All additions remain Proposed; approved Canon and MVP 0.1 unchanged.
+
+**Unresolved / exact next action:** specify the minimal manifest-line data contract and transaction participant/commit sequence using Matrix §5.9 and Persistence §11, without overbuilding a freight simulator. Then continue remaining construction module content profiles and uncovered system baselines.
+
+---
+
 ### Checkpoint V — Vehicle, journey, shipment and cargo-manifest ownership reconciliation (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
