@@ -155,7 +155,7 @@ Use the six broad domains already specified in GDD §17 as the full-game plannin
 5. **Agriculture & Animal Care** — cultivation, soil/crop care, animal handling, harvest and food preservation.
 6. **Social & Organization** — negotiation, mediation, teaching, leadership, delegation, morale support, logistics, transport/cargo handling, route scheduling and task coordination.
 
-These six broad domains are not mandatory classes or a requirement to expose six permanent skill meters. Individual competencies may remain internal where showing them would add micromanagement without meaningful player choice. The taxonomy groups competencies for design readability; it does not transfer authoritative state ownership from Agriculture, Crafting, Medical, Combat, Vehicle/Logistics, Character/Social or other domain systems. Each concrete competency must have one defined owner and a specific, testable effect contract. Use these boundaries to prevent overlap: field food/water handling is not recipe processing; Agriculture ends at its harvest/output handoff; food processing belongs to Crafting; social/logistics skill does not own cargo or journey state; perception/awareness does not write combat or world truth.
+These six domains are the six independent proficiency tracks specified by GDD: each character has one human-readable proficiency band per domain. They are not mandatory classes and are not six permanent HUD meters; the detailed character profile may show the six domain bands, while moment-to-moment UI remains contextual. The listed competencies are internal capabilities/tags within their parent domain, not separate proficiency tracks by default. A separate sub-skill track requires a demonstrated player-facing decision and later approval. The taxonomy groups competencies for readability; it does not transfer authoritative state ownership from Agriculture, Crafting, Medical, Combat, Vehicle/Logistics, Character/Social or other domain systems. Each concrete effect still requires one defined owner and a specific, testable contract. Field food/water handling is not recipe processing; Agriculture owns crop/animal process and harvest handoff; post-harvest preservation awareness may sit within Agriculture, while recipe execution belongs to Crafting; social/logistics competence does not own cargo or journey state; perception/awareness does not write combat or world truth.
 
 ## 5. Skill representation
 
@@ -163,13 +163,13 @@ These six broad domains are not mandatory classes or a requirement to expose six
 
 Use the following five human-readable bands as the selected full-game proposal rather than a long numeric ladder:
 
-- **Unfamiliar:** no meaningful practical experience in the competency.
-- **Basic:** can perform simple, low-risk procedures with clear guidance when the required knowledge and tools are available.
-- **Practiced:** can perform routine tasks with reasonable reliability.
-- **Competent:** can handle common complications and work more independently.
-- **Specialized:** can perform selected advanced procedures or teach basic methods when the separate instructor/knowledge requirements are met.
+- **Unfamiliar:** no meaningful practical experience in the domain.
+- **Basic:** can perform simple, low-risk domain tasks with clear guidance when the required knowledge and tools are available.
+- **Practiced:** can perform routine domain tasks with reasonable reliability.
+- **Competent:** can handle common complications within the domain and work more independently.
+- **Specialized:** can perform selected advanced domain procedures or teach basic methods when the separate instructor/knowledge requirements are met.
 
-The five-band structure and names are Proposed working baselines for consolidated review. Bands apply to an individual competency, not as one aggregate rank for an entire domain or character. They describe practical proficiency only: they do not represent knowledge possession, credentials, role eligibility, physical condition or task availability. A character may hold a specific procedure from study while remaining Unfamiliar/Basic in practical execution. Numeric thresholds remain internal and require balance validation; do not expose false precision or add a global character level/XP bar.
+The five-band structure and names are Proposed working baselines for consolidated review and align with GDD's one-band-per-domain model. Each character has one independent band in each of the six domains. Internal competencies and knowledge records may refine what a character can do, but they do not create separate sub-skill levels by default. Bands describe practical domain proficiency only: they do not represent possession of a specific procedure, credentials, role eligibility, physical condition or task availability. A character may hold a specific procedure from study while remaining low in practical proficiency in that domain. Numeric thresholds remain internal and require balance validation; do not expose false precision or add a global character level/XP bar.
 
 ### 5.2 Optional internal representation
 
@@ -247,7 +247,7 @@ Training must not instantly transfer mastery. It may improve fundamentals or unl
 
 ### 6.6 Learning event and acquisition evidence contract — PROPOSED
 
-Every applied learning outcome must derive from one identifiable, meaningful event. A learning event records a stable event ID, recipient character ID, target skill or knowledge ID and definition version, learning method, source/evidence references, world-time reference, relevant preconditions and the bounded outcome applied by Character/Progression. Reprocessing the same event cannot grant progress or knowledge twice.
+Every applied learning outcome must derive from one identifiable, meaningful event. A learning event records a stable event ID, recipient character ID, target domain ID or knowledge ID and definition version, learning method, source/evidence references, world-time reference, relevant preconditions and the bounded outcome applied by Character/Progression. Reprocessing the same event cannot grant progress or knowledge twice.
 
 Method-specific evidence:
 - **Practice:** the character meaningfully performs an action requiring the relevant competency and receives useful feedback. Harmless, cost-free repetition is not valid evidence.
@@ -535,10 +535,10 @@ All text must use localization keys and support variable length, accessibility a
 
 ### 14.1 Progression and knowledge presentation states — PROPOSED
 
-Present only information relevant to the current character, task or decision. Do not create six permanent domain meters or expose a full skill vector for every survivor.
+Present only information relevant to the current character, task or decision. Do not keep six permanent domain meters on the HUD or expose a full internal competency vector for every survivor. The detailed character profile may show the six domain bands required by GDD; moment-to-moment display remains contextual.
 
 The UI must distinguish:
-- **Proficiency:** the character's practical band in a specific competency; use the human-readable band, not a false-precision decimal.
+- **Proficiency:** the character's practical band in each of the six domains; show the relevant domain band contextually and the six-band summary in the detailed profile, using human-readable labels rather than false-precision decimals.
 - **Personally learned procedure:** a knowledge definition the character has actually acquired and may use if all other task requirements pass.
 - **Accessible record:** a manual/map/procedure the character is currently permitted to access but has not yet studied; it is not a learned procedure.
 - **Report or belief:** a claim received or believed by a character/community, with source and uncertainty where relevant; it is not world truth or procedural competence.
@@ -568,7 +568,7 @@ Do not persist UI display state, transient learning notifications or derived agg
 ```text
 SkillState
   character_id
-  skill_id
+  domain_id
   definition_version
   proficiency_state
   learning_progress
