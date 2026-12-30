@@ -96,7 +96,7 @@ Potential competencies:
 - medical diagnosis where the design supports it;
 - treatment support and care coordination.
 
-Medical skill must not alter approved infection rules. General medicine cannot cure Zombie Infection; special medicine follows its own approved treatment logic. Skill cannot invent medicine or bypass required treatment items.
+Medical skill must not alter approved infection rules. General medicine cannot cure Zombie Infection; special medicine follows its own approved treatment logic. Skill cannot invent medicine or bypass required treatment items. Doctor/staff eligibility remains owned by the Medical/Treatment Coordinator contract; a medical proficiency band alone does not certify a character as a doctor or authorize a treatment that requires one. Medical knowledge may support preparation or care only where the medical procedure explicitly permits it.
 
 ### 4.3 Combat and defense
 
@@ -232,6 +232,22 @@ Training requires:
 
 Training must not instantly transfer mastery. It may improve fundamentals or unlock a supervised procedure.
 
+### 6.6 Learning event and acquisition evidence contract — PROPOSED
+
+Every applied learning outcome must derive from one identifiable, meaningful event. A learning event records a stable event ID, recipient character ID, target skill or knowledge ID and definition version, learning method, source/evidence references, world-time reference, relevant preconditions and the bounded outcome applied by Character/Progression. Reprocessing the same event cannot grant progress or knowledge twice.
+
+Method-specific evidence:
+- **Practice:** the character meaningfully performs an action requiring the relevant competency and receives useful feedback. Harmless, cost-free repetition is not valid evidence.
+- **Formal instruction:** follows the teaching-session contract in §12.1; each learner is explicit and independently eligible.
+- **Manual/record study:** the character has actual custody or permitted access, sufficient time and any authored prerequisites. Possessing or merely seeing a manual is not studying it.
+- **Observation:** the character could actually perceive the relevant action/event and attend to it; observation cannot reveal hidden facts or grant a procedure whose required context was not observable.
+- **Experimentation:** requires an authored testable question or procedure, relevant tools/materials, time and a recorded result. Experimenting does not guarantee success or create a complete recipe from arbitrary trial-and-error.
+- **Learning from failure:** the character must receive or derive a credible explanation of the cause. Repeating the same failure under unchanged conditions does not grant repeated learning; catastrophic injury is never an optimal progression loop.
+- **Challenging task:** completion or failure may provide evidence only for the competencies actually exercised and the feedback the character could understand.
+
+**Separate proficiency from procedural knowledge:** meaningful practice may advance proficiency without unlocking a new procedure. A procedural unlock requires an explicit authored knowledge definition and satisfied prerequisites/evidence. Conversely, studying a manual may grant a specific knowledge record without instantly raising broad skill proficiency. Neither outcome bypasses tools, resources, facility, condition, permission or time requirements.
+
+Exact progress values, study duration, experimentation probabilities and thresholds remain OPEN for balance validation. No generic XP reward, universal technology tree or mandatory collectible-blueprint gate is introduced.
 ## 7. Knowledge and procedural unlocks
 
 Knowledge records represent what a character has learned, not what they physically possess.
