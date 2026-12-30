@@ -293,10 +293,13 @@ Proposed rules:
 - a plot with a reliable water source can receive routine watering through assigned work;
 - a plot without water access may require manual or scheduled water delivery;
 - water consumption is recorded against actual available stock;
+- water reserved for irrigation is unavailable for drinking, cooking or another production job until the reservation is released or consumed;
+- agricultural water is a production input, not part of the community's baseline daily drinking-water demand. If the same physical stock is included in the community WDSU projection, its reserved quantity is excluded from accessible/unreserved WDSU at reservation time;
+- use plot-level demand profiles and scheduled work batches; do not create per-plant water meters or daily watering clicks;
 - labor tasks are queued and completed by eligible survivors;
 - missed work should create a visible delay or manageable stress before total failure, unless a severe external event occurs.
 
-Water quality and treatment requirements are owned by the water/resource system; agriculture must not declare contaminated water safe.
+Water quality and treatment requirements are owned by the water/resource system; agriculture must not declare contaminated water safe. The owning water/economy ledger retains physical quantity and quality. Crop-specific irrigation quantities remain a balance-data deliverable and must be defined against the standard-plot scale before production implementation; no crop may consume unbounded or implicit water.
 
 ### 6.7 Harvest
 
