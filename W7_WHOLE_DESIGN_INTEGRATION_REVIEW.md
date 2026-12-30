@@ -383,3 +383,20 @@ The first draft of PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md introduced eigh
 **Finding:** the design handoff is materially more actionable, but W7 remains IN PROGRESS. The 79/100 documented design-coverage score is unchanged pending a separate re-grade against the existing rubric. Product Owner approval and production evidence remain separate gates.
 
 **Next:** perform the remaining cross-document dependency/reference sweep, verify the field register against every specialist domain's persistence claims, and identify any owner or version conflict not resolved by the new contract. Do not add points solely for this pass; update the rubric only if a criterion's evidence threshold is demonstrably met.
+
+
+### W7 pass 15 — food freshness ownership across custody states (2026-12-30)
+
+**Work completed:**
+- Reconciled the Economy/Storage and Inventory boundary for perishable food. Economy/Storage owns one persistent freshness batch record, freshness state and elapsed-exposure accumulator regardless of whether the physical batch is stored at a site, carried by the player or tracked in transit.
+- Inventory owns physical carried quantity and custody, and references the Economy-owned freshness record; it does not maintain a second freshness timer or duplicate freshness state. Inventory remains owner of non-food item durability/condition.
+- Clarified that the batch accumulator advances from the one authoritative SimulationClock; it is not a competing clock. Transfer between custody locations preserves accumulated exposure and cannot reset the freshness timeline.
+- Updated the Ownership Matrix §4 and §9.1 plus Economy §9.2 to express the same owner, field and transfer semantics.
+
+**Evidence:** CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§3, 4, 9.1; ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md §9.2; ITEM_RESOURCE_CONTENT_CATALOG.md §§2.2, 4.
+
+**Validation:** targeted static cross-document review of the ownership matrix, item catalog and Economy freshness rules. No executable validator, runtime, save/load, replay, migration, failure-injection, simulation, playtest, usability or performance test was run. All full-game details remain Proposed. MVP scope, save envelope, payload and restore order unchanged.
+
+**Finding:** the ambiguity between batch freshness ownership and physical custody is resolved at document level. This does not establish production readiness or justify a score increase: exact typed domain schemas, automated reference validation and executable persistence/recovery evidence remain open. W7 remains IN PROGRESS; documented design coverage remains 79/100.
+
+**Next:** continue the remaining specialist dependency sweep, focusing on content definition/version references and system-specific restore dependencies. Verify exact IDs and compatibility references against the identity contract without changing approved product scope.
