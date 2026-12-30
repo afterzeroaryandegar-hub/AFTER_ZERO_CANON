@@ -5,6 +5,37 @@
 
 ## Current checkpoint
 
+### Checkpoint U — Goat-host compatibility resolved without module expansion (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 86925999c4b245dfbd3aa7e314c7b45d71eb0596 (Checkpoint T current branch head before this work).
+
+**Work completed:**
+- Re-audited the 12-module construction roster against the two proposed husbandry groups and the 18-building archetype roster.
+- Preserved `construction.module.def.husbandry.poultry_pen` as poultry-only; explicitly rejected implicit goat compatibility.
+- Defined a Proposed goat-host path using an explicitly authored enclosure zone inside the existing `building.def.outskirts.small_farmstead`. The building archetype alone does not imply that the zone exists; the level-design brief must author a stable building-local key, containment/shelter/access profile and capacity.
+- Clarified single-writer ownership: World/Building owns authored host-zone placement, containment, access and capacity; Agriculture owns animal-group identity, host reference, care/feed/water state and production; Construction owns only separately installed modules.
+- Defined fail-closed behavior when the host is absent, inaccessible, full, damaged or incompatible. No goat group is assigned and production remains constrained/paused until a valid host is restored.
+- Kept the 12-module roster and 18-building roster unchanged. No thirteenth module, additional barn archetype, compound or player-built goat enclosure was introduced.
+- Updated the building catalog, Agriculture, Construction, W7 and the Full-Game Design Completion Audit.
+
+**Files changed and commits:**
+- BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md — 30cad5181a4209b4aacf89d365c70bf6047c082b.
+- AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md — 737b70848e2c6f93495b96373667a64eb18c9ee2.
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md — 0ca45b111d62456b109307c9d07ac073e453d242.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — e6df05ece11556fef4f37067a6520bdb83c1d922.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 596bc7a7ea266808fe88baf3efccb1bfd28846cb.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
+
+**Validation:** static cross-document contract review only. The farmstead still requires an authored site brief with an actual local host key, geometry and capacity. No placement, navigation, containment, construction, animal simulation, runtime, save/load or playtest validation was run.
+
+**Score/status:** documented design coverage remains 79/100; W7 IN PROGRESS; full-game design OPEN and NOT 100%. This is a Proposed full-game resolution. Approved Canon and MVP 0.1 remain unchanged.
+
+**Unresolved / exact next action:** author the farmstead site/level-design host zone only when completing the actual building placement brief; do not treat this contract as proof the zone already exists. Then resume the vehicle cargo, shipment custody and journey resource-path audit, followed by remaining construction module content profiles and other uncovered system baselines.
+
+---
+
 ### Checkpoint T — Construction module content-readiness and husbandry-host gap (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
