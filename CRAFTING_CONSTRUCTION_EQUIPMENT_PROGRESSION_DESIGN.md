@@ -405,6 +405,50 @@ Proposed classes:
 
 Exact piece catalog and geometry are later content/design tasks.
 
+### 11.2.1 Bounded construction project-definition families — PROPOSED
+
+A project definition describes the kind of construction job; a construction_project_id identifies one accepted project instance; a work_order_id identifies the labor/execution record. They are separate identities.
+
+| Proposed project definition ID | Job family | Scope boundary |
+|---|---|---|
+| construction.project.def.site.clearance | Site cleanup/clearance | Remove bounded clutter/obstructions; does not create a new building or recover untracked stock. |
+| construction.project.def.structure.repair | Structural repair | Repair a supported existing building/structure; does not restore a destroyed/retired identity automatically. |
+| construction.project.def.module.installation | Module installation | Place one approved module definition at a valid authored anchor/site; output claim commits once. |
+| construction.project.def.access.control | Access-control work | Install/repair an approved gate, barrier or access component against an existing portal/site. |
+| construction.project.def.outpost.establishment | Outpost establishment | Prepare a valid existing site with a bounded set of modules; not a new building archetype or miniature settlement simulator. |
+
+These five project definitions are job templates, not mandatory progression tiers. A project may be unavailable when its site, owner permission, labor, materials or prerequisite capability does not exist.
+
+### 11.2.2 Bounded functional construction-module roster — PROPOSED
+
+The initial full-game proposal is limited to twelve functional module definitions. They are addable capability components for an existing approved building or valid site, not additional building archetypes. Exact geometry, footprint, capacities, costs, labor, build times and durability remain balance/content-validation deliverables and are not implied by the IDs.
+
+| Proposed module definition ID | Construction class | Capability / authoritative owner boundary |
+|---|---|---|
+| construction.module.def.shelter.sleeping_area | Shelter/living capacity | Adds a bounded sleeping-area capability. Building/World owns slot capacity and stable slot IDs; Community owns person-to-slot assignment. |
+| construction.module.def.storage.shelving | Storage/organization | Adds physical storage capacity. Economy/Storage owns site stock, reservations and stock ledger; no duplicate Inventory ledger. |
+| construction.module.def.utility.water_storage | Utility | Adds a bounded water-storage capability. Economy/Storage owns quantity and batch; water safety remains with its declared water/health authority. |
+| construction.module.def.utility.water_treatment | Utility | Enables a supported water-treatment process only where valid inputs, process and output claim exist; no automatic conversion of untreated stock. |
+| construction.module.def.medical.treatment_station | Work/service facility | Enables only the treatment capabilities supported by a qualified caregiver and Survival/Health rules; it does not create a doctor or cure infection outside the approved treatment rules. |
+| construction.module.def.workshop.workbench | Work/production facility | Enables compatible repair/crafting recipes; Crafting owns recipe/work-order execution and output claims. |
+| construction.module.def.food.processing_station | Food production | Enables supported food-processing/preservation jobs; Agriculture owns production process and Economy/Storage owns resulting batch/freshness. |
+| construction.module.def.agriculture.garden_plot | Food production | Adds a persistent plot; Agriculture owns plot identity, crop cycle and harvest provenance. |
+| construction.module.def.husbandry.poultry_pen | Animal care | Supports the proposed poultry group only; Husbandry owns group state and egg output. No breeding or slaughter loop. |
+| construction.module.def.defense.barrier_segment | Access/defense | Adds a bounded physical barrier; World/Building owns structural state. It reduces or redirects risk but never grants invulnerability. |
+| construction.module.def.defense.reinforced_gate | Access control | Adds a reinforced access-control component to an existing portal; Building/Access owns the portal/door state and identity. |
+| construction.module.def.defense.observation_point | Defense/observation | Provides a defined sightline/observation capability; does not create a security faction, guaranteed patrol or separate security building. |
+
+**Non-goals:** no freeform voxel construction, arbitrary multi-floor player-built buildings, power-grid simulator, automated turret tree, modular weapon factory, large settlement-city builder, animal breeding/slaughter chain or mandatory construction grind. A module cannot create a 19th building archetype, extra district, new community or unsupported survival meter.
+
+### 11.2.3 Construction identity and placement limits — PROPOSED
+
+- Each project references one of the five project definitions above with exact definition_version, plus the required site/world instance and any selected module definition/version.
+- Each placed module has one world-scoped module_instance_id and one stable authored placement/anchor key. Repeated copies share a definition but never an instance ID.
+- A module definition does not itself grant capacity or effect; its valid host/site, prerequisites, owner permission, materials, labor and supported capability must all validate.
+- Relocation, repair, damage, decommission and destruction preserve provenance and do not recycle the old instance ID. If relocation is supported, the same logical module retains its identity and records a new location; if destroyed, a replacement is a new instance.
+- A missing required module definition or anchor fails closed before material mutation. Optional visual variants may be skipped under a deterministic presentation fallback.
+- All IDs and module choices in this subsection remain Proposed. No save schema, migration, MVP construction feature or final geometry is approved.
+
 ### 11.3 Site suitability
 
 Before construction, validate:
