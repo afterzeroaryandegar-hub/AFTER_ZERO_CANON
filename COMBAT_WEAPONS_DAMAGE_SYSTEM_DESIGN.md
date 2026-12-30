@@ -372,13 +372,13 @@ The exact formula and numerical values remain open for prototype testing. Avoid 
 
 ### 10.1 Proposed injury classes
 
-The following classes are a starting taxonomy:
-- **Minor:** brief pain or a small temporary penalty; often resolves with basic recovery.
-- **Moderate:** meaningful limitation requiring rest, supplies, or treatment.
-- **Severe:** substantial impairment and elevated risk; requires deliberate treatment and time.
-- **Critical:** immediate threat to survival, potentially requiring urgent intervention.
+Use the Survival/Medical system's three approved injury severities; Combat must not introduce a parallel four-tier scale:
+- **Minor:** no performance penalty; base treatment time 4 hours.
+- **Serious:** 10% reduction to the relevant performance capability; base treatment time 12 hours.
+- **Critical:** 20% reduction to the relevant performance capability; base treatment time 24 hours, with a rescue opportunity rather than an identical immediate-death timer.
+- **Physical bite wound:** separate 6-hour treatment path requiring a doctor and shelter treatment location; this does not resolve Zombie Infection.
 
-These are design categories, not a final medical simulation or approved list of named conditions.
+Combat owns the encounter cause and hit feedback. Survival/Medical owns injury severity, Health consequences, treatment eligibility and timing. These categories are not a separate medical simulation.
 
 ### 10.2 Functional consequences
 
