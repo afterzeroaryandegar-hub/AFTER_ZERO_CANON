@@ -273,38 +273,33 @@ Knowledge sources may include:
 - mission or world discoveries;
 - community records.
 
-A knowledge record should declare:
-- stable knowledge ID and version;
-- topic/domain;
-- acquisition source;
-- character or community scope;
-- prerequisites;
-- procedures or information unlocked;
-- confidence/reliability where uncertainty is meaningful;
-- persistence and transfer policy.
+A **knowledge definition** should declare:
+- stable knowledge ID and definition version;
+- topic/domain and the specific procedure or information it describes;
+- explicit prerequisites and the procedure/information it makes available;
+- valid acquisition methods and evidence requirements;
+- whether it represents procedural knowledge or a factual claim requiring separate uncertainty handling.
 
-### 7.1 Personal versus shared knowledge
+A **holder/acquisition record** is separate from the definition. It identifies the exact character who acquired the definition, the acquisition event/source, provenance and world-time reference. It does not duplicate the definition or institutional source record. Procedural knowledge does not carry a generic confidence/reliability score; uncertainty belongs to factual claims, reports and beliefs.
 
-Some knowledge is personal (a remembered route or observed event); some may become shared through teaching, records or community communication. The system must not automatically give every survivor every fact.
+### 7.1 Personal knowledge, institutional records and reports
 
-A manual may remain a physical inventory item while its contents, once studied, become a persistent knowledge record. Losing the manual does not automatically erase learned knowledge unless an authored narrative rule explicitly says otherwise.
+These are separate record classes, not states of one shared community-knowledge object:
 
-### 7.1.1 Community knowledge and institutional continuity
+- **Character-held learned knowledge:** a named character's acquired procedure/topic. Character/Progression owns the personal KnowledgeState and its recipient-specific acquisition event.
+- **Institution-held source record:** a manual, map, procedure or log held by an identified institution/community custodian. Community/Faction owns institutional custody/access policy; Inventory owns physical item custody. The source record does not itself grant competence.
+- **Personal memory/belief:** Character/Social owns episodic memory and subjective belief, including a person's interpretation of a report or observed event.
+- **Faction report/belief:** Community/Faction owns collective reports and beliefs, preserving source, provenance and uncertainty. Narrative/World owns authoritative world facts and quest truth.
 
-Community knowledge is a governed collection of specific records, not a shared mind or an automatic bonus applied to every member. Each record has one of these states:
+Teaching or communication creates a separate acquisition only for each identified learner who actually receives and understands it. Studying an institutional record requires real custody/access, permission, time and authored prerequisites. Mere membership, proximity, seeing another person's manual, or receiving a faction-level report does not grant personal procedural knowledge.
 
-- **Personal:** held by a named character through experience, observation or learning.
-- **Shared/learned:** taught or communicated to identified characters; transfer does not imply that every community member learns it.
-- **Institutional record:** stored in an accessible manual, procedure, map, log or other durable record. A qualified survivor must still study and understand it before using it as personal knowledge.
-- **Collective belief/rumor:** a shared claim whose truth and reliability remain separate from the fact that members repeat it.
+A manual may remain a physical Inventory item while its institutional record and access policy are tracked by Community/Faction. Once studied, the character's learned procedure persists independently of that source unless an explicit authored rule says otherwise. Losing the manual does not erase already acquired personal knowledge; retaining the manual does not mean any survivor has studied it.
 
-The record must retain provenance, version or age, holder scope, access conditions and reliability where relevant. Access to a community record depends on actual custody, location, permission and communication; it is not globally available.
+When a specialist dies, leaves or becomes unavailable, their personal skill and unshared learned knowledge are no longer available to the workforce. Institutional source records and other characters' independently acquired knowledge may remain. A work order can continue only if a present named actor independently meets its knowledge, competency, condition, access, tool, material and time requirements. No aggregate community score substitutes for a capable actor.
 
-When a specialist dies, leaves or becomes unavailable, their active personal skill and unshared knowledge are no longer available to the workforce. Institutional records and previously taught procedures may remain. A work order can continue only if another present survivor independently meets its knowledge/competency requirements and has the required tools, materials and time. No aggregate community score may substitute for a capable actor.
+### 7.2 Reliability and truth boundaries
 
-### 7.2 Knowledge reliability
-
-Information may be incomplete, outdated or mistaken. Narrative truth, rumors and character belief remain governed by the World Timeline Truth Ledger and Narrative systems. A skill does not make false information true.
+Uncertainty applies to factual claims, reports and beliefs—not to a procedural KnowledgeState by default. Character/Social owns personal belief and episodic interpretation; Community/Faction owns faction-level reports/beliefs; Narrative/World owns authoritative facts and quest truth. A skill or repeated report does not make a false claim true.
 
 ### 7.3 Knowledge record lifecycle and holder scope — PROPOSED
 
