@@ -93,6 +93,17 @@ This matrix does not:
 
 Owner labels are proposed integration assignments unless already explicit in approved MVP architecture or a controlling system contract.
 
+### 4.1 Community membership, obligations and knowledge boundaries — PROPOSED
+
+- Community/Faction owns one primary full-membership state per character, membership acceptance/transfer, governance authority, role assignment and shared obligations.
+- Character/Social owns personal relationships, private memories, individual beliefs and personal knowledge acquisition. Community/Faction may own collective beliefs, policy records and institutional knowledge, but may not overwrite an individual's private state.
+- A character may have only one primary full-community membership at a time. Service, work, trade, guest and personal ties to other communities are separate relationship/role records and do not create duplicate population, bed, food or water demand.
+- Community/Faction owns community reserve policy and allocation priorities; Economy/Storage owns physical stock, reservations, custody and transaction execution. A policy or promise is not stock and cannot bypass an Economy transaction.
+- Institutional continuity is represented by records, procedures, shared knowledge, facilities and obligations. A successor retains their own personal skill and memory state; no automatic transfer of private memories or personal proficiency is permitted.
+- Relationship visibility is a presentation of evidence available to the player, not a read path into hidden faction beliefs or exact internal scores.
+
+These are Proposed full-game ownership refinements and do not alter the approved MVP persistence boundary.
+
 ## 5. Cross-system transaction contracts
 
 ### 5.1 Item pickup
