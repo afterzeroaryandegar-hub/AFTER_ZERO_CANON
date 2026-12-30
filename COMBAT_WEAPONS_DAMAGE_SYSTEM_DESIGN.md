@@ -219,7 +219,7 @@ Melee weapons are tuned by:
 
 No single melee weapon should dominate every dimension.
 
-**Proposed damage bands by the three active weapon roles (aligned to GDD 19.3.1):**
+**Proposed damage bands by the five active weapon roles (aligned to GDD 19.3.1):**
 
 | Weapon role | Proposed base damage | Intended distinction |
 |---|---:|---|
@@ -231,7 +231,7 @@ No single melee weapon should dominate every dimension.
 
 - Apply GDD hit-region multipliers after base damage: head 2.0×, torso 1.0×, limbs 0.6×. These are proposed anchors, not a final damage formula.
 - Weapon condition uses the shared item profile: Damaged applies the 15% primary-effectiveness reduction; Unusable cannot be used. Do not add a second condition multiplier in Combat.
-- The exact armor/resistance formula and final per-weapon values remain open for controlled balance review.
+- The damage calculation order and localized protection rules are defined in Sections 9.4 and 11.2; final per-item values and balance tuning remain open for controlled review.
 
 ## 7. Firearms
 
