@@ -177,6 +177,15 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Quantitative values are proposed and require validation; vehicle capacity/fuel/repair and loot balance remain open.
 - W4 remains in progress; W1, W3, W5–W7 also remain open. Overall design remains NOT 100%.
 
+### 3.11 Progress update — 2026-12-30 (vehicle quantitative baseline)
+
+- Three vehicle archetypes now have proposed seat, cargo, tank and consumption values: passenger car 4 seats/120 kg/20 L/8 L per 100 km; pickup 4/350 kg/30 L/12 L per 100 km; cargo van 3/450 kg/25 L/10 L per 100 km.
+- Each has an approximate 250 km standard-road full-tank range; actual range is modified by surface, cargo, driving and diagnosed condition.
+- Fuel warning thresholds are 20% and 10%; empty tank disables powered travel. One common fuel family remains.
+- Local speed bands, qualitative occupant protection and the existing 0–100 condition bands are reconciled.
+- Vehicle-specific repair/recovery times, inputs and effects are defined; generic crafting recipes are explicitly excluded from vehicle repair.
+- W4 remains open for loot balance, recipe/scarcity validation and item condition profiles. Overall design remains NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
