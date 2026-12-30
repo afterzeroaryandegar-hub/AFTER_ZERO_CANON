@@ -2850,3 +2850,12 @@ W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md §118 now records a source-to-target ledge
 The ledger explicitly records that Logistics has no standalone specialist document in this repository and is specified across Regional Simulation, Vehicle and Economy/Storage. This is a known cross-source ownership arrangement requiring further field-level review, not an invented missing document.
 
 The ledger is partial: it does not yet cover every registered specialist document or every normative paragraph. W7.1 remains **2/3**; total documented design coverage remains **97/100**.
+
+
+## 116. W7.1 narrative, dialogue, asset, architecture and QA identifier reconciliation — partial
+
+CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md §3.2 now includes dialogue content-node IDs, timeline/truth-record IDs, art asset IDs, decision/architecture trace IDs and MVP/full-product QA test IDs, while explicitly distinguishing them from gameplay definitions and world instances.
+
+The source scan confirmed seven T-* timeline anchors and 15 TR-* truth records; 20 proposed art asset IDs; ten TA-* architecture trace IDs; ten MVP-AT-* acceptance IDs and ten QA-FT-* future QA IDs. DIALOGUE_CONVERSATION_BIBLE.md §12.4 defines the CONV/NODE/LINE/CHOICE/INFO/MEM/RUMOR families; its sample tokens remain illustrative rather than an active content roster. UX/UI §14 remains presentation/settings only; Technical Architecture §§8–9 remains the controlling MVP save contract; full-product Save/Load proposals do not expand MVP.
+
+W7 §118 now records these source/target comparisons and remaining evidence. An 11-document targeted H2 collision recheck found no duplicate numbered H2 headings. The new Python checker block passed isolated syntax parsing only; full checker execution remains open. W7.1 remains **2/3**; total documented design coverage remains **97/100**.
