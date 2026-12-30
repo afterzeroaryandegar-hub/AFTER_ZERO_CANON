@@ -616,9 +616,9 @@ The following are the initial full-game balancing values for the 50 active defin
 | item.food.fresh.produce | One 0.5 kg produce batch | 0.50 kg | 10 |
 | item.food.raw.ingredient | One 0.5 kg ingredient batch | 0.50 kg | 10 |
 | item.food.prepared.meal | One meal package | 0.50 kg | 5 |
-| item.water.safe.drink | One 0.5 L sealed bottle | 0.50 kg | 10 |
+| item.water.safe.drink | One factory-sealed 0.5 L drinking-water bottle | 0.50 kg | 10 |
 | item.water.untreated | One 0.5 L contained batch | 0.50 kg | 10 |
-| item.water.treated | One 0.5 L sealed bottle | 0.50 kg | 10 |
+| item.water.treated | One 0.5 L field-treated water bottle; container included | 0.50 kg | 10 |
 
 #### B. Medical and care
 
