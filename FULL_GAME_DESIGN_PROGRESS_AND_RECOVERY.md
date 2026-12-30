@@ -5372,3 +5372,27 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Exact next action:** continue machine-readable content completion without adding new scope. Normalize the nine recipe input/output expressions into typed quantity/alternative/reference objects, then add bounded machine-readable module and building graph/anchor exports and extend the checker to validate them. Preserve source expressions and explicit UNKNOWN where normalization would require an unapproved gameplay decision. Then resume W4.2 placed-instance/geometry and owner-consumer evidence, followed by W7.1 exhaustive authority/reference audit and W7.5 independent closeout.
 
 **Status:** active work may continue; this is a checkpoint, not a pause instruction.
+
+
+### Checkpoint CJ — Typed recipe input/output records (2026-12-31)
+
+**Repository:** afterzeroaryandegar-hub/AFTER_ZERO_CANON  
+**Branch:** docs/documentation-organization-2026-12-29  
+**Verified branch HEAD immediately before this recovery-log update:** 33827a49fc20acbf3508ed64d88f10ee5275ba6a.
+
+**Work completed since Checkpoint CI:**
+- Expanded all nine records in `recipe_catalog_full_game_v1.proposed.json` with typed `input_requirements[]` and discriminated `output_spec` records. Inputs preserve required/all/one-of-branches/target-profile-declared-set semantics, exact source quantities, and source-wording units. Outputs distinguish ITEM_BATCH, TARGET_EFFECT, MODULE_INSTANCE and TARGET_STATE_TRANSITION. Original source expressions and reference arrays remain for traceability. Export commit: 84ab4cce6a37f2645f53bbc55682695dce416482.
+- Corrected RCP_WORKSHOP_REPAIR_01: supported portable devices are repair targets, not item outputs. Its `output_item_refs` is now empty and target IDs remain under `output_spec.target.target_items`. Commit: 217f8d88cfd3e6edab5c03e4d766ae042ddab726.
+- Extended `validate_gdd_content_crosswalks.py` to validate typed input modes, positive numeric quantities, source-unit presence, input-reference parity, output kind, positive output quantities, output-reference parity, target-item references and module-output references. Latest script commit: eb25ed4bcc3512914797a56b39217de4c4671d11.
+- Read-only structural validation through the connected repository data checked all nine records against the 50-item export. No typed input/output, quantity, item-reference, target-reference or module-reference mismatch remained.
+- Updated Crafting §4.2.4 with the typed export schema and the unit-conversion boundary. Commit: 87224227db7fe08b1cfbbfd4b5be91f79264d45f.
+- Updated the content roster recipe-family row to reflect typed input/output data and remaining evidence gaps. Commit: 1adfb9279963151cc1d28d2cc3bc1b8804ebd527.
+- Added Audit §101 and W7 §104. Latest commits: Audit 58106433bebbc76de9cacf8dae803eca2e1062c2; W7 33827a49fc20acbf3508ed64d88f10ee5275ba6a.
+
+**Important unit/evidence boundary:** source-unit strings (batch, bottle, unit, fuel_unit, component_pack, subsystem_pack, package, bundle, lubricant_unit, fastener_unit, sack) are preserved literally. They are not converted into SI, physical mass/volume or normalized stack counts. Owner-defined conversions, work-order reservation/consumption, target profile selection, cancellation/replay, persistence/save-restore, placed station capacity, balance, localization/assets and runtime remain unvalidated. The Python checker has not been executed against a local checkout; the read-only structural checks are not a substitute for that execution.
+
+**Score/status:** unchanged at **97/100 documented design coverage, 3 points withheld**. W4.2 remains 2/3; W7.1 2/3; W7.5 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%. Approved Canon and MVP 0.1 unchanged. All nine recipe records remain Proposed.
+
+**Exact next action:** continue machine-readable exports with construction modules and building room/portal graphs/anchor bindings, reusing the existing 12-module, 18-building and 20-binding source crosswalks. Extend the checker to compare those exports against authoritative Markdown IDs and references. Preserve nominal values as Proposed and leave exact placed geometry, transforms and runtime evidence open. After data exports, resume W4.2 physical/instance and owner-consumer evidence, then W7.1 exhaustive authority/reference reconciliation and W7.5 independent closeout.
+
+**Status:** active work may continue; this is a checkpoint, not a pause instruction.
