@@ -88,9 +88,13 @@ Every SQ and DE record must include the fields below. Use `null` or an explicit 
 
 ## 4. Side quest catalog
 
+**Retained as distinct authored side-quest templates:** SQ-002, SQ-004, SQ-009, SQ-015 and SQ-016. The other eleven IDs remain below for traceability but are merged as stated in their disposition notes; they must not be produced as separate authored quests or counted toward the five-template roster.
+
 The following 16 cards are an initial content-design pool, not a quota or production commitment. Cards may be combined, split, rewritten, omitted, or replaced after scenario and systems validation. All are PROPOSED and outside MVP 0.1.
 
 ### SQ-001 — A Place to Sleep
+
+> **Catalog disposition — merged:** FOLDED INTO MQ-01 — shelter inspection/repair is an optional approach or reusable shelter interaction, not a separate authored side quest.
 
 - **Purpose:** Offer a small, human-scale assistance story tied to shelter safety.
 - **Trigger / prerequisites:** Player discovers a credible request from an available survivor or finds evidence of an unsafe temporary shelter. A viable destination or practical intervention must exist.
@@ -114,6 +118,8 @@ The following 16 cards are an initial content-design pool, not a quota or produc
 
 ### SQ-003 — A Clear Passage
 
+> **Catalog disposition — merged:** FOLDED INTO MQ-06 and DE-002 — route clearing is an approach to the route-access thread or a route-state response, not a separate authored side quest.
+
 - **Purpose:** Create a practical route-improvement opportunity without requiring combat.
 - **Trigger / prerequisites:** A known route segment is blocked or hazardous and at least one party has a credible reason to use it.
 - **Scenario / actors:** Requires an identified route segment and a feasible clearance method.
@@ -136,6 +142,8 @@ The following 16 cards are an initial content-design pool, not a quota or produc
 
 ### SQ-005 — A Patient's Choice
 
+> **Catalog disposition — merged:** FOLDED INTO MQ-07 and DE-008 — patient-care choices are part of the care thread and medical-capacity event.
+
 - **Purpose:** Present a care problem with constrained resources and patient agency.
 - **Trigger / prerequisites:** An injured person is present, their condition is known to an appropriate observer, and a plausible care option exists.
 - **Scenario / actors:** Requires a patient role and available caregiver or supplies; no guaranteed doctor.
@@ -146,6 +154,8 @@ The following 16 cards are an initial content-design pool, not a quota or produc
 - **Dependencies / status:** Health/injury, inventory, optional dialogue. PROPOSED; full care systems outside MVP.
 
 ### SQ-006 — Seeds for the Next Season
+
+> **Catalog disposition — merged:** FOLDED INTO MQ-09 — seed acquisition is an optional food-production objective, not a separate authored side quest.
 
 - **Purpose:** Connect food security to planning and seasonal timing.
 - **Trigger / prerequisites:** A credible grower or settlement has a seed shortage or a viable plot requiring seed.
@@ -158,6 +168,8 @@ The following 16 cards are an initial content-design pool, not a quota or produc
 
 ### SQ-007 — Terms of Exchange
 
+> **Catalog disposition — merged:** FOLDED INTO MQ-04 — ordinary trade negotiation is a reusable interaction; a standalone side quest is unnecessary.
+
 - **Purpose:** Create a negotiation task where both sides have constraints.
 - **Trigger / prerequisites:** Two parties have a specific unmet need and a feasible exchange or service agreement.
 - **Scenario / actors:** Requires both parties to exist and be available; proposed faction dossiers are optional references, not guaranteed participants.
@@ -168,6 +180,8 @@ The following 16 cards are an initial content-design pool, not a quota or produc
 - **Dependencies / status:** Trade, dialogue, optional relationship/obligation dimensions. PROPOSED; not MVP.
 
 ### SQ-008 — A Signal Worth Following
+
+> **Catalog disposition — merged:** FOLDED INTO MQ-05 — signal investigation is an alternate discovery path in the information thread.
 
 - **Purpose:** Offer optional exploration through an uncertain information lead.
 - **Trigger / prerequisites:** Player obtains a traceable signal, note, map mark, or report that plausibly points to a location.
@@ -191,6 +205,8 @@ The following 16 cards are an initial content-design pool, not a quota or produc
 
 ### SQ-010 — A Door Between Neighbors
 
+> **Catalog disposition — merged:** FOLDED INTO MQ-10 — local access disputes are a reusable conflict scenario, not a separate authored side quest.
+
 - **Purpose:** Resolve a local access dispute through practical compromise.
 - **Trigger / prerequisites:** Two credible users contest access to a bounded entrance, room, service, or route.
 - **Scenario / actors:** Requires both claims and a verifiable access condition; avoid inventing a villain.
@@ -201,6 +217,8 @@ The following 16 cards are an initial content-design pool, not a quota or produc
 - **Dependencies / status:** Access control, dialogue, optional relationship state. PROPOSED; not MVP.
 
 ### SQ-011 — The Workbench Ledger
+
+> **Catalog disposition — merged:** FOLDED INTO MQ-08 — workbench backlog and repair are part of the workshop/repair thread.
 
 - **Purpose:** Make repair capacity and scarce parts meaningful through an optional workshop task.
 - **Trigger / prerequisites:** A workbench has a recorded backlog or a repairable item is needed by a credible user.
@@ -213,6 +231,8 @@ The following 16 cards are an initial content-design pool, not a quota or produc
 
 ### SQ-012 — A Promise in Writing
 
+> **Catalog disposition — merged:** FOLDED INTO MQ-12 and DE-016 — commitments are recorded as obligations; fulfillment/breach is a consequence event, not a separate quest.
+
 - **Purpose:** Give a promise a clear owner, scope, and verifiable fulfillment condition.
 - **Trigger / prerequisites:** Player or NPC makes a concrete commitment that can be recorded and later checked.
 - **Scenario / actors:** Requires identifiable parties and a feasible promise; avoid vague promises that cannot be evaluated.
@@ -224,6 +244,8 @@ The following 16 cards are an initial content-design pool, not a quota or produc
 
 ### SQ-013 — The Last Safe Crossing
 
+> **Catalog disposition — merged:** FOLDED INTO MQ-06 and DE-005 — crossing under weather pressure is a route choice using the weather-window event.
+
 - **Purpose:** Explore travel planning when weather or environmental conditions alter a route.
 - **Trigger / prerequisites:** A known crossing becomes risky or unavailable under an actual weather/environment state.
 - **Scenario / actors:** Requires a mapped crossing and at least one plausible alternative or mitigation.
@@ -234,6 +256,8 @@ The following 16 cards are an initial content-design pool, not a quota or produc
 - **Dependencies / status:** Weather, navigation, traversal. PROPOSED; not MVP.
 
 ### SQ-014 — A Familiar Voice
+
+> **Catalog disposition — merged:** FOLDED INTO MQ-11 and DE-014 — recognition/memory stories use the evidence and contradiction framework, not a separate quest template.
 
 - **Purpose:** Support a personal story built around uncertain recognition and memory.
 - **Trigger / prerequisites:** A character encounters a credible voice, object, record, or report associated with someone they may know.
@@ -268,7 +292,7 @@ The following 16 cards are an initial content-design pool, not a quota or produc
 
 ## 5. Dynamic event catalog
 
-The following 16 event patterns are proposed. A pattern may instantiate only when its trigger and eligibility checks pass. It must not be scheduled simply to maintain a target number of events.
+**Active event archetypes (13):** DE-001 Shelter Distress; DE-002 Route Disruption; DE-003 Unconfirmed Patrol; DE-004 Local Zombie Pressure; DE-005 Weather Window; DE-006 Resource Shortfall (includes crop/food loss); DE-007 Equipment/Infrastructure Failure (includes local infrastructure outage); DE-008 Medical Capacity Pressure; DE-010 Traveler Arrival; DE-011 Internal Disagreement (includes access/boundary changes); DE-012 Caravan/Supply Movement; DE-014 Evidence Contradiction; DE-016 Consequence Comes Due. DE-009, DE-013 and DE-015 are merged aliases, not independently scheduled event types. A pattern may instantiate only when its trigger and eligibility checks pass; never schedule events merely to maintain a target number.
 
 ### DE-001 — Local Shelter Distress
 
@@ -327,6 +351,8 @@ The following 16 event patterns are proposed. A pattern may instantiate only whe
 
 ### DE-006 — Resource Shortfall
 
+> **Expanded scope:** includes crop failure, stored-food loss and other verified losses that create a real resource shortfall. Use the cause and affected batch/plot in the event record; do not create a second DE-009 event for the same causal episode.
+
 - **Purpose:** Expose a measurable mismatch between local need and available stock.
 - **Trigger:** A tracked resource falls below a defined reserve relative to actual consumption/commitments.
 - **Eligibility:** Stock and demand records are valid; a credible response exists.
@@ -336,7 +362,9 @@ The following 16 event patterns are proposed. A pattern may instantiate only whe
 - **Persistence / anti-repeat:** Resource ledger, threshold crossing, response, and next evaluation condition. Do not re-alert every tick.
 - **QA / dependencies:** Test reserved stock, concurrent consumption, and duplicate transfer. Inventory/economy. PROPOSED; not MVP.
 
-### DE-007 — Equipment Failure
+### DE-007 — Equipment / Infrastructure Failure
+
+> **Expanded scope:** includes a supported outage of power, water, access or communication infrastructure. Model the failed node, dependent services and repair state within this one causal event; DE-013 is a merged legacy alias.
 
 - **Purpose:** Surface wear or damage on a device that matters to current operations.
 - **Trigger:** Device condition reaches a failure band or a supported component fails.
@@ -360,6 +388,8 @@ The following 16 event patterns are proposed. A pattern may instantiate only whe
 
 ### DE-009 — Crop or Food Loss
 
+> **Catalog disposition — merged alias:** MERGED INTO DE-006 — crop and stored-food loss are concrete causes/examples of a resource shortfall, not a separately scheduled event family.
+
 - **Purpose:** Make environmental or operational crop loss legible and actionable.
 - **Trigger:** A planted crop or stored food is actually affected by supported weather, pest, damage, or storage conditions.
 - **Eligibility:** Relevant crop/stock exists; cause is supported by the simulation.
@@ -380,7 +410,9 @@ The following 16 event patterns are proposed. A pattern may instantiate only whe
 - **Persistence / anti-repeat:** Traveler group ID, route, members, needs, terms, and disposition. Prevent duplicate arrival.
 - **QA / dependencies:** Test capacity, refusal, hostile/neutral uncertainty, and route interruption. Character/world population. PROPOSED; not MVP.
 
-### DE-011 — Internal Disagreement
+### DE-011 — Internal Disagreement / Access Dispute
+
+> **Expanded scope:** includes a bounded dispute that changes who may use a location, route or service. Record the access-policy outcome as part of the disagreement; DE-015 is a merged legacy alias.
 
 - **Purpose:** Surface a specific conflict over a real decision or scarce resource.
 - **Trigger:** Two or more actors hold incompatible claims with evidence or a concrete stake.
@@ -404,6 +436,8 @@ The following 16 event patterns are proposed. A pattern may instantiate only whe
 
 ### DE-013 — Local Infrastructure Outage
 
+> **Catalog disposition — merged alias:** MERGED INTO DE-007 — infrastructure outages are equipment/service failures with dependent-service consequences; use one event record per causal outage.
+
 - **Purpose:** Connect a service outage to a real infrastructure dependency.
 - **Trigger:** A supported power, water, access, or communication dependency fails.
 - **Eligibility:** Service node and dependent consumers are recorded.
@@ -425,6 +459,8 @@ The following 16 event patterns are proposed. A pattern may instantiate only whe
 - **QA / dependencies:** Test rumor vs fact, false attribution, and save/load. Knowledge/provenance/journal. PROPOSED; not MVP.
 
 ### DE-015 — Boundary or Access Change
+
+> **Catalog disposition — merged alias:** MERGED INTO DE-011 — boundary/access changes are a possible outcome of a concrete internal or inter-party disagreement, not a separate event family.
 
 - **Purpose:** Represent a local change in who can safely or legitimately use a bounded area.
 - **Trigger:** A recorded agreement, hazard, occupancy change, repair, or security decision changes access.
