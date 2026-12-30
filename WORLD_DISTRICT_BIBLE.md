@@ -589,7 +589,7 @@ MVP نسخه 0.1 یک Vertical Slice محدود و تألیفی است. طبق M
 7. محیط با معیارهای بصری و عملکردی MVP ارزیابی شود؛ هدف FPS تا زمان benchmark واقعی تضمین‌شده نیست.
 
 
-### 14.2 District aggregate versus placed world-instance ownership — PROPOSED
+## 14.2 District aggregate versus placed world-instance ownership — PROPOSED
 
 World/District owns stable district definition/instance identity, authored district-level route topology and the approved district summary/aggregate state and deltas. World/Building owns placed building identity, authored/generated placement instances, local door/fixture/interactable state and structural damage/destruction. Individual generated actors and people retain their respective Zombie/AI or Character/Social identities; site stock and freshness remain Economy/Storage-owned; carried inventory remains Inventory-owned; regional transfer schedules remain Regional Simulation/Logistics-owned.
 
