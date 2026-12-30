@@ -549,8 +549,9 @@ Perishability uses coarse batch states and two storage classes; no individual ex
 - Losing power does not reset freshness or cause an instant spoilage jump; accumulated state time is preserved and advances at the ordinary rate until valid cold storage returns.
 - Transfer between storage locations preserves accumulated state time. It never resets freshness.
 - Fresh and Use Soon items retain their declared Hunger restoration. Spoiled/Unsafe items cannot be consumed as ordinary safe food. No generic food-poisoning system is added.
-- Economy/Storage owns the single deterministic batch clock and updates it from authoritative in-game time.
-- Freshness state time starts at the batch's authoritative creation/production commit: harvest commit for fresh produce, animal-output commit for eggs/milk, acquisition/placement for raw ingredients, and recipe completion for prepared meals. Transfer never restarts the clock. Unharvested crop remains plot state and is not counted as stored FDSU until a valid harvest transaction commits.
+- Economy/Storage owns one persistent freshness record and elapsed-exposure accumulator per food batch, regardless of whether the batch is in site storage, player-carried inventory or tracked in transit. This is a batch-state accumulator advanced from the single authoritative SimulationClock; it is not a separate clock or independent time source.
+- Inventory owns the physical quantity and custody of player-carried food and stores only a reference to the batch's Economy-owned freshness record. It must not create, reset, independently advance or duplicate freshness state. Economy/Storage owns the freshness state transition and storage-rate calculation; Inventory remains responsible for carried custody and non-food item durability/condition.
+- Freshness state time starts at the batch's authoritative creation/production commit: harvest commit for fresh produce, animal-output commit for eggs/milk, acquisition/placement for raw ingredients, and recipe completion for prepared meals. Transfer between sites, into player custody or into transit preserves accumulated exposure and never restarts the accumulator. Unharvested crop remains plot state and is not counted as stored FDSU until a valid harvest transaction commits.
 
 ### 9.3 Transport
 
