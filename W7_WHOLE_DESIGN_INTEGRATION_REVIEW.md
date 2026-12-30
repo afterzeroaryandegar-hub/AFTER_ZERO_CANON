@@ -1199,3 +1199,17 @@ The populated field-owner register and Persistence §4 previously grouped Vehicl
 
 **Validation boundary:** static field-register and restore-contract review only. Exact serialized types, nullability, schema versions, participant transaction ordering, local/regional transition recovery and executable tests remain open. No driving, journey, cargo, save/load or failure-injection test was run. No design-coverage points are added for this register split.
 
+## 58. Player-control identity versus persistent character identity — Proposed
+
+The persistence registry used "Player identity/customization" while Character/Social also owned a stable person identity. Without an explicit distinction, `player_id` and `character_id` could be misread as two competing identities for the same person.
+
+**Correction applied:**
+- Player/Character owns the player-control identity, the reference to the currently controlled character, the player-actor transform and player-specific control state.
+- Character/Social owns the persistent person's stable `character_id`, authored identity/attributes, persistent appearance state where applicable, relationships, memories, beliefs and roster lifecycle.
+- The controlled-character reference must resolve to exactly one Character/Social person. A control identity is not a second person identity and does not replace or alias the persistent `character_id`.
+- Ownership Matrix §4 and §9.1 and Persistence §4 now use the same distinction; the logical field register names the controlled-character reference and person identity separately.
+
+**Cross-check:** CHARACTER_BIBLE.md §§4, 6, 10 and 21; TECHNICAL_ARCHITECTURE.md §5; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§4 and 9.1; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §4.
+
+**Validation boundary:** static identity/field-owner consistency review only. The exact serialized control-ID requirement, character switching semantics, transform ownership for non-player actors, schema types and restore dependencies remain technical design/validation items. No runtime identity, character switching, save/load or duplication test was run. No design-coverage points are added for this clarification.
+
