@@ -852,6 +852,7 @@ The player should be able to answer:
 - What has been promised, to whom, and by when?
 - Why did a relationship or access rule change?
 - What information is uncertain?
+- Which person actually knows a procedure, which institutional record is accessible, and what is only a faction report/belief?
 - What can I change, and what will it cost?
 
 Present information in layers:
