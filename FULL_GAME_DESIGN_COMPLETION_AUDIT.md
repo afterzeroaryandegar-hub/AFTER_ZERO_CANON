@@ -1242,9 +1242,9 @@ Updated Community Simulation §21 to clarify that its bounded W5 recommendations
 ### 3.81 Criterion-level W1–W7 evidence grading (2026-12-30)
 
 - Replaced the unscored 100-point denominator with criterion-level rows that record maximum points, earned points, evidence source sections and withheld-credit rationale.
-- Documented design-coverage score: W1 10/10; W2 13/15; W3 16/20; W4 12/15; W5 12/15; W6 8/10; W7 10/15. Total: **81/100 points**.
+- Documented design-coverage score: W1 10/10; W2 14/15; W3 16/20; W4 12/15; W5 12/15; W6 8/10; W7 10/15. Total: **82/100 points**.
 - Proposed content may earn design-coverage points only when its rule/contract is explicit. This score does not represent Product Owner approval, implementation, balance validation, QA, playtest, usability, performance or release readiness.
-- 19 points remain withheld for identified gaps: proposed cast/ending detail; selected numeric/balance/tuning work; incomplete content-field and scenario validation; governance/economy balance; concrete control and asset mapping; and remaining field-level persistence/transaction/interface closure.
+- 18 points remain withheld for identified gaps: proposed cast/ending detail; selected numeric/balance/tuning work; incomplete content-field and scenario validation; governance/economy balance; concrete control and asset mapping; and remaining field-level persistence/transaction/interface closure.
 - W7 pass 12 records the grading method and outcome. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%.
 
 **Files changed:** FULL_GAME_DESIGN_COMPLETION_AUDIT.md; W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md.
@@ -2223,7 +2223,7 @@ A scoring audit found that W2.2 had withheld one point because the named cast an
 
 This is a rubric-consistency correction based on existing explicit design evidence, not a point earned by commit count or the recent ownership edits. No implementation, cast recording, voice, animation, playtest, usability or production evidence is claimed.
 
-## 66. Current criterion score reconciliation — 81/100
+## 66. Historical criterion score reconciliation — 81/100 (superseded by §67)
 
 Following the W2.2 evidence regrade in §65, the current authoritative workstream scores are:
 - W1 10/10
@@ -2237,7 +2237,7 @@ Following the W2.2 evidence regrade in §65, the current authoritative workstrea
 
 W2.2 now earns full design-coverage credit because the seven named character profiles, relationship map, arcs, scenario availability, lifecycle/fate boundaries and quest assignments are explicitly documented. Their Proposed status still requires Product Owner review; approval is not implied by the score.
 
-**Current status:** 81/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100 and 80/100 summaries are historical snapshots superseded by this current criterion table.
+**Historical status at that checkpoint:** 81/100 documented design coverage. This was superseded by the W2.5 regrade in §67; the current score is 82/100 with 18 points withheld. Older 79/100 and 80/100 summaries are historical snapshots superseded by this current criterion table.
 
 ## 67. Ending-family and successor-continuity design-coverage regrade — W2.5 full credit
 
@@ -2252,4 +2252,20 @@ A scoring audit found that W2.5 withheld one point because the four ending famil
 **Regrade:** W2.5 changes from 2/3 to **3/3**. W2 subtotal changes from 13/15 to **14/15**. Total documented design coverage changes from 81/100 to **82/100**, with **18 points withheld**. All four ending families, successor details and named character outcomes remain Proposed pending Product Owner review; no proposal is promoted to Canon.
 
 This regrade is based on existing explicit design evidence, not recent documentation commits. It does not claim final dialogue/epilogue production, implementation, playtest or approval.
+
+## 68. Current criterion score reconciliation — 82/100
+
+Following the W2.5 regrade in §67, the current authoritative workstream scores are:
+- W1 10/10
+- W2 14/15
+- W3 16/20
+- W4 12/15
+- W5 12/15
+- W6 8/10
+- W7 10/15
+- **Total: 82/100; 18 points withheld.**
+
+W2.2 and W2.5 now receive full design-coverage credit because the proposed named cast/relationship/arc material and the four ending families/successor/no-successor contracts are explicit and traceable. Their Proposed status remains a separate Product Owner approval gate. No recent wording or ownership edits earned these points.
+
+**Current status:** 82/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100, 80/100 and 81/100 summaries are historical snapshots superseded by this current criterion table.
 
