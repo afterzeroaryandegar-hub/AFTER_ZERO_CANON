@@ -2144,3 +2144,13 @@ The save/load invariants prohibit duplicate transition application, duplicate el
 
 **Validation boundary:** targeted static ownership review only. Structural-delta schema, module/building commit protocol, damage/construction ordering, rollback/recovery and executable restore/failure tests remain open. The 79/100 documented design-coverage score is unchanged; this consistency correction does not independently earn points. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged.
 
+## 60. User preferences persistent field-owner coverage audit — Proposed
+
+**Finding:** Persistence §4 already identifies language, input, audio, accessibility and display preferences as a separate persisted settings domain, and the main ownership matrix treats user preferences as non-gameplay state. The populated logical field-owner register omitted that existing domain.
+
+**Correction applied:** added Preferences to Ownership Matrix §9.1 with language setting, input-binding profile, audio settings, accessibility settings and display settings. The row validates values against supported options/platform capabilities, remains separate from gameplay world progression and cannot write gameplay state.
+
+**Sources:** CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§4 and 9.1; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§4 and 12; UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md.
+
+**Validation boundary:** static register coverage review only. Exact platform settings APIs, migration behavior, device-specific binding compatibility and user-profile persistence tests remain open. The 79/100 documented design-coverage score is unchanged; listing an already-defined domain does not independently earn points. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged.
+
