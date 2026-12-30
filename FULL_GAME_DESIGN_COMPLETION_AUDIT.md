@@ -1443,3 +1443,18 @@ A targeted review of Character/Community, Vehicle/Logistics, Agriculture/Husband
 7. Regional activity and shipment outcomes preserve stable cause, time basis, custody and provenance across active/near/inactive fidelity transitions.
 
 Evidence boundary: these are proposed documentation contracts and targeted static cross-document findings. The audit does not claim an executable identity/catalog validator, full reference closure, save/load or migration proof, runtime simulation, playtest, usability or performance evidence. No approved MVP field, save envelope, payload or restore order is changed by these additions.
+
+---
+
+## 13. Narrative roster, scenario and ending continuity audit — 2026-12-30
+
+The current narrative/content baseline has been reconciled at the targeted documentation level:
+
+1. Main quest roster: 16 distinct cards, MQ-01 through MQ-16, with per-card S01/S02/S03 availability and suppression rules. The opening survival need remains present across scenarios; other cards require real evidence and may be delayed or omitted.
+2. Side quests: five retained authored templates (SQ-002, SQ-004, SQ-009, SQ-015, SQ-016). Eleven historical brainstorm IDs remain merged aliases and must not be produced or counted separately.
+3. Dynamic events: thirteen active archetypes. DE-009 is folded into DE-006; DE-013 into DE-007; DE-015 into DE-011. The merged IDs cannot schedule independently.
+4. Scenario/cast authority: WORLD_DISTRICT_BIBLE §13.1 controls starting availability. Three primary communities and seven proposed named recurring characters are not guaranteed to be simultaneously present or discoverable.
+5. Endings and continuation: four proposed ending families only. MQ-15 separates playable succession from NPC role succession; no eligible successor ends the playable run. MQ-16 is voluntary open-world continuation, not a fifth ending.
+6. Historical continuity: Truth Ledger authority prevents a rumor, memory, testimony, quest outcome or epilogue from becoming objective historical truth without explicit approval.
+
+**Evidence boundary:** this is a targeted static cross-document roster and continuity review. It does not establish full quest beat sheets, final dialogue, complete content references, localization readiness, executable validation, runtime behavior, playtest evidence or production readiness. All newly added scenario matrices remain Proposed; approved Canon and MVP scope are unchanged.
