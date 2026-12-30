@@ -299,6 +299,8 @@ Proposed rules:
 - a plot without water access may require manual or scheduled water delivery;
 - water consumption is recorded against actual available stock;
 - water reserved for irrigation is unavailable for drinking, cooking or another production job until the reservation is released or consumed;
+- irrigation may use only dedicated production-water stock or accessible water above the community's 2-day protected human drinking reserve after commitments/reservations; a reservation that would breach that reserve is rejected unless an explicit emergency authorization applies;
+- a fall below the 3-day operating target triggers the community's constrained-supply warning; it does not silently authorize irrigation to consume the protected reserve;
 - agricultural water is a production input, not part of the community's baseline daily drinking-water demand. If the same physical stock is included in the community WDSU projection, its reserved quantity is excluded from accessible/unreserved WDSU at reservation time;
 - use plot-level demand profiles and scheduled work batches; do not create per-plant water meters or daily watering clicks;
 - labor tasks are queued and completed by eligible survivors;
