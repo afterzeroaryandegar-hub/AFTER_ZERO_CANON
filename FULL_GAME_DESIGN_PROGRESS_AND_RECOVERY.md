@@ -2407,3 +2407,28 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W4 remains IN PROGRESS. The identity, building, weapon/equipment condition, unit and special-medicine access crosswalks are reconciled. Deterministic loot/stock balancing, condition-profile validation, representative loadout checks and final whole-catalog integration remain. W5 and W7 remain open. Overall design is NOT 100%. No implementation is authorized before final Product Owner review.
 
 **Exact next action:** perform the deterministic loot and stock fairness audit across the 18 building archetypes and S01/S02/S03, especially essential food/water routes and the one-dose special-medicine entitlement. Identify any unreachable or duplicated source path and update the distribution rules only where the current matrix is insufficient.
+
+
+### Checkpoint BL — W4 deterministic food/water and loot fairness rules (2026-12-30)
+
+**Work completed:**
+- Audited the 18-building resource distribution matrix against the S01/S02/S03 building-state matrix and the scenario fairness rules.
+- Made a food/water source path count only when the source exists, has non-zero usable stock or valid production, its route/access state permits acquisition, and any required actor/service is actually available. Untreated water counts only when valid treatment and required inputs are reachable.
+- Clarified path independence: two paths must use different source locations and cannot share the same single blocked route or unavailable actor/service dependency.
+- Preserved and made explicit the scenario minimums beyond the protected starting-home balance: S01 and S02 each require at least one reachable non-home path for food and safe water; S03 requires at least two distinct reachable non-home paths for each.
+- Added a seed validation rule: reject/regenerate a seed that fails the minimums; do not spawn supplies, teleport stock or silently reopen a blocked site to meet the quota.
+- Recorded the design-level fairness contract in the completion audit. Actual per-seed path reachability and quantitative stock balance remain production/simulation validation, not completed tests.
+
+**Files changed:**
+- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md — seed-level source/path validation and scenario minimums.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — recorded W4 fairness contract and validation limitation.
+
+**Commits:**
+- Economy fairness rule: `8d7327c472c30dcf478ff1824423a38c8720380a`
+- W4 audit update: `b30c6428e25c810d57d77ffc7ad73d463742466e`
+
+**Validation:** the rules align with the existing 18-building roster, 18-row scenario building matrix, four-area city and three scenarios. This is a specification check only; no runtime seed simulation or loot balancing has been run.
+
+**Status:** W4 remains IN PROGRESS. Item/building/weapon/equipment/vehicle identity and major source/ownership contracts are reconciled. Quantitative stock tuning, per-seed simulation, condition/loadout validation and final catalog integration remain. W5 and W7 remain open. Overall design is NOT 100%. No implementation is authorized before final Product Owner review.
+
+**Exact next action:** continue W4 by auditing all remaining content crosswalks for duplicate/orphaned IDs and stale references, then review condition and loadout values as a bounded quantitative balance package. Keep runtime validation explicitly separate from design completion.
