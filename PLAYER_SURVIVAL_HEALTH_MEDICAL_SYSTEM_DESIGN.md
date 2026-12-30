@@ -138,15 +138,14 @@ The following values and rules are taken from the approved GDD and are reproduce
   - 1: Suspicious.
   - 2–4: Active.
   - 5 or more: Critical.
-- Bites are aggregated into one case. After the case is fully resolved, a new case starts from zero.
-- Active stage: 24-hour deadline.
-  - A shelter doctor requires 12 hours to treat and must finish before the deadline.
-  - Alternatively, one dose of special medicine provides immediate treatment without a doctor or shelter.
-- After 24 hours, the case enters Critical with a 48-hour window.
-  - A doctor is no longer sufficient.
-  - Only special medicine is effective.
-- Expiry of the Critical deadline is irreversible and fatal.
-- Active warnings: stage start, 6 hours remaining, 1 hour remaining.
+- The first validated bite opens one case and starts the 24-hour pre-critical deadline. Suspicious and Active are labels within that same case; Suspicious is not a separate illness or a symptom state.
+- Bites are aggregated into one case. A new bite increments the unresolved count but never resets or extends the original 24-hour deadline. After the case is fully resolved, a later bite starts a new case from zero.
+- A shelter doctor may treat a Suspicious or Active case in 12 hours; treatment must complete before the 24-hour deadline and before the unresolved count reaches 5.
+- One dose of special medicine provides immediate treatment in Suspicious, Active or Critical, without a doctor or shelter.
+- If the unresolved count reaches 5 before the 24-hour deadline, the case immediately enters Critical and its 48-hour window begins at that moment. Otherwise, an unresolved case enters Critical when the 24-hour pre-critical deadline expires.
+- In Critical, a doctor is no longer sufficient; only special medicine is effective.
+- If the Critical 48-hour deadline expires, the outcome is irreversible and fatal.
+- Pre-critical warnings: case start, 6 hours remaining, 1 hour remaining; the label may be Suspicious or Active.
 - Critical warnings: stage start, 24 hours remaining, 6 hours remaining, 1 hour remaining.
 - Each warning is shown only once.
 - Special medicine is rare, but every valid World Seed must provide at least one genuine, discoverable access path. The proposed deterministic placement and fallback rule is specified in section 9.6; it is not a fixed guaranteed loot drop at the player's starting location.
