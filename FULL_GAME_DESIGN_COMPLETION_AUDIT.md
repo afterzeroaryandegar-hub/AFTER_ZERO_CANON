@@ -38,9 +38,9 @@ This is stricter than merely having all GDD headings populated. It does not requ
 | Domain | Current state | Completion work required |
 |---|---|---|
 | Product identity and core loop | Strong approved foundation | Reconcile any remaining proposed details; keep GDD as concise authority |
-| Narrative and world truth | Frameworks exist; much remains Proposed/Unknown | Select a bounded main story, establish necessary truth facts, character arcs, mission chain, endings and continuity; preserve intentional mysteries |
-| Characters and factions | Role templates and faction concepts exist; no final roster | Author a compact cast and 3–4 coherent communities, with motivations, capabilities, relationships, conflicts and fates |
-| City and level content | Compact fictional-city direction approved; layout remains Proposed | Fix a small district topology, landmarks, routes, building roster, access tiers and selected interiors |
+| Narrative and world truth | Main narrative framework, 16 main-quest functions, 5 retained side-quest templates, 13 active dynamic-event archetypes, 4 proposed ending families and a 7-person proposed recurring cast are documented; detailed outcome/continuation conditions remain incomplete | Reconcile scenario-specific character availability, ending conditions, succession/no-successor outcomes and the final narrative state matrix; preserve intentional mysteries |
+| Characters and factions | Seven named recurring character proposals and exactly 3 primary communities are documented; medical, watch and food-production roles are integrated services, not extra factions | Complete scenario presence/absence and succession checks; reconcile relationships and character fates with endings; all names remain Proposed pending final review |
+| City and level content | Four connected city areas and a finite 18-archetype building roster are proposed; medical is one small Central/Commercial center and security has no separate district | Complete the area landmark/route crosswalk, building occupancy/ownership by scenario, and selected interior/access assignments without expanding geography |
 | Items and resources | Catalog framework and candidate entries exist | Select a finite full-game roster; specify use, weight, stack, condition, rarity/source, substitutions and system links |
 | Survival, health and infection | Core rules exist; curves and several edge cases remain Proposed | Complete numeric baselines, state transitions, treatment rules, recovery, injury interactions and seed-safe special-medicine access |
 | Zombies and combat | One zombie identity and broad behavior exist; tuning and weapon content remain Proposed | Complete perception, memory, search, movement, damage, attack, stagger/injury, stealth and weapon profiles |
@@ -53,6 +53,31 @@ This is stricter than merely having all GDD headings populated. It does not requ
 | UX, accessibility and controls | Principles and broad IA exist | Complete player-facing screens, HUD priorities, interaction flows, control map and accessible options |
 | Audio, art and animation | Production frameworks exist | Define product-facing audio/visual behavior and minimum content sets; leave asset-by-asset production minutiae outside product design |
 | Persistence and cross-system behavior | Ownership framework exists; full-game details remain Proposed | Complete full-game persistence domain coverage, state transitions and cross-system transaction rules without changing approved MVP architecture |
+
+## 3.1 Progress update — 2026-12-30
+
+The initial gap register above is retained for traceability, but the following design units have since been authored on the working branch. These are **director-selected proposals**, not Product Owner-approved Canon:
+
+- **World structure:** exactly four connected city areas; three primary communities; six building/service-use families are not six map districts.
+- **Narrative content:** 16 main-quest functions; 5 distinct side-quest templates after duplicate folding; 13 active dynamic-event archetypes after three alias merges.
+- **Recurring cast:** seven proposed named characters mapped to the three community leaders, medical lead, distributed watch role, food-production lead and one independent survivor.
+- **Building content:** 18 building archetypes split into 8 authored anchors, 8 modular types and 2 limited-access/exterior types.
+- **Endings:** four ending families are already outlined; exact world-state evaluation, scenario availability, death/succession and no-successor continuity still require reconciliation.
+- **Calendar and complexity:** Gregorian and Solar Hijri displays share one authoritative in-game time sequence; the game-wide complexity-control policy is recorded.
+
+**Work-package status after these updates:**
+
+| Package | Current status |
+|---|---|
+| W1 | In progress — authority and cross-document reconciliation still required |
+| W2 | In progress — core cast, communities, quest/event rosters and city archetypes drafted; scenario/ending continuity and remaining world details still required |
+| W3 | Pending — gameplay system baselines and cross-system rules |
+| W4 | In progress — building archetypes drafted; item, weapon, equipment, vehicle, crop/animal and other finite catalogs remain |
+| W5 | Pending — community/economy/long-term simulation details |
+| W6 | In progress — calendar foundation drafted; climate, weather, UX, controls, accessibility and audio/visual behavior remain |
+| W7 | Pending — whole-design integration and final review dossier |
+
+This progress update does not change the completion gate: overall design remains **NOT 100%**, and implementation remains unauthorized until the full dossier is reviewed and approved by the Product Owner.
 
 ## 4. Director-led completion method
 
