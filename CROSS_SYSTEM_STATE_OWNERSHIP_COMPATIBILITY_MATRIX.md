@@ -519,3 +519,27 @@ The manifest's declared quantity is an obligation/reference value, not physical 
 5. Before source release, cancellation aborts and releases reservations. After source release, cargo must receive an explicit delivery, return or causal loss disposition.
 
 The owner of each participant writes only its own domain state. Logistics owns the operation lifecycle/result reference, not physical quantity. Recovery follows §5.9; terminal results are immutable and replay returns the stored result. Exact serialized fields remain implementation-neutral until technical review.
+
+### 9.3 Typed persistent reference and transaction schema crosswalk — PROPOSED
+
+SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§6.5 and 11.3 define the typed full-product snapshot manifest, TypedContentRefV1, TypedPersistentRefV1, TransactionRecordV1 and ParticipantResultV1. Those types refine, but do not replace, the owner and field families in §§4 and 9.1.
+
+| Record / field family | Schema authority | Sole writer | Cross-domain validation |
+|---|---|---|---|
+| Snapshot manifest and domain-section header | Persistence §6.5 | Save coordinator captures; domain owners attest their own section | One snapshot/world identity and logical capture time; unique owner section; count/digest/reference checks; required section failure rejects complete restore |
+| Content definition reference | Content Identity Contract + Persistence §6.5 TypedContentRefV1 | Referenced content owner publishes definition/version | Exact definition ID/version and catalog/manifest compatibility; no label/array-position fallback |
+| Persistent record reference | Persistence §11.3 TypedPersistentRefV1 | Referenced record's domain owner | Exact owner_domain + world_id + record_kind + record_id + record_schema_version; definition tuple required when definition-backed |
+| Parent transaction | Persistence §11.3 TransactionRecordV1 | Named transaction owner domain | Unique idempotency scope, allowed state transition, owner-only terminal result and complete participant reconciliation |
+| Participant transaction result | Persistence §11.3 ParticipantResultV1 | Each participant writes its own result | Parent transaction cannot commit until every required participant is durably committed and its result reference/digest reconciles |
+| Operation-specific payload | Persistence §11.3 minimum payload contract plus owning specialist design | Transaction owner for operation payload; each participant still owns its own domain state | Exact operation identity, definitions, inputs, reservations, output claim and destination; no duplicated mutable state from another domain |
+
+**Required operation payload ownership:**
+- Inventory/Economy pickup, transfer and consumption payloads reference exact source lots/stacks and destination custody; Inventory and Economy/Storage remain sole writers for their respective physical quantities.
+- Agriculture/Husbandry output claims identify the exact plot/crop cycle or animal group and output claim; Inventory or Economy/Storage creates the physical output at its actual destination.
+- Crafting/Production and Construction/Building payloads identify exact recipe/project/module definition versions, work order/project, reservations and one-time output claim; source stock and authored building structure remain owned by their existing domains.
+- Logistics shipment payloads identify shipment, manifest line, source lot, carrier, journey, route and destination; Logistics owns journey/manifest lifecycle, while Inventory/Economy own physical cargo and site stock.
+- Narrative reward payloads identify exact quest/event outcome and reward entry; Narrative owns entitlement/provenance, destination owner creates physical quantity once.
+- Community transition payloads identify character/community, transition authority, slot/support references and Economy participant result; Community owns membership/assignment and Economy owns stock/support accounting.
+
+The type tables are logical contract definitions. The serialization implementation, canonical byte representation, domain-specific schema validators, crash injection and restore tests remain mandatory before production use. No typed proposal changes the approved MVP save envelope, payload, or restore sequence.
+
