@@ -675,6 +675,14 @@ Do not independently advance both a regional aggregate and its detailed local re
 - A partially failed regional update must be recoverable or rolled back.
 - Never reset an unknown region to its scenario-start state merely because its summary is missing; use a safe recovery path and report uncertainty.
 
+### 17.5 Aggregate simulation versus local owner and transaction boundaries — PROPOSED
+
+Regional Simulation owns coarse regional activity summaries, bounded aggregate population/resource/activity projections and the scheduling/causal record for regional transfer or activity evaluation. It does not become a second writer for the detailed facts owned by local/domain systems: World/District owns route topology and district identity; World/Building owns placed structure state; Character/Social and Zombie/AI own individual people/actors; Survival/Health owns health and injury; Inventory and Economy/Storage own physical item quantities/custody/freshness; Vehicle owns vehicle condition/fuel; Logistics owns shipment/journey lifecycle; Agriculture/Husbandry owns crop/animal process state.
+
+An aggregate may represent a bounded projection of distant activity but must retain exact references to any individually tracked person, actor, item, commitment or shipment that cannot be safely collapsed. A fidelity transition is an atomic owner-authorized handoff: capture the detailed source state, settle/checkpoint in-flight operations, update the aggregate once, persist the transition version/time and prevent both representations from advancing the same interval. Activation resolves the latest aggregate and exact entity references before local simulation resumes.
+
+Regional scheduling may request a transaction, but the physical source/destination owner commits stock/custody; Logistics commits journey/delivery; Character/Social or Zombie/AI commits actor location/disposition; Environment and Survival/Health apply their own time consequences. Event IDs, applied-effect records and last committed simulation time prevent replay. This section does not authorize unbounded simulation, new persistent fields for MVP 0.1 or a change to existing time/balance rules.
+
 ## 18. Performance budget and degradation strategy
 
 The target hardware baseline and FPS goals are stated in GDD and remain unverified until benchmarked. This specification sets no fabricated CPU-time, memory, district-count, actor-count, or event-count budget.
