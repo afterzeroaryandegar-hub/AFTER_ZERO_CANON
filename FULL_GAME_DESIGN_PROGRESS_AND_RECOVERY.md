@@ -3616,3 +3616,11 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Current score/status:** 79/100 documented design-coverage points; W7 IN PROGRESS; full-game design OPEN and NOT 100%. Proposed is not Approved. Production evidence remains a separate gate.
 
 **Exact next step:** perform a full cross-document dependency/reference sweep and compare every specialist persistence claim against Matrix §9.1; identify unresolved owner/version/reference conflicts, update only material gaps, and re-grade only when the evidence threshold changes.
+
+
+### BAD transaction-state terminology reconciliation (2026-12-30)
+
+- After the initial BAD checkpoint, the branch received an additional consistency correction: `7a477de66cd202ccc781a4bc1b8a61f144a15039` — `docs: reconcile persistence transaction states with matrix`.
+- The correction replaced an older, conflicting transaction-state vocabulary in SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §11.1–11.2 with the shared Matrix §5.9 vocabulary (`requested`, `validated`, `recovery_pending`, `committed`, `aborted`). It also removed the duplicate transaction subsection and retained the rule that multi-owner commits require operation-specific recoverable coordination where one logical commit boundary cannot be guaranteed.
+- This is a terminology/contract reconciliation only. It does not add a new schema, implementation, migration, event bus, distributed framework or MVP change. The 79/100 design-coverage score remains unchanged.
+- Exact branch HEAD verified for this reconciliation: `7a477de66cd202ccc781a4bc1b8a61f144a15039` (`docs: reconcile persistence transaction states with matrix`). Recovery file update below records this additional commit.
