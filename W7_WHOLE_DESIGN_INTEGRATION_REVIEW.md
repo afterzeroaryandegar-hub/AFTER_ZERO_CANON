@@ -1313,3 +1313,13 @@ The crosswalk covers 50 item/resource definitions, 18 building archetypes, 3 veh
 
 **Validation boundary:** static source-document review only. No generated content schema, automated validator, reference scan, scenario simulation, asset validation, balance simulation or runtime test was run. No new content ID, recipe, module, archetype or MVP feature was created.
 
+## 67. W2.2 character roster design-coverage regrade
+
+The detailed Character Bible already provides seven named recurring character profiles, a relationship/contradiction map, character arcs, knowledge boundaries, succession/continuity rules, quest/event presence assignments and scenario availability/fate rules. The earlier 2/3 score withheld credit because the material remained Proposed, which conflicted with the rubric rule that explicit Proposed design may earn coverage credit without becoming approved Canon.
+
+W2.2 is therefore regraded to **3/3**. The workstream W2 subtotal becomes 13/15 and total documented design coverage becomes **81/100**, with 19 points withheld. This regrade is based on existing evidence, not recent W7 commits. All seven named character proposals remain Proposed pending Product Owner review; no name, fate, relationship or arc is promoted to Canon.
+
+**Evidence:** CHARACTER_BIBLE.md §§5–12 and 20; WORLD_DISTRICT_BIBLE.md §13.1; Audit §§4.1, 65 and 66.
+
+**Boundary:** this is a documentation-coverage scoring correction only. It does not claim approved cast, final age/gender/appearance/voice/animation, implementation, playtest, usability or production readiness.
+
