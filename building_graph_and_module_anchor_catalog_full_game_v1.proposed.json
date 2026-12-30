@@ -1380,7 +1380,7 @@
           "local_portal_key": "corridor.unit.entry",
           "qualified_local_portal_key_expression": "unit.<stable_unit_key>.corridor.unit.entry",
           "from_endpoint": "corridor",
-          "from_endpoint_expression": "unit.<stable_unit_key>.corridor",
+          "from_endpoint_expression": "corridor",
           "to_endpoint": "unit.entry",
           "to_endpoint_expression": "unit.<stable_unit_key>.entry",
           "optional": false,
