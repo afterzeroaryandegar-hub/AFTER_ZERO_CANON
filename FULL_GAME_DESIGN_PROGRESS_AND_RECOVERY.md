@@ -5,29 +5,31 @@
 
 ## Current checkpoint
 
-### Checkpoint E — Bounded content roster and reference register (2026-12-30)
+### Checkpoint F — Domain identifier and building roster reconciliation (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
 
-**Starting verified HEAD:** a209cfba0d099e9679f7c1aaa7ffae6f0710216e (Checkpoint D narrative roster/scenario continuity sweep).
+**Starting verified HEAD:** cc8db969754326f124c0da2d1f70448148292750.
 
-**Final verified content HEAD before Recovery amendment:** 5b50d2e4029ae1c86785478799c60c8bea81e3d9. The previous Recovery commit was 40f5cab1ed425df057eabc62941ec0b6f16439ba; this amendment supersedes its stale top-level checkpoint pointer.
+**Final verified content HEAD before Recovery pointer amendment:** 2ab118ff6a37011e026cfa1f25c676f79a300189. The prior Recovery commit was 9f9b33d1ee0acd5ba49bb74c38fcb6511bb1831e; this amendment updates the top-level checkpoint pointer.
 
-**Work completed:** created the centralized Proposed content roster/reference register; reconciled the bounded counts and authoritative sources for communities, characters, buildings, items/resources, crops, animals, vehicles, narrative threads, quests, events, endings and scenarios; recorded merged SQ/DE aliases and retired building candidates; added the register to README and the specialist document inventory; updated W7 and the criterion-level audit.
+**Work completed:** removed ambiguous FAC-prefixed relationship/event/rumor/asset ID families; assigned 18 unique Proposed building definition IDs; linked the district roster to the building crosswalk; clarified compact domain-owned IDs versus global definitions; statically reconciled 50 active item IDs against 11 consumer documents; checked FAC/CHR/VEH/CROP/ANM IDs across 14 relevant documents; updated the roster register, W7 and Audit.
 
 **Files changed and commits:**
-- FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md — ac4623cccb34e6ddcb2673ec39a5790529d6e2b1
-- SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md — 60b8d9f8f78225ebba9ceb2a2360ea6617db7cf6
-- README.md — 454c50ebb72dd102c0380911988c4970df5b2903
-- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — af708e8a5342aa0ba4e67456005384f0122be7fa
-- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 5b50d2e4029ae1c86785478799c60c8bea81e3d9
-- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint-pointer amendment.
+- FACTION_DOSSIERS.md — 61084541041e24a9279d5abec5f1c8bd581a3de4
+- BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md — 64b6ed247cc3572e210b8cc4ce9e1a841c4e9167
+- WORLD_DISTRICT_BIBLE.md — f4101d235de22706f09f7ef9d7a746fbb9d669d2
+- CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md — 8c62f5a1fa9340d55d100c8049bf113cd4c0b370
+- FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md — 162d868237d0f3ae941d4cf4497e902f565f9359
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 021b368363ce1e7d743fc15f13787af6609710c8
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 2ab118ff6a37011e026cfa1f25c676f79a300189
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this pointer amendment.
 
-**Validation:** manual roster-count and source-authority reconciliation against current owning document sections and explicit subtotals. Repository root contains 56 Markdown files after the register addition. No exhaustive repository-wide reference scan, executable validator, runtime content load, save/load test, migration, playtest, localization or performance test was run.
+**Validation:** targeted static identifier grammar/uniqueness checks and item-reference comparison described in W7 §17 and Audit §15. No exhaustive repository-wide reference scan, automated validator, runtime/save-load, migration, simulation, playtest, localization or performance test was run.
 
-**Score/status:** 79/100 documented design coverage, unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. The register is a Proposed crosswalk, not approval or production evidence. MVP scope and approved Canon remain unchanged.
+**Score/status:** 79/100 documented design coverage, unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All new IDs and crosswalks remain Proposed. Approved Canon and MVP scope remain unchanged.
 
-**Unresolved / next action:** perform the repository-wide orphan/duplicate/retired-reference audit using the current register. Check every named ID family and cross-document mention against its owning source; distinguish intentional aliases/history from unresolved active references. Then close remaining numerical/system baselines and document intentional abstractions. Update W7, Audit and Recovery after the sweep.
+**Unresolved / next action:** continue the orphan/duplicate/retired-reference sweep for landmarks, POIs, rooms, construction, route, world-placement, quest-definition and save-reference families; then reconcile numerical baselines and remaining system behavior gaps.
 
 ---
 
