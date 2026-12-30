@@ -965,6 +965,31 @@ This section assigns deterministic functional tags to all 50 active item definit
 | item.animal.product.egg | tag.food.consumable; tag.food.perishable; tag.husbandry.production_output; tag.survival.hunger_input | Husbandry output and Survival consumption; batch safety/freshness remain authoritative. |
 | item.animal.product.milk | tag.food.consumable; tag.food.perishable; tag.husbandry.production_output; tag.survival.hunger_input | Husbandry output and Survival consumption; batch safety/freshness remain authoritative. |
 
+#### 6.15.1 Canonical functional-tag vocabulary — PROPOSED
+
+The following 72 tag strings are the complete vocabulary assigned by §6.15. A consumer may use only tags declared in its row; a new tag requires a registry change and cross-document review.
+
+| Namespace / exact tags | Authoritative consumer | Scope |
+|---|---|---|
+| tag.access.physical_key | Building/Access | Physical key classification; exact lock/target identity remains required. |
+| tag.agriculture.harvest_output; tag.agriculture.planting_input; tag.agriculture.seed_batch; tag.agriculture.soil_amendment | Agriculture/Food Production | Crop/plot inputs and outputs; crop metadata and plot readiness remain authoritative. |
+| tag.combat.ammunition; tag.combat.ammunition.family.compact; tag.combat.ammunition.family.long; tag.combat.protection.body; tag.combat.protection.head; tag.combat.weapon.firearm; tag.combat.weapon.melee; tag.combat.weapon.role.compact; tag.combat.weapon.role.improvised; tag.combat.weapon.role.long; tag.combat.weapon.role.purpose_built; tag.combat.weapon.role.utility | Combat | Weapon, ammunition and protective-equipment lookup; exact WPN_*/AMMO_* profile and compatibility records remain authoritative. |
+| tag.equipment.carry_capacity; tag.equipment.clothing; tag.equipment.footwear; tag.equipment.gloves; tag.equipment.protective_gear; tag.equipment.thermal_layer | Inventory/Equipment; Character; Survival/Environment | Equipment category/function lookup; actual equipped state and protection values remain owner-defined. |
+| tag.food.consumable; tag.food.perishable; tag.food.recipe_only; tag.food.shelf_stable | Survival; Economy/Storage; Crafting | Food use and recipe eligibility classification; freshness, safety and exact recipe inputs remain authoritative. |
+| tag.husbandry.feed_input; tag.husbandry.production_output | Agriculture/Husbandry | Animal-group feed and production lookup; group compatibility, care and output state remain authoritative. |
+| tag.information.physical_record | Quest/Narrative/Character | Physical evidence/document custody; truth, interpretation and learned knowledge are separate records. |
+| tag.material.electrical; tag.material.fastener; tag.material.fuel; tag.material.glass; tag.material.lubricant; tag.material.mechanical; tag.material.metal.component; tag.material.metal.salvage; tag.material.textile; tag.material.wood.processed; tag.material.wood.raw | Economy/Storage; Crafting; Vehicle where declared | Material family lookup; no automatic substitution or universal recipe acceptance. |
+| tag.medical.caregiver_equipment; tag.medical.general_illness; tag.medical.infection_treatment; tag.medical.wound_care | Survival/Health/Medical | Medical equipment and treatment-role lookup; eligibility, diagnosis, timing and outcome remain Survival/Medical-owned. |
+| tag.recipe.input.fresh_produce; tag.recipe.input.raw_ingredient; tag.recipe.input.safe_water; tag.recipe.input.untreated_water | Crafting; Water/Safety | Recipe input classification; exact item_id, quantity, batch safety and provenance are still checked. |
+| tag.repair.maintenance_lubricant; tag.repair.material.electrical; tag.repair.material.fastener; tag.repair.material.glass; tag.repair.material.mechanical; tag.repair.material.metal; tag.repair.material.textile; tag.repair.target.gear | Crafting; Inventory; Vehicle where explicitly declared | Repair input/target lookup; target-specific fault and repair-profile compatibility remain required. |
+| tag.survival.hunger_input; tag.survival.thirst_input | Survival | Need-input lookup; exact approved effect and safety profile remain authoritative. |
+| tag.tool.capability.agriculture; tag.tool.capability.cutting; tag.tool.capability.dual_use; tag.tool.capability.fastening; tag.tool.capability.general_hand; tag.tool.repair_eligible | Crafting; Character/Progression | Tool readiness/capability lookup; condition, actor readiness and recipe requirements remain separately validated. |
+| tag.utility.device.light; tag.utility.device.local_communication; tag.utility.power_cell; tag.utility.repair_target.diagnosed_fault | Utility/World; Crafting | Device/power/fault lookup; battery charge, local coverage and diagnosed fault state remain authoritative. |
+| tag.vehicle.fuel_input | Vehicle; Economy/Storage | Fuel transfer lookup; compatible source, quality, quantity and tank state remain required. |
+| tag.water.consumable_safe; tag.water.untreated | Water/Safety; Survival | Water safety/use classification; treatment provenance and current safety state remain authoritative. |
+
+**Vocabulary governance:** the 72 strings are assigned as proposed tags for the 50 item rows; they do not authorize use by a consumer that has not declared the tag in its own contract. Before executable data export, each listed consumer must confirm its accepted subset and exact comparison semantics. Unconsumed tags must be removed or marked inactive before release rather than retained as decorative metadata.
+
 **Tag registry completeness rule:** every tag string in these arrays must be declared in the consuming owner's tag vocabulary before it is used by executable data. The item catalog assigns the proposed canonical string and consumer, but does not create a second behavior authority. A future item definition must either supply its exact functional tag array or declare functional_tags = [] with a reason and owner approval.
 
 **Acceptance:** the 50-row table is a Proposed functional-tag assignment baseline. It must be exported as typed arrays, checked for duplicates/unknown tags, reconciled with recipe/weapon/tool/access/agriculture owner schemas and validated with static and runtime compatibility tests. No item behavior, compatibility or balance is approved by this tag assignment alone.
