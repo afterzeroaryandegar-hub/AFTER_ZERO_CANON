@@ -577,6 +577,7 @@ Exact field requirements must be reconciled with the project's approved save arc
 | Medical | Skill cannot bypass infection treatment rules |
 | Combat | Skill does not create automatic hits or remove tactical choices |
 | NPC | Specialist capability is limited by location, condition, tools and workload |
+| Task readiness | Competence, knowledge, condition, availability, access, tools, inputs and time are checked through their authoritative owners; failed gates block start/resume and reassignment revalidates the new actor |
 | Teaching | Instructor must hold the subject knowledge and meet current competency; each learner is individually eligible; interruption preserves only valid progress; completed outcomes are recipient-specific and idempotent |
 | Death | Personal capability is not automatically inherited |
 | Succession | Successor retains their own state and can learn from community sources |
