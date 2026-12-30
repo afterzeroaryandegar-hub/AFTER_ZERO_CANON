@@ -864,3 +864,17 @@ No arithmetic or ownership contradiction was found in the checked passages. The 
 **W5 closeout candidate:** core design contracts and cross-document ownership are now specified and reconciled. W5 is not marked closed because final Product Owner disposition of Proposed recommendations is outstanding, and runtime scenario/usability evidence belongs to later implementation validation. W4 and W7 remain open; overall design is NOT 100%.
 
 **Exact next action:** prepare the concise W5 Product Owner review/decision packet, separating decisions that need explicit approval from details that can remain Proposed and from implementation-only validation.
+
+
+### 3.58 W5 Product Owner decision register prepared (2026-12-30)
+
+- Added §12 to W5_DIRECTOR_RECOMMENDATION_PACKET.md as a concise Product Owner review register.
+- Eight decision areas are separated: governance mapping; membership/transition accounting; relationship visibility/diplomacy; barter/no universal currency; institutional continuity; population/reserve baseline; community-management UX; and full-game/MVP boundary.
+- Each entry states the director recommendation, rationale and required PO disposition (Accept / Revise / Defer).
+- The register explicitly says that silence or continued work does not imply approval and that acceptance applies only to the item(s) explicitly accepted.
+- No proposed item was marked Approved and no GDD/DECISIONS Canon status was changed.
+
+**File changed:** W5_DIRECTOR_RECOMMENDATION_PACKET.md.
+**Commit:** `802b572f541591389ce2c4bd20064f4f71526460`.
+**Status:** W5 is a closeout candidate at specification level, awaiting Product Owner dispositions. Runtime scenario and usability evidence remain later implementation validation. W4/W7 remain open; overall design is not 100%.
+
