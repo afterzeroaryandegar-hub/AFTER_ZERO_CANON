@@ -49,6 +49,7 @@
 - [Specialist Document Register & Consistency Review](SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md)
 - [Persian GDD Reading Summary](GDD_READING_SUMMARY_FA.md)
 - [Full-Game Design Completion Audit](FULL_GAME_DESIGN_COMPLETION_AUDIT.md)
+- [Full-Game Design Progress & Recovery Log](FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md)
 
 ## راهنمای مرتب‌سازی و مطالعه
 - [ترتیب پیشنهادی مطالعه، نقش اسناد و مراحل بازبینی](DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md)
