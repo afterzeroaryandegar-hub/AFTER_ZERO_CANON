@@ -911,21 +911,26 @@ The following remain outside MVP 0.1:
 
 Only the already approved MVP scope may be implemented for the vertical slice. Any simplified placeholder required for MVP must be separately justified, isolated, and must not be mistaken for this complete design.
 
-## 21. Open design questions
+## 21. W5 design resolution and remaining validation
 
-These questions are intentionally not resolved here:
-- The initial full-game major-group roster is three primary communities (Common Ground, Relay Network, The Works); additional independent factions are not part of the base-city roster. Any later expansion beyond these three requires a separate scope decision.
-- Which governance models belong to which specific communities?
-- How much membership overlap is allowed in the final rules?
-- Validate the proposed 18–28 organized member baseline and 0–4 unaffiliated/transient range against final content and simulation profiling; the initial planning values are Common Ground 10, Relay Network 6 and The Works 6.
-- Which relationship dimensions should be visible to the player, and at what precision?
-- What are the final diplomacy and conflict thresholds?
-- How are currencies, barter conventions, and long-term credit represented?
-- Which institutions and services can survive leadership turnover?
-- What player-facing tools are appropriate for large communities without creating management overload?
-- Which faction content is part of the first full release versus later expansion?
+The following items now have bounded director recommendations in §§4.6–4.7 and the related economy/ownership documents. They remain Proposed and are not Product Owner-approved Canon:
 
-These are future product/design decisions or implementation questions. No proposed answer in this document is an approved Canon fact.
+- Governance mapping: Common Ground uses a small council with delegated daily roles; Relay Network uses distributed route/station coordinators; The Works uses role-based technical administration.
+- Membership: NPC survivors hold one primary full membership at a time; cross-community service, work, trade, guest and personal ties remain separate. The player character retains the GDD-approved ability to join, leave or establish an independent community when conditions allow.
+- Relationship visibility: show observable access, services and commitments; show trust/reputation only as qualitative evidence-based bands; do not expose private beliefs or exact hidden scores.
+- Diplomacy: consequential responses require a known cause, information receipt, relevant policy/obligation/threat, capability and local authorization. Violence cannot be triggered by a hidden score alone.
+- Exchange: barter and negotiated service exchange are the default; local debt/favor/work records may exist, but no universal currency is assumed.
+- Institutional continuity: records, procedures and shared knowledge can persist; private memories, personal skills and relationships do not transfer automatically.
+- Management complexity: player priorities and consequential approvals coexist with autonomous routine work; no per-survivor micromanagement is required.
+
+Remaining work is validation and integration, not an invitation to invent additional systems:
+- Validate the proposed 18–28 organized-member baseline and 0–4 unaffiliated/transient range against scenario content and simulation budgets.
+- Validate qualitative relationship feedback and diplomacy gates in representative scenarios.
+- Validate that the community UI surfaces actionable shortages, commitments and blocked work without excessive management.
+- Confirm the three-community model, player-created community exception and all Proposed values in the final Product Owner review.
+- Determine release scheduling for the already-defined full-game systems without changing the approved MVP boundary.
+
+No recommendation in this section becomes Canon without Product Owner approval.
 
 ## 22. Change governance
 
