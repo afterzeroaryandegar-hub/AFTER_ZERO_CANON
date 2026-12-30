@@ -656,3 +656,16 @@ A targeted arithmetic review compared Agriculture §6.4.2, §6.6.1 and §8.5.1�
 - A successful crop cycle may yield 15–30 FDSU while on-site combined crop/animal-product storage is capped at 8 FDSU. The existing rule correctly requires partial/valid destination harvest or transfer; output cannot be silently deleted or committed beyond capacity.
 
 **Validation boundary:** arithmetic and document-level unit reconciliation only. The proposed crop yields, irrigation quantities, animal feed/water profiles and production cadence remain unvalidated balance values. No simulation, agronomy review, nutrition analysis, playtest or runtime test was run.
+
+---
+
+## 25. Community reserve, food freshness and usable-supply accounting — targeted, PROPOSED
+
+A targeted cross-check compared Economy's FDSU/WDSU model with the Community opening population/reserve rules, food freshness and Agriculture's production reservations.
+
+- At the 22-person initial planning baseline, demand is 22 FDSU + 22 WDSU/day. The two-day protected reserve is therefore 44 FDSU + 44 WDSU; at 2.0 L/WDSU this is 88 L of human-safe water. The community-site stock range of 2–4 FDSU and 2–4 WDSU per assigned adult yields 44–88 of each unit at 22 people, i.e. two to four planning days.
+- The opening population envelope is 18–28 community members plus 0–4 hosted/transient survivors. Reserve calculations must use actual supported headcount, not the 22-person example: 32 supported people require 64 FDSU and 64 WDSU for a two-day reserve. The community document already requires hosted persons to enter demand and membership decisions to preserve the two-day reserve.
+- Economy §7.1.2 now explicitly gates FDSU/WDSU on accessible, unreserved usable stock: Fresh/Use Soon perishable food counts; Spoiled/Unsafe food contributes zero; raw ingredients remain potential supply until valid processing; human WDSU excludes untreated or animal-care-only water and any reserved/in-transit quantity.
+- Agricultural irrigation and animal-care water remain physical litre draws, separate from human WDSU. Reservations must reduce the drinking-available projection once and must not be debited a second time through the daily community allowance.
+
+**Validation boundary:** arithmetic and document-level state/ownership reconciliation only. No full scenario stock simulation, spoilage simulation, reserve-coverage playtest, nutrition validation or runtime test was run. FDSU/WDSU coefficients remain Proposed.
