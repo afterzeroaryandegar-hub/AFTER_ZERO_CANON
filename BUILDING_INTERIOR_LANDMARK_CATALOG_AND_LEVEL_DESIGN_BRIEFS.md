@@ -98,7 +98,9 @@ These functional uses must be mapped to the four approved map areas in WORLD_DIS
 
 Do not place a function merely because its district label suggests it. Every instance needs local plausibility and a route/resource/narrative rationale.
 
-## 6. Candidate building archetype catalog
+## 6. Legacy candidate building archetype catalog — traceability only
+
+The IDs in this section are historical candidate vocabulary, not the active 18-definition roster. They must not be instantiated as additional building definitions. The controlling version-1 Proposed definition IDs are listed in Section 18.1–18.3; Section 18.8 gives the explicit disposition of every legacy building.def candidate ID. No automatic save migration or alias is implied.
 
 > **Superseded taxonomy notice (2026-12-30):** The candidate rows in Sections 6.1–6.6 predate the four-area city and finite 18-archetype roster. They are not additional building types. Section 18 is the controlling crosswalk: retain, merge, downgrade to a modular variant, or retire every candidate below. No candidate in Sections 6.1–6.6 is independently authorized unless it maps to one of the 18 roster entries.
 
@@ -552,6 +554,42 @@ The seven level-design briefs in Section 10 map as follows:
 ### 18.6 Landmark and POI boundary
 
 Landmarks and POIs are navigation/content anchors, not additional buildings or map districts. Use only a few recognizable landmarks, normally one principal landmark per map area. A landmark may be a silhouette, street feature or one of the 18 buildings; it does not require a new building archetype. Do not add a second layer of district/neighborhood landmarks that overbuilds the map.
+
+### 18.8 Legacy building.def candidate ID disposition — PROPOSED
+
+The earlier candidate tables in Section 6 used 27 building.def identifiers. They are not a second active roster. The following disposition is the only permitted interpretation of those historical candidate IDs relative to the finite 18-definition roster.
+
+| Legacy candidate definition ID | Disposition | Current roster target / handling |
+|---|---|---|
+| building.def.residential.small.home | Retire as ambiguous candidate | It previously covered both the authored starting home and generic residential variants. Use building.def.residential.starting_home for the unique start anchor and building.def.residential.detached_row_houses for modular Tier B houses. No one-to-many alias. |
+| building.def.residential.row.home | Merge alias | building.def.residential.detached_row_houses |
+| building.def.residential.apartment.low | Merge alias | building.def.residential.small_apartment_block |
+| building.def.residential.apartment.mid | Retired | No mid-rise/high-rise archetype. |
+| building.def.residential.communal | Merge alias | building.def.residential.community_shelter |
+| building.def.commercial.corner.shop | Merge alias | building.def.commercial.hardware_general_goods |
+| building.def.commercial.grocery | Merge alias | building.def.commercial.general_grocery |
+| building.def.commercial.pharmacy | Merge alias | building.def.commercial.local_pharmacy |
+| building.def.commercial.office.small | Merge alias | building.def.commercial.small_service_office |
+| building.def.commercial.warehouse.retail | Merge alias / context variant | building.def.industrial.warehouse_storage; retail-storage context only, not a second archetype. |
+| building.def.industrial.workshop | Merge alias | building.def.industrial.main_workshop |
+| building.def.industrial.warehouse | Merge alias | building.def.industrial.warehouse_storage |
+| building.def.industrial.depot | Retired as standalone archetype | A bounded service-bay function may appear within building.def.industrial.garage_vehicle_repair; no transport depot or separate dispatch complex. |
+| building.def.industrial.utility | Merge alias | building.def.industrial.municipal_utility |
+| building.def.industrial.factory.small | Retired as full production facility | The exterior-only building.def.industrial.large_shell is a bounded new roster definition, not an automatic alias or restored factory interior. |
+| building.def.medical.clinic | Merge alias | building.def.medical.small_center |
+| building.def.medical.care.home | Retired | A care room may fit an approved existing building where justified. |
+| building.def.medical.hospital.wing | Retired | No hospital wing/campus. |
+| building.def.medical.lab.small | Retired | No standalone laboratory. |
+| building.def.security.checkpoint | Merge alias | building.def.security.small_watch_post |
+| building.def.security.station | Retired | A desk/room may fit an approved civic or watch-post building. |
+| building.def.security.depot | Retired | No weapons/equipment depot archetype. |
+| building.def.security.compound | Retired | No compound or military/security perimeter site. |
+| building.def.outskirts.farm.home | Merge alias | building.def.outskirts.small_farmstead |
+| building.def.outskirts.barn | Merge alias | building.def.outskirts.agricultural_shed |
+| building.def.outskirts.roadside.service | Merge alias | building.def.outskirts.roadside_service_stop |
+| building.def.outskirts.small.compound | Retired | No multi-building defensive compound. |
+
+**Compatibility rule:** these are authoring-time dispositions only. No legacy candidate ID is assumed to exist in a shipped save. If a future supported save contains one, the persistence owner must retain the exact source identity or define a separately approved deterministic mapping with provenance, loss analysis and recovery. The ambiguous residential.small.home candidate and the semantically downgraded industrial.factory.small candidate must fail closed rather than auto-map.
 
 ### 18.7 Authority and change control
 
