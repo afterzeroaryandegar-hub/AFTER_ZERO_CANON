@@ -5108,3 +5108,20 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Status:** active work may continue; this is a checkpoint, not a pause instruction.
 
+### Checkpoint BB — User-requested pause and repository state re-verification (2026-12-31)
+
+**Repository:** afterzeroaryandegar-hub/AFTER_ZERO_CANON  
+**Branch:** docs/documentation-organization-2026-12-29  
+**Verified branch HEAD immediately before this checkpoint:** da6c2345d1a2e9edbb076df498e79ff786e39360.  
+**Recovery-log blob SHA before this checkpoint:** 559eb74a354e131f1d94e670d2b16fbd78817dc5.
+
+**Pause instruction:** User explicitly requested “صبر کن ذخیره کن”. All work is paused after this checkpoint. Do not resume until the user asks.
+
+**Verified persisted state:** The recovery file's latest persisted checkpoint before this entry is Checkpoint BA. The branch-head API reports da6c2345d1a2e9edbb076df498e79ff786e39360. The most recent in-progress Survival/Health work in the interrupted tool message (draft deterministic fatigue and exposure interpolation sections) did not return a successful GitHub update result and is therefore **not considered saved or committed**. Do not claim those sections are present in the repository until fetched and verified after resumption.
+
+**Current score from the latest persisted Checkpoint BA:** 97/100 documented design coverage; W4.2 14/15, W7 13/15; 3 points withheld. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%. Approved Canon and MVP 0.1 unchanged. Do not use later unverified score changes.
+
+**Validation:** Read-only verification of the branch HEAD and recovery-log tail only. No gameplay/runtime/Godot/Python test was run.
+
+**Exact resume procedure:** First fetch this branch and this recovery log; verify the new Checkpoint BB commit and current HEAD. Then resume from Checkpoint BA's exact next action: complete the nine recipe rows' remaining labor, tool-condition, localization, asset, functional-tag, risk and quality fields; inspect exact building host/room/portal anchors and module repair profiles; materialize machine-readable item/recipe exports and run static ID/version/profile/tag/weight/stack/condition/persistence validation. Treat any Survival/Health interpolation draft from the interrupted turn as unsaved unless independently verified in the source file.
+
