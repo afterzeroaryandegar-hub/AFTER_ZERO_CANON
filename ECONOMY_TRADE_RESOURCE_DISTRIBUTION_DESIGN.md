@@ -995,14 +995,14 @@ The MVP may use authored, finite item placement and simple inventory transaction
 
 These questions remain unresolved:
 - Is any common exchange medium desirable, or should barter remain the default?
-- Which resource categories require exact condition and provenance tracking?
-- What is the final resource/item catalog and unit convention?
+- Validate the Item Catalog §9.1.1 identity-granularity/provenance policy against save, loot and trade integration.
+- Complete Product Owner approval and balance validation of the 50-item catalog and FDSU/WDSU conventions; the proposed baseline is defined.
 - Which production systems belong in the first full release?
 - How much price/value information should the player see?
-- What storage and spoilage complexity improves gameplay rather than adding chores?
+- Validate the proposed batch-freshness and powered cold-storage rules in §9.2; do not add further storage classes without playtest evidence.
 - Which services can be traded, and how are they scheduled?
 - What is the intended economic scale and update cadence after profiling?
-- How should scenario starts alter initial stock without creating dominant strategies?
+- Validate the deterministic stock resolver and essential-resource fairness rules across S01/S02/S03; do not add extra free stock.
 - Which economic systems are essential to first release versus later content?
 
 No answer is approved by this document.
