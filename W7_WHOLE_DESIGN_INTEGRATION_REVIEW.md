@@ -1381,3 +1381,11 @@ W3.3 is regraded from 3/4 to **4/4**. W3 subtotal becomes 19/20 and total docume
 
 **Evidence:** PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md §§8.1–8.6; COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md §§8.6–11.2; Audit §§4.1, 73 and 74.
 
+## 74. Current documented design-coverage score — 85/100
+
+The current criterion-level score is W1 10/10, W2 14/15, W3 19/20, W4 12/15, W5 12/15, W6 8/10 and W7 10/15: **85/100, with 15 points withheld**. This follows the W2.2, W2.5, W3.5, W3.6 and W3.3 evidence/rubric regrades recorded in Audit §§65, 67, 69, 71 and 73.
+
+The score measures documented design coverage only. Proposed material can earn coverage credit when explicit and traceable, but remains unapproved pending Product Owner review. Numeric balance, runtime, QA, playtest, usability, performance and release readiness are separate evidence gates.
+
+W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. Further work must close actual missing contracts and cross-reference/content-field gaps, not add points for commit volume or wording cleanup.
+
