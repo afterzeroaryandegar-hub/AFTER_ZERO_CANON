@@ -1526,17 +1526,17 @@ W7 remained IN PROGRESS at that checkpoint; the score was superseded by the W7.5
 
 ## 89. Remaining criterion-gap ownership and closure register — PROPOSED
 
-This register converts the remaining four withheld design-coverage points into named workstream owners, concrete closure evidence and explicit exclusions. It does not claim the gaps are closed or promote any Proposed material to Canon.
+This register converts the remaining three withheld design-coverage points into named workstream owners, concrete closure evidence and explicit exclusions. It does not claim the gaps are closed or promote any Proposed material to Canon.
 
 | Remaining point | Open criterion / current score | Accountable design owner | Required closure evidence | Separate approval / validation gate |
 |---|---|---|---|---|
-| 1 | W3.1 Survival needs, temperature/exposure and numeric baselines — 4/5 | Survival/Health specialist; Environment owns ambient/weather inputs; Director reconciles | One authoritative table for each approved and Proposed need/exposure variable, units, range, thresholds, update cadence, modifier owner, stacking order, recovery/decay, UI projection and cross-domain input/output; no duplicate cold/heat/exposure modifier; explicit boundary between player survival meters and FDSU/WDSU community planning units | Product Owner approval for any Proposed numeric value; deterministic scenario and balance tests; no alteration to approved infection/treatment anchors without explicit decision |
-| 2 | W4.2 Required definition fields, weights/stacks and variants — 2/3 | Item Catalog, World/Building, Vehicle, Agriculture/Husbandry and Crafting/Construction content owners | Row-by-row validation of all 50 active items, 18 buildings, 3 vehicles, 4 crops, 2 animal groups and 9 representative recipes against their typed schemas; 12 construction modules now have Proposed nominal footprint, capacity, materials, labor/time, integrity, repair trigger and salvage profiles in CRAFTING §11.2.8, but exact host/local anchors, blockout geometry, module repair recipes and cross-family field validation remain open | Product Owner review of Proposed entries; static schema/reference validator; physical/balance/placement tests after implementation |
-| 3 | W7.1 Cross-document authority and reference consistency — 2/3 | Director/integration owner with every specialist document owner | Exhaustive paragraph-level scan of registered GDD documents; every normative value, ID, owner, state transition and cross-reference resolves to one authority; classify exact, derived, optional, alias, retired, disputed or unresolved; record source and target sections, discrepancy, disposition and owner; verify no stale counts or orphan IDs remain | Static repository scan/validator and human adjudication; unresolved Canon conflicts require Product Owner decision |
-| 4 | W7.5 Gap classification, ownership and closure gates — 1/3 | Director/integration owner; each gap's domain owner is accountable for evidence | Maintain one canonical gap ledger with criterion ID, gap statement, impact, owner, dependency, Proposed/Approved/Unknown status, exact closure artifact, acceptance evidence, blocked-by condition, validation type, approval authority and closure commit; reconcile every open audit item and recovery checkpoint to that ledger; no orphan open task | Independent final audit; Product Owner review of Proposed decisions; all criterion and validation gates reported separately |
+
+| 1 | W4.2 Required definition fields, weights/stacks and variants — 2/3 | Item Catalog, World/Building, Vehicle, Agriculture/Husbandry and Crafting/Construction content owners | Row-by-row validation of all 50 active items, 18 buildings, 3 vehicles, 4 crops, 2 animal groups and 9 representative recipes against their typed schemas; 12 construction modules now have Proposed nominal footprint, capacity, materials, labor/time, integrity, repair trigger and salvage profiles in CRAFTING §11.2.8, but exact host/local anchors, blockout geometry, module repair recipes and cross-family field validation remain open | Product Owner review of Proposed entries; static schema/reference validator; physical/balance/placement tests after implementation |
+| 2 | W7.1 Cross-document authority and reference consistency — 2/3 | Director/integration owner with every specialist document owner | Exhaustive paragraph-level scan of registered GDD documents; every normative value, ID, owner, state transition and cross-reference resolves to one authority; classify exact, derived, optional, alias, retired, disputed or unresolved; record source and target sections, discrepancy, disposition and owner; verify no stale counts or orphan IDs remain | Static repository scan/validator and human adjudication; unresolved Canon conflicts require Product Owner decision |
+| 3 | W7.5 Gap classification, ownership and closure gates — 1/3 | Director/integration owner; each gap's domain owner is accountable for evidence | Maintain one canonical gap ledger with criterion ID, gap statement, impact, owner, dependency, Proposed/Approved/Unknown status, exact closure artifact, acceptance evidence, blocked-by condition, validation type, approval authority and closure commit; reconcile every open audit item and recovery checkpoint to that ledger; no orphan open task | Independent final audit; Product Owner review of Proposed decisions; all criterion and validation gates reported separately |
 
 
-**Non-score validation gates (not interchangeable with the four remaining design points):**
+**Non-score validation gates (not interchangeable with the three remaining design points):**
 - executable save/load, typed schema validation, compatibility and crash/failure-injection tests;
 - deterministic seed/scenario generation and essential-resource path simulation;
 - combat, survival, vehicle, production and economy balance/playtest;
@@ -1548,7 +1548,7 @@ This register converts the remaining four withheld design-coverage points into n
 
 ## 90. W7.5 actionable gap ownership and closure-gate register
 
-New §89 consolidates the remaining four withheld design-coverage points into four open criterion families: W3.1 survival/exposure numeric mapping; W4.2 per-entry definition fields; W7.1 exhaustive authority/reference consistency; and W7.5 final gap-ledger/independent audit. W6.6 has since reached full design-coverage credit under Audit §91; actual asset creation and rights evidence remain non-score production gates. Each row names the accountable specialist/integration owner, required closure artifact, acceptance evidence, approval authority and separate validation gates. Non-score runtime/seed/compatibility/performance/usability gates are explicitly excluded from the design score.
+New §89 initially consolidated four withheld points. W3.1 has since closed at design-coverage level under Audit §93; the remaining three open criterion families are W4.2 per-entry definition fields, W7.1 exhaustive authority/reference consistency and W7.5 final gap-ledger/independent audit. W6.6 also closed at design-coverage level under Audit §91. Actual asset creation and rights evidence remain non-score production gates. W6.6 has since reached full design-coverage credit under Audit §91; actual asset creation and rights evidence remain non-score production gates. Each row names the accountable specialist/integration owner, required closure artifact, acceptance evidence, approval authority and separate validation gates. Non-score runtime/seed/compatibility/performance/usability gates are explicitly excluded from the design score.
 
 W7.5 is regraded from 1/3 to **2/3** because gap classification, ownership and closure evidence are now actionable and traceable. One point remains withheld until the exhaustive paragraph-level reference sweep and independent final closure audit are completed. W7 subtotal becomes 13/15 and total documented design coverage becomes **95/100**, with 5 points withheld. The gap register does not claim any of those open workstreams are closed.
 
@@ -1580,10 +1580,29 @@ W6.6 is regraded from 1/2 to **2/2**. W6 subtotal becomes 10/10 and total docume
 **Evidence:** ART §16.2 and §§16–17; AUDIO §15.4 and §§15, 19–21; Audit §§91–92.
 
 
-## 94. Current documented design-coverage score — 96/100
+## 94. Historical documented design-coverage score — 96/100 (superseded by §96)
 
-The current criterion-level score is W1 10/10, W2 15/15, W3 19/20, W4 14/15, W5 15/15, W6 10/10 and W7 13/15: **96/100, with 4 points withheld**. This follows the criterion-level regrades recorded in Audit §§65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87, 89 and 91.
+The criterion-level score at that checkpoint was W1 10/10, W2 15/15, W3 19/20, W4 14/15, W5 15/15, W6 10/10 and W7 13/15: **96/100, with 4 points withheld**. This follows the criterion-level regrades recorded in Audit §§65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87, 89 and 91.
 
 The score measures documented design coverage only. Proposed material can earn coverage credit when explicit and traceable, but remains unapproved pending Product Owner review. Per-entry field completion, seed/scenario simulation, numeric balance, runtime, QA, playtest, usability, performance, licensing and production readiness remain separate evidence gates.
 
 W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. Further work must close actual missing contracts and validation/reference gaps, not add points for commit volume or wording cleanup.
+
+## 95. W3.1 survival numeric and ownership contract design closure
+
+PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md §§5.6, 6.6 and 6.7 now provide deterministic Fatigue interpolation, Proposed ExposureIndex accumulation/recovery, and one consolidated numeric/ownership/update/damage contract for Hunger, Thirst, Fatigue and ExposureIndex. The contract covers ranges, units, thresholds, recovery/decay, exact world-time integration, threshold-crossing splits, source ownership, UI projection, Health damage idempotency, penalty stacking and the separation from Economy FDSU/WDSU.
+
+The approved Hunger/Thirst values and infection/treatment anchors are unchanged. Proposed Fatigue/Exposure values remain pending Product Owner approval and scenario/balance validation. Those are explicit separate approval/validation gates, not missing design-contract coverage.
+
+W3.1 is regraded from 4/5 to **5/5**; W3 subtotal becomes 20/20. Total documented design coverage becomes **97/100**, with 3 points withheld. No runtime simulation, balance test or playtest is claimed.
+
+**Evidence:** Survival/Health §§3, 5.6, 6.6–6.7, 13–14; Audit §93.
+
+## 96. Current documented design-coverage score — 97/100
+
+The current criterion-level score is W1 10/10, W2 15/15, W3 20/20, W4 14/15, W5 15/15, W6 10/10 and W7 13/15: **97/100, with 3 points withheld**. The remaining withheld points are W4.2 per-entry definition fields, W7.1 exhaustive authority/reference consistency and W7.5 final gap-ledger/independent audit.
+
+The score measures documented design coverage only. Proposed material can earn coverage credit when explicit and traceable, but remains unapproved pending Product Owner review. Per-entry field completion, seed/scenario simulation, numeric balance, runtime, QA, playtest, usability, performance, licensing and production readiness remain separate evidence gates.
+
+W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. Continue by closing concrete definition-field gaps and then complete the exhaustive authority/reference audit and independent closeout; do not add points for commit volume or wording cleanup.
+
