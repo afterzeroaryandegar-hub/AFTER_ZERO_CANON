@@ -85,6 +85,7 @@ Every persistent system must publish a persistence contract.
 |---|---|---|
 | Session/time | authoritative world/session clock and approved time-scale state | independent subsystem clocks |
 | World identity | world ID, seed, generator/content compatibility | mutable district stock |
+| Environment | season/phase, regional weather state, active transition start/target/time basis, non-derivable environmental summaries, relevant event-application IDs and deterministic reconstruction reference where required | authoritative world/session clock owned by Session/Time; exposure/health consequences owned by Survival/Health; crop/animal outcomes owned by Agriculture/Husbandry; transient particles, fog layers and audio/render presentation |
 | World/buildings | stable building IDs, authored sleeping-slot capacity definitions, changed interactables, destruction state | player inventory; character-to-slot assignments |
 | Player/Character control | player-control identity, reference to the currently controlled `character_id`, player-actor transform and player-specific control state | persistent person identity, attributes, appearance/customization and social memory owned by Character/Social; world/session state not owned by the player controller |
 | Survival/health | needs, health, injury, general-illness and infection case state when implemented | UI meter values; treatment-job scheduling state |
