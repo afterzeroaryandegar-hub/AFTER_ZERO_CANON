@@ -580,9 +580,15 @@ The following crosswalk prevents the domain systems from creating duplicate item
 | Crop seed batches | item.agriculture.seed.batch | Crop species is a batch metadata field. |
 | Soil amendment | item.agriculture.compost | Agriculture owns production/application state. |
 | Animal feed | item.animal.feed | Compatible with the two selected animal groups; no additional feed item family. |
-| Meal preparation | item.food.prepared.meal | Recipe output; inputs must be reserved and consumed atomically. |
-| Water treatment | item.water.treated | Becomes safe only after the water system validates the treatment result. |
-| Food preservation | item.food.preserved | Changes preservation/quality state; does not create food quantity. |
+| Meal preparation | item.food.prepared.meal | RCP_FOOD_MEAL_01; inputs are reserved/consumed atomically and only validated-safe water is accepted. |
+| Water treatment | item.water.treated | RCP_WATER_TREAT_01; output becomes safe only after the water system validates the committed treatment result. |
+| Food preservation | item.food.preserved | RCP_FOOD_PRESERVE_01; changes preservation/quality state and does not create food quantity. |
+| Tool repair | item.tool.hand.general; item.tool.cutting; item.tool.fastening; item.tool.agriculture; item.material.mechanical; item.material.lubricant | RCP_TOOL_REPAIR_01; restores one band only where the target tool profile permits. |
+| Workshop device repair | item.utility.light.portable; item.utility.communication.local; item.material.metal.component; item.material.mechanical; item.material.electrical | RCP_WORKSHOP_REPAIR_01; clears one diagnosed compatible functional fault, not battery charge or network availability. |
+| Gear repair | item.gear.head.protective; item.gear.body.protective; item.material.textile; item.material.fastener | RCP_GEAR_REPAIR_01; restores one band only for the declared textile/fastener profiles. |
+| Weapon maintenance | item.weapon.melee.*; item.weapon.firearm.*; item.material.metal.component; item.material.lubricant | RCP_WEAPON_MAINT_01; restores one band on a supported existing weapon; no ammunition or new weapon output. |
+| Shelter barrier construction | construction.module.def.defense.barrier_segment; item.material.wood.processed; item.material.fastener | RCP_SHELTER_BUILD_01; creates one module instance at a valid site, not a carried item or new building archetype. |
+| Compost application | item.agriculture.compost | RCP_COMPOST_PLOT_01; prepares one eligible plot/cycle and creates no item output. |
 | Vehicle repair | item.material.mechanical; item.material.metal.component; item.material.electrical; item.utility.battery; item.material.glass; item.material.lubricant | Reuses shared materials; no vehicle-only parts catalog. |
 | Vehicle fuel | item.material.fuel | Shared common vehicle-fuel family for the three baseline vehicle archetypes. |
 
