@@ -32,7 +32,8 @@
         "tag.food.shelf_stable",
         "tag.survival.hunger_input"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "simple_stack",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.food.basic.ration.v1",
@@ -40,6 +41,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -64,7 +66,8 @@
         "tag.food.shelf_stable",
         "tag.survival.hunger_input"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "simple_stack",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.food.preserved.v1",
@@ -72,6 +75,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -96,7 +100,8 @@
         "tag.food.perishable",
         "tag.recipe.input.fresh_produce"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "batch_level",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.food.fresh.produce.v1",
@@ -104,6 +109,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -127,7 +133,8 @@
         "tag.food.recipe_only",
         "tag.recipe.input.raw_ingredient"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "batch_level",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.food.raw.ingredient.v1",
@@ -135,6 +142,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -159,7 +167,8 @@
         "tag.food.perishable",
         "tag.survival.hunger_input"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "batch_level",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.food.prepared.meal.v1",
@@ -167,6 +176,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -191,7 +201,8 @@
         "tag.survival.thirst_input",
         "tag.water.consumable_safe"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "simple_stack",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.water.safe.drink.v1",
@@ -199,6 +210,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -222,7 +234,8 @@
         "tag.recipe.input.untreated_water",
         "tag.water.untreated"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "batch_level",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.water.untreated.v1",
@@ -230,6 +243,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -254,7 +268,8 @@
         "tag.survival.thirst_input",
         "tag.water.consumable_safe"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "batch_level",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.water.treated.v1",
@@ -262,6 +277,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -284,14 +300,16 @@
       "functional_tags": [
         "tag.medical.wound_care"
       ],
-      "combat_profile_id": null,
-      "persistence_class": "unique_reference_or_entitlement",
+      "equipment_profile_id": null,
+      "use_profile_id": null,
+      "persistence_class": "simple_stack",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.medical.dressing.v1",
         "world_visual_asset_id": "asset.world.item.medical.dressing.v1",
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -314,14 +332,16 @@
       "functional_tags": [
         "tag.medical.general_illness"
       ],
-      "combat_profile_id": null,
-      "persistence_class": "unique_reference_or_entitlement",
+      "equipment_profile_id": null,
+      "use_profile_id": null,
+      "persistence_class": "simple_stack",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.medical.general.v1",
         "world_visual_asset_id": "asset.world.item.medical.general.v1",
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -344,7 +364,8 @@
       "functional_tags": [
         "tag.medical.infection_treatment"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "unique_reference_or_entitlement",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.medical.special.infection.v1",
@@ -352,6 +373,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -374,7 +396,8 @@
       "functional_tags": [
         "tag.medical.caregiver_equipment"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "non_stackable_equipment_without_condition",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.tool.medical.kit.v1",
@@ -382,6 +405,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -404,7 +428,8 @@
       "functional_tags": [
         "tag.material.wood.raw"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "simple_stack",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.material.wood.raw.v1",
@@ -412,6 +437,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -434,7 +460,8 @@
       "functional_tags": [
         "tag.material.wood.processed"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "simple_stack",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.material.wood.processed.v1",
@@ -442,6 +469,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -464,7 +492,8 @@
       "functional_tags": [
         "tag.material.metal.salvage"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "simple_stack",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.material.metal.scrap.v1",
@@ -472,6 +501,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -495,7 +525,8 @@
         "tag.material.metal.component",
         "tag.repair.material.metal"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "simple_stack",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.material.metal.component.v1",
@@ -503,6 +534,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -526,7 +558,8 @@
         "tag.material.fastener",
         "tag.repair.material.fastener"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "simple_stack",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.material.fastener.v1",
@@ -534,6 +567,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -557,7 +591,8 @@
         "tag.material.textile",
         "tag.repair.material.textile"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "simple_stack",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.material.textile.v1",
@@ -565,6 +600,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -588,7 +624,8 @@
         "tag.material.glass",
         "tag.repair.material.glass"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "simple_stack",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.material.glass.v1",
@@ -596,6 +633,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -619,7 +657,8 @@
         "tag.material.electrical",
         "tag.repair.material.electrical"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "simple_stack",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.material.electrical.v1",
@@ -627,6 +666,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -650,7 +690,8 @@
         "tag.material.mechanical",
         "tag.repair.material.mechanical"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "simple_stack",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.material.mechanical.v1",
@@ -658,6 +699,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -681,7 +723,8 @@
         "tag.material.fuel",
         "tag.vehicle.fuel_input"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "simple_stack",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.material.fuel.v1",
@@ -689,6 +732,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -712,7 +756,8 @@
         "tag.material.lubricant",
         "tag.repair.maintenance_lubricant"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "simple_stack",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.material.lubricant.v1",
@@ -720,6 +765,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -743,7 +789,8 @@
         "tag.tool.capability.general_hand",
         "tag.tool.repair_eligible"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "per_instance_equipment",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.tool.hand.general.v1",
@@ -751,6 +798,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -774,7 +822,8 @@
         "tag.tool.capability.cutting",
         "tag.tool.repair_eligible"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "per_instance_equipment",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.tool.cutting.v1",
@@ -782,6 +831,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -805,7 +855,8 @@
         "tag.tool.capability.fastening",
         "tag.tool.repair_eligible"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "per_instance_equipment",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.tool.fastening.v1",
@@ -813,6 +864,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -836,7 +888,8 @@
         "tag.tool.capability.agriculture",
         "tag.tool.repair_eligible"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "per_instance_equipment",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.tool.agriculture.v1",
@@ -844,6 +897,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -867,7 +921,8 @@
         "tag.combat.weapon.melee",
         "tag.combat.weapon.role.improvised"
       ],
-      "combat_profile_id": "WPN_MELEE_IMPROVISED",
+      "equipment_profile_id": "WPN_MELEE_IMPROVISED",
+      "use_profile_id": null,
       "persistence_class": "per_instance_equipment",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.weapon.melee.improvised.v1",
@@ -875,6 +930,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -899,7 +955,8 @@
         "tag.combat.weapon.role.utility",
         "tag.tool.capability.dual_use"
       ],
-      "combat_profile_id": "WPN_MELEE_UTILITY",
+      "equipment_profile_id": "WPN_MELEE_UTILITY",
+      "use_profile_id": null,
       "persistence_class": "per_instance_equipment",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.weapon.melee.utility.v1",
@@ -907,6 +964,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -930,7 +988,8 @@
         "tag.combat.weapon.melee",
         "tag.combat.weapon.role.purpose_built"
       ],
-      "combat_profile_id": "WPN_MELEE_PURPOSE",
+      "equipment_profile_id": "WPN_MELEE_PURPOSE",
+      "use_profile_id": null,
       "persistence_class": "per_instance_equipment",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.weapon.melee.purpose.v1",
@@ -938,6 +997,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -961,7 +1021,8 @@
         "tag.combat.weapon.firearm",
         "tag.combat.weapon.role.compact"
       ],
-      "combat_profile_id": "WPN_FIREARM_COMPACT",
+      "equipment_profile_id": "WPN_FIREARM_COMPACT",
+      "use_profile_id": null,
       "persistence_class": "per_instance_equipment",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.weapon.firearm.compact.v1",
@@ -969,6 +1030,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -992,7 +1054,8 @@
         "tag.combat.weapon.firearm",
         "tag.combat.weapon.role.long"
       ],
-      "combat_profile_id": "WPN_FIREARM_LONG",
+      "equipment_profile_id": "WPN_FIREARM_LONG",
+      "use_profile_id": null,
       "persistence_class": "per_instance_equipment",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.weapon.firearm.long.v1",
@@ -1000,6 +1063,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -1023,7 +1087,8 @@
         "tag.combat.ammunition",
         "tag.combat.ammunition.family.compact"
       ],
-      "combat_profile_id": "AMMO_COMPACT",
+      "equipment_profile_id": null,
+      "use_profile_id": "AMMO_COMPACT",
       "persistence_class": "simple_stack",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.ammo.compact.v1",
@@ -1031,6 +1096,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -1054,7 +1120,8 @@
         "tag.combat.ammunition",
         "tag.combat.ammunition.family.long"
       ],
-      "combat_profile_id": "AMMO_LONG",
+      "equipment_profile_id": null,
+      "use_profile_id": "AMMO_LONG",
       "persistence_class": "simple_stack",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.ammo.long.v1",
@@ -1062,6 +1129,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -1085,7 +1153,8 @@
         "tag.equipment.clothing",
         "tag.equipment.thermal_layer"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "non_stackable_equipment_without_condition",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.gear.clothing.weather.v1",
@@ -1093,6 +1162,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -1115,7 +1185,8 @@
       "functional_tags": [
         "tag.equipment.footwear"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "non_stackable_equipment_without_condition",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.gear.footwear.v1",
@@ -1123,6 +1194,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -1145,7 +1217,8 @@
       "functional_tags": [
         "tag.equipment.gloves"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "non_stackable_equipment_without_condition",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.gear.gloves.v1",
@@ -1153,6 +1226,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -1177,7 +1251,8 @@
         "tag.equipment.protective_gear",
         "tag.repair.target.gear"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "per_instance_equipment",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.gear.head.protective.v1",
@@ -1185,6 +1260,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -1209,7 +1285,8 @@
         "tag.equipment.protective_gear",
         "tag.repair.target.gear"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "per_instance_equipment",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.gear.body.protective.v1",
@@ -1217,6 +1294,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -1239,7 +1317,8 @@
       "functional_tags": [
         "tag.equipment.carry_capacity"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "non_stackable_equipment_without_condition",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.gear.carry.pack.v1",
@@ -1247,6 +1326,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -1269,7 +1349,8 @@
       "functional_tags": [
         "tag.utility.power_cell"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "simple_stack",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.utility.battery.v1",
@@ -1277,6 +1358,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -1300,7 +1382,8 @@
         "tag.utility.device.light",
         "tag.utility.repair_target.diagnosed_fault"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "per_instance_equipment",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.utility.light.portable.v1",
@@ -1308,6 +1391,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -1331,7 +1415,8 @@
         "tag.utility.device.local_communication",
         "tag.utility.repair_target.diagnosed_fault"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "per_instance_equipment",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.utility.communication.local.v1",
@@ -1339,6 +1424,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -1361,7 +1447,8 @@
       "functional_tags": [
         "tag.access.physical_key"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "unique_reference_or_entitlement",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.utility.key.access.v1",
@@ -1369,6 +1456,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -1391,7 +1479,8 @@
       "functional_tags": [
         "tag.information.physical_record"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "unique_reference_or_entitlement",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.document.field.record.v1",
@@ -1399,6 +1488,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -1422,7 +1512,8 @@
         "tag.agriculture.planting_input",
         "tag.agriculture.seed_batch"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "batch_level",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.agriculture.seed.batch.v1",
@@ -1430,6 +1521,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -1452,7 +1544,8 @@
       "functional_tags": [
         "tag.agriculture.soil_amendment"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "simple_stack",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.agriculture.compost.v1",
@@ -1460,6 +1553,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -1482,7 +1576,8 @@
       "functional_tags": [
         "tag.husbandry.feed_input"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "simple_stack",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.animal.feed.v1",
@@ -1490,6 +1585,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -1515,7 +1611,8 @@
         "tag.husbandry.production_output",
         "tag.survival.hunger_input"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "batch_level",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.animal.product.egg.v1",
@@ -1523,6 +1620,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     },
     {
@@ -1548,7 +1646,8 @@
         "tag.husbandry.production_output",
         "tag.survival.hunger_input"
       ],
-      "combat_profile_id": null,
+      "equipment_profile_id": null,
+      "use_profile_id": null,
       "persistence_class": "batch_level",
       "asset_refs": {
         "icon_asset_id": "asset.icon.item.animal.product.milk.v1",
@@ -1556,6 +1655,7 @@
         "status": "UNASSIGNED_NOT_SHIP"
       },
       "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED"
     }
   ]
