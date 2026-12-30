@@ -1345,3 +1345,11 @@ W3.5 is regraded from 1/2 to **2/2** because the previously missing per-archetyp
 
 **Boundary:** documentation only. No vehicle controller, route traversal, physics, collision, performance or playtest validation was run.
 
+## 70. Current documented design-coverage score — 83/100
+
+The current authoritative criterion-level score is W1 10/10, W2 14/15, W3 17/20, W4 12/15, W5 12/15, W6 8/10 and W7 10/15: **83/100, with 17 points withheld**. This follows the W2.2, W2.5 and W3.5 evidence regrades recorded in Audit §§65, 67 and 69.
+
+The score measures documented design coverage only. Proposed material can earn coverage credit when explicit and traceable, but remains unapproved pending Product Owner review. The score does not represent implementation, balance validation, QA, playtest, usability, performance or release readiness.
+
+W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. The next work must target actual missing design contracts and exhaustive reference/field closure, not add points for commit volume or wording cleanup.
+
