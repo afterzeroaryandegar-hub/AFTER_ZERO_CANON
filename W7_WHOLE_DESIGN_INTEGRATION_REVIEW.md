@@ -631,3 +631,15 @@ Vehicle fuel is now explicitly bound to the single active item definition item.m
 The three proposed tank/consumption pairs remain internally consistent at approximately 250 km nominal range: 20 L at 8 L/100 km, 30 L at 12 L/100 km and 25 L at 10 L/100 km. This is arithmetic consistency only, not a measured gameplay range or balance validation. Recipe fuel quantities use the same standardized item unit and the crafting document already permits fractional bulk-consumable quantities.
 
 **Validation boundary:** static source reconciliation and arithmetic only. No fuel transfer, weight/capacity, vehicle simulation, save/load, runtime, playtest or balance test was run. Proposed status and MVP scope remain unchanged.
+
+---
+
+## 23. Community food/water planning units versus player survival meters — numeric abstraction boundary, PROPOSED
+
+A targeted numeric comparison found that community planning units are not direct conversions of the player survival meters. Approved GDD rates are Hunger −1/hour (24 points/day), Thirst −2/hour (48 points/day), basic food +35 and safe water +40. Under the item catalog's proposed food profiles, one package restores +25 to +40 Hunger; one 0.5 L safe-water unit restores +40 Thirst. Economy's current community planning values are 1 FDSU/adult-day and 1 WDSU/adult-day, with 1 WDSU = 2.0 L.
+
+These values imply different simulation scales: a 0.5 L water unit covers 20 hours of the player's abstract Thirst depletion, while 2.0 L is four such units per community adult-day. Food package restoration likewise does not map one-to-one to the current FDSU coefficients. This is not silently normalized against approved GDD meter values.
+
+ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md §7.1.2 now explicitly states that FDSU is a coarse mixed-diet community planning equivalent and WDSU is a 2.0 L physical water allowance; neither is derived from player Hunger/Thirst meters. FDSU nutritional adequacy and the community-versus-player scale ratio remain Proposed balance-review items. This avoids false precision and preserves the approved personal survival baseline.
+
+**Validation boundary:** arithmetic and document-level abstraction review only. No nutritional analysis, playtest, community simulation or balance validation was run. No approved GDD meter values were changed.
