@@ -2069,3 +2069,37 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W6 remains in progress. Visual/animation baseline now cross-references gameplay authority. Remaining W6 tasks: climate/weather presentation and final GDD/UX/art/audio consistency pass. W3 remains design-specified with Proposed values. W1/W2/W4/W5/W7 remain open. Overall design NOT 100%. No implementation or production execution authorized.
 
 **Exact next action:** inspect climate/weather presentation and city art against the still-fictional, climate-unspecified world; keep weather visuals generic until the opening climate/season is deliberately selected. Then reconcile all W6 source documents and close W6 as design-specified before W7.
+
+
+### Checkpoint AZ — Fictional temperate climate and bounded weather catalog (2026-12-30)
+
+**Work completed:**
+- Filled the climate gap without assigning a real-world city, country or geography: selected a Proposed temperate continental-style four-season profile for the compact fictional city.
+- Added broad seasonal temperature bands:
+  - Spring 8–22°C.
+  - Summer 18–32°C.
+  - Autumn 7–20°C.
+  - Winter -4–8°C.
+  These are typical planning bands, not hard daily limits. They make the already approved cold danger below 5°C and heat danger above 30°C meaningfully reachable.
+- Bounded primary weather to five states matching GDD: Clear, Cloudy, Rain, Storm, Snow. Fog and wind are secondary modifiers, not extra primary states.
+- Heavy rain, severe storms and dense fog are uncommon; snowfall is occasional and limited. Deep persistent snow, blizzards, tropical cyclones, monsoon and desert climates are excluded from the baseline.
+- Kept opening date, season, initial temperature and starting weather as separate narrative choices.
+- Reconciled the GDD climate/weather summary with the Environment specialist document. No new map areas or real-world location were introduced.
+
+**Files changed:**
+- WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md — climate profile, weather taxonomy and unknowns.
+- GDD.md — concise climate and weather summary.
+
+**Content commits:**
+- Environment climate profile: d9690641b7b8872566beeda207f36b94f67e0efb
+- GDD climate summary: 50e097944b2e1ac0f15e573a0134a73d4891d2ad
+
+**Latest blobs:**
+- Environment: 0954f767f7e6c54433d8d9219922802b90516296
+- GDD: 33ea6dbfdbf74123df9ef938492218c78f252b29
+- Recovery log before checkpoint: b9a05404d99349a0a36eddd4e715234ee696db0d
+- Completion audit before checkpoint: 5838161ca6502d06a7b3fa479806b79b41816d94
+
+**Status:** W6 remains in progress pending final environment/UX/art/audio integration and climate consistency review. W3 remains design-specified with Proposed values. W1/W2/W4/W5/W7 remain open. Overall design NOT 100%. No implementation or production execution authorized.
+
+**Exact next action:** reconcile Environment seasonal temperature bands and weather intensity with Agriculture, Exposure/Health, Zombie AI, Navigation, Audio and the Art Bible; ensure all consequences have one owner and no hidden extra penalties. Then update the W6 audit status.
