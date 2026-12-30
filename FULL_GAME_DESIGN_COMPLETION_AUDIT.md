@@ -2767,3 +2767,12 @@ The new `construction_module_catalog_full_game_v1.proposed.json` contains all tw
 **Read-only source alignment:** all 12 export IDs match the §11.2.2 roster; all 12 construction classes match the source class column; all 12 repair-profile IDs and fault-ID sets match §11.2.10; installation and repair material IDs resolve to the 50-item export; footprints, capacities and durations are populated. No mismatch was found in the focused structural comparison.
 
 **Evidence boundary:** footprints and capacities are Proposed authoring targets, not placed geometry, live capacity instances, collision/navigation proof or measured performance. Material units preserve source wording and are not converted to SI or assumed interchangeable. Costs, integrity, durations, salvage and repair outcomes require owner/PO review and scenario balance. The Python checker has not been executed on a local checkout; no runtime/repair transaction/save-restore validation is claimed. W4.2 remains 2/3; total documented design coverage remains **97/100**. No new module, building, item or MVP scope is introduced.
+
+
+## 103. Eighteen building graph and twenty module-anchor binding export — no score change
+
+The new `building_graph_and_module_anchor_catalog_full_game_v1.proposed.json` exports the 18 existing building graph definitions and all 20 candidate module-to-host/graph/local-key/fixture-anchor bindings. Graph records include room/site endpoint nodes, existing room archetype references, stable local keys, optionality, multiplicity scope, portal edges, endpoint expressions and source expressions. Repeated apartment/row-house nodes and portals use a stable-unit-key namespace expression rather than generated indices.
+
+**Read-only structural validation:** all 18 graph/building IDs match §18.11; all room archetypes resolve against the existing 23-room grammar; all portal endpoints resolve to graph node expressions; all 20 binding rows match §18.12 source expressions and resolve their module, explicit host, graph and local-key references. No mismatch was found.
+
+**Evidence boundary:** graph and binding identities are semantic templates only. Exact placed building instances, local transforms, coordinates, dimensions, collision/navigation, access/egress, sightlines, camera review, live capacity records and runtime placement remain unvalidated. The checker has not been executed against a local checkout. All data remain Proposed; no new room/building/module archetype or MVP feature is added. W4.2 remains 2/3; documented design coverage remains **97/100**.
