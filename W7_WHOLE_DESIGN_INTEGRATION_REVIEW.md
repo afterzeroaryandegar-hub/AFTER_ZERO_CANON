@@ -1732,3 +1732,12 @@ A companion Proposed JSON export now contains all 18 semantic building room/port
 Read-only structural checks matched graph/building IDs, the 23-room grammar, portal endpoints, all 20 binding source rows, module IDs, explicit hosts, graph IDs and local keys. This closes machine-readable semantic topology and candidate binding export only. Placed geometry, transforms, collision/navigation, access/egress, sightlines, camera reviews, capacity instances and runtime placement evidence remain OPEN. All exports remain Proposed.
 
 W4.2 remains **2/3** and documented design coverage **97/100**. W7 remains IN PROGRESS; Full Game Design remains OPEN and NOT 100%. No new room, building, module or MVP feature is added.
+
+
+## 107. Machine-readable building graph/anchor export — no score change
+
+The new building graph export contains 18 graph templates and 20 candidate module bindings. Repeated unit-local room/portal identities are qualified by a stable-unit-key expression; the existing farmstead garden/poultry bindings resolve to the graph's authored exterior `yard` node. The export preserves exact source expressions.
+
+Read-only structural checks found all building/graph IDs, room archetypes, portal endpoints, module IDs, host definitions, graph IDs and local binding keys consistent with §§18.9–18.12. No placed transforms, dimensions, collision/navigation, access/egress, sightline/camera or capacity-instance evidence is provided; all geometry and runtime gates remain open. The Python checker remains unexecuted locally.
+
+W4.2 remains **2/3**, total design coverage **97/100**. W7 remains IN PROGRESS; Full Game Design OPEN and NOT 100%. No new archetype or MVP feature is added.
