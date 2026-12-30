@@ -72,7 +72,7 @@ The systems are connected but must not own each other's authoritative state.
 | Character/Progression | Individual skill/proficiency and character-held procedural knowledge |
 | Survival/Health | Health, injury, illness and physical-condition state |
 | Character/Social | Personal identity, relationships and evidence-backed roster availability/absence |
-| World/Building | Character location context, site access and authored facility/location state |
+| World/Building | Site geometry, authored facility/location state and access; reads actor location from its authoritative owner |
 | Community/Faction | Work priorities, labor assignment, policies, permissions |
 | World/Environment | Site geometry, weather, hazards, local damage context |
 | Time | Authoritative simulation time and scheduled completion |
