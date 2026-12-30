@@ -415,7 +415,7 @@ This is the selected compact full-game content roster for design review. It repl
 | item.material.glass | Glass material | Include only where repair/crafting has a meaningful use. |
 | item.material.electrical | Electrical component | Compatibility tags identify supported devices/repairs. |
 | item.material.mechanical | Mechanical component | Compatibility tags identify supported mechanical repairs. |
-| item.material.fuel | General fuel stock | Fuel type/compatibility is explicit; no universal fuel assumption. |
+| item.material.fuel | General fuel stock | All three baseline vehicle archetypes share one vehicle-fuel family; other devices declare compatibility in their own profiles. No grade split in the vehicle baseline. |
 | item.material.lubricant | Maintenance lubricant | Used only by equipment/vehicle maintenance profiles that require it. |
 
 #### D. Tools and field equipment — 4 definitions
