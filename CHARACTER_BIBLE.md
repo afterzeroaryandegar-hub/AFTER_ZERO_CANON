@@ -147,7 +147,8 @@ NPCهای مهم باید در نبود بازیکن نیز بر اساس اطل
 - **Values:** ارزش‌های مهم.
 - **Fear / Vulnerability:** ترس یا آسیب‌پذیری.
 - **Contradiction:** تناقض انسانی یا تعارض درونی.
-- **Competencies:** مهارت‌ها و حوزه‌های تخصص.
+- **Initial Six-Domain Proficiency Profile — PROPOSED:** one evidence-backed starting band per GDD domain, with a short rationale tied to authored history/experience; do not infer mastery or credentials from role title alone. Internal competencies are not separate progression tracks by default.
+- **Learned Knowledge / Credentials:** personally acquired procedures and any separately validated professional/role credentials; distinguish both from accessible institutional records, reports and beliefs.
 - **Limitations:** محدودیت جسمی، دانشی، اجتماعی یا منابعی.
 - **Habits & Tells:** عادت‌ها و نشانه‌های رفتاری.
 - **History:** گذشته تأییدشده، خاطره شخصی و مجهولات.
