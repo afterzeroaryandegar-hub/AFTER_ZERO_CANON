@@ -1096,7 +1096,7 @@ A universal currency, standardized city-wide exchange medium or player-facing mo
 
 ---
 
-## 21. Persistent stock, batch and transfer identity reconciliation — PROPOSED
+## 21.1 Persistent stock, batch and transfer identity reconciliation — PROPOSED
 
 - Physical site stock, player-carried stacks and in-transit cargo are mutually exclusive custody states for each tracked quantity. Aggregate community/resource projections are derived views, not additional stock records.
 - Every tracked stock lot/batch has an owner-scoped stable identity and provenance. A transfer uses one stable transaction ID and explicit source, destination, quantity, reservation, custody transition and terminal state (delivered, returned, lost or cancelled). A retry returns the committed result; it cannot debit or credit twice.
