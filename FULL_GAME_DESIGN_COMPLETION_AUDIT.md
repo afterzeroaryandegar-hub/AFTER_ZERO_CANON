@@ -2803,3 +2803,11 @@ CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §9.1 now names the placed 
 CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md now explicitly registers the Proposed `building.graph.*.v1` and `construction.module.repair.def.*` definition namespaces and defines graph/node/portal/fixture/placed-anchor identity. The module-anchor `binding_key` is explicitly catalog-local and non-persistent, avoiding an unregistered global namespace. The module export carries a separate repair-profile definition_version and the checker validates graph ID/version and repair-profile version consistency.
 
 **Evidence boundary:** this reconciles the four new exports with the identity and ownership contracts; it does not prove every specialist field in every document has been audited. Owner confirmation, full paragraph-level W7.1 sweep, local Python checker execution, runtime restore and transaction tests remain open. W7.1 remains **2/3**; total design coverage remains **97/100**. No MVP scope or approved Canon change.
+
+## 110. W7.1 combat, zombie, health and audio persistence ownership — partial, no score change
+
+The ownership matrix now explicitly separates Combat's attack/hit cause and event identity from Inventory weapon condition/ammunition, Survival/Health injury and infection, Zombie/AI damage/capability and World/Building structural damage. Zombie/AI's persisted field register now identifies authoritative actor/archetype/location/disposition, damage/capability, continuity state, bounded clues/stimuli and committed simulation time.
+
+Four source documents now define the handoff: Combat §18.3, Zombie AI §15.2, Survival/Health §12.4 and Audio §17.1. These clauses specify idempotent consequence delivery, the single writer for each durable effect, reconstruction of transient presentation and a separation between audio playback and gameplay stimulus identity. Content Identity and Matrix §9.4 also clarify definition identity versus mutable instance/transaction owners.
+
+This is a focused source/target alignment, not the complete W7.1 authority sweep. No schema expansion, numeric balance, approved Canon or MVP scope changed. Local checker execution, runtime restore/failure injection and transaction tests remain open. W7.1 remains **2/3**; total documented design coverage remains **97/100**.
