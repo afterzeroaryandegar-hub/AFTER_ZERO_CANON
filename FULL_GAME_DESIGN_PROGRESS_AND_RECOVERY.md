@@ -3666,3 +3666,26 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Score/status:** 79/100 documented design coverage, unchanged; W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. No MVP scope, save envelope, payload, restore order or balance values changed. No runtime, validator, save/load, replay, failure-injection, migration, simulation, playtest, usability or performance test was run.
 
 **Exact next action:** continue the specialist dependency/reference sweep, focusing on definition/version references and system-specific restore dependencies. Compare the content identity contract against specialist definitions and persisted references; record and correct only material mismatches. Do not change score without criterion-level evidence.
+
+
+### Checkpoint BAF — W7 identity and persistence ownership crosswalk (2026-12-30)
+
+**Branch:** `docs/documentation-organization-2026-12-29`
+
+**Starting verified HEAD:** `826c8a8accb6742b80a739d0929a9a34bc7604fa`.
+
+**Finding and correction:**
+- The Content Identity Contract §9 stated that Inventory alone owns item condition without preserving the already-established food-freshness exception. This contradicted Matrix §§4/9.1 and Economy §9.2.
+- Corrected the identity handoff: Inventory owns physical quantity/custody and non-food condition/durability. Economy/Storage owns one food-batch freshness record and elapsed-exposure accumulator across site storage, player carry and tracked transit. Inventory references that record only.
+- Corrected Persistence §4: Economy/Storage explicitly owns the persistent freshness batch state; Agriculture owns crop/animal process state and production claims, not post-harvest food quantity, custody or freshness.
+- Added W7 pass 16 and Audit entry 3.85. No new ID namespace, content/catalog version, save schema, migration, MVP field, save payload or restore-order change.
+
+**Commits:**
+- CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md: `84a86edae618f7e2533117316eceacc8db1dcbd2`.
+- SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md: `ab733eeb8682a5992d5f0ee383593f65c1460531`.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md: `0ff7738f57770845dc8eded5b780a8545daae9db`.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md: `016fa39da981f515ff17e90a16fa33ad57169387`.
+
+**Status:** 79/100 documented design coverage unchanged; W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. Targeted static document comparison only. No executable validator, runtime, save/load, migration, failure-injection, simulation, playtest, usability or performance test was run.
+
+**Next:** continue the specialist reference sweep for stable IDs, content/domain schema versions, required/optional references and restore prerequisites. Verify every proposed claim against its specialist source; do not change score without criterion-level evidence.
