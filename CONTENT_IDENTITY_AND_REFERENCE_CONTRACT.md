@@ -40,7 +40,7 @@ A local key uses the same token grammar but is validated only within its declare
 
 | Content type | Definition namespace | Example shape | Notes |
 |---|---|---|---|
-| Building | `building.def.<family>.<archetype>` | `building.def.residential.small.home` | Reusable building archetype |
+| Building | `building.def.<family>.<archetype>` | `building.def.residential.starting_home` | Reusable building archetype |
 | Landmark | `landmark.def.<archetype>` | `landmark.def.water_tower` | Reusable landmark definition |
 | POI | `poi.def.<type>.<archetype>` | `poi.def.resource.medical_cache` | Reusable point-of-interest definition |
 | Item | `item.<category>.<name>` | `item.food.preserved` | Reusable item definition |
