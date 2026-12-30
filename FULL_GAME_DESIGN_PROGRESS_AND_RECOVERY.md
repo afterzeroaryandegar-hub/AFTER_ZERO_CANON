@@ -2157,3 +2157,38 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Current overall status:** W3 and W6 are design-specified with Proposed values. W1/W2/W4/W5/W7 remain open. Overall full-game design NOT 100%. No implementation/Godot/production execution authorized.
 
 **Exact next action:** begin W7 integration planning after completing remaining W1/W2/W4/W5 design gaps. First resume from the latest W1/W2 gap inventory and reconcile current source authority/status language; then close W2 narrative/cast/ending, W4 finite content catalogs and W5 community/economy/legacy details before W7.
+
+
+### Checkpoint BC — W1 authority, status vocabulary and player-facing inventory (2026-12-30)
+
+**Work completed:**
+- Clarified the scoped authority hierarchy: DECISIONS/explicit Product Owner direction; MVP only for MVP 0.1; GDD for full-game product-level requirements; approved technical architecture only within MVP/P0; specialist docs for bounded details; Open Questions and audit/recovery docs are tracking records, not authority.
+- Separated three status axes:
+  - Approval: Approved/Canon, Proposed, Open/Unknown.
+  - Design coverage: Not started, In progress, Design-specified.
+  - Evidence: Needs Validation, Implemented, Tested.
+- Explicitly defined Design-specified as documented system behavior/ownership/states/dependencies/baselines; it does not imply Canon approval, implementation or successful tests.
+- Clarified in GDD §19.6 that its completion result is only product-level GDD completion, not 100% completion of all full-game specialist design.
+- Added a 22-domain full-game player-facing system inventory to the completion audit.
+- Reconciled the Specialist Register's stale branch, root file count, 360-day calendar and 3–4 faction statements:
+  - current branch is \`docs/documentation-organization-2026-12-29\`;
+  - 52 root Markdown files: 33 specialist docs, 16 core/operational docs, 2 full-game design audit/recovery records, 1 legacy audio overview;
+  - Gregorian/Solar Hijri dual calendar and one shared world-time sequence;
+  - exactly three primary communities; medical/watch/food-production are integrated roles.
+- W1 is now design-specified; W7 still performs final cross-document integration and approval/status validation.
+
+**Files changed:**
+- DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md — scoped authority order and independent status axes.
+- GDD.md — clarified product-level GDD completion vs whole-game design gate.
+- SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md — corrected stale branch/inventory/calendar/faction references.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — W1 status and 22-domain player-facing system inventory.
+
+**Content commits:**
+- Authority/status guide: (recorded in branch history)
+- GDD completion boundary: 19b91ab3c8df8b0970be249c8093207da4e5623c
+- Specialist Register: e7ed99082dd6f50f0b5c5410372b705212c261a5
+- W1 audit inventory: 9d6a656db44a3f10e20798cdbb7c7c5155a2f433
+
+**Current status:** W1, W3 and W6 are design-specified with Proposed details. W2 and W4 remain in progress. W5 and W7 remain open. Overall full-game design NOT 100%. No implementation/Godot/production execution authorized.
+
+**Exact next action:** continue W2 scenario/narrative/ending continuity, then W4 finite item/weapon/equipment/vehicle/crop/animal catalogs and W5 community/economy/legacy systems. Keep Proposed values distinct from Canon; checkpoint each meaningful batch.
