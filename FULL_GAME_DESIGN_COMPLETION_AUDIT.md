@@ -2832,3 +2832,12 @@ This is a focused conceptual reconciliation. Logistics still requires direct sou
 Matrix §9.1 and Save/Load §4 now include aligned Combat and Audio boundaries: Combat owns cause resolution, not durable consequences; Audio owns presentation, not persistent source truth or replayable stimulus. Zombie AI's owner record is expanded with authoritative actor/archetype/location/disposition, damage/capability, bounded continuity memory/stimulus and simulation-time/version references. Save/Load §6.6's ZombieEncounterRecordV1 now uses shared TypedRef, WorldTime and Version types for the corresponding fields.
 
 A targeted 16-document read-only verification found no duplicate numbered H2 headings in the checked set. This does not validate all anchors, stable-ID definitions/uses, typed wire-schema implementation or runtime restore. W7.1 remains **2/3**; total documented design coverage remains **97/100**.
+
+
+## 114. W7.1 stable-ID authority and section-reference scan — partial, no score change
+
+CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md §3.2 now maps domain-owned ID families to their authoritative source documents and keeps FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md as the canonical count/alias index. A targeted source scan confirmed the current faction/legacy, character, vehicle, crop, animal, recipe, narrative thread, main quest, side-quest, dynamic-event, ending, scenario, room, landmark and POI ID family counts. It exposed one stale Character Bible reference that implied merged alias SQ-005 could still be conditionally activated; the entry now explicitly marks it as a non-independent alias of MQ-07/DE-008.
+
+A 20-document scan validated 34 explicit cross-document section references; all target files and numbered sections resolved. The focused checker now includes corresponding owner-ID/alias/room-landmark-POI assertions. Its new block passed isolated syntax parsing, but the full Python checker has not been run against a local checkout.
+
+This is partial evidence, not a complete 56-file stable-ID/anchor audit. W7.1 remains **2/3**; total design coverage remains **97/100**.
