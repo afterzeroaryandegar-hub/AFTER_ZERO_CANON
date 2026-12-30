@@ -418,6 +418,32 @@ A teaching contract should define:
 
 No instant duplication of specialized expertise. Teaching cannot transfer personal memories, traits, physical ability or unverified beliefs as objective truth.
 
+### 12.1 Formal teaching-session contract — PROPOSED
+
+A formal teaching session is a scheduled learning activity, not an instant knowledge transfer. Keep its contract bounded and separate orchestration from learning-state ownership.
+
+**Minimum logical session record:**
+- stable session ID and contract version;
+- one identified instructor and one or more explicitly identified learners, within the authored maximum group size;
+- knowledge/skill subject ID and exact definition version;
+- instructor eligibility evidence and each learner's prerequisites/starting state;
+- planned time window, required duration, location and access conditions;
+- required tools/materials and owner-issued reservations where applicable;
+- session state, completed valid progress, interruption reason and terminal outcome;
+- stable event references for session start, valid progress and each learner's acquisition/result.
+
+**Eligibility and outcome rules:**
+- The instructor must personally hold the subject knowledge and meet the current competency threshold; community reputation or a stored manual alone is insufficient.
+- Each learner must be named and independently eligible. A learner who is absent, incapacitated, unwilling or unable to access the session does not receive its outcome.
+- The instructor and learners must remain available for the valid portion of the session. Injury, danger, competing duty, lost access or missing materials may pause or interrupt it.
+- Only valid completed session progress contributes to learning. Interruption preserves already-earned bounded progress but does not award the uncompleted outcome; cancellation does not fabricate completion.
+- Completion creates one recipient-specific learning/acquisition result per eligible learner. Replaying the same session or completion event cannot award it twice.
+- Teaching may establish fundamentals or a supervised procedure. It does not copy the instructor's proficiency, judgment, personal memories or traits; specialized mastery still requires independent practice.
+- Exact thresholds, session duration, group-size limits and progress rates remain OPEN for balance/prototype validation; do not invent numerical values here.
+
+**Ownership:** Community/Faction or the relevant task coordinator may assign, schedule and track a delegated teaching task. Character/Progression owns instructor/learner eligibility, learning progress and recipient-specific outcomes. Time owns world time; Inventory/Economy owns physical resource reservations and consumption; Building/World owns location/access. No coordinator may directly write another owner's state.
+
+**Failure/recovery:** a session may be planned, active, paused, completed, interrupted or cancelled. Re-evaluate eligibility before resumption. Release unused reservations through their owning systems. A completed learner outcome remains committed even if a later participant fails; each learner result is independently idempotent. Do not roll back a valid learner's completed result because another learner was absent.
 ## 13. Legacy, death and succession
 
 The approved legacy direction allows continued play through an eligible successor and preserves community history. This progression proposal must support that without creating an automatic transfer of the deceased character's abilities.
@@ -535,7 +561,7 @@ Exact field requirements must be reconciled with the project's approved save arc
 | Medical | Skill cannot bypass infection treatment rules |
 | Combat | Skill does not create automatic hits or remove tactical choices |
 | NPC | Specialist capability is limited by location, condition, tools and workload |
-| Teaching | Knowledge transfer is gradual and requires a valid instructor |
+| Teaching | Instructor must hold the subject knowledge and meet current competency; each learner is individually eligible; interruption preserves only valid progress; completed outcomes are recipient-specific and idempotent |
 | Death | Personal capability is not automatically inherited |
 | Succession | Successor retains their own state and can learn from community sources |
 | Save/load | Repeated restore does not grant duplicate learning |
