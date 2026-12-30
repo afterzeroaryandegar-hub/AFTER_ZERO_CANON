@@ -192,13 +192,85 @@ This register consolidates the typed fields already defined across §§3–4, 6�
 | UI / warnings | Fuel, estimated range, condition, access, capacity and known faults | Same | Same |
 
 **Shared unresolved per-entry fields — explicitly UNKNOWN until authored or prototype-validated**
-- Exact exterior length/width/height, collision-envelope revision, ground clearance, turning radius and measured stopping distance.
-- Numeric acceleration/braking/steering/grip controller curves and fault-to-handling mapping.
-- Exact archetype-specific engine-noise strength, acoustic falloff and surface-event profile.
+- Proposed blockout/collision dimensions, ground clearance, wheelbase and turning targets are defined in §4.0.4; final mesh dimensions and placed collision-envelope revision remain UNKNOWN until the blockout is measured and validated.
+- Proposed acceleration, braking, steering and fault-response targets are defined in §4.0.4; final controller curves and measured stopping behavior remain prototype-tuning/validation work.
+- Proposed per-archetype relative engine/surface/horn/alarm stimulus bands are defined in §4.0.4; numeric stimulus strength, acoustic falloff, obstruction attenuation and final hearing outcomes remain AI/audio tuning work.
 - Exact spawn/placement weights, world-instance counts, condition/fuel distributions and authored service/repair placement.
 - Final production mesh, collision/navigation acceptance, target-hardware physics budget and measured performance.
 
 **Acceptance rule:** each vehicle instance references exactly one stable archetype ID and definition revision. A field marked UNKNOWN cannot be silently defaulted by code or level content. Prototype-only physical values must be labeled as tuning data and may not alter the three-role trade-offs, common-fuel rule, capacity limits or hard route exclusions without review. No fourth archetype is introduced.
+
+### 4.0.4 Per-archetype collision, controller and acoustic profiles — PROPOSED
+
+This section supplies a bounded first-pass technical profile for the existing three vehicle archetypes. Values are game-scale blockout/controller targets, not measurements of real vehicles and not final physics constants. They are deliberately simple enough for the approved low-spec hardware target. All values remain Proposed until a playable vehicle prototype, collision blockout and perception tests validate them.
+
+**Physical and collision envelope**
+
+| Field | VEH_PASS_01 — Compact passenger car | VEH_UTIL_01 — Utility pickup | VEH_CARGO_01 — Light cargo van |
+|---|---:|---:|---:|
+| Nominal visual envelope (L × W × H) | 4.20 × 1.80 × 1.50 m | 5.30 × 1.95 × 1.85 m | 5.10 × 2.00 × 2.20 m |
+| Nominal wheelbase | 2.55 m | 3.10 m | 3.20 m |
+| Ground-clearance target | 0.15 m | 0.22 m | 0.18 m |
+| Minimum turning-radius target | 5.40 m | 6.30 m | 6.80 m |
+| Chassis collision footprint target (L × W) | 3.95 × 1.72 m | 5.05 × 1.88 m | 4.90 × 1.92 m |
+| Collision body profile | One bounded chassis body; mirrors/door handles excluded from blocking envelope | One bounded chassis body plus exposed cargo-bed boundary | One bounded chassis body; cargo enclosure remains part of the blocking envelope |
+| Vertical collision envelope | Ground to roofline; wheels do not create separate blocking bodies | Ground to roofline; cargo load does not silently enlarge the body envelope | Ground to roofline; cargo load does not silently enlarge the body envelope |
+
+The visual envelope and collision footprint are separate authored values. A vehicle's cargo manifest does not change its collision envelope. An oversized load requires an explicit cargo-handling rule and cannot silently expand the collider or pass through obstacles. The blockout must preserve clearance for doors/entry interaction without making open doors persistent collision protrusions unless a specific interaction requires it.
+
+**Affordable collision/physics contract**
+- Use one root vehicle movement/physics body with a small, stable set of primitive or convex collision shapes. Do not simulate a separate rigid body for every wheel, panel, suspension arm or accessory.
+- Ground contact may use a bounded set of probe points; suspension animation is presentation-only unless a validated gameplay need requires more. No soft-body, per-panel deformation, tire-temperature or detailed drivetrain simulation is part of this baseline.
+- Collision resolution is event-driven. One physical contact produces one bounded impact event; continuous overlap must not drain condition or repeatedly damage a zombie every frame.
+- The collision footprint must be used consistently by navigation, obstacle avoidance, vehicle-to-vehicle contact and zombie crowd blocking. No subsystem may use the visual mesh as an unverified alternate collider.
+- Parked vehicles remain world obstacles. Moving vehicles may not clip through doors, walls, barriers, zombies or other vehicles; a blocked route returns a grounded stop/replan result.
+- The collision body does not automatically protect every occupant or cargo item. Occupant injury is Survival/Health-owned; cargo exposure/protection follows the explicit cargo-enclosure rules in §4.0.1 and custody remains Inventory/Economy-owned.
+
+**Controller targets**
+
+| Field | VEH_PASS_01 | VEH_UTIL_01 | VEH_CARGO_01 |
+|---|---:|---:|---:|
+| 0–30 km/h acceleration target | 5.5 s | 6.5 s | 7.2 s |
+| Nominal service braking deceleration | 5.0 m/s² | 4.6 m/s² | 4.4 m/s² |
+| Maximum front-wheel steering-angle target | 32° | 30° | 28° |
+| Steering response tier | High | Medium | Low |
+| Maximum global speed cap | 60 km/h | 60 km/h | 60 km/h |
+| Reverse speed cap | 10 km/h | 10 km/h | 10 km/h |
+
+For the Proposed constant-deceleration baseline, pure braking distance is calculated as (d=v^2/(2a)), excluding perception/reaction delay and any slope, surface or fault modifier. At 30 km/h, the resulting targets are approximately 6.9 m (car), 7.6 m (pickup) and 7.9 m (van). At 50 km/h, they are approximately 19.3 m, 21.0 m and 21.9 m respectively. These are controller targets, not guaranteed in-world stopping distances. Surface grip, load, diagnosed brake faults and route slope may reduce performance only through bounded, authored modifiers.
+
+**Fault-to-handling mapping**
+- The vehicle retains one authoritative 0–100 condition index and a bounded set of diagnosed fault flags. No separate brake, steering, engine or suspension durability meters are introduced.
+- A diagnosed brake fault may reduce effective service deceleration by one bounded controller tier and trigger an actionable warning; a steering fault may reduce steering response/maximum angle by one tier; an engine fault may reduce acceleration response by one tier. A fault must affect only the capability it plausibly impairs.
+- The same fault cannot be applied twice from one impact event or replayed after restore. A repaired fault clears only through the Vehicle-owned repair outcome; restoring overall condition does not silently clear unrelated faults.
+- If the vehicle falls below the supported safe-operation threshold or has a blocking fault, powered travel is disabled or restricted according to the exact fault record. The system must not continue at full performance while merely changing a UI warning.
+
+**Acoustic stimulus profile**
+
+The following are gameplay stimulus bands, not audio playback loudness. They map to the Zombie AI event interface's relative-intensity field; actual hearing distance, falloff, obstruction attenuation, environmental masking and search duration remain owned by the GDD/AI perception tuning contract. Audio playback gain, mute state and asset variant never change gameplay stimulus strength.
+
+| Vehicle event | VEH_PASS_01 | VEH_UTIL_01 | VEH_CARGO_01 | Event contract |
+|---|---|---|---|---|
+| Engine start/stop | Medium | Medium | Medium | One validated one-shot event per operational transition |
+| Engine idle | Low | Low | Low–Medium | One bounded persistent source state only while engine is running |
+| Steady movement on standard surface | Low–Medium | Medium | Medium | Bounded moving source state; no per-frame event spam |
+| Hard acceleration / rough-surface movement | Medium | High | High | Emit/update only when the event class or surface state changes materially |
+| Horn | High | High | High | Accepted one-shot with cooldown; does not become a persistent alarm |
+| Active vehicle alarm | High | High | High | Bounded persistent alarm source; on stop, AI investigates the last audible location under its existing memory/search rules |
+| Collision / glass breakage | Source/event dependent | Source/event dependent | Source/event dependent | One impact/break stimulus only when the physical event is actually audible |
+
+The relative profile preserves the existing design: engine movement can attract nearby zombies; an active alarm can attract many from farther away; switching the engine off stops ongoing engine noise but does not erase a stimulus already heard. No new alarm system, vehicle class, zombie sense or exact detection radius is added.
+
+**Per-archetype acceptance cases**
+1. Measure the placed blockout against the nominal visual/collision envelope; record the actual mesh and collision-profile revision.
+2. Verify doorway, alley, road, turning-space, parked-obstacle and vehicle-to-vehicle clearance using the exact collision body.
+3. Test the acceleration and braking targets at 0–30, 30–50 and 50–60 km/h on standard and rough surfaces, with empty and >75%-loaded cargo.
+4. Verify steering/turning envelope at low speed and the hard route exclusions in §4.0.2.
+5. Inject one diagnosed engine, brake and steering fault; verify only the intended capability changes and one repair outcome clears only the selected fault.
+6. Verify each engine/horn/alarm event is emitted once with the correct source position and relative band; test moving-source updates, engine-off cessation, obstacle attenuation and post-alarm last-location investigation.
+7. Benchmark one moving vehicle, parked vehicles and a bounded multi-zombie contact scene against the target hardware budget; no per-wheel rigid bodies or unbounded sound events are permitted.
+
+**Status and unresolved evidence:** this closes the proposed field baseline for all three archetypes at the design-document level. Actual mesh/asset dimensions, measured controller curves, final collision/nav acceptance, acoustic distance thresholds, environmental attenuation, target-hardware profiling and prototype outcomes remain UNKNOWN until their cited evidence exists. All values remain Proposed and do not approve a fourth vehicle, detailed automotive simulation, vehicle combat expansion or MVP scope change.
 
 ### 4.1 Bounded vehicle distribution and availability — PROPOSED
 
