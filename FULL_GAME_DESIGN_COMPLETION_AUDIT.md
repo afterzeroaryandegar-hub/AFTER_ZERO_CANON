@@ -1243,7 +1243,66 @@ This checklist defines the denominator for a future completion score. Weights to
 - Any open material design gap, unresolved contradiction, unowned persistent state or undefined consequential transition prevents the affected criterion from earning full points.
 - Overall design closure requires all 100 design-coverage points, no unresolved material design gaps, and a complete consolidated Product Owner review of Proposed material. Runtime, playtest, performance and release gates remain separate and cannot be claimed from document review.
 
-**Current scoring:** NOT CALCULATED. The checklist is now the controlled denominator; detailed criterion-level grading is the next audit action. Overall design remains NOT 100%.
+### 4.1 Criterion-level evidence grading — checkpoint BAB (2026-12-30)
+
+Scoring rule for this pass: points measure **documented design coverage only**. A criterion receives full credit when a traceable rule/contract and its material boundaries are present; partial credit means a material part remains underspecified or only broadly proposed. Proposed content may earn coverage credit, but this table does not approve it. Runtime, balance, playtest, asset-production and usability evidence are not included in these points.
+
+| Workstream / criterion | Max | Earned | Evidence and reason for withheld points |
+|---|---:|---:|---|
+| W1.1 Authority hierarchy and status vocabulary | 2 | 2 | SPECIALIST_DOCUMENT_REGISTER §§1.1–1.3; DECISIONS governance; GDD §19.7. |
+| W1.2 Product identity, platform and scope boundary | 2 | 2 | GAME_IDENTITY; GDD §§1–4; MVP; DECISIONS D-001–D-014. |
+| W1.3 Approved/Proposed/Unknown and change control | 2 | 2 | DECISIONS G-004; SPECIALIST_DOCUMENT_REGISTER §7; GDD §19.7. |
+| W1.4 MVP versus full-product and GDD-completion distinction | 2 | 2 | MVP §§scope/acceptance; GDD §§19.6–19.7. |
+| W1.5 Traceable decisions and document authority | 2 | 2 | DECISIONS; SPECIALIST_DOCUMENT_REGISTER §§1–3, 7–9; registered source hierarchy. |
+| **W1 subtotal** | **10** | **10** | |
+| W2.1 World constraints, truth provenance and unknowns | 3 | 3 | WORLD_DISTRICT_BIBLE §§2–3; WORLD_TIMELINE_TRUTH_LEDGER §§2–8; fictional compact-city rule is Approved. |
+| W2.2 Character roster, relationships, availability and fates | 3 | 2 | CHARACTER_BIBLE §§5–12, 20; lifecycle and death/absence rules exist, but named cast and relationship/arc material remain Proposed. |
+| W2.3 Primary faction/community roster and roles | 2 | 2 | FACTION_DOSSIERS §§4–9; FACTION_SIMULATION_COMMUNITY_MANAGEMENT §2; three primary communities are distinguished from service/work roles. |
+| W2.4 Quest/event lifecycle and consequence contracts | 4 | 3 | MAIN_QUEST_CATALOG §§2–7; SIDE_QUEST_DYNAMIC_EVENTS_CATALOG §§3, 6–12; reward ownership reconciled in Ownership Matrix §5.6. Some content and runtime edge cases remain Proposed/untested. |
+| W2.5 Endings, succession and no-successor continuity | 3 | 2 | MAIN_NARRATIVE_OUTLINE §§11–12; CHARACTER_BIBLE §11; continuity is specified, but ending families and successor criteria remain Proposed. |
+| **W2 subtotal** | **15** | **12** | |
+| W3.1 Survival needs, temperature/exposure and numeric baselines | 5 | 4 | PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN §§3, 5–7, 13; approved anchors exist, while selected mappings/tuning remain Proposed or require balance. |
+| W3.2 Injury, bite and infection state/treatment rules | 4 | 4 | Survival/Health §§8–10; COMBAT §10.5; explicit bite-only infection, thresholds, deadlines and treatment durations. |
+| W3.3 Combat, damage, weapon and defense interfaces | 4 | 3 | COMBAT §§4–16; hit/damage and bite event boundaries are specified; several protection/tuning values remain Proposed. |
+| W3.4 Zombie perception, search, attack and damage behavior | 3 | 3 | ZOMBIE_AI §§4–16; perception, memory, navigation, attacks, damage bands and persistence boundaries are documented. |
+| W3.5 Movement, travel and vehicle behavior | 2 | 1 | VEHICLE §§3–19 and GDD camera/movement direction; broad behavior and three families exist, but per-model parameters and route/handling tuning remain Proposed. |
+| W3.6 Inventory, progression and cross-system player interfaces | 2 | 1 | ITEM CATALOG §§2–4, 6–10; PROGRESSION §§3–15; ownership and competency models exist, but final values and integrated balance remain incomplete. |
+| **W3 subtotal** | **20** | **16** | |
+| W4.1 Stable IDs and finite active item/building rosters | 3 | 3 | ITEM CATALOG §§3, 6.6, 6.9–6.12; WORLD_DISTRICT_BIBLE §7.4; static 50-item/18-building checks recorded in Audit §3.75. |
+| W4.2 Required definition fields, weights/stacks and variants | 3 | 2 | ITEM CATALOG §§4, 6.12; building/vehicle/crop/animal schemas exist, but complete field-level validation across every content family is not yet evidenced. |
+| W4.3 Weapon, vehicle, crop, animal and recipe content mappings | 3 | 2 | COMBAT §8.6; VEHICLE §4; AGRICULTURE §§6.4, 8.2–8.5; CRAFTING §4; rosters are bounded, but several detailed entries remain Proposed. |
+| W4.4 Source/destination, stock, quality and production inputs | 3 | 3 | ITEM CATALOG §§2, 9–14; ECONOMY §§6–9; AGRICULTURE §§6.6.1, 8.5.2; W7 pass 11 and Audit §3.80. |
+| W4.5 Scenario guarantees, scarcity and deterministic supply | 3 | 2 | ECONOMY §§7.1.4–7.1.5; scenario fairness and deterministic stock contracts exist, but seed/scenario simulation and full cross-catalog validation remain open. |
+| **W4 subtotal** | **15** | **12** | |
+| W5.1 Membership, guest, supplier and travel handoffs | 3 | 2 | COMMUNITY §§3–4.8.1; Ownership Matrix §5.8; transition authority is specified, but detailed scenario coverage and executable transition evidence are absent. |
+| W5.2 Population, sleeping capacity, needs and protected reserves | 3 | 2 | COMMUNITY §§3.3.1, 5.4.1–5.5; bounded planning baselines exist, but population/resource balance remains Proposed. |
+| W5.3 Governance, autonomy, delegation and dispute handling | 3 | 2 | COMMUNITY §§4, 9, 16; core authority and autonomy model exists; final governance mappings remain Proposed. |
+| W5.4 Resource flows, trade, barter and scarcity | 3 | 2 | ECONOMY §§3–13; resource and barter model is specified, but valuation coefficients and systemic balance are not closed. |
+| W5.5 Succession, causal ledger and non-duplication invariants | 3 | 3 | COMMUNITY §§11, 13–14; WORLD_SIMULATION §§14–17; Ownership Matrix §§5.6, 5.8; key ownership boundaries are reconciled. |
+| **W5 subtotal** | **15** | **11** | |
+| W6.1 Time, calendar, weather and environmental state | 2 | 2 | ENVIRONMENT §§4–8, 15–16; time/weather ownership and state transitions are documented. |
+| W6.2 Information architecture, HUD and critical interaction flows | 2 | 2 | UX §§3–8, 14–17; primary contexts, navigation, HUD and interaction contracts exist. |
+| W6.3 Accessibility and sensory comfort | 1 | 1 | UX §10; accessibility categories and checks are explicit. |
+| W6.4 Input abstraction and concrete control mapping | 2 | 1 | UX §9; device/input abstraction is present, but final bindings and production mappings remain open. |
+| W6.5 Localization, fallback and RTL behavior | 1 | 1 | UX §12 and §17.3; externalized strings, fallback and RTL test expectations are specified. |
+| W6.6 Audio, visual and animation production contracts | 2 | 1 | ART §§3–19; AUDIO §§5–21; event/asset contracts exist, but final asset mapping, licensed inventory and production decisions remain open. |
+| **W6 subtotal** | **10** | **8** | |
+| W7.1 Cross-document authority and reference consistency | 3 | 2 | SPECIALIST_DOCUMENT_REGISTER §§1, 4, 8; W7 passes 1–11; the review is targeted, not exhaustive paragraph-by-paragraph. |
+| W7.2 Single-writer ownership and state boundaries | 3 | 3 | Ownership Matrix §§3–5; Persistence §4; Economy §17; W7 passes 6–9. |
+| W7.3 Transaction identity, atomicity, replay and failure semantics | 3 | 2 | Ownership Matrix §5; Persistence §§5, 11; reward/lifecycle contracts exist, but exact field schemas and failure-injection evidence remain open. |
+| W7.4 Persistence, restore ordering and content compatibility | 3 | 2 | Persistence §§5–10; Ownership Matrix §§6–8; conceptual contracts exist, but full field-level registry and executable restore compatibility are not demonstrated. |
+| W7.5 Gap classification, ownership and closure gates | 3 | 1 | W7 dossier passes 1–11; Audit/Recovery track major gaps, but final exhaustive interface/reference sweep and complete criterion closure remain open. |
+| **W7 subtotal** | **15** | **10** | |
+| **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **79** | **79 points earned; 21 withheld against the criterion-level evidence above.** |
+
+**Interpretation and exclusions:**
+- The 79/100 is a document-coverage score against this audit rubric, not a claim that 79% of the game is built, balanced, tested or production-ready.
+- Proposed content earns design-coverage points only where a sufficiently explicit rule/contract exists. It remains unapproved until the Product Owner reviews it.
+- No implementation, simulation, save/load, replay, failure-injection, playtest, usability or performance evidence is counted.
+- The largest withheld areas are incomplete content-field validation and scenario simulation (W4), open economic/governance balance and transition coverage (W5), final control/asset mappings (W6), and incomplete exhaustive interface/field-schema closure (W7). W2/W3 also retain Proposed cast/ending/tuning values.
+- Product Owner approval and production evidence remain separate gates. The 79 points must not be read as overall project completion or as closure of those gates.
+
+**Current scoring:** 79/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
 
 
 ### 3.80 W4/W5 production-water input profiles bounded (2026-12-30)
