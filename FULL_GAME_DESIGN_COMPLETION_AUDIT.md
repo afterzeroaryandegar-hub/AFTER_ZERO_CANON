@@ -323,6 +323,13 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Added proposed single-Health zombie capability bands (51–100 functional, 1–50 impaired with -20% movement/+20% attack recovery, 0 incapacitated). Temporary stagger/fall is distinct; no per-limb HP bars.
 - W3 closeout still requires item/weapon repair crosswalk and corpse persistence consistency. Overall design remains NOT 100%.
 
+### 3.28 Progress update — 2026-12-30 (W3 crosswalk cleanup and closeout assessment)
+
+- Corrected stale Combat wording about the now-defined proposed damage pipeline and removed the conflicting suggestion that baseline armor may prevent bites.
+- Reconciled item condition wear/repair, fractional lubricant consumption, firearm vs melee condition effects, and single-event bite damage/infection.
+- W3 is now design-specified with Proposed balance values; final weapon/resistance/injury tuning and animation/environment tuning remain playtest-dependent. W3 is not Canon-approved until Product Owner review and remains subject to W7 audit.
+- Next active work package: W6 UX/accessibility/controls/audio/visual/animation. Overall design remains NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
