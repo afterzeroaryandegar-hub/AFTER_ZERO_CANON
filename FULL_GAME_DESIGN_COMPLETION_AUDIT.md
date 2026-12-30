@@ -1539,3 +1539,13 @@ The Main Quest and Side Quest/Dynamic Event catalogs contained no literal item.*
 VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §6.2 now explicitly references the one active fuel definition, item.material.fuel. ITEM_RESOURCE_CONTENT_CATALOG.md §6.12 defines its standard unit as one litre in a valid container (0.75 kg; stack limit ten). All three proposed vehicle archetypes use this same fuel definition. The tank/consumption pairs yield 250 km nominal full-tank range by arithmetic: 20/8×100, 30/12×100 and 25/10×100.
 
 This closes a documentation-level identity/unit ambiguity only. It does not validate actual range, handling, fuel scarcity, vehicle mass, refueling UX or performance. No runtime or playtest evidence was produced; all values remain Proposed.
+
+---
+
+## 21. Community food/water planning-unit scale boundary — PROPOSED
+
+Approved personal survival baselines are Hunger −1/hour (24/day), Thirst −2/hour (48/day), basic food +35 and safe water +40. The item catalog proposes +25 to +40 Hunger for other standard food packages and +40 Thirst for a 0.5 L safe-water unit. Economy proposes 1 FDSU and 1 WDSU per adult-day, with 1 WDSU = 2.0 L. Therefore community planning units are not a direct conversion of player meters: one 0.5 L water unit restores 20 hours of the player's abstract Thirst depletion, while the community allowance is four such units per adult-day. Food item restoration and FDSU coefficients also do not share a one-to-one mapping.
+
+Economy §7.1.2 now explicitly defines FDSU as a coarse mixed-diet community planning equivalent and WDSU as a 2.0 L physical water allowance, independent of player meter arithmetic. This is a deliberate abstraction boundary, not a resolved nutrition/balance proof. FDSU nutritional adequacy and the ratio between player and community simulation scales remain Proposed validation tasks.
+
+**Evidence boundary:** arithmetic and source-text comparison only. No diet/nutrition validation, simulation, playtest or balance test was run. Approved GDD survival values were not changed.
