@@ -2776,3 +2776,12 @@ The new `building_graph_and_module_anchor_catalog_full_game_v1.proposed.json` ex
 **Read-only structural validation:** all 18 graph/building IDs match §18.11; all room archetypes resolve against the existing 23-room grammar; all portal endpoints resolve to graph node expressions; all 20 binding rows match §18.12 source expressions and resolve their module, explicit host, graph and local-key references. No mismatch was found.
 
 **Evidence boundary:** graph and binding identities are semantic templates only. Exact placed building instances, local transforms, coordinates, dimensions, collision/navigation, access/egress, sightlines, camera review, live capacity records and runtime placement remain unvalidated. The checker has not been executed against a local checkout. All data remain Proposed; no new room/building/module archetype or MVP feature is added. W4.2 remains 2/3; documented design coverage remains **97/100**.
+
+
+## 104. Machine-readable building graph and module-anchor binding export — no score change
+
+The companion `building_graph_and_module_anchor_catalog_full_game_v1.proposed.json` now represents all 18 existing graph templates and 20 module-anchor candidate bindings. Repeated apartment/row-house node and portal keys carry an explicit `unit.<stable_unit_key>` qualification expression; shared nodes remain unqualified. The graph export retains the source expressions and distinguishes room nodes from exterior endpoints.
+
+Read-only structural validation matched all 18 building/graph identities, all 23 room archetypes, all portal endpoints, all 20 binding source rows, module IDs, explicit host definitions, graph IDs and local-key expressions. No unresolved references remained after correcting repeated-unit endpoint qualification and binding the farmstead exterior modules to the existing `yard` graph key.
+
+**Evidence boundary:** these remain semantic templates and Proposed candidate bindings. No exact placed transform, geometry, collision/navigation, access/egress, sightline, camera, capacity-instance or runtime placement evidence is claimed. The Python checker has not run on a local checkout. W4.2 remains 2/3; total design coverage remains **97/100**. No new content or MVP scope.
