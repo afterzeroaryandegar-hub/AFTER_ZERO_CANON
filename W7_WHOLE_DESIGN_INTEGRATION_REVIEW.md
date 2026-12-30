@@ -1389,3 +1389,13 @@ The score measures documented design coverage only. Proposed material can earn c
 
 W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. Further work must close actual missing contracts and cross-reference/content-field gaps, not add points for commit volume or wording cleanup.
 
+## 75. W4.3 cross-catalog content-mapping design-coverage regrade
+
+The bounded catalog mappings are explicit across the item roster, weapon/ammunition roles, vehicle fuel/repair/cargo, crop outputs, animal feed/products, recipe inputs/outputs and construction module host candidates. The earlier W4.3 point deduction was based on these mappings remaining Proposed, not on a missing crosswalk. The rubric permits explicit Proposed design to earn coverage credit while remaining unapproved.
+
+W4.3 is regraded from 2/3 to **3/3**. W4 subtotal becomes 13/15 and total documented design coverage becomes **86/100**, with 14 points withheld. Per-entry field completion remains separately partial under W4.2; scenario/seed simulation remains separately partial under W4.5. No content is promoted to approved Canon.
+
+**Evidence:** ITEM_RESOURCE_CONTENT_CATALOG.md §§6.6–6.12; COMBAT §§8.6.1 and 8.6; VEHICLE §§4, 6, 8, 9 and 13; AGRICULTURE §§6.4 and 8.2–8.5; CRAFTING §§4 and 11.2.6; FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md §§2 and 7; Audit §§4.1, 75 and 76.
+
+**Boundary:** scoring correction only. Per-entry schema completion, balance, seed simulation, assets and runtime remain separate.
+
