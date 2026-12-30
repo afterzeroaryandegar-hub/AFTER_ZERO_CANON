@@ -247,14 +247,14 @@ One version number must not be overloaded to represent all content and persisten
 ### 8.2 Remaining integration checks before implementation
 
 - ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md and ITEM_RESOURCE_CONTENT_CATALOG.md align on lowercase ASCII dotted item IDs. A static review of the current candidate set found 43 unique item IDs with no malformed IDs; the framework's example now references an ID present in the catalog. A build-time validator must still reject future malformed or duplicate IDs before content is locked.
-- BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md now proposes a shared lowercase dotted namespace for building/landmark/POI definitions and deterministic world-scoped instance IDs; BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md supplies the definition/instance/room/portal identity fields. Reconcile exact local-key/version rules before persistent implementation.
+- BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md and BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md are reconciled at the documentation level by CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md: global definitions, world-scoped instances, and building-local floor/room/portal/fixture keys have separate scopes. The contract remains Proposed; runtime ID assignment and compatibility tests are still required.
 - Character progression and community simulation must distinguish personal skills from collective knowledge and role assignments.
 - Narrative facts, character knowledge, beliefs and rumors must remain separate.
 - Vehicle cargo, economy stock and regional transit must share one custody state model.
 - Agriculture harvests, food processing and storage must share one item/stock transaction boundary.
 - Weather/time and survival exposure must not create parallel clocks or duplicate modifiers.
 
-A static review also found 27 unique proposed building definition IDs with no unresolved references in the current catalog; exact instance/room/portal local-key and version rules still require reconciliation before persistence implementation.
+A static review found 27 unique proposed building definition IDs with no unresolved definition references in the current catalog. The new identity contract resolves the documentation-level local-key/version model; a validator and runtime save/load tests are still required.
 
 These are design integration issues, not Product Owner decisions unless they alter approved product rules. A delegated technical/content owner may propose a resolution; product-level changes remain with the Product Owner.
 
@@ -338,7 +338,7 @@ The existence of a persistence contract for these domains does not authorize the
 
 Before implementation of any full-game domain:
 1. validate the lowercase dotted item ID grammar across every candidate entry and reference;
-2. align building definition/instance/room/door ID scopes;
+2. implement a read-only validator for the proposed identity contract, then assign and validate the exact stable IDs for MVP doors, containers and Safehouse state;
 3. review every specialist system's persistent fields against the owner matrix;
 4. define exact transaction IDs and idempotency scope;
 5. define one clock basis for each scheduled process;
