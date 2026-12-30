@@ -4,7 +4,7 @@
 - Review date: 2026-12-30
 - Repository: `afterzeroaryandegar-hub/AFTER_ZERO_CANON`
 - Branch: `docs/documentation-organization-2026-12-29`
-- Root inventory at this review: 55 Markdown files — 33 specialist documents, 16 core/operational documents, 3 review packets (W4, W5 and W7), 2 full-game design audit/recovery records, and 1 legacy audio overview retained for traceability. The controlling detailed audio specification is AUDIO_MUSIC_SOUNDscape_BIBLE.md.
+- Root inventory at this review: 56 Markdown files — 33 specialist documents, 16 core/operational documents, 3 review packets (W4, W5 and W7), 3 full-game design audit/recovery/register records, and 1 legacy audio overview retained for traceability. The controlling detailed audio specification is AUDIO_MUSIC_SOUNDscape_BIBLE.md.
 - Purpose: maintain the authoritative document map, identify coverage and duplication, record cross-system invariants and separate design readiness from implementation evidence.
 - This register does not approve Proposed documents, change product decisions or expand MVP 0.1.
 
@@ -96,6 +96,7 @@ All documents in Section 2 are **WORKING DRAFT — PROPOSED; NOT CANON**, unless
 | `CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md` | Definition, instance and building-local persistent identity/reference rules | Proposed technical integration contract; no schema or MVP expansion |
 | `PRODUCTION_READINESS_AND_REMAINING_WORK_REPORT.md` | Evidence-based phase status, remaining work, dependencies and completion gates | Status/planning report; not product approval or implementation evidence |
 | `MVP_ACCEPTANCE_TEST_TRACEABILITY.md` | Maps each approved MVP acceptance criterion to owners, planned tests, dependencies and evidence | Test design/traceability only; all MVP tests remain unrun |
+| `FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md` | Bounded full-game content roster counts, authoritative catalog owners, merged aliases and cross-document reference gates | Proposed index only; does not approve content or expand MVP |
 
 ## 4. Cross-system consistency review
 
