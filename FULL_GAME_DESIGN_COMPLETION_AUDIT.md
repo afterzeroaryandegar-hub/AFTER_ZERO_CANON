@@ -250,6 +250,14 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - GDD zombie movement/perception ranges remain Proposed and are correctly treated as proposal anchors by Zombie AI; combat damage formula/final weapon tuning remains open while the 15 HP bite / 10 HP ordinary attack boundary is fixed.
 - Movement/camera source and remaining numeric references still require audit. W3 remains partial; full design remains NOT 100%.
 
+### 3.20 Progress update — 2026-12-30 (movement, camera and encumbrance audit)
+
+- No separate movement/camera specialist document exists in the repository; GDD 19.3.1 owns numerical proposal anchors.
+- Player speed proposals: normal 2.3–2.7 m/s, fast 3.8–4.4 m/s, stealth 1.2–1.6 m/s. Zombie speeds: normal 0.55–0.75 m/s, stimulated 0.75–0.95 m/s, impaired 0.30–0.50 m/s; all Proposed and no running.
+- Camera proposal: 45–55° (default 50°), 12 m default distance, 8–16 m adjustable, free 360° rotation at proposed 120°/s.
+- Encumbrance proposal: 20 kg base +10 kg backpack capacity, 10% speed reduction above capacity to 125%, then 25% and fast movement disabled; backpack's own weight counts.
+- Art Bible and UX camera/readability/comfort rules do not conflict with GDD anchors. W3 remains partial; overall design remains NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
