@@ -2486,3 +2486,36 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W4 remains IN PROGRESS. Weapon/ammo/equipment and vehicle identity baselines are specified. Representative loadout validation, deterministic stock tuning, runtime integration and final Product Owner review remain. W5/W7 remain open; overall design is NOT 100%.
 
 **Exact next action:** review the remaining condition/loadout and recipe-resource interactions using representative player kits, then validate the item weights, carry thresholds, protection trade-offs, weapon wear and repair inputs as one coherent balance package. Do not add extra equipment or stats unless a demonstrated gap requires them.
+
+
+### Checkpoint BO — W4 food effects, recipe compatibility and loadout sanity (2026-12-30)
+
+**Work completed:**
+- Added compact food profiles: basic ration +35 Hunger (approved); preserved food +30, fresh produce +25, prepared meal +40, six-egg carton +25 and 1 L milk +30 (Proposed). Raw ingredients are recipe inputs, not directly consumable. No separate nutrition/satiety meter or generic food-poisoning system was added.
+- Clarified water identities: factory-sealed safe water and field-treated water have the same +40 Thirst effect but distinct packaged/production provenance. The meal recipe accepts either safe-water item.
+- Defined perishable baseline categories: fresh produce, raw ingredients, prepared meals, eggs and milk. Basic ration and preserved food are shelf-stable. Fresh/Use Soon retain the listed effect; Spoiled/Unsafe cannot be consumed as ordinary food.
+- Reconciled recipe compatibility: gear repair is limited to supported head/body protective gear; workshop repair assembles a catalogued utility device or clears an explicitly repairable functional fault without introducing routine durability. Workshop subsystem inputs are target-profile dependent.
+- Added arithmetic loadout checks: basic survival 9.90 kg / 20 kg; field repair 15.90 kg / 30 kg; heavy combat 17.05 kg / 30 kg; loaded repair/scavenging haul 26.40 kg / 30 kg (88%, 10% movement reduction). The same haul without the backpack is 25.40 kg / 20 kg (>125%, 25% movement reduction and no fast movement).
+- Recorded these profiles and the static-only validation limit in the completion audit.
+
+**Files changed:**
+- PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md — food restoration bindings and simple food-safety rules.
+- ITEM_RESOURCE_CONTENT_CATALOG.md — food profiles, packaged/treated water distinction, perishability categories and loadout checks.
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md — safe-water substitution, workshop repair inputs/outputs and protective-gear repair target.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — W4 food/loadout baseline record.
+
+**Commits:**
+- Survival food profiles: `453d61c81733bad530227ea229b541f7e316789c`
+- Item food profiles: `7613a48e2a5559801694b6ec009e731702780762`
+- Crafting repair/recipe reconciliation: `b5b09d5c28f51da57e210b75d9237ad439e465f0`
+- Water carried-unit distinction: `df27b6051469befd6e3de7083a435441dfc06ba0`
+- Workshop repair target correction: `7f484748b0ae80dd0bcabb6b23b43ef7902cd36c`
+- Workshop device output clarification: `d96b4c529c361dcb2c944d90392500a935481861`
+- Item food validation status: `47d151a5cb5357cc07877f6b0f2ca764908cbdba`
+- W4 audit update: `cd0f8d7d6c48a01c7f00fa5089bdad5ef4866f96`
+
+**Validation:** arithmetic and static cross-reference checks only; no playtest, spoilage simulation, recipe runtime test or target-hardware validation was run. Proposed food values remain subject to balance review.
+
+**Status:** W4 remains IN PROGRESS. Food effects, loadout arithmetic and recipe/condition compatibility have explicit baselines. Final Product Owner review, playtest validation, deterministic loot tuning and full catalog sign-off remain. W5/W7 remain open; overall design is NOT 100%.
+
+**Exact next action:** complete the remaining cross-system audit for perishability/storage and agriculture/animal outputs, then verify all recipe outputs, FDSU/WDSU conversions and scenario stock ranges use the new food profiles without creating duplicated or non-consumable stock.
