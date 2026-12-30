@@ -1790,3 +1790,12 @@ Logistics source audit and complete field-by-field matrix/save registry reconcil
 Matrix §9.1 and Save/Load §4 now register Combat and Audio persistence boundaries consistently. Zombie AI's persistent owner fields and Save/Load §6.6 ZombieEncounterRecordV1 are aligned, and the typed row uses the already declared shared reference/time/version types. A targeted 16-source read-only H2 collision check found no duplicate numbered H2 headings.
 
 This is not exhaustive anchor/ID/reference validation or runtime validation. W7.1 remains **2/3**; W7 IN PROGRESS; Full Game Design OPEN and NOT 100%; total coverage remains **97/100**.
+
+
+## 117. W7.1 domain ID roster and explicit section references — partial, no score change
+
+The Content Identity Contract now includes a domain-ID authority index (§3.2). Targeted owner-source scans reconciled the principal faction, character, vehicle, crop, animal, recipe, quest, event, ending, scenario, room, landmark and POI ID families against their owner documents and full roster. A stale SQ-005 Character Bible reference was corrected to state that it is a merged alias and cannot activate independently.
+
+Across 20 owner/core documents, 34 explicit file-and-section references were checked and all resolved. The focused Python checker now includes these stable-ID family/alias and room-landmark-POI assertions; only the inserted block's syntax was checked, not the full checker run.
+
+The complete repository-wide ID/anchor audit remains open. W7.1 remains **2/3**; W7 IN PROGRESS; Full Game Design OPEN and NOT 100%; coverage remains **97/100**.
