@@ -5518,3 +5518,22 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Exact next action:** continue the source/target audit with Inventory, Crafting/Production, Construction/Building, Agriculture/Husbandry, Vehicle, Logistics and Regional Simulation. Check whether their specialist persistence/event contracts match Matrix §§9.1/9.4 and Save/Load §4, with particular focus on custody transfer, output claims, module repair, harvest destination, cargo custody and aggregate/local fidelity handoffs. Then reconcile any demonstrated mismatches and extend the static checker; do not award W7.1 credit for headings or explanatory prose alone.
 
 **Status:** active work may continue; this is a checkpoint, not a pause instruction.
+
+
+### Checkpoint CP — W7.1 production, construction, vehicle and regional simulation ownership (2026-12-31)
+
+**Verified branch HEAD immediately before this recovery-log update:** 8b8977e594127bb5ad485773de3a9b73334773d7.
+
+**Work completed since Checkpoint CO:**
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §19.1 separates immutable recipe/input/output definitions and work-order transactions from Inventory/Economy source quantities, placed module/repair state, Building Content candidate bindings and World/Building structural deltas. Commit 2112e054c3b43fdc51715bf6722df3b1a1a37e27.
+- AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md §17.1 makes Agriculture/Husbandry the owner of crop/animal process state and output claim only; Economy/Storage or Inventory creates physical output once, Economy owns freshness, Logistics owns journey/custody transition. Commit bbf29dd096385543088fab05f49746586e45eb3b.
+- VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §15.1 separates physical vehicle/fuel/condition from Inventory cargo quantity, Economy site stock, Logistics shipment progress, World/District route topology and Character/Health occupant facts. Commit fcafc86bad37cbc2100c8af6714cca7eac299e20.
+- WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §17.5 clarifies regional aggregate/scheduling versus local/domain state writers and requires atomic owner-authorized fidelity handoff with no dual advancement. Commit 8b8977e594127bb5ad485773de3a9b73334773d7.
+
+**Validation boundary:** these clauses clarify source ownership and transaction/fidelity boundaries. The full field-by-field reconciliation of Inventory, Crafting, Construction, Agriculture, Vehicle, Logistics and Regional Simulation is not yet independently closed; especially the Logistics source is still to be audited directly. No implementation, schema expansion, balance change or MVP 0.1 scope change is implied. Python checker and runtime/failure tests remain unexecuted.
+
+**Score/status:** unchanged at **97/100 documented design coverage**. W7.1 remains 2/3; W7.5 remains 2/3; W4.2 remains 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%.
+
+**Exact next action:** fetch and audit the Logistics and any dedicated Inventory source (if separate from Item Catalog), then inspect the entire Matrix §9.1 and Save/Load §4 against the edited source documents. Build a source-to-target discrepancy register with exact sections/fields and explicit disposition. After source-level reconciliation, extend static checks to anchors and stable-ID definition/use, then pursue W7.5 independent closeout. Do not raise the score until the complete evidence set is validated.
+
+**Status:** active work may continue; this is a checkpoint, not a pause instruction.
