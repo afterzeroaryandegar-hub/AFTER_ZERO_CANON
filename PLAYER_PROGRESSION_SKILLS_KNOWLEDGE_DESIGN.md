@@ -533,6 +533,22 @@ It should not present:
 
 All text must use localization keys and support variable length, accessibility and RTL layouts. The UI should prioritize information relevant to the current action.
 
+### 14.1 Progression and knowledge presentation states — PROPOSED
+
+Present only information relevant to the current character, task or decision. Do not create six permanent domain meters or expose a full skill vector for every survivor.
+
+The UI must distinguish:
+- **Proficiency:** the character's practical band in a specific competency; use the human-readable band, not a false-precision decimal.
+- **Personally learned procedure:** a knowledge definition the character has actually acquired and may use if all other task requirements pass.
+- **Accessible record:** a manual/map/procedure the character is currently permitted to access but has not yet studied; it is not a learned procedure.
+- **Report or belief:** a claim received or believed by a character/community, with source and uncertainty where relevant; it is not world truth or procedural competence.
+- **Task blocker:** missing knowledge/skill, physical condition, unavailability, tool/facility, permission/access, input or time. Identify the blocker and its owning system rather than presenting one opaque failed skill check.
+- **Training opportunity:** show only when a real eligible instructor, learner, location/access and required time/resources are available. A scheduled session is not a completed learning outcome.
+
+Do not expose hidden NPC proficiency, private memories or faction beliefs as player knowledge without a valid observation/report path. Background survivors may be summarized by relevant role/capability and availability; do not expose their full internal competency state by default.
+
+Progression feedback remains contextual and low-noise: explain a meaningful change or blocker when it matters, but do not issue repetitive XP pop-ups, level-up fanfare or constant notifications for routine practice. Keep uncertainty visible and preserve localization, accessibility and RTL requirements.
+
 ## 15. Persistence and versioning
 
 ### 15.1 Persist authoritative character data
