@@ -273,15 +273,13 @@ A repair action should declare:
 
 ### 8.2 Condition bands
 
-Proposed UI bands:
-- Pristine
-- Good
-- Worn
-- Damaged
-- Critical
-- Broken
+Crafting does not define a separate condition scale. It consumes the authoritative condition model of the target entity:
 
-These are descriptive states; exact thresholds and whether all item classes use all bands remain open. Avoid condition simulation for objects whose degradation has no meaningful gameplay consequence.
+- **Portable physical items:** use the four discrete per-instance bands defined in `ITEM_RESOURCE_CONTENT_CATALOG.md` §8.2: Serviceable → Worn → Damaged → Unusable. The Item Catalog owns the wear thresholds and shared item-condition profile.
+- **Vehicle entities:** use the separate 0–100 condition index and five bands defined in `VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md` §7.2. Vehicle repair is specialized and is not routed through generic portable-item repair recipes.
+- **Other world objects / structures:** use only the owning system's explicitly defined condition model. Do not inherit the portable-item or vehicle scale by default.
+
+Crafting validates the target's existing condition profile and repair compatibility; it does not create a parallel durability value, a generic six-band scale, or new condition thresholds. Avoid condition simulation for objects whose degradation has no meaningful gameplay consequence.
 
 ### 8.3 Maintenance versus repair
 
