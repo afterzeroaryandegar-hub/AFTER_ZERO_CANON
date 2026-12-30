@@ -876,3 +876,21 @@ The brief now proposes one compact sheltered post and limited service area, with
 Construction §11.2.6 now maps the observation module to this single candidate host and anchor. The checkpoint brief remains a retained legacy traceability ID, not a new archetype.
 
 **Validation boundary:** static roster/brief/anchor reconciliation only. No sightline, collision, navigation, portal, module placement, staffing, runtime or playtest test was run. Tier C optional status and all Proposed boundaries remain; MVP unchanged.
+
+---
+
+## 39. Construction module operating-dependency and no-free-effect crosswalk — Proposed
+
+Construction §11.2.7 now separates module installation from operating dependencies and records the no-free-effect boundary for all twelve modules.
+
+Key integration closure:
+- Sleeping-area modules add only Building/World-authored slot capacity; Community assigns actual people. They do not create occupants or membership.
+- Shelving adds storage capacity, not stock. Water storage adds capacity, not water or potability.
+- **Water treatment and food processing are distinct capabilities:** `utility.water_treatment` supplies safe-treatment capability; `food.processing_station` supplies the work surface. RCP_WATER_TREAT_01 requires both, plus valid untreated water, fuel and authoritative safety validation. Meal preparation/preservation use the food-processing surface under their own recipe inputs; the water-treatment module alone is not a workstation.
+- Medical station requires qualified caregiver, eligible patient, supplies and Health/Treatment Coordinator rules; it creates no doctor or outcome.
+- Workbench requires compatible recipe, tools, materials, labor and output capacity.
+- Garden plot consumes one seed batch per planting cycle and uses the existing 250 L/7-day active-growth irrigation profile with rainfall offset; optional compost preparation is a separate recipe.
+- Poultry pen supports one group of 4–6 birds and requires 2 kg feed per seven days, 2 L clean animal-care water per day and daily group care. Goat group uses the farmstead host fixture, not a module, and retains its 4 kg/7-day feed and 8 L/day water profile.
+- Barrier installation remains the only module-specific cost/time baseline. Operating inputs, service capacity and module-installation costs are never conflated.
+
+**Validation boundary:** static recipe/owner/profile crosswalk only. No module placement, treatment execution, production simulation, work-order, water-quality, inventory transaction, runtime or playtest test was run. No roster or MVP change.
