@@ -224,7 +224,7 @@ The following five movements are sub-phases within the four-stage narrative stru
 
 ## 6. Opening sequence — proposed beat sheet
 
-This is a production-oriented sequence outline. It does not prescribe final dialogue, exact time of day, weather, city geography, named characters or a fixed opening cinematic.
+This is a production-oriented sequence outline. The shared date/time/season/weather baseline is defined in GDD §13.2 and WORLD_DISTRICT_BIBLE.md §13.1. This beat sheet does not prescribe final dialogue, exact street/building geography, a mandatory named-character appearance or a fixed opening cinematic.
 
 | Beat | Player experience | Narrative delivery | Required system proof |
 |---|---|---|---|
@@ -657,15 +657,15 @@ MVP 0.1 is a small survival vertical slice. This outline does not expand or rein
 
 These questions are for later content development and evidence-based proposals. They do not block creation of this outline and do not require immediate Product Owner answers.
 
-- Which starting scenarios best demonstrate distinct survival conditions while preserving the same world identity?
-- Which human communities, if any, should be visible early in the full game?
-- How many major authored narrative threads can production support without reducing systemic depth?
-- Which characters should be central across multiple scenario variants, and which should be replaceable?
-- How should the main narrative's turning point be expressed in the world simulation?
-- Which ending families merit bespoke scenes, and which can be communicated through stateful epilogues?
-- What minimum world-state facts are needed to make ending evaluation transparent and robust?
-- How much of the collapse's history should remain unknown to the player, and should any part ever become discoverable?
-- How should story continuity be represented when the player character dies before reaching a major narrative milestone?
+- **Scenario balance (production validation):** tune the relative pressure and information pacing of S01/S02/S03 without changing their shared map, start home, date or the approved scenario-state matrix.
+- **Early community visibility (content validation):** follow WORLD_DISTRICT_BIBLE.md §13.1; do not add a fourth community or guarantee every named character is encountered early.
+- **Narrative pacing (production validation):** the eight narrative threads and 16 main quest functions are the current bounded catalog; validate pacing before proposing any expansion.
+- **Character presence (content validation):** use the seven recurring character proposals and scenario availability rules; named characters remain replaceable and no one is guaranteed a scripted fate.
+- **Turning-point presentation (production validation):** express the result through actual world-state changes and recorded consequences, not a compulsory cinematic or forced alliance.
+- **Ending presentation (production validation):** choose which of the four ending families receive bespoke scenes versus stateful epilogues; eligibility and world-state rules are already specified in §11.1.
+- **Ending transparency (UX validation):** communicate which observable world facts contributed to each eligible ending family; do not add a hidden morality score.
+- **Base-game mystery policy (Proposed):** the base game does not confirm the cause of the collapse or the origin of the infected. Local evidence, incomplete records and conflicting hypotheses may be discovered, but no single source resolves either mystery. A future definitive reveal requires explicit Product Owner approval and a corresponding Truth Ledger update.
+- **Death before a narrative milestone (content validation):** apply MQ-15/MQ-16 and Character Bible §11.3; preserve the world snapshot, use a real eligible successor or end the playable run with a legacy summary.
 
 Any question that changes approved product identity, the player's freedom, the multiple-ending model, succession or MVP scope must be escalated before implementation. Other details can be developed by the narrative and design teams.
 
