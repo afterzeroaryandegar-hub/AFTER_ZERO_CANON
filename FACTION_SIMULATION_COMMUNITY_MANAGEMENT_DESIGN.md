@@ -905,6 +905,11 @@ Every authored operation or event should define trigger, knowledge requirements,
 10. A player ignores a request; the community proceeds with a feasible alternative without arbitrary punishment.
 11. Active simulation is unloaded and later reloaded without duplicated people, resources, or completed events.
 12. A faction loses capability and chooses negotiation or withdrawal rather than an implausible large-scale attack.
+13. A recruitment request is refused or remains pending when no vacant sleeping slot or required reserve exists; population, bed and demand ledgers remain unchanged.
+14. A guest is hosted by one community, contributes one adult-equivalent demand there, and on departure or membership conversion releases/reassigns exactly one slot and support obligation.
+15. A traveller's support handoff is delayed or rejected; the previous supplier remains responsible and the traveller is not double-counted at origin and destination.
+16. A player-created community is formed from explicitly accepted members and physically transferred stock only; source membership, bed and stock ledgers are debited once and no initial community receives duplicate population or resources.
+17. A save/load occurs during or immediately after a community transition; the restored state is either the pre-commit or post-commit state, never a partial duplicate or missing obligation.
 
 ## 20. MVP 0.1 boundary
 
