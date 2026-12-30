@@ -1789,3 +1789,37 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Open W3 items:** melee wind-up/recovery timing per action and exact armor formula remain Proposed/open; audit zombie damage capability thresholds and combat interruption/stagger to ensure no duplicate stun/damage rules. Then W3 can be assessed for closure. No new zombie archetypes, senses, or tactical intelligence were introduced.
 
 **Status:** W3 remains partial pending final combat/zombie cross-system closure. W1/W2/W6/W7 remain open; W4/W5 need final W7 reconciliation. Overall full-game design NOT 100% complete. No implementation/Godot work is authorized.
+
+
+### Checkpoint AQ — Melee action timing and protective equipment baselines (2026-12-30)
+
+**Work completed:**
+- Added Proposed initial timing ranges for the three melee actions:
+  - Quick strike: 0.25–0.35 s wind-up, 0.12–0.18 s active, 0.45–0.65 s recovery.
+  - Committed strike: 0.55–0.75 s wind-up, 0.12–0.18 s active, 0.85–1.10 s recovery.
+  - Push/shove: 0.20–0.30 s wind-up, 0.12–0.18 s active, 0.60–0.80 s recovery.
+  - At most one hit per target per action; committed strike cannot be freely cancelled after active phase begins.
+- Added Proposed simple protection values:
+  - Headgear: 15% reduction to head impact/cut/projectile damage.
+  - Body protective gear: 15% reduction to torso impact/cut/projectile damage.
+  - Protection is applied once before Health loss and injury-threshold evaluation; overlapping pieces do not stack (strongest valid profile only).
+  - Worn retains full protection; Damaged provides 50%; Unusable provides none, matching Item Catalog.
+  - No gear prevents bite infection or changes the 15 HP total bite event / one infection increment.
+- Added a GDD summary so the values are visible in the canonical numerical baseline section.
+
+**Files changed:**
+- COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md — melee timing and armor/protection baselines.
+- GDD.md — summarized proposed melee timings and protection values.
+
+**Content commits:**
+- Combat melee/protection proposal: f4c258f6062dcfaa97ed4ed5802835603df640f8
+- GDD combat summary: 23079f22f009fb520ea5dd6bf98160239da15ce0
+
+**Latest blobs:**
+- Combat: 1dd37461689e65299a0cc739af765f4f72e24604
+- GDD: 5803d0b1e437a4411ee65613fd03d0979cd77302
+- Recovery log before checkpoint: 80543ee70b75081697873be33d87563d97ed3138
+- Completion audit before checkpoint: c804f8dd7c33d2d74acd39ecdebfb255313e1fae
+
+**Remaining W3 review:** reconcile protection values against injury severity and damage calculation; verify zombie capability bands and attack interruption; review whether the combat document's numeric values remain explicitly Proposed. Then decide whether W3 can be closed as design-complete with playtest-dependent tuning retained as Proposed.
+**Status:** W3 remains partial; overall full-game design NOT 100%. No implementation/Godot work is authorized.
