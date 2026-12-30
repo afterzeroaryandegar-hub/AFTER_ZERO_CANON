@@ -2841,3 +2841,12 @@ CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md §3.2 now maps domain-owned ID famili
 A 20-document scan validated 34 explicit cross-document section references; all target files and numbered sections resolved. The focused checker now includes corresponding owner-ID/alias/room-landmark-POI assertions. Its new block passed isolated syntax parsing, but the full Python checker has not been run against a local checkout.
 
 This is partial evidence, not a complete 56-file stable-ID/anchor audit. W7.1 remains **2/3**; total design coverage remains **97/100**.
+
+
+## 115. W7.1 partial source-to-target authority ledger — no score change
+
+W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md §118 now records a source-to-target ledger for the domain families reviewed so far. It names source and target sections, classifies the checked boundary, records disposition and remaining evidence, and assigns accountable owners. It covers Combat, Zombie AI, Survival/Health, Audio, Environment, Community/Faction, Economy, Item Catalog, Character, World/District, Crafting/Construction, Agriculture, Vehicle, Regional Simulation, Content Identity, Building Content and the primary narrative/content roster families.
+
+The ledger explicitly records that Logistics has no standalone specialist document in this repository and is specified across Regional Simulation, Vehicle and Economy/Storage. This is a known cross-source ownership arrangement requiring further field-level review, not an invented missing document.
+
+The ledger is partial: it does not yet cover every registered specialist document or every normative paragraph. W7.1 remains **2/3**; total documented design coverage remains **97/100**.
