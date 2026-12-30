@@ -51,7 +51,7 @@ If a proposed item entry conflicts with an approved rule, the approved rule wins
 | Recipe inputs/outputs | Crafting | Supplies IDs; crafting owns recipe validation and transactions |
 | Market stock and trade | Economy | References item IDs and quantity/condition records |
 | Loot generation and site depletion | Loot / World | References eligible IDs and deterministic tables |
-| Storage | Inventory / Storage | Owns stored quantities and capacity |
+| Site/settlement storage and shared stock | Economy / Storage | Owns physical site-stock quantities, storage locations/capacity, reservations and stock ledger; Inventory owns only player-carried and individually tracked in-transit item/stack custody |
 | Production and harvest | Agriculture / Food Production | Produces catalogued outputs through transactions |
 | Presentation | UI / Art / Audio | Resolves icon, mesh, localized strings and sound references |
 | Persistence | Save System | Stores stable IDs, versions and authoritative state |
