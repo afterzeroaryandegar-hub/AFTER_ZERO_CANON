@@ -557,6 +557,49 @@ This section separates **installation** from **operation**. The operating inputs
 
 **Conservation rule:** module installation, operating consumption, service capacity and produced output are separate owner transactions. No module may silently create stock, occupants, labor, water, food, treatment outcomes, route access or security staffing. All quantities and claims remain Proposed and require balance/runtime validation.
 
+### 11.2.8 Proposed module installation profiles — PROPOSED / NOT APPROVED
+
+This is a first quantitative content pass for the twelve existing module definitions. It fills the previously missing installation fields without creating a thirteenth module or changing any building archetype. All values are candidate balance data for blockout and economy review, not Canon or implementation-ready values.
+
+**Shared measurement contract**
+- Footprints are nominal clear-space dimensions in metres, not a claim that every candidate host has that space. The level brief must author an exact local anchor and verify collision, navigation, access and egress.
+- Material quantities are Economy/Storage site-stock units using existing Item Catalog IDs: processed-wood bundles, metal-component units, fastener packs and textile units. They are not new item IDs and are not free construction outputs.
+- Work duration is in-game minutes for one qualified worker under normal safe conditions. No extra-worker speed bonus is assumed until the work-order system defines and tests one.
+- Module integrity is a proposed 0–100 owner value with shared bands: Sound 80–100; Worn 50–79; Damaged 25–49; Unsafe 1–24; Unusable 0. It is not a second building-integrity writer. World/Building owns structural integrity; module owner owns module-specific integrity only.
+- Decommission salvage is available only when a valid dismantle work order completes and the module is not destroyed: recover 50% of processed-wood bundles and metal-component units (round down), 0% of fasteners/textile; at Damaged or worse, recover 25% of wood/metal (round down); at Unusable, recover nothing. Salvage is a new output transaction, never an automatic refund.
+- Installation commits materials only after host, anchor, access, capacity and work-order validation. Cancellation before work begins releases reservations; after work begins, consumed labor/material treatment follows the declared work-order recovery policy.
+
+| Module ID | Nominal footprint | Proposed capacity / capability | Proposed installation inputs | One-worker duration | Initial integrity | Host / anchor requirement |
+|---|---:|---|---|---:|---:|---|
+| construction.module.def.shelter.sleeping_area | 2.0 × 2.0 m | +2 authored sleeping slots; Building/World creates the two slot IDs and Community assigns people | 4 processed-wood bundles + 1 textile unit + 1 fastener pack | 240 min | 80 | Existing eligible residential/shelter room; exact room-local anchor and egress path |
+| construction.module.def.storage.shelving | 2.0 × 1.0 m | +40 kg declared storage capacity; category/access limits remain Economy-owned | 2 processed-wood bundles + 1 fastener pack | 90 min | 70 | Existing storage room/site; capacity and access profile authored before placement |
+| construction.module.def.utility.water_storage | 2.0 × 2.0 m | +200 L contained capacity; no water creation or quality change | 4 processed-wood bundles + 2 metal-component units + 2 fastener packs | 300 min | 80 | Valid utility/farmstead/shelter anchor with source access, containment and structural support |
+| construction.module.def.utility.water_treatment | 2.0 × 1.5 m | One treatment work position; supports RCP_WATER_TREAT_01 only at its declared 2 L / 20 min batch | 2 processed-wood bundles + 3 metal-component units + 2 fastener packs | 300 min | 75 | Valid untreated-water source and separate supported processing worksite; quality authority remains external |
+| construction.module.def.medical.treatment_station | 2.0 × 1.5 m | One concurrent treatment-job position; no staff or outcome creation | 2 processed-wood bundles + 3 metal-component units + 2 textile units + 2 fastener packs | 240 min | 75 | Existing medical/treatment room; qualified caregiver, supplies and Treatment Coordinator remain mandatory |
+| construction.module.def.workshop.workbench | 2.0 × 1.0 m | One concurrent compatible work order; capability tags declared by Crafting | 3 processed-wood bundles + 2 metal-component units + 2 fastener packs | 180 min | 80 | Existing workshop/garage worksite with valid tool access and output clearance |
+| construction.module.def.food.processing_station | 2.0 × 2.0 m | One concurrent supported food/water processing job; no extra throughput beyond recipe contract | 3 processed-wood bundles + 2 metal-component units + 2 fastener packs | 240 min | 75 | Existing kitchen/processing surface; safe water, recipe inputs and destination capacity validate |
+| construction.module.def.agriculture.garden_plot | 2.0 × 2.0 m | One standard crop plot; farmstead cap remains two plot-equivalents | 2 raw-wood bundles + 1 fastener pack | 90 min | 50 | Suitable outdoor soil/site anchor; planting, irrigation and crop cycle remain Agriculture-owned |
+| construction.module.def.husbandry.poultry_pen | 3.0 × 2.0 m | One poultry group of 4–6 birds; poultry only | 3 processed-wood bundles + 1 textile unit + 2 fastener packs | 240 min | 65 | Farmstead poultry anchor with containment, shelter, access and care clearance |
+| construction.module.def.defense.barrier_segment | 2.0 × 0.5 m | One perimeter segment; risk reduction/route shaping only | 2 processed-wood bundles + 1 fastener pack | 120 min | 70 | Valid structural/perimeter anchor; preserve a required walkable/egress route |
+| construction.module.def.defense.reinforced_gate | 2.0 × 1.0 m | One existing portal receives reinforced access-control capability; no new portal | 3 processed-wood bundles + 2 metal-component units + 3 fastener packs | 240 min | 85 | One existing compatible portal with clearance, support and access authority |
+| construction.module.def.defense.observation_point | 2.0 × 2.0 m | One safe observation position; sightline is authored by the level brief; no automatic observer/patrol | 4 processed-wood bundles + 2 metal-component units + 2 fastener packs | 240 min | 75 | Authored stable site/anchor with validated sightline, safe access and egress |
+
+**Repair and maintenance baseline**
+- Module integrity is reduced only by a named causal event (impact, weather exposure where supported, structural stress or explicit wear rule); it does not decay per frame or through an unbounded global timer.
+- At integrity 49 or below, the UI marks the module Damaged and exposes a repair assessment. At 24 or below, the module is Unsafe and its capability is suspended unless the owner explicitly defines a safe degraded mode. At 0, it is Unusable and provides no capacity/effect.
+- Repair uses a module-specific diagnosed fault and a Crafting work order; materials and time are specified by the repair recipe, not inferred as a percentage of installation cost. Until that recipe exists, repair cost is OPEN and the module cannot claim a completed repair action.
+- No recurring upkeep is charged by default. A module receives an operating input only where its owner system already defines one (for example water treatment, irrigation, animal feed/care). Installation and operation remain separate.
+
+**Cross-domain constraints**
+- The +2 sleeping slots are authored by World/Building and assigned by Community; no module may exceed the 28-slot proposed community planning envelope without a separate reviewed capacity decision.
+- Storage capacity is a capacity limit, not a stock grant. Water storage capacity is empty until a valid Economy/Storage source transfer fills it.
+- Water-treatment capability does not guarantee clean water; each output must pass the water-safety authority and the existing recipe transaction.
+- Treatment station and workbench capacity are concurrent job positions, not additional staff, skill or guaranteed completion.
+- Garden and poultry modules do not alter the existing crop yield, animal output, water/feed, 8 FDSU local stock cap or 2-day human-safe-water reserve.
+- Barrier/gate/observation modules cannot create invulnerability, block required exits, create a security faction, spawn guards or reveal information beyond a real observer's sightline.
+
+**Open validation:** level blockout must validate every exact host anchor and footprint; Economy must test material availability and salvage rounding; Community/Health/Crafting/Agriculture must validate the capacity/effect boundaries; simulation must test damage/repair/decommission and no-duplicate output. The values above remain Proposed until those reviews and Product Owner disposition. This table is a content baseline, not proof of balance or runtime implementation.
+
 ### 11.3 Site suitability
 
 Before construction, validate:
