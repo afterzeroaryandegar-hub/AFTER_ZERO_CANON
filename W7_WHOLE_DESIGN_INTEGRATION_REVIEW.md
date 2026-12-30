@@ -1621,4 +1621,11 @@ FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md §7 and Audit W4.2 evidence w
 
 **Next:** materialize and statically validate the 50 item records using §6.14's key/profile/persistence rules; complete actual localized text/assets and functional tag arrays for items/recipes; resolve exact placed station instances/capacities and target-specific repair-fault references; then close exact authored building/host geometry, placed-anchor/capacity instances and collision/navigation/egress validation. Keep UNKNOWN values explicit and do not invent production values to force closure.
 
+## 98. W4.2 module repair and 18-archetype room/portal graph progress — no score change
+Building Catalog §18.11 now defines Proposed semantic room/portal graph templates for all 18 active building definitions, using only the existing 23 room archetypes. Crafting §11.2.10 now defines one versioned diagnosed repair profile and bounded fault set for each of the twelve existing construction modules. The module profiles use existing Item Catalog materials, one-worker work durations, capability gates, one-band integrity repair and idempotent repair transactions.
 
+A focused static crosswalk check confirmed: 18/18 active building IDs have exactly one graph row; 12/12 module IDs have exactly one repair-profile row; all room archetypes and material/tool references resolve. This was not a repository-wide automated validator and did not test runtime behavior.
+
+W4.2 remains **2/3**. Exact authored building dimensions/transforms, placed host instances, room/portal graph realization, local anchor/capacity instances, collision/navigation/sightline/access/egress validation, machine-exported records and repository-wide schema/reference validation remain open. No geometry or production assets are claimed; all new profiles remain Proposed.
+
+**Score:** unchanged at **97/100**; W7 remains IN PROGRESS; Full Game Design remains OPEN and NOT 100%. No new building, module, room archetype, item or generic recipe was added.
