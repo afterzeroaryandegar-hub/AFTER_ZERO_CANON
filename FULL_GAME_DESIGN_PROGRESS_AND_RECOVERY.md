@@ -1718,3 +1718,37 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Remaining W3 issue:** injury-to-capability mapping still needs a compact, body/function-based proposed table in Survival 8.3. Then verify environment/navigation surface penalties and vehicle condition/repair/fuel integration. Do not invent numeric terrain multipliers without a clear need; keep environmental movement response qualitative where that is sufficient.
 
 **Status:** W3 remains partial. W1, W2, W3, W6 and W7 remain open; W4/W5 still need final whole-design integration. Overall design remains NOT 100% complete. No implementation/Godot work is authorized.
+
+
+### Checkpoint AO — Injury capability mapping and vehicle condition cross-check (2026-12-30)
+
+**Work completed:**
+- Completed the next cross-system pass across Survival/Medical, Environment and Vehicle design.
+- Added a compact Proposed injury-to-capability map in Survival Section 8.3:
+  - Leg/foot: locomotion, acceleration and evade movement.
+  - Arm/hand: weapon handling, aim stability and relevant manual interaction.
+  - Torso: sustained exertion and interruption resistance.
+  - Head/face: no generic impairment by default; only explicit authored injury effects.
+  - One primary capability per injury; multiple injuries affecting the same capability use the strongest single modifier rather than stacking repeated severity penalties.
+  - Serious/Critical remain 10%/20% to the relevant capability only; Minor remains penalty-free.
+- Confirmed Environment Section 11.1–11.4 deliberately leaves exact player surface multipliers unapproved; Environment supplies surface context and Navigation/Movement owns actual traversal response. No numeric terrain multiplier was invented.
+- Confirmed vehicle condition bands match GDD exactly: 75–100 Usable, 50–74 Worn, 25–49 Damaged, 1–24 Critical, 0 Inoperable.
+- Confirmed vehicle fuel consumption modifiers: rough surface +20%, cargo above 75% +10%, sustained aggressive driving +10%, diagnosed fault below 50 +10%, additive cap +40%. No direct contradiction found with the 250 km planning estimate or tank/consumption baselines.
+- Confirmed vehicle repair uses fractional lubricant/fuel units, which Crafting Section 4.3 explicitly permits for bulk consumables; no package-size conflict.
+- Confirmed repair tiers and condition recovery do not contradict condition bands: emergency repair cannot revive a 0-condition vehicle; workshop repair can restore a repairable 0-condition vehicle to 25.
+
+**Files changed in this checkpoint:**
+- PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md — proposed body/function injury mapping.
+
+**Content commit:**
+- Injury capability mapping: 18a9e4cba6d50fdc4ff533f85efd5abdd0a0bc7c
+
+**Latest verified blobs:**
+- Survival/Medical: 79323cce15e92ca5442650c045204ae21787d2b8
+- Environment: 29c082c94e2f77051d115a54618c91460c8ce855
+- Vehicle: 3ce25d2c54544855189d65c771b31d34972a1a3c
+- GDD: dc492cec7e057d8861e365e541f27144eafcd62b
+- Recovery log before checkpoint: 5c10b0b86de5bc1b51f2233c02c594856de54661
+- Completion audit before checkpoint: 6698af6c0dca446c60218b4f045a81231a679406
+
+**Remaining W3 tasks:** inspect environmental modifiers and vehicle condition/fuel interactions for ownership duplication, then audit weapon damage/recovery values and zombie attack/contact timings against the GDD. W3 is still partial; W6/W7 and other packages remain open. Overall design remains NOT 100% complete. No implementation/Godot work is authorized.
