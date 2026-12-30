@@ -367,6 +367,20 @@ The affected capability must be linked to the injury cause and body/function rel
 
 The exact injury-to-capability mapping is delegated design work and should be validated in combat and survival prototypes.
 
+**Proposed compact body/function mapping:**
+
+| Injury location / functional cause | Primary affected capability | Explicitly avoid |
+|---|---|---|
+| Leg / foot | Locomotion speed, acceleration and evade/dodge movement | Aim or interaction penalties unless a separate arm/hand injury exists |
+| Arm / hand | Weapon handling, aim stability and relevant manual interaction | Ordinary walking-speed penalty |
+| Torso / trunk | Sustained exertion and resistance to action interruption | Automatic leg-movement penalty |
+| Head / face | No generic penalty by default; only a specific authored injury may affect a clearly justified capability | Automatic blindness, confusion, or broad perception debuffs |
+
+- Each injury instance has one primary capability mapping. A secondary effect is allowed only when the authored injury explicitly justifies it.
+- If multiple injuries affect the same capability, use the strongest single injury modifier for that capability; do not add repeated 10%/20% penalties.
+- Serious/Critical severity applies the approved 10%/20% reduction to the mapped capability only. Minor remains penalty-free.
+- This is a Proposed mapping; injury records, treatment and Health ownership remain unchanged.
+
 ### 8.4 Critical injury and rescue opportunity
 
 Critical Injury must allow a rescue opportunity. Do not implement one identical immediate-death timer for all Critical injuries.
