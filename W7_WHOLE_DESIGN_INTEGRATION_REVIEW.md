@@ -1301,3 +1301,15 @@ This is a correction of the score summary to match the existing detailed criteri
 
 **Current status:** W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; 20 points remain withheld; Proposed material still requires consolidated Product Owner review; production evidence gates remain separate.
 
+## 66. Content-family schema coverage and open-field crosswalk — Proposed
+
+Added FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md §7 to consolidate the required definition/record fields, authoritative source documents, current coverage and remaining field-level gaps for the bounded full-game content families.
+
+The crosswalk covers 50 item/resource definitions, 18 building archetypes, 3 vehicle archetypes, 4 crop archetypes, 2 animal-group archetypes, 9 recipe/work-order families with 9 representative recipes, and 5 construction project families with 12 modules. The roster index now includes the recipe-family count.
+
+**Material gaps remain explicit:** building/vehicle/animal per-entry validation is incomplete; most construction-module geometry, footprint, costs, labor/time, capacity/effect, durability and host fields remain OPEN. The common schema templates and roster counts must not be mistaken for complete per-entry content records.
+
+**W4.2 disposition:** remains 2/3. The crosswalk improves traceability but does not fill the missing fields or demonstrate automated validation; no score is added. Overall design coverage remains 80/100 per Audit §4.1/§63.
+
+**Validation boundary:** static source-document review only. No generated content schema, automated validator, reference scan, scenario simulation, asset validation, balance simulation or runtime test was run. No new content ID, recipe, module, archetype or MVP feature was created.
+
