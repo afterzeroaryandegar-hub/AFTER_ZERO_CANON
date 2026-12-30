@@ -989,3 +989,20 @@ No arithmetic or ownership contradiction was found in the checked passages. The 
 **Status:** W4 working recommendations are selected for integration but W4 is not yet closed; final cross-document/W7 integration remains. W5 remains open; overall full-game design is not 100%.
 
 **Exact next action:** map each W4 content deliverable to its owning document and acceptance criterion, then run the final content-contract consistency pass before W7 integration.
+
+
+### 3.65 W4 content ownership and acceptance map (2026-12-30)
+
+- Added W4 §6 mapping each content deliverable to its authoritative owner, specification acceptance condition, current status and later production/evidence gate.
+- Mapped item/resource definitions; building/interior/landmark content; weapons/ammunition; vehicles; crops/animal groups; crafting/repair recipes; deterministic building stock/scenario fairness; and art/localization/placement handoff.
+- The map distinguishes specification completeness from runtime/seed simulation, balance playtests, asset/localization production, save compatibility and level prototypes. These gates are not falsely reported as completed.
+- Current static evidence: 50 item IDs and 50 weight/stack rows match; Economy/Agriculture/Crafting references resolve; the bounded building, weapon/ammunition, vehicle, crop/animal and recipe rosters have owning documents and explicit contracts.
+
+**File changed:** W4_PRODUCT_OWNER_REVIEW_PACKET.md.
+**Commit:** 71beca16b7d80c064d86bd1deda70abd90164b8a.
+
+**W4 status:** closeout candidate at specification level. W4 is not declared fully closed until W7 integration finds no material content-contract contradiction. Proposed content remains pending consolidated Product Owner review. Runtime and balance evidence remain separate production gates.
+
+**Validation:** static document ownership/acceptance mapping only; no runtime tests, seed simulation, playtests or asset production.
+
+**Exact next action:** begin W7 whole-design integration by checking product identity, player loop, system ownership, numerical baselines, narrative continuity, world scale and persistence/UX boundaries against the current specialist specifications.
