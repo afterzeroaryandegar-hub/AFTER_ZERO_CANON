@@ -650,6 +650,14 @@ Priority must not allow cosmetic audio to suppress gameplay stimuli, because tho
 - Music state after load is reconstructed from current game context, not blindly restored from an obsolete track pointer.
 - Deterministic gameplay stimulus tests must not depend on audio playback timing or device output.
 
+### 17.1 Gameplay stimulus versus presentation persistence — PROPOSED
+
+Audio owns mix, playback, emitter presentation, accessibility settings and audio asset provenance. It does not own durable world-source truth, zombie perception memory or gameplay event application. A persistent alarm, impact source or other world emitter is reconstructed from its World/Building owner state after load; Audio must not persist a duplicate source lifecycle.
+
+When an authored sound is also a gameplay stimulus, the stimulus is a separate uniquely identified event with source, event type, location/reference, emission time and bounded validity/expiry basis. The source owner emits it once; the perception/AI owner consumes it idempotently. Audio playback start, voice stealing, device output, emitter recreation, volume/mix changes or music reconstruction cannot emit, refresh, duplicate or extend that gameplay stimulus. A one-shot event already included in the save snapshot is not replayed as a new stimulus on restore.
+
+Audio preferences remain in Preferences; transient voice positions and playback cursors remain presentation state unless a future authored sequence explicitly requires otherwise. This is an ownership clarification, not a new MVP audio feature or a new persistent gameplay event family.
+
 ## 18. MVP 0.1 audio boundary
 
 MVP requires essential environment and threat sounds only. The proposed minimum audio slice:
