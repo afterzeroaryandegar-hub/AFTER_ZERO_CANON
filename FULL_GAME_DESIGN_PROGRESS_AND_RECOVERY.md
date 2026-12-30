@@ -5,6 +5,36 @@
 
 ## Current checkpoint
 
+### Checkpoint AH — Cross-domain task capability and readiness gates (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** ae33ac190b72dfb8a59c790967bcd991df7539c1 (Checkpoint AG).
+
+**Work completed:**
+- Added Progression §11.5 as the shared task-readiness contract. A named worker must pass independent gates for skill/knowledge, physical condition, availability/workload, tools/facilities, authority/access, inputs and time.
+- Explicitly separated Character/Progression competence from Survival/Health condition, Character/Social availability, Community/Faction assignment, Inventory/Economy resources, Building/World facility/access and Time.
+- Added Crafting §6.3: work orders validate before input reservation/start and on resume/worker/facility/prerequisite changes. Failed or unresolved gates block work without consuming inputs or creating output; worker replacement requires a full fresh check.
+- Added Community §9.3.2: delegated task assignment does not prove readiness; Community owns assignment/blocker/reassignment only and reads authoritative state from other systems.
+- Added a Progression QA case and W7 §42 / Full-Game Design Completion Audit §40.
+- Preserved the distinction between task progress and personal capability: work progress can hand off only when explicitly permitted; skill, knowledge, condition and learning progress never transfer to the replacement worker. Skill and condition effects are applied separately and once.
+
+**Files changed and commits:**
+- PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md — 11f37ced78713a5c1d11f0a0fe74b11bef3db1c2; 3ba7780054a927c4e7f29529e065d6d40e5191f7.
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md — d7010e4fcf9b6d1d6414dfd141e7c8d307dd8b00.
+- FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md — dcdc8902bfaa779785b21ee288f5106b689b9124.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 901779e5bfee230c73c093d893972b76308aab92.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 98d90fc3a3dde27b65823225a0d3584e50f115e0.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
+
+**Validation:** static cross-domain readiness and ownership review only. No scheduler, worker simulation, inventory reservation, condition calculation, work-order execution, save/load or runtime test was run.
+
+**Score/status:** documented design coverage remains 79/100; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All gates remain Proposed; approved Canon and MVP 0.1 unchanged.
+
+**Unresolved / exact next action:** reconcile acquisition from practice, observation, manual study, experimentation and failure into one event/provenance model, including what can unlock a procedure versus merely improve proficiency. Then audit how knowledge prerequisites are declared by recipes, medical procedures, combat actions and agricultural tasks without creating duplicate skill checks.
+
+---
+
 ### Checkpoint AG — Formal teaching-session and delegated-training contract (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
