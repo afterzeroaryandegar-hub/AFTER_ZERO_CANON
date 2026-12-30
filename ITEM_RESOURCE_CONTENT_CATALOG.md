@@ -385,13 +385,13 @@ This is the selected compact full-game content roster for design review. It repl
 | Proposed ID | Display/function identity | Key rule |
 |---|---|---|
 | item.food.basic.ration | Basic food ration | Uses the approved basic-food restoration value (+35 Hunger). |
-| item.food.preserved | Preserved food | Shelf-stable category; avoid routine spoilage micromanagement. |
-| item.food.fresh.produce | Fresh produce | Batch quality: Fresh / Use Soon / Spoiled-Unsafe. |
-| item.food.raw.ingredient | Raw cooking ingredient | Not directly consumable unless a specific safe-use profile is assigned. |
-| item.food.prepared.meal | Prepared meal | A prepared-food category; no automatic bonus beyond its declared profile. |
-| item.water.safe.drink | Safe drinking water | Uses the approved safe-water restoration value (+40 Thirst). |
+| item.food.preserved | Preserved food | +30 Hunger per 0.5 kg unit (Proposed); shelf-stable. |
+| item.food.fresh.produce | Fresh produce | +25 Hunger per 0.5 kg batch (Proposed); batch quality: Fresh / Use Soon / Spoiled-Unsafe. |
+| item.food.raw.ingredient | Raw cooking ingredient | Recipe input only in the baseline; not directly consumable. |
+| item.food.prepared.meal | Prepared meal | +40 Hunger per 0.5 kg package (Proposed); ready-to-eat and perishable. |
+| item.water.safe.drink | Packaged safe drinking water | Factory-sealed 0.5 L bottle; +40 Thirst. No treatment job required. |
 | item.water.untreated | Untreated water | Requires authoritative safety/contamination state; never silently treated as safe. |
-| item.water.treated | Treated water | Safe only after a valid treatment process and recorded state. |
+| item.water.treated | Field-treated water | 0.5 L bottle; +40 Thirst only after a valid treatment process. Same hydration effect as packaged safe water, with distinct production provenance. |
 
 #### B. Medical and care — 4 definitions
 
@@ -467,8 +467,8 @@ This is the selected compact full-game content roster for design review. It repl
 | item.agriculture.seed.batch | Seed batch | Crop species is batch metadata; batch quantities are not individual seed entities. |
 | item.agriculture.compost | Compost/soil amendment | Used only where soil/fertility rules support it. |
 | item.animal.feed | Animal feed | Feed type and group compatibility are explicit; no feed variants without functional difference. |
-| item.animal.product.egg | Eggs | Output from eligible poultry groups; batch quality/safety rules apply. |
-| item.animal.product.milk | Milk | Output from eligible dairy groups; requires safe handling/storage. |
+| item.animal.product.egg | Eggs | +25 Hunger per six-egg carton (Proposed); output from eligible poultry groups; perishable. |
+| item.animal.product.milk | Milk | +30 Hunger per 1 L container (Proposed); output from eligible goat groups; perishable. |
 
 **Roster size:** 50 functional item/resource definitions across eight categories. This is a bounded content target, not 51 mandatory loot drops, not a count of visual assets and not an MVP requirement. Resource stocks such as water, food, fuel and construction material may be represented as site/settlement quantities where they are not carried by the player.
 
@@ -726,7 +726,7 @@ A consumable definition references a profile owned by the relevant gameplay syst
 
 ### 7.1 Food
 
-The Survival specification's approved basic-food restoration value must remain authoritative. The catalog must not create an alternative value or stack a second effect on top of it. Other food values require balancing and approval through the relevant process.
+Survival §3.8 owns the per-item Hunger restoration values: basic ration +35 (approved); preserved food +30, fresh produce +25, prepared meal +40, egg carton +25 and 1 L milk +30 (all Proposed). Raw ingredients are not directly consumable in the baseline. No separate nutrition/satiety meter is added.
 
 ### 7.2 Water
 
@@ -793,7 +793,7 @@ Quality, freshness and safety are different concepts. An item can be old but saf
 **Selected design direction — simple batch freshness, not individual expiry tracking:**
 
 - Do not assign a visible expiry date, exact countdown, or unique spoilage timer to every food item.
-- Perishability applies only to food categories for which spoilage creates a meaningful survival decision. Shelf-stable packaged or preserved food does not require routine freshness micromanagement.
+- Perishable baseline categories are fresh produce, raw ingredients, prepared meals, eggs and milk. Basic ration and preserved food are shelf-stable. Do not add routine freshness tracking to safe-water bottles or non-food materials.
 - Perishable food is tracked in a small number of readable batch states: **Fresh**, **Use Soon**, and **Spoiled/Unsafe**. The UI communicates the state, not a fabricated exact expiry date.
 - Items of the same type stored together may share one batch state. Do not track every unit separately unless a rare authored quest item genuinely requires it.
 - Storage has only a small number of meaningful classes, such as ordinary storage and powered cold storage. Avoid detailed temperature curves, container-by-container modifiers, or electricity accounting solely to preserve food.
