@@ -5085,3 +5085,26 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Status:** active work may continue; this is a checkpoint, not a pause instruction.
 
+### Checkpoint BA — Item profile resolution, metadata keys and persistence classes specified (2026-12-31)
+
+**Repository:** afterzeroaryandegar-hub/AFTER_ZERO_CANON  
+**Branch:** docs/documentation-organization-2026-12-29  
+**Verified content HEAD before this recovery-log update:** a195328a1496b91fada02fcd3fbbce481317ded0.
+
+**Work completed since Checkpoint AZ:**
+- ITEM_RESOURCE_CONTENT_CATALOG.md §6.14 defines Proposed catalog revision item_catalog.full_game.v1, per-item v1/status, deterministic localization keys, stable icon/world asset-reference keys, audio-profile N/A policy, canonical category-tag namespace, and the rule that owner documents may resolve behavior directly by exact item_id without duplicating profile IDs. File commit: 04caa729485c4fda9a2e24d5256dc1cf0322192b.
+- §6.14 maps the five weapon items to existing Combat role IDs WPN_MELEE_IMPROVISED, WPN_MELEE_UTILITY, WPN_MELEE_PURPOSE, WPN_FIREARM_COMPACT and WPN_FIREARM_LONG; the two ammunition families map to AMMO_COMPACT and AMMO_LONG. Other domains resolve directly by exact item_id where the authoritative owner table exists.
+- §6.14 defines per-entry persistence/provenance identity classes consistent with §9.1.1: simple stacks, batch-level records, condition-tracked per-instance equipment, non-stackable equipment without condition, unique reference/entitlement, and world entities outside inventory. The mapping was corrected to avoid imposing durability or unnecessary per-instance state on ordinary clothing/backpacks.
+- ITEM_RESOURCE_CONTENT_CATALOG.md §6.13 common-field summary now points to the catalog revision, localization/asset key, tag, profile-resolution and persistence policies in §6.14. File commit: 1e225165bcc7d48b579b93175e705455b366b49e.
+- FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md §7 item row now references §§6.13–6.14 and separates assigned key conventions from still-uncreated localized text/assets and machine-exported records. File commit: 5141f8fe49a5e849328498cc5c34805defd435fd.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md W4.2 evidence references §§6.13–6.14 and records the remaining actual asset/localization/tag/export/validator gaps.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md §89 W4.2 closure row and §97 now reflect §6.14 and distinguish stable reference conventions from actual assets and exported typed records. Latest W7 commit: a195328a1496b91fada02fcd3fbbce481317ded0.
+
+**Validation:** documentation-level reference reconciliation only. No localization package, asset files, rights evidence, machine-readable item export, static schema/reference validator or runtime inventory test was produced. Proposed profile/key conventions remain pending Product Owner review; asset references remain UNASSIGNED_NOT_SHIP until production evidence exists.
+
+**Score/status:** unchanged at **97/100 documented design coverage, 3 points withheld**. W4.2 remains 2/3; W7.1 2/3; W7.5 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%. Approved Canon and MVP 0.1 unchanged.
+
+**Exact next action:** complete the nine recipe rows' remaining labor, tool-condition, localization, asset, functional-tag, risk and quality fields; then inspect exact building host/room/portal anchors and module repair profiles. Materialize the item/recipe data export and run static ID, version, profile, tag, weight, stack, condition and persistence validation before any W4.2 regrade.
+
+**Status:** active work may continue; this is a checkpoint, not a pause instruction.
+
