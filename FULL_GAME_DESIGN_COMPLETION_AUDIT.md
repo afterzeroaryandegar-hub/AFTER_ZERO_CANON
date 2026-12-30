@@ -2279,7 +2279,7 @@ W2.2 and W2.5 now receive full design-coverage credit because the proposed named
 
 This is a design-coverage regrade supported by an explicit proposed contract, not implementation or test credit.
 
-## 70. Current criterion score reconciliation — 83/100
+## 70. Historical criterion score reconciliation — 83/100 (superseded by §71)
 
 Following the W3.5 regrade in §69, the current authoritative workstream scores are:
 - W1 10/10
@@ -2293,7 +2293,7 @@ Following the W3.5 regrade in §69, the current authoritative workstream scores 
 
 The W3.5 point is supported by the explicit per-archetype handling and route envelope in VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §4.0.2. Numeric controller curves remain prototype tuning; no runtime/validation credit is claimed. All vehicle details remain Proposed.
 
-**Current status:** 83/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100, 80/100, 81/100 and 82/100 summaries are historical snapshots superseded by this current criterion table.
+**Historical status at that checkpoint:** 83/100 documented design coverage. This was superseded by the W3.6 regrade in §71; the current score is 84/100 with 16 points withheld. Older 79/100, 80/100, 81/100 and 82/100 summaries are historical snapshots superseded by this current criterion table.
 
 ## 71. Inventory, progression and cross-system interface design-coverage regrade — W3.6 full credit
 
@@ -2307,4 +2307,20 @@ The W3.5 point is supported by the explicit per-archetype handling and route env
 The missing numeric balance curves are intentionally reserved for prototype/telemetry validation and are not required to define the interfaces. The audit criterion does not require final balance proof.
 
 **Regrade:** W3.6 changes from 1/2 to **2/2**. W3 subtotal changes from 17/20 to **18/20**. Total documented design coverage changes from 83/100 to **84/100**, with **16 points withheld**. This is a rubric-scope correction based on existing explicit interfaces, not a point earned by recent commits. Numeric progression thresholds, balance, usability and runtime validation remain open.
+
+## 72. Current criterion score reconciliation — 84/100
+
+Following the W3.6 regrade in §71, the current authoritative workstream scores are:
+- W1 10/10
+- W2 14/15
+- W3 18/20
+- W4 12/15
+- W5 12/15
+- W6 8/10
+- W7 10/15
+- **Total: 84/100; 16 points withheld.**
+
+W3.6 receives full credit because the inventory, progression and cross-system player interfaces are explicitly defined. Numeric tuning curves, integrated balance, usability and runtime validation remain separate validation tasks and are not missing interface design.
+
+**Current status:** 84/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100, 80/100, 81/100, 82/100 and 83/100 summaries are historical snapshots superseded by this current criterion table.
 
