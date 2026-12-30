@@ -69,13 +69,13 @@ The initial gap register above is retained for traceability, but the following d
 
 | Package | Current status |
 |---|---|
-| W1 | Design-specified — scoped authority order, approval/coverage/evidence statuses, full-game vs GDD completion boundary, MVP protection and player-facing system inventory documented; W7 performs final integration |
-| W2 | Design-specified with Proposed values — fictional four-area city, three communities, three scenarios/shared opening, seven-character cast, 16 main quests, 5 side-quest templates, 13 event archetypes, four ending families, succession/continuation and Truth Ledger policy documented; W7 performs final integration |
-| W3 | Design-specified with Proposed values — survival, injury, infection, zombie behavior, combat, movement, inventory, vehicles and cross-system ownership have baselines; final integration is W7 work |
-| W4 | In progress — finite item/building/weapon/ammo/vehicle/crop/animal/recipe catalogs and major cross-system contracts are specified; final PO approval, deterministic stock simulation, asset/localization mapping, save compatibility and prototype validation remain |
-| W5 | Pending — community/economy/long-term simulation details |
-| W6 | Design-specified with Proposed values — calendar/climate, weather, UX/accessibility/controls, audio, visual palette and actor animation coverage documented; final integration is W7 work |
-| W7 | Pending — whole-design integration and final review dossier |
+| W1 | Design-specified — authority order, approval/coverage/evidence statuses, GDD/full-game boundary, MVP protection and change control documented; final traceability is checked by W7 |
+| W2 | Design-specified with Proposed content — compact fictional city, three initial communities, scenarios, character/quest/event rosters, ending families, truth provenance and succession continuity documented; pending consolidated Product Owner review |
+| W3 | Design-specified with Proposed baselines — survival, infection, injury, combat, zombie behavior, movement, inventory and vehicle interfaces documented; selected formula/tuning and balance evidence remain Needs Validation |
+| W4 | Design-specified at bounded roster/contract level — 50 items, 18 building archetypes, three vehicles, four crops, two animal groups and nine recipe families; irrigation/animal clean-water quantities remain an open quantitative design gap, with simulation/balance/assets as production gates |
+| W5 | Design-specified with director recommendations — community, membership, autonomy, economy/reserve, barter and succession proposals documented; Proposed pending Product Owner review and balance validation |
+| W6 | Design-specified with Proposed baselines — calendar/climate, weather, UX/accessibility, audio, visual identity and animation coverage documented; final mappings/usability and production evidence remain |
+| W7 | In progress — passes 1–10 reconcile selected cross-system interfaces; final remaining interface review and weighted closure checklist remain |
 
 This progress update does not change the completion gate: overall design remains **NOT 100%**, and implementation remains unauthorized until the full dossier is reviewed and approved by the Product Owner.
 
@@ -1220,3 +1220,27 @@ Updated Community Simulation §21 to clarify that its bounded W5 recommendations
 **Commits:** Ownership Matrix `(recorded in Recovery checkpoint BAZ)`; W7 dossier `(recorded in Recovery checkpoint BAZ)`.
 
 **Validation:** targeted static document cross-check only. No executable transaction/replay, save/load, failure-injection, scenario simulation or playtest validation. Full-game contracts remain Proposed where marked; overall GDD remains NOT 100%.
+
+
+## 4. Evidence-weighted full-game design closure checklist
+
+This checklist defines the denominator for a future completion score. Weights total 100 points. A point is earned only when the stated document evidence is present, internally consistent and traceable; a Proposed value can earn design-coverage credit but never approval or production-evidence credit. No score is reported in this pass because the detailed subcriteria have not all been individually graded.
+
+| Workstream | Weight | Evidence required to earn its points | Current status |
+|---|---:|---|---|
+| W1 — Authority and product scope | 10 | Authority hierarchy, approved/proposed distinction, MVP boundary, change control, full-game vs GDD completion definition and traceable decisions | Design-specified; final traceability audit |
+| W2 — World, narrative and characters | 15 | World constraints/truth provenance, character availability/fates, faction/community roster, quest/event lifecycle, endings and succession/no-successor continuity | Design-specified with Proposed content; consolidated PO review pending |
+| W3 — Player, survival and threat systems | 20 | State machines, numeric units/thresholds/formulas, injury/infection/combat/zombie/movement/inventory/vehicle interfaces, failure/recovery and owner boundaries | Design-specified with Proposed baselines; selected formulas and balance evidence remain |
+| W4 — Content catalogs and production data | 15 | Stable IDs, finite active rosters, complete item/building/weapon/vehicle/crop/animal/recipe fields, source/destination mappings, stock/scarcity and scenario guarantees | Roster cross-checks pass statically; irrigation/animal water quantities remain open; production validation pending |
+| W5 — Community, economy and long-term simulation | 15 | Membership/guest/supplier transitions, population/capacity/reserves, governance/autonomy, resource flows, trade, succession and non-duplication invariants | Design-specified with Proposed recommendations; PO review and balance evidence pending |
+| W6 — Environment and player experience | 10 | Time/calendar/weather, UI information architecture and critical flows, accessibility, controls, localization fallback, audio/visual/animation system contracts | Design-specified with Proposed baselines; mapping/usability/production evidence pending |
+| W7 — Whole-design integration | 15 | Cross-document authority and reference audit, single-writer ownership, transaction/persistence lifecycle, no scope contradictions, all gaps classified and traceable to owner/gate | In progress; passes 1–10 complete, final interface audit remains |
+
+**Scoring rules:**
+- Each workstream weight is subdivided only when its detailed criteria and evidence references are recorded; no fractional score is inferred from file count, commit count or prose volume.
+- Design-specified is distinct from Approved. Proposed content may satisfy a design-coverage criterion while remaining pending Product Owner disposition.
+- Needs Validation and production deliverables are tracked separately from documentation coverage. They do not block a design-only score unless the design itself lacks a required rule or value.
+- Any open material design gap, unresolved contradiction, unowned persistent state or undefined consequential transition prevents the affected criterion from earning full points.
+- Overall design closure requires all 100 design-coverage points, no unresolved material design gaps, and a complete consolidated Product Owner review of Proposed material. Runtime, playtest, performance and release gates remain separate and cannot be claimed from document review.
+
+**Current scoring:** NOT CALCULATED. The checklist is now the controlled denominator; detailed criterion-level grading is the next audit action. Overall design remains NOT 100%.
