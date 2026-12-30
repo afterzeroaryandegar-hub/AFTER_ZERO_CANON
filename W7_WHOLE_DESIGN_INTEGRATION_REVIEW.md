@@ -1399,3 +1399,11 @@ W4.3 is regraded from 2/3 to **3/3**. W4 subtotal becomes 13/15 and total docume
 
 **Boundary:** scoring correction only. Per-entry schema completion, balance, seed simulation, assets and runtime remain separate.
 
+## 76. Current documented design-coverage score — 86/100
+
+The current criterion-level score is W1 10/10, W2 14/15, W3 19/20, W4 13/15, W5 12/15, W6 8/10 and W7 10/15: **86/100, with 14 points withheld**. This follows the W2.2, W2.5, W3.5, W3.6, W3.3 and W4.3 evidence/rubric regrades recorded in Audit §§65, 67, 69, 71, 73 and 75.
+
+The score measures documented design coverage only. Proposed material can earn coverage credit when explicit and traceable, but remains unapproved pending Product Owner review. Per-entry field completion, scenario/seed simulation, numeric balance, runtime, QA, playtest, usability, performance and release readiness remain separate evidence gates.
+
+W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. Further work must close actual missing contracts and validation/reference gaps, not add points for commit volume or wording cleanup.
+
