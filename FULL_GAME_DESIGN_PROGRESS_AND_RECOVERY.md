@@ -5,6 +5,33 @@
 
 ## Current checkpoint
 
+### Checkpoint O — Community reserve and usable food/water accounting (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 0303d97245ca226e67d9ff6d7a5b083877c8b775 (Checkpoint N).
+
+**Work completed:**
+- Added explicit usable-stock gates to Economy §7.1.2: Fresh/Use Soon perishable food counts; Spoiled/Unsafe food counts as zero; raw ingredients remain potential supply until valid processing; WDSU excludes untreated/animal-care-only water and reserved/in-transit quantities.
+- Reconciled the 22-person planning baseline: 22 FDSU + 22 WDSU/day; two-day reserve = 44 of each, including 88 L human-safe water. Community stock bands of 2–4 units per assigned adult yield two to four days at that baseline.
+- Checked the 32-person upper opening envelope (28 community members plus four hosted/transient survivors): the two-day reserve scales to 64 FDSU and 64 WDSU. Existing community rules require hosted people to be included in demand.
+- Confirmed agricultural irrigation and animal-care water remain separate physical-litre production draws, without duplicate human WDSU debit.
+- Updated W7 and the Full-Game Design Completion Audit.
+
+**Files changed and commits:**
+- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md — c9b1bd974380d3237e32c78e0e1440c3fbca4425.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — fc9df3dfc974e8ed9ad7902853f1f29772e1093d.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 146bb096749260e8ab8027f2f08bc64ccee5c565.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint pointer update.
+
+**Validation:** arithmetic and document-level stock-state/ownership review only. No full scenario stock simulation, spoilage simulation, reserve-coverage playtest, nutrition validation or runtime test was run.
+
+**Score/status:** 79/100 documented design coverage unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. FDSU/WDSU and stock bands remain Proposed; MVP unchanged.
+
+**Unresolved / exact next action:** continue numeric reconciliation across trade, storage, production, survival and community transitions; then review remaining system-specific baselines and close intentional abstraction boundaries.
+
+---
+
 ### Checkpoint N — Crop and animal production yield/input arithmetic (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
