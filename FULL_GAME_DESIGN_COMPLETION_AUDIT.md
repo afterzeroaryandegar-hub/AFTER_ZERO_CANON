@@ -1589,7 +1589,7 @@ Route topology ownership is now consistently World/District across route referen
 
 ---
 
-## 24. Deterministic physical starting-home stock — targeted, PROPOSED
+## 25. Deterministic physical starting-home stock — targeted, PROPOSED
 
 Economy §7.1.3's exact 2 FDSU + 2 WDSU opening balance was previously ambiguous because it did not identify physical item composition. It now resolves to 2 item.food.basic.ration packages (2 FDSU) and 8 item.water.safe.drink bottles of 0.5 L each (2 WDSU). The same composition is used in S01/S02/S03, matching WORLD_DISTRICT_BIBLE §13.1–13.2's shared starting home. Optional 0–1 general tool set and 0–1 dressing packet are resolved deterministically once.
 
