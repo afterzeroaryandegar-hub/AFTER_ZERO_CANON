@@ -669,3 +669,18 @@ A targeted cross-check compared Economy's FDSU/WDSU model with the Community ope
 - Agricultural irrigation and animal-care water remain physical litre draws, separate from human WDSU. Reservations must reduce the drinking-available projection once and must not be debited a second time through the daily community allowance.
 
 **Validation boundary:** arithmetic and document-level state/ownership reconciliation only. No full scenario stock simulation, spoilage simulation, reserve-coverage playtest, nutrition validation or runtime test was run. FDSU/WDSU coefficients remain Proposed.
+
+---
+
+## 26. Production-water source, protected reserve and recipe-output reconciliation — targeted, PROPOSED
+
+The production-water and recipe pass resolves several cross-system ambiguity points:
+
+- Economy now defines bulk site-water source classes: finite stored site water, explicitly authored finite/residual utility supply, natural sources only where actually authored, committed delivered water, and captured rainfall only through an explicit capture/storage transaction. Ordinary rainfall used as a crop-demand offset is not also a stock deposit.
+- Water quality/suitability is a property of the same physical litres, not a second stock. Potable-safe, animal-care/crop-suitable, untreated/unknown and unsafe/contaminated states are distinct. Only validated human-safe water contributes WDSU.
+- Irrigation and animal-care reservations must use dedicated production-water stock or accessible water above the two-day protected human drinking reserve. A reservation that breaches the reserve is rejected absent explicit emergency authorization; the three-day operating target warning remains active.
+- Agriculture now explicitly applies the same protected-reserve gate to irrigation and animal care; production pauses or becomes constrained when suitable water is unavailable.
+- The nine representative RCP recipes now carry proposed definition_version 1. RCP_WATER_TREAT_01 commits treated-water output only after authoritative safety validation; RCP_FOOD_MEAL_01 accepts treated water only after that validation. RCP_WORKSHOP_REPAIR_01 repairs an existing compatible portable light/local communication device rather than assembling an under-specified new device. RCP_SHELTER_BUILD_01 creates only the barrier-segment module; gates/storage use their own module definitions.
+- Vehicle, World/District, Regional Simulation and the cross-system matrix now share the same route-owner tuple; Vehicle/Regional consume route topology and do not create a second route namespace.
+
+**Validation:** targeted source-text, unit, owner and arithmetic reconciliation. No full water-source availability simulation, production-reserve stress test, recipe execution, save/load, runtime or playtest was run. Water-source profiles, recipe versions, production quantities and module choices remain Proposed.
