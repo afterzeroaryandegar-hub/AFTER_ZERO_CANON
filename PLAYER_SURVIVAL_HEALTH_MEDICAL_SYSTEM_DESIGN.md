@@ -520,7 +520,7 @@ Before starting treatment, validate:
 - The target case exists and is unresolved.
 - The treatment is valid for that case type and severity.
 - Required location is available.
-- Required doctor or staff capability is present.
+- Required doctor or staff capability is present and validated by the Medical/Treatment Coordinator's own eligibility rules. A medical skill/proficiency band alone does not establish doctor status or substitute for required staff credentials.
 - Required medicine or supplies are available.
 - The relevant deadline has not passed.
 - The player or facility can actually perform the action.
