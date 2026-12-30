@@ -105,6 +105,18 @@ W2 is now **design-draft complete, pending Product Owner review** at the current
 
 This is not Canon approval, implementation readiness or overall GDD completion. W1 and W3–W7 remain open.
 
+### 3.5 Progress update — 2026-12-30 (W4 first content roster)
+
+W4 has its first bounded proposed content roster:
+- 51 functional item/resource definitions across eight categories, with 51 unique IDs in the active roster section.
+- Four proposed crops (potato, bean, cabbage, tomato).
+- Two optional animal group archetypes (poultry, goats).
+- Three vehicle families (passenger car, utility pickup, cargo/light van).
+- Three melee roles, two firearm roles and two ammunition families.
+- Legacy item candidates mapped, merged or retired to avoid duplicate definitions and unsupported features.
+
+W4 remains in progress: recipe/workstation roster, loot distribution, resource substitutions, exact per-item data and vehicle archetype details still need design. This content is Proposed and not Canon-approved.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
