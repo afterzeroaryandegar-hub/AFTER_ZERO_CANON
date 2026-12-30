@@ -446,7 +446,7 @@ Accessibility settings must not silently rewrite survival rules, zombie percepti
 
 ## 11. Audio, subtitles and feedback interface
 
-The Audio Bible will own detailed sound content, asset specifications and mixing strategy. This document defines UI-facing contracts only.
+AUDIO_MUSIC_SOUND_DESIGN_BIBLE.md owns detailed sound content, asset specifications and mixing strategy. This document defines UI-facing contracts only.
 
 - UI sounds must be distinguishable from world threat sounds.
 - Repeated UI sounds should not become a constant alert stream.
