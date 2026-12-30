@@ -2116,3 +2116,16 @@ The save/load invariants prohibit duplicate transition application, duplicate el
 
 **Validation boundary:** static registry/persistence review only. Exact schema types, region granularity, deterministic weather reconstruction, transition restore, active/inactive region handoff and executable save/load tests remain open. The 79/100 documented design-coverage score is unchanged; registry completeness alone does not independently earn points. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged.
 
+## 58. Crafting, Construction and durable actor-health field-owner coverage audit — Proposed
+
+**Finding:** the populated field-owner register combined Crafting/Production with Construction/Building and placed durable health/damage state in the Zombie/AI row alongside encounter memory. This did not match the distinct single-writer boundaries in the main ownership matrix and specialist designs.
+
+**Correction applied:**
+- Split Crafting/Production work orders, recipe references, input reservations and output claims from Construction/Building project, module, placement and structural state.
+- Split Zombie/AI active encounter state and bounded memory from Survival/Health durable health/injury cases for applicable actors.
+- Updated Persistence §4 to mirror the same owner separation and explicitly exclude durable health/injury from Zombie AI state.
+
+**Sources:** CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§4.1, 5.4 and 9.1; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§4 and 12; CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§3, 6 and 11; PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md; COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md; ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md.
+
+**Validation boundary:** targeted static field-owner review only. Exact schema types, structural-delta schema, output-claim recovery, actor health-case references, runtime and executable restore/failure tests remain open. The 79/100 documented design-coverage score is unchanged; owner-row granularity alone does not independently earn points. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged.
+
