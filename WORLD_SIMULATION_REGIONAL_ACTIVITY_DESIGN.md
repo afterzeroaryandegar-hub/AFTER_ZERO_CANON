@@ -808,3 +808,14 @@ This specification is ready for detailed systems review when:
 - All proposed details remain Proposed until reviewed and approved by the appropriate authority.
 
 **Guiding principle: The world should continue to live beyond the player's view, but it must never become a second game that the player is forced to manage.**
+
+---
+
+## 12. Persistent regional activity and shipment identity — PROPOSED
+
+- Regional summaries are projections of authoritative domain records, not independent copies of inventory, character, vehicle, community or district state. A regional update may change only fields owned by the domain that commits the underlying event.
+- Persistent activity, shipment, route commitment, encounter and regional event records require stable owner-scoped identities. Their IDs must not be derived from district labels, display text, array order, simulation tick, runtime node IDs or current coordinates.
+- A shipment has one stable shipment/transfer identity, one source release transaction, one in-transit custody state and one destination delivery/return/loss outcome. Inventory owns physical item quantity/custody while carried or in transit; Economy/Storage owns site stock, reservation and transfer accounting; Logistics/Regional Simulation owns journey progress and outcome provenance. Goods are never counted at origin, in transit and destination simultaneously.
+- Local player-controlled travel and abstract regional travel are mutually exclusive modes for a single journey identity. A fidelity transition preserves journey identity, elapsed progress, route decision, cargo custody and committed outcome; it cannot restart, duplicate or complete the journey twice.
+- Regional event/activity definition version, persistent event-record schema, route/region definition version, world-generation revision and game build are distinct. Required unresolved journey, shipment, owner or destination references fail closed; optional presentation/rumor references may be skipped only under a declared deterministic policy.
+- Deterministic macro simulation must record sufficient cause, time basis, inputs and committed result to prevent repeated evaluation from applying the same production, loss, delivery, threat or relationship consequence twice.
