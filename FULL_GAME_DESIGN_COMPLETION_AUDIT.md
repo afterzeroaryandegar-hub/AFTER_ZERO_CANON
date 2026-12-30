@@ -382,6 +382,14 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Excluded deep persistent snow, blizzards, tropical cyclones, monsoon and desert climate from the baseline. Opening date/season/weather remain narrative choices.
 - Updated GDD and Environment design consistently. W6 remains in progress pending cross-system validation; overall design NOT 100%.
 
+### 3.30 Progress update — 2026-12-30 (climate crosswalk)
+
+- Reconciled Agriculture's stale Gregorian-only season wording and "climate unknown" statements with the dual-calendar model and Proposed fictional temperate climate.
+- Confirmed four selected crop windows remain compatible with the climate profile without daily planting micromanagement.
+- Confirmed survival temperature thresholds, zombie cold/heat responses, weather perception, and Environment ownership remain consistent.
+- Updated Art Bible to mark broad palette as defined and final color scripts as prototype-dependent.
+- W6 substantially specified but not yet closed; final W6 consistency scan remains. Overall design NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
