@@ -1252,6 +1252,15 @@ Updated Community Simulation §21 to clarify that its bounded W5 recommendations
 **Validation:** source-section/document review only. No executable or production evidence was counted. No MVP scope change.
 
 
+### 3.82 W7 persistence field-owner and transaction/compatibility contract pass (2026-12-30)
+
+- Expanded the Cross-System Ownership Matrix with a populated logical field-owner register for major persistent domains; labels remain proposed logical paths, not frozen serialized keys.
+- Added a proposed common transaction envelope, bounded state transitions, idempotent replay and recovery semantics, and cross-domain reconciliation requirements.
+- Added required-reference resolution rules across save schema, build, world/content, generator, domain schema, manifest and definition versions; missing/ambiguous required references fail closed before live mutation.
+- Aligned the Save/Load design with the matrix. The MVP save envelope, payload, synchronous behavior and restore order are unchanged.
+- Updated W7 criterion evidence references. W7.3 remains 2/3 because exact serialized domain schemas and failure-injection evidence remain open. W7.4 remains 2/3 because the logical field register is Proposed and executable restore compatibility is not demonstrated. Total remains 79/100; no points added in this pass.
+- No executable validator, runtime, save/load, replay, migration, failure-injection, playtest, usability or performance test was run. No MVP change and no Product Owner approval implied.
+
 ## 4. Evidence-weighted full-game design closure checklist
 
 This checklist defines the denominator for a future completion score. Weights total 100 points. A point is earned only when the stated document evidence is present, internally consistent and traceable; a Proposed value can earn design-coverage credit but never approval or production-evidence credit. No score is reported in this pass because the detailed subcriteria have not all been individually graded.
@@ -1317,11 +1326,11 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 | W6.5 Localization, fallback and RTL behavior | 1 | 1 | UX §12 and §17.3; externalized strings, fallback and RTL test expectations are specified. |
 | W6.6 Audio, visual and animation production contracts | 2 | 1 | ART §§3–19; AUDIO §§5–21; event/asset contracts exist, but final asset mapping, licensed inventory and production decisions remain open. |
 | **W6 subtotal** | **10** | **8** | |
-| W7.1 Cross-document authority and reference consistency | 3 | 2 | SPECIALIST_DOCUMENT_REGISTER §§1, 4, 8; W7 passes 1–11; the review is targeted, not exhaustive paragraph-by-paragraph. |
+| W7.1 Cross-document authority and reference consistency | 3 | 2 | SPECIALIST_DOCUMENT_REGISTER §§1, 4, 8; W7 passes 1–13; the review is targeted, not exhaustive paragraph-by-paragraph. |
 | W7.2 Single-writer ownership and state boundaries | 3 | 3 | Ownership Matrix §§3–5; Persistence §4; Economy §17; W7 passes 6–9. |
-| W7.3 Transaction identity, atomicity, replay and failure semantics | 3 | 2 | Ownership Matrix §5; Persistence §§5, 11; reward/lifecycle contracts exist, but exact field schemas and failure-injection evidence remain open. |
-| W7.4 Persistence, restore ordering and content compatibility | 3 | 2 | Persistence §§5–10; Ownership Matrix §§6–8; conceptual contracts exist, but full field-level registry and executable restore compatibility are not demonstrated. |
-| W7.5 Gap classification, ownership and closure gates | 3 | 1 | W7 dossier passes 1–12; Audit/Recovery track major gaps, but final exhaustive interface/reference sweep and complete criterion closure remain open. |
+| W7.3 Transaction identity, atomicity, replay and failure semantics | 3 | 2 | Ownership Matrix §§5.6–5.9; Persistence §§5, 11.1; common transaction envelope and recovery states are now specified, but exact serialized domain schemas and failure-injection evidence remain open. |
+| W7.4 Persistence, restore ordering and content compatibility | 3 | 2 | Persistence §§5–10, 9.4; Ownership Matrix §§6–9.1, 8.4; populated logical field-owner register and fail-closed compatibility rules are documented, but exact typed schemas and executable restore compatibility are not demonstrated. |
+| W7.5 Gap classification, ownership and closure gates | 3 | 1 | W7 dossier passes 1–13; Audit/Recovery track major gaps, but final exhaustive interface/reference sweep and complete criterion closure remain open. |
 | **W7 subtotal** | **15** | **10** | |
 | **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **79** | **79 points earned; 21 withheld against the criterion-level evidence above.** |
 
