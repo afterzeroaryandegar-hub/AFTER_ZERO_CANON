@@ -720,3 +720,16 @@ The restore contract must preserve the following distinctions and dependencies i
 - Transaction integrity: all required owner, source, destination, definition/version and custody references validate before live mutation. A failed restore preserves the source generation and does not partially apply dependent state. Optional presentation or rumor references may be skipped only under their declared deterministic policy.
 
 These are proposed full-game restore requirements. The approved MVP envelope, payload, synchronous behavior and restore order remain unchanged; this section does not authorize migrations or implementation.
+
+### 11.3 Shipment and manifest restore reconciliation — PROPOSED
+
+A shipment is not restorable as complete merely because its Logistics header parses. Before dependent travel resumes, restore validation must resolve:
+- the shipment's world-scoped identity and record-schema version;
+- one source and destination reference, carrier and optional active journey/route tuple;
+- every stable manifest-line key, item definition/version, declared quantity/unit and required condition/batch provenance;
+- the exact source reservation/release transaction references and current Inventory in-transit custody;
+- every committed delivery, return or loss transaction and its participant result references.
+
+Manifest quantities are not independently restored as physical stock. Economy/Storage restores authoritative site stock/reservations/debits/credits; Inventory restores physical stack quantity/custody; Logistics reconstructs shipment and manifest lifecycle from its durable transaction references. Reconcile declared quantity against unreserved, reserved, in-transit, delivered, returned and lost portions before enabling movement or delivery. A mismatch, duplicate custody reference, missing required source/destination or unsupported item definition/version fails closed without partial live mutation.
+
+A nonterminal shipment transaction in recovery_pending must resolve under Matrix §5.9 before the journey advances. Loading must not re-run dispatch, delivery, return or loss, and must not create a second cargo quantity. This is a Proposed full-product restore gate; it does not alter the approved MVP save envelope, restore order or authorize migrations.
