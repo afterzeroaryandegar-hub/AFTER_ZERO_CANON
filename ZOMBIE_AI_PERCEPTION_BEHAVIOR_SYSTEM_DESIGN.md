@@ -396,6 +396,10 @@ The combat system emits a validated contact event. The health/injury system reso
 
 A scratch, proximity, blood contact, or ordinary zombie attack must not create Zombie Infection unless it is validated as a bite. Only a confirmed zombie bite can create or increase infection.
 
+### 9.3.1 Bite event emission contract
+
+A single validated bite contact emits one bite event only. The event carries one stable contact identity so the Health system applies 15 HP total (replacing the ordinary 10 HP attack value) and the Survival/Medical system increments the unresolved bite count once. Neither system may infer or replay the bite from animation overlap or repeated collision callbacks. The bite count and infection deadlines follow the Survival/Medical case state machine.
+
 ### 9.4 Multiple attackers
 
 Several zombies may threaten the player at once, but attack resolution must avoid arbitrary simultaneous damage from overlapping hitboxes. Each attack should have a readable commitment and a single authoritative resolution.
