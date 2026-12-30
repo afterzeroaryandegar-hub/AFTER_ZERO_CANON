@@ -109,6 +109,31 @@ The full-game baseline contains **exactly three vehicle archetypes**, one per ro
 
 **Fuel simplification:** the three baseline archetypes use one common vehicle-fuel resource family. Do not split petrol/diesel/grades or add alternative propulsion types in the baseline. Fuel quantity/capacity and consumption remain per-archetype balance data, but no exact rate is approved here.
 
+### 4.1 Bounded vehicle distribution and availability — PROPOSED
+
+**Relative area distribution (tendencies only):**
+
+| Archetype | Most plausible areas | Secondary possibility | Distribution guardrail |
+|---|---|---|---|
+| VEH_PASS_01 compact passenger car | Residential, Central/Commercial | Industrial/Services, Outskirts | Common civilian transport; may be abandoned, locked, damaged or fuel-empty. |
+| VEH_UTIL_01 utility pickup | Industrial/Services, Outskirts | Residential | Work/maintenance/farm use; cargo bed may be empty or exposed. |
+| VEH_CARGO_01 light cargo van | Central/Commercial, Industrial/Services | Residential, Outskirts | Retail/service/logistics use; cargo exists only with a recorded manifest/custody record. |
+
+**Scenario availability:**
+- S01 Quiet Neighborhood: vehicles may exist in the world, but no working/accessible vehicle is guaranteed near the starting home. The opening and main narrative remain playable on foot.
+- S02 Signs of Life: the three archetypes may be discoverable through existing city areas and community/retail/industrial contexts; no vehicle is guaranteed to be fueled, unlocked or operational.
+- S03 Local Siege: one or more vehicles may be damaged, blocked, reserved or inaccessible due to the local threat; no vehicle is automatically destroyed or granted to the player.
+- Scenario/seed variation may change instance placement and state only within the authored distribution rules. Vehicles do not respawn when a site is revisited or a save is loaded.
+- No mission, ending or essential resource path may require ownership of a vehicle. Walking, trade, community transport or an alternate route remains valid where the world supports it.
+- No exact number of vehicles per area is approved. Density and instance count remain content/balance data, not a new city-scale target.
+
+**Vehicle availability state versus condition:**
+- Operational state is derived from fuel, access permission, condition and active fault; do not create a second generic health meter.
+- Ownership/access may be: unclaimed/abandoned, player-controlled, community-owned, reserved/in-use, or restricted/secured.
+- Mechanical condition bands remain Good / Worn / Damaged / Critical / Inoperable. A vehicle may be mechanically sound but locked/reserved, or accessible but inoperable.
+- Fuel quantity is finite. A common vehicle-fuel family is used by all three baseline archetypes; compatible transfer is validated once through Inventory/Economy.
+- A disabled vehicle remains a persistent world object and obstacle unless a valid recovery/removal event changes it.
+
 Each vehicle definition should identify a stable archetype ID and content version, display/localization data, role tags, visual/audio references, handling profile, seats, cargo capacity, fuel compatibility/capacity, condition profile, noise profile, collision/access tags, and world distribution constraints.
 
 ## 5. Driving Experience and Controls
