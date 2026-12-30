@@ -885,6 +885,14 @@ Missing optional records should follow the project's approved persistence policy
 
 This document does not authorize a save schema version bump. Any implementation migration requires separate technical design, compatibility policy, tests, and approval under project governance.
 
+### 14.4 Single-writer stock, character and knowledge references — PROPOSED
+
+Faction/Community owns membership, primary affiliation, governance, leadership, policies, work assignments, agreements, obligations, support responsibility and the community's own causal history. It may store references and reservation/commitment IDs, but **Economy/Storage is the sole writer** of physical site/settlement stock, reservations, transfers, food-freshness batches and delivery accounting. A faction save must not serialize a second authoritative stock quantity or freshness clock.
+
+Character/Social owns each person's identity, personal relationships, episodic/private memory and subjective belief; Character/Progression owns learned procedural knowledge and skill/proficiency; Survival/Health owns needs, health, injury, infection and death; Inventory owns player-carried item quantity/custody/condition. Faction/community records reference these facts and own only community membership/role/support obligations. A roster absence or missing report does not itself establish death, loss of inventory or transfer of membership.
+
+A community agreement, support allocation, work assignment or succession event has one stable transaction/event identity and one authoritative writer for each resulting domain effect. Replay cannot duplicate membership transitions, resource transfers, delivery, role succession or learned knowledge. These clauses clarify existing boundaries and do not authorize a schema bump or MVP scope change.
+
 ## 15. UI, feedback, and player readability
 
 The player should be able to answer:
