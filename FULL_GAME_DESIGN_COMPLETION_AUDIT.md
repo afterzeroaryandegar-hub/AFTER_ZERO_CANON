@@ -2738,3 +2738,14 @@ Two proposed machine-readable exports now accompany the Markdown crosswalks:
 **Limitations:** recipe inputs/outputs are still retained as source expressions plus extracted item references, not fully normalized typed quantity/alternative objects. Neither export has passed the repository validator on a local checkout, domain-owner approval, runtime, transaction, persistence, localization or asset-rights validation. No production assets are claimed.
 
 **Score:** W4.2 remains 2/3; total documented design coverage remains **97/100**. These exports improve machine readability but do not close typed-schema completeness or the remaining cross-family gaps.
+
+
+## 100. Item-tag export normalization and roster reconciliation — no score change
+
+The 50-record Proposed item export now includes a normalized `tags[]` array equal to the sorted unique union of its canonical category tag and per-entry functional tags. The optional `recipe_tags[]`, `trade_tags[]`, `loot_tags[]` and `storage_tags[]` projections remain empty in this release; this is explicit, not a missing functional-tag assignment. Item Catalog §6.15 now defines that contract and its 50-row crosswalk includes both functional and category tags.
+
+The focused checker now compares all 50 exported functional/category/normalized tag arrays to the Markdown source, enforces the eight-category distribution (8/4/11/4/7/6/5/5), verifies the 72-string functional vocabulary and requires the optional specialized arrays to remain empty. Read-only checks against the current JSON confirmed 50 unique item IDs, 72 unique functional tags, correct category counts and no normalized-tag mismatches.
+
+The content roster was also reconciled to the current Proposed status of the vehicle profiles (§4.0.4) and the nine-record recipe export/tag work. Recipe input/output normalization remains incomplete.
+
+**Validation boundary:** targeted data inspection only. The Python checker has not been executed against a local checkout; no runtime, owner-consumer, transaction, localization, asset-rights or production acceptance is claimed. All exports remain Proposed and assets remain unassigned. W4.2 remains 2/3; total documented design coverage remains **97/100**. No new content or MVP scope is added.
