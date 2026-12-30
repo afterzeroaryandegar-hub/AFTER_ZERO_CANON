@@ -1506,3 +1506,18 @@ The spatial/content identity pass now records:
 Static validation confirmed unique IDs and valid lowercase dotted token grammar for all 9 landmark, 10 POI, 5 project and 12 module definitions; 23 room IDs were enumerated with no duplicate room role. The catalog distinguishes definitions from world-scoped placed instances and from local room/portal keys.
 
 **Remaining gap:** this does not complete exact landmark/POI placement, room-by-room layouts, module footprints, capacities, costs, build times, durability, upgrade balance or procedural placement fairness. Those require bounded authored production data and later validation. The new rosters remain Proposed and do not change MVP scope.
+
+---
+
+## 17. Landmark, POI, room, construction and route identity audit — partial, PROPOSED
+
+A targeted static crosswalk across nine current owner/consumer documents established the following documentation evidence:
+
+1. The finite active building roster remains 18 archetypes. The building catalog contains 27 historical candidate IDs, all retained only for merge/retirement traceability; no 19th archetype is introduced.
+2. The building/interior catalog owns 9 unique landmark role definitions, 10 unique POI role definitions and 23 unique room archetypes. These are definition rosters, not placed-world content counts.
+3. The construction catalog owns 5 unique project-definition families and 12 unique functional module definitions. Modules are capability components for an existing building/site, not new building archetypes.
+4. The shared identity contract had three stale examples that did not resolve to the active owner catalogs. The landmark, POI and room examples were aligned to landmark.def.tall.silhouette, poi.def.resource.discovery and room.storage.
+5. No route-definition/route-instance global namespace was found or assumed. A Proposed owner-scoped route reference tuple is now specified in CONTENT_IDENTITY_AND_REFERENCE_CONTRACT §4.1. World/District owns route topology; journey/itinerary state references the exact route tuple.
+6. The reviewed documents do not yet provide a concrete, complete authored placement roster for buildings, landmarks and POIs. Their stable instance identity shape is documented, but actual placement keys, coordinates, final district assignment and generated-placement compatibility remain open level-design work.
+
+**Evidence boundary:** static unique-token inventory and cross-document example review across nine files. This is not an exhaustive repository-wide reference scan, executable resolver, generated-world determinism check, placement/geometry review, runtime/save-load/migration test, playtest or performance validation. No new ID is approved Canon and MVP 0.1 remains unchanged.
