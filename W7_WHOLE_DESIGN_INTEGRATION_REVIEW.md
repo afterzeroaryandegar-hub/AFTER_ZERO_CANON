@@ -1425,3 +1425,17 @@ The score measures documented design coverage only. Proposed material can earn c
 
 W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. Further work must close actual missing contracts and validation/reference gaps, not add points for commit volume or wording cleanup.
 
+## 79. W5 membership, population/reserve and governance/autonomy design-coverage regrade
+
+W5.1–W5.3 previously withheld points because detailed community rules remained Proposed or awaited scenario/executable validation, and because the pairwise interaction/autonomy matrices were not consolidated. The design-coverage rubric permits explicit Proposed rules to earn full credit; approval and simulation are separate gates.
+
+**W5.1 — 3/3:** Community §§3.2, 4.7–4.8.1 and 9 specify membership states/causes, one primary membership, one sleeping slot, one supplier, recruitment, guest hosting, accepted travel handoffs, departure/death/dissolution and player-created-community transitions with atomic owner validation.
+
+**W5.2 — 3/3:** Community §§3.3–3.3.1 and 5.3–5.5 specify the 18–28 organized-member/0–4 transient opening envelope, 28 assigned slots, six-domain labor capability, FDSU/WDSU daily demand, two-day protected reserve, three-day operating target, four-day tradeable-surplus threshold and recruitment/rationing gates.
+
+**W5.3 — 3/3:** Community §§4.1–4.8, 6.1–6.5 and 9.1–9.5 specify scoped governance, pairwise interaction surfaces for all three initial community pairs, agreement requirements, autonomy classes, approval authority, emergency exceptions and refusal boundaries. New §§6.5 and 9.4.1 close the missing matrix/authority crosswalk.
+
+W5 subtotal becomes **15/15** and total documented design coverage becomes **90/100**, with 10 points withheld. Scenario simulation, UI comprehension, balance and Product Owner disposition remain separate gates. All community content remains Proposed.
+
+**Evidence:** FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md §§3–6, 9–10, 13–16; Ownership Matrix; Economy; Audit §§4.1, 79 and 80.
+
