@@ -3579,3 +3579,12 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 
 **BAC audit chronology correction:** after the initial grading commit, Audit entries 3.80 and 3.81 were moved before §4 so all numbered audit entries remain in chronological §3 and the criterion-level scoring remains under §4. W7 evidence references were aligned to passes 1–12. Audit correction commit: 65a985e3a7fa1997bfd1968c5616734112c5a894. The correction changes document ordering and traceability only; the 79/100 rubric and earned points are unchanged.
+
+
+### BAC exact-SHA reconciliation (2026-12-30)
+
+- Latest branch tip verified before reconciliation: `0b5729ed116f882325151cedf6671c0104c73212` (commit title: `docs: record BAC audit chronology correction`).
+- The initial BAC checkpoint commit is `218199c473dc52b32bfab25c1744ede005a0801f`.
+- The audit chronology correction is `65a985e3a7fa1997bfd1968c5616734112c5a894`; it moves numbered Audit entries 3.80/3.81 before §4 and aligns W7 pass references through pass 12. The 79/100 criterion-level score is unchanged.
+- Reconciled Recovery now records the exact commit chain and confirms that BAC is complete as a documentation checkpoint. The branch HEAD will be re-verified after this update.
+- Next work remains W7 field-level persistence registry, transaction/recovery contracts, content-reference compatibility and unresolved cross-workstream dependencies. No MVP change; no runtime or production validation claimed.
