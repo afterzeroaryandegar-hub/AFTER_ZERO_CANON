@@ -553,7 +553,7 @@ Rules:
 - The water/resource system owns water stock and quality.
 - Agriculture applies only crop-specific environmental suitability rules.
 - The same environmental condition must not be applied twice through both a global multiplier and a local plot modifier.
-- No exact starting season or climate is inferred from the current design; the proposed four-season/90-day calendar does not define crop-specific planting dates or suitability.
+- No exact starting season or climate is inferred from the current design; the Gregorian calendar defines month and season boundaries but does not impose crop-specific daily planting schedules or mandatory crop suitability chores.
 - The approved temperature boundaries for human survival are not automatically crop thresholds.
 
 ### 13.1 Weather events
