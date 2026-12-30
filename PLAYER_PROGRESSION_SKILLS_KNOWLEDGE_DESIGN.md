@@ -368,7 +368,7 @@ The player should be able to pursue exploration, combat, stealth, trade, communi
 
 ### 10.2 Breadth and specialization
 
-A character may develop broad basic competence and selected specializations. Full mastery of every domain should not be assumed. Specialization creates identity and trade-offs without making non-specialists useless.
+Every character may improve across all six domains; no domain is permanently locked by class choice or an irreversible specialization decision. A character can build broad basic competence and choose selected domains for deeper specialization. Reaching the highest band in all six domains is possible in principle but should be exceptionally difficult and time/opportunity-intensive, as GDD requires. Specialization creates identity and trade-offs without making non-specialists useless; exact growth rates remain balance work.
 
 ### 10.3 Avoid vertical power creep
 
@@ -397,15 +397,14 @@ Avoid constant pop-ups and XP notifications. Progression feedback should be cont
 
 ### 11.1 Individual capability profile
 
-Each survivor may have:
-- a limited set of relevant skills;
-- knowledge records;
-- personal traits;
+Each survivor has the six-domain proficiency profile required by GDD, plus only the supporting records that matter:
+- one proficiency band per domain;
+- character-held knowledge records actually acquired;
+- personal traits where mechanically/narratively relevant;
 - physical capability and current condition;
-- current responsibilities and workload;
-- willingness/availability for teaching or assigned tasks.
+- current responsibilities, workload and availability.
 
-Not every survivor needs a full skill vector across every domain. Use role-relevant data and abstract inactive survivors. Persist only competencies/knowledge needed for current roles, durable character history or deterministic progression; do not materialize a six-domain skill vector for every background person or persist derived community capability scores. Inactive updates remain bounded and event-driven.
+Keep the six domain bands as a compact profile; do not create separate proficiency vectors for every internal competency. Store detailed knowledge/learning history only where needed for role requirements, durable character history or deterministic progression. Inactive survivors use bounded, event-driven abstract updates; do not simulate per-action practice for every background person or persist derived community capability scores.
 
 ### 11.2 Specialist limits
 
