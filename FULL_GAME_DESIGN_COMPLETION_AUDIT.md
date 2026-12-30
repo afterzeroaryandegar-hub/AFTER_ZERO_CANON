@@ -1303,11 +1303,11 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 | W1.5 Traceable decisions and document authority | 2 | 2 | DECISIONS; SPECIALIST_DOCUMENT_REGISTER §§1–3, 7–9; registered source hierarchy. |
 | **W1 subtotal** | **10** | **10** | |
 | W2.1 World constraints, truth provenance and unknowns | 3 | 3 | WORLD_DISTRICT_BIBLE §§2–3; WORLD_TIMELINE_TRUTH_LEDGER §§2–8; fictional compact-city rule is Approved. |
-| W2.2 Character roster, relationships, availability and fates | 3 | 2 | CHARACTER_BIBLE §§5–12, 20; lifecycle and death/absence rules exist, but named cast and relationship/arc material remain Proposed. |
+| W2.2 Character roster, relationships, availability and fates | 3 | 3 | CHARACTER_BIBLE §§5–12, 20; seven named recurring profiles include identity, motivation, competence, limitations, relationships, knowledge boundaries, arcs, succession and content presence; relationship map and scenario/absence/fate rules are explicit. Proposed status remains a separate Product Owner approval gate and does not reduce design-coverage credit. |
 | W2.3 Primary faction/community roster and roles | 2 | 2 | FACTION_DOSSIERS §§4–9; FACTION_SIMULATION_COMMUNITY_MANAGEMENT §2; three primary communities are distinguished from service/work roles. |
 | W2.4 Quest/event lifecycle and consequence contracts | 4 | 3 | MAIN_QUEST_CATALOG §§2–7; SIDE_QUEST_DYNAMIC_EVENTS_CATALOG §§3, 6–12; reward ownership reconciled in Ownership Matrix §5.6. Some content and runtime edge cases remain Proposed/untested. |
 | W2.5 Endings, succession and no-successor continuity | 3 | 2 | MAIN_NARRATIVE_OUTLINE §§11–12; CHARACTER_BIBLE §11; continuity is specified, but ending families and successor criteria remain Proposed. |
-| **W2 subtotal** | **15** | **12** | |
+| **W2 subtotal** | **15** | **13** | |
 | W3.1 Survival needs, temperature/exposure and numeric baselines | 5 | 4 | PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN §§3, 5–7, 13; approved anchors exist, while selected mappings/tuning remain Proposed or require balance. |
 | W3.2 Injury, bite and infection state/treatment rules | 4 | 4 | Survival/Health §§8–10; COMBAT §10.5; explicit bite-only infection, thresholds, deadlines and treatment durations. |
 | W3.3 Combat, damage, weapon and defense interfaces | 4 | 3 | COMBAT §§4–16; hit/damage and bite event boundaries are specified; several protection/tuning values remain Proposed. |
@@ -1340,16 +1340,16 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 | W7.4 Persistence, restore ordering and content compatibility | 3 | 2 | Persistence §§5–10, 9.4; Ownership Matrix §§6–9.1, 8.4; populated logical field-owner register and fail-closed compatibility rules are documented, but exact typed schemas and executable restore compatibility are not demonstrated. |
 | W7.5 Gap classification, ownership and closure gates | 3 | 1 | W7 §§16–28 and Recovery checkpoints I–Q record targeted reconciliations and major gaps; the final exhaustive interface/reference sweep and complete criterion closure remain open. |
 | **W7 subtotal** | **15** | **10** | |
-| **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **80** | **80 points earned; 20 withheld against the criterion-level evidence above.** |
+| **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **81** | **81 points earned; 19 withheld against the criterion-level evidence above.** |
 
 **Interpretation and exclusions:**
-- The 80/100 is a document-coverage score against this audit rubric, not a claim that 80% of the game is built, balanced, tested or production-ready.
+- The 81/100 is a document-coverage score against this audit rubric, not a claim that 80% of the game is built, balanced, tested or production-ready.
 - Proposed content earns design-coverage points only where a sufficiently explicit rule/contract exists. It remains unapproved until the Product Owner reviews it.
 - No implementation, simulation, save/load, replay, failure-injection, playtest, usability or performance evidence is counted.
 - The largest withheld areas are incomplete content-field validation and scenario simulation (W4), open economic/governance balance and transition coverage (W5), final control/asset mappings (W6), and incomplete exhaustive interface/field-schema closure (W7). W2/W3 also retain Proposed cast/ending/tuning values.
 - Product Owner approval and production evidence remain separate gates. The 80 points must not be read as overall project completion or as closure of those gates.
 
-**Current scoring:** 80/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
+**Current scoring:** 81/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
 
 
 ### 3.84 W7 food freshness ownership across custody states (2026-12-30)
@@ -2212,4 +2212,14 @@ The roster index now also includes the nine recipe/work-order families. The cros
 **Scoring:** W4.2 remains 2/3. The new crosswalk improves traceability but does not populate missing content fields or validate every active entry; no point is added. The total documented design coverage remains 80/100, with 20 withheld.
 
 **Validation boundary:** static source-document comparison only. No generated data schema, automated catalog validator, content-reference scan, scenario simulation, asset validation, balance simulation or runtime test was run. No new content ID, recipe, module, building, archetype or MVP feature was created.
+
+## 65. Character roster design-coverage regrade — W2.2 full credit
+
+A scoring audit found that W2.2 had withheld one point because the named cast and relationship/arc material remained Proposed. This was inconsistent with the rubric's explicit rule that sufficiently explicit Proposed content may earn design-coverage credit while remaining unapproved.
+
+**Evidence rechecked:** CHARACTER_BIBLE.md §§5–12 and 20 provide seven named recurring character profiles with role/affiliation, identity, motivation, competence, limitations, relationships, knowledge boundaries, character arcs, succession/continuity, content presence and quest/event assignments. Sections 20.2–20.4 provide the relationship/contradiction map, content allocation, scenario availability, absence/missing/death distinctions and no-guaranteed-successor rules. WORLD_DISTRICT_BIBLE.md §13.1 remains the scenario start-state authority.
+
+**Regrade:** W2.2 changes from 2/3 to **3/3**. W2 subtotal changes from 12/15 to **13/15**. Total documented design coverage changes from 80/100 to **81/100**, with **19 points withheld**. No character content has been approved or promoted to Canon; all seven named profiles and their arcs remain Proposed pending consolidated Product Owner review.
+
+This is a rubric-consistency correction based on existing explicit design evidence, not a point earned by commit count or the recent ownership edits. No implementation, cast recording, voice, animation, playtest, usability or production evidence is claimed.
 
