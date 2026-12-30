@@ -1689,3 +1689,10 @@ Agriculture §§8.3.2–8.3.3 now define distinct animal host targets and group 
 Building §10.8 and the content roster now carry the same goat host/footprint reference. The nominal footprints are design targets only. Actual placed transforms, containment/collision/navigation/shelter evidence, source-water placement, local crop suitability, production balance and save/restore remain unvalidated.
 
 W4.2 remains **2/3** and total documented design coverage remains **97/100**. W7 remains IN PROGRESS; Full Game Design remains OPEN and NOT 100%. No new crop, animal, module, item, recipe or MVP feature is added. All proposals remain subject to domain-owner and Product Owner review.
+
+## 101. W4.2 proposed item/recipe JSON export progress — no score change
+The repository now contains item_catalog_full_game_v1.proposed.json (50 records) and recipe_catalog_full_game_v1.proposed.json (nine records). A focused read-only comparison parsed both JSON files, matched every exported ID to its Markdown source row, confirmed the eight item category counts, 72 unique item tags and 43 unique recipe-used tags, and verified Proposed/unassigned-asset statuses.
+
+Recipe input/output fields still retain source expressions and extracted item references rather than fully normalized typed quantity/alternative structures. The validator has not been run against a local checkout; no domain/runtime/save/asset/localization acceptance is claimed.
+
+W4.2 remains **2/3**; total documented design coverage remains **97/100**. Full-game design remains OPEN and NOT 100%.
