@@ -1257,3 +1257,13 @@ The field-owner register used a generic structural-delta family under both World
 
 **Validation boundary:** static field-owner and restore-contract review only. Exact building structural-delta schema, module-to-building commit protocol, damage/construction ordering, rollback/recovery and executable restore/failure tests remain open. No destruction, construction, runtime or save/load test was run. No design-coverage points are added for this ownership clarification.
 
+## 62. User preferences persistent field-owner coverage — Proposed
+
+Persistence §4 includes a Preferences row for language, input, audio, accessibility and display settings, and the main ownership matrix defines user preferences as a separate non-gameplay state domain. The populated logical field-owner register did not yet list that domain.
+
+**Correction applied:** added a Preferences row to Ownership Matrix §9.1 with language setting, input-binding profile, audio settings, accessibility settings and display settings. The row explicitly states that preferences are validated against supported options/platform capabilities, stored separately from gameplay world progression and cannot write gameplay state.
+
+**Cross-check:** CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§4 and 9.1; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§4 and 12; UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md.
+
+**Validation boundary:** static registry cross-check only. Exact platform settings APIs, migration behavior, device-specific binding compatibility and user-profile persistence tests remain open. No design-coverage points are added for adding an existing domain to the field register.
+
