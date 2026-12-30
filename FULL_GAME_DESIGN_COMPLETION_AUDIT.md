@@ -1606,3 +1606,13 @@ Economy §7.1.4 now defines a minimum viable scenario path rather than counting 
 A production path counts only if its first usable output can be committed before the protected reserve is exhausted; a 50–90 day crop cycle cannot satisfy an immediate opening path. Untreated water requires a reachable valid treatment path and all inputs. A seed that fails the gate is rejected/regenerated, never patched by spawning or teleporting stock.
 
 **Evidence boundary:** this is a Proposed design threshold only. The authored placement/route roster is not yet complete, so no actual seed-level path validation has been executed. No runtime or playtest evidence is claimed.
+
+---
+
+## 27. Local barter valuation and negotiation rule — Proposed
+
+Economy §11.2.1 now defines an explicit qualitative barter evaluation model without introducing a universal currency or numeric market price. Essential-resource availability bands use existing reserve thresholds: Critical below the 2-day protected reserve; Scarce from 2 to less than the 3-day operating target; Limited from 3 to less than 5 days; Common at 5 days or more. Non-consumable capability items use active service dependency and accessible usable alternatives.
+
+The evaluation order is explicit: hard authority/stock/condition/compatibility/route/reserve constraints first; then local need and surplus; then Fair/Favorable/Unfavorable offer classification. Unfavorable exchanges require a recorded emergency, political or relationship rationale. Trust affects credit/delivery confidence; route risk affects delivery terms. Negotiation is capped at one counteroffer. This is sufficient design coverage for W5.4; balance validation remains separate.
+
+**Evidence boundary:** document-level rule review only. No economy simulation, trade exploit test, balance test, scenario playtest or runtime validation was run. Barter/local-accounting remains Proposed pending Product Owner review.
