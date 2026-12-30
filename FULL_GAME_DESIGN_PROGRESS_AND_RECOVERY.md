@@ -494,3 +494,34 @@ A settlement becoming vacant/abandoned never implies all former occupants are de
 **Current status:** W2's scenario, cast, city and ending structure is now more coherent, but W2 remains in progress pending building catalog reconciliation, exact scenario occupancy/actor states, and event/quest fallback checks. W5 is now in progress because the shared community state vocabulary is drafted; economy, needs, governance and simulation values remain incomplete. W1 remains in progress; W3–W7 remain pending/in progress. Overall full-game design remains **NOT 100%**. No implementation is authorized.
 
 **Exact next action:** reconcile BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md against the new 18-archetype roster in WORLD_DISTRICT_BIBLE.md. Retire or merge candidate building types that exceed the bounded roster, preserve useful interior/landmark/level briefs only where they map to an approved archetype, and update document authority so the two catalogs cannot diverge. Then checkpoint.
+
+
+### Checkpoint P — Building catalog reconciled to the bounded 18-archetype roster (2026-12-30)
+
+Reconciled BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md with WORLD_DISTRICT_BIBLE.md Section 7.4. The earlier candidate catalog contained a much broader list (including a hospital wing, lab, security compound, mid-rise apartment, depot and other separate structures) that could have been misread as permission to expand the compact fictional city. That ambiguity is now closed.
+
+**Changes in BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md:**
+- Updated area-family rules to the four approved map areas; medical, security, agriculture and logistics are building/service functions, not extra districts.
+- Marked the earlier Section 6.1–6.6 candidate rows as superseded taxonomy, not additional authorized building archetypes.
+- Added Section 18 as the controlling 18-archetype crosswalk: eight Tier A authored anchors, eight Tier B modular types and two Tier C exterior/limited-access types.
+- Mapped all seven retained level-design briefs to existing roster entries.
+- Merged duplicate functions such as retail storage into warehouse, transport-depot service bays into garage/workshop, and checkpoint/watch-post into one optional small post.
+- Retired standalone mid-rise apartments, hospital wing, care facility, diagnostic lab, security station/depot/compound and multi-building outskirts compound.
+- Kept room grammars, landmarks and POIs from silently expanding the building roster.
+- Updated open content decisions to refer to four-area placement and the finite 18 archetypes, rather than an open-ended district/building count.
+
+**Authority order now explicit:**
+- WORLD_DISTRICT_BIBLE.md Section 7.4 controls the finite roster and four-area placement.
+- BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md Section 18 controls legacy candidate disposition and brief mapping.
+- BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md controls building behavior/access/destruction.
+- GDD.md controls product-level constraints.
+
+**File changed:**
+- BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md
+
+**Content commit:**
+- e2de63eae6e25972cd5419d614b428a6fc589c80
+
+**Current status:** W2's city/building taxonomy is reconciled at the document level. Remaining W2 integration includes exact per-scenario building occupancy/ownership/access states and quest/event fallback validation against the actual world state. W1 remains in progress; W3 and much of W4/W5/W6/W7 remain pending or in progress. Overall full-game design remains **NOT 100%**. No implementation is authorized.
+
+**Exact next action:** audit the 16 main quests, five retained side-quest templates and 13 active dynamic-event archetypes against the scenario-specific community and cast states and the finite building roster. For every content item, ensure at least one valid approach remains when a named character, community contact or building is absent, dead, undiscovered, occupied, blocked or destroyed. Update the quest/event catalog and Character Bible with a single fallback policy, then checkpoint.
