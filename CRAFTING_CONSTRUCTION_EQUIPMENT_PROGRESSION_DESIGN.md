@@ -117,6 +117,40 @@ The full-game baseline uses nine recipe/work-order families. This is a functiona
 - No recipe that creates infinite fuel, food, medicine, metal or other finite resources.
 - Recipe quantities, work durations and exact input substitutes remain Proposed/Needs Validation and are not invented in this roster.
 
+### 4.2 Representative recipe baseline — PROPOSED
+
+The nine families in Section 4.1 receive one representative baseline recipe each. These values provide a bounded starting point for balancing; they do not authorize additional recipes or items.
+
+| Recipe ID | Inputs (reserved before work) | Output / effect | Work time | Station / capability |
+|---|---|---|---:|---|
+| RCP_FOOD_MEAL_01 | 1 item.food.raw.ingredient + 1 item.water.treated + 0.10 unit item.material.fuel | 1 item.food.prepared.meal | 20 min | Food/water processing surface; basic food preparation |
+| RCP_WATER_TREAT_01 | 2 item.water.untreated + 0.25 unit item.material.fuel | 2 item.water.treated | 20 min | Food/water processing surface; safe heat/treatment capability |
+| RCP_FOOD_PRESERVE_01 | 2 item.food.fresh.produce + 0.25 unit item.material.fuel | 2 item.food.preserved | 45 min | Food/water processing surface; preservation capability |
+| RCP_TOOL_REPAIR_01 | 1 item.material.mechanical + 0.10 unit item.material.lubricant | Restore one condition band on one supported general/cutting/fastening/agricultural tool | 30 min | Hand work or general work surface; repair capability |
+| RCP_WORKSHOP_REPAIR_01 | 1 item.material.mechanical + 1 item.material.electrical + 1 item.material.metal.component | Restore one condition band on one compatible portable utility device or supported mechanical/electrical component | 60 min | Workshop repair bench; mechanical/electrical capability |
+| RCP_WEAPON_MAINT_01 | 1 item.material.metal.component + 0.10 unit item.material.lubricant | Restore one condition band on one supported existing weapon; does not create ammunition or a new weapon | 45 min | Melee: hand/general work; firearm: workshop bench and relevant capability |
+| RCP_GEAR_REPAIR_01 | 1 item.material.textile + 0.50 unit item.material.fastener | Restore one condition band on one supported soft clothing/gear item | 30 min | Hand work or general work surface; textile repair capability |
+| RCP_SHELTER_BUILD_01 | 2 item.material.wood.processed + 1 item.material.fastener | Construct one small barrier/door/storage-fixture build segment at a valid site | 120 min | General work surface or valid construction site; general hand-tool capability |
+| RCP_COMPOST_PLOT_01 | 1 item.agriculture.compost | Prepare one standard small plot for the next eligible planting cycle; no item output | 30 min | Eligible agricultural plot; agriculture system owns soil/plot state |
+
+**Quantity conventions:**
+- Item units follow ITEM_RESOURCE_CONTENT_CATALOG.md Section 6.12. Fractional units are allowed for bulk consumables such as fuel, lubricant and fasteners; the player UI presents a sensible measured quantity rather than hidden decimal noise.
+- Work time is in-game time and advances only while the work order is valid and its required worker/location/station conditions remain satisfied.
+- Repair restores one condition band at most per completed work order. It cannot restore an Inoperable item unless the item profile explicitly permits that repair.
+- Recipe outputs are existing catalogued items or condition/world-state changes. No recipe creates a new item identity outside the 50-item roster.
+- Meal preparation and preservation do not create net food quantity. Water treatment preserves source quantity. Compost preparation changes plot readiness, not crop yield directly.
+- The recipe table does not define nutrition values beyond the approved basic ration/water rules; prepared/preserved food effects require a separate declared Survival profile.
+
+**Transaction and interruption rules:**
+- Validate recipe, target, inputs, station, capability, destination and permissions before reserving anything.
+- Reserve all inputs at job start. For timed recipes, consume inputs when the first irreversible processing step begins; otherwise keep them reserved.
+- Cancellation before irreversible processing releases all inputs. Cancellation after processing returns only inputs not yet consumed; consumed inputs are not refunded.
+- If the station/site is destroyed or becomes invalid, pause or invalidate the work order and apply the same consumed/unconsumed rule; do not generate free partial output.
+- A completed work order commits output/effect exactly once. Save/load, duplicate event delivery or region activation cannot duplicate output or repair benefit.
+- If a worker becomes unavailable, work pauses unless the recipe explicitly supports safe unattended processing. No phantom labor is assigned.
+
+**Explicit exclusions remain:** no medicine or special infection medicine crafting; no ammunition/firearm manufacturing; no weapon attachments; no industrial-scale food/material production; no infinite fuel, food or component loops.
+
 ## 5. Recipe data contract
 
 Every recipe should use a stable identifier and explicit, testable inputs.
