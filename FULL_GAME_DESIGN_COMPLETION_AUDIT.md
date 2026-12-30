@@ -953,3 +953,21 @@ No arithmetic or ownership contradiction was found in the checked passages. The 
 **Status:** item identity and weight/stack crosswalk are internally complete at static specification level. W5 remains open for remaining numerical/balance data and W7 integration. W4 and W7 remain open; overall full-game design is not 100%.
 
 **Exact next action:** audit proposed food and animal-product FDSU conversions against crop yields, recipe outputs and community demand; identify any supply-equivalence or production-cycle imbalance before closing W5.
+
+
+### 3.63 W5 FDSU conversion and production-scale sanity check (2026-12-30)
+
+**Crosswalk result:** Economy food conversions, Agriculture crop/animal outputs, Crafting processing recipes and Item Catalog identities were compared. The defined transformations preserve the proposed FDSU totals: 0.5 FDSU raw ingredient to 0.5 FDSU prepared meal; two 0.5 FDSU fresh-produce batches to two 0.5 FDSU preserved-food packages; egg and milk outputs each map to 0.5 FDSU per catalogued unit. No item-ID mismatch was found in the 50-item roster pass.
+
+**Scale finding:** one standard crop plot yields approximately 0.19–0.45 FDSU/day when annualized across the proposed crop yield/cycle bounds. A small farmstead's maximum two plots therefore provide up to about 0.90 FDSU/day, approximately 4.1% of the 22-member community's 22 FDSU/day demand before interruptions, storage and distribution constraints. This confirms that the current small-farmstead crop baseline is supplemental, not autonomous community provisioning.
+
+**Director clarification — PROPOSED:** Agriculture §6.4.2 now states that yields are per standard plot and that community/field-scale capacity must be expressed as additional standard-plot-equivalents with explicit land, labor, water, protection and storage capacity. No silent yield multiplier or universal farm access is assumed.
+
+**File changed:** AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md.
+**Commit:** 6b1f4677fd5ee5fa81ad49df77defb58f07ffd31.
+
+**Validation:** static arithmetic and cross-document review only. No crop simulation, harvest/storage test, community balance simulation or Product Owner approval is claimed. The 0.19–0.45 FDSU/day range is a derived planning rate, not a tested production average.
+
+**Status:** FDSU transformations are internally consistent at specification level; agricultural production scale is now explicitly bounded as supplemental at small-farmstead scale. W5 remains open for water/feed numeric profiles and remaining system integration. W4/W7 remain open; overall full-game design is not 100%.
+
+**Exact next action:** inspect the W4 catalog deliverables and content acceptance matrix for incomplete content definitions, missing ownership, and unassigned final balance-data deliverables.
