@@ -5,6 +5,34 @@
 
 ## Current checkpoint
 
+### Checkpoint J — Recipe, equipment, vehicle and logistics identity reconciliation (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 6e9d72c6a522167421692947d913e2d1833d9d87. This head also contained the route-graph/journey reference alignment in WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §8.1.
+
+**Work completed:**
+- Added RCP_* recipe definitions and VEH_* vehicle archetypes to the shared owner-scoped identifier contract without creating new global namespaces.
+- Clarified that carried/equippable equipment resolves through the item catalog item_id; equipment_profile_id is behavior metadata, not a second physical identity. A separate equipment identity is allowed only for a separately catalogued non-inventory world device.
+- Clarified owner-scoped persistent record identity for journey, shipment/transfer, cargo manifest, occupant assignment, reservation and work-order records, separating record schema version from content-definition version.
+- Reconciled owner responsibilities: Vehicle owns physical vehicle state; Regional Simulation owns journey progress/outcome provenance; Inventory owns physical cargo custody; Economy/Storage owns site stock, reservations and transfer accounting; World/District owns route topology.
+- Recorded the nine-recipe and three-vehicle ID inventory and remaining runtime/transaction validation gaps in W7 and the Full-Game Design Completion Audit.
+
+**Files changed and commits:**
+- CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md — 697ac3b86ba491c1eacdaddb2e1bdee5f444b3c4.
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md — 4ba981f1e05f5cc855edc4aeced41190e8a14c69.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — a7fd9f9916044744b94eda3df51220f4a77628fe.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 96512fa526130e85069bf6402b5daa662f2b6aff.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint pointer update.
+
+**Validation:** targeted static inventory found nine distinct recipe IDs and three vehicle archetype IDs across the reviewed owner/consumer documents. No duplicate IDs were found in the checked owner rosters. No executable resolver, transaction replay, cargo-transfer, local/abstract journey-transition, save/load, migration, runtime, playtest or performance test was run.
+
+**Score/status:** 79/100 documented design coverage unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All full-game additions remain Proposed. Approved Canon and MVP 0.1 remain unchanged.
+
+**Unresolved / exact next action:** continue a complete item/recipe/equipment reference crosswalk and inspect vehicle/journey/shipment custody edge cases against the persistence transaction contract. Then close remaining numerical baselines and explicit abstraction boundaries without adding unnecessary micro-management.
+
+---
+
 ### Checkpoint I — Route, landmark, POI, room and construction reference integrity (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
