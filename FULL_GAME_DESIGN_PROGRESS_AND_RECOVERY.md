@@ -21,7 +21,7 @@
 - Updated Regional Simulation, ownership matrix, Save/Load, Vehicle, W7 and Full-Game Design Completion Audit.
 
 **Files changed and commits:**
-- WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md — 501e0cc141ec8a9220e9975485442e25828a5d63 and 4484889cdfcb1fb661b76bb52bb203fc530ae404 (the manifest lifecycle section was committed first; the line contract was committed after a failed no-write insertion attempt, so the verified final line-contract commit is 501e0cc141ec8a9220e9975485442e25828a5d63).
+- WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md — 4484889cdfcb1fb661b76bb52bb203fc530ae404 (shipment lifecycle); a27275be7dd2e35fa7d0eb05063e8df94abd8044 (quantity-conservation correction); 501e0cc141ec8a9220e9975485442e25828a5d63 (manifest-line contract).
 - CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md — 07530326ea345b043f5d95c7cdd2e4b7506a4b88.
 - SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md — 03b81ec29fdedd9a598501d72425477280275ed3.
 - VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md — 0a26daa1adc6b8b4037e2bbcf2d7c662d8cd30d9.
