@@ -285,7 +285,17 @@ Proposed repair tiers:
 
 Repairs may be partial. Outcomes must be predictable before resources are committed. Basic valid repairs should not randomly consume rare materials and fail without warning.
 
-Potential parts families: general mechanical materials, mobility/running-gear parts, electrical components, body/glass/access components, and service consumables. Avoid individual bolts, hoses, fuses, and fasteners unless a specific loop justifies them. Reuse economy/crafting standards.
+Potential parts families map to the shared item/resource roster; they do not create a second vehicle-only inventory catalog:
+
+| Vehicle repair function | Shared item/resource references |
+|---|---|
+| General mechanical | item.material.mechanical; item.material.metal.component |
+| Mobility / running gear | item.material.mechanical; item.material.metal.component; item.material.lubricant |
+| Electrical / accessories | item.material.electrical; item.utility.battery |
+| Body / glass / access | item.material.metal.component; item.material.glass |
+| Service consumables | item.material.lubricant; item.material.fuel |
+
+Avoid individual bolts, hoses, fuses, or vehicle-only component variants unless a specific gameplay loop justifies them. Repair recipes declare compatibility tags and consume shared resources through the crafting/economy transaction model.
 
 Maintenance is prompted by condition or known need, not arbitrary timers. Do not make upkeep a recurring full-time task.
 
