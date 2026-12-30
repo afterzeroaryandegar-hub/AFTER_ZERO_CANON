@@ -358,6 +358,10 @@ Vehicle cargo uses understandable limits. Weight is primary, consistent with the
 
 Each vehicle defines weight limit, optional coarse volume, enclosed/exposed status, access points, oversized-cargo tags, and protection profile. Do not simulate exact object placement in trunks or beds without clear gameplay value.
 
+**Cargo-weight calculation — PROPOSED:** vehicle cargo mass is the sum of each committed cargo quantity multiplied by that item's standardized carried-unit weight in ITEM_RESOURCE_CONTENT_CATALOG.md §6.12, including the packaging/container already included in that unit. For example, one litre of common vehicle fuel in its valid portable container contributes 0.75 kg; fuel already in the vehicle tank is excluded. The same physical quantity must leave player/site custody when it enters vehicle custody, so it cannot be counted twice. Vehicle load is derived from Inventory cargo records and is checked against the archetype's cargo-only kg limit; passenger mass remains excluded under §4.0.1.
+
+Bulk site/settlement stock measured only in litres, FDSU/WDSU or another abstract planning unit is not directly loadable as vehicle cargo. It must first have a valid physical portable-unit/container representation and conversion profile; no empty container, packaging, liquid mass or stock quantity is created implicitly. The three baseline vehicles have no assumed bulk-liquid tank or special freight module. If a stock type has no valid carried-unit profile, vehicle loading fails closed until one is authored.
+
 ### 9.2 Transfer transaction
 
 A transfer must:
