@@ -651,3 +651,8 @@ The 51-definition count recorded in §3.5 was an early candidate/roster count an
 5. Exact building-instance counts/placement, unique landmark decisions and room-graph prototypes (level-design work, not a reason to expand the 18 archetypes).
 
 No runtime or target-hardware validation is claimed. Overall full-game design remains NOT 100%; W5 and W7 remain open. No implementation is authorized before final Product Owner review.
+
+
+### 3.46 W4 Product Owner review packet prepared — 2026-12-30
+
+Created `W4_PRODUCT_OWNER_REVIEW_PACKET.md` on the current working branch. It separates four Product Owner decisions (50-item roster, MVP physical weapon, proposed food/freshness baselines, deterministic building-stock model) from validation/production tasks (playtests, seed simulation, save compatibility, localization/assets and level prototypes). The packet is explicitly Draft; no decision or product change is treated as approved. W4 remains IN PROGRESS pending review and validation gates.
