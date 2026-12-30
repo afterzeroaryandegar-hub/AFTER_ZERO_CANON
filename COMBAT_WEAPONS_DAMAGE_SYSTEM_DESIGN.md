@@ -396,7 +396,7 @@ A proposed conceptual pipeline:
 7. Emit combat feedback and an auditable event.
 8. Persist the resulting state according to save rules.
 
-The exact formula and numerical values remain open for prototype testing. Avoid opaque stacks of multipliers that are difficult to tune or explain.
+The proposed calculation order is defined below; final per-item numerical tuning, injury thresholds, and any resistance values beyond the proposed localized protection profiles remain open for prototype testing. Avoid opaque stacks of multipliers that are difficult to tune or explain.
 
 **Proposed damage calculation order and condition ownership:**
 1. Start from the role's base damage band.
@@ -478,7 +478,7 @@ The preferred defensive order is not a mandatory player script, but a design hie
 
 ### 11.2 Armor and protective clothing
 
-Protection should be localized or category-based only to the extent that it improves clarity. It may reduce selected damage or bite risk, but must not create invulnerability. Protection condition and fit can matter, but maintenance complexity must remain proportionate.
+Protection should be localized or category-based only to the extent that it improves clarity. It may reduce selected non-bite damage, but must not create invulnerability. The baseline provides no bite-prevention or infection-prevention value. Protection condition and fit can matter, but maintenance complexity must remain proportionate.
 
 **Proposed baseline protection values:**
 - Protective headgear reduces damage to the head from impact/cut/projectile channels by **15%**.
