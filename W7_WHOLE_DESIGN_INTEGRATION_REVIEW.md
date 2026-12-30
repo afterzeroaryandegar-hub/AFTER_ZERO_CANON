@@ -910,3 +910,21 @@ The skill document now defines bounded holder scopes, acquisition/study/teaching
 **Critical invariants:** no membership-wide broadcast; no automatic learning from proximity or inventory visibility; no promotion of rumor/report to world truth; no procedural competence from faction reports; no duplicate acquisition on restore; no automatic transfer of a deceased specialist's personal knowledge. Institutional records can survive while operational capability is lost.
 
 **Validation boundary:** static ownership, lifecycle and restore-contract review only. No runtime knowledge propagation, teaching, task assignment, save/load, migration or performance tests were run. All refinements remain Proposed; no MVP 0.1 or approved Canon behavior changed.
+
+---
+
+## 41. Formal teaching-session and delegated-training integration — Proposed
+
+The formal teaching review turns the prior high-level teaching bullets into a bounded session contract without inventing numerical balance values.
+
+- A teaching session has a stable identity/version, named instructor and learners, subject definition/version, eligibility evidence, time/location/access, required tools/materials/reservations, lifecycle state, valid progress and per-learner outcome references.
+- Instructor eligibility requires personally held subject knowledge and current competency; a manual or community reputation is insufficient.
+- Each learner is individually eligible and explicitly named. No automatic group/member-wide learning occurs.
+- Valid completed progress may survive interruption; uncompleted work does not award completion. Resumption revalidates participants and resources.
+- Each learner's result is independently committed and idempotent. One learner's failure does not revoke another's completed result.
+- Community/Faction owns task assignment/delegation status. Character/Progression owns eligibility, learning progress and acquisition outcomes. Time, Building/World and Inventory/Economy retain their respective authority over time, access and physical resources.
+- Persistence now restores nonterminal session state and reservations safely, without replaying learning or duplicating outcomes.
+
+Exact competency thresholds, duration, group-size limits and progress rates remain OPEN for prototype/balance validation.
+
+**Validation boundary:** static task/owner/persistence contract review only. No training simulation, participant scheduling, resource reservation, save/load, runtime or playtest test was run. All refinements remain Proposed; MVP 0.1 unchanged.
