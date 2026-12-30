@@ -2854,3 +2854,30 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W5 remains open pending UI/management review, representative scenario validation and Product Owner review. W4/W7 remain open; overall design is not 100%.
 
 **Exact next action:** inspect the authoritative community UI specification and representative authored scenarios, then prepare W5 closeout evidence without expanding system scope.
+
+
+### Checkpoint BAB — W5 community UI and transition scenario specification (2026-12-30)
+
+**Work completed:**
+- Added a full-game community-management UI hierarchy to UX §8.3: urgent needs/coverage, actionable commitments/blocked work, grouped population/capacity, travel/support responsibility, and player-authority decisions.
+- Added safeguards against spreadsheet-like micromanagement, hidden-information leakage, stale/pending handoff misrepresentation, noisy repeated alerts and permanent exploration HUD clutter.
+- Added five UI acceptance scenarios and five Community Simulation scenarios for recruitment, guest hosting, travel handoff, player-created community transfer and save/load transition integrity.
+- Linked W5 closeout validation to the UX contract.
+
+**Files changed:**
+- `UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md`
+- `FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md`
+- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md`
+- `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md`
+
+**Commits:**
+- UX management contract: `10df1ff9aa6db2936a2895bffb2618f69ef5537d`
+- Community transition scenarios: `804ed2e96875c75dab50fa1ae18d18acb3d0dcc3`
+- W5 UI validation linkage: `0b5cd227cf185367b0ce3d16e3020c24221da605`
+- Audit: `b6976a3386e778cfc84504ea6a92fe1ad8b6d9e0`
+
+**Validation:** document-level consistency only; proposed scenarios have not been executed and UI usability has not been tested. No MVP expansion or Product Owner approval is claimed.
+
+**Status:** W5 UI/scenario requirements are specified but not validated. W5 remains open pending scenario traceability/execution, usability validation, Product Owner review and W7 integration. W4/W7 remain open; overall design is not 100%.
+
+**Exact next action:** cross-check the new scenario set against authoritative system owners and existing acceptance criteria, identify missing dependencies or unresolved assumptions, and prepare W5 closeout evidence.
