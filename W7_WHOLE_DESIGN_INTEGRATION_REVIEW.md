@@ -1750,3 +1750,12 @@ All 56 Markdown files in the current working branch were fetched for a static up
 The scan exposed duplicate numbered H2 headings in eight specialist files and in the Audit/W7 records. Those collisions have been disambiguated and targeted rechecks found no remaining duplicates in the ten affected files.
 
 This does not verify section anchors, paragraph-level authority, normative values, ownership, state transitions or every stable ID. W7.1 remains **2/3**; W7 remains IN PROGRESS; Full Game Design remains OPEN and NOT 100%. Overall design coverage remains **97/100**.
+
+
+## 112. W7.1 content-definition versus runtime-state ownership crosswalk — partial, no score change
+
+Matrix §9.1 now includes the placed building graph/anchor reference families and exact item/recipe/module reference context. New §9.4 explicitly maps immutable definitions in Item Catalog, Crafting, Building Catalog, Construction, Agriculture/Husbandry, Vehicle and station classes to their mutable instance and transaction owners.
+
+The Content Identity Contract now registers the Proposed building-graph and module-repair-profile definition namespaces and distinguishes graph-local keys, placed anchor instances and non-persistent registry-local `binding_key`. The module export records repair-profile version separately; the checker checks graph ID/version and repair-profile version tuples.
+
+This closes a focused ownership/identity alignment for the four new exports, not the entire paragraph-level audit. W7.1 remains **2/3**; W7 remains IN PROGRESS; Full Game Design remains OPEN and NOT 100%; total design coverage remains **97/100**. Runtime restore, transaction tests, local checker execution and owner review remain open.
