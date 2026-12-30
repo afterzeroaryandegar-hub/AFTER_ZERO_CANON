@@ -1407,3 +1407,13 @@ The score measures documented design coverage only. Proposed material can earn c
 
 W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. Further work must close actual missing contracts and validation/reference gaps, not add points for commit volume or wording cleanup.
 
+## 77. W4.5 scenario fairness, scarcity and deterministic-supply design-coverage regrade
+
+ECONOMY §§7.1.3–7.1.5 already define exact scenario opening stock (2 FDSU + 2 WDSU), S01/S02/S03 food and water path guarantees, the two-distinct-path S03 requirement, special-medicine primary/fallback access, exact path-validity checks, two-in-game-day non-home resupply, seed rejection rather than spawned/teleported stock, deterministic seed/scenario/building/category keys, persistent no-reroll stock, no generic respawn and post-resolution guarantee validation. WORLD_DISTRICT §13 defines the three scenario start states.
+
+W4.5 is regraded from 2/3 to **3/3**. W4 subtotal becomes 14/15 and total documented design coverage becomes **87/100**, with 13 points withheld. Seed/scenario simulation and cross-catalog execution remain QA/validation tasks; no simulation run or pass is claimed. All scenario and stock details remain Proposed pending Product Owner review.
+
+**Evidence:** ECONOMY §§5–8, 17 and 20; WORLD_DISTRICT §13; Audit §§4.1, 77 and 78.
+
+**Boundary:** this is a design-coverage correction. It does not claim deterministic generation has been implemented, tested or proven across seeds.
+
