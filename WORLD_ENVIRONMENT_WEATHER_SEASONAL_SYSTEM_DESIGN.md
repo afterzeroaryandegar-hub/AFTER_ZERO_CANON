@@ -73,9 +73,10 @@ These values are product decisions. This document does not change them.
 - Frame drops must not create runaway world-time advancement.
 
 ### 2.5 Canon unknowns that remain unknown
-- The starting season is not established. GDD 1.1 proposes a four-season calendar as a design option; it is not approved Canon.
-- The city is fictional and compact; no real-world city or country is required. The exact fictional climate, calendar date, and annual weather profile are not established.
-- تقویم منتخب در این نسخه پیشنهادی، تقویم استاندارد گریگوری با 12 ماه، سال عادی 365روزه و سال کبیسه 366روزه است. چهار فصل سه‌ماهه‌اند و طول دقیق هر فصل از طول واقعی ماه‌ها پیروی می‌کند؛ جزئیات در بخش 7 ثبت شده است.
+- The opening date and starting environmental conditions are not established.
+- The city is fictional and compact; no real-world city or country is required. Its exact climate and annual weather profile remain separate from calendar localization.
+- The proposed world clock supports two accurate calendar presentations: Gregorian for English UI and Solar Hijri for Persian UI. Both display the same authoritative in-game day and time; language changes presentation only.
+- Solar Hijri month lengths are six 31-day months, five 30-day months, and Esfand at 29/30 days. Leap years must follow a validated implementation of the official astronomical Solar Hijri calendar, not a fixed 33-year approximation.
 - The initial temperature and weather at the opening of the game are not established.
 
 No example or tuning scenario in this document may be mistaken for a canon fact about the opening scenario.
@@ -249,16 +250,23 @@ Seasons should change the world gradually and create planning opportunities. The
 ### 7.2 Seasonal phases
 A proposed implementation may represent a season as a sequence of phases such as onset, established, transition, and end. This is a modeling option, not a decision about the number or names of seasons.
 
-طرح تکمیل‌شده پیشنهادی از تقویم گریگوری استفاده می‌کند: سال عادی 365 روز، سال کبیسه 366 روز و 12 ماه با طول واقعی. فصل‌ها سه‌ماهه و بر پایه ماه‌های تقویم‌اند: بهار مارس تا مه (92 روز)، تابستان ژوئن تا اوت (92 روز)، پاییز سپتامبر تا نوامبر (91 روز) و زمستان دسامبر تا فوریه (90 روز در سال عادی و 91 روز در سال کبیسه). نام ماه‌ها در رابط متناسب با زبان انتخابی نمایش داده می‌شود. این انتخاب فقط تقویم را واقعی و قابل‌فهم می‌کند؛ شهر همچنان خیالی و اقلیم آن مستقل و ساده باقی می‌ماند.
+مدل پیشنهادی تقویم دو نمایش واقعی و هم‌ارز دارد:
+
+- **English UI:** Gregorian calendar؛ ۱۲ ماه با طول واقعی، ۳۶۵ روز در سال عادی و ۳۶۶ روز در سال کبیسه. قاعده کبیسه: بخش‌پذیری بر ۴، به‌جز سال‌های قرنی که فقط در صورت بخش‌پذیری بر ۴۰۰ کبیسه‌اند.
+- **Persian UI:** Solar Hijri calendar؛ فروردین تا شهریور هرکدام ۳۱ روز، مهر تا بهمن هرکدام ۳۰ روز و اسفند ۲۹ یا ۳۰ روز. کبیسه باید مطابق الگوریتم معتبر تقویم رسمی هجری شمسی و محاسبه نجومی اعتدال بهاری تعیین شود؛ چرخه ۳۳ساله ثابت و تقریبی کافی نیست.
+- هر دو نمایش به یک زمان/روزشمار authoritative متصل‌اند. تغییر زبان فقط تاریخ و نام ماه را تبدیل می‌کند و نباید زمان، فصل، رویداد، کشاورزی، ذخیره یا شبیه‌سازی را تغییر دهد.
+- فصل‌ها یک وضعیت مشترک در جهان‌اند و از زبان رابط مستقل هستند. در نمایش شمسی، بهار فروردین–خرداد (۹۳ روز)، تابستان تیر–شهریور (۹۳ روز)، پاییز مهر–آذر (۹۰ روز) و زمستان دی–اسفند (۸۹ روز در سال عادی و ۹۰ روز در سال کبیسه) هستند. در نمایش میلادی، همان لحظه‌های فصلی به تاریخ میلادی متناظر تبدیل می‌شوند؛ تغییر زبان نباید مرز فصل را جابه‌جا کند.
+- تاریخ شروع بازی و فصل آغازین هنوز تعیین نشده‌اند. شهر همچنان خیالی و اقلیم آن مستقل از تقویم نمایشی باقی می‌ماند.
 
 ### 7.3 Calendar and leap-year rules
 
-- Use the Gregorian month sequence and month lengths: January 31, February 28/29, March 31, April 30, May 31, June 30, July 31, August 31, September 30, October 31, November 30, December 31.
-- A year is leap when divisible by 4, except century years unless divisible by 400.
-- The four broad seasons use three calendar months each: Spring (March–May), Summer (June–August), Autumn (September–November), Winter (December–February).
-- Season lengths are derived from month lengths, not forced to equal 90 days. In a common year they are 92, 92, 91 and 90 days; in a leap year winter is 91 days.
-- The game calendar is an in-world calendar. It does not need to match the player's real current date or real-world clock.
+- The world clock has one authoritative day/time sequence. Calendar systems are presentation/conversion layers and cannot advance or alter simulation time.
+- Gregorian display uses the real 12-month sequence and month lengths; common years have 365 days, leap years 366 days, using the Gregorian century rule.
+- Solar Hijri display uses the real Persian month sequence: Farvardin–Shahrivar 31 days each; Mehr–Bahman 30 days each; Esfand 29 or 30 days. Leap years must use a validated official astronomical Solar Hijri algorithm, not a simplified fixed 33-year cycle.
+- Persian UI displays Persian month names and Solar Hijri dates. English UI displays Gregorian month names and dates. Date conversion must be deterministic and bidirectional for the supported in-game date range.
+- The four seasons are a single world-state classification independent of UI language. In Solar Hijri display: Spring (Farvardin–Khordad, 93 days), Summer (Tir–Shahrivar, 93 days), Autumn (Mehr–Azar, 90 days), Winter (Dey–Esfand, 89 days in common years / 90 in leap years). Gregorian UI displays the corresponding Gregorian dates for those same seasonal boundaries.
 - The opening date and starting season remain a separate narrative choice; no opening date is invented by this calendar decision.
+- The in-world calendar does not need to match the player's real current date or real-world clock.
 
 ### 7.4 No canonized opening season
 The opening season, initial weather, date, and exact local climate remain unspecified. The city is fictional; no real-world location needs to be chosen. Level design and narrative content must use neutral placeholders or explicitly labeled test scenarios until an opening condition is deliberately selected.
