@@ -3576,3 +3576,6 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Validation:** source-section and document review only. The numerical score was checked to sum to 79/100; it is not a project-completion percentage or production-readiness claim.
 
 **Exact next step:** continue W7's remaining high-risk interface audit: field-level persistence registry, exact transaction schemas/recovery semantics, content-reference compatibility, and unresolved cross-workstream dependencies. Re-score only if traceable design evidence changes; preserve Product Owner approval and production evidence as separate gates.
+
+
+**BAC audit chronology correction:** after the initial grading commit, Audit entries 3.80 and 3.81 were moved before §4 so all numbered audit entries remain in chronological §3 and the criterion-level scoring remains under §4. W7 evidence references were aligned to passes 1–12. Audit correction commit: 65a985e3a7fa1997bfd1968c5616734112c5a894. The correction changes document ordering and traceability only; the 79/100 rubric and earned points are unchanged.
