@@ -159,6 +159,14 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Static check: 50 item IDs, 50 weight rows, 50 unique mappings, no missing/extra/duplicate row.
 - Values remain Proposed/Needs Validation; W4 remains open for condition profiles, recipe quantities/durations, vehicle capacity/fuel/repair values and loot balance.
 
+### 3.11 Progress update — 2026-12-30 (quantitative recipe baseline)
+
+- Nine representative recipe IDs now have proposed input/output quantities, work durations and workstation/capability requirements.
+- Static cross-check confirms every referenced item ID exists in the 50-item roster; no new item identity is introduced by crafting.
+- Work orders reserve inputs, return only unconsumed materials on cancellation/interruption, and commit output/effects once.
+- Medicine/special infection medicine crafting, ammunition/firearm manufacture, attachment trees and infinite resource loops remain excluded.
+- W4 remains in progress pending balance validation and vehicle quantitative data.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
