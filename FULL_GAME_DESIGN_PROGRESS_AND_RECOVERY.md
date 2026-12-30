@@ -5,6 +5,34 @@
 
 ## Current checkpoint
 
+### Checkpoint Z — Twelve-module construction content-readiness register (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 10218e1967f2a21d48372bba1bbc2837a0c3dca7 (Checkpoint Y).
+
+**Work completed:**
+- Added a 12-row module-by-module content-readiness register in Construction §11.2.5, identifying candidate host/anchor boundaries, capability owners and missing content for each module.
+- Confirmed only the barrier-segment module has a module-specific installation recipe/time baseline: 2 processed-wood bundles + 1 fastener pack; 120 in-game minutes. This is not a universal installation recipe.
+- Distinguished the existing RCP_WATER_TREAT_01 processing recipe from construction installation cost, throughput and host geometry for the water-treatment module.
+- Recorded the open host/anchor, footprint, capacity, materials, labor/time, maintenance, durability and salvage profiles for the other modules without inventing values.
+- Kept operating inputs (irrigation, animal feed/water, food processing inputs) separate from module-installation costs and owned by their respective domains.
+- Updated Construction, W7 and Full-Game Design Completion Audit. The 12-module and 18-building rosters remain unchanged.
+
+**Files changed and commits:**
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md — cc59385e4af06c427ef30355d3eaa75e566a7c18.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — bfeb2e9ded3b54ac8142e50a26f87a33e7d65936.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 9339104accdcb4c8029291ff86efda1d2b593dff.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
+
+**Validation:** static module-roster/source crosswalk only. No placement, capacity, material reservation, labor scheduling, build-time, durability, salvage, runtime or playtest validation was run.
+
+**Score/status:** documented design coverage remains 79/100; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All module details remain Proposed; approved Canon and MVP 0.1 unchanged.
+
+**Unresolved / exact next action:** continue by checking the 12-module register against the 18 building archetypes and authored room/portal/fixture anchors to identify exact host candidates and invalid combinations. Do not convert candidate hosts into approved placement facts without the relevant level-design brief.
+
+---
+
 ### Checkpoint Y — Vehicle cargo-mass aggregation and bulk-stock eligibility (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
