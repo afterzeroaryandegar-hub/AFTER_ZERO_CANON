@@ -318,9 +318,11 @@ Conversion from physical stock into community supply equivalents:
 | item.food.raw.ingredient | 0.5 potential FDSU per 0.5 kg batch; counts as usable supply only when a valid preparation station/capability, safe water and fuel are available |
 | item.animal.product.egg | 0.5 FDSU per six-egg carton |
 | item.animal.product.milk | 0.5 FDSU per 1 L container |
-| item.water.safe.drink | 0.5 WDSU per 0.5 L bottle |
-| item.water.treated | 0.5 WDSU per 0.5 L bottle |
+| item.water.safe.drink | 0.25 WDSU per 0.5 L bottle |
+| item.water.treated | 0.25 WDSU per 0.5 L bottle |
 | item.water.untreated | 0 WDSU until valid treatment confirms it safe |
+
+**Planning interpretation:** 1 WDSU represents 2.0 L of safe drinking-water equivalent per supported adult-day; therefore four 0.5 L bottles provide 1 WDSU. This is a Proposed community-planning baseline, not a player Thirst-meter conversion and not a claim that all cooking, hygiene, cleaning or agricultural water demand is included. Those uses remain governed by their owning production/activity rules and must not be silently charged again to the daily drinking-water ledger. Physical bottles remain the sole stock; WDSU is only the derived planning equivalent.
 
 Processing is supply-neutral: meal preparation and preservation must preserve total FDSU; water treatment preserves physical volume and converts untreated water into safe WDSU only after validation. No recipe creates net food or water supply.
 
