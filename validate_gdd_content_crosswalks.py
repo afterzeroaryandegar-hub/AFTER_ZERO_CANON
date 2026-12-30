@@ -176,10 +176,10 @@ def main() -> int:
     module_binding_records = building_graph_export_data.get("module_anchor_bindings", [])
     if len(module_binding_records) != 20 or building_graph_export_data.get("module_anchor_binding_count") != 20:
         errors.append("building graph JSON export must contain exactly 20 module anchor bindings")
-    exported_binding_ids = [record.get("binding_key") for record in module_binding_records]
-    if len(set(exported_binding_ids)) != 20:
-        errors.append("module anchor binding IDs are not unique")
-    if any(not re.fullmatch(r"[a-z0-9][a-z0-9_-]*(?:\.[a-z0-9][a-z0-9_-]*)+", key or "") for key in exported_binding_ids):
+    exported_binding_keys = [record.get("binding_key") for record in module_binding_records]
+    if len(set(exported_binding_keys)) != 20:
+        errors.append("module anchor binding keys are not unique")
+    if any(not re.fullmatch(r"[a-z0-9][a-z0-9_-]*(?:\.[a-z0-9][a-z0-9_-]*)+", key or "") for key in exported_binding_keys):
         errors.append("module anchor binding keys violate the catalog-local token grammar")
     if {record.get("module_definition_id") for record in module_binding_records} != set(active_modules):
         errors.append("module anchor export does not cover exactly the active module roster")
@@ -195,22 +195,22 @@ def main() -> int:
         source_key = (module_id, source_expr.get("candidate_host"), source_expr.get("graph_and_local_key"), source_expr.get("fixture_binding"))
         source_row = source_binding_by_key.get(source_key)
         if source_row is None or record.get("eligibility_note") != source_row[4]:
-            errors.append(f"module anchor binding does not match source row: {record.get('binding_id')}")
+            errors.append(f"module anchor binding does not match source row: {record.get('binding_key')}")
         if not set(record.get("candidate_host_definition_ids", [])).issubset(set(building_ids)):
-            errors.append(f"module anchor binding references unknown host building: {record.get('binding_id')}")
+            errors.append(f"module anchor binding references unknown host building: {record.get('binding_key')}")
         graph_id = record.get("graph_id")
         if graph_id and graph_id not in graph_id_set:
-            errors.append(f"module anchor binding references unknown graph: {record.get('binding_id')}")
+            errors.append(f"module anchor binding references unknown graph: {record.get('binding_key')}")
         if graph_id:
             host = graph_to_building.get(graph_id)
             if host not in record.get("candidate_host_definition_ids", []):
-                errors.append(f"module anchor binding graph/host mismatch: {record.get('binding_id')}")
+                errors.append(f"module anchor binding graph/host mismatch: {record.get('binding_key')}")
             graph_record = next((g for g in graph_export_records if g.get("graph_id") == graph_id), {})
             local_expression = record.get("room_or_portal_local_key_expression", "")
             for local_key in re.split(r"\s+OR\s+", local_expression):
                 local_key = local_key.strip()
                 if not any(local_key in {node.get("local_key"), node.get("qualified_local_key_expression")} for node in graph_record.get("nodes", [])) and not any(local_key in {edge.get("local_portal_key"), edge.get("qualified_local_portal_key_expression")} for edge in graph_record.get("portal_edges", [])):
-                    errors.append(f"module anchor binding local key unresolved: {record.get('binding_id')}/{local_key}")
+                    errors.append(f"module anchor binding local key unresolved: {record.get('binding_key')}/{local_key}")
 
 
     module_export_records = module_export_data.get("records", [])
