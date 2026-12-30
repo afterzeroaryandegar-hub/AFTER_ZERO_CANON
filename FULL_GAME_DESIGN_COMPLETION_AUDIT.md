@@ -186,6 +186,15 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Vehicle-specific repair/recovery times, inputs and effects are defined; generic crafting recipes are explicitly excluded from vehicle repair.
 - W4 remains open for loot balance, recipe/scarcity validation and item condition profiles. Overall design remains NOT 100%.
 
+### 3.12 Progress update — 2026-12-30 (item condition and repair)
+
+- Four discrete condition bands now govern melee weapons, firearms, selected tools and head/body protective gear, with bounded use/impact thresholds.
+- Vehicle condition remains the separate GDD 0–100/five-band model.
+- Perishable food remains batch freshness/safety; seeds have no routine viability decay; all other item families have no condition unless an authored event explicitly disables a device.
+- Inventory is the single writer for physical item condition; Combat/Crafting submit validated events and do not duplicate durability.
+- Weapon/tool/gear repair is mapped to existing recipes; vehicle repair remains system-specific.
+- W4 remains open for loot stock balancing and recipe/scarcity validation; full design remains NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
