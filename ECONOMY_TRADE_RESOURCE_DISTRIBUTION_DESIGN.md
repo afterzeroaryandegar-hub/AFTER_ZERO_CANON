@@ -253,15 +253,52 @@ A site must not refill merely because the player leaves and returns, reloads a s
 
 ### 7.1 District identity
 
-Use the six approved district families as distribution context:
-- Residential: household supplies, food, clothing, tools, personal goods.
-- Commercial: packaged goods, consumer items, specialist retail stock, storage.
-- Industrial: materials, components, tools, maintenance supplies, justified fuel or machinery.
-- Medical: medical supplies and care equipment, with controlled access and finite stock.
-- Military/Security: specialized equipment and information, limited and plausibly controlled.
-- Outskirts: natural/production resources, materials, and transport opportunities where justified.
+Use the four approved map areas as the only geographic distribution context:
 
-These are resource tendencies, not guaranteed loot tables or a promise that every district contains every listed item.
+| Map area | Typical resource tendencies | Embedded service/building functions |
+|---|---|---|
+| Residential | Household food/water, clothing, ordinary tools, small personal supplies and limited first-aid items | Homes, shared shelter and neighborhood services |
+| Central/Commercial | Packaged goods, general retail stock, food/water trade, records, office supplies and the city's concentrated medical stock | Grocery, small shops, pharmacy, civic office and the single small medical center |
+| Industrial/Services | Timber/metal/components, repair tools, electrical/mechanical parts, maintenance supplies, limited fuel and utility equipment | Main workshop, warehouse, garage and small municipal utility facility |
+| Outskirts | Crop/animal inputs and outputs, locally gathered resources, farm tools, limited materials and roadside transport supplies | Farmstead/garden, agricultural shed and optional roadside service stop |
+
+Medical, security, agriculture and logistics are building/service-use functions inside these four areas, not separate districts. Medical items may exist in small amounts in homes or shared stores, but specialist medical stock is concentrated in the clinic/pharmacy/controlled community supply. Security equipment is limited and may occur in a small optional watch post or shared stores; there is no military district or guaranteed weapons cache.
+
+These are resource tendencies, not guaranteed loot tables or a promise that every building contains every listed item.
+
+### 7.1.1 Building-archetype distribution matrix — PROPOSED
+
+The matrix below maps the finite 18 building archetypes from WORLD_DISTRICT_BIBLE.md 7.4 to plausible resource categories. It is a category-eligibility guide, not a fixed quantity, probability or guaranteed loot table.
+
+| Building archetype | Plausible resource categories | Stock character / access |
+|---|---|---|
+| Starting home | Basic food/water, clothing, household tools, physical records, very limited first aid | Small finite opening stock; opening balance is authored separately. |
+| Shared community hall/shelter | Bulk food/water, clothing, general tools, dressings/medicine, records and shared equipment | Community-owned, reserved/allocated stock; access governed by the actual community state. |
+| Small medical center | Dressings, general medicine, medical tool kit, physical records, safe water and controlled special medicine source | Finite controlled stock; special medicine is governed by Survival 9.6, not random loot. |
+| General grocery | Basic and preserved food, fresh produce where appropriate, safe/untreated water | Finite retail stock; perishables use batch quality states. |
+| Main workshop | General tools, wood/metal/components, fasteners, lubricant and limited fuel | Finite site stock plus documented repair/production outputs. |
+| Warehouse/cargo storage | Bulk food, materials, components, equipment or fuel according to a recorded manifest/history | Finite custody-tracked cargo; no arbitrary mixed high-value loot. |
+| Small municipal utility facility | Electrical/mechanical components, batteries, tools and compatible fuel | Finite service stock tied to an actual utility node; not a general loot warehouse. |
+| Small farmstead/garden | Seed batches, compost, agricultural tools, feed, fresh produce, eggs/milk and water where available | Production output is renewable only under plot/group, season, labor, feed and water constraints. |
+| Detached/row houses | Household food/water, clothing, tools, physical records and rare first aid | Small finite household stock; varied occupancy/looting state. |
+| Small apartment block | Household goods, shared storage, limited food/water and records | Aggregate/household stock; no assumption that every unit is occupied or stocked. |
+| Local pharmacy | General medicine, dressings, medical tools and controlled special medicine source where authored | Finite, access-controlled stock; no guaranteed special medicine in every pharmacy. |
+| Hardware/general-goods shop | Hand tools, cutting/fastening tools, fasteners, batteries, light sources and general materials | Finite retail stock; item compatibility remains explicit. |
+| Small civic/service office | Physical records, maps, keys/access credentials, batteries and ordinary office supplies | Information may persist after stock is depleted; knowledge is separate from paper custody. |
+| Garage/vehicle repair | Mechanical components, lubricant, limited fuel, batteries and compatible tools | Finite service/repair stock; vehicle parts are not universally compatible. |
+| Agricultural shed/tool store | Seed batches, compost, feed and agricultural tools | Stock tied to the farm/producer; seasonal and ownership constraints apply. |
+| Small roadside service stop | Limited fuel, water, basic food, batteries and vehicle maintenance items | Optional finite stock; no guaranteed fuel, safe route or functioning service. |
+| Optional small watch post | Portable light, batteries, local communication device, limited protective gear and records | Optional and limited; no weapon cache, military supplies or mandatory quest item guaranteed. |
+| Large industrial shell | Scrap, limited mechanical/electrical components and salvageable materials | Exterior/limited access; no full factory inventory or guaranteed rare components. |
+
+**Distribution constraints:**
+- The table uses only the 18 archetypes; no hospital wing, laboratory, military compound, transport depot or additional district is introduced.
+- Building type establishes plausible categories, not actual item presence. The instance's history, occupancy, access, prior looting, damage and recorded custody determine actual stock.
+- High-value items require a plausible source and custody/provenance. A building's category cannot create an item without a stock/placement record.
+- Special infection medicine uses the Survival system's deterministic primary/fallback access entitlement. Eligible sources may be controlled medical stock at the clinic/pharmacy or an existing community/warehouse stock point. The source must be discoverable and reachable; primary/fallback is one logical entitlement, never two doses.
+- Food/water access must remain fair across valid scenarios and seeds. The starting home uses its authored opening balance; later access can come from scavenging, trade, gathering, production or community support. No single building is the only route.
+- S01 may reduce early contact and community access; S02 is balanced; S03 may restrict routes/stock through threat and damage. None may reduce every viable food/water route or the guaranteed special-medicine access path to zero.
+- Loot randomization is deterministic within authored category eligibility and seed constraints. Do not author per-container percentages here; exact distribution tuning belongs to balancing data after the functional matrix is stable.
 
 ### 7.2 Placement rules
 
