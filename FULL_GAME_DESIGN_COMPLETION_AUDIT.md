@@ -528,3 +528,16 @@ The design may be reported as 100% complete only after W1–W7 are authored and 
 - all director-selected recommendations are clearly listed for the Product Owner's final review.
 
 **Current result:** The audit confirms substantial existing work, but the full-game design is **not yet 100% complete**. This document records the starting gap register and does not claim that any proposed content has been approved or implemented.
+
+
+### 3.36 Progress update — 2026-12-30 (W4 content identity and condition crosswalk)
+
+- Verified the proposed full-game item/resource roster contains 50 unique definitions across eight categories, with 50 unique weight/stack rows and a one-to-one ID match. Corrected the remaining stale 51-definition reference.
+- Reconciled animal outputs to the bounded baseline: poultry groups produce eggs only and goat groups produce milk only; no slaughter/meat-production loop is included.
+- Verified the building crosswalk is exactly 18 archetypes (8 Tier A, 8 Tier B, 2 Tier C), the scenario building matrix has 18 rows, and the economy building-distribution matrix has 18 entries. Quest/event availability safeguards reference the existing roster and do not require retired/optional archetypes.
+- Verified the combat roster contains three melee roles, two firearm roles and two ammunition families; all seven role IDs map to the shared item catalog without missing or extra crosswalk IDs.
+- Verified the nine representative crafting recipes and all referenced item IDs resolve to the active 50-item roster. Vehicle repair and Survival item bindings also resolve to existing IDs.
+- Removed a conflicting generic six-band condition scale from Crafting. Portable items now use the shared four-band Item Catalog model; vehicle entities retain their separate 0–100 / five-band model. Item Catalog wording now clarifies that vehicles do not have separate component durability bars.
+- These are static documentation/identity checks only. Numerical balance, representative loadouts, loot fairness, runtime transactions and target-hardware behavior remain unvalidated.
+
+**W4 status:** IN PROGRESS. Content identity and major cross-catalog references are substantially reconciled, but quantitative balance, condition-profile validation, deterministic loot distribution and final full-game catalog review remain. No implementation or MVP scope change is authorized.
