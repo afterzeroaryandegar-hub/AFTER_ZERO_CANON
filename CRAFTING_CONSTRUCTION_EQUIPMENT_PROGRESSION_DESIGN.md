@@ -811,6 +811,21 @@ This table closes the design-level repair-definition gap for the twelve existing
 - Domain review: Building/World validates host structure and access; Economy validates material quantities and reservation/salvage; Crafting validates work-order behavior; each capability owner validates that repair does not create service state or resources.
 - All IDs, costs, times and fault examples remain Proposed pending Product Owner review and balance/implementation tests. The section closes the design-level module repair-profile definition gap only; it does not claim placed geometry, diagnosis UI, repair assets, runtime behavior or approved balance.
 
+### 11.2.11 Proposed machine-readable construction-module export
+
+The companion `construction_module_catalog_full_game_v1.proposed.json` contains exactly the twelve module definitions from §11.2.2 and carries the per-entry installation profile from §11.2.8 plus the versioned repair profile from §11.2.10.
+
+Each record includes module ID/version/status, source construction class, nominal footprint in metres, source capability expression, typed capacity descriptor, installation material references/quantities/source units, one-worker installation duration, initial module integrity, host/anchor requirement, one repair-profile ID/version, bounded fault IDs, repair material references/quantities/source units, repair duration, required capability/context and repair result/exclusion.
+
+**Evidence and quantity boundary**
+- Footprints are Proposed clear-space targets only; no placed transforms, exact local anchors, collision/navigation, access/egress or target-hardware geometry are implied.
+- Capacity descriptors retain the source owner semantics (slots, kg, L, work positions, groups, plots, segments, portals or observation positions). They do not create people, stock, throughput, plots, animals, portals or observers.
+- Material units preserve the source table wording. They are not converted to physical mass/volume or interchangeable stack counts.
+- Integrity, installation/repair duration, capacity and material costs remain Proposed balance/content data; salvage and repair behavior remain governed by §§11.2.8–11.2.10.
+- The focused checker validates the twelve IDs, source construction classes, repair-profile/fault identity, positive footprint/capacity/duration fields and item references/quantities. Read-only comparison against the current JSON found all 12 records aligned with their source roster, installation table and repair table. The Python checker has not been run on a local checkout.
+
+This export is a typed content handoff, not approval or runtime implementation. No thirteenth module, new item, new building archetype or MVP feature is added.
+
 ### 11.3 Site suitability
 
 Before construction, validate:
