@@ -124,7 +124,7 @@ The food system coordinates several authoritative domains but must not duplicate
 - Feeding an animal consumes a real item/resource transaction.
 - Food consumption is owned by the survival system and must not be repeated by the farm system.
 - A trade or delivery changes stock custody once.
-- A save/load operation must not replay a harvest, feeding, slaughter, processing or delivery transaction.
+- A save/load operation must not replay a harvest, feeding, processing or delivery transaction.
 
 ## 5. Food supply model
 
@@ -258,7 +258,7 @@ A **standard plot** is one fixed gameplay planting unit; do not expose square me
 | CROP_POTATO | Spring planting; warm-season growth | 70–90 in-game days | 40–60 fresh-produce batches (20–30 FDSU) |
 | CROP_BEAN | Warm-season planting/growth | 50–70 in-game days | 30–45 batches (15–22.5 FDSU); may be preserved/dried |
 | CROP_CABBAGE | Spring or autumn where climate permits | 60–80 in-game days | 30–45 batches (15–22.5 FDSU) |
-| CROP_TOMATO | Warm-season planting/growth | 60–80 in-game days | 6–10 batches (3–5 FDSU) |
+| CROP_TOMATO | Warm-season planting/growth | 60–80 in-game days | 30–45 batches (15–22.5 FDSU) |
 
 **Yield outcomes:**
 - Failed cycle: 0 output, only when a visible major cause invalidates production (wrong season/climate, prolonged water failure, severe plot damage or loss of required labor).
