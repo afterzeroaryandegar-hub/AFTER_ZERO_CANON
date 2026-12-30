@@ -282,12 +282,12 @@ Proposed high-level sequence:
 4. restore static-world deltas and access/navigation state;
 5. restore authoritative time/environment baseline;
 6. restore character/player identities and durable conditions;
-7. restore inventory/economy stock and custody ledger;
-8. restore community, work orders, agriculture and vehicle logistics;
-9. restore active local actors and bounded AI state;
-10. restore narrative/knowledge/event state and validate references;
-11. rebuild derived navigation, UI projections and audio/visual presentation;
-12. enable simulation only after all required domains pass validation.
+7. restore Economy/Storage site-stock records, reservations, transfer ledger and authoritative food-freshness batch records after the authoritative time baseline is available;
+8. restore player identity and Inventory carried stacks/cargo custody, resolving each perishable-food reference to the already-restored Economy-owned batch record;
+9. reconcile cross-domain custody and transaction records so each physical quantity has exactly one location and every carried food batch has exactly one freshness record;
+10. restore community, work orders, agriculture and vehicle logistics against the validated stock/custody state;
+11. restore active local actors and bounded AI state, then narrative/knowledge/event state and validate their references;
+12. rebuild derived navigation, UI projections and audio/visual presentation; enable simulation only after all required domains pass validation.
 
 This is a proposed full-game ordering. It must be refined with actual implementation dependencies and must not replace the approved MVP restore order.
 
@@ -310,6 +310,7 @@ One version number must not be overloaded to represent all content and persisten
 ### 8.2 Remaining integration checks before implementation
 
 - ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md and ITEM_RESOURCE_CONTENT_CATALOG.md align on lowercase ASCII dotted item IDs. A static review of the current active set confirms 50 unique item IDs with no malformed active IDs; all 50 have matching weight/stack rows, and the reviewed Economy, Agriculture and Crafting references resolve to the active roster. A build-time validator must still reject future malformed or duplicate IDs before content is locked.
+- WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §3.5 lists ID-family prefixes as recommended naming patterns only and defers final namespaces to identity/save architecture. Treat these examples as non-authoritative; persistent regional records must use the shared identity contract when approved and must not create a parallel namespace or infer IDs from display labels.
 - BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md and BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md are reconciled at the documentation level by CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md: global definitions, world-scoped instances, and building-local floor/room/portal/fixture keys have separate scopes. The contract remains Proposed; runtime ID assignment and compatibility tests are still required.
 - Character progression and community simulation must distinguish personal skills from collective knowledge and role assignments.
 - Narrative facts, character knowledge, beliefs and rumors must remain separate.
