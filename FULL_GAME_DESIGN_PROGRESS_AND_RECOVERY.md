@@ -3378,3 +3378,25 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W7 IN PROGRESS; W4 and W5 are specification-level closeout candidates; overall full-game design is not 100%.
 
 **Exact next step:** review remaining numeric abstractions and system ownership boundaries, then perform the final W1–W7 completeness pass.
+
+### Checkpoint BAV — W4/W5 fresh static re-verification (2026-12-30)
+
+**Branch:** `docs/documentation-organization-2026-12-29`
+**Prior verified branch head for this work period:** `861b9006eb5b5aea9e77b05342f1b13f4f70f70d`
+
+**Work completed:**
+- Independently re-parsed the active item roster and weight/stack table: 50 rows/50 unique IDs in each; exact set equality, no missing or extra IDs.
+- Re-read the authoritative 18-archetype roster (8 Tier A, 8 Tier B, 2 Tier C) and the legacy-candidate/level-brief crosswalk; no 19th archetype is implied by room grammars, landmarks, variants or retired candidates.
+- Re-verified the existing 2.0 L/WDSU and 0.25 WDSU/0.5 L safe-water conversion against the Economy document and separated it from the player's Thirst restoration.
+- Added a focused W7 pass and Audit entry 3.75 to preserve the latest independent re-verification.
+
+**Files changed:**
+- `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md` — `acd873b7874b8df42d6c4f17462d4c5364b3ef4b`
+- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md` — `25f2b02aea3004f634a3b744ddd920fa91022bd4`
+- `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md` — this checkpoint.
+
+**Validation:** static parsing and document cross-check only. This re-verification does not replace the previously identified automated ID validator, seed/stock simulation, runtime inventory/transaction tests, balance tests or Product Owner review.
+
+**Status:** W4 remains a specification-level closeout candidate; W5 remains a specification-level closeout candidate with numeric production-water quantities still requiring balance data; W7 remains IN PROGRESS. Proposed values remain Proposed. MVP scope is unchanged. Overall full-game design is NOT 100%.
+
+**Exact next step:** proceed with W7's remaining high-risk interfaces: persistence/version compatibility, transaction ownership/replay, player/community state transitions, and production/resource inputs. Update only genuine gaps and avoid duplicating already completed W4 roster checks.
