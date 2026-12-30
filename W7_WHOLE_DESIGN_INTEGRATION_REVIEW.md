@@ -781,3 +781,18 @@ A manifest is a reference/provenance index, not a second quantity ledger. Every 
 Save/Load reconstruction now places vehicle state after world/definition validation and restores Logistics journey/shipment/manifest/occupant records only after Vehicle, Inventory, Economy/Storage and route references are available. Each manifest line must reconcile before movement is enabled.
 
 **Remaining gaps:** exact manifest-line schema, partial-delivery quantity allocation, terminal shipment outcomes and any multi-leg/transshipment policy still require an operation-level content/technical contract. No runtime cargo transfer, local/abstract transition, partial delivery, crash recovery, save/load, route compatibility or performance test was run. This is a Proposed full-game ownership clarification; MVP 0.1 remains unchanged.
+
+---
+
+## 32. Shipment manifest lifecycle and partial-delivery invariants — Proposed
+
+Regional Simulation §12.1 now defines a bounded shipment/manifest lifecycle using the shared transaction envelope:
+
+- Shipment identity is distinct from journey, vehicle, trade-agreement and transaction identity. One shipment has at most one active journey reference; one journey may carry multiple shipment manifests subject to carrier capacity. Multi-leg transshipment and relay-depot routing are excluded from this baseline.
+- A manifest is a reference/provenance list, not a quantity ledger. Each line resolves to one exact source lot/stack/cargo record, item definition/version, quantity/unit and applicable condition/batch reference. The same quantity cannot be committed to two active shipments.
+- The lifecycle distinguishes Prepared, Reserved, In Transit, Partially Delivered, Delivered, Returned/Lost, Partially Settled and pre-release Cancelled. Delay/diversion are journey conditions, not extra cargo or terminal states.
+- Each manifest line reconciles its declared quantity across unreserved, reserved, in-transit, delivered, returned and lost portions. Aggregate shipment status is derived from line outcomes rather than a second quantity counter.
+- Partial delivery commits a stable transaction for the exact portion, moves custody once and leaves the remainder in transit or subject to a separate return/loss disposition. Replay returns the existing result. Cancellation after source release cannot erase cargo.
+- Trade agreement status is a projection of linked Logistics shipment outcomes; it does not create a second movement/custody state machine.
+
+**Validation boundary:** static document reconciliation only. Exact serialized line-allocation schema and participant commit protocol remain open technical design; no runtime shipment, partial-delivery, return/loss, crash-recovery, save/load or multi-leg test was run. No freight-network simulator, new vehicle archetype, or MVP feature was introduced. Proposed status remains; approved Canon/MVP unchanged.
