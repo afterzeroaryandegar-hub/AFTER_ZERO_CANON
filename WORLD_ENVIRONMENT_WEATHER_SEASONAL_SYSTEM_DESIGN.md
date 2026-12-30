@@ -267,7 +267,7 @@ A proposed implementation may represent a season as a sequence of phases such as
 - The in-world calendar does not need to match the player's real current date or real-world clock.
 
 ### 7.4 No canonized opening season
-The opening season, initial weather, date, and exact local climate remain unspecified. The city is fictional; no real-world location needs to be chosen. Level design and narrative content must use neutral placeholders or explicitly labeled test scenarios until an opening condition is deliberately selected.
+The broad fictional climate profile is proposed in Section 7.7. The opening season, initial weather and date remain unspecified. The city is fictional; no real-world location needs to be chosen. Level design and narrative content must use neutral placeholders or explicitly labeled test scenarios until an opening condition is deliberately selected.
 
 ### 7.5 Seasonal transitions
 A seasonal transition should update the environment context and notify dependent systems. It must not:
@@ -717,7 +717,7 @@ The full-game environment design is ready for implementation planning when:
 - Every environmental fact has one authoritative owner.
 - Approved temperature boundaries and exposure thresholds are preserved.
 - Approved zombie responses to wind, fog, rain, heat, cold, toxic gas, and smoke are represented without contradiction.
-- Season and starting-climate unknowns remain explicitly unresolved until approved.
+- The broad climate profile is Proposed in Section 7.7; opening season, starting date, temperature and initial weather remain narrative decisions.
 - Weather transitions are causal, bounded, and persistent.
 - Player exposure is calculated by the health system, not duplicated by environment.
 - Visibility and sound masking are consumed by the relevant perception systems.
