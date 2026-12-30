@@ -369,6 +369,8 @@ The following ranges are starting content bands for one building instance. They 
 - These guarantees protect opportunity, not safety or convenience: a route may require time, negotiation, stealth, combat risk, trade or production work.
 - A valid seed must not place every viable essential-resource source behind the same permanently inaccessible route or event state.
 
+**Seed-level path validation:** A food/water path counts only when its source is present, its usable stock or valid production is non-zero, the route and access state permit acquisition, and any required actor/service is actually available. Untreated water counts only when a valid treatment path and required inputs are also reachable. Two paths count as distinct only when they use different source locations and do not depend on the same single blocked route or unavailable actor/service. S01/S02 must each preserve at least one reachable non-home path for food and safe water; S03 must preserve at least two distinct reachable non-home paths for each. If a seed fails these checks, reject/regenerate it before play; do not spawn supplies, teleport stock, or silently reopen a blocked site to satisfy the quota.
+
 ### 7.2 Placement rules
 
 - Place resources according to building function, local history, and plausible use.
