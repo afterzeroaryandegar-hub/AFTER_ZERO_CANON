@@ -1417,3 +1417,11 @@ W4.5 is regraded from 2/3 to **3/3**. W4 subtotal becomes 14/15 and total docume
 
 **Boundary:** this is a design-coverage correction. It does not claim deterministic generation has been implemented, tested or proven across seeds.
 
+## 78. Current documented design-coverage score — 87/100
+
+The current criterion-level score is W1 10/10, W2 14/15, W3 19/20, W4 14/15, W5 12/15, W6 8/10 and W7 10/15: **87/100, with 13 points withheld**. This follows the W2.2, W2.5, W3.5, W3.6, W3.3, W4.3 and W4.5 evidence/rubric regrades recorded in Audit §§65, 67, 69, 71, 73, 75 and 77.
+
+The score measures documented design coverage only. Proposed material can earn coverage credit when explicit and traceable, but remains unapproved pending Product Owner review. Per-entry field completion, seed/scenario simulation, numeric balance, runtime, QA, playtest, usability, performance and release readiness remain separate evidence gates.
+
+W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. Further work must close actual missing contracts and validation/reference gaps, not add points for commit volume or wording cleanup.
+
