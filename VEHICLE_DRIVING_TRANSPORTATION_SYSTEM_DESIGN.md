@@ -622,6 +622,14 @@ Save/load invariants:
 - Missing content versions follow explicit compatibility policy; never silently substitute another archetype.
 - No MVP save-schema expansion is authorized.
 
+### 15.1 Vehicle state versus cargo and journey ownership — PROPOSED
+
+Vehicle owns the physical vehicle instance/archetype reference, transform/location, fuel, mechanical condition, operational/access state and vehicle-specific repair outcome. Inventory owns physical carried/in-transit item quantity and custody; Economy/Storage owns site stock and reservations; Logistics owns shipment/journey lifecycle, route reference, manifest line references, progress and custody-transition provenance. The vehicle may reference a manifest and derive load/capacity summaries, but cannot persist a duplicate cargo quantity or independently advance a shipment.
+
+World/District owns route topology and durable route access/closure state. Vehicle owns its own traversal/position/operational state; Logistics owns shipment progress and delivery outcome. Occupant person identity and health remain Character/Social and Survival/Health-owned respectively; Vehicle stores occupant assignment references only. Audio/animation/physics presentation does not become a second writer for durable vehicle or cargo state.
+
+A transfer, unload, refuel or journey transition uses one stable transaction/event identity and validates source/destination custody. Region streaming and save/load cannot duplicate a vehicle, passenger, cargo stack, fuel expenditure or completed travel event. This clarifies ownership only; no additional MVP vehicle feature or save-schema expansion is authorized.
+
 ## 16. UI and Player Communication
 
 ### 16.1 Driving HUD
