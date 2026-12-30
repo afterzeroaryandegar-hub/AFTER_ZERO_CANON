@@ -5,6 +5,35 @@
 
 ## Current checkpoint
 
+### Checkpoint AO — GDD six-domain proficiency-track reconciliation (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 9017a07b03e019be7ec155473ec84a3e4fc12adb (Checkpoint AN).
+
+**Work completed:**
+- Re-read GDD §5 directly and found that it specifies one independent five-band proficiency level per character in each of six broad domains. This supersedes the earlier finer-grained per-competency interpretation recorded in W7 §45 / Audit §43.
+- Reconciled Player Progression: six domain-level proficiency tracks are authoritative; listed competencies remain internal/task-specific and do not create separate sub-skill tracks by default. The detailed character profile may show six bands, while the HUD remains contextual and low-noise.
+- Changed Proposed SkillState identity from `skill_id` to stable `domain_id`.
+- Reconciled recipe prerequisites to explicit skill-domain ID plus minimum band, and exact knowledge ID/version only where a recipe genuinely requires them.
+- Preserved GDD's Agriculture domain reference to food processing through post-harvest preservation awareness; actual recipe execution/work orders remain Crafting-owned.
+- Corrected the cross-reference to GDD §5 and updated W7 §45/§48 with a new reconciliation at §49; Audit §43 corrected with §47. No GDD changes were made.
+
+**Files changed and commits:**
+- PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md — cbe4faab05f155844affbc89ddeeacfb045c96a8; bad042304c4610da8757e10cb5283bb6d7dd5ec2.
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md — 43e788c8e809a93ba1adad15c3b0fe2253864142.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 31198a7c9fd67e06f9c068580722e7600c2cb13d.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 7cb198faed8d3f0b2c40d8e61ed83b8f2fa3b72c.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
+
+**Validation:** static comparison against GDD §5 and cross-document reconciliation only. No skill simulation, balance, UI, runtime, save/load or playtest test was run.
+
+**Score/status:** documented design coverage remains 79/100; W7 IN PROGRESS; full-game design OPEN and NOT 100%. Six-domain proficiency tracks and five bands remain Proposed as indicated by GDD; approved Canon and MVP 0.1 unchanged.
+
+**Unresolved / exact next action:** continue the skill progression audit against GDD §5's approved growth premise: confirm that all six domains can progress over time, specialization is difficult but never permanently locked, no class/skill-tree/XP economy is introduced, and equipment/community progression remain viable alternative paths. Check whether current text accidentally implies permanent specialization caps or excludes cross-domain growth.
+
+---
+
 ### Checkpoint AN — Progression UI and information-boundary contract (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
