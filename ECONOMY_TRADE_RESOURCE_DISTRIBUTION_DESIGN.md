@@ -303,6 +303,8 @@ The matrix below maps the finite 18 building archetypes from WORLD_DISTRICT_BIBL
 ### 7.1.2 Food/water supply units and physical-item conversion — PROPOSED
 
 Community consumption uses abstract daily supply units; these are ledger values, not new inventory items:
+
+FDSU is a coarse community nutrition-planning equivalent for an average adult-day, not a direct conversion of player Hunger points, item weight or package count. The coefficients below are Proposed planning weights for a mixed diet; their nutritional adequacy and balance still require review. Do not infer community FDSU from the player's compressed Hunger meter. WDSU is a separate physical safe-water planning allowance (2.0 L per adult-day) and is likewise not derived from the player's Thirst meter.
 - **FDSU** = one adult-day of adequate food supply for community planning.
 - **WDSU** = one adult-day of safe-water supply for community planning.
 - Baseline community demand remains 1 FDSU + 1 WDSU per adult per in-game day, matching the GDD's proposed abstraction.
