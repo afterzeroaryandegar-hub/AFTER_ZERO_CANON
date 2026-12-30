@@ -612,7 +612,7 @@ Rules:
 - The water/resource system owns water stock and quality.
 - Agriculture applies only crop-specific environmental suitability rules.
 - The same environmental condition must not be applied twice through both a global multiplier and a local plot modifier.
-- The proposed temperate four-season climate profile is defined in WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md §7.7; the opening season and opening weather remain undecided. Agriculture uses broad seasonal crop windows and does not impose crop-specific daily planting schedules or mandatory suitability chores.
+- The proposed temperate four-season climate profile is defined in WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md §7.7; the shared opening state is early autumn (12 Mehr 1405 / 4 October 2026), 16°C and dry/overcast. Agriculture uses broad seasonal crop windows and does not impose crop-specific daily planting schedules or mandatory suitability chores.
 - The approved temperature boundaries for human survival are not automatically crop thresholds.
 
 ### 13.1 Weather events
