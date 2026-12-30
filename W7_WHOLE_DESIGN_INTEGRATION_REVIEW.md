@@ -1849,3 +1849,12 @@ This ledger records the specific source/target comparisons completed in the curr
 Section §118 now provides a partial source-to-target authority ledger with exact source/target sections, classification, disposition, remaining evidence and owner. It captures the domain families reconciled in the current pass and distinguishes document-level consistency from implementation/runtime evidence. Logistics is explicitly recorded as a cross-source responsibility in Regional Simulation, Vehicle and Economy/Storage; no standalone Logistics specialist file exists in the current repository.
 
 Remaining sources for W7.1 include Dialogue, Narrative Content, Timeline Truth Ledger, Progression, UX/UI, Art, the legacy audio overview, Technical Architecture, QA/production documents and any other registered source not yet audited paragraph-by-paragraph. W7.1 remains **2/3**; W7 IN PROGRESS; Full Game Design OPEN and NOT 100%; overall coverage remains **97/100**.
+
+
+## 120. W7.1 narrative/production identifiers and MVP boundary reconciliation — partial
+
+The Content Identity Contract §3.2 now indexes Dialogue's CONV/NODE/LINE/CHOICE/INFO/MEM/RUMOR families, Timeline's T/TR records, Art's 20 proposed asset IDs, Decisions D-*, Technical Architecture TA-* and QA's MVP-AT/QA-FT test IDs. Their owners and boundaries are recorded in the W7.1 source/target ledger §118; none is reclassified as a gameplay world-instance ID.
+
+The scan confirms 7 timeline anchors, 15 truth records, 20 proposed art assets, 10 technical trace IDs, 10 MVP acceptance test IDs and 10 future QA test IDs. Dialogue schema tokens remain illustrative; no active dialogue roster is claimed. Technical Architecture §§8–9 continues to control MVP save behavior; future full-product Persistence proposals remain outside MVP.
+
+An 11-document H2 collision recheck found no duplicate numbered H2 headings. W7.1 remains **2/3**; W7 IN PROGRESS; Full Game Design OPEN and NOT 100%; coverage remains **97/100**.
