@@ -643,3 +643,16 @@ These values imply different simulation scales: a 0.5 L water unit covers 20 hou
 ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md §7.1.2 now explicitly states that FDSU is a coarse mixed-diet community planning equivalent and WDSU is a 2.0 L physical water allowance; neither is derived from player Hunger/Thirst meters. FDSU nutritional adequacy and the community-versus-player scale ratio remain Proposed balance-review items. This avoids false precision and preserves the approved personal survival baseline.
 
 **Validation boundary:** arithmetic and document-level abstraction review only. No nutritional analysis, playtest, community simulation or balance validation was run. No approved GDD meter values were changed.
+
+---
+
+## 24. Crop and animal production yield/input scale cross-check — targeted, PROPOSED
+
+A targeted arithmetic review compared Agriculture §6.4.2, §6.6.1 and §8.5.1–8.5.2 with Economy §7.1.2 and the active item-unit catalog.
+
+- Crop yields are expressed consistently as 0.5 kg fresh-produce batches and 0.5 FDSU per batch. The listed crop/cycle bounds annualize to approximately 0.19–0.45 FDSU per standard plot per in-game day. Two plots at the upper bound provide 0.90 FDSU/day; against the 22-member planning population's 22 FDSU/day, this is 4.1%, matching the Agriculture text. Crops therefore remain supplemental, not a self-sufficient community solution.
+- Each animal group produces 1.5–2.5 FDSU per seven-day interval (0.214–0.357 FDSU/day). Poultry requires one 2 kg feed sack and 2 L clean water/day; the two-goat group requires two 2 kg feed sacks and 8 L clean water/day. These remain supplemental outputs with explicit critical-input gates.
+- Crop irrigation (250 L per active-growth seven-day interval, offset by up to 50% effective rainfall) and animal clean-water demand are physical production draws, not human WDSU. Agriculture explicitly excludes them from the human drinking-water allowance and requires one Economy-owned reservation/draw transaction, preventing double debit.
+- A successful crop cycle may yield 15–30 FDSU while on-site combined crop/animal-product storage is capped at 8 FDSU. The existing rule correctly requires partial/valid destination harvest or transfer; output cannot be silently deleted or committed beyond capacity.
+
+**Validation boundary:** arithmetic and document-level unit reconciliation only. The proposed crop yields, irrigation quantities, animal feed/water profiles and production cadence remain unvalidated balance values. No simulation, agronomy review, nutrition analysis, playtest or runtime test was run.
