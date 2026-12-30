@@ -5,6 +5,34 @@
 
 ## Current checkpoint
 
+### Checkpoint R — Local barter valuation and trade negotiation contract (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** da602e68fd1e00d96a7357667eb36e30d7502ffd (Checkpoint Q).
+
+**Work completed:**
+- Added a bounded qualitative barter-evaluation rule in Economy §11.2.1 without introducing a universal currency or numeric market price.
+- Essential-consumable availability now uses existing reserve thresholds: Critical below 2-day reserve; Scarce from 2 to less than 3 days; Limited from 3 to less than 5 days; Common at 5+ days. Non-consumable capability items use active service dependency and accessible usable alternatives.
+- Defined evaluation order: hard authority/stock/condition/compatibility/route/reserve constraints first, then local need/surplus and Fair/Favorable/Unfavorable classification. Unfavorable exchanges require an explicit recorded emergency, political or relationship rationale.
+- Separated trust (credit/delivery confidence) and route risk (delivery terms) from item quantity/value; neither creates stock. Negotiation is limited to one initial offer and at most one counteroffer.
+- Updated W7 and Audit. W5.4 now earns 3/3 documented-design points because the qualitative valuation rule is explicit; systemic balance remains a separate validation gate.
+- Refreshed the current audit rubric and W7 evidence references; documented coverage is now 80/100, not 79/100.
+
+**Files changed and commits:**
+- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md — bccbd53887a727159fd9d9b869f91d7267ce4093.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — a60a68f671dc60c7aa86b4854cf3be98b18aec8c (W5.4 score update); e14d17c278d739700106480bc180b8ad3dedbae3 (rubric reference sync); ae8c5912531c0f4d20f191ffa4174ef175a5045f (trade audit section).
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 413eb3c98e7f7e0d94db6d40e3c115bd2506c1ed.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint pointer update.
+
+**Validation:** document-level rule review only. No economy simulation, trade exploit test, balance test, scenario playtest or runtime validation was run. Barter/local accounting remains Proposed pending Product Owner review.
+
+**Score/status:** 80/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%. No MVP or approved Canon change.
+
+**Unresolved / exact next action:** continue the remaining W4/W5/W7 gaps: complete field-level content schema checks, authored scenario/source placements and seed validation, community transition coverage, exact serialized persistence schemas, and the exhaustive cross-document reference sweep.
+
+---
+
 ### Checkpoint Q — Scenario essential-resource path sufficiency gate (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
