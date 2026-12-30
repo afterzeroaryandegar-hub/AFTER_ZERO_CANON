@@ -304,7 +304,23 @@ Proposed rules:
 - labor tasks are queued and completed by eligible survivors;
 - missed work should create a visible delay or manageable stress before total failure, unless a severe external event occurs.
 
-Water quality and treatment requirements are owned by the water/resource system; agriculture must not declare contaminated water safe. The owning water/economy ledger retains physical quantity and quality. Crop-specific irrigation quantities remain a balance-data deliverable and must be defined against the standard-plot scale before production implementation; no crop may consume unbounded or implicit water.
+Water quality and treatment requirements are owned by the water/resource system; agriculture must not declare contaminated water safe. The owning water/economy ledger retains physical quantity and quality. The proposed standard-plot and animal-group water profiles below bound the previously open design input; they remain Proposed and require balance validation before production implementation.
+
+### 6.6.1 Irrigation demand profile — PROPOSED
+
+Use physical litres as the production-input unit; do not convert irrigation into WDSU. WDSU represents safe drinking-water planning only.
+
+| Production unit | Baseline irrigation draw | Accounting interval | Weather adjustment |
+|---|---:|---|---|
+| One standard crop plot, while actively growing | 250 L | Per rolling 7 in-game days of active growth | Effective rainfall may reduce the draw by 0%, 25% or 50%; maximum offset is 50%. |
+
+Rules:
+- The 250 L profile is a bounded planning baseline for one abstract standard plot, not a per-plant or square-metre rate. All four crop archetypes use this shared baseline initially; crop-specific multipliers are intentionally omitted to avoid false precision.
+- Agriculture requests the scheduled quantity from Economy/Infrastructure. Economy validates source quantity and quality, reserves the amount, and records actual draw once. A reservation is unavailable to drinking, cooking or other production until consumed or released.
+- Environment supplies a seven-day effective-rainfall adequacy band for the plot (none / partial / adequate), based on precipitation that actually reaches the plot after shelter/runoff context. Agriculture maps these bands to 0% / 25% / 50% demand offset. This is a demand reduction, not a stock credit: rainfall does not create inventory or WDSU.
+- Rainwater collection/storage is not assumed. If a future authored structure captures rain, its collected litres must enter Economy stock through an explicit source transaction; do not count the same rainfall both as crop demand offset and captured stock for the same water volume.
+- If available water is below the adjusted requirement, apply the existing visible water-sufficiency band and poor/failed-cycle rules. Do not silently borrow drinking reserves or create water.
+- The 250 L/7-day baseline and rainfall offsets are director proposals for review and simulation, not approved real-world agronomy.
 
 ### 6.7 Harvest
 
@@ -420,6 +436,19 @@ Animal production is a small supplemental source, not a replacement for scavengi
 - Output is committed once per seven in-game days only while the group is production-ready. Partial intervals do not create fractional output.
 - No breeding, slaughter, meat output, individual animal inventory or hidden animal replacement occurs.
 - The 8 FDSU cap applies to combined harvested crop and committed animal-product stock held on site. If no destination capacity exists, animal output is not committed and production pauses; unharvested crop remains plot state until a valid harvest transaction.
+
+### 8.5.2 Clean-water demand profile — PROPOSED
+
+| Animal group | Standard group | Clean water demand | Accounting interval |
+|---|---|---:|---|
+| ANM_POULTRY | 4–6 laying birds | 2 L | Per in-game day |
+| ANM_GOAT | 2 goats | 8 L | Per in-game day |
+
+- These are group-level planning quantities, not per-animal simulation values. Use clean water suitable for animal care; it need not be counted as human-safe drinking water unless the water authority independently validates that quality.
+- Economy/Infrastructure owns the physical litre stock, source quality, reservation and draw ledger. Husbandry requests and consumes the quantity once per daily care interval; no second WDSU debit is applied.
+- Rainfall does not automatically satisfy animal clean-water demand. A captured rainwater source may satisfy it only after an explicit collection/storage transaction and a valid quality state.
+- If clean water is unavailable, care status becomes constrained and production pauses under the existing no-output-without-critical-input rule. No implicit substitution from the human drinking reserve is allowed.
+- The proposed values are intentionally simple starting profiles; validate them against feed/output cadence, group size, storage, drought and community resource balance before approval.
 
 ### 8.6 Animal welfare and tone
 
