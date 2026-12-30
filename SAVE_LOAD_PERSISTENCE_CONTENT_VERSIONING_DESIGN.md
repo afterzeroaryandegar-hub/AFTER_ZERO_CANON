@@ -273,7 +273,8 @@ No live state is mutated in this phase.
 - reconcile cross-domain custody and transaction records before dependent community, work-order or logistics state is activated;
 - restore survivors/communities and their ownership, membership, sleeping-slot and support-responsibility relations;
 - restore Treatment Coordinator jobs only after target Health cases, authoritative time, facility/staff identities and required reservations are available; validate job idempotency/completion references without replaying a committed medical outcome;
-- restore active threats and vehicles as applicable;
+- restore active threats and vehicle instances/state after their required world and definition references validate;
+- restore Logistics journey/shipment records, manifest references and occupant assignments only after Vehicle, Inventory and Economy/Storage custody/stock records and World/District route references are available; reconcile every manifest line to one exact authoritative cargo record before enabling movement;
 - restore pending scheduled work/events;
 - rebuild derived indexes and caches;
 - enable gameplay only after all required owners report successful restore;
