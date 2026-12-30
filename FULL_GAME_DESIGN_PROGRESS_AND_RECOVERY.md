@@ -2328,3 +2328,28 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W4 remains IN PROGRESS. The item identity/weight baseline is reconciled, but recipe balance, loot distribution, condition profiles and the remaining building/weapon/equipment/vehicle cross-catalog checks still need completion. W1/W2/W3/W6 are design-specified with Proposed details; W5/W7 remain open. Overall full-game design is NOT 100%. No implementation is authorized before final Product Owner review.
 
 **Exact next action:** continue W4 by auditing the finite 18-building roster and its four-area placement against all level briefs, quest/event access and the item/loot distribution matrix; then audit weapon/equipment/vehicle data for orphaned or contradictory definitions. Update this log after the next meaningful unit.
+
+
+### Checkpoint BI — W4 building roster and availability crosswalk audit (2026-12-30)
+
+**Work completed:**
+- Reconciled the finite building taxonomy across WORLD_DISTRICT_BIBLE.md §7.4 and BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md §18: exactly 18 archetypes (8 Tier A, 8 Tier B, 2 Tier C).
+- Verified WORLD_DISTRICT_BIBLE.md §13.2 contains 18 scenario-matrix rows, one for each archetype, covering S01/S02/S03 starting presence/access/condition rules.
+- Verified ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md §7.1.1 contains 18 building-archetype distribution entries; its item references resolve against the active 50-definition item roster.
+- Verified Main Quest availability safeguards in §5.1 and Side Quest/Dynamic Event availability/fallback rules in §10.1 refer only to the existing building roster and do not require retired archetypes or optional Tier C buildings.
+- Clarified the building catalog's remaining open task: it is now specifically runtime/seed-level instance occupancy, access, damage and quest/event binding, rather than implying that scenario-level availability rules are absent.
+- No new building type, district, landmark requirement or MVP scope was introduced.
+
+**Files changed:**
+- BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md — clarified remaining runtime/seed-specific building-state work.
+- Earlier W4 item checkpoint: ITEM_RESOURCE_CONTENT_CATALOG.md — 50-item count and egg/milk-only animal outputs reconciled.
+
+**Commits:**
+- Item roster reconciliation: `bdc52b19d18dfda9c9d660a17d312aa337a72c7e`
+- Building-state open-task clarification: `ab5792a0030d0b29ed94ff0dc2e6be87d7ae85be`
+
+**Validation:** 8 + 8 + 2 = 18 building archetypes; 18 scenario rows; 18 resource-distribution rows; quest/event availability matrices remain bounded to 5 side-quest templates and 13 active event archetypes. Static document audit only; no runtime, balance or level-prototype validation is claimed.
+
+**Status:** W4 remains IN PROGRESS. Item identity/weight and building taxonomy/availability crosswalks are reconciled at the document level. Weapon/equipment profiles, vehicle-to-item/repair compatibility, recipe/loot balance and remaining catalog integrity checks remain. W5 and W7 remain open. Overall full-game design is NOT 100%. No implementation is authorized before final Product Owner review.
+
+**Exact next action:** audit the weapon and equipment profiles against the 50-item roster and Combat/Crafting/Survival ownership rules; then reconcile vehicle repair inputs and quantities against shared item IDs and the recipe/condition contracts.
