@@ -1897,3 +1897,20 @@ The progression taxonomy/band audit resolved three semantic overlaps and one own
 No new competency, skill tree, RPG level, XP bar or numerical balance value was added. All taxonomy/band choices remain Proposed.
 
 **Validation boundary:** static taxonomy, ownership and Character Bible consistency review only. No skill simulation, balance, UI, learning, runtime, save/load or playtest test was run. MVP 0.1 unchanged.
+
+---
+
+## 44. Progression effect ownership and anti-stacking audit — Proposed
+
+Progression §5.4 now maps bounded candidate effects to the six competency domains and their authoritative owners. It rejects generic effects that have no meaningful player decision or observable outcome.
+
+- Survival/Fieldcraft improves preparation and safe field assessment, not hidden-state revelation or essential-action gating.
+- Medical Care may support first aid/assessment/preparation, but cannot confer doctor status, alter approved treatment duration/deadlines, replace the facility-upgrade modifier or cure infection.
+- Combat/Defense may improve handling consistency and practiced options, not automatic hits, aim, damage, immunity or elimination of stealth/escape.
+- Crafting/Construction effects require explicit recipe/work-order contracts and cannot bypass tools, inputs, labor, stations, time or transactions.
+- Agriculture/Animal Care may support recognition/planning, but cannot add implied yield multipliers or bypass seed, water, feed, care or time.
+- Social/Organization may add negotiation, mediation, teaching or coordination options, but cannot guarantee agreement or mutate Community/Vehicle/Logistics state directly.
+
+Every concrete effect must define one owner, affected action/state, preconditions, visible consequence, cap, interactions with equipment/traits/condition/facilities and a validation case. The same advantage cannot be double-stacked across systems; numerical caps remain OPEN.
+
+**Validation boundary:** static effect/owner crosswalk only. No skill balance, combat, medical, crafting, agriculture, social simulation, runtime or playtest test was run. All effects remain Proposed; MVP 0.1 unchanged.
