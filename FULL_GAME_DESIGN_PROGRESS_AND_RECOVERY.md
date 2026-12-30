@@ -8,8 +8,8 @@
 - Last updated: 2026-12-30
 - Repository: `afterzeroaryandegar-hub/AFTER_ZERO_CANON`
 - Working branch: `docs/documentation-organization-2026-12-29`
-- Latest known commit: `a2d0f859399aff8951275b80db03656cb0e772ac` (latest content update before this recovery-log checkpoint).
-- Latest work package status: **Initial audit complete; first cross-system simplification and calendar-design pass committed. W1 is in progress; W2–W7 remain pending.**
+- Latest verified content commit before this recovery-log update: `1e96dc6048a57cd82912a5f9d68e8ab9d668c664` (dual Gregorian/Solar Hijri calendar specification).
+- Latest work package status: **Initial audit complete; complexity-control, calendar localization, compact city and three-community alignment passes are committed. W1 and W2 remain in progress; W3–W7 remain pending.**
 - Overall full-game design completion: **NOT 100%**.
 - Implementation status: **Not authorized; do not start.**
 - Product Owner review: Required only after the full design dossier is complete.
@@ -163,3 +163,30 @@ The user clarified a global design preference: examples such as individual food 
 3. Read `FULL_GAME_DESIGN_COMPLETION_AUDIT.md` and the current GDD/DECISIONS/MVP before making design changes.
 4. Continue from the exact next action above, updating and committing this log after each meaningful unit.
 5. Do not ask the user to repeat the project context or start implementation.
+
+
+### Checkpoint F — Dual real-world calendar display (2026-12-30)
+
+The user requested that Persian-language UI display real Solar Hijri months as well as the Gregorian calendar already specified. The calendar design now treats both as accurate presentations of one authoritative in-game timeline.
+
+**Director-selected design details recorded as proposals pending final Product Owner review:**
+
+- English UI displays the Gregorian calendar: 12 real month lengths, 365-day common years, 366-day leap years, and the Gregorian century/leap-year rule.
+- Persian UI displays the Solar Hijri calendar with the real Persian month names and lengths: Farvardin through Shahrivar are 31 days each; Mehr through Bahman are 30 days each; Esfand is 29 or 30 days.
+- Solar Hijri leap years must use a validated implementation of the official astronomical Solar Hijri calendar. A simplified fixed 33-year arithmetic cycle is explicitly not accepted as the authoritative rule.
+- Both calendars are presentation/conversion layers over one authoritative in-game day/time sequence. Changing UI language changes only the displayed date/month names; it cannot alter time, season, events, agriculture, simulation, or save state.
+- The four seasonal states are shared across languages. In Solar Hijri display: Spring (Farvardin–Khordad, 93 days), Summer (Tir–Shahrivar, 93 days), Autumn (Mehr–Azar, 90 days), Winter (Dey–Esfand, 89 days in common years / 90 in leap years). Gregorian UI displays the corresponding dates for the same world-season boundaries.
+- The opening date and starting season remain undecided. The fictional city does not acquire a real-world location or climate from the calendar choice.
+- This update does not expand MVP 0.1 and does not authorize implementation.
+
+**Files changed:**
+- `GDD.md` — replaced the Gregorian-only display rule with dual Gregorian/Solar Hijri localization; added real month lengths, leap-year handling, language invariance, and shared season behavior; updated the material-decision summary.
+- `WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md` — updated calendar unknowns, full calendar rules, seasonal interpretation, and the single-clock invariant.
+
+**Content commits:**
+- GDD: `f8f885cb2224067147b81bbee8070d811a2385fd`
+- Environment/calendar: `1e96dc6048a57cd82912a5f9d68e8ab9d668c664`
+
+**Current design status:** full-game design remains **NOT 100%**. W2 is still incomplete; quest/event reconciliation, recurring cast, building roster and ending conditions remain. No implementation is authorized.
+
+**Next exact action:** continue W2 by auditing `MAIN_QUEST_CATALOG.md` and `SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md` against the four-area city and three-community model; merge duplicates, define a compact recurring cast, and assign retained missions/events to established characters, places and communities. Then checkpoint the result immediately.
