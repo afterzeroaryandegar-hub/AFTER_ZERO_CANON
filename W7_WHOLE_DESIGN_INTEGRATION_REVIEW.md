@@ -725,7 +725,7 @@ Negotiation is limited to one initial offer and at most one counteroffer. Player
 
 ---
 
-## 24. Crop, animal output and production-water scale cross-check — targeted, PROPOSED
+## 24.1 Crop, animal output and production-water scale cross-check — targeted, PROPOSED
 
 A targeted arithmetic reconciliation compared the four crop cycle/yield profiles, standard-plot irrigation, poultry/goat group feed/output/water profiles, Economy's 22-member planning population, FDSU/WDSU conversions, protected reserve and farmstead storage cap.
 
@@ -740,7 +740,7 @@ A targeted arithmetic reconciliation compared the four crop cycle/yield profiles
 
 ---
 
-## 25. Construction module content-readiness and husbandry-host gap — OPEN, PROPOSED
+## 25.1 Construction module content-readiness and husbandry-host gap — OPEN, PROPOSED
 
 The five construction project-definition families and twelve module-definition IDs are present, but they are not a complete costed/placed module catalog. RCP_SHELTER_BUILD_01 is the only reviewed recipe with an explicit module output and baseline cost/time: one barrier segment costs 2 processed-wood bundles plus 1 fastener pack and takes 120 in-game minutes. The other eleven modules have no module-specific material cost, labor effort, build time, footprint, capacity/effect, durability or salvage profile in the reviewed design. The construction document already labels these as later content/balance deliverables; they must not be inferred from the IDs or copied from the barrier recipe.
 
