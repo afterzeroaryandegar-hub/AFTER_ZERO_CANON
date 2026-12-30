@@ -5396,3 +5396,27 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Exact next action:** continue machine-readable exports with construction modules and building room/portal graphs/anchor bindings, reusing the existing 12-module, 18-building and 20-binding source crosswalks. Extend the checker to compare those exports against authoritative Markdown IDs and references. Preserve nominal values as Proposed and leave exact placed geometry, transforms and runtime evidence open. After data exports, resume W4.2 physical/instance and owner-consumer evidence, then W7.1 exhaustive authority/reference reconciliation and W7.5 independent closeout.
 
 **Status:** active work may continue; this is a checkpoint, not a pause instruction.
+
+
+### Checkpoint CK — Twelve-module typed catalog export (2026-12-31)
+
+**Repository:** afterzeroaryandegar-hub/AFTER_ZERO_CANON  
+**Branch:** docs/documentation-organization-2026-12-29  
+**Verified branch HEAD immediately before this recovery-log update:** dde6943ec31f39335d56f79272ed9671b2fa2887.
+
+**Work completed since Checkpoint CJ:**
+- Created `construction_module_catalog_full_game_v1.proposed.json` with exactly 12 records for the existing module roster. Each record includes source class, nominal footprint, typed capacity descriptor, typed installation material inputs/units, one-worker duration, initial integrity, host/anchor requirement, and its versioned repair profile/fault IDs/materials/duration/capability/result. Initial file commit: 7ce389760591c07478fbe50c9d9a0035bca377f4.
+- Corrected module class and capacity fields to use the source roster semantics; populated numeric installation/repair durations after detecting and fixing a parse issue where strings such as `240 min` had become JSON null. Final data commit before documentation: be5e8a7e746bb55fc6f207ec36bf879d4cbfe591.
+- Extended `validate_gdd_content_crosswalks.py` to load and validate the module export, compare its 12 IDs and construction classes with §11.2.2, compare repair profile IDs/fault sets with §11.2.10, and validate positive footprint/capacity/duration/integrity and installation/repair item references/quantities. Corrected the regex matching after inspection. Latest checker commit: 5c63b5ddc3390ad8265407ed78e2b3cead9d333c.
+- Focused read-only structural comparison found all 12 module IDs/classes and all 12 repair-profile/fault sets matched the source; all material references resolved to the 50-item catalog and all required numeric fields were populated. No mismatch remained.
+- Added Crafting §11.2.11 documenting the export and evidence boundary. Commit: 663901265191ff53da843961d3944a9654c8c012.
+- Updated FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md to index the module export and keep building graph/anchor export and placed geometry as open. Commit: ee3821bb5b67f529c45f8ee184cfdf316f9cea51.
+- Added Audit §102 and W7 §105. Latest commits: Audit b11c2c064ce7396e63569a02c73e5cd74618b657; W7 dde6943ec31f39335d56f79272ed9671b2fa2887.
+
+**Evidence boundary:** module footprints/capacities are nominal Proposed targets, not placed geometry or live instances. Material unit strings preserve source wording; no conversion to SI or canonical stack quantities is inferred. Costs, integrity, durations, salvage and repair outcomes remain Proposed pending domain-owner/Product Owner review. Exact host transforms, collision/navigation, access/egress, live capacity, runtime repair, transaction replay, save/restore, balance and target-hardware validation remain open. The Python checker has not been executed against a local checkout; only read-only structural comparisons were performed.
+
+**Score/status:** unchanged at **97/100 documented design coverage, 3 points withheld**. W4.2 remains 2/3; W7.1 2/3; W7.5 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%. Approved Canon and MVP 0.1 unchanged. All 12 module records remain Proposed.
+
+**Exact next action:** create the companion machine-readable building room/portal graph and module anchor-binding export from Building Catalog §§18.9–18.12, retaining exact semantic node/portal keys and candidate bindings while leaving physical placement/transforms and geometry evidence open. Extend the checker to compare the 18 graph records and 20 module binding rows to their source tables. Then resume W4.2 placed-instance evidence and W7.1/W7.5 closeout.
+
+**Status:** active work may continue; this is a checkpoint, not a pause instruction.
