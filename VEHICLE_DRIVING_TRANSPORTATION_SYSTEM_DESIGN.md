@@ -231,7 +231,7 @@ Fuel creates planning decisions around distance, load, condition, and access. It
 
 ### 6.2 Proposed representation
 
-A vehicle stores current fuel quantity in litres and an archetype-defined tank capacity. The authoritative gameplay gauge is normalized to **0–100%**, matching GDD; litre quantity is the conversion/custody representation for refueling. All three baseline archetypes accept the one common vehicle-fuel family. The UI shows a gauge and approximate remaining range; range is an estimate, not a guarantee.
+A vehicle stores current fuel quantity in litres and an archetype-defined tank capacity. The authoritative gameplay gauge is normalized to **0–100%**, matching GDD; litre quantity is the conversion/custody representation for refueling. The sole baseline fuel item is `item.material.fuel`, whose standard carried unit is one litre in a valid container (ITEM_RESOURCE_CONTENT_CATALOG.md §6.12). All three baseline archetypes accept this same fuel definition; do not create separate fuel IDs or fuel grades. The UI shows a gauge and approximate remaining range; range is an estimate, not a guarantee.
 
 ### 6.3 Consumption factors
 
