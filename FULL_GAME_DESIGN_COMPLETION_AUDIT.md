@@ -2075,3 +2075,18 @@ Persistence §4 already contains the matching split between Character/Social and
 
 **Validation boundary:** targeted static terminology scan and document edits only. No transaction execution, runtime, save/load, cargo transfer, vehicle driving, regional simulation or failure-injection test was run. The 79/100 documented design-coverage score is unchanged; terminology corrections do not independently earn points. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged.
 
+## 55. Vehicle and Logistics persistent field-owner coverage audit — Proposed
+
+**Finding:** Vehicle and Logistics had distinct runtime/state authority in their specialist contracts, but the populated Ownership Matrix §9.1 and Persistence §4 still represented them as one combined persistent owner row. The combined row obscured which fields survive under each domain and risked treating journey/manifest state as vehicle state.
+
+**Correction applied:**
+- Vehicle owns stable physical vehicle identity/archetype reference, condition, in-tank fuel, position, operational state and access state.
+- Logistics owns journey/shipment identity and lifecycle, cargo manifest/line references, exact route references, journey progress, custody-transition provenance and delivery outcome references.
+- Inventory owns carried/in-transit cargo quantity and custody; Economy/Storage owns site stock and reservations; World/District owns route topology.
+- The vehicle record may retain a manifest reference and derived load/capacity presentation, but never a second physical cargo quantity ledger or a second journey record.
+- Both the Ownership Matrix logical field register and Persistence §4 now list Vehicle and Logistics separately.
+
+**Sources:** VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §§3.1–3.2 and 15; WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §§8 and 17; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§4.1, 5.5, 5.10 and 9.1; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§4 and 12.
+
+**Validation boundary:** targeted static field-owner/restore review only. Exact schema types, nullability, versioning, local-to-regional journey transitions, transaction participant ordering, save/load and failure-injection tests remain open. The 79/100 documented design-coverage score is unchanged; this consistency correction does not independently earn points. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged.
+
