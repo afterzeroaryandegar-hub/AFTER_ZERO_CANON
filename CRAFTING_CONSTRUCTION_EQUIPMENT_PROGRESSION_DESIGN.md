@@ -179,7 +179,7 @@ Recommended fields:
 - input resources, quantities, and accepted substitutes;
 - required tool tags and minimum tool condition;
 - required station or valid work location;
-- required skill ID and minimum proficiency band, if applicable; the skill ID and band are versioned/validated by Character/Progression;
+- required skill-domain ID and minimum proficiency band, if applicable; the domain ID and band are validated by Character/Progression. Internal competencies do not create separate sub-skill gates by default;
 - required knowledge ID plus exact definition version, if applicable; knowledge prerequisites are recipient-held records, not merely a community report or physical manual;
 - explicit unlock condition referencing the required knowledge definition/version, if any;
 - base work duration;
@@ -222,7 +222,7 @@ Proposed work-order lifecycle:
 9. Cancelled
 10. Failed / Invalidated
 
-A work order records a stable `work_order_id`; the exact `recipe_id` plus `definition_version`; its domain-record schema version where applicable; owner, location, typed input/source references, reservations, labor assignment, start time, progress basis, interruptions, output destination, output-claim references and final transaction IDs. A recipe definition version is not interchangeable with a work-order record schema version or the catalog/manifest revision. Required skill/knowledge references and the labor-assignment identity must be explicit when a recipe actually requires them; do not infer a hidden specialist check from the recipe name.
+A work order records a stable `work_order_id`; the exact `recipe_id` plus `definition_version`; its domain-record schema version where applicable; owner, location, typed input/source references, reservations, labor assignment, start time, progress basis, interruptions, output destination, output-claim references and final transaction IDs. A recipe definition version is not interchangeable with a work-order record schema version or the catalog/manifest revision. Required skill-domain/knowledge references and the labor-assignment identity must be explicit when a recipe actually requires them; do not infer a hidden specialist check from the recipe name.
 
 ### 6.1 Atomic input/output handling
 
