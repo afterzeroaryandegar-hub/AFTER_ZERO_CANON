@@ -1135,3 +1135,17 @@ Updated Community Simulation §21 to clarify that its bounded W5 recommendations
 **Validation:** static cross-check against GDD's dynamic population/group formation and player-created-community exception. No population simulation or runtime validation.
 
 **W7 finding:** opening population baseline is now explicitly distinguished from later world population evolution; no additional initial faction or free capacity is created.
+
+
+### 3.74 W7 narrative content and succession continuity pass (2026-12-30)
+
+- Confirmed the proposed narrative content bounds: eight narrative threads, 16 main-quest functions, five side-quest templates and 13 dynamic-event archetypes. Main quests, optional side quests and state-driven events remain distinct content types.
+- Confirmed event cards require real source state and do not fabricate NPCs, cargo, threats, stock or obligations to satisfy an event quota.
+- Reconciled the opening population envelope with later dynamic population: 18–28 organized members, 28 initial beds and 0–4 unaffiliated/transient survivors are opening-scenario values, not global/lifetime caps.
+- Rechecked succession continuity across GDD, Character Bible, Community Simulation and Narrative Outline: successor is a real eligible distinct person; no artificial successor; no automatic transfer of personal memory, personal skills or all relationships; institutional records/shared knowledge may persist under explicit rules.
+- Rechecked dissolution/departure/death accounting: support obligations close once, while people and physical stock require explicit destination/custody outcomes.
+
+**W7 dossier commit:** fb22e967de0935047cfe6809ed1f1455c6aec0d3.
+**Validation:** static document cross-check only; no event simulation, population simulation or succession runtime test.
+
+**W7 finding:** narrative counts and succession/population continuity are aligned at document level. Continue the final system ownership and quantitative abstraction review.
