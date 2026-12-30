@@ -411,8 +411,8 @@ This is the selected compact full-game content roster for design review. It repl
 | item.material.fastener | Grouped fasteners | Nails/screws are one functional family unless a real compatibility difference exists. |
 | item.material.textile | Fabric/leather material | Textile and leather variants are metadata/subtypes unless a recipe needs distinct behavior. |
 | item.material.glass | Glass material | Include only where repair/crafting has a meaningful use. |
-| item.material.electrical | Electrical component | Compatibility tags identify supported devices/repairs. |
-| item.material.mechanical | Mechanical component | Compatibility tags identify supported mechanical repairs. |
+| item.material.electrical | Electrical component | The consuming device/repair profile and exact item_id reference identify supported use; no item-tag matcher is implied. |
+| item.material.mechanical | Mechanical component | The consuming repair profile and exact item_id reference identify supported mechanical use; no item-tag matcher is implied. |
 | item.material.fuel | General fuel stock | All three baseline vehicle archetypes share one vehicle-fuel family; other devices declare compatibility in their own profiles. No grade split in the vehicle baseline. |
 | item.material.lubricant | Maintenance lubricant | Used only by equipment/vehicle maintenance profiles that require it. |
 
@@ -420,7 +420,7 @@ This is the selected compact full-game content roster for design review. It repl
 
 | Proposed ID | Display/function identity | Key rule |
 |---|---|---|
-| item.tool.hand.general | General hand-tool set | Supports a bounded range of repair/utility work; capability tags define limits. |
+| item.tool.hand.general | General hand-tool set | Supports a bounded range of repair/utility work; Crafting resolves capability limits by exact item_id and owner-defined work context. |
 | item.tool.cutting | Cutting tool | Work function does not automatically grant weapon stats. |
 | item.tool.fastening | Fastening/assembly tool | Used only by recipes that declare the capability. |
 | item.tool.agriculture | Basic agricultural tool set | Supports small-scale cultivation; no specialized tool for every crop. |
@@ -752,8 +752,8 @@ This register reconciles all 50 entries in §6.6 with the common ItemDefinition 
 | 10 | item.medical.general | 0.10 kg / dose/package | 5 | Count stack; consumable; no condition | General Illness treatment profile; never Zombie Infection cure |
 | 11 | item.medical.special.infection | 0.10 kg / dose | 1 | Non-stackable consumable; no condition | Zombie Infection state-machine-only consumption profile |
 | 12 | item.tool.medical.kit | 1.50 kg / kit | 1 | Non-stackable reusable tool; no routine condition | Medical capability/equipment profile; treatment supplies remain separate |
-| 13 | item.material.wood.raw | 2.00 kg / bundle | 5 | Count stack; no condition | Material/recipe tags; processing compatibility |
-| 14 | item.material.wood.processed | 2.00 kg / bundle | 5 | Count stack; no condition | Material/recipe tags; processed-wood compatibility |
+| 13 | item.material.wood.raw | 2.00 kg / bundle | 5 | Count stack; no condition | Exact recipe item_id references; raw-wood processing compatibility is owner-defined |
+| 14 | item.material.wood.processed | 2.00 kg / bundle | 5 | Count stack; no condition | Exact recipe item_id references; processed-wood compatibility is owner-defined |
 | 15 | item.material.metal.scrap | 2.00 kg / bundle | 5 | Count stack; no condition | Grouped salvage/material profile |
 | 16 | item.material.metal.component | 1.00 kg / pack | 10 | Count stack; no condition | Processed component/repair compatibility profile |
 | 17 | item.material.fastener | 0.50 kg / pack | 10 | Count stack; no condition | Grouped fastener/assembly compatibility profile |
