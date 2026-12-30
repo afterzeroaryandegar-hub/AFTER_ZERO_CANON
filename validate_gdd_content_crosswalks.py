@@ -182,9 +182,9 @@ def main() -> int:
     recipe_tag_rows = [row for row in table_rows(recipe_tags_section) if row and row[0].startswith("RCP_")]
     recipe_tag_ids = [row[0].split()[0] for row in recipe_tag_rows]
     recipe_local_registry = recipe_tags_section.split("Canonical recipe-tag vocabulary", 1)[-1].split("Acceptance and exclusions", 1)[0]
-    recipe_declared_tags = set(re.findall(r"tag\\.[a-z_.]+", recipe_local_registry))
+    recipe_declared_tags = set(re.findall(r"tag\.[a-z_.]+", recipe_local_registry))
     recipe_declared_tags = {tag.rstrip(".") for tag in recipe_declared_tags}
-    item_declared_tags = set(re.findall(r"tag\\.[a-z_.]+", item_tags_section))
+    item_declared_tags = set(re.findall(r"tag\.[a-z_.]+", item_tags_section))
     recipe_used_tags: set[str] = set()
     if len(recipe_tag_rows) != 9 or len(set(recipe_tag_ids)) != 9:
         errors.append(f"expected 9 unique recipe functional-tag rows; found {len(recipe_tag_rows)}")
