@@ -71,7 +71,7 @@ The initial gap register above is retained for traceability, but the following d
 |---|---|
 | W1 | In progress — authority and cross-document reconciliation still required |
 | W2 | In progress — core cast, communities, quest/event rosters and city archetypes drafted; scenario/ending continuity and remaining world details still required |
-| W3 | Pending — gameplay system baselines and cross-system rules |
+| W3 | Design-specified with Proposed values — survival, injury, infection, zombie behavior, combat, movement, inventory, vehicles and cross-system ownership have baselines; final integration is W7 work |
 | W4 | In progress — building archetypes drafted; item, weapon, equipment, vehicle, crop/animal and other finite catalogs remain |
 | W5 | Pending — community/economy/long-term simulation details |
 | W6 | Design-specified with Proposed values — calendar/climate, weather, UX/accessibility/controls, audio, visual palette and actor animation coverage documented; final integration is W7 work |
