@@ -169,6 +169,9 @@ Invariant: neither effect nor item consumption can occur twice if the event is r
 - A manifest is a reference/provenance index, not an independent quantity ledger. Each line resolves to one authoritative Inventory stack/cargo record or Economy/Storage stock lot and exact quantity.
 - A trade agreement owns negotiated terms and obligations; any displayed In Transit/Partially Delivered/Completed delivery status is derived from its linked Logistics shipment outcomes, not a second movement/custody state machine.
 - A journey may carry multiple manifest lines subject to vehicle/carrier capacity; the vehicle's displayed load is derived from the same authoritative cargo records. Local driving and abstract regional travel cannot advance the same journey concurrently.
+- A shipment has one active journey reference at a time; a journey may carry multiple shipment manifests. Multi-leg transshipment and relay-depot routing are outside the bounded baseline.
+- Each manifest line's declared quantity must reconcile across reserved, in-transit, delivered, returned and lost portions. A partial delivery commits one stable transaction for the exact portion; remaining quantity stays in transit or receives a separate return/loss disposition.
+- Cancellation is allowed only before source release. After dispatch, cargo must be delivered, returned or recorded lost through an explicit causal transaction; it cannot be erased by cancelling the agreement.
 
 ### 5.6 Quest and event rewards
 
