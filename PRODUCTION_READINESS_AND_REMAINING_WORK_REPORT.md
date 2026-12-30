@@ -84,8 +84,8 @@ The Proposed `CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md` resolves the documenta
 - Save schema, content definition, content catalog, world-generation and game-build versions remain distinct.
 
 Static catalog checks currently show:
-- 43 unique item definition IDs across 45 catalog rows; two IDs appear again as references/repeated definitions, not new unique entries.
-- 27 unique building definition IDs across 28 mentions; one ID is repeated as a reference.
+- 50 unique active item definition IDs in Item Catalog §6.6, with 50 matching weight/stack rows in §6.12. Legacy candidate IDs are excluded from the active roster.
+- 18 active city building archetypes controlled by WORLD_DISTRICT_BIBLE.md §7.4; legacy building candidates and room/visual variants do not create additional archetypes.
 - Current building definition references resolve within the catalog.
 
 Still required:
