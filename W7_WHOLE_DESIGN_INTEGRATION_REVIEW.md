@@ -1353,3 +1353,13 @@ The score measures documented design coverage only. Proposed material can earn c
 
 W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. The next work must target actual missing design contracts and exhaustive reference/field closure, not add points for commit volume or wording cleanup.
 
+## 71. W3.6 inventory, progression and player-interface design-coverage regrade
+
+The W3.6 criterion covers inventory, progression and cross-system player interfaces. The item catalog and progression specification already define their common schemas, domain profiles, weight/stack/condition policies, atomic consumable transactions, provenance, six proficiency domains/five bands, learning/knowledge/task-readiness/teaching contracts, contextual UI and persistence interfaces. The earlier withheld point was justified by unfinished numeric balance and integrated validation, not by a missing interface contract.
+
+W3.6 is regraded from 1/2 to **2/2**. W3 subtotal becomes 18/20 and total documented design coverage becomes **84/100**, with 16 points withheld. Numeric tuning, balance, usability and runtime validation remain open and receive no design-coverage or production-evidence claim.
+
+**Evidence:** ITEM_RESOURCE_CONTENT_CATALOG.md §§2–4, 6–10 and 14–16; PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md §§3–15; Ownership Matrix; Persistence.
+
+**Boundary:** rubric-scope correction based on existing design evidence, not a point earned by recent commits. All progression and catalog proposals remain Proposed.
+
