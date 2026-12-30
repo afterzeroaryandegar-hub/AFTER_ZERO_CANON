@@ -120,6 +120,19 @@ The user clarified a global design preference: examples such as individual food 
 
 **Next exact action:** continue W1 by reconciling authority/status language and extracting a bounded inventory of player-facing systems. Then complete W2 (compact fictional city, story, cast, factions and mission/event roster) in small commits. Keep applying the complexity-control policy to every domain; do not expand detail merely to fill pages.
 
+
+### Checkpoint C — Compact fictional-city topology (2026-12-30)
+
+- Continued W2 after inspecting the existing narrative, character, faction, district and timeline drafts.
+- Replaced the oversized seven-zone conceptual city framework with a director-selected four-area structure: (1) Residential, (2) Central/Commercial, (3) Industrial/Services, and (4) Outskirts.
+- Medical care is represented by a key building inside the central/commercial area, not a separate large district. No standalone military/security district is part of the base city. Optional security functions may occupy one small building only if later justified.
+- The city uses a few connected main streets and short secondary routes; one recognizable landmark per area is sufficient. No elaborate district history, excessive landmarks or real-world geography.
+- This is a bounded design proposal pending final Product Owner review. It preserves the approved fictional, compact city constraint.
+- Changed file: `WORLD_DISTRICT_BIBLE.md`.
+- Commit: `9901037f000a293ae155616884269a6989ec7ea1`.
+
+**Next exact action:** continue W2 by reducing the six faction-role templates into a small, coherent set of 3 primary communities (merging overlapping medical, security, production and food roles rather than making each a separate faction), then reconcile narrative and character documents against that bounded roster. Keep unknown collapse cause and zombie origin unknown unless a story-critical reason requires otherwise.
+
 ## Recovery instructions for a new chat
 
 1. Open this file first: `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md`.
