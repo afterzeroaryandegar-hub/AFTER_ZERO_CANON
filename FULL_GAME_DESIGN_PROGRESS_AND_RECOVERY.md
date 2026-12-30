@@ -1823,3 +1823,43 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Remaining W3 review:** reconcile protection values against injury severity and damage calculation; verify zombie capability bands and attack interruption; review whether the combat document's numeric values remain explicitly Proposed. Then decide whether W3 can be closed as design-complete with playtest-dependent tuning retained as Proposed.
 **Status:** W3 remains partial; overall full-game design NOT 100%. No implementation/Godot work is authorized.
+
+
+### Checkpoint AR — Final W3 damage ownership and zombie capability bands (2026-12-30)
+
+**Work completed:**
+- Clarified Combat's proposed damage calculation order:
+  1. Weapon-role base damage.
+  2. Hit-region multiplier (head 2.0×, torso 1.0×, limbs 0.6×).
+  3. Damaged melee weapon modifier (0.85); Worn no penalty; Unusable cannot attack.
+  4. Single strongest valid protection profile (15% matching head/body; Damaged gear retains 50% of profile; Unusable none).
+  5. Apply final Health damage once and evaluate injury threshold from the same resolved event.
+- Clarified firearm condition: Damaged firearms lose 15% accuracy/handling effectiveness, not projectile damage. This now matches Item Catalog Section 8.2.
+- Bite remains an independent fixed 15 HP total event; it bypasses ordinary weapon/armor multipliers and increments infection once. No protection cancels infection.
+- Added proposed zombie capability bands using one 100 HP pool:
+  - 51–100 HP Functional.
+  - 1–50 HP Impaired: movement speed -20%, attack recovery +20%.
+  - 0 HP Incapacitated/neutralized; no pursuit/attack, persistent corpse rules apply.
+  - Temporary fall/stagger may recover and is distinct from 0 HP; crawling requires an explicit mobility impairment, no per-limb HP bars.
+- GDD summary updated.
+
+**Files changed:**
+- COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md — damage order and condition ownership.
+- ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md — proposed zombie damage/capability bands.
+- GDD.md — concise proposed summary.
+
+**Content commits:**
+- Combat damage pipeline: cfa5642bf7448286032e79578bac1dabbab69016
+- Zombie capability bands: ebf67efdc7dbed89add69e234d76a9b473d09a50
+- GDD summary: 09cd99c4024a2b26920b5a5c6cd582007f1646bc
+
+**Latest blobs:**
+- Combat: e5c4d225b165f4222a22e30aa40c1e9d823fa7b6
+- Zombie AI: be843353e0539ceaaa2c68ef39c6bf1cc58bbdf7
+- GDD: 3b31ccf034dae0731556a25d3883afcf3dd35def
+- Recovery log before checkpoint: 1b43f06eea1a919c78519eec3c2e30d6440bd18e
+- Completion audit before checkpoint: 0cf71e6fa51c0abe5e2c61ded1df48d8dae99050
+
+**Remaining W3 review:** ensure all hit-region and injury thresholds are internally coherent; inspect weapon roster/condition/repair crosswalk and zombie death/corpse persistence. Numeric bands remain Proposed pending final Product Owner review; no new zombie archetype, per-limb HP, or separate stamina system is introduced.
+
+**Status:** W3 is close to design-complete but not yet closed. W1/W2/W6/W7 remain open; W4/W5 require final integration. Overall design remains NOT 100%. No implementation/Godot work is authorized.
