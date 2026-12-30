@@ -5303,3 +5303,25 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Exact next action:** continue W4.2 with crop/animal per-entry field completion. Resolve the four crop definitions' stress/water/labor/perishability fields and the two animal-group definitions' enclosure geometry, care/transition, capacity and output-state fields. Use existing Agriculture and Item Catalog authorities; keep numeric/geometry UNKNOWN where no source or prototype evidence exists. Then consolidate the typed-record and static-validation plan before W7.1 exhaustive authority/reference audit and W7.5 independent closeout.
 
 **Status:** active work may continue; this is a checkpoint, not a pause instruction.
+
+### Checkpoint CG — Nine-recipe functional tag arrays and vocabulary completed (2026-12-31)
+
+**Repository:** afterzeroaryandegar-hub/AFTER_ZERO_CANON  
+**Branch:** docs/documentation-organization-2026-12-29  
+**Verified branch HEAD before this recovery-log update:** c52f2557ba3098e712b484057ae013314469366c.  
+**Recovery-log blob SHA before this update:** 46af97fd1842eccb2a7b7af83c6f88aca93481eb.
+
+**Work completed since Checkpoint CF:**
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §4.2.3 assigns functional_tags arrays to all nine representative recipes. The arrays use the existing Item Catalog tags for exact input/material families and add a 30-string Proposed recipe-local vocabulary covering family, capability, target and output. File commit: c96d2e6d69bba2a51cecdebd15acab8a102c0435.
+- Focused static text comparison confirmed nine unique recipe rows, 43 unique tags used, all used tags declared either in the recipe-local vocabulary or Item Catalog §6.15, no duplicate tags within rows and lexicographic ordering.
+- validate_gdd_content_crosswalks.py now checks recipe/tag row identity, local vocabulary count, tag declaration, per-row uniqueness and ordering. Latest script commit: 2ed3eba3b1f3db9e990fd8b72f5fc3ccf6f8744b.
+- FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md §7, FULL_GAME_DESIGN_COMPLETION_AUDIT.md §97 and W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md §100 reference the recipe tag work. Latest commits: roster 119d449b1434c3bee8fcc84ce05480c509bf82d3; Audit ee161a95774b8092db94acecb8d017ea471c88e1; W7 c52f2557ba3098e712b484057ae013314469366c.
+
+**Validation limits:** these were focused read-only cross-document text checks. The repository validator has not been executed against a local checkout. No machine-exported recipe records, runtime recipe transaction, owner acceptance, station instance, localization, asset/right, balance or playtest validation was produced.
+
+**Score/status:** unchanged at **97/100 documented design coverage, 3 points withheld**. W4.2 remains 2/3; W7.1 2/3; W7.5 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%. Approved Canon and MVP 0.1 unchanged.
+
+**Exact next action:** resolve consumer-owner confirmation of the 72 item and 30 recipe tag vocabularies, then materialize typed machine-readable records for items, recipes, modules and building graphs. Expand and run the validator against a local checkout. Continue W4.2 on vehicle collision/controller/acoustic values, crop stress/labor/perishability, animal enclosure/transition fields, placed station/host/capacity instances, and localization/assets/rights; preserve UNKNOWN where physical production evidence is required. After W4.2 closure, perform W7.1 exhaustive authority/reference reconciliation and W7.5 independent closeout.
+
+**Status:** active work may continue; this checkpoint is not a pause instruction.
+
