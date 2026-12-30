@@ -1107,3 +1107,15 @@ Updated three specialist references that still described completed content work 
 **Validation:** static cross-document review only. No weather simulation, quest playtest, runtime test or Product Owner approval.
 
 **W7 finding:** obsolete environment-design tasks were reclassified as validation; main-quest count now has a bounded working recommendation. Continue the remaining W2/W6/W3 open-section review.
+
+
+### 3.72 W5 working-proposal status aligned with G-006 (2026-12-30)
+
+Updated Community Simulation §21 to clarify that its bounded W5 recommendations are working design proposals for continued integration under G-006. Item-by-item Accept/Revise/Defer is no longer a prerequisite; all recommendations remain Proposed pending consolidated Product Owner review and do not become Approved Canon through repetition or implementation.
+
+**File changed:** FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md.
+**Commit:** 7c956ad867fc0c18ff4b40b58ef14920d7ccdef5.
+
+**Validation:** governance-language review against DECISIONS.md G-006 and W5 Director Recommendation Packet §13. No product approval or runtime validation is claimed.
+
+**W5 status:** the core community/economy/transition/UI contracts are specified and cross-reconciled; W5 is now a specification-level closeout candidate pending final W7 integration. Crop/animal water and other numeric values remain Proposed/balance-data items, not unowned system rules. Runtime scenario/usability evidence remains a production gate.
