@@ -330,6 +330,13 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - W3 is now design-specified with Proposed balance values; final weapon/resistance/injury tuning and animation/environment tuning remain playtest-dependent. W3 is not Canon-approved until Product Owner review and remains subject to W7 audit.
 - Next active work package: W6 UX/accessibility/controls/audio/visual/animation. Overall design remains NOT 100%.
 
+### 3.29 Progress update — 2026-12-30 (W6 UX and art alignment)
+
+- Corrected Art Bible's stale large-city/six-district language to the compact fictional four-area city model; service-use categories are not extra map areas.
+- Added proposed full-product HUD, default keyboard/controller mappings, accessibility ranges and English/Persian calendar/number presentation.
+- Preserved the approved rules: minimal contextual HUD, input remapping, accessibility without gameplay-rule changes, Persian RTL, Gregorian English display, Solar Hijri Persian display and shared authoritative world time.
+- Dedicated Audio Bible is missing despite being referenced by the UX specification; create it next. W6 remains in progress; overall design NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
