@@ -118,11 +118,22 @@ def main() -> int:
     retained_sq_row = next((row for row in roster_rows if row and row[0] == "Retained authored side-quest templates"), [])
     active_de_row = next((row for row in roster_rows if row and row[0] == "Active dynamic-event archetypes"), [])
     retained_sq_ids = id_set(r"\bSQ-\d{3}\b", " | ".join(retained_sq_row))
-    active_de_ids = id_set(r"\bDE-\d{3}\b", " | ".join(active_de_row))
+    all_sq_ids = id_set(r"\bSQ-\d{3}\b", docs["events"])
+    merged_sq_section = section(docs["roster"], "### 3.1 Side-quest aliases", "### 3.2 Dynamic-event aliases")
+    merged_sq_ids = id_set(r"\bSQ-\d{3}\b", merged_sq_section)
+    retained_sq_ids = all_sq_ids - merged_sq_ids
+    all_de_ids = id_set(r"\bDE-\d{3}\b", docs["events"])
+    merged_de_section = section(docs["roster"], "### 3.2 Dynamic-event aliases", "### 3.3 Building candidate disposition")
+    merged_de_ids = id_set(r"\bDE-\d{3}\b", merged_de_section)
+    active_de_ids = all_de_ids - merged_de_ids
     if retained_sq_ids != {"SQ-002", "SQ-004", "SQ-009", "SQ-015", "SQ-016"}:
         errors.append(f"retained side-quest roster mismatch: {sorted(retained_sq_ids)}")
+    if len(all_sq_ids) != 16 or len(merged_sq_ids) != 11:
+        errors.append(f"side-quest active/alias source counts mismatch: all={len(all_sq_ids)}, aliases={len(merged_sq_ids)}")
     if active_de_ids != {"DE-001", "DE-002", "DE-003", "DE-004", "DE-005", "DE-006", "DE-007", "DE-008", "DE-010", "DE-011", "DE-012", "DE-014", "DE-016"}:
         errors.append(f"active dynamic-event roster mismatch: {sorted(active_de_ids)}")
+    if len(all_de_ids) != 16 or len(merged_de_ids) != 3:
+        errors.append(f"dynamic-event active/alias source counts mismatch: all={len(all_de_ids)}, aliases={len(merged_de_ids)}")
     if "SQ-005 شناسهٔ قدیمیِ ادغام‌شده" not in docs["characters"] or "نباید به‌عنوان مأموریت مستقل فعال یا شمارش شود" not in docs["characters"]:
         errors.append("Character Bible SQ-005 reference is not explicitly marked as a merged alias")
 
