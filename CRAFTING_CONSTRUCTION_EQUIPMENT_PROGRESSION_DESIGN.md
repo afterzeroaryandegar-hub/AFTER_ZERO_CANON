@@ -250,7 +250,7 @@ Recommended fields:
 - stable `equipment_id`;
 - category, tags, and compatibility;
 - weight;
-- condition and degradation profile;
+- condition/degradation profile as static definition metadata; the live condition of each physical item instance is stored and mutated only by Inventory/Economy;
 - functional attributes;
 - permitted attachments/modifications;
 - repair requirements;
@@ -536,7 +536,7 @@ Persist:
 - work-order state and reservations;
 - construction site/module identity and placement;
 - structural condition and completed upgrades;
-- equipment condition and installed components;
+- equipped loadout and installed-component configuration; live item condition remains in the Inventory/Economy-owned item instance state;
 - worker assignment and job ownership where relevant;
 - transaction/event IDs and timestamps.
 
