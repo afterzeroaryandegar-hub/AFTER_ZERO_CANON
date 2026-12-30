@@ -4871,3 +4871,21 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Unresolved / next action:** continue with W7.3/W7.4 exact typed persistence record contracts and cross-domain restore validation; then complete the exhaustive reference/authority sweep. W4.2 per-entry definition fields and W6.6 asset/production mapping also remain open. Runtime and seed/scenario QA must be performed later when the implementation is ready.
 
+### Checkpoint AP — Typed persistence records, transaction payloads and 93-point coverage (2026-12-31)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Verified content HEAD before this recovery-log update:** 29b9972124d40310cf8342734871e95df379f12c.
+
+**Work completed:**
+- SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §6.5 defines a proposed typed full-product snapshot manifest, snapshot-section records and typed content references; MVP envelope remains unchanged. §11.3 defines TransactionRecordV1, TypedPersistentRefV1, ParticipantResultV1, seven operation-specific V1 payload field sets and a nine-case interruption/replay failure matrix. File commit: bbaa84d97a7e3d191c8cab1f22c25547acee49e5, with typed operation payload refinement at 2649353572d64a656dcda528530b73b677e3fd25.
+- CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §9.3 maps the typed persistence/transaction schemas to sole-writer domains and participant validation. File commit: 915da619220926d5e3764c6314b1094a418c2a36.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md regraded W7.3 from 2/3 to 3/3, W7 from 10/15 to 11/15 and total documented design coverage from 92/100 to **93/100**. Current score reconciliation is Audit §86. File commit: feb75cb4aaa8a2150c9ac4fe4e8573d488d4a554.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md records typed transaction integration in §85 and current 93/100 score in §86. File commit: 29b9972124d40310cf8342734871e95df379f12c.
+
+**Validation:** static documentation and ownership crosswalk review only. No serialization implementation, save/load, crash/failure injection, transaction replay, runtime restore, or performance tests were run. The nine interruption cases are future acceptance tests, not reported passes.
+
+**Score/status:** W1 10/10; W2 15/15; W3 19/20; W4 14/15; W5 15/15; W6 9/10; W7 11/15; **total 93/100, 7 points withheld**. This is documented design coverage, not implementation or production readiness. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. New material remains Proposed; approved Canon and MVP 0.1 are unchanged.
+
+**Unresolved / next action:** W7.4 still needs typed per-domain persistent record schemas and a complete restore/compatibility matrix; W7.1 still needs the exhaustive authority/reference sweep; W7.5 needs final gap ownership and closure evidence. W4.2 per-entry content fields and W6.6 visual/audio asset mapping also remain open. Keep runtime and seed/scenario validation separate until implementation is ready.
+
