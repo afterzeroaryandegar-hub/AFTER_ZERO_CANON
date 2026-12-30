@@ -2103,3 +2103,32 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W6 remains in progress pending final environment/UX/art/audio integration and climate consistency review. W3 remains design-specified with Proposed values. W1/W2/W4/W5/W7 remain open. Overall design NOT 100%. No implementation or production execution authorized.
 
 **Exact next action:** reconcile Environment seasonal temperature bands and weather intensity with Agriculture, Exposure/Health, Zombie AI, Navigation, Audio and the Art Bible; ensure all consequences have one owner and no hidden extra penalties. Then update the W6 audit status.
+
+
+### Checkpoint BA — Climate crosswalk with agriculture and art (2026-12-30)
+
+**Work completed:**
+- Cross-checked the proposed temperate climate against Agriculture, Survival/Exposure, Zombie AI, Audio, Art and World Simulation.
+- Found stale Agriculture wording that still described Gregorian-only three-month seasonal blocks and said the exact climate was unknown. Updated it to use the authoritative dual-calendar/one-season-cycle model and the proposed fictional climate in Environment §7.7.
+- Updated Agriculture's climate rule: broad crop windows remain; opening season/weather remain unknown; no daily planting calendar is introduced.
+- Confirmed the selected crop windows are compatible with the proposed seasonal profile:
+  - Potato: spring planting, warm-season growth.
+  - Bean: warm-season planting/growth.
+  - Cabbage: spring/autumn where climate permits.
+  - Tomato: warm-season planting/growth.
+- Confirmed human exposure retains the strict approved thresholds (<5°C cold danger; >30°C heat danger); seasonal climate ranges do not alter those thresholds.
+- Confirmed zombie weather responses remain distinct and bounded: cold slows but does not immobilize; heat has no meaningful zombie performance effect; wind/rain/fog affect perception only through their established sight/hearing rules.
+- Confirmed World Simulation consumes environment summaries and does not invent extra weather penalties; Audio and Art present weather but do not own gameplay consequences.
+- Updated Art Bible wording to distinguish defined broad palette swatches from final prototype-dependent color scripts.
+
+**Files changed:**
+- AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md — corrected calendar/climate authority and open task wording.
+- ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md — corrected palette completion wording.
+
+**Content commits:**
+- Agriculture crosswalk: e58561a75e048c04edc09fbe11a0f32ae1925eb6
+- Art palette status: 9a8dec2575b955f95b34632ebd60789b888bbeb8
+
+**Status:** W6 climate/art/audio/UX behavior is now substantially specified, but W6 is not closed until final cross-document audit. W3 remains design-specified with Proposed values. W1/W2/W4/W5/W7 remain open. Overall design NOT 100%. No implementation or production execution authorized.
+
+**Exact next action:** perform a final W6 consistency scan across GDD, Environment, Agriculture, Survival, Zombie AI, Audio, Art, UX and World Simulation. Correct only stale authority/status statements or actual contradictions; then update W6 status in the audit and recovery log.
