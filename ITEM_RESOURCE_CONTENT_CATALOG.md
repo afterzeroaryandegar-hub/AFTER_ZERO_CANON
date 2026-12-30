@@ -724,6 +724,81 @@ The same loaded repair/scavenging haul without the backpack weighs 25.40 kg agai
 
 **Balance guardrail:** the values are intentionally coarse. They should be tuned only if a real loadout or survival decision becomes unreasonable. Do not add hidden volume, weight rounding exploits, backpack tiers or many package-size variants to compensate for an unbalanced roster.
 
+### 6.13 Per-entry common-field and condition-policy crosswalk — PROPOSED
+
+This register reconciles all 50 entries in §6.6 with the common ItemDefinition schema (§4.1), proposed weight/stack baselines (§6.12), condition rules (§8.2), and applicable domain behavior. It is a data-authoring checklist, not a claim that all records have already been exported as machine-readable definitions.
+
+**Common record baseline for all 50 rows**
+- definition_version: Proposed v1; status: PROPOSED.
+- catalog_revision: inherited from the catalog data release; the release revision is not yet assigned.
+- category/subcategory: use the eight §6.6 categories and the per-entry function below.
+- display_name_key / description_key: required localization keys; exact key strings remain unassigned.
+- icon_asset_id / world_visual_asset_id / audio_profile_id: required only where applicable; concrete production asset IDs remain unassigned and must not be guessed.
+- tags, recipe_tags, trade_tags, loot_tags and storage_tags: derive from the named domain use; exact canonical tag arrays remain to be authored and statically checked.
+- condition_policy and domain profiles follow this table and §8.2. A condition or profile marked N/A is intentionally absent, not a default hidden state.
+- persistence_policy and source_provenance_policy must distinguish physical item instances, homogeneous perishable batches, ordinary count stacks, and abstract site stock. Inventory owns carried custody; Economy/Storage owns site stock; source/transfer provenance is retained where the item family requires it.
+
+| # | Item definition ID | Base weight / standard unit | Max stack | Stack / condition policy | Required domain profile or explicit disposition |
+|---:|---|---:|---:|---|---|
+| 1 | item.food.basic.ration | 0.50 kg / ration | 10 | Count stack; shelf-stable; no condition | Approved +35 Hunger consumable profile |
+| 2 | item.food.preserved | 0.50 kg / package | 10 | Quality/batch tracked; shelf-stable | Proposed +30 Hunger consumable profile |
+| 3 | item.food.fresh.produce | 0.50 kg / batch | 10 | Homogeneous perishable batch: Fresh / Use Soon / Spoiled-Unsafe | Proposed +25 Hunger; freshness/safety profile; crop identity metadata |
+| 4 | item.food.raw.ingredient | 0.50 kg / batch | 10 | Homogeneous perishable batch | Recipe-input-only profile; not directly consumable |
+| 5 | item.food.prepared.meal | 0.50 kg / package | 5 | Homogeneous perishable batch | Proposed +40 Hunger; prepared-food freshness/safety profile |
+| 6 | item.water.safe.drink | 0.50 kg / 0.5 L bottle | 10 | Count stack; no routine condition | Approved +40 Thirst; sealed-safe provenance |
+| 7 | item.water.untreated | 0.50 kg / 0.5 L batch | 10 | Batch quality/safety state; no durability | Water-source safety/contamination profile; consumption blocked unless validated safe or treated |
+| 8 | item.water.treated | 0.50 kg / 0.5 L bottle | 10 | Count stack with treatment provenance; no durability | Approved +40 Thirst after valid treatment; treatment provenance profile |
+| 9 | item.medical.dressing | 0.10 kg / packet | 10 | Count stack; consumable; no condition | Wound-care use profile from Survival/Health |
+| 10 | item.medical.general | 0.10 kg / dose/package | 5 | Count stack; consumable; no condition | General Illness treatment profile; never Zombie Infection cure |
+| 11 | item.medical.special.infection | 0.10 kg / dose | 1 | Non-stackable consumable; no condition | Zombie Infection state-machine-only consumption profile |
+| 12 | item.tool.medical.kit | 1.50 kg / kit | 1 | Non-stackable reusable tool; no routine condition | Medical capability/equipment profile; treatment supplies remain separate |
+| 13 | item.material.wood.raw | 2.00 kg / bundle | 5 | Count stack; no condition | Material/recipe tags; processing compatibility |
+| 14 | item.material.wood.processed | 2.00 kg / bundle | 5 | Count stack; no condition | Material/recipe tags; processed-wood compatibility |
+| 15 | item.material.metal.scrap | 2.00 kg / bundle | 5 | Count stack; no condition | Grouped salvage/material profile |
+| 16 | item.material.metal.component | 1.00 kg / pack | 10 | Count stack; no condition | Processed component/repair compatibility profile |
+| 17 | item.material.fastener | 0.50 kg / pack | 10 | Count stack; no condition | Grouped fastener/assembly compatibility profile |
+| 18 | item.material.textile | 1.00 kg / bundle | 5 | Count stack; no condition | Textile material/repair compatibility profile |
+| 19 | item.material.glass | 1.00 kg / protected pack | 5 | Count stack; no condition | Glass material/repair compatibility profile |
+| 20 | item.material.electrical | 0.50 kg / pack | 5 | Count stack; no condition | Electrical component compatibility profile |
+| 21 | item.material.mechanical | 1.00 kg / pack | 5 | Count stack; no condition | Mechanical component compatibility profile |
+| 22 | item.material.fuel | 0.75 kg / litre in valid container | 10 | Count stack by compatible/source-matched batch; no durability | Shared vehicle-fuel transfer profile; source quality/provenance retained |
+| 23 | item.material.lubricant | 0.45 kg / 0.5 L container | 5 | Count stack; no condition | Maintenance/repair recipe profile |
+| 24 | item.tool.hand.general | 2.00 kg / set | 1 | Non-stackable; four discrete per-instance condition bands | General tool capability and shared heavy-work wear profile |
+| 25 | item.tool.cutting | 1.00 kg / tool | 1 | Non-stackable; four discrete per-instance condition bands | Cutting capability and shared heavy-work wear profile |
+| 26 | item.tool.fastening | 0.80 kg / tool | 1 | Non-stackable; four discrete per-instance condition bands | Fastening/assembly capability and shared heavy-work wear profile |
+| 27 | item.tool.agriculture | 1.50 kg / set | 1 | Non-stackable; four discrete per-instance condition bands | Basic agricultural capability and shared heavy-work wear profile |
+| 28 | item.weapon.melee.improvised | 2.00 kg / weapon | 1 | Non-stackable; four discrete per-instance condition bands | Improvised melee profile; wear after 8 valid impacts |
+| 29 | item.weapon.melee.utility | 1.50 kg / tool | 1 | Non-stackable; one shared work/combat condition record | Dual-purpose utility-melee profile; work and combat wear share one record |
+| 30 | item.weapon.melee.purpose | 2.00 kg / weapon | 1 | Non-stackable; four discrete per-instance condition bands | Purpose-built melee profile; wear after 20 valid impacts |
+| 31 | item.weapon.firearm.compact | 2.30 kg / firearm | 1 | Non-stackable; four discrete per-instance condition bands | Compact firearm handling/ammunition compatibility profile |
+| 32 | item.weapon.firearm.long | 3.50 kg / firearm | 1 | Non-stackable; four discrete per-instance condition bands | Long firearm handling/ammunition compatibility profile |
+| 33 | item.ammo.compact | 0.25 kg / box of 20 | 5 | Count stack; no condition | Exact compatibility declared by weapon data; not inferred from family name |
+| 34 | item.ammo.long | 0.40 kg / box of 20 | 5 | Count stack; no condition | Exact compatibility declared by weapon data; not inferred from family name |
+| 35 | item.gear.clothing.weather | 1.00 kg / layer | 1 | Non-stackable; no baseline wear | Clothing/exposure profile; visual appearance alone grants no protection |
+| 36 | item.gear.footwear | 1.50 kg / pair | 1 | Non-stackable; no baseline wear | Footwear/movement profile only where explicitly supported |
+| 37 | item.gear.gloves | 0.30 kg / pair | 1 | Non-stackable; no baseline wear | Explicit hazard-protection profile only |
+| 38 | item.gear.head.protective | 0.80 kg / item | 1 | Non-stackable; four discrete per-instance condition bands | Head protection profile; RCP_GEAR_REPAIR_01 compatibility |
+| 39 | item.gear.body.protective | 4.00 kg / item | 1 | Non-stackable; four discrete per-instance condition bands | Body protection profile; RCP_GEAR_REPAIR_01 compatibility |
+| 40 | item.gear.carry.pack | 1.00 kg / backpack | 1 | Non-stackable; no baseline wear | Equipment/carry profile; +10 kg only while equipped/usable |
+| 41 | item.utility.battery | 0.25 kg / cell | 5 | Count stack; no durability; charge only if a supported device consumes it | Charge/compatibility profile; no routine condition |
+| 42 | item.utility.light.portable | 0.40 kg / device | 1 | Non-stackable; functional/battery state only; no routine durability | Light/device compatibility; diagnosed fault repair only where authored |
+| 43 | item.utility.communication.local | 0.30 kg / device | 1 | Non-stackable; functional/battery state only; no routine durability | Local communication capability; no implied network coverage |
+| 44 | item.utility.key.access | 0.05 kg / key | 1 | Non-stackable; no condition | Exact access-target reference; physical custody only |
+| 45 | item.document.field.record | 0.10 kg / record | 1 | Non-stackable; no condition | Physical document identity/provenance; learned knowledge remains a separate record |
+| 46 | item.agriculture.seed.batch | 0.50 kg / one-plot batch | 5 | Batch/provenance-compatible stack; no condition or viability decay | Crop species as batch metadata; sowing-input profile |
+| 47 | item.agriculture.compost | 2.00 kg / 2 kg sack | 5 | Count stack; no condition | Soil/plot amendment profile only where supported by a valid action |
+| 48 | item.animal.feed | 2.00 kg / 2 kg sack | 5 | Count stack; no condition | Explicit group-compatibility/feed-input profile |
+| 49 | item.animal.product.egg | 0.45 kg / six-egg carton | 5 | Homogeneous perishable batch | Proposed +25 Hunger; poultry output and food-safety profile |
+| 50 | item.animal.product.milk | 1.03 kg / 1 L container | 3 | Homogeneous perishable batch | Proposed +30 Hunger; goat output and food-safety profile |
+
+**Remaining machine-record fields — not yet complete**
+- Exact localization keys, icon/world/audio asset references, canonical tag arrays and catalog release revision remain unassigned; asset IDs must be supplied by the Art/Audio production registers, not fabricated here.
+- Stable domain profile IDs and exact cross-document references must be reconciled for every item that has a use, equipment, safety, repair, weapon, protection, tool, access, charge, agriculture or animal-care behavior.
+- Exact persistence/provenance policy must be instantiated per row where batch identity, treatment provenance, source custody or physical-item instance identity matters.
+- The matrix records the currently proposed weight, stack and condition baseline; it does not establish final balance, licensed/created assets, item visuals, loot distribution or production readiness.
+
+**Acceptance rule:** W4.2 item coverage is complete only after all 50 rows are materialized as typed records; required fields are populated, optional fields are N/A only with a valid reason, unresolved fields are explicitly UNKNOWN with an owner, all profile/tag/asset references resolve, duplicate IDs are absent, and automated schema checks pass. This crosswalk advances field visibility but does not by itself close W4.2.
+
 ## 7. Consumable effect profiles
 
 A consumable definition references a profile owned by the relevant gameplay system. The item catalog does not directly mutate hunger, thirst, health, infection or fatigue.
