@@ -8,16 +8,17 @@
 
 ## 1. Authority order — read this before specialist documents
 
-When two documents disagree, use this precedence:
+Use this scoped precedence when documents disagree:
 
-1. `DECISIONS.md` for explicitly approved product decisions and governance.
-2. `MVP.md` for the approved MVP 0.1 scope and acceptance criteria.
-3. `GDD.md` for the full-game product identity, pillars, and product-level requirements.
-4. `TECHNICAL_ARCHITECTURE.md` for approved P0/MVP technical boundaries under delegated technical authority.
-5. `P0_EXECUTION_PLAN.md` and `MVP_IMPLEMENTATION_EXECUTION_PLAN.md` for phase-specific execution status and evidence, without overriding product scope.
-6. Specialist documents for bounded detail only. Their proposed content remains Proposed until the required review/approval is recorded.
+1. `DECISIONS.md` and explicit Product Owner direction: approved product decisions and governance. No lower-level document can silently reverse them.
+2. `MVP.md`: the exclusive authority for the approved MVP 0.1 scope and its acceptance criteria. It governs MVP scope only; it does not replace the full-game GDD.
+3. `GDD.md`: full-game product identity, player experience, pillars, product-level rules and capability boundaries.
+4. `TECHNICAL_ARCHITECTURE.md`: approved technical authority only within its delegated MVP/P0 boundary; it cannot expand or rewrite product scope.
+5. Specialist design documents and catalogs: bounded system/content detail within the higher authorities. New material remains Proposed unless explicit approval is recorded.
+6. `OPEN_QUESTIONS.md`: tracking of genuinely unresolved Product Owner decisions and delegated work; it records status but does not create authority.
+7. `FULL_GAME_DESIGN_COMPLETION_AUDIT.md` and `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md`: design-coverage and recovery/status records only; neither approves product decisions.
 
-`GAME_IDENTITY.md`, `GDD_READING_SUMMARY_FA.md`, `README.md`, `ROADMAP.md`, and this guide are navigation/planning aids or summaries; they do not supersede the controlling sources above.
+`GAME_IDENTITY.md`, `GDD_READING_SUMMARY_FA.md`, `README.md`, `ROADMAP.md`, the Specialist Register and this guide are summaries/navigation/status aids; they do not supersede the controlling sources above.
 
 ## 2. Recommended reading and review sequence
 
@@ -100,13 +101,22 @@ This is a dependency-aware document review order, not a mandate to implement eve
 
 ## 4. Status vocabulary and approval rules
 
+Approval, design coverage and evidence are separate status axes; never collapse them into one label.
+
+**Approval status**
 - **Approved / Canon:** explicitly approved product decisions or approved technical authority within its delegated boundary.
-- **Proposed:** a candidate design that may be reviewed and refined but is not approved merely because it is written, repeated, cross-linked, or committed.
-- **Open / Unknown:** information intentionally unresolved or requiring evidence; do not fill it by guessing.
-- **Needs Validation:** a rule or value that requires prototype, measurement, automated checks, or documented evidence.
+- **Proposed:** a candidate design or director recommendation awaiting the Product Owner's final review; repetition, cross-linking, committing or documenting it does not make it approved.
+- **Open / Unknown:** an intentionally unresolved fact or decision. It may be a delegated design task, not necessarily a question the Product Owner must answer now.
+
+**Design-coverage status**
+- **Not started / In progress:** the system or document has not yet been fully specified.
+- **Design-specified:** product behavior, ownership, core states, dependencies and material starting values are documented. The underlying values may still all be Proposed; this label does not mean Canon approval, implementation or successful testing.
+
+**Evidence status**
+- **Needs Validation:** a rule or value requires prototype, measurement, automated checks or documented evidence.
 - **Implemented / Tested:** use only when the relevant code/build and test evidence exist. A completed document is not implementation evidence.
 
-A specialist document can contain approved constraints as references while the document's own new content remains Proposed. The status of a subsection must not be inferred from the presence of the word Canon elsewhere in the same file.
+A specialist document may quote approved constraints while its new content remains Proposed. A full-game design package can be 100% design-specified while its recommendations still await Product Owner approval. Full-game design completion is not implementation, balance proof, QA completion or release approval.
 
 ## 5. Initial repository inventory and static checks
 
