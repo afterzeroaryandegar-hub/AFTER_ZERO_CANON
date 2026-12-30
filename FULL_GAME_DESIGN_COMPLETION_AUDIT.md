@@ -151,6 +151,14 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Static check: 50 unique item IDs; 18 building distribution rows; 5 weapon + 2 ammunition roles; 3 vehicle archetypes.
 - W4 remains in progress for quantitative item/recipe/vehicle data and loot balancing.
 
+### 3.10 Progress update — 2026-12-30 (inventory quantitative baseline)
+
+- All 50 active item definitions now have a proposed standardized carried-unit weight and max stack count.
+- Inventory baseline is aligned with GDD: 20 kg base, +10 kg from one standard backpack (which itself weighs 1 kg), 10% movement penalty above capacity through 125%, and 25% penalty/no sprint above 125%.
+- Stacking uses packages/batches, homogeneous quality/provenance, and non-stackable equipment where appropriate.
+- Static check: 50 item IDs, 50 weight rows, 50 unique mappings, no missing/extra/duplicate row.
+- Values remain Proposed/Needs Validation; W4 remains open for condition profiles, recipe quantities/durations, vehicle capacity/fuel/repair values and loot balance.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
