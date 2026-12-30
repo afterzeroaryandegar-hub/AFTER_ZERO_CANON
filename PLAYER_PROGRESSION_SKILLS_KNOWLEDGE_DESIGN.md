@@ -643,6 +643,8 @@ This is a logical persistence contract only. Exact field serialization, event co
 | Succession | Successor retains their own state and can learn from community sources |
 | Save/load | Repeated restore does not grant duplicate learning |
 | UI | Progression is understandable without excessive notifications |
+| Domain tracks | Each character retains one independent band in each of the six GDD domains; internal competencies do not create separate progression tracks by default |
+| Breadth/specialization | All six domains remain learnable; no permanent lock; highest band in all six is possible but exceptionally time/opportunity-intensive |
 | Performance | Inactive characters use bounded/abstract updates |
 
 ## 17. MVP 0.1 boundary
@@ -655,24 +657,34 @@ If a test requires a deterministic player action, use a fixed baseline rather th
 
 ## 18. Open design work
 
-- Validate the six-domain taxonomy already aligned with GDD §17 against representative gameplay tasks; merge internal competencies where they do not create a meaningful player decision.
-- Decide which competencies are truly player-facing and which should remain internal; do not add a permanent meter for every domain.
-- Balance numeric thresholds/effects for the five proposed proficiency bands through representative prototypes.
-- Determine and validate practice, instruction and knowledge-discovery pace; prevent repetitive no-risk progression farming.
-- Prototype and validate the smallest useful skill taxonomy, proficiency bands and learning pace; these are balance/production validation tasks, not permission to add an RPG level system.
-- Validate the performance cost of the bounded knowledge and competency records for the intended survivor population.
-- Validate UI readability and avoid unnecessary progression notifications.
-- Measure CPU and save-data costs for large survivor populations.
+### 18.1 Documentation-level baseline now reconciled
 
-These are production-design tasks. Product Owner escalation is required only if a proposal changes the ordinary-survivor premise, mandatory class freedom, legacy/succession rules or MVP scope.
+The following are documented cross-system baselines and are no longer unresolved authoring questions:
+- Six independent domain proficiency tracks and five human-readable bands aligned with GDD §5.
+- Internal competencies remain task/effect tags, not separate sub-skill progression tracks by default.
+- All domains remain learnable; no permanent class/specialization lock; full six-domain highest-band mastery remains possible but exceptionally demanding.
+- Ownership boundaries for learned knowledge, institutional records, reports/beliefs, teaching sessions and task readiness.
+- Evidence-based learning sources, idempotent acquisition, bounded persistence and low-noise UI information states.
+
+### 18.2 Remaining prototype, balance and production validation
+
+- Validate each domain band against representative gameplay tasks in its domain; confirm that band differences create observable choices without turning essential actions into arbitrary gates.
+- Balance the five-band thresholds, diminishing returns and the time/opportunity cost of deep specialization; verify that highest-band mastery across all six domains remains possible but very difficult.
+- Validate pace and outcomes for practice, instruction, manual study, observation, experimentation and learning from failure; prevent no-risk farming and avoid mandatory repetitive study.
+- Validate each domain's concrete effects and anti-stacking behavior against equipment, tools, facilities, traits and physical condition. Keep effects without a meaningful player decision internal or remove them.
+- Prototype the detailed six-band character profile and contextual feedback; validate readability, accessibility, localization and RTL without permanent HUD meters or notification spam.
+- Measure CPU and save-data costs for the six-band profile, role-relevant knowledge records and event-driven abstract progression across the intended survivor population.
+- Validate learning-event cursor/idempotency, teaching-session interruption/resumption and restore behavior through deterministic tests before any implementation is accepted.
+
+These are prototype, balance, usability and technical validation tasks—not permission to add more skill tracks, XP economy, a class system, permanent locks or MVP progression. Product Owner escalation is required only if a proposal changes the ordinary-survivor premise, mandatory class freedom, legacy/succession rules or MVP scope.
 
 ## 19. Change governance
 
 - `GDD.md`, `DECISIONS.md` and `MVP.md` remain authoritative.
-- `CHARACTER_BIBLE.md` owns character identity, personality, relationships and narrative continuity.
-- This document proposes the player/NPC competency framework.
-- `CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md` owns crafting/equipment procedure interfaces and must not independently invent a conflicting skill system.
-- Survival, Combat, Medical and Community systems own their domain effects.
+- `CHARACTER_BIBLE.md` owns character identity, personality, relationships, episodic memory and narrative continuity; Character/Progression owns learned proficiency and procedural knowledge.
+- This document proposes the six-domain player/NPC proficiency framework and learning contracts.
+- `CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md` owns recipe/work-order interfaces and must not independently invent a conflicting skill system.
+- Survival, Combat, Medical, Agriculture, Community and Vehicle/Logistics systems own their domain state/effects; Progression supplies read-only proficiency/knowledge where explicitly required.
 - All proposed skill lists, bands and effects remain Proposed until reviewed.
 - No change to code, save schema or MVP is authorized by this document.
 
