@@ -185,7 +185,7 @@ Population must reconcile across locations and movement states. A character can 
 Minimum distinctions:
 - Present and available.
 - Present but assigned / busy.
-- Travelling with a known movement record.
+- Travelling with a known movement record and exactly one current support-responsibility owner.
 - Temporarily absent with a last-known state.
 - Missing / unconfirmed.
 - Confirmed dead.
@@ -193,6 +193,8 @@ Minimum distinctions:
 - Retired from active simulation but retained in required history.
 
 Missing is not dead. A departure is not a death. Role transfer does not transfer personal memory or relationships automatically.
+
+For community accounting, each active resident or hosted guest has at most one stable sleeping-assignment reference and one current supplier/support owner. Travel does not itself change either assignment. A support handoff is accepted and recorded as a single transition; until it commits, the previous supplier remains responsible. A person in transit is counted in one population/support ledger only, never as both present at origin and present at destination. On arrival, return, cancellation, confirmed loss or guest departure, the movement and support records close or transfer together; missing status alone does not release a support obligation or bed assignment.
 
 ### 6.2 Capability-based aggregation
 
@@ -288,7 +290,7 @@ Suggested route state:
 - Last verified state and source.
 - Active movement records.
 
-Travel should be represented as a commitment with origin, destination, participants, cargo, route, progress, and outcome. A travelling group must not instantly appear at its destination because an inactive update ran.
+Travel should be represented as a commitment with origin, destination, participants, cargo, route, progress, and outcome. A travelling group must not instantly appear at its destination because an inactive update ran. For each participant, the record must reference the stable participant identity and the current support-responsibility owner; any owner handoff must be an explicit accepted event, not an inferred consequence of route progress.
 
 Possible travel outcomes include arrival, delay, diversion, return, cancellation, partial arrival, missing, or confirmed loss. Outcomes must be determined by supported risk factors and bounded resolution rules.
 
