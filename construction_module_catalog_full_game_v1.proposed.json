@@ -42,7 +42,7 @@
       "module_id": "construction.module.def.shelter.sleeping_area",
       "definition_version": 1,
       "status": "PROPOSED",
-      "construction_class": "SEE_SOURCE_CAPABILITY_CLASS",
+      "construction_class": "Shelter/living capacity",
       "nominal_footprint": {
         "width_m": 2,
         "depth_m": 2,
@@ -50,9 +50,9 @@
       },
       "capability_expression": "+2 authored sleeping slots; Building/World creates the two slot IDs and Community assigns people",
       "capacity": {
-        "value": null,
-        "unit": null,
-        "source_expression": "+2 authored sleeping slots; Building/World creates the two slot IDs and Community assigns people"
+        "value": 2,
+        "unit": "sleeping_slot",
+        "scope": "authored slots"
       },
       "installation_inputs": [
         {
@@ -121,7 +121,7 @@
       "module_id": "construction.module.def.storage.shelving",
       "definition_version": 1,
       "status": "PROPOSED",
-      "construction_class": "SEE_SOURCE_CAPABILITY_CLASS",
+      "construction_class": "Storage/organization",
       "nominal_footprint": {
         "width_m": 2,
         "depth_m": 1,
@@ -131,7 +131,7 @@
       "capacity": {
         "value": 40,
         "unit": "kg",
-        "source_expression": "+40 kg declared storage capacity; category/access limits remain Economy-owned"
+        "scope": "declared storage capacity"
       },
       "installation_inputs": [
         {
@@ -192,7 +192,7 @@
       "module_id": "construction.module.def.utility.water_storage",
       "definition_version": 1,
       "status": "PROPOSED",
-      "construction_class": "SEE_SOURCE_CAPABILITY_CLASS",
+      "construction_class": "Utility",
       "nominal_footprint": {
         "width_m": 2,
         "depth_m": 2,
@@ -202,7 +202,7 @@
       "capacity": {
         "value": 200,
         "unit": "L",
-        "source_expression": "+200 L contained capacity; no water creation or quality change"
+        "scope": "contained water capacity"
       },
       "installation_inputs": [
         {
@@ -279,7 +279,7 @@
       "module_id": "construction.module.def.utility.water_treatment",
       "definition_version": 1,
       "status": "PROPOSED",
-      "construction_class": "SEE_SOURCE_CAPABILITY_CLASS",
+      "construction_class": "Utility",
       "nominal_footprint": {
         "width_m": 2,
         "depth_m": 1.5,
@@ -287,9 +287,9 @@
       },
       "capability_expression": "One treatment work position; supports RCP_WATER_TREAT_01 only at its declared 2 L / 20 min batch",
       "capacity": {
-        "value": null,
-        "unit": null,
-        "source_expression": "One treatment work position; supports RCP_WATER_TREAT_01 only at its declared 2 L / 20 min batch"
+        "value": 1,
+        "unit": "work_position",
+        "scope": "supports RCP_WATER_TREAT_01 at 2 L / 20 min"
       },
       "installation_inputs": [
         {
@@ -358,7 +358,7 @@
       "module_id": "construction.module.def.medical.treatment_station",
       "definition_version": 1,
       "status": "PROPOSED",
-      "construction_class": "SEE_SOURCE_CAPABILITY_CLASS",
+      "construction_class": "Work/service facility",
       "nominal_footprint": {
         "width_m": 2,
         "depth_m": 1.5,
@@ -366,9 +366,9 @@
       },
       "capability_expression": "One concurrent treatment-job position; no staff or outcome creation",
       "capacity": {
-        "value": null,
-        "unit": null,
-        "source_expression": "One concurrent treatment-job position; no staff or outcome creation"
+        "value": 1,
+        "unit": "concurrent_treatment_job",
+        "scope": "no staff or outcome creation"
       },
       "installation_inputs": [
         {
@@ -453,7 +453,7 @@
       "module_id": "construction.module.def.workshop.workbench",
       "definition_version": 1,
       "status": "PROPOSED",
-      "construction_class": "SEE_SOURCE_CAPABILITY_CLASS",
+      "construction_class": "Work/production facility",
       "nominal_footprint": {
         "width_m": 2,
         "depth_m": 1,
@@ -461,9 +461,9 @@
       },
       "capability_expression": "One concurrent compatible work order; capability tags declared by Crafting",
       "capacity": {
-        "value": null,
-        "unit": null,
-        "source_expression": "One concurrent compatible work order; capability tags declared by Crafting"
+        "value": 1,
+        "unit": "concurrent_work_order",
+        "scope": "compatible Crafting work order"
       },
       "installation_inputs": [
         {
@@ -540,7 +540,7 @@
       "module_id": "construction.module.def.food.processing_station",
       "definition_version": 1,
       "status": "PROPOSED",
-      "construction_class": "SEE_SOURCE_CAPABILITY_CLASS",
+      "construction_class": "Food production",
       "nominal_footprint": {
         "width_m": 2,
         "depth_m": 2,
@@ -548,9 +548,9 @@
       },
       "capability_expression": "One concurrent supported food/water processing job; no extra throughput beyond recipe contract",
       "capacity": {
-        "value": null,
-        "unit": null,
-        "source_expression": "One concurrent supported food/water processing job; no extra throughput beyond recipe contract"
+        "value": 1,
+        "unit": "concurrent_processing_job",
+        "scope": "no throughput beyond recipe contract"
       },
       "installation_inputs": [
         {
@@ -627,7 +627,7 @@
       "module_id": "construction.module.def.agriculture.garden_plot",
       "definition_version": 1,
       "status": "PROPOSED",
-      "construction_class": "SEE_SOURCE_CAPABILITY_CLASS",
+      "construction_class": "Food production",
       "nominal_footprint": {
         "width_m": 2,
         "depth_m": 2,
@@ -635,9 +635,9 @@
       },
       "capability_expression": "One standard crop plot; farmstead cap remains two plot-equivalents",
       "capacity": {
-        "value": null,
-        "unit": null,
-        "source_expression": "One standard crop plot; farmstead cap remains two plot-equivalents"
+        "value": 1,
+        "unit": "standard_crop_plot",
+        "scope": "farmstead cap remains two plot-equivalents"
       },
       "installation_inputs": [
         {
@@ -698,7 +698,7 @@
       "module_id": "construction.module.def.husbandry.poultry_pen",
       "definition_version": 1,
       "status": "PROPOSED",
-      "construction_class": "SEE_SOURCE_CAPABILITY_CLASS",
+      "construction_class": "Animal care",
       "nominal_footprint": {
         "width_m": 3,
         "depth_m": 2,
@@ -706,9 +706,14 @@
       },
       "capability_expression": "One poultry group of 4–6 birds; poultry only",
       "capacity": {
-        "value": null,
-        "unit": null,
-        "source_expression": "One poultry group of 4–6 birds; poultry only"
+        "value": 1,
+        "unit": "poultry_group",
+        "group_size": {
+          "min": 4,
+          "max": 6,
+          "unit": "bird"
+        },
+        "scope": "poultry only"
       },
       "installation_inputs": [
         {
@@ -785,7 +790,7 @@
       "module_id": "construction.module.def.defense.barrier_segment",
       "definition_version": 1,
       "status": "PROPOSED",
-      "construction_class": "SEE_SOURCE_CAPABILITY_CLASS",
+      "construction_class": "Access/defense",
       "nominal_footprint": {
         "width_m": 2,
         "depth_m": 0.5,
@@ -793,9 +798,9 @@
       },
       "capability_expression": "One perimeter segment; risk reduction/route shaping only",
       "capacity": {
-        "value": null,
-        "unit": null,
-        "source_expression": "One perimeter segment; risk reduction/route shaping only"
+        "value": 1,
+        "unit": "perimeter_segment",
+        "scope": "risk reduction/route shaping only"
       },
       "installation_inputs": [
         {
@@ -856,7 +861,7 @@
       "module_id": "construction.module.def.defense.reinforced_gate",
       "definition_version": 1,
       "status": "PROPOSED",
-      "construction_class": "SEE_SOURCE_CAPABILITY_CLASS",
+      "construction_class": "Access control",
       "nominal_footprint": {
         "width_m": 2,
         "depth_m": 1,
@@ -864,9 +869,9 @@
       },
       "capability_expression": "One existing portal receives reinforced access-control capability; no new portal",
       "capacity": {
-        "value": null,
-        "unit": null,
-        "source_expression": "One existing portal receives reinforced access-control capability; no new portal"
+        "value": 1,
+        "unit": "existing_portal",
+        "scope": "reinforces existing portal; creates no portal"
       },
       "installation_inputs": [
         {
@@ -943,7 +948,7 @@
       "module_id": "construction.module.def.defense.observation_point",
       "definition_version": 1,
       "status": "PROPOSED",
-      "construction_class": "SEE_SOURCE_CAPABILITY_CLASS",
+      "construction_class": "Defense/observation",
       "nominal_footprint": {
         "width_m": 2,
         "depth_m": 2,
@@ -951,9 +956,9 @@
       },
       "capability_expression": "One safe observation position; sightline is authored by the level brief; no automatic observer/patrol",
       "capacity": {
-        "value": null,
-        "unit": null,
-        "source_expression": "One safe observation position; sightline is authored by the level brief; no automatic observer/patrol"
+        "value": 1,
+        "unit": "observation_position",
+        "scope": "authored sightline; no automatic observer/patrol"
       },
       "installation_inputs": [
         {
