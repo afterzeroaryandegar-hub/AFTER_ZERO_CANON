@@ -360,6 +360,13 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Preserved independent gameplay sound stimuli and audio presentation; volume/mute/accessibility cannot alter zombie hearing or disclose unseen threats.
 - Audio is design-specified with Proposed production choices. W6 remains in progress; overall design NOT 100%.
 
+### 3.27 Progress update — 2026-12-30 (proposed art palette and animation coverage)
+
+- Added a compact 12-swatch proposed visual palette and material-led identities for the four existing map areas.
+- Required silhouette/value/shape/posture/icon support; color alone cannot communicate threat, interaction, navigation or status.
+- Added reusable full-game animation coverage tiers for Player, Zombie and Survivor NPCs; animation remains presentation-only and cannot resolve gameplay damage.
+- W6 remains in progress pending cross-document visual/animation and climate/weather integration. Overall design NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
