@@ -457,15 +457,26 @@ Scenario variation may alter what the player knows and which opportunities exist
 
 ---
 
-## 6. Character and faction reference policy
+## 6. Character, community, and location reference policy
 
-The following are optional references, never required cast lists:
+The baseline full-game city uses exactly three primary communities:
 
-- Proposed faction families: `FAC_COMM_001`, `FAC_LOG_002`, `FAC_MED_003`, `FAC_WORK_004`, `FAC_SEC_005`, `FAC_FIELD_006`.
-- Proposed character role patterns may be drawn from `CHARACTER_BIBLE.md`, including specialist, caregiver, cautious observer, mediator, newcomer, builder, and `ROLE-07` leader.
-- No personal name, age, gender, biography, appearance, relationship, death, or leader identity is created by this catalog.
-- A faction reference may be replaced by an unaffiliated community or omitted if the scenario does not support it.
-- A role is not a personality template; each authored character requires an independent motive, knowledge boundary, capability, limitation, and continuity record.
+- `FAC_COMM_001` — Common Ground: shelter, care and basic community services.
+- `FAC_LOG_002` — Relay Network: routes, communication, logistics and trade.
+- `FAC_WORK_004` — The Works: repair, production, infrastructure and food-production support.
+
+Legacy role IDs remain for cross-document traceability only: `FAC_MED_003` is the medical service unit within Common Ground; `FAC_SEC_005` is watch/guard work distributed within communities; `FAC_FIELD_006` is food-production work associated with The Works and local partners. They are not independent factions and must not receive separate leaders, territories, diplomacy, or reputation tracks.
+
+The city has four connected functional areas, not six independent districts:
+
+1. **Residential** — homes, small shelters and neighborhood services.
+2. **Central/Commercial** — shops, civic services and the key medical center/clinic as a building, not a separate district.
+3. **Industrial/Services** — workshops, warehouses, repair facilities and compact municipal infrastructure.
+4. **Outskirts** — sparse buildings, exit routes, open land and limited food-production sites.
+
+Medical, security, commercial, industrial, agricultural and transport references describe building/use functions within these four areas; they do not create additional map districts. The baseline map has no separate military/security district. A small security-use building may appear only if a scenario has a clear need.
+
+Character role patterns may be drawn from `CHARACTER_BIBLE.md`: specialist, caregiver, cautious observer, mediator, newcomer, builder and `ROLE-07` leader. Roles are not named people or fixed personalities. Every recurring named character requires an individual motive, knowledge boundary, capability, limitation, relationships and continuity record. If a person, community or location is absent in a scenario, omit or credibly substitute the function; never respawn a named person merely to preserve a quest.
 
 ---
 
