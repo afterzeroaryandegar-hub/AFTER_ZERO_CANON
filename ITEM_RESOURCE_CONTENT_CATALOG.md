@@ -453,8 +453,8 @@ This is the selected compact full-game content roster for design review. It repl
 | Proposed ID | Display/function identity | Key rule |
 |---|---|---|
 | item.utility.battery | Battery/power cell | Charge state only if a supported device consumes it. |
-| item.utility.light.portable | Portable light source | Battery/condition model only where meaningful. |
-| item.utility.communication.local | Local communication device | No assumed citywide network or guaranteed connectivity. |
+| item.utility.light.portable | Portable light source | Battery/functional state only; RCP_WORKSHOP_REPAIR_01 may clear a compatible diagnosed damage fault, but does not recharge an empty battery or add routine durability. |
+| item.utility.communication.local | Local communication device | No assumed citywide network or guaranteed connectivity; RCP_WORKSHOP_REPAIR_01 may clear a compatible diagnosed device fault but cannot create network coverage or recharge a battery. |
 | item.utility.key.access | Physical key/access credential | References a stable lock/access target; no implied universal lockpicking feature. |
 | item.document.field.record | Physical note/map/record | Physical custody is separate from knowledge already learned by the player. |
 
@@ -778,7 +778,7 @@ Condition is appropriate only where degradation changes a decision: weapons, sel
 - Wear is event/count-based, never real-time decay. No wear occurs while an item is stored, carried, equipped but unused, or during an interrupted/cancelled action.
 - A condition change is written once by Inventory for the physical item instance. Combat, Crafting and Character systems send validated use/impact/work events; they do not keep their own duplicate condition values.
 - Consumables, ammo, fuel, water, medical supplies, keys, physical records, bulk materials, batteries and the backpack do not receive routine durability.
-- A portable light/communication device uses battery/functional state only. It may become disabled by a specific authored damage event, but has no routine durability bar.
+- A portable light/communication device uses battery/functional state only. It may become disabled by a specific authored damage event, but has no routine durability bar. RCP_WORKSHOP_REPAIR_01 may clear one compatible, diagnosed physical/electrical fault using its declared subsystem inputs; it does not restore charge, repair network availability or add a generic condition band.
 - Protective clothing, footwear and gloves have no baseline wear; only head/body protective gear uses the protective condition profile. Both baseline head/body protective items declare RCP_GEAR_REPAIR_01 compatibility through their textile/fastener construction.
 - Condition repair reuses the existing recipes and shared resources. It does not create new item IDs or repair tiers unless the owning system explicitly defines a specialized action.
 
