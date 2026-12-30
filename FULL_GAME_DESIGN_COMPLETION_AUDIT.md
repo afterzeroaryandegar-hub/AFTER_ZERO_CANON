@@ -88,6 +88,12 @@ Additional integration completed after the prior progress update:
 - A three-scenario building occupancy/access matrix covers all 18 archetypes. Optional buildings cannot be hard prerequisites; no actor, building, shipment, patrol, device, caravan or resource may be spawned/relocated to satisfy content.
 - W2 is substantially integrated at the content-availability level, but the named-character integrity audit and final narrative/world checks remain open. W2 must not yet be marked complete.
 
+### 3.3 Progress update — 2026-12-30 (named-cast and quest/event audit)
+
+- The seven-person recurring cast is now checked against all quest/event/scenario references. Main/side quest and event cards use functional roles rather than requiring named characters; this is intentional and protects scenario variability.
+- Corrected a stale MQ-09 reference that implied Greenbelt was a separate faction. Remaining legacy service labels in the faction dossier are explicitly integrated roles, not independent factions.
+- W2 is close to completion but is not complete until the final ending, succession, character-arc and post-ending continuity audit passes.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
