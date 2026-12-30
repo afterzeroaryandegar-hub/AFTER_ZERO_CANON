@@ -433,7 +433,7 @@ This is the selected compact full-game content roster for design review. It repl
 |---|---|---|
 | item.weapon.melee.improvised | Improvised melee weapon | Low reliability/condition profile; early defensive option, not a best-in-slot weapon. |
 | item.weapon.melee.utility | Dual-purpose utility melee tool | Work wear and combat wear affect the same item condition. |
-| item.weapon.melee.purpose | Purpose-built melee weapon | Better-defined handling, still limited by reach, noise, stamina/action cost and condition. |
+| item.weapon.melee.purpose | Purpose-built melee weapon | Better-defined handling, still limited by reach, noise, action commitment/recovery cost and condition; no separate Stamina resource. |
 | item.weapon.firearm.compact | Compact firearm family | One compact role; no brand/model catalog at design stage. |
 | item.weapon.firearm.long | Long firearm family | One long-gun role; distinct handling/noise/carry trade-offs. |
 | item.ammo.compact | Compatible compact-firearm ammunition | Generic family; exact cartridge compatibility is declared by weapon data, not implied. |
