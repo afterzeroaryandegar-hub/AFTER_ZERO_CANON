@@ -4979,4 +4979,20 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Score/status:** unchanged at **96/100 documented design coverage, 4 points withheld**. W4.2 remains 2/3; W3.1 remains 4/5; W7.1 remains 2/3; W7.5 remains 2/3. W6 is 10/10 design-specified, but actual asset production and licensing remain separate. W7 remains IN PROGRESS; full-game design OPEN and NOT 100%. Approved Canon and MVP 0.1 unchanged.
 
 **Unresolved / next action:** W4.2 still needs exact authored room/portal graphs and host-instance blockout, row-by-row vehicle and animal definition validation, module repair recipes and cross-family schema validation. W3.1 needs one consolidated numeric survival/exposure owner table. W7.1 needs exhaustive paragraph-level authority/reference validation; W7.5 needs the independent final closure audit.
+### Checkpoint AV — Work paused and saved (2026-12-31)
 
+**Repository:** afterzeroaryandegar-hub/AFTER_ZERO_CANON
+**Branch:** docs/documentation-organization-2026-12-29
+**Last verified design-content commit before this pause record:** e894eba4f57bc4637b907a65af3b54721e8b0614 (W7 integration review update). The recovery-log file is updated by this checkpoint commit.
+
+**Work completed since Checkpoint AU-2:**
+- Reviewed the Survival/Health/Medical system design document to identify the next authoritative numeric-mapping sections.
+- No Survival/Health/Medical document edits have been made in this segment. The next task is still a read/reconcile pass before any changes.
+
+**Current score/status remains:** 96/100 documented design coverage; 4 points withheld. W3.1 4/5, W4.2 2/3, W7.1 2/3, W7.5 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%. W6 design coverage is 10/10. Proposed additions remain subject to Product Owner review; approved Canon and MVP 0.1 remain unchanged.
+
+**Validation boundary:** documentation-only work. No Godot/runtime, Python, balance simulation, playtest, art/audio production, licensing, blockout, performance or QA validation was run.
+
+**Exact resume point:** continue with PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md and the sections inspected immediately before this pause. Consolidate the existing survival/exposure numeric rules into one owner-aware table without inventing or silently changing canon. Trace temperature thresholds, exposure accumulation/recovery, hydration/nutrition/fatigue and infection/treatment timing back to their authoritative sections and dependent systems. Distinguish fixed approved values, derived formulas, tunable proposals and unresolved values. Then reconcile the W3.1 evidence in the Full Game Design Completion Audit and W7 review. Do not award the withheld point until all required fields and cross-system validation evidence are present.
+
+**Paused at user request. Do not resume until the user asks to continue.**
