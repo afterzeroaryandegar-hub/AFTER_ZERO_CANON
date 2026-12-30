@@ -42,7 +42,17 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.food_drink",
+        "tag.food.consumable",
+        "tag.food.shelf_stable",
+        "tag.survival.hunger_input"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.food.preserved",
@@ -76,7 +86,17 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.food_drink",
+        "tag.food.consumable",
+        "tag.food.shelf_stable",
+        "tag.survival.hunger_input"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.food.fresh.produce",
@@ -110,7 +130,17 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.agriculture.harvest_output",
+        "tag.category.food_drink",
+        "tag.food.perishable",
+        "tag.recipe.input.fresh_produce"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.food.raw.ingredient",
@@ -143,7 +173,16 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.food_drink",
+        "tag.food.recipe_only",
+        "tag.recipe.input.raw_ingredient"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.food.prepared.meal",
@@ -177,7 +216,17 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.food_drink",
+        "tag.food.consumable",
+        "tag.food.perishable",
+        "tag.survival.hunger_input"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.water.safe.drink",
@@ -211,7 +260,17 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.food_drink",
+        "tag.recipe.input.safe_water",
+        "tag.survival.thirst_input",
+        "tag.water.consumable_safe"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.water.untreated",
@@ -244,7 +303,16 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.food_drink",
+        "tag.recipe.input.untreated_water",
+        "tag.water.untreated"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.water.treated",
@@ -278,7 +346,17 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.food_drink",
+        "tag.recipe.input.safe_water",
+        "tag.survival.thirst_input",
+        "tag.water.consumable_safe"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.medical.dressing",
@@ -310,7 +388,15 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.medical_care",
+        "tag.medical.wound_care"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.medical.general",
@@ -342,7 +428,15 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.medical_care",
+        "tag.medical.general_illness"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.medical.special.infection",
@@ -374,7 +468,15 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.medical_care",
+        "tag.medical.infection_treatment"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.tool.medical.kit",
@@ -406,7 +508,15 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.medical_care",
+        "tag.medical.caregiver_equipment"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.material.wood.raw",
@@ -438,7 +548,15 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.materials_components",
+        "tag.material.wood.raw"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.material.wood.processed",
@@ -470,7 +588,15 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.materials_components",
+        "tag.material.wood.processed"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.material.metal.scrap",
@@ -502,7 +628,15 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.materials_components",
+        "tag.material.metal.salvage"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.material.metal.component",
@@ -535,7 +669,16 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.materials_components",
+        "tag.material.metal.component",
+        "tag.repair.material.metal"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.material.fastener",
@@ -568,7 +711,16 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.materials_components",
+        "tag.material.fastener",
+        "tag.repair.material.fastener"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.material.textile",
@@ -601,7 +753,16 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.materials_components",
+        "tag.material.textile",
+        "tag.repair.material.textile"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.material.glass",
@@ -634,7 +795,16 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.materials_components",
+        "tag.material.glass",
+        "tag.repair.material.glass"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.material.electrical",
@@ -667,7 +837,16 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.materials_components",
+        "tag.material.electrical",
+        "tag.repair.material.electrical"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.material.mechanical",
@@ -700,7 +879,16 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.materials_components",
+        "tag.material.mechanical",
+        "tag.repair.material.mechanical"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.material.fuel",
@@ -733,7 +921,16 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.materials_components",
+        "tag.material.fuel",
+        "tag.vehicle.fuel_input"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.material.lubricant",
@@ -766,7 +963,16 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.materials_components",
+        "tag.material.lubricant",
+        "tag.repair.maintenance_lubricant"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.tool.hand.general",
@@ -799,7 +1005,16 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.tools_field_equipment",
+        "tag.tool.capability.general_hand",
+        "tag.tool.repair_eligible"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.tool.cutting",
@@ -832,7 +1047,16 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.tools_field_equipment",
+        "tag.tool.capability.cutting",
+        "tag.tool.repair_eligible"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.tool.fastening",
@@ -865,7 +1089,16 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.tools_field_equipment",
+        "tag.tool.capability.fastening",
+        "tag.tool.repair_eligible"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.tool.agriculture",
@@ -898,7 +1131,16 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.tools_field_equipment",
+        "tag.tool.capability.agriculture",
+        "tag.tool.repair_eligible"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.weapon.melee.improvised",
@@ -931,7 +1173,16 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.weapons_ammunition",
+        "tag.combat.weapon.melee",
+        "tag.combat.weapon.role.improvised"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.weapon.melee.utility",
@@ -965,7 +1216,17 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.weapons_ammunition",
+        "tag.combat.weapon.melee",
+        "tag.combat.weapon.role.utility",
+        "tag.tool.capability.dual_use"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.weapon.melee.purpose",
@@ -998,7 +1259,16 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.weapons_ammunition",
+        "tag.combat.weapon.melee",
+        "tag.combat.weapon.role.purpose_built"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.weapon.firearm.compact",
@@ -1031,7 +1301,16 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.weapons_ammunition",
+        "tag.combat.weapon.firearm",
+        "tag.combat.weapon.role.compact"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.weapon.firearm.long",
@@ -1064,7 +1343,16 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.weapons_ammunition",
+        "tag.combat.weapon.firearm",
+        "tag.combat.weapon.role.long"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.ammo.compact",
@@ -1097,7 +1385,16 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.weapons_ammunition",
+        "tag.combat.ammunition",
+        "tag.combat.ammunition.family.compact"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.ammo.long",
@@ -1130,7 +1427,16 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.weapons_ammunition",
+        "tag.combat.ammunition",
+        "tag.combat.ammunition.family.long"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.gear.clothing.weather",
@@ -1163,7 +1469,16 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.clothing_protection",
+        "tag.equipment.clothing",
+        "tag.equipment.thermal_layer"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.gear.footwear",
@@ -1195,7 +1510,15 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.clothing_protection",
+        "tag.equipment.footwear"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.gear.gloves",
@@ -1227,7 +1550,15 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.clothing_protection",
+        "tag.equipment.gloves"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.gear.head.protective",
@@ -1261,7 +1592,17 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.clothing_protection",
+        "tag.combat.protection.head",
+        "tag.equipment.protective_gear",
+        "tag.repair.target.gear"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.gear.body.protective",
@@ -1295,7 +1636,17 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.clothing_protection",
+        "tag.combat.protection.body",
+        "tag.equipment.protective_gear",
+        "tag.repair.target.gear"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.gear.carry.pack",
@@ -1327,7 +1678,15 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.clothing_protection",
+        "tag.equipment.carry_capacity"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.utility.battery",
@@ -1359,7 +1718,15 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.utility_access_information",
+        "tag.utility.power_cell"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.utility.light.portable",
@@ -1392,7 +1759,16 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.utility_access_information",
+        "tag.utility.device.light",
+        "tag.utility.repair_target.diagnosed_fault"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.utility.communication.local",
@@ -1425,7 +1801,16 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.utility_access_information",
+        "tag.utility.device.local_communication",
+        "tag.utility.repair_target.diagnosed_fault"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.utility.key.access",
@@ -1457,7 +1842,15 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.access.physical_key",
+        "tag.category.utility_access_information"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.document.field.record",
@@ -1489,7 +1882,15 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.utility_access_information",
+        "tag.information.physical_record"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.agriculture.seed.batch",
@@ -1522,7 +1923,16 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.agriculture.planting_input",
+        "tag.agriculture.seed_batch",
+        "tag.category.agriculture_animal"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.agriculture.compost",
@@ -1554,7 +1964,15 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.agriculture.soil_amendment",
+        "tag.category.agriculture_animal"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.animal.feed",
@@ -1586,7 +2004,15 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.agriculture_animal",
+        "tag.husbandry.feed_input"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.animal.product.egg",
@@ -1621,7 +2047,18 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.agriculture_animal",
+        "tag.food.consumable",
+        "tag.food.perishable",
+        "tag.husbandry.production_output",
+        "tag.survival.hunger_input"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     },
     {
       "item_id": "item.animal.product.milk",
@@ -1656,7 +2093,18 @@
       },
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
-      "localized_text_status": "UNASSIGNED"
+      "localized_text_status": "UNASSIGNED",
+      "tags": [
+        "tag.category.agriculture_animal",
+        "tag.food.consumable",
+        "tag.food.perishable",
+        "tag.husbandry.production_output",
+        "tag.survival.hunger_input"
+      ],
+      "recipe_tags": [],
+      "trade_tags": [],
+      "loot_tags": [],
+      "storage_tags": []
     }
   ]
 }
