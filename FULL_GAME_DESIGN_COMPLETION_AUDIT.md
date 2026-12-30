@@ -419,6 +419,13 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - The mild opening avoids immediate cold/heat exposure pressure and supports a clear introductory survival/exploration sequence.
 - Opening baseline remains Proposed pending Product Owner review. W2 remains in progress pending final truth/continuity integration. Overall design NOT 100%.
 
+### 3.34 Progress update — 2026-12-30 (narrative ending and community authority cleanup)
+
+- Removed misleading END-E/END-F identifiers from narrative continuation states; exactly four ending families remain (END-A–END-D). Generational succession and open-world play are continuation states only.
+- Corrected the Main Quest Catalog's stale six-dossier/3–4-faction warning. It now states exactly three primary communities and treats medical/watch/food-production legacy dossier IDs only as integrated service/work-role trace references.
+- Confirmed no main quest requires a named character as a hard prerequisite; absent roles use a real capable actor or a documented unavailable/partial path, never a spawned replacement.
+- W2 remains in progress pending final truth/continuity scan. Overall design NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
