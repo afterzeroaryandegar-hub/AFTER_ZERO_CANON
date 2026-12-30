@@ -2307,3 +2307,24 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **W2 status:** DESIGN-SPECIFIED WITH PROPOSED VALUES. W7 still performs final integration. W1/W2/W3/W6 are design-specified; W4 in progress; W5/W7 open. Overall full-game design NOT 100%. No implementation authorized.
 
 **Exact next action:** begin W4 finite content catalog audit. Reconcile the 50 active item/resource definitions and weights, weapons/equipment, vehicle archetypes and cargo, building archetypes/interiors, crop/animal roster, medicine and crafting recipes. Identify duplicate/legacy IDs, missing player-facing categories and any cross-catalog orphan before changing content.
+
+
+### Checkpoint BH — W4 item roster reconciliation (2026-12-30)
+
+**Work completed:**
+- Re-read the current item/resource catalog and checked the active roster against the weight/stack table.
+- Verified exactly 50 unique active item/resource definitions across eight categories, with exactly 50 unique weight/stack rows and a one-to-one ID match; no missing, extra or duplicate rows.
+- Corrected a stale open-task reference that called the active roster 51 definitions; the catalog now consistently states 50.
+- Reconciled the animal-output crosswalk: poultry groups produce eggs only and goat groups produce milk only in the baseline. Removed contradictory occasional-meat wording; no slaughter or meat-production loop is part of the baseline.
+- Preserved the compact crop/animal scope and the distinction between item definitions, site/settlement stock, services and world objects.
+
+**Files changed:**
+- ITEM_RESOURCE_CONTENT_CATALOG.md — corrected roster count and animal outputs.
+
+**Commit:** `bdc52b19d18dfda9c9d660a17d312aa337a72c7e`
+
+**Validation:** 50/50 unique item IDs; 50/50 unique weight/stack rows; all IDs map one-to-one. This is a static document consistency check, not runtime or balance validation.
+
+**Status:** W4 remains IN PROGRESS. The item identity/weight baseline is reconciled, but recipe balance, loot distribution, condition profiles and the remaining building/weapon/equipment/vehicle cross-catalog checks still need completion. W1/W2/W3/W6 are design-specified with Proposed details; W5/W7 remain open. Overall full-game design is NOT 100%. No implementation is authorized before final Product Owner review.
+
+**Exact next action:** continue W4 by auditing the finite 18-building roster and its four-area placement against all level briefs, quest/event access and the item/loot distribution matrix; then audit weapon/equipment/vehicle data for orphaned or contradictory definitions. Update this log after the next meaningful unit.
