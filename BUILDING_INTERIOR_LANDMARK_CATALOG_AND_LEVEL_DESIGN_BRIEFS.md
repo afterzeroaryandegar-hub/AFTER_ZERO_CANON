@@ -633,4 +633,33 @@ The earlier candidate tables in Section 6 used 27 building.def identifiers. They
 5. Any 19th archetype, separate medical/security district, hospital campus, military compound, high-rise block or large logistics hub is out of scope unless the Product Owner explicitly approves a scope change.
 6. This crosswalk does not authorize MVP expansion or claim that any building is implemented.
 
+### 18.9 Construction-module host and local-anchor registry — PROPOSED
+
+This registry assigns candidate host archetypes and stable semantic local anchor keys to the existing twelve module definitions. It does not assert that a placed building contains the anchor; the level brief and actual blockout must author and validate it. Keys are building-local and qualified by the exact building definition/version and placed building instance. They are not global IDs, room archetypes or automatic placement permission.
+
+| Module | Candidate host archetype(s) | Required host room/site | Proposed stable local anchor key | Placement constraint |
+|---|---|---|---|---|
+| shelter.sleeping_area | building.def.residential.community_shelter; conditional building.def.residential.small_apartment_block | room.bedroom or a purpose-authored shared sleeping room | fixture.module_anchor.sleeping_area.primary | Anchor must expose exactly two authored sleeping-slot IDs; each slot must fit the room graph and preserve primary circulation/egress. |
+| storage.shelving | building.def.industrial.warehouse_storage; building.def.industrial.main_workshop; building.def.outskirts.small_farmstead | room.storage or room.stockroom | fixture.module_anchor.storage.shelving.primary | Storage owner defines capacity/category profile; shelving cannot obstruct a portal, aisle or required access path. |
+| utility.water_storage | building.def.industrial.municipal_utility; building.def.outskirts.small_farmstead; building.def.residential.community_shelter | Authored utility/service area or contained exterior yard | fixture.module_anchor.utility.water_storage.primary | Host must validate structural support, containment, access and an actual source/delivery path; empty capacity is not water stock. |
+| utility.water_treatment | building.def.industrial.municipal_utility; conditional building.def.outskirts.small_farmstead | Authored water-processing worksite with a valid untreated-water source | fixture.module_anchor.utility.water_treatment.primary | Must be distinct from water storage; recipe station and safety capability are both required; no potable source is implied. |
+| medical.treatment_station | building.def.medical.small_center | room.treatment | fixture.module_anchor.medical.treatment_station.primary | One concurrent treatment-job position; access, staff and supplies remain independently validated. |
+| workshop.workbench | building.def.industrial.main_workshop; building.def.industrial.garage_vehicle_repair | room.workshop.bay or a dedicated service-bay anchor | fixture.module_anchor.workshop.workbench.primary | Tool/work-order access and output clearance must validate; one concurrent work-order position only. |
+| food.processing_station | building.def.outskirts.small_farmstead; conditional building.def.residential.community_shelter | room.kitchen or an authored communal food-processing surface | fixture.module_anchor.food.processing.primary | Supported recipe and safe-water prerequisites must resolve; no extra food/water stock is created. |
+| agriculture.garden_plot | building.def.outskirts.small_farmstead | Authored exterior yard/soil plot | fixture.garden_plot.primary; optional fixture.garden_plot.secondary | Existing §10.8 keys control; no more than two plot-equivalents in the compact farmstead. |
+| husbandry.poultry_pen | building.def.outskirts.small_farmstead | Contained, sheltered exterior yard | fixture.husbandry.poultry_pen_anchor | Existing §10.8 candidate key controls; one poultry group only; not compatible with goats. |
+| defense.barrier_segment | Any existing archetype/site with a specifically authored perimeter edge | Exterior perimeter segment | fixture.module_anchor.defense.barrier_segment.<stable_local_key> | Each segment key is authored, unique and non-index-derived; preserve at least one required access/egress path. |
+| defense.reinforced_gate | Any existing archetype/site with a compatible authored portal | Existing portal only | Reuse the exact existing portal local key; no new module-owned portal key | Gate modifies that portal's access state; it cannot create/duplicate an entrance or override access authority. |
+| defense.observation_point | building.def.security.small_watch_post | Authored elevated/safe observation position | fixture.observation.primary | Existing §10.6 key controls; sightline and safe access/egress must be validated; no guard/patrol is created. |
+
+**Key lifecycle and compatibility**
+- Every key is unique within its exact building definition/version and resolves through the placed building instance. The same textual local key in a different building definition is a different reference.
+- A key cannot be inferred from room display name, scene-node name, coordinate, transform, array position or placement order.
+- Removing or relocating a module preserves its module_instance_id; moving to a different host requires a new validated host reference and an explicit relocation transaction.
+- A changed anchor meaning or incompatible geometry requires a building definition version change or a new local key; never silently repurpose a key used by a supported save.
+- Candidate hosts remain unavailable until their level brief includes the key, footprint, collision, navigation, structural support, access/egress and owner capability validation. A missing anchor fails placement before material reservation.
+- The farmstead garden, goat and poultry keys in §10.8 remain authoritative for those features; this section does not rename or duplicate them.
+
+All mappings remain Proposed. The register closes the semantic host/key crosswalk, not actual blockout geometry, placement testing or Product Owner approval.
+
 **End of document.**
