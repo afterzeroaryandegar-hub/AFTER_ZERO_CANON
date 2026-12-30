@@ -2667,3 +2667,31 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W5 remains IN PROGRESS. The recommendation gaps are now explicit and bounded, but they must be reconciled into their owning documents and checked against GDD, DECISIONS and the cross-system ownership matrix. W4 remains open pending its review/validation gates; W7 remains open; overall design is NOT 100%.
 
 **Exact next action:** integrate the W5 recommendations into the Community Simulation and Economy documents, then reconcile membership, knowledge, succession and transaction ownership across Progression, Character, Persistence and the Cross-System State Ownership Matrix. Do not mark W5 closed until the final W7 integration confirms no contradictions.
+
+
+### Checkpoint BU — W5 governance and ownership integration (2026-12-30)
+
+**Work completed:**
+- Added the proposed governance mapping for the three existing communities to Community Simulation.
+- Added single-primary-membership rules while preserving cross-community service, work, trade, guest and personal ties.
+- Added evidence-based player relationship visibility and causal diplomacy escalation; hidden relationship scores alone cannot trigger violence.
+- Added a barter-first exchange recommendation to Economy. Local debts, favors and work obligations are accounting records, not a universal currency or physical stock.
+- Added W5 ownership boundaries to the Cross-System State Ownership Matrix: Community owns membership/governance/obligations; Character/Social owns personal memory and relationships; Economy owns physical stock, reservations and custody; institutional records do not transfer private memories or personal skills.
+
+**Files changed:**
+- `FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md`
+- `ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md`
+- `CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md`
+- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md`
+
+**Commits:**
+- Community governance/membership/relationship rules: `0f3fdb459e95b5cbd9252265a5f17774df8373ba`
+- Economy barter baseline: `e906c2be79561a7c6fb0a1048326772e4e29baf2`
+- Cross-system ownership: `9ebf4a25583f87568ea4fc0d1e376870f580dd9e`
+- Audit update: `ecc29ca3fedb7fcaacd10db0b0a19f4daaa1d2e9`
+
+**Validation:** static cross-document review only. No implementation, runtime simulation, economy balance test or Product Owner approval was performed.
+
+**Status:** W5 remains IN PROGRESS pending GDD-level synthesis and checks against Character Bible, Progression, Persistence and the remaining Economy/Community rules. W4 remains open; W7 remains open; overall design is NOT 100%.
+
+**Exact next action:** reconcile institutional continuity and collective knowledge with Character Bible and Progression/Skills, then verify the save/persistence document and complete the W5 GDD summary without expanding MVP scope.
