@@ -1458,3 +1458,13 @@ The current narrative/content baseline has been reconciled at the targeted docum
 6. Historical continuity: Truth Ledger authority prevents a rumor, memory, testimony, quest outcome or epilogue from becoming objective historical truth without explicit approval.
 
 **Evidence boundary:** this is a targeted static cross-document roster and continuity review. It does not establish full quest beat sheets, final dialogue, complete content references, localization readiness, executable validation, runtime behavior, playtest evidence or production readiness. All newly added scenario matrices remain Proposed; approved Canon and MVP scope are unchanged.
+
+---
+
+## 14. Bounded content-roster crosswalk audit — 2026-12-30
+
+A central proposed crosswalk now records the bounded full-game roster families and their owning sources. The current baseline is 3 primary communities, 7 proposed named recurring characters, 18 building archetypes, 50 active item/resource definitions, 4 crop archetypes, 2 animal-group archetypes, 3 vehicle archetypes, 8 narrative threads, 16 main quest cards, 5 retained side-quest templates, 13 active dynamic-event archetypes, 4 proposed ending families, 2 continuation states and 3 starting scenarios.
+
+The register also records the 11 merged SQ aliases, 3 merged DE aliases and retired/merged building candidates. It prevents a legacy alias, room type, POI, service role or narrative reference from silently becoming an extra production commitment.
+
+**Evidence boundary:** counts were manually reconciled against the owning document sections and their explicit subtotals. The repository-wide reference scan is not yet exhaustive; no automated ID resolver, catalog validator, runtime database check or production validation was run. The register does not approve Proposed content or alter MVP scope.
