@@ -1140,3 +1140,65 @@ Completed the next W4 resource distribution unit by turning the prior 18-buildin
 **Current status:** W4 now has item identity/weight/stack/condition, recipe baselines, vehicle quantitative baselines, 18-building category and quantity distribution, FDSU/WDSU conversions and scenario fairness rules. W4 still needs cross-system recipe/scarcity validation and any remaining unresolved output/production quantities. W1, W3, W5, W6 and W7 remain open; W2 still needs final story/ending integration. Overall design remains **NOT 100% complete**. No implementation or Godot work is authorized.
 
 **Exact next action:** reconcile production and consumption balance across the four crops, two animal groups, the 1 FDSU/1 WDSU adult-day demand, the nine crafting recipes, trade and the bounded building stock. Define only coarse plot/group output ranges and production time bands; ensure no infinite food/water loop, no guaranteed farm output and no single-point essential-resource dependency. Then checkpoint.
+
+
+### Checkpoint AF — Crop/animal production, food-equivalent balance and supply-neutral processing (2026-12-30)
+
+Completed the next W4/W5 interface unit: bounded agricultural/animal production is now connected to FDSU/WDSU and the existing item/recipe economy without creating infinite food loops.
+
+**Crop production baselines:**
+- One standard plot is a fixed gameplay unit; no square metres, per-row or per-plant management.
+- Small farmstead/garden supports one or two plots; one crop per plot per cycle.
+- Potato: 70–90 days, 8–12 fresh-produce batches = 4–6 FDSU.
+- Bean: 50–70 days, 6–10 batches = 3–5 FDSU; can be preserved/dried.
+- Cabbage: 60–80 days, 6–10 batches = 3–5 FDSU.
+- Tomato: 60–80 days, 6–10 batches = 3–5 FDSU.
+- Failed cycle yields zero only with a visible major cause; poor/normal/strong outcomes stay within the authored range.
+- One seed batch is consumed per planting cycle; no automatic seed return or self-replicating crop loop.
+- One compost sack prepares one plot but does not multiply yield. Farmstead on-site food stock is capped at 8 FDSU; full storage pauses/redirects harvest rather than deleting output.
+
+**Animal production baselines:**
+- Poultry group: 4–6 laying birds, 1 feed sack (2 kg) per seven days, output 3–5 six-egg cartons (1.5–2.5 FDSU) per valid seven-day interval.
+- Goat group: 2 goats, 2 feed sacks (4 kg) per seven days, output 3–5 one-litre milk containers (1.5–2.5 FDSU) per valid seven-day interval.
+- Both require clean-water access, shelter/enclosure, basic care and feed. One group-level care task per in-game day is delegated where possible; no individual animal schedules.
+- Output pauses when a critical requirement fails. No breeding, slaughter, meat output or hidden animal replacement.
+- Combined crop/animal food stock on site is capped at 8 FDSU.
+
+**FDSU/WDSU processing consistency:**
+- Basic ration = 1 FDSU/package.
+- Preserved food and prepared meal = 0.5 FDSU per 0.5 kg package.
+- Fresh produce/raw ingredient = 0.5 FDSU per 0.5 kg batch.
+- Six eggs or 1 L milk = 0.5 FDSU.
+- Safe/treated 0.5 L water = 0.5 WDSU; untreated water = 0 until treatment.
+- Meal preparation and preservation preserve total FDSU; water treatment preserves physical water volume and only makes it safe. No recipe creates net food/water supply.
+- This resolves the earlier mismatch where prepared/preserved output could have appeared to create more FDSU than the inputs.
+
+**Files changed:**
+- AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md — added crop cycle/yield table, one/two-plot scope, animal group feed/output intervals, no seed return, no breeding/slaughter and stock-cap rules.
+- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md — aligned FDSU conversion for prepared/preserved foods, added supply-neutral processing rule and clarified farmstead on-site stock cap.
+- GDD.md — previously named FDSU/WDSU as the proposed community daily units; remains aligned.
+
+**Content commits:**
+- Crop cycle/yield and animal output baselines: 994ddd6608673ceca40841d5286bb79540465a67
+- Animal output tuning and FDSU processing alignment: d2e480a29a8979dcdaf01568493c0ab9fcdd3d04
+- Economy supply-neutral processing/farm cap: 3dbafa8eb7b89c73ef49c02fe494d4e83c280b43
+- Crop harvest seed-return exclusion: a1f9fe9794c048ee9fe413468d3db7a587d86861
+
+**Static checks:**
+- Crop output table: 4 crop rows.
+- Animal output table: 2 group rows.
+- No breeding/reproduction baseline.
+- No automatic seed return.
+- FDSU conversion and recipe outputs are supply-neutral for meal preparation/preservation; treatment only changes water safety.
+- No new item IDs, crop archetypes, animal groups, building types or city areas.
+
+**Current verified blobs before this checkpoint:**
+- Agriculture design: fc1f3ce79996b64e0f7ec6cd1d724f5065c10799
+- Economy design: d3a2cfec21a99b57ab22fd4338f01c1889cda6cf
+- GDD: 84fab92f7e43c6f377ae27cc55f58ad06c177368
+- Recovery log before checkpoint: f054ef3b5da1480dc4ff52e5a38c9e84d1fda81c
+- Completion audit before checkpoint: 30c96b0a00bdd59739d3cbbf767758fbfc056136
+
+**Current status:** W4 has the bounded 50-item roster, weight/stack/condition, recipes, vehicles, stock quantities and resource-source rules. Agriculture/animal production now has bounded yields and intervals. Remaining cross-system W4/W5 work includes community population/capacity and reserve sizing, trade/production balance, recipe scarcity, and final loot placement validation. W1, W3, W5, W6 and W7 remain open; W2 still needs final story/ending integration. Full-game design remains **NOT 100% complete**. No implementation or Godot work is authorized.
+
+**Exact next action:** reconcile community population and storage capacity with FDSU/WDSU consumption and the new building stock ranges. Keep population and housing in a compact model, define only capacity bands for the three communities and one shared shelter system, and ensure food/water reserve thresholds, recruitment and production do not create runaway population/resource loops. Then checkpoint.
