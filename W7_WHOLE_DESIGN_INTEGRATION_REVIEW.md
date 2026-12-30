@@ -1741,3 +1741,12 @@ The new building graph export contains 18 graph templates and 20 candidate modul
 Read-only structural checks found all building/graph IDs, room archetypes, portal endpoints, module IDs, host definitions, graph IDs and local binding keys consistent with §§18.9–18.12. No placed transforms, dimensions, collision/navigation, access/egress, sightline/camera or capacity-instance evidence is provided; all geometry and runtime gates remain open. The Python checker remains unexecuted locally.
 
 W4.2 remains **2/3**, total design coverage **97/100**. W7 remains IN PROGRESS; Full Game Design OPEN and NOT 100%. No new archetype or MVP feature is added.
+
+
+## 111. W7.1 repository-wide filename/heading scan — partial, no score change
+
+All 56 Markdown files in the current working branch were fetched for a static uppercase Markdown filename-reference scan and numbered-H2 collision scan. Of 1,875 filename-reference occurrences, 1,869 resolved inside AFTER_ZERO_CANON and six were valid cross-repository references to the separate AFTER_ZERO_GAME repository's architecture and P0 code-review documents. No broken in-repository filename reference was identified.
+
+The scan exposed duplicate numbered H2 headings in eight specialist files and in the Audit/W7 records. Those collisions have been disambiguated and targeted rechecks found no remaining duplicates in the ten affected files.
+
+This does not verify section anchors, paragraph-level authority, normative values, ownership, state transitions or every stable ID. W7.1 remains **2/3**; W7 remains IN PROGRESS; Full Game Design remains OPEN and NOT 100%. Overall design coverage remains **97/100**.
