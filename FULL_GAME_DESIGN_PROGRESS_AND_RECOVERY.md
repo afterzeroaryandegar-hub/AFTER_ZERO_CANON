@@ -5150,3 +5150,26 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Status:** active work may continue; this is a checkpoint, not a pause instruction.
 
+### Checkpoint CC — Twelve module repair profiles and eighteen building room/portal graphs (2026-12-31)
+
+**Repository:** afterzeroaryandegar-hub/AFTER_ZERO_CANON  
+**Branch:** docs/documentation-organization-2026-12-29  
+**Verified branch HEAD before this recovery-log update:** f83d02f19cb7857586a2d9ae3196ebaaaad15eb0.  
+**Recovery-log blob SHA before this update:** e1c653e081cf0bb7bb95bb147b6338bf5ed7e796.
+
+**Work completed since the latest Checkpoint BB entry:**
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §11.2.10 defines one Proposed versioned diagnosed repair profile for each of the twelve existing construction modules. Each profile has stable repair-profile ID/version, bounded fault IDs, existing catalog material inputs, one-worker duration, required capability, one-band integrity restoration, diagnosis/persistence identity, idempotent transaction and validation gates. File commit: 5b667608c2f774b96a618d8f1aae6685679f1b41.
+- BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md §18.11 defines Proposed semantic room/portal graph templates for all 18 active building definitions using only the existing 23 room archetypes. Each graph has stable graph ID/version, local room keys, portal edges, access/restriction rules and archetype-specific constraints. File commit: 094a06c726cf884a9488c813a135e6146f11ac7a.
+- Focused cross-document static content check: 18/18 active building IDs matched exactly one graph row; 12/12 module IDs matched exactly one repair-profile row; all room archetype references resolved to the existing room grammar; all seven material/tool IDs resolved to the Item Catalog. This is not a repository-wide automated validator or runtime test.
+- FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md §7 now references Building Catalog §§18.9–18.11 and Crafting §§11.2.1–11.2.10. File commit: 2d5c3385603fe73c2d6309a76620d5f04f565cad.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md W4.2 evidence updated and §95 records the new graph/repair coverage while retaining W4.2 at 2/3 and total at 97/100. File commits: 40c7afa07c37697220068fa3bbeaffd80efd251a and 441be330349cd9fd4c8bbf179f68ad84d75a6ceb.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md §89 and §97 reconciled; §98 records the graph/repair progress, remaining gaps and unchanged score. File commits: cd21ba5239ddceba50dd7157bdfceef9db12515e and f83d02f19cb7857586a2d9ae3196ebaaaad15eb0.
+
+**Validation limits:** no building blockout, dimensions/transforms, placed host/local anchor instances, room/portal geometry, collision/navigation/sightline/camera/access/egress, capacity-instance, repair UI, material balance, runtime repair transaction, save/restore, or playtest test was run. All graph and repair data remain Proposed. No new building, module, room archetype, item, generic recipe or MVP feature was added. Approved Canon and MVP 0.1 remain unchanged.
+
+**Score/status:** unchanged at **97/100 documented design coverage, 3 points withheld**. W4.2 remains 2/3; W7.1 2/3; W7.5 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%.
+
+**Exact next action:** continue W4.2 by authoring exact per-archetype room/portal anchor coordinates and blockout acceptance fields or, where implementation evidence is not yet available, explicitly mark them UNKNOWN and assign owner/acceptance criteria; resolve exact placed-host/local-anchor/capacity-instance data for module candidates; then materialize machine-readable item/recipe/module/building records and run a repository-wide static ID/version/profile/tag/weight/stack/condition/persistence/reference validator. After W4.2 is evidence-complete, perform the exhaustive W7.1 authority/reference scan and W7.5 independent closeout.
+
+**Status:** active work may continue; this checkpoint is not a pause instruction.
+
