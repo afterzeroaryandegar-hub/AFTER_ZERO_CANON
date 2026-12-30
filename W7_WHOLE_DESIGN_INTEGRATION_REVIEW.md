@@ -985,3 +985,19 @@ The cross-domain prerequisite review establishes a strict rule: a skill/knowledg
 - Progression's learning model keeps numeric skill/knowledge thresholds and rates open for validation.
 
 **Validation boundary:** static recipe/procedure prerequisite and ownership review only. No recipe execution, medical treatment, combat action, agricultural task, learning simulation, save/load or runtime test was run. No MVP or approved Canon change.
+
+---
+
+## 45. Competency taxonomy boundaries and proficiency-band semantics — Proposed
+
+The progression taxonomy/band audit resolved three semantic overlaps and one ownership conflict:
+
+- Character Bible §21 now distinguishes Character/Social episodic/private memory, subjective belief and relationship state from Character/Progression learned procedural knowledge and skill/proficiency state. Social memory may retain the source account; it does not write procedural competence.
+- Survival/Fieldcraft food/water handling is limited to safe field handling and basic camp preparation. Recipe-based cooking, preservation and processing belong to Crafting/Food Processing.
+- Agriculture's competency list now ends at cultivation, soil/crop care, husbandry and harvest timing/handling. Agriculture owns crop/animal process and harvest handoff; downstream processing remains Crafting-owned.
+- Social/logistics competencies can improve planning/coordination only; Vehicle/Logistics owns journey, route execution and cargo custody. Awareness/perception does not write combat or world truth.
+- The five proficiency bands now apply per individual competency and measure practical proficiency only—not knowledge possession, credentials, role eligibility, physical condition or task availability. A character may know a procedure from study while remaining inexperienced in its execution.
+
+No new competency, skill tree, RPG level, XP bar or numerical balance value was added. All taxonomy/band choices remain Proposed.
+
+**Validation boundary:** static taxonomy, ownership and Character Bible consistency review only. No skill simulation, balance, UI, learning, runtime, save/load or playtest test was run. MVP 0.1 unchanged.
