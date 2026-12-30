@@ -1062,3 +1062,17 @@ Created W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md as the dedicated integration dossi
 **Status:** W7 IN PROGRESS. W4 is a specification-level closeout candidate; W5 remains open pending remaining quantitative and integration checks. Overall full-game design is not 100%.
 
 **Exact next action:** inspect the remaining specialist-document open sections and cross-system interfaces for unassigned ownership, conflicting terms, incomplete state transitions and unbounded core mechanics.
+
+
+### 3.69 W7 correction — skill-domain taxonomy aligned with GDD (2026-12-30)
+
+**Conflict found:** the initial autonomous refinement of PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md introduced eight skill domains, while GDD §17 already specifies six broad domains. This was a direct cross-document taxonomy mismatch.
+
+**Correction:** restored the six-domain structure in the specialist document: Survival & Fieldcraft; Medical Care; Combat & Defense; Crafting, Construction & Repair; Agriculture & Animal Care; Social & Organization. Logistics/transport/coordination are included in Social & Organization; construction/shelter work is included in Crafting, Construction & Repair. The five descriptive proficiency bands remain Proposed and no XP/level system was introduced.
+
+**Files changed:** PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md; W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md.
+**Commits:** Progression 6a70671f36dbc14fa83b6540749d9969d14a8ae8; W7 dossier d8d4410824c9be04c553d496a7bfa9e2eaa2bc42.
+
+**Validation:** static comparison against GDD §17 and the specialist progression taxonomy. No gameplay balance test or Product Owner approval.
+
+**W7 finding:** skill taxonomy now aligns with the GDD's six-domain proposal. Continue reviewing other open sections for stale status or direct cross-document contradictions.
