@@ -255,9 +255,9 @@ A **standard plot** is one fixed gameplay planting unit; do not expose square me
 
 | Crop | Valid growth window | Typical cycle | Successful standard-plot output |
 |---|---|---:|---:|
-| CROP_POTATO | Spring planting; warm-season growth | 70–90 in-game days | 8–12 fresh-produce batches (4–6 FDSU) |
-| CROP_BEAN | Warm-season planting/growth | 50–70 in-game days | 6–10 batches (3–5 FDSU); may be preserved/dried |
-| CROP_CABBAGE | Spring or autumn where climate permits | 60–80 in-game days | 6–10 batches (3–5 FDSU) |
+| CROP_POTATO | Spring planting; warm-season growth | 70–90 in-game days | 40–60 fresh-produce batches (20–30 FDSU) |
+| CROP_BEAN | Warm-season planting/growth | 50–70 in-game days | 30–45 batches (15–22.5 FDSU); may be preserved/dried |
+| CROP_CABBAGE | Spring or autumn where climate permits | 60–80 in-game days | 30–45 batches (15–22.5 FDSU) |
 | CROP_TOMATO | Warm-season planting/growth | 60–80 in-game days | 6–10 batches (3–5 FDSU) |
 
 **Yield outcomes:**
