@@ -985,7 +985,7 @@ The following items now have bounded director recommendations in §§4.6–4.8 a
 - Relationship visibility: show observable access, services and commitments; show trust/reputation only as qualitative evidence-based bands; do not expose private beliefs or exact hidden scores.
 - Diplomacy: consequential responses require a known cause, information receipt, relevant policy/obligation/threat, capability and local authorization. Violence cannot be triggered by a hidden score alone.
 - Exchange: barter and negotiated service exchange are the default; local debt/favor/work records may exist, but no universal currency is assumed.
-- Institutional continuity: records, procedures and shared knowledge can persist; private memories, personal skills and relationships do not transfer automatically.
+- Institutional continuity: Community/Faction-owned source records, facilities and public obligations can persist; each learner's Character/Progression-owned procedural knowledge remains with that individual unless separately acquired by another person. Private memories, beliefs, personal skills and relationships do not transfer automatically.
 - Management complexity: player priorities and consequential approvals coexist with autonomous routine work; no per-survivor micromanagement is required.
 
 Remaining work is validation and integration, not an invitation to invent additional systems:
