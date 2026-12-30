@@ -300,6 +300,73 @@ The matrix below maps the finite 18 building archetypes from WORLD_DISTRICT_BIBL
 - S01 may reduce early contact and community access; S02 is balanced; S03 may restrict routes/stock through threat and damage. None may reduce every viable food/water route or the guaranteed special-medicine access path to zero.
 - Loot randomization is deterministic within authored category eligibility and seed constraints. Do not author per-container percentages here; exact distribution tuning belongs to balancing data after the functional matrix is stable.
 
+### 7.1.2 Food/water supply units and physical-item conversion — PROPOSED
+
+Community consumption uses abstract daily supply units; these are ledger values, not new inventory items:
+- **FDSU** = one adult-day of adequate food supply for community planning.
+- **WDSU** = one adult-day of safe-water supply for community planning.
+- Baseline community demand remains 1 FDSU + 1 WDSU per adult per in-game day, matching the GDD's proposed abstraction.
+- Personal Hunger/Thirst meters and their item restoration values remain separately authoritative. One FDSU/WDSU is not a fixed number of player-meter points or hours.
+
+Conversion from physical stock into community supply equivalents:
+| Physical item | Community supply equivalent |
+|---|---:|
+| item.food.basic.ration | 1 FDSU per package |
+| item.food.preserved | 1 FDSU per package |
+| item.food.prepared.meal | 1 FDSU per package |
+| item.food.fresh.produce | 0.5 FDSU per 0.5 kg batch |
+| item.food.raw.ingredient | 0.5 FDSU per 0.5 kg batch |
+| item.animal.product.egg | 0.5 FDSU per six-egg carton |
+| item.animal.product.milk | 0.5 FDSU per 1 L container |
+| item.water.safe.drink | 0.5 WDSU per 0.5 L bottle |
+| item.water.treated | 0.5 WDSU per 0.5 L bottle |
+| item.water.untreated | 0 WDSU until valid treatment confirms it safe |
+
+The economy may aggregate these equivalents for settlement forecasting, but the underlying physical stock remains in one authoritative site/settlement inventory. Conversion is applied once on transfer/reservation; it must not duplicate the physical item or its supply value.
+
+### 7.1.3 Bounded building stock quantities — PROPOSED
+
+The following ranges are starting content bands for one building instance. They are not guaranteed drops. A zero lower bound means the category may be absent. Food/water quantities use FDSU/WDSU; other quantities use the standard carried unit in ITEM_RESOURCE_CONTENT_CATALOG.md Section 6.12; fuel is litres.
+
+| Building archetype | Food / water | Other plausible stock | Guardrail |
+|---|---|---|---|
+| Starting home | Exactly 2 FDSU + 2 WDSU | 0–1 basic hand-tool set; 0–1 dressing packet | Authored opening balance; not rerolled on reload. |
+| Shared community hall/shelter | 2–4 FDSU + 2–4 WDSU per assigned adult | 1–3 general tool sets; 1–3 dressings; 0–2 general medicine doses per site | Community-owned protected reserve; assigned population determines total, not arbitrary container loot. |
+| Small medical center | 0–2 FDSU + 1–3 WDSU | 3–6 dressings; 2–4 general medicine doses; 1 reusable medical kit | Controlled finite stock. Special infection medicine only if this is the selected entitlement source. |
+| General grocery | 8–20 FDSU + 4–12 WDSU | 0–4 FDSU of fresh produce, subject to batch state | Food/water retail is finite; no automatic restock. |
+| Main workshop | 0–1 FDSU + 0–1 WDSU | 1–3 general tool sets; 2–5 each across wood/metal/mechanical components; 1–3 lubricant units; 0–5 L fuel | Stock follows workshop use and recorded deliveries. |
+| Warehouse/cargo storage | 0–20 FDSU + 0–20 WDSU, only if manifest supports it | One primary manifest category 6–20 standard units; optional secondary category 0–8 | One or two coherent cargo categories, not a random warehouse of every rare item. |
+| Small municipal utility facility | 0–1 FDSU + 0–2 WDSU | 2–5 electrical packs; 2–4 batteries; 1–3 mechanical packs; 0–8 L fuel | Tied to the actual utility node and its recorded service stock. |
+| Small farmstead/garden | 0–8 FDSU + 0–2 WDSU, depending on actual harvest/water | 1–3 seed batches; 1–4 compost sacks; 1–4 feed sacks; 0–3 FDSU of eggs/milk from actual group output | No harvest or animal output without valid season, plot/group, labor, water/feed and storage. |
+| Detached/row houses | 1–3 FDSU + 1–2 WDSU | 0–1 household tool set; 0–1 dressing; 0–2 clothing items | Small finite household stock; occupancy/history can reduce it to zero. |
+| Small apartment block | 3–8 FDSU + 2–6 WDSU aggregate | 0–2 general tool sets; 0–2 dressings; 0–3 physical records | Aggregate household/shared storage; do not generate stock per floor or every apartment automatically. |
+| Local pharmacy | 0–1 FDSU + 0–1 WDSU | 2–5 general medicine doses; 1–4 dressings; 0–1 medical kit | Special medicine only if selected as the one entitlement source. |
+| Hardware/general-goods shop | 0–1 FDSU + 0–1 WDSU | 1–3 each of supported tool sets; 1–4 fastener packs; 1–3 metal/wood component packs; 0–2 batteries | Retail stock follows a coherent store inventory. |
+| Small civic/service office | 0–1 FDSU + 0–1 WDSU | 1–3 physical records; 0–2 keys/access credentials; 0–1 battery | Knowledge already learned is not duplicated as physical loot. |
+| Garage/vehicle repair | 0–1 FDSU + 0–1 WDSU | 1–4 mechanical packs; 1–2 electrical packs; 1–3 lubricant units; 0–2 batteries; 0–10 L fuel | Fuel/parts are finite; no guaranteed working vehicle or universal part compatibility. |
+| Agricultural shed/tool store | 0–1 FDSU + 0–1 WDSU | 1–3 seed batches; 1–3 compost sacks; 1–4 feed sacks; 0–2 agricultural tool sets | Stock tied to the associated producer/plot; no independent renewable output. |
+| Small roadside service stop | 1–4 FDSU + 1–3 WDSU | 0–8 L fuel; 0–2 batteries; 0–1 lubricant unit | Optional and finite; may be empty, closed or inaccessible. |
+| Optional small watch post | 0–1 FDSU + 0–1 WDSU | 0–1 portable light; 0–2 batteries; 0–1 local communication device; 0–1 protective gear item | No weapon/ammunition cache and no mandatory quest item. |
+| Large industrial shell | 0–1 FDSU + 0–1 WDSU | 2–8 scrap bundles; 0–2 metal component packs; 0–2 each mechanical/electrical packs | Limited salvage only; no full factory stock or guaranteed rare component. |
+
+**Stock band interpretation and variation:**
+- The table's ranges are the authored bounds for one instance. Scenario, history, occupancy, damage, access and prior looting choose a value within the range.
+- Deterministic world-seed selection is used. Reloading, leaving/re-entering, waiting or repeating a search never rerolls stock.
+- A building's resource category does not imply that every listed item is present. Stock must have an authored placement/manifest or a valid production/delivery event.
+- Do not multiply all stock by one global difficulty percentage. Scenario differences are authored as access, damage, route and scarcity changes at specific sites.
+- The starting home balance is exactly 2 FDSU and 2 WDSU for all valid scenarios; it is the one protected opening balance, not a recurring refill.
+- The 18-building table is a bounded full-game starting balance, not a guarantee that every building archetype appears multiple times.
+
+### 7.1.4 Scenario fairness and essential-resource guarantees — PROPOSED
+
+- **S01 Quiet Neighborhood:** the starting home balance is available. Early community contact may be limited; at least one additional reachable food path and one additional reachable safe-water path must exist through scavenging, gathering, trade or community access.
+- **S02 Signs of Life:** balanced access to the existing community/retail/production routes; no extra free stock is created solely because the scenario is more social.
+- **S03 Local Siege:** selected sites/routes may be blocked, damaged or contested. At least two distinct viable acquisition paths for food and two for safe water remain reachable over the scenario's intended progression; the starting home balance remains unchanged.
+- Across all valid scenarios/seeds, at least one discoverable special-infection-medicine entitlement path and its non-duplicating fallback reservation remain valid.
+- No single building is the sole source of all food, all safe water, all general medicine, or an essential crafting input. Some individual recipes may require a specific component, but the component must have more than one plausible acquisition/production route.
+- These guarantees protect opportunity, not safety or convenience: a route may require time, negotiation, stealth, combat risk, trade or production work.
+- A valid seed must not place every viable essential-resource source behind the same permanently inaccessible route or event state.
+
 ### 7.2 Placement rules
 
 - Place resources according to building function, local history, and plausible use.
