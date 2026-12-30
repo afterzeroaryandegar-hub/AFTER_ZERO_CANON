@@ -669,7 +669,7 @@ MVP نسخه 0.1 یک Vertical Slice محدود و تألیفی است. طبق M
 
 ---
 
-## 14. Persistent district, placement and generated-entity identity — PROPOSED
+## 14.1 Persistent district, placement and generated-entity identity — PROPOSED
 
 - district_definition_id and its version identify the authored district definition; district_instance_id identifies the district instance in one world. Authored landmark/building placement keys identify authored placements within their declared owner and definition version. A generated building/entity receives a separate world-scoped instance identity.
 - Persistent IDs must not be derived from translated/display names, array order, current coordinates alone, timestamps, scene paths, runtime node IDs or spawn order. Coordinates and transforms are mutable location/state, not identity.
