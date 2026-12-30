@@ -5,6 +5,35 @@
 
 ## Current checkpoint
 
+### Checkpoint Y — Vehicle cargo-mass aggregation and bulk-stock eligibility (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** a87c0c88714e964435f50cba385cc7dc892dcc1b (Checkpoint X plus corrected Recovery commit references).
+
+**Work completed:**
+- Defined vehicle cargo mass as the sum of committed cargo quantities multiplied by standardized carried-unit weights in ITEM_RESOURCE_CONTENT_CATALOG.md §6.12, including packaging already represented in each unit.
+- Confirmed cargo-only kg limits remain authoritative and passenger mass remains excluded under the existing approved abstraction.
+- Clarified that moving an item into vehicle custody transfers the same physical quantity once; it cannot remain counted in player/site custody.
+- Clarified portable fuel mass: 0.75 kg per litre in a valid portable container; fuel already in the vehicle tank is excluded from cargo mass.
+- Prohibited direct loading of abstract FDSU/WDSU or uncontained bulk site stock. A valid physical portable-unit/container conversion profile is required; no container, packaging, mass or stock is created implicitly.
+- Preserved the three vehicle archetypes and their existing capacities; no bulk-liquid tank, freight module or new capacity class was added.
+- Updated Vehicle, W7 and the Full-Game Design Completion Audit.
+
+**Files changed and commits:**
+- VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md — 2b70d01b2f204f4c58dfc6132cfeb212cd3b20ae.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — de76163b49722bab38372f3b81376d9c80dfff72.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 9b2edfa893d9d36bf4cb57cbfd6d205ae21e34dc.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
+
+**Validation:** static document crosswalk only. No executable load calculator, transfer, capacity-boundary, container, save/load or runtime test was run.
+
+**Score/status:** documented design coverage remains 79/100; W7 IN PROGRESS; full-game design OPEN and NOT 100%. Additions remain Proposed; approved Canon and MVP 0.1 unchanged.
+
+**Unresolved / exact next action:** audit remaining construction module content profiles against actual authored host/site capability and current item weights/recipe costs. Prioritize a bounded content-readiness matrix; do not infer missing module costs, footprints, capacities, labor or build times from names or copy the barrier recipe.
+
+---
+
 ### Checkpoint X — Manifest-line data contract and transaction participant sequence (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
