@@ -212,7 +212,7 @@ Use the envelope and restore order already specified in `TECHNICAL_ARCHITECTURE.
 
 ## 8. P5 — MVP acceptance, performance and review
 
-Run the ten required acceptance cases from the QA plan:
+Run the ten required acceptance cases from the QA plan, using [MVP_ACCEPTANCE_TEST_TRACEABILITY.md](MVP_ACCEPTANCE_TEST_TRACEABILITY.md) as the requirement-to-test evidence register:
 - MVP-AT-01 complete offline session;
 - MVP-AT-02 movement and camera;
 - MVP-AT-03 building entry and scavenging;
