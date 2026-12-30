@@ -2192,3 +2192,32 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Current status:** W1, W3 and W6 are design-specified with Proposed details. W2 and W4 remain in progress. W5 and W7 remain open. Overall full-game design NOT 100%. No implementation/Godot/production execution authorized.
 
 **Exact next action:** continue W2 scenario/narrative/ending continuity, then W4 finite item/weapon/equipment/vehicle/crop/animal catalogs and W5 community/economy/legacy systems. Keep Proposed values distinct from Canon; checkpoint each meaningful batch.
+
+
+### Checkpoint BD — W2 character, scenario and ending integrity (2026-12-30)
+
+**Work completed:**
+- Audited all seven named recurring character proposals against scenario start states, quest availability/fallback, ending conditions and succession.
+- Confirmed WORLD_DISTRICT_BIBLE.md §13.1 is the single authority for S01/S02/S03 community and named-character start-state profiles. Narrative Outline now explicitly references it rather than creating a second matrix.
+- Character Bible §20.5 now classifies final character fates and future successor identities as intentional unknowns: they are not prewritten and arise from causal world events.
+- Added Character Bible §20.6 integrity rules: no named character is a hard prerequisite for a critical quest or ending; no one is guaranteed to survive or qualify as successor; absence/missing/death are distinct; no artificial actor is spawned to preserve content.
+- Clarified MQ-15's ambiguous scenario-compatibility statement:
+  - Player-character death: only a real eligible successor enables continued playable control; without one, the run ends with a legacy summary.
+  - NPC leader/service transition: institutional continuity may use interim leadership, council, vacancy, bounded handover or decline; this never substitutes for a player successor.
+- Verified ending structure: exactly four ending families END-A–END-D. Generational succession and open-world play are continuation states, not additional endings. Evaluation uses authoritative community/service/shelter/resource/relationship/death facts, not hidden morality scores or a required named cast member.
+
+**Files changed:**
+- CHARACTER_BIBLE.md — intentional unknowns and ending/scenario integrity rules.
+- MAIN_QUEST_CATALOG.md — clarified MQ-15 player-vs-NPC succession.
+- MAIN_NARRATIVE_OUTLINE.md — designated scenario start-state source of truth.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — W2 status and integrity audit.
+
+**Content commits:**
+- Character Bible: aa27f6660debef8a7fd599a2215a2c9d49115b74
+- Main Quest Catalog: 43acd25f1e22a1021e3a7bc475cb8efaf2e64c4f
+- Narrative Outline: de70b4ed99f2bedc3060a20946261c371c57b29c
+- W2 audit: 54e621644443526010765d0e40ff92c3cc492197
+
+**Status:** W2 remains in progress. The main outstanding narrative decision is the opening date/season/weather profile and final truth/continuity cross-check. W1/W3/W6 are design-specified with Proposed values; W4 in progress; W5/W7 open. Overall design NOT 100%. No implementation authorized.
+
+**Exact next action:** select a coherent opening season/date/weather that fits the temperate climate and existing three scenarios, while preserving the established relative collapse timeline and the same start home/map. Then reconcile the Truth Ledger and narrative outline to that opening state.
