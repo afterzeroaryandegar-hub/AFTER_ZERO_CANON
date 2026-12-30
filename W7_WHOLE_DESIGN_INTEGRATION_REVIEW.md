@@ -26,7 +26,7 @@ This is an incremental W7 dossier. It is not yet a paragraph-by-paragraph audit 
 - The approved visual identity remains Stylized Realistic 3D. Pixel Art, generic low-poly, voxel and 2D are not substitutes for the main identity.
 - Current production platform remains Windows PC. Android, consoles, online services, cloud accounts and microtransactions remain outside the current scope.
 - The world remains one compact, fully fictional city. Real city/country reconstruction and elaborate geographic backstory are not required.
-- The player is an ordinary survivor, not a mandatory pre-established hero or class.
+- The player is an ordinary survivor, not a mandatory pre-established hero or class. The skill design uses the six broad domains already specified in GDD §17; Logistics is included within Social & Organization, and Construction within Crafting, Construction & Repair. Five descriptive proficiency bands remain Proposed.
 
 **Sources checked:** GDD §§1–4, 19; DECISIONS D-002–D-011 and D-014; GAME_IDENTITY.md; Art/Visual Bible §§1–3; Combat §§2 and 5; World District Bible §§2–4.
 
@@ -170,3 +170,10 @@ No other product-identity, narrative/faction-count, infection-timing or major ow
 **Next review pass:** inspect the remaining specialist-document open sections and cross-system interfaces for unassigned ownership, conflicting terms, incomplete state transitions and unbounded core mechanics. Update this dossier and the completion audit after each meaningful pass.
 
 **Completion boundary:** no implementation, runtime validation, balance proof, QA execution, MVP expansion or Canon approval is claimed.
+
+
+### W7 pass 2 correction — skill-domain count (2026-12-30)
+
+The first draft of PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md introduced eight domains, conflicting with GDD §17's six-domain proposal. Corrected the specialist document to retain the six GDD domains and consolidate logistics under Social & Organization and construction under Crafting, Construction & Repair. No new skill domain or feature was added. Five proficiency bands remain Proposed. This is a documentation consistency correction, not Product Owner approval.
+
+**Correction commit:** 6a70671f36dbc14fa83b6540749d9969d14a8ae8.
