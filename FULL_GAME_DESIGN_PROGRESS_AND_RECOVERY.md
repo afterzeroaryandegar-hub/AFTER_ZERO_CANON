@@ -2379,3 +2379,31 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W4 remains IN PROGRESS. Identity and condition ownership are reconciled, but quantitative item/recipe/vehicle balance, condition-profile validation, deterministic loot fairness and the final content audit remain. W5 and W7 remain open. Overall full-game design is NOT 100%. No implementation is authorized before the final Product Owner review.
 
 **Exact next action:** audit the quantitative content layer: verify recipe input/output units against the 50-item standardized units, vehicle repair quantities against those same units, and the special-infection-medicine access entitlement against all three scenarios and the 18-building distribution matrix. Then record any required corrections and checkpoint.
+
+
+### Checkpoint BK — W4 quantitative units and special-medicine access (2026-12-30)
+
+**Work completed:**
+- Verified the nine representative recipe input/output tables use the standardized item units in ITEM_RESOURCE_CONTENT_CATALOG.md §6.12. Fractional units are explicitly allowed for bulk fuel, lubricant and fasteners; no new item identities or hidden per-unit expiry mechanics are introduced.
+- Verified all seven vehicle repair item references resolve to the shared 50-item roster. Vehicle repair remains a specialized vehicle-system action, separate from generic portable-item recipes.
+- Reconciled the special-infection-medicine source pool across Survival and Economy: eligible controlled stock points are the small medical center, local pharmacy, shared community hall and warehouse. An emergency cache is a container within an existing anchor or an explicitly authored outdoor route/space, not a 19th building archetype.
+- Clarified one logical access entitlement and one physical dose. The fallback is a reservation, not a second placed dose. Seed validation rejects/regenerates a seed if a valid primary/fallback pair does not exist or both share the same permanent-access failure dependency; no spawn/teleport/duplication workaround is allowed.
+- Verified all three scenario building matrices retain the Tier A clinic, community hall and warehouse anchors; the scenario fairness rule still protects at least one discoverable, reachable path and an independent fallback.
+- Recorded the quantitative/source-pool reconciliation in the completion audit.
+
+**Files changed:**
+- PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md — bounded eligible source classes and seed validation.
+- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md — aligned building distribution and stock bands with the one-entitlement rule.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — recorded the W4 quantitative/access crosswalk.
+
+**Commits:**
+- Survival source pool: `d9b00e440b010243e06164495913c424957e1c84`
+- Economy source distribution: `5e97a37bba2e4ace1b05629e64c0e3bb3917de69`
+- Seed validation: `cb2a1cf8b73593899e6ffa660d76797d360145d5`
+- W4 audit update: `930eae734648fccf4b33566a013a9e2c602a884e`
+
+**Validation:** nine recipe rows; all recipe and vehicle-repair item references resolve; four eligible special-medicine source classes are consistent between Survival and Economy; one-dose/non-duplicating fallback rule is explicit. Static document checks only; no runtime, loot probability, balance or playtest claim.
+
+**Status:** W4 remains IN PROGRESS. The identity, building, weapon/equipment condition, unit and special-medicine access crosswalks are reconciled. Deterministic loot/stock balancing, condition-profile validation, representative loadout checks and final whole-catalog integration remain. W5 and W7 remain open. Overall design is NOT 100%. No implementation is authorized before final Product Owner review.
+
+**Exact next action:** perform the deterministic loot and stock fairness audit across the 18 building archetypes and S01/S02/S03, especially essential food/water routes and the one-dose special-medicine entitlement. Identify any unreachable or duplicated source path and update the distribution rules only where the current matrix is insufficient.
