@@ -1549,3 +1549,16 @@ Approved personal survival baselines are Hunger −1/hour (24/day), Thirst −2/
 Economy §7.1.2 now explicitly defines FDSU as a coarse mixed-diet community planning equivalent and WDSU as a 2.0 L physical water allowance, independent of player meter arithmetic. This is a deliberate abstraction boundary, not a resolved nutrition/balance proof. FDSU nutritional adequacy and the ratio between player and community simulation scales remain Proposed validation tasks.
 
 **Evidence boundary:** arithmetic and source-text comparison only. No diet/nutrition validation, simulation, playtest or balance test was run. Approved GDD survival values were not changed.
+
+---
+
+## 22. Crop and animal production input/output scale audit — partial, PROPOSED
+
+A targeted numeric cross-check found the current Agriculture/Economy planning arithmetic internally consistent at the documented abstraction level:
+
+1. Crop output uses 0.5 kg batches at 0.5 FDSU each. Across the listed crop windows and yield ranges, the annualized result is approximately 0.19–0.45 FDSU per standard plot/day. Two plots at the upper bound provide 0.90 FDSU/day, or 4.1% of the 22-member baseline demand of 22 FDSU/day. This supports the stated supplemental-production role.
+2. Each animal group yields 1.5–2.5 FDSU per seven days (0.214–0.357/day). The feed and clean-water draws are explicit group-level inputs: poultry 2 kg feed/week and 2 L water/day; two goats 4 kg feed/week and 8 L water/day.
+3. Crop irrigation and animal-care water are physical production inputs, not human WDSU. Agriculture requires Economy-owned reservations and excludes those reserved quantities from accessible drinking-water projections, avoiding a duplicate WDSU debit.
+4. A crop cycle can exceed the 8 FDSU on-site combined stock cap. The design already requires valid partial harvest/transfer or leaves output unharvested; it must not overfill storage or delete output.
+
+**Evidence boundary:** arithmetic and source-text review only. These production quantities remain Proposed and require balance validation. No agronomy/nutrition review, simulation, playtest, runtime or performance test was run.
