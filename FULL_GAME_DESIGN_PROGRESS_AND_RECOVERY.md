@@ -3417,7 +3417,7 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 - `ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md` — commit `3d98c7380c1a386a7cb4c21e1e2a004bd91b5f9b`
 - `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md` — commit `efa89d745bfd0bfff62bf91634ab701c55151fb9`
 - `FULL_GAME_DESIGN_COMPLETION_AUDIT.md` — commit `b2ef9639d54fb5a10f062dfe76dd5e8781bfab46`
-- `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md` — this checkpoint.
+- `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md` — `55c8fc2216f10d23304731f23669b89c098a80c8` (initial BAA record; this exact-SHA reconciliation follows).
 
 **Validation:** targeted static ownership review only; no transaction, failure-injection, save/load or runtime test. No MVP persistence change.
 
@@ -3516,9 +3516,9 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 - Reconciled the repository root inventory from 52 to 55 Markdown files: 33 specialist documents, 16 core/operational documents, 3 review packets, 2 audit/recovery records and 1 retained legacy audio overview.
 
 **Files changed:**
-- `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md` — pass 10 (exact commit recorded in sequential history).
-- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md` — updated W1–W7 status table and added §4 weighted closure checklist.
-- `SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md` — reconciled root inventory counts.
+- `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md` — `4d2be1063d4662c2c224bdac9b787ace4e2d2a84`
+- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md` — `a96cce989e3f455b02a013748c283670118198d7`
+- `SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md` — `625070ce85349ed2fddfac9ee43f11906e6ed58e`
 - `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md` — this checkpoint.
 
 **Validation:** targeted static document cross-reference and Git tree inventory only. No exhaustive paragraph-level audit, executable validator, simulation, implementation, runtime, save/load, replay, playtest, usability or performance benchmark. MVP scope unchanged; all director proposals remain Proposed.
