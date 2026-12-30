@@ -79,6 +79,10 @@ A faction is a social and operational network; a community is a group of people 
 
 One character may be a member of a community and maintain ties to more than one faction, subject to explicit role and conflict-of-duty rules. Membership must not imply total obedience or erase personal relationships.
 
+**Persistent identity contract — PROPOSED:** The IDs in the entity table are logical owner-scoped identities, not approved global namespaces. Each faction, community, settlement, leadership body, institution/service, agreement, relationship, claim and membership/transition record must have one stable identity in its owning scope and resolve through `CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md`. Do not derive or regenerate IDs from names, current leaders, member/array order, role labels, coordinates or scene paths. A relationship reference identifies its endpoints and owner; a membership record/transition is distinct from the character identity and must not be mistaken for a second person. Profile/document revision, definition version, record-schema version, catalog/manifest revision and game build remain separate. Retired community/agreement/relationship identities retain historical references; they are not recycled when a group dissolves or a person departs. Dissolution closes active obligations through a recorded transition and does not erase historical identity or physical custody.
+
+Membership, guest-hosting, supplier handoff and dissolution transitions use one stable transaction/event identity across participating owners. A retry returns the committed result; an unresolved required character, community, slot, supplier or stock reference blocks the pending transition before mutation. Optional narrative/presentation references may be skipped only under their declared deterministic fallback and cannot roll back a committed membership or stock transfer.
+
 ### 3.2 Identity and membership states
 
 Proposed membership states:
