@@ -275,6 +275,51 @@ def main() -> int:
         if not set(record.get("input_item_refs", [])).issubset(item_ids) or not set(record.get("output_item_refs", [])).issubset(item_ids):
             errors.append(f"recipe JSON contains unknown item references: {recipe_id}")
 
+        input_requirements = record.get("input_requirements")
+        if not isinstance(input_requirements, list) or not input_requirements:
+            errors.append(f"recipe JSON missing typed input_requirements: {recipe_id}")
+            input_requirements = []
+        typed_input_refs: set[str] = set()
+        allowed_modes = {"REQUIRED", "ALL", "ONE_OF_BRANCHES", "TARGET_PROFILE_DECLARED_SET"}
+        for group in input_requirements:
+            if group.get("mode") not in allowed_modes:
+                errors.append(f"recipe JSON has invalid input mode: {recipe_id}/{group.get('requirement_id')}")
+            requirement_items = list(group.get("items", []))
+            for branch in group.get("branches", []):
+                requirement_items.extend(branch.get("requirements", []))
+            for requirement in requirement_items:
+                item_ref = requirement.get("item_id")
+                quantity = requirement.get("quantity", {})
+                if item_ref not in item_ids:
+                    errors.append(f"recipe JSON typed input references unknown item: {recipe_id}/{item_ref}")
+                else:
+                    typed_input_refs.add(item_ref)
+                if not isinstance(quantity.get("value"), (int, float)) or quantity.get("value", 0) <= 0:
+                    errors.append(f"recipe JSON typed input quantity invalid: {recipe_id}/{item_ref}")
+                if not quantity.get("unit") or quantity.get("unit_status") != "PROPOSED_SOURCE_WORDING":
+                    errors.append(f"recipe JSON typed input unit missing/source status invalid: {recipe_id}/{item_ref}")
+        if typed_input_refs != set(record.get("input_item_refs", [])):
+            errors.append(f"recipe JSON typed input refs mismatch: {recipe_id}")
+
+        output_spec = record.get("output_spec", {})
+        output_kind = output_spec.get("kind")
+        if output_kind not in {"ITEM_BATCH", "TARGET_EFFECT", "MODULE_INSTANCE", "TARGET_STATE_TRANSITION"}:
+            errors.append(f"recipe JSON output kind invalid: {recipe_id}")
+        typed_output_refs = {
+            item.get("item_id") for item in output_spec.get("items", [])
+        }
+        target_items = set(output_spec.get("target", {}).get("target_items", []))
+        if not typed_output_refs.issubset(item_ids) or not target_items.issubset(item_ids):
+            errors.append(f"recipe JSON typed output/target references unknown item: {recipe_id}")
+        if typed_output_refs != set(record.get("output_item_refs", [])):
+            errors.append(f"recipe JSON typed output refs mismatch: {recipe_id}")
+        if output_kind == "MODULE_INSTANCE" and output_spec.get("module_id") not in active_modules:
+            errors.append(f"recipe JSON typed output references unknown module: {recipe_id}")
+        if output_kind in {"TARGET_EFFECT", "TARGET_STATE_TRANSITION"}:
+            if not output_spec.get("effect", {}).get("effect_id") or not output_spec.get("target"):
+                errors.append(f"recipe JSON target effect/state transition incomplete: {recipe_id}")
+
+
     print("AFTER ZERO focused content crosswalk validation")
     print(f"  active buildings: {len(building_ids)}; graph templates/IDs: {len(graph_building_ids)}/{len(graph_id_set)}")
     print(f"  active modules: {len(active_modules)}; repair profiles: {len(repair_module_ids)}; candidate bindings: {len(binding_rows)}")
