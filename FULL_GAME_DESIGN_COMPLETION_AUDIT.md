@@ -1332,24 +1332,24 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 | W6.3 Accessibility and sensory comfort | 1 | 1 | UX §10; accessibility categories and checks are explicit. |
 | W6.4 Input abstraction and concrete control mapping | 2 | 2 | UX §§9.1–9.7; semantic input abstraction, rebind/conflict/reset rules, keyboard/mouse and common-controller gameplay defaults, UI focus/navigation/confirm/back/tab/scroll/text-entry bindings, context switching and non-pointer access are explicit. Touch-first Android mapping remains intentionally deferred to the later Android platform design. |
 | W6.5 Localization, fallback and RTL behavior | 1 | 1 | UX §12 and §17.3; externalized strings, fallback and RTL test expectations are specified. |
-| W6.6 Audio, visual and animation production contracts | 2 | 1 | ART §§3–19; AUDIO §§5–21; event/asset contracts exist, but final asset mapping, licensed inventory and production decisions remain open. |
-| **W6 subtotal** | **10** | **9** | |
+| W6.6 Audio, visual and animation production contracts | 2 | 2 | ART §§11–17, especially §16.2; AUDIO §§5–6, 15–21, especially §15.4; minimum visual/animation and gameplay-event-to-audio asset manifests, source authority, variants, fallback, stimulus separation, performance/rights metadata and production gates are explicit. Actual asset creation, licensed inventory, mix/animation review and profiling remain separate production/validation gates. |
+| **W6 subtotal** | **10** | **10** | |
 | W7.1 Cross-document authority and reference consistency | 3 | 2 | SPECIALIST_DOCUMENT_REGISTER §§1, 4, 8; W7 §§16–28 record targeted identity, route, stock and system crosswalks; the review is not exhaustive paragraph-by-paragraph. |
 | W7.2 Single-writer ownership and state boundaries | 3 | 3 | Ownership Matrix §§3–5; Persistence §4; Economy §17; W7 passes 6–9. |
 | W7.3 Transaction identity, atomicity, replay and failure semantics | 3 | 3 | Ownership Matrix §§5.6–5.10, 9.3; Persistence §§5, 11.1–11.3; typed TransactionRecordV1, TypedPersistentRefV1, ParticipantResultV1 and seven operation-specific V1 payload field sets; immutable terminal states, participant reconciliation, deterministic recovery and nine-point failure/replay injection matrix are explicit. Executing those tests remains a separate QA gate. |
 | W7.4 Persistence, restore ordering and content compatibility | 3 | 3 | Persistence §§6.5–6.6, 8–10, 9.4; Ownership Matrix §§6–9.3, 8.4; typed snapshot manifest, typed persistent references and 20 owner-domain record families are specified, with exact restore dependency order, required/optional resolution, version tuple and fail-closed compatibility outcomes. Executable compatibility/restore tests remain a separate QA gate. |
 | W7.5 Gap classification, ownership and closure gates | 3 | 2 | W7 §§16–28, 89 and Recovery checkpoints I–AQ; remaining W3.1/W4.2/W6.6/W7.1/W7.5 gaps now have accountable owners, exact closure artifacts, approval/validation gates and non-score evidence exclusions. The exhaustive paragraph-level reference sweep and final independent closure audit remain open. |
 | **W7 subtotal** | **15** | **13** | |
-| **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **95** | **95 points earned; 5 withheld against the criterion-level evidence above.** |
+| **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **96** | **96 points earned; 4 withheld against the criterion-level evidence above.** |
 
 **Interpretation and exclusions:**
-- The 95/100 is a document-coverage score against this audit rubric, not a claim that 80% of the game is built, balanced, tested or production-ready.
+- The 96/100 is a document-coverage score against this audit rubric, not a claim that 80% of the game is built, balanced, tested or production-ready.
 - Proposed content earns design-coverage points only where a sufficiently explicit rule/contract exists. It remains unapproved until the Product Owner reviews it.
 - No implementation, simulation, save/load, replay, failure-injection, playtest, usability or performance evidence is counted.
 - The largest withheld areas are incomplete content-field validation and scenario simulation (W4), open economic/governance balance and transition coverage (W5), final control/asset mappings (W6), and incomplete exhaustive interface/field-schema closure (W7). W2/W3 also retain Proposed cast/ending/tuning values.
 - Product Owner approval and production evidence remain separate gates. The 80 points must not be read as overall project completion or as closure of those gates.
 
-**Current scoring:** 95/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
+**Current scoring:** 96/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
 
 
 ### 3.84 W7 food freshness ownership across custody states (2026-12-30)
@@ -2581,3 +2581,32 @@ Following the W7.5 partial regrade in §89, the current authoritative workstream
 W7.5 earns 2/3 because remaining design/validation gaps now have accountable owners, exact closure artifacts, acceptance evidence, dependencies and approval/validation gates. The final exhaustive paragraph-level reference sweep and independent closure audit remain open.
 
 **Current status:** 95/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100 through 94/100 summaries are historical snapshots superseded by this current criterion table.
+
+## 91. Audio, visual and animation production-contract design-coverage regrade — W6.6 full credit
+
+**Finding:** W6.6 previously withheld one point because the event-to-asset mapping and production-level visual/audio handoff were not consolidated, even though the Art and Soundscape Bibles already defined broad production principles, animation coverage, event ownership, asset metadata, performance and licensing gates.
+
+**Corrections applied:**
+- ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md §16.2 now maps the minimum visual/animation families to stable proposed asset IDs, gameplay authorities, state coverage, readability requirements and safe fallbacks. It covers player, survivor, zombie, doors, vehicles, combat feedback, breakage, weather, interaction and the four existing area kits.
+- AUDIO_MUSIC_SOUNDscape_BIBLE.md §15.4 now maps core gameplay event families to stable proposed audio asset IDs, source owners, stimulus status, playback contracts, variants and fallbacks. It explicitly separates gameplay stimuli from playback gain, mute, culling and audio priority.
+- Existing Art §16 and Audio §§15, 19–20 provide asset metadata, production workflow, performance and rights/provenance gates. Every mapped asset remains UNASSIGNED_NOT_SHIP until source, rights, production file, import, review and approval evidence exists.
+
+**Regrade:** W6.6 changes from 1/2 to **2/2**. W6 subtotal changes from 9/10 to **10/10**. Total documented design coverage changes from 95/100 to **96/100**, with **4 points withheld**. No asset files, licensed inventory, final mix, recorded voices, production animations, imports or hardware profiling are claimed as delivered. These remain separate production/validation tasks.
+
+This point is earned by the complete proposed production mapping and gates, not by asset creation or rights evidence that does not yet exist.
+
+## 92. Current criterion score reconciliation — 96/100
+
+Following the W6.6 regrade in §91, the current authoritative workstream scores are:
+- W1 10/10
+- W2 15/15
+- W3 19/20
+- W4 14/15
+- W5 15/15
+- W6 10/10
+- W7 13/15
+- **Total: 96/100; 4 points withheld.**
+
+W6 receives full design-coverage credit because the visual/animation asset-family manifest, gameplay-event-to-audio mapping, source authority, fallback, stimulus separation, performance and rights gates are specified. Actual asset creation, licensing, mix review, animation review and profiling remain separate production/validation gates.
+
+**Current status:** 96/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100 through 95/100 summaries are historical snapshots superseded by this current criterion table.
