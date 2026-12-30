@@ -758,7 +758,7 @@ Condition is appropriate for items where degradation changes a decision: weapons
 | Head/body protective gear | Four discrete per-instance bands | One band after 3 significant impacts where the item actually mitigates damage. Ordinary movement/time does not degrade it. | Worn: warning only. Damaged: provides 50% of its authored protection value. Unusable: provides no protection. |
 | Vehicles | Existing numeric 0–100 index with five GDD bands | Vehicle-specific causal events and repairs; see vehicle design. | Vehicle system only; do not convert vehicles to the four item bands. |
 | Perishable food/animal products | Batch quality/safety states, not durability | Fresh / Use Soon / Spoiled-Unsafe through the existing coarse storage/time rules. | Food safety/quality only; never item repair. |
-| Seeds | Batch viability state | Viability changes only through authored storage/handling conditions. No per-seed timer. | A non-viable batch cannot be sown; no separate seed durability bar. |
+| Seeds | No condition in the baseline | Crop species is batch metadata; quantity and custody are tracked. No viability decay or per-seed timer. | A seed batch remains sowable unless an explicit authored event makes it unusable. |
 | All other item families | No condition | No passive decay or routine wear. | Quantity, compatibility, access, charge, quality or safety is tracked only where the owning system requires it. |
 
 **Global rules:**
@@ -1015,7 +1015,7 @@ Each sheet must state revision, owner, approval status, source authority and val
 ## 19. Open content work
 
 - Review the 51-definition proposed full-game roster and approve/revise it at the final Product Owner review.
-- Validate the Section 6.12 proposed weight/stack baselines against representative loadouts; define condition policies only for items whose condition changes player decisions.
+- Validate the Section 6.12 weight/stack and Section 8.2 wear thresholds against representative loadouts/combat/repair loops; retain condition only on the selected item families.
 - Author a small MVP-only item roster against actual acceptance scenarios.
 - Validate food and water effects against Survival rules.
 - Author weapon/ammunition compatibility against Combat.
