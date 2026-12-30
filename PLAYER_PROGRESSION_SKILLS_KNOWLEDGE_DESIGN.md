@@ -85,7 +85,7 @@ Potential competencies:
 - navigation and orientation;
 - concealment and noise discipline.
 
-Avoid turning basic survival into a set of arbitrary unlock gates. Essential actions should remain accessible; competence may improve efficiency, reliability or available options.
+Avoid turning basic survival into a set of arbitrary unlock gates. Essential actions should remain accessible; competence may improve efficiency, reliability or available options. Here, food/water handling means safe field handling and basic camp preparation; recipe-based cooking, preservation and processing belong to Crafting/Food Processing. Field awareness and route assessment concern personal environmental perception, not combat resolution or authoritative route/cargo state.
 
 ### 4.2 Medical care
 
@@ -127,11 +127,10 @@ Crafting owns recipe validation and resource transactions. Skill can affect elig
 Potential competencies:
 - cultivation;
 - soil and crop care;
-- animal handling;
-- food preservation;
-- harvest and processing.
+- animal handling and husbandry;
+- harvest timing and handling.
 
-These skills remain full-game proposals. Species, crop yields and production formulas belong to Agriculture content and balancing.
+These skills remain full-game proposals. Species, crop yields and production formulas belong to Agriculture content and balancing. Recipe-based cooking and food preservation remain Crafting/Food Processing competencies; Agriculture owns crop/animal process state and harvest claims, not the downstream processing recipe.
 
 ### 4.6 Social and organizational competencies
 
@@ -143,7 +142,7 @@ Potential competencies:
 - logistics and planning;
 - morale support.
 
-These should influence the quality or options of an interaction only when the relevant system has a clear, testable contract. A high social skill must not mind-control NPCs or guarantee agreement.
+These should influence the quality or options of an interaction only when the relevant system has a clear, testable contract. A high social skill must not mind-control NPCs or guarantee agreement. Logistics, transport/cargo handling and route scheduling competencies may improve planning or coordination only; Vehicle/Logistics owns actual journey, cargo custody and route execution.
 
 ### 4.7 Selected bounded skill-domain baseline — PROPOSED
 
@@ -156,7 +155,7 @@ Use the six broad domains already specified in GDD §17 as the full-game plannin
 5. **Agriculture & Animal Care** — cultivation, soil/crop care, animal handling, harvest and food preservation.
 6. **Social & Organization** — negotiation, mediation, teaching, leadership, delegation, morale support, logistics, transport/cargo handling, route scheduling and task coordination.
 
-These six broad domains are not mandatory classes or a requirement to expose six permanent skill meters. Individual competencies may remain internal where showing them would add micromanagement without meaningful player choice. Each domain must reference the owning system for actual task effects.
+These six broad domains are not mandatory classes or a requirement to expose six permanent skill meters. Individual competencies may remain internal where showing them would add micromanagement without meaningful player choice. The taxonomy groups competencies for design readability; it does not transfer authoritative state ownership from Agriculture, Crafting, Medical, Combat, Vehicle/Logistics, Character/Social or other domain systems. Each concrete competency must have one defined owner and a specific, testable effect contract. Use these boundaries to prevent overlap: field food/water handling is not recipe processing; Agriculture ends at its harvest/output handoff; food processing belongs to Crafting; social/logistics skill does not own cargo or journey state; perception/awareness does not write combat or world truth.
 
 ## 5. Skill representation
 
@@ -164,13 +163,13 @@ These six broad domains are not mandatory classes or a requirement to expose six
 
 Use the following five human-readable bands as the selected full-game proposal rather than a long numeric ladder:
 
-- **Unfamiliar:** no meaningful practice or instruction.
-- **Basic:** can perform simple, low-risk procedures with clear guidance.
+- **Unfamiliar:** no meaningful practical experience in the competency.
+- **Basic:** can perform simple, low-risk procedures with clear guidance when the required knowledge and tools are available.
 - **Practiced:** can perform routine tasks with reasonable reliability.
 - **Competent:** can handle common complications and work more independently.
-- **Specialized:** can perform selected advanced procedures or teach basic methods.
+- **Specialized:** can perform selected advanced procedures or teach basic methods when the separate instructor/knowledge requirements are met.
 
-The five-band structure and names are Proposed working baselines for consolidated review. Numeric thresholds remain internal and require balance validation; do not expose false precision or add a global character level/XP bar.
+The five-band structure and names are Proposed working baselines for consolidated review. Bands apply to an individual competency, not as one aggregate rank for an entire domain or character. They describe practical proficiency only: they do not represent knowledge possession, credentials, role eligibility, physical condition or task availability. A character may hold a specific procedure from study while remaining Unfamiliar/Basic in practical execution. Numeric thresholds remain internal and require balance validation; do not expose false precision or add a global character level/XP bar.
 
 ### 5.2 Optional internal representation
 
