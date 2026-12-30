@@ -417,3 +417,21 @@ The first draft of PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md introduced eigh
 **Finding:** one contradictory ownership sentence in the identity handoff and two underspecified persistence owner rows are reconciled. This is a targeted correction, not proof that the exhaustive specialist sweep is complete. W7 remains IN PROGRESS; documented design coverage remains 79/100.
 
 **Next:** continue checking system-specific content IDs, domain schema versions, required/optional references and restore prerequisites against Matrix §9.1. Do not change score without criterion-level evidence.
+
+
+### W7 pass 17 — restore dependency ordering and provisional ID namespace boundary (2026-12-30)
+
+**Work completed:**
+- Compared Matrix §7 and Persistence §8.1 reconstruction against the established Economy-owned food-freshness batch record and Inventory reference contract.
+- Identified that the former combined restore step did not guarantee the Economy batch record existed before Inventory resolved its perishable-food reference. Split the proposed full-game dependency: restore Economy/Storage stock, reservations, transfer ledger and food-freshness records first; restore player identity and Inventory carried/cargo custody next; resolve batch references and reconcile single-location custody before activating dependent community/work/logistics state.
+- Preserved the authoritative time/environment baseline before time-dependent state restoration. No parallel clock is introduced.
+- Clarified Matrix §8.2 that WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §3.5 ID-family prefixes are examples only, not approved namespaces; regional records must follow the shared identity contract when approved and must not invent a competing namespace.
+- MVP restore order remains unchanged. No ID namespace, content version, schema, migration or product scope was approved.
+
+**Evidence:** CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§7, 8.2, 9.1; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§8.1, 9; WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §3.5; CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md §§3–10.
+
+**Validation:** targeted static dependency/reference review. No executable validator, runtime, save/load, replay, migration, failure-injection, simulation, playtest, usability or performance test was run. This is a Proposed full-game restore refinement only.
+
+**Finding:** the previously underspecified Economy-to-Inventory restore dependency is explicit and the regional ID examples are correctly bounded as non-authoritative. W7 remains IN PROGRESS; documented design coverage remains 79/100 because this is a contract clarification without executable or complete schema evidence.
+
+**Next:** continue specialist-by-specialist restore dependency and version crosswalk, especially Treatment/Health, Community/Economy, Construction/stock, Vehicle/Inventory and Narrative/reward transaction references. Do not modify MVP order or score without criterion-level evidence.
