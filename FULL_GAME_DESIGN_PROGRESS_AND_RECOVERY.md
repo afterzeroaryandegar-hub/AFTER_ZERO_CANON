@@ -59,14 +59,14 @@
 
 **Validation:** static document-level review and GitHub compare only. The compare confirms 108 commits ahead / 0 behind AM; the fifteen source design files above plus this recovery log are changed. Targeted cross-checks found Crafting and Community teaching/task-readiness contracts aligned with Progression's named-actor gates. No code, automated validator, runtime, save/load, transaction replay, failure-injection, balance simulation, playtest, usability or performance test was run.
 
-**Score/status:** documented design coverage is **85/100** (W2 14/15; W3 19/20; W5 12/15 per the criterion-level regrades); W7 **IN PROGRESS**; full-game design **OPEN — NOT 100%**. No score change is justified by consistency corrections alone. Approved Canon and MVP 0.1 remain unchanged; all new full-game ownership refinements remain Proposed.
+**Score/status:** documented design coverage is **86/100** (W2 14/15; W3 19/20; W4 13/15; W5 12/15 per the criterion-level regrades); W7 **IN PROGRESS**; full-game design **OPEN — NOT 100%**. No score change is justified by consistency corrections alone. Approved Canon and MVP 0.1 remain unchanged; all new full-game ownership refinements remain Proposed.
 
 **Unresolved / next actions:**
 1. Continue W7's field-level persistence and cross-system interface audit, checking each specialist's field owners, state transitions, transaction boundaries and compatibility references against the Ownership Matrix and Persistence registry.
 2. Audit Agriculture, Vehicle/Logistics and Regional Simulation references against the reconciled custody, route, journey, actor-eligibility and restore contracts; then inspect remaining specialist systems for stale combined-owner labels.
 3. Update the W7 review and criterion-level completion audit only when a specific gap is resolved; do not increase the 80/100 score for commit count or wording cleanup.
 4. Preserve the implementation/validation boundary: no runtime or balance claims until executable evidence exists.
-5. Current score reconciliation: Audit §4.1 and Audit §63/W7 §65 establish 85/100 (15 withheld); older 79/100 log entries are historical snapshots. The extra point is W5.5 design evidence, not recent wording cleanup.
+5. Current score reconciliation: Audit §4.1 and Audit §63/W7 §65 establish 86/100 (14 withheld); older 79/100 log entries are historical snapshots. The extra point is W5.5 design evidence, not recent wording cleanup.
 
 ---
 
