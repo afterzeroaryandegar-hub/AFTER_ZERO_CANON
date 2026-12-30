@@ -2818,3 +2818,10 @@ This is a focused source/target alignment, not the complete W7.1 authority sweep
 Focused owner clauses were added to Environment §16.4, Faction/Community §14.4, Economy/Storage §17.6, Item Catalog §14.5, Character Bible §21.1 and World District §14.2. These distinguish authoritative world time from environmental state, community obligation from physical stock, item definitions from item instances, food batch freshness from carried custody, person identity from cross-domain health/skills/membership, and district aggregate state from placed/local instances.
 
 The clauses align with the single-writer matrix and Save/Load registry at the conceptual level. They do not close the full field-level source/target audit; transaction participants, schema/version contracts and all state transitions still require verification. No approved canon, save schema, balance value or MVP 0.1 scope changed. W7.1 remains **2/3** and total documented design coverage remains **97/100**.
+
+
+## 112. W7.1 production, vehicle and regional simulation ownership — partial, no score change
+
+CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §19.1 now separates recipe/work-order and construction/module-repair state from source stock and structural state. AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md §17.1 assigns crop/animal process and output claims separately from physical output/freshness/cargo. VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §15.1 separates vehicle state from cargo, route, journey and occupant owners. WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §17.5 defines aggregate/local fidelity handoff and prevents dual advancement.
+
+This is a focused conceptual reconciliation. Logistics still requires direct source audit, and the full field-by-field comparison against Matrix §9.1 and Save/Load §4 remains open. W7.1 remains **2/3**; total documented design coverage remains **97/100**. No save-schema, approved canon, balance or MVP scope change.
