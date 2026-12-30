@@ -404,6 +404,17 @@ A group record may contain:
 
 Individual animal identity is reserved for animals with narrative or gameplay importance.
 
+### 8.3.1 Host compatibility and placement contract — PROPOSED
+
+Animal groups require an explicit compatible host reference; a generic building, yard or nearby pen is not sufficient evidence of containment.
+
+- The existing `construction.module.def.husbandry.poultry_pen` supports the poultry group only. It must not be treated as goat-safe or silently generalized.
+- The initial proposed goat host is an explicitly authored enclosure zone within a placed `building.def.outskirts.small_farmstead`. The farmstead archetype alone does not guarantee this zone: its level-design brief must declare the zone's stable building-local key, containment/shelter/access profile and capacity before a goat group can be assigned.
+- The host zone is part of the existing farmstead site definition, not a thirteenth construction module, separate barn archetype or compound. No new module ID is introduced.
+- World/Building owns the host zone's authored placement, physical containment, access and capacity. Agriculture owns the animal-group record, host reference, care/feed/water state and production. Construction owns only separately installed modules such as the poultry pen; it does not duplicate host-zone state.
+- A group assignment must validate the exact world/building instance and local host key. If the host is absent, inaccessible, full, damaged beyond containment or incompatible, assignment fails closed; an existing group becomes constrained and produces no output until a valid host is restored.
+- Do not infer a capacity, footprint or geometry from the animal group count. These remain open authored level-design values. If a future design requires player-built goat housing rather than a pre-authored farmstead host, that is a separate scope proposal requiring review; it is not included here.
+
 ### 8.4 Care loop
 
 Proposed care responsibilities:
