@@ -1022,3 +1022,20 @@ No arithmetic or ownership contradiction was found in the checked passages. The 
 **Validation:** static count reconciliation against Item Catalog §6.6/§6.12 and World District §7.4 / Building Catalog §18. No automated validator or runtime content load was executed.
 
 **W7 finding:** stale summary counts are corrected. Continue checking other status documents for outdated counts and obsolete item-by-item approval gates.
+
+
+### 3.67 W7 governance and repository-guide alignment (2026-12-30)
+
+**Conflicts found and corrected:** DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md still contained the older 43-item/27-building counts and advised against finalizing full-game catalogs before MVP, which no longer matched the Product Owner's explicit current instruction to complete the full-game GDD now while keeping implementation under the approved MVP boundary. Its status language also predated G-006's autonomous design workflow.
+
+**Correction:**
+- Updated design-coverage guidance to permit autonomous completion/reconciliation of Proposed recommendations without item-by-item pauses, while retaining Proposed status until consolidated Product Owner review.
+- Updated static content counts to 50 active item IDs with 50 matching weight/stack rows and 18 active city building archetypes.
+- Updated the current work order to complete and reconcile full-game design catalogs now, while explicitly preserving the separate approved MVP implementation boundary.
+
+**File changed:** DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md.
+**Commit:** a9cf7e479a69db4a8c9fd19f7e474b088d8f6d73.
+
+**Validation:** textual governance and count consistency review against DECISIONS.md G-006, W4/W5 packets, Item Catalog and World District roster. No implementation or runtime test.
+
+**W7 finding:** a stale workflow instruction that could have incorrectly delayed full-game design completion has been removed. Continue whole-design integration and identify any further stale status language.
