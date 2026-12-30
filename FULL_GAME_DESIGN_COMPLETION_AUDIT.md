@@ -1427,3 +1427,19 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 - No approved ID namespace, serialized schema, migration, MVP field/payload, MVP restore-order change or product-scope change. All new content remains Proposed.
 - W7 pass 21 records the static cross-document reconciliation. Score remains 79/100; no points added because automated validation, exhaustive reference closure, typed schemas and executable compatibility/recovery evidence remain open.
 - Targeted static document review only. No automated validator, implementation, runtime, save/load, migration, failure-injection, simulation, playtest, usability or performance test was run.
+
+---
+
+## 12. Additional identity and custody audit findings — 2026-12-30
+
+A targeted review of Character/Community, Vehicle/Logistics, Agriculture/Husbandry, Economy/Storage, World/District/Regional Simulation, the shared identity contract, the ownership matrix and persistence design now records the following documentation-level requirements:
+
+1. Character identity, profile revision, record schema and referenced definition version are distinct; availability is evidence-backed; missing is not dead; Health owns terminal death; succession does not clone identity or private memory.
+2. Membership, sleeping-slot, guest-host and supplier transitions use one stable Community-owned transition identity and commit atomically across participating owners.
+3. Vehicle instance identity is separate from archetype/version. Journey, cargo manifest, occupant assignment, shipment and reservation records have stable owner-scoped identities; physical cargo has one Inventory/Economy custody owner.
+4. Crop definition, plot instance, crop cycle, animal group and production output claim are distinct identities. Harvest and animal output resolve to one destination transaction and are replay-safe.
+5. Economy/Storage owns one food freshness record and elapsed-exposure accumulator per perishable batch across all custody locations; Inventory stores only the reference alongside physical quantity/custody.
+6. District definition, district instance, authored placement and generated entity identities are distinct. World generation compatibility includes seed and generator/content versions; persistent identity is not derived from labels, ordering, timestamps, transforms or runtime node IDs.
+7. Regional activity and shipment outcomes preserve stable cause, time basis, custody and provenance across active/near/inactive fidelity transitions.
+
+Evidence boundary: these are proposed documentation contracts and targeted static cross-document findings. The audit does not claim an executable identity/catalog validator, full reference closure, save/load or migration proof, runtime simulation, playtest, usability or performance evidence. No approved MVP field, save envelope, payload or restore order is changed by these additions.
