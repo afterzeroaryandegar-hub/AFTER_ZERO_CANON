@@ -5,6 +5,33 @@
 
 ## Current checkpoint
 
+### Checkpoint Q — Scenario essential-resource path sufficiency gate (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 02b9f228e6956e6fb22928de723077a85623b0f4 (Checkpoint P).
+
+**Work completed:**
+- Strengthened Economy §7.1.4 so a source counts only when it provides at least 1 FDSU of usable food or 1 WDSU of human-safe water after reservations, with valid access and required actors/services.
+- Required at least one non-home food path and one non-home safe-water path reachable from the common starting home within two in-game days in every scenario; S03 also requires a second distinct path for each over intended progression.
+- Clarified that a production path counts only if its first usable output commits before the protected reserve is exhausted; long crop cycles do not count as immediate opening supply. Untreated water requires a reachable valid treatment path and inputs.
+- Required failed seeds to be rejected/regenerated rather than patched with spawned/teleported stock.
+- Updated W7 and Audit. The threshold is a Proposed design gate; the authored route/placement roster is not complete, so no real seed has been validated against it.
+
+**Files changed and commits:**
+- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md — 202fe8177f52ff52ec29434a3173031dca0d5698.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — d7165a48c6be4749e05db3ea4ee6352a88d2928f.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — cf8d66a3e58510bcdf9187055ebe0a20b71236fb.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint pointer update.
+
+**Validation:** static design-contract review only. No authored seed, route graph, source placement, runtime, or playtest validation was run.
+
+**Score/status:** 79/100 documented design coverage unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. The new threshold remains Proposed; MVP unchanged.
+
+**Unresolved / exact next action:** reconcile opening-source path gates with the actual authored building/POI/route placement roster once those placements are authored; then continue the remaining economy valuation, scarcity and trade-transition baselines.
+
+---
+
 ### Checkpoint P — Route, recipe and production-water cross-system reconciliation (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
