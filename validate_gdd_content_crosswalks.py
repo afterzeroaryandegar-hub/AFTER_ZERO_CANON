@@ -74,7 +74,8 @@ def main() -> int:
     building_ids = [row[0] for row in table_rows(building_profiles) if row and row[0].startswith("building.def.")]
     graph_rows = [row for row in table_rows(graph_templates) if row and row[0].startswith("building.def.")]
     graph_building_ids = [row[0] for row in graph_rows]
-    graph_ids = set(re.findall(r"\bbuilding\.graph\.[a-z_.]+\.v1\b", graph_templates))
+    graph_ids = [row[1] for row in graph_rows if len(row) > 1 and row[1].startswith("building.graph.")]
+    graph_id_set = set(graph_ids)
     binding_rows = [row for row in table_rows(binding_matrix) if row and row[0].startswith("construction.module.def.")]
     binding_module_ids = [row[0] for row in binding_rows]
     binding_graph_ids = set(re.findall(r"\bbuilding\.graph\.[a-z_.]+\.v1\b", binding_matrix))
@@ -83,10 +84,12 @@ def main() -> int:
         errors.append(f"expected 18 unique active building profile rows; found {len(building_ids)}")
     if len(graph_building_ids) != 18 or len(set(graph_building_ids)) != 18:
         errors.append(f"expected 18 unique building graph rows; found {len(graph_building_ids)}")
+    if len(graph_ids) != 18 or len(graph_id_set) != 18:
+        errors.append(f"expected 18 unique graph definition IDs; found {len(graph_ids)}")
     if set(building_ids) != set(graph_building_ids):
         errors.append(f"building/graph roster mismatch: missing={sorted(set(building_ids)-set(graph_building_ids))}, extra={sorted(set(graph_building_ids)-set(building_ids))}")
-    if not binding_graph_ids.issubset(graph_ids):
-        errors.append(f"module binding references unknown graph IDs: {sorted(binding_graph_ids-graph_ids)}")
+    if not binding_graph_ids.issubset(graph_id_set):
+        errors.append(f"module binding references unknown graph IDs: {sorted(binding_graph_ids-graph_id_set)}")
 
     room_grammar = section(building_doc, "## 7. Candidate interior and room archetypes", "## 8. Landmark and POI catalog")
     known_rooms = set(re.findall(r"room\.[a-z.]+", room_grammar))
@@ -107,6 +110,12 @@ def main() -> int:
     )
     repair_rows = [row for row in table_rows(repair_profiles) if row and row[0].startswith("construction.module.def.")]
     repair_module_ids = [row[0] for row in repair_rows]
+    repair_profile_ids = re.findall(r"construction\.module\.repair\.def\.[a-z_.]+\.v1", repair_profiles)
+    fault_ids = re.findall(r"fault\.module\.[a-z_.]+", repair_profiles)
+    if len(repair_profile_ids) != 12 or len(set(repair_profile_ids)) != 12:
+        errors.append(f"expected 12 unique versioned module repair-profile IDs; found {len(repair_profile_ids)}")
+    if len(fault_ids) != len(set(fault_ids)):
+        errors.append("module repair fault IDs are not unique")
     if len(active_modules) != 12:
         errors.append(f"expected 12 active module definitions; found {len(active_modules)}")
     if len(repair_module_ids) != 12 or len(set(repair_module_ids)) != 12:
@@ -122,20 +131,31 @@ def main() -> int:
         "### 6.14 Stable profile, localization, asset and persistence binding policy",
     )
     item_rows = table_rows(item_crosswalk)
-    item_ids = {row[1] for row in item_rows if len(row) > 1 and row[1].startswith("item.")}
+    item_id_rows = [row[1] for row in item_rows if len(row) > 1 and row[1].startswith("item.")]
+    item_ids = set(item_id_rows)
     repair_item_refs = set(re.findall(r"item\.(?:material|tool)\.[a-z.]+", repair_profiles))
-    if len(item_ids) != 50:
-        errors.append(f"expected 50 item IDs in §6.13; found {len(item_ids)}")
+    if len(item_id_rows) != 50 or len(item_ids) != 50:
+        errors.append(f"expected 50 unique item IDs in §6.13; found {len(item_id_rows)} rows / {len(item_ids)} unique IDs")
     if not repair_item_refs.issubset(item_ids):
         errors.append(f"module repair references unknown item IDs: {sorted(repair_item_refs-item_ids)}")
 
     if len(binding_rows) != 20:
         errors.append(f"expected 20 module candidate-binding rows; found {len(binding_rows)}")
 
+    recipe_crosswalk = section(
+        craft_doc,
+        "### 4.2.1 Per-recipe definition-field validation",
+        "### 4.2.2 Recipe metadata defaults and unresolved-field policy",
+    )
+    recipe_rows = [row for row in table_rows(recipe_crosswalk) if row and row[0].startswith("RCP_")]
+    recipe_ids = [row[0].split()[0] for row in recipe_rows]
+    if len(recipe_ids) != 9 or len(set(recipe_ids)) != 9:
+        errors.append(f"expected 9 unique representative recipe rows; found {len(recipe_ids)}")
+
     print("AFTER ZERO focused content crosswalk validation")
-    print(f"  active buildings: {len(building_ids)}; graph templates: {len(graph_building_ids)}")
+    print(f"  active buildings: {len(building_ids)}; graph templates/IDs: {len(graph_building_ids)}/{len(graph_id_set)}")
     print(f"  active modules: {len(active_modules)}; repair profiles: {len(repair_module_ids)}; candidate bindings: {len(binding_rows)}")
-    print(f"  room archetypes referenced: {len(used_rooms)}; item definitions: {len(item_ids)}")
+    print(f"  room archetypes referenced: {len(used_rooms)}; item definitions: {len(item_ids)}; recipe rows: {len(recipe_ids)}")
     if errors:
         print("FAIL")
         for error in errors:
