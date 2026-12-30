@@ -612,6 +612,14 @@ Transient data such as per-frame steering, animation blend weights, temporary co
 
 Any schema change must follow the approved persistence/versioning process. This document does not authorize a save-schema expansion for MVP 0.1.
 
+### 15.2 Persistent-state ownership and event handoff — PROPOSED
+
+Zombie/AI is the sole writer for persistent zombie actor identity/archetype reference, authoritative location/disposition, damage/capability state, continuity-required high-level behavior, bounded encounter memory/clues, active stimulus reference/expiration basis and last committed simulation time/version. Combat owns attack/hit cause resolution and emits the validated damage event; Zombie/AI commits the resulting persistent zombie capability/damage state exactly once. Combat must not maintain a second zombie health or capability ledger.
+
+Survival/Health remains the owner of player and applicable actor health, injury and infection truth. World/Building owns durable barrier/building/fixture structural changes. Audio may provide a gameplay stimulus only as one uniquely identified source event; Zombie/AI consumes that event under its priority, expiry and replay rules. Audio playback voices, animation, navigation steering, raw sensory polling and per-frame collision impulses are transient projections and are reconstructed, not restored as competing actor truth.
+
+On restore, resolve actor and archetype versions before activating the actor; restore only valid bounded clues and stimuli; reject or expire stale references deterministically; never reset damage/capability to archetype defaults. Event delivery and damage application are idempotent by the originating event/transaction identity. These rules clarify existing ownership and do not authorize new MVP save fields or expanded encounter persistence.
+
 ## 16. Tuning and Validation Plan
 
 All unapproved numeric parameters must be tuned through controlled prototypes. Record the build, scenario, settings, hardware, and observed outcome.
