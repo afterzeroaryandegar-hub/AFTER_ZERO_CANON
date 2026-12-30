@@ -253,6 +253,29 @@ Disagreement is normal. Model it through specific issues:
 
 Responses may include discussion, mediation, revised policy, compensation, role change, formal vote, separation, or coercion. Violence is not the default resolution. Dissent should not automatically become betrayal.
 
+### 4.6 Recommended governance mapping — PROPOSED
+
+To make the three base-city communities operationally distinct without turning governance into a faction stereotype, use the following initial models:
+
+| Community | Recommended governance | Scope of authority |
+|---|---|---|
+| Common Ground | Small council with delegated daily roles | Council retains high-impact decisions on admission, protected reserves, evacuation and shared policy; care and routine work are delegated. |
+| Relay Network | Distributed coordinators with route/station-level authority | Coordinators control assigned routes, loads and delivery commitments only; no omniscient central command is implied. |
+| The Works | Role-based administration with a lead coordinator and specialist leads | Technical leads control safe work procedures and job scheduling; major resource commitments and relocation remain community decisions. |
+
+These are Proposed starting models, not immutable identities. A community may change its process after a leadership crisis, membership change or major event. Emergency authority must be temporary, scoped to a recorded trigger, and subject to expiry or review. The governance model never grants authority outside the holder's defined domain.
+
+### 4.7 Membership overlap — PROPOSED
+
+- A character may hold one primary full-community membership at a time.
+- A member may maintain service, trade, work, family, guest or personal ties with other communities without becoming a second full member.
+- Temporary hosted/guest status is not full membership and must have a defined host and support obligation.
+- A transfer requires acceptance by the receiving community and a recorded release/transfer of the previous membership and its obligations.
+- A character has one authoritative sleeping assignment. Food and water demand follows the current support/custody obligation and must never be counted twice.
+- Membership state, personal relationships and service/work roles are separate concepts; changing one does not silently rewrite the others.
+
+This is a bounded design recommendation intended to prevent duplicate population, bed and reserve accounting while preserving cross-community relationships.
+
 ## 5. Resource economy and community stewardship
 
 ### 5.1 Resource categories
@@ -418,6 +441,16 @@ Every agreement must specify:
 - termination conditions.
 
 Do not treat an ambiguous conversation as a binding treaty. Informal promises may be recorded as lower-confidence commitments but should still influence expectations if witnessed or repeated.
+
+### 6.3 Player-facing relationship visibility and escalation — PROPOSED
+
+The player should not receive hidden exact relationship scores or private beliefs. Present:
+- observable access/service states and outstanding commitments directly;
+- trust and reputation as qualitative bands only when the player has sufficient evidence;
+- security posture through visible behavior, warnings and access decisions rather than a universal friendliness meter;
+- only knowledge the player has actually acquired.
+
+A consequential diplomacy or conflict response requires a traceable chain: a known cause or credible report; receipt of that information by the affected community; a relevant obligation, policy, access rule or threat; feasible capability and response; and authorization under the current governance model. Responses should normally progress through communication, restriction, negotiation, mediation or withdrawal before coercion. Violence must never trigger solely from a hidden relationship score. Record the cause, evidence and decision authority for every consequential change.
 
 ## 7. Territory, access, and influence
 
