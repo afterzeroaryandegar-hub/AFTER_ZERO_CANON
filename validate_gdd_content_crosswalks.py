@@ -119,7 +119,7 @@ def main() -> int:
     if scenario_ids != {"S01", "S02", "S03"}:
         errors.append(f"starting scenario ID roster mismatch: {sorted(scenario_ids)}")
 
-    required_identity_families = ("FAC_*", "CHR_NPC_*", "VEH_*", "CROP_*", "ANM_*", "RCP_*", "MQ-*", "SQ-*", "DE-*", "MN-*", "END-*", "building.graph.*", "construction.module.repair.def.*", "item.*")
+    required_identity_families = ("FAC_*", "CHR_NPC_*", "VEH_*", "CROP_*", "ANM_*", "RCP_*", "MQ-*", "SQ-*", "DE-*", "MN-*", "END-*", "building.graph.*", "construction.module.repair.def.*", "item.*", "CONV_*", "NODE_*", "LINE_*", "CHOICE_*", "INFO_*", "MEM_*", "RUMOR_*", "T-*", "TR-*", "art.*", "D-*", "TA-*", "MVP-AT-*", "QA-FT-*")
     missing_identity_families = [family for family in required_identity_families if family not in docs["identity"]]
     if missing_identity_families:
         errors.append(f"identity contract missing domain ID family entries: {missing_identity_families}")
