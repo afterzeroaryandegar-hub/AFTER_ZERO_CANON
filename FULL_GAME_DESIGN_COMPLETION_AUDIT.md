@@ -49,7 +49,7 @@ This is stricter than merely having all GDD headings populated. It does not requ
 | Economy and crafting | Architecture exists; values/catalogs/rules remain Proposed | Complete resource economy, barter/pricing, production, recipes, stations, repair, construction, storage and scarcity |
 | Agriculture and animals | Proposed model only | Decide whether animals are included in full-game scope; define bounded crop/animal roster, cycles, yields, labor, water, storage and risks |
 | Vehicles | Broad role families proposed | Select exact initial roster and define fuel, condition, capacity, access, repair and gameplay utility |
-| Environment and calendar | Temperature boundaries exist; calendar/climate remain Proposed | Select a fictional, coherent climate profile, compact seasonal model, weather set and gameplay effects without real-world city claims |
+| Environment and calendar | Dual calendar and Proposed temperate four-season climate; five primary weather states | Opening date/season/weather remain narrative choices; W6 cross-system behavior specified with Proposed values |
 | UX, accessibility and controls | Principles and broad IA exist | Complete player-facing screens, HUD priorities, interaction flows, control map and accessible options |
 | Audio, art and animation | Production frameworks exist | Define product-facing audio/visual behavior and minimum content sets; leave asset-by-asset production minutiae outside product design |
 | Persistence and cross-system behavior | Ownership framework exists; full-game details remain Proposed | Complete full-game persistence domain coverage, state transitions and cross-system transaction rules without changing approved MVP architecture |
@@ -74,7 +74,7 @@ The initial gap register above is retained for traceability, but the following d
 | W3 | Pending — gameplay system baselines and cross-system rules |
 | W4 | In progress — building archetypes drafted; item, weapon, equipment, vehicle, crop/animal and other finite catalogs remain |
 | W5 | Pending — community/economy/long-term simulation details |
-| W6 | In progress — calendar and UX/accessibility/control baselines drafted; audio authority consolidated; visual/animation and climate/weather cross-system review remain |
+| W6 | Design-specified with Proposed values — calendar/climate, weather, UX/accessibility/controls, audio, visual palette and actor animation coverage documented; final integration is W7 work |
 | W7 | Pending — whole-design integration and final review dossier |
 
 This progress update does not change the completion gate: overall design remains **NOT 100%**, and implementation remains unauthorized until the full dossier is reviewed and approved by the Product Owner.
@@ -389,6 +389,17 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Confirmed survival temperature thresholds, zombie cold/heat responses, weather perception, and Environment ownership remain consistent.
 - Updated Art Bible to mark broad palette as defined and final color scripts as prototype-dependent.
 - W6 substantially specified but not yet closed; final W6 consistency scan remains. Overall design NOT 100%.
+
+### 3.31 W6 closeout — 2026-12-30
+
+- Completed the final W6 cross-document scan across GDD, Environment, Agriculture, Survival/Exposure, Zombie AI, Audio, Art, UX and World Simulation.
+- Corrected the remaining stale Environment statements that described the broad climate as wholly unknown; the Proposed climate profile is now distinguished from the still-undecided opening date/season/weather.
+- Confirmed the five primary weather states and secondary fog/wind modifiers align between GDD and Environment.
+- Confirmed Agriculture consumes the shared calendar/climate, uses broad seasonal crop windows and does not add daily planting micromanagement.
+- Confirmed Survival owns exposure consequences; Zombie AI owns sight/hearing/movement consequences; Navigation owns traversal; Audio and Art present conditions but do not create simulation effects.
+- No duplicate weather penalty, second calendar, or new real-world geography was introduced.
+- **W6 status: DESIGN-SPECIFIED WITH PROPOSED VALUES**, pending W7 integration and final Product Owner review. This is not Canon approval or asset/production completion.
+- Overall full-game design remains NOT 100%.
 
 ## 4. Director-led completion method
 
