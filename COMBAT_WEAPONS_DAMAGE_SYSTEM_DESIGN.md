@@ -271,7 +271,7 @@ Purpose-built weapons may offer more consistent handling, durability, or reach, 
 
 ### 8.4 Firearms
 
-Firearms may be grouped by operational role, such as compact sidearms, long guns, and other carefully selected categories. The final catalog should be small enough to support distinct handling, animation, sound, balancing, and ammunition rules.
+The baseline contains two firearm roles only: compact firearm and long firearm. No third firearm family is part of the current full-game proposal. The small catalog supports distinct handling, animation, sound, balancing and ammunition rules.
 
 ### 8.5 Defensive equipment
 
