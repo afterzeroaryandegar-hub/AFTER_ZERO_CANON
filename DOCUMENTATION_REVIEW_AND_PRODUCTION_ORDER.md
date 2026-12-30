@@ -124,7 +124,7 @@ At the latest review:
 
 - 33 specialist documents are present: 31 full-game specialist documents and 2 MVP support documents.
 - 16 core/operational documents are present, including the Persian GDD reading summary, this guide, the content identity contract, production readiness report and MVP acceptance traceability register.
-- The root inventory contains 49 Markdown files.
+- The root inventory contains 52 Markdown files: 33 specialist documents, 16 core/operational documents, 2 full-game design audit/recovery records and 1 legacy audio overview retained for traceability.
 - The 33 specialist files have been checked for presence, title/section structure and common unresolved-marker terms; six focused semantic-audit phases have also reconciled identified cross-document conflicts.
 - Static catalog checks found 43 unique item IDs and 27 unique building definition IDs, with current definition references resolving inside the respective catalogs.
 
