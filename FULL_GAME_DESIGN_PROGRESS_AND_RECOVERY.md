@@ -1926,3 +1926,33 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Open W6 tasks:** create the missing dedicated Audio Bible referenced by the UX spec; align animation coverage and art production profile with the four-area canon; review the exact visual palette and character/zombie readability rules. Do not invent real-world city references or additional districts.
 
 **Status:** W6 is in progress, not complete. W3 is design-specified with Proposed balance values. W1/W2/W4/W5/W7 remain open; overall full-game design NOT 100%. No implementation/Godot work is authorized.
+
+
+### Checkpoint AU — Connection recovery and fuel/repair unit crosswalk (2026-12-30)
+
+**Recovery action:** After the user reported a connection interruption, fetched the latest branch versions of the recovery log, completion audit and source documents before continuing. The branch is still \`docs/documentation-organization-2026-12-29\`; no assumption was made that earlier local context was current.
+
+**Latest verified source blobs at recovery:**
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md: 63a073a78da6b710018a155274121bca624d0b97
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md: 49335360cf924986af48a93a5281cd43be827671
+- VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md: 3ce25d2c54544855189d65c771b31d34972a1a3c
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md: 3dc4384943b67bf57c76f110cb7525f9705f09d2
+- ITEM_RESOURCE_CONTENT_CATALOG.md: b69103e967329242c9a43cd4c10ce8ad9004add3
+- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md: 582be10199628d124754c08c5012d1bbaf2f18d2
+
+**New crosswalk findings (review only; no source design changes made in this interrupted pass):**
+- Shared fuel is standardized as 1 litre per carried unit, 0.75 kg, maximum stack 10.
+- Lubricant is standardized as one 0.5 L container, 0.45 kg, maximum stack 5.
+- Crafting explicitly permits fractional units for bulk consumables and gives examples: 0.10 lubricant and 0.25 fuel. Vehicle repair inputs of 0.10/0.50 lubricant therefore reuse the shared resource without a vehicle-only item.
+- Three baseline vehicle archetypes use the common fuel family; proposed baseline consumption is passenger car 8 L/100 km, pickup 12 L/100 km, van 10 L/100 km, with approximately 250 km standard-road full-tank range before modifiers. Low-fuel advisory at 20%, critical warning at 10%, powered travel disabled at 0%.
+- Vehicle fuel gauge is normalized 0–100%, while exact litres are the custody/refueling representation. Partial refills are allowed and transfer rules prohibit duplication.
+- Economy site-stock tables also express vehicle fuel in litres and reference the shared carried-unit conversion.
+- This appears internally compatible. Remaining check: ensure each archetype's tank capacity in the Section 4 table actually produces the stated approximate 250 km range, and reconcile range/consumption modifiers with terrain, condition, load and route simulation without double counting.
+
+**Current project status carried forward from Checkpoint AT:**
+- W3 is design-specified with Proposed balance values, pending W7 contradiction audit and Product Owner review; not Canon-approved.
+- W6 is in progress. Open: dedicated Audio Bible; animation coverage and art production profile aligned to four-area city canon; visual palette and character/zombie readability review.
+- W1/W2/W4/W5/W7 remain open. Full-game design is NOT 100%.
+- No implementation, Godot, production or QA execution is authorized before the complete design dossier is presented and approved.
+
+**Exact next action:** continue vehicle fuel arithmetic check against Section 4 tank capacities; then inspect the full driving/condition/cargo/route crosswalk for duplicated modifiers. After that resume W6 open items from Checkpoint AT. Keep this work on the same branch and checkpoint each substantial batch.
