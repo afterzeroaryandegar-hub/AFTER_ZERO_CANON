@@ -150,7 +150,7 @@ The exact MVP save fields and restore order remain controlled by `TECHNICAL_ARCH
 - Building Content authors definition IDs, versions, and local child keys.
 - World Placement authors world-scoped instance IDs and placement keys.
 - The building/world state owner persists portal and fixture interaction state.
-- Inventory alone owns physical item/stack quantity, condition, and custody.
+- Inventory owns physical item/stack quantity and custody, plus condition/durability for non-food items. For perishable food, Economy/Storage owns the single batch freshness state and elapsed-exposure accumulator regardless of custody; Inventory references that batch record and must not duplicate or advance freshness. This exception does not transfer physical quantity/custody ownership away from Inventory.
 - SaveCoordinator validates and serializes references but does not own gameplay state.
 - A validator checks identity and references before content is eligible for persistence.
 - The actual runtime implementation must be reviewed against `CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md` and `SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md`.
