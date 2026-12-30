@@ -351,6 +351,22 @@ The first draft of PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md introduced eigh
 
 **Validation:** targeted static document cross-reference and repository-tree inventory only. No exhaustive paragraph-by-paragraph audit, executable catalog validator, simulation, implementation, runtime, save/load, replay, playtest, usability or performance benchmark was run. MVP scope unchanged.
 
+### W7 pass 14 — storage ownership and persistence-contract consistency correction (2026-12-30)
+
+**Work completed:**
+- Corrected ITEM_RESOURCE_CONTENT_CATALOG.md §2.2 so site/settlement stock, storage locations/capacity, reservations and the shared stock ledger are owned by Economy/Storage. Inventory remains owner only of player-carried and individually tracked in-transit item/stack custody. This aligns the catalog with its own framework, Persistence §4, Ownership Matrix §§4 and 9.1, and Economy's stock ledger.
+- Reconciled SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§11.1–11.2 with the single bounded transaction vocabulary in Ownership Matrix §5.9 (requested, validated, recovery_pending, committed, aborted). Removed the conflicting alternate state names and the duplicate transaction subsection.
+- Confirmed the matrix contains one §5.9 transaction contract, plus §8.4 reference-resolution rules and §9.1 logical field-owner register. Logical field names remain Proposed, not frozen serialized schemas.
+- Corrected the Audit §4 status text so it no longer claims the checklist is unscored; the existing 79/100 criterion-level document-coverage score remains unchanged. No score is added for this consistency correction.
+
+**Evidence:** ITEM_RESOURCE_CONTENT_CATALOG.md §2.2; ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md §§6–7; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§4, 9.4, 11.1–11.2; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§4, 5.9, 8.4, 9.1.
+
+**Validation:** targeted static document cross-check only. No automated validator, implementation, runtime, save/load, replay, failure-injection, migration, playtest, usability or performance test. All full-game contracts remain Proposed where marked. MVP save envelope, payload, synchronous behavior and restore order unchanged.
+
+**Finding:** the identified duplicate stock-owner wording and transaction-state vocabulary conflict are corrected at document level. W7 remains IN PROGRESS because exact typed domain schemas, exhaustive specialist reference validation and executable compatibility/recovery evidence remain open. The score remains 79/100 documented design coverage; Product Owner approval and production evidence are separate gates.
+
+**Next:** continue the full cross-document dependency/reference sweep, comparing each specialist persistence claim with Matrix §9.1 and the content/version contracts. Do not award points until a rubric criterion is demonstrably closed.
+
 ### W7 pass 13 — persistence field register, transaction recovery and content compatibility contracts (2026-12-30)
 
 **Work completed:**
