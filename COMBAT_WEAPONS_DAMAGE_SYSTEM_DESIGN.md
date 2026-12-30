@@ -626,7 +626,7 @@ Potential dimensions:
 - More efficient action timing or recovery for practiced actions, without a separate stamina resource.
 - Improved injury management knowledge.
 
-Progression must not make basic controls unusable at low skill. Player skill and equipment quality should both matter. The exact skill list, growth rates, and bonuses remain coordinated with the progression design document and are not approved by this document.
+Progression must not make basic controls unusable at low skill. Player skill and equipment quality should both matter. Any explicitly required combat knowledge/competency must use Progression's evidence-based learning contract and shared task-readiness gates; skill and injury/fatigue remain separate inputs. The exact skill list, growth rates, and bonuses remain coordinated with the progression design document and are not approved by this document.
 
 ## 16. Audio, Animation, and Visual Feedback
 
