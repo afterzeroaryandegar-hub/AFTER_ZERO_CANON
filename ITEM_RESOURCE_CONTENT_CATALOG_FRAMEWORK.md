@@ -471,17 +471,13 @@ Do not balance by making every item equally useful or equally rare. Some items s
 
 ## 19. Open content tasks
 
-Delegated tasks:
-- create the actual MVP item sheet limited to approved needs;
-- create full-game resource and item entries only after system roles are stable;
-- define authoritative tag vocabulary;
-- define unit conventions and weight data;
-- map items to crafting, survival, medical, combat, agriculture and vehicle contracts;
-- create district and container distribution tables;
-- test scenario/seed resource fairness;
-- define condition and perishability policies only for relevant items;
-- establish content manifest and version checks;
-- validate localization and asset references.
+Delegated tasks and current status:
+- The detailed full-game item/resource entries now exist in ITEM_RESOURCE_CONTENT_CATALOG.md §6.6 as a bounded 50-definition Proposed roster; do not create a parallel item list here.
+- The MVP item subset remains isolated and governed by MVP.md; this framework does not expand it.
+- Shared unit conventions, weight/stack rows and relevant condition/perishability policies are specified in the detailed catalog §§6.12 and 8.
+- Economy, Survival, Medical, Combat, Agriculture, Vehicle and Crafting crosswalks are documented in their owning contracts; current reviewed item references resolve to the 50 active IDs.
+- Economy §7.1.1–7.1.5 owns the 18-archetype building stock/distribution and deterministic seed rules; no second container loot table is permitted.
+- Remaining production gates: authoritative runtime tag vocabulary/manifest validation, seed-level fairness simulation, localization/asset reference validation, and save/content-version compatibility tests.
 
 Product Owner review is required for changes to inventory model, survival pressure, essential resource access, monetization or MVP scope.
 
