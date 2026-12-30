@@ -511,3 +511,18 @@ The first draft of PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md introduced eigh
 **Finding:** the previous ambiguity between deprecation, retirement, replacement metadata and actual compatibility mapping is now explicitly separated at the Proposed documentation-contract level. Regional identity no longer implies a competing namespace. Documented design coverage remains 79/100; no points added because the validator, exhaustive closure and executable compatibility/recovery evidence remain outstanding. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%.
 
 **Exact next step:** continue the broad owner-by-owner persistent reference sweep, including character/community, vehicle/logistics, agriculture/production and district/world-generated identities; reconcile any domain-specific ID patterns with the shared contract without inventing approved namespaces. Preserve MVP behavior and the current score absent criterion-level evidence.
+
+---
+
+## 14. W7 identity and custody integration — partial review, PROPOSED
+
+The following domains were reconciled against the shared identity contract, ownership matrix and persistence proposal at the documentation level:
+
+- Character/Social: persistent person identity is separate from profile revision and record schema; roster availability is evidence-backed; Health owns terminal death; succession never copies identity or private memory.
+- Community/Faction: stable transition identity governs membership, sleeping-slot assignment, guest-hosting and support-responsibility handoff. Building/World owns slot capacity; Community owns assignment; Economy owns stock and demand ledgers.
+- Vehicle/Logistics: vehicle instance identity is separate from archetype/version; journey, cargo manifest, occupant assignment and reservation references are owner-scoped. Inventory/Economy retains physical cargo custody; Logistics owns journey and transition provenance.
+- Agriculture/Husbandry: plot, crop definition, crop cycle and animal group identities are distinct; harvest/animal output claims are idempotent and resolve to one destination transaction.
+- Economy/Storage: one food freshness record and exposure accumulator exists per perishable batch regardless of custody; Inventory holds physical quantity/custody and a reference only.
+- World/District/Regional: district definition, district instance, authored placement, generated entity and regional activity identities are distinct; seeded variation cannot derive persistent identity from labels, array order, timestamps, transforms or runtime node IDs.
+
+Review limit: this is a targeted cross-document pass over the named identity/custody contracts, not a complete paragraph-by-paragraph audit of every specialist document. No executable validator, runtime restore, migration, failure injection, simulation, playtest or performance test was run. The proposed rules remain subject to consolidated Product Owner review and do not change approved MVP scope.
