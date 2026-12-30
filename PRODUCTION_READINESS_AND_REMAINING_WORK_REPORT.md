@@ -112,7 +112,7 @@ Still required:
 
 1. Build a read-only ID/reference validator for item and building catalogs; report all duplicate IDs, malformed IDs and unresolved references without auto-correcting content.
 2. Select only the approved MVP subset of item definitions and assign explicit MVP IDs to doors, containers and Safehouse state.
-3. Create a requirement-to-test traceability table mapping all ten MVP acceptance criteria to test IDs, implementation modules and evidence artifacts.
+3. Maintain and implement the new `MVP_ACCEPTANCE_TEST_TRACEABILITY.md` register, which maps all ten approved MVP acceptance criteria to test IDs, logical owners, dependencies and required evidence.
 4. Reconcile each MVP persistent field with the approved Technical Architecture and single-writer matrix.
 5. Implement P1 in dependency order, preserving P0 and testing each package before proceeding.
 6. Implement P2 only after P1 state ownership is stable; use the approved MVP save envelope and restore order without speculative schema expansion.
@@ -145,7 +145,7 @@ A GitHub document edit cannot substitute for these runtime actions. A test is Pa
 
 1. Preserve and revalidate the current P0 Game baseline.
 2. Complete the read-only catalog validator and the MVP-specific stable IDs.
-3. Complete MVP acceptance-to-test traceability and confirm module ownership.
+3. Implement the tests in `MVP_ACCEPTANCE_TEST_TRACEABILITY.md` and confirm concrete module ownership during code review.
 4. Implement P1.1 interaction and authored interactables.
 5. Implement P1.2 item definitions, inventory, scavenging and consumption.
 6. Implement P1.3 Health/Hunger/Thirst and the single session clock.
