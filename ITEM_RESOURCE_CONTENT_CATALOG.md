@@ -590,6 +590,123 @@ The following crosswalk prevents the domain systems from creating duplicate item
 
 No domain system may silently create a new item ID where a shared item and metadata profile already cover the use.
 
+### 6.12 Initial weight and stack baselines — PROPOSED
+
+The following are the initial full-game balancing values for the 50 active definitions. They use kilograms and standardized carried units. These are Proposed values for review/testing, not immutable Canon.
+
+**Global inventory rules:**
+- Base carrying capacity: **20 kg**.
+- One equipped standard backpack: **+10 kg capacity**; the backpack itself weighs 1.0 kg and counts toward carried weight.
+- Only one active backpack capacity bonus applies. Carrying a spare backpack does not stack capacity.
+- Above capacity through 125%: 10% movement-speed reduction.
+- Above 125%: 25% movement-speed reduction and sprint/fast movement is disabled; the player may still move slowly, drop or transfer items.
+- No grid, slot, item-volume puzzle or arbitrary category slot limits.
+- Stack limits are counts of standardized packages/batches, not individual loose screws, seeds, rounds or produce units.
+- Perishable stacks must be quality-homogeneous; provenance-tracked batches must not merge when merging would erase custody or source facts.
+- Weight includes ordinary packaging/container for the standardized unit. Vehicle/site bulk stock uses the same unit conversion when transferred into inventory.
+
+#### A. Food and drink
+
+| Item ID | Standard carried unit | Weight | Max stack |
+|---|---|---:|---:|
+| item.food.basic.ration | One ration package | 0.50 kg | 10 |
+| item.food.preserved | One preserved-food package | 0.50 kg | 10 |
+| item.food.fresh.produce | One 0.5 kg produce batch | 0.50 kg | 10 |
+| item.food.raw.ingredient | One 0.5 kg ingredient batch | 0.50 kg | 10 |
+| item.food.prepared.meal | One meal package | 0.50 kg | 5 |
+| item.water.safe.drink | One 0.5 L sealed bottle | 0.50 kg | 10 |
+| item.water.untreated | One 0.5 L contained batch | 0.50 kg | 10 |
+| item.water.treated | One 0.5 L sealed bottle | 0.50 kg | 10 |
+
+#### B. Medical and care
+
+| Item ID | Standard carried unit | Weight | Max stack |
+|---|---|---:|---:|
+| item.medical.dressing | One dressing packet | 0.10 kg | 10 |
+| item.medical.general | One medicine dose/package | 0.10 kg | 5 |
+| item.medical.special.infection | One special medicine dose | 0.10 kg | 1 |
+| item.tool.medical.kit | One reusable medical kit | 1.50 kg | 1 |
+
+#### C. Materials, components and maintenance
+
+| Item ID | Standard carried unit | Weight | Max stack |
+|---|---|---:|---:|
+| item.material.wood.raw | One small raw-wood bundle | 2.00 kg | 5 |
+| item.material.wood.processed | One processed-wood bundle | 2.00 kg | 5 |
+| item.material.metal.scrap | One mixed-scrap bundle | 2.00 kg | 5 |
+| item.material.metal.component | One processed component pack | 1.00 kg | 10 |
+| item.material.fastener | One grouped fastener pack | 0.50 kg | 10 |
+| item.material.textile | One textile bundle | 1.00 kg | 5 |
+| item.material.glass | One protected glass-material pack | 1.00 kg | 5 |
+| item.material.electrical | One electrical-component pack | 0.50 kg | 5 |
+| item.material.mechanical | One mechanical-component pack | 1.00 kg | 5 |
+| item.material.fuel | One litre of common vehicle fuel in a valid container | 0.75 kg | 10 |
+| item.material.lubricant | One 0.5 L lubricant container | 0.45 kg | 5 |
+
+#### D. Tools and field equipment
+
+| Item ID | Standard carried unit | Weight | Max stack |
+|---|---|---:|---:|
+| item.tool.hand.general | One general hand-tool set | 2.00 kg | 1 |
+| item.tool.cutting | One cutting tool | 1.00 kg | 1 |
+| item.tool.fastening | One fastening tool | 0.80 kg | 1 |
+| item.tool.agriculture | One basic agricultural tool set | 1.50 kg | 1 |
+
+#### E. Weapons and ammunition
+
+| Item ID | Standard carried unit | Weight | Max stack |
+|---|---|---:|---:|
+| item.weapon.melee.improvised | One improvised melee weapon | 2.00 kg | 1 |
+| item.weapon.melee.utility | One dual-purpose utility melee tool | 1.50 kg | 1 |
+| item.weapon.melee.purpose | One purpose-built melee weapon | 2.00 kg | 1 |
+| item.weapon.firearm.compact | One compact firearm | 2.30 kg | 1 |
+| item.weapon.firearm.long | One long firearm | 3.50 kg | 1 |
+| item.ammo.compact | One box of 20 compatible rounds | 0.25 kg | 5 |
+| item.ammo.long | One box of 20 compatible rounds | 0.40 kg | 5 |
+
+#### F. Clothing, protection and carrying
+
+| Item ID | Standard carried unit | Weight | Max stack |
+|---|---|---:|---:|
+| item.gear.clothing.weather | One weather-protective clothing layer | 1.00 kg | 1 |
+| item.gear.footwear | One pair of footwear | 1.50 kg | 1 |
+| item.gear.gloves | One pair of gloves | 0.30 kg | 1 |
+| item.gear.head.protective | One protective headgear item | 0.80 kg | 1 |
+| item.gear.body.protective | One body-protection item | 4.00 kg | 1 |
+| item.gear.carry.pack | One standard backpack | 1.00 kg | 1 |
+
+#### G. Utility, access and physical information
+
+| Item ID | Standard carried unit | Weight | Max stack |
+|---|---|---:|---:|
+| item.utility.battery | One standard battery/power cell | 0.25 kg | 5 |
+| item.utility.light.portable | One portable light source | 0.40 kg | 1 |
+| item.utility.communication.local | One local communication device | 0.30 kg | 1 |
+| item.utility.key.access | One key/access credential | 0.05 kg | 1 |
+| item.document.field.record | One physical field record/map | 0.10 kg | 1 |
+
+#### H. Agriculture and animal-care inputs/outputs
+
+| Item ID | Standard carried unit | Weight | Max stack |
+|---|---|---:|---:|
+| item.agriculture.seed.batch | One seed batch sufficient for one small plot sowing | 0.50 kg | 5 |
+| item.agriculture.compost | One 2 kg compost sack | 2.00 kg | 5 |
+| item.animal.feed | One 2 kg feed sack | 2.00 kg | 5 |
+| item.animal.product.egg | One carton of six eggs | 0.45 kg | 5 |
+| item.animal.product.milk | One 1 L milk container | 1.03 kg | 3 |
+
+**Stack/condition exceptions:**
+- Weapons, tools, gear, keys, physical documents, communication devices, portable lights and reusable medical kits are non-stackable.
+- Ammo stacks are boxes, not loose individual rounds. Exact compatibility remains owned by Combat.
+- Fresh produce, raw ingredients, eggs and milk stack only when their quality/safety bands match; no per-unit expiry countdown is shown.
+- Seeds stack only when crop species, viability band and provenance requirements match.
+- Fuel stacks only when source/quality/compatibility state matches. The vehicle baseline uses one common fuel family.
+- Damaged equipment may stack only when condition bands and relevant repair profile match; otherwise separate stacks.
+- The standard backpack's +10 kg bonus applies only while equipped/usable; its 1.0 kg weight remains part of the carried load.
+- Bulk stock in a site/settlement is aggregated by its authoritative stock system; it is converted to these carried units only when transferred to a character/vehicle.
+
+**Balance guardrail:** the values are intentionally coarse. They should be tuned only if a real loadout or survival decision becomes unreasonable. Do not add hidden volume, weight rounding exploits, backpack tiers or many package-size variants to compensate for an unbalanced roster.
+
 ## 7. Consumable effect profiles
 
 A consumable definition references a profile owned by the relevant gameplay system. The item catalog does not directly mutate hunger, thirst, health, infection or fatigue.
