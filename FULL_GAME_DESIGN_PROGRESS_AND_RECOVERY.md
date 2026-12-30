@@ -1202,3 +1202,79 @@ Completed the next W4/W5 interface unit: bounded agricultural/animal production 
 **Current status:** W4 has the bounded 50-item roster, weight/stack/condition, recipes, vehicles, stock quantities and resource-source rules. Agriculture/animal production now has bounded yields and intervals. Remaining cross-system W4/W5 work includes community population/capacity and reserve sizing, trade/production balance, recipe scarcity, and final loot placement validation. W1, W3, W5, W6 and W7 remain open; W2 still needs final story/ending integration. Full-game design remains **NOT 100% complete**. No implementation or Godot work is authorized.
 
 **Exact next action:** reconcile community population and storage capacity with FDSU/WDSU consumption and the new building stock ranges. Keep population and housing in a compact model, define only capacity bands for the three communities and one shared shelter system, and ensure food/water reserve thresholds, recruitment and production do not create runaway population/resource loops. Then checkpoint.
+
+
+### Checkpoint AG — Community population, shelter capacity and reserve policy (2026-12-30)
+
+Completed the next W5/W4 interface unit by resolving the previously open local population scale and linking it to housing, daily supply demand, reserves, recruitment and production.
+
+**Three-community population baseline — PROPOSED:**
+- Common Ground: 8–12 members; initial planning value 10; maximum 12.
+- Relay Network: 5–8 members; initial value 6; maximum 8.
+- The Works: 5–8 members; initial value 6; maximum 8.
+- Total organized community population: 18–28; initial planning total 22.
+- Up to four unaffiliated/transient survivors may be present; they are individuals, not a fourth faction, and consume a valid bed slot and food/water supply if hosted.
+- No passive population growth curve. Population changes only through recorded arrival/recruitment/departure/relocation/death or a specific authored life event.
+
+**One shared shelter-capacity model across existing buildings:**
+- Common Ground shared shelter: up to 12 bed slots.
+- Relay Network: 4 hub beds plus up to 4 assigned slots in existing residential buildings.
+- The Works: 6 worksite rest slots plus up to 2 assigned slots in existing residential buildings.
+- Total assigned community capacity: 28 slots. One person has one assigned sleeping place; travelling members retain their slot unless a valid transfer changes it.
+- No new building archetypes, map areas, dormitories or per-bed furniture simulation.
+
+**Food/water daily consumption and reserve policy:**
+- Each supported adult requires 1 FDSU + 1 WDSU per in-game day.
+- Coverage days = accessible, unreserved supply divided by current supported-adult daily demand.
+- Protected emergency reserve: 2 days per adult, not tradeable except for an explicit survival emergency.
+- Operating target: 3 days.
+- Tradeable surplus: only stock above 4 days, after reservations and planned commitments.
+- Critical: below 1 day; Strained: 1 to less than 2 days; Stable: at least 2 days, with 3 days as target.
+- Recruitment requires a vacant assigned bed, role/support capacity, valid invitation/acceptance, and post-recruit food/water coverage of at least 2 days.
+- Rationing is a recorded community decision with reason/duration/review; no silent global slider or free resource generation.
+
+**Initial planning reserve calculations:**
+- Common Ground (10): 10 FDSU/WDSU daily; protected 20/20; 3-day target 30/30; tradeable only above 40/40.
+- Relay Network (6): 6 daily; protected 12/12; target 18/18; tradeable only above 24/24.
+- The Works (6): same as Relay.
+- Total initial 22: 22 daily; protected 44/44; target 66/66; tradeable only above 88/88.
+- Maximum 28: 28 daily; protected 56/56; target 84/84.
+
+**Crop output correction and production scale:**
+- Crop yield ranges were raised from an underpowered draft to meaningful adult-day supply: potato 40–60 fresh batches (20–30 FDSU); beans, cabbage and tomatoes 30–45 batches (15–22.5 FDSU) per successful standard plot cycle.
+- This is still supplemental production over 50–90 in-game days; it does not replace scavenging/trade or feed an entire community by itself.
+- Poultry/goat output remains 3–5 product packages per seven-day interval, 1.5–2.5 FDSU per group; feed and clean-water access remain required.
+- Farmstead on-site stock cap remains 8 FDSU; excess must be transferred to valid storage, not deleted.
+
+**Files changed:**
+- FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md — Sections 3.3.1 and 5.4.1; population ranges, sleeping slots, daily demand, reserve bands, recruitment gate and calculated examples.
+- FACTION_DOSSIERS.md — replaced unknown population sizes with explicit Proposed ranges and cross-reference.
+- WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md — aligned the population warning and replaced stale six-geographic-family taxonomy with the four map areas.
+- AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md — increased plot yields to meaningful FDSU ranges while retaining compact plot-level abstraction.
+
+**Content commits:**
+- Community population and reserve capacity: c7b791bdcce252afd8a22d95de4457803e1df2cd
+- Dossier population cross-reference: ee2d0c75e6667cc0fa00e4ed60efffc736dbb7fa
+- Regional simulation alignment: afdb6606269bf7beae2b5d05875f5b78da1460b7
+- Reserve calculation examples: 17d6951a0b1b465b1d604271e908ffc2b5d6c537
+- Crop yield scale correction: 09c2d6e54a4b16a4ded3828761aec4007e9aabab
+
+**Current verified blobs before this checkpoint:**
+- Community management: b2a2f561efba48ccabf61f022f3064359d4a846b
+- Faction dossiers: dcda82547bec48c7baf37102d0c4945f59593088
+- Regional simulation: 7a69c9b9380f155af15fd8dc1643c2992a265ea2
+- Economy: d3a2cfec21a99b57ab22fd4338f01c1889cda6cf
+- Agriculture: fd4c78f52ac92eda8dd09afd64e30d777ab37980
+- Recovery log before checkpoint: f1cdfced1d024931fb74d93bf1142170f31b8e4d
+- Completion audit before checkpoint: 4601ea91f2967c34acf5dfcbea018ed0a6e530e1
+
+**Static checks:**
+- Community member baseline totals 18–28; initial planning total 22.
+- Assigned bed slots total 28 and align with community caps.
+- Reserve examples reconcile with 1 FDSU + 1 WDSU per adult/day.
+- Four city areas remain the only map areas; no new faction or building archetype.
+- Crop roster remains four; animal group roster remains two.
+
+**Current status:** W5 now has a proposed bounded population/housing/reserve baseline. W4/W5 still need end-to-end production/trade/consumption and scarcity validation, especially whether the stock ranges, crop/animal output and crafting inputs support meaningful but non-infinite resource loops. W1, W3, W5, W6 and W7 remain open; W2 needs final story/ending integration. Full-game design remains **NOT 100% complete**. No implementation or Godot work is authorized.
+
+**Exact next action:** validate the economy as a closed but non-infinite loop: community daily consumption, scavenged starting stock, crop/animal production, crafting/preservation, trade and fuel use. Check that no recipe increases FDSU/WDSU, no community can grow beyond bed/food/water capacity, no essential resource has one mandatory source, and scarcity still creates meaningful choices. Record only the resulting rules and any necessary corrections; then checkpoint.
