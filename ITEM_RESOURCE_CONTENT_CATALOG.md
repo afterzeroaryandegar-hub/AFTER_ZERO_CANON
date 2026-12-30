@@ -180,7 +180,7 @@ Only items whose condition materially changes gameplay should track it. Avoid co
 - Equipped items may still contribute to carried weight unless a later approved rule states otherwise.
 - UI may group items for readability without changing storage semantics.
 
-Exact weights are balancing data and remain unset in this document.
+Proposed unit weights and stack limits are defined in Section 6.12; they remain subject to loadout validation and are not Canon-approved.
 
 ## 5. Taxonomy
 
@@ -370,7 +370,7 @@ Species, exact food types, crop yields, feed requirements and animal outputs rem
 
 ### 6.6 Bounded full-game item/resource roster — PROPOSED
 
-This is the selected compact full-game content roster for design review. It replaces the open-ended candidate subcategory lists as the active planning target. It defines functional item/resource identities, not brands, visual variants, exact quantities, prices, weights, drop rates or final balance. All entries remain PROPOSED until the final Product Owner review.
+This is the selected compact full-game content roster for design review. It replaces the open-ended candidate subcategory lists as the active planning target. It defines functional item/resource identities, not brands, visual variants, prices, drop rates or final balance. Proposed unit weights and stack limits are specified in Section 6.12. All entries remain PROPOSED until the final Product Owner review.
 
 **Roster policy:**
 - One definition represents a meaningful gameplay function. Cosmetic skins, packaging, material color and minor quality differences are variants or instance metadata, not new item IDs.
@@ -999,7 +999,7 @@ Each sheet must state revision, owner, approval status, source authority and val
 ## 19. Open content work
 
 - Review the 51-definition proposed full-game roster and approve/revise it at the final Product Owner review.
-- Assign exact weights, stack limits and condition rules only where they change player decisions; these values remain Proposed/Needs Validation.
+- Validate the Section 6.12 proposed weight/stack baselines against representative loadouts; define condition policies only for items whose condition changes player decisions.
 - Author a small MVP-only item roster against actual acceptance scenarios.
 - Validate food and water effects against Survival rules.
 - Author weapon/ammunition compatibility against Combat.
