@@ -5,6 +5,36 @@
 
 ## Current checkpoint
 
+### Checkpoint AM — Progression persistence, knowledge record separation and bounded history (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 6e32cbba77d8d9cd63470d7a52fa43c56dc3957d (Checkpoint AL).
+
+**Work completed:**
+- Clarified the three record classes: character-held learned procedural knowledge (Character/Progression), institution-held source-record custody/access (Community/Faction plus Inventory physical custody), and report/belief records (Character/Social or Community/Faction); Narrative/World retains authoritative facts.
+- Reduced Proposed KnowledgeState to personal learned knowledge only: knowledge ID/version, exact character ID, acquisition event/source, provenance and acquired world time. Confidence/reliability belongs to uncertain claims/reports, not procedural knowledge by default.
+- Explicitly assigned teaching-session assignment/schedule/lifecycle to the initiating task owner (normally Community/Faction); Character/Progression owns per-learner eligibility, progress and outcomes.
+- Added SkillState's logical applied-learning-event cursor reference and §15.5 rules for idempotent learning, bounded history compaction, non-duplicated progress state and deterministic abstract updates for inactive survivors.
+- Updated persistence restore to validate the progression cursor and prevent replayed study/teaching from granting duplicate progress.
+- Clarified UI separation between personally learned procedures, accessible-but-unstudied records, and reports/rumors/beliefs.
+- Added W7 §47 and Full-Game Design Completion Audit §45.
+
+**Files changed and commits:**
+- PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md — 236165ba603700b6bb45d90082765f9a25f88847.
+- SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md — 9bff47008baccf87a46c16a12502eb3474256f81; 6dc8ec313fa332e0334744dc752d504b6f993090.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 4b302502bc3fb15500ff967b9bb477274576a6fb.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 3d741dcbee6084a54c99276ab0776bd4d07d152a.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
+
+**Validation:** static persistence, ownership, UI and performance-contract review only. No save/load, event replay, compaction, background simulation, UI, runtime or performance test was run. Exact serialization and compaction remain technical validation; no schema change authorized.
+
+**Score/status:** documented design coverage remains 79/100; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All refinements remain Proposed; approved Canon and MVP 0.1 unchanged.
+
+**Unresolved / exact next action:** continue the progression review by auditing the UI/player feedback contract and skill-domain presentation against the low-micromanagement goal. Ensure no permanent meter per domain, no XP bar, no false precision, no hidden modifiers, and that the player can distinguish proficiency, learned procedure, accessible record, task blocker and uncertain report.
+
+---
+
 ### Checkpoint AL — Bounded progression effects and domain ownership (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
