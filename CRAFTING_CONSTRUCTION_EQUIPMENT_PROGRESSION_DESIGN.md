@@ -151,6 +151,10 @@ The nine families in Section 4.1 receive one representative baseline recipe each
 
 **Explicit exclusions remain:** no medicine or special infection medicine crafting; no ammunition/firearm manufacturing; no weapon attachments; no industrial-scale food/material production; no infinite fuel, food or component loops.
 
+### 4.3 Vehicle repair ownership exception
+
+Vehicle repair is a specialized action owned by VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md Section 8. It uses the same shared item IDs and atomic reservation/commit rules, but its time, condition gain, fault compatibility and recovery requirements are vehicle-specific. The generic RCP_TOOL_REPAIR_01, RCP_WORKSHOP_REPAIR_01 and other portable-item recipes do **not** repair vehicles and must not be applied to vehicle condition. Vehicle repair does not create new vehicle-part item IDs.
+
 ## 5. Recipe data contract
 
 Every recipe should use a stable identifier and explicit, testable inputs.
