@@ -46,7 +46,7 @@ A local key uses the same token grammar but is validated only within its declare
 | Item | `item.<category>.<name>` | `item.food.preserved` | Reusable item definition |
 | Room archetype | `room.<function>[.<variant>]` | `room.storage.small` or `room.living` | Reusable semantic room type; the variant token is optional where the function token is already unambiguous |
 | Level brief | `level_brief.<family>.<purpose>` | `level_brief.res.starter.home` | Production brief, not runtime instance |
-| Construction project | `construction.project.def.<family>.<purpose>` | `construction.project.def.safehouse.extension` | Authored project definition; project runtime identity is world-scoped |
+| Construction project | `construction.project.def.<family>.<purpose>` | `construction.project.def.module.installation` | Authored project definition; project runtime identity is world-scoped |
 | Construction module | `construction.module.def.<family>.<purpose>` | `construction.module.def.utility.water_storage` | Authored module definition; placed module runtime identity is world-scoped |
 
 The existing item catalog contains candidate item IDs; their presence does not approve them for a shipped build or save.
