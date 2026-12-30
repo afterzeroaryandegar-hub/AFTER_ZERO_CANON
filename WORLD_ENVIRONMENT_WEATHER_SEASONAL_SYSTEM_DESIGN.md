@@ -75,7 +75,7 @@ These values are product decisions. This document does not change them.
 ### 2.5 Canon unknowns that remain unknown
 - The starting season is not established. GDD 1.1 proposes a four-season calendar as a design option; it is not approved Canon.
 - The city is fictional and compact; no real-world city or country is required. The exact fictional climate, calendar date, and annual weather profile are not established.
-- GDD 1.1 proposes 360 in-game days per year and 90 days per season; these values remain Proposed and are not approved Canon.
+- تقویم منتخب در این نسخه پیشنهادی، تقویم استاندارد گریگوری با 12 ماه، سال عادی 365روزه و سال کبیسه 366روزه است. چهار فصل سه‌ماهه‌اند و طول دقیق هر فصل از طول واقعی ماه‌ها پیروی می‌کند؛ جزئیات در بخش 7 ثبت شده است.
 - The initial temperature and weather at the opening of the game are not established.
 
 No example or tuning scenario in this document may be mistaken for a canon fact about the opening scenario.
@@ -249,12 +249,21 @@ Seasons should change the world gradually and create planning opportunities. The
 ### 7.2 Seasonal phases
 A proposed implementation may represent a season as a sequence of phases such as onset, established, transition, and end. This is a modeling option, not a decision about the number or names of seasons.
 
-GDD 1.1 proposes four seasons and a 360-day in-game year (90 days per season). This remains Proposed; the opening season, climate profile and starting phase remain unknown. No hemisphere or real-world geography needs to be selected.
+طرح تکمیل‌شده پیشنهادی از تقویم گریگوری استفاده می‌کند: سال عادی 365 روز، سال کبیسه 366 روز و 12 ماه با طول واقعی. فصل‌ها سه‌ماهه و بر پایه ماه‌های تقویم‌اند: بهار مارس تا مه (92 روز)، تابستان ژوئن تا اوت (92 روز)، پاییز سپتامبر تا نوامبر (91 روز) و زمستان دسامبر تا فوریه (90 روز در سال عادی و 91 روز در سال کبیسه). نام ماه‌ها در رابط متناسب با زبان انتخابی نمایش داده می‌شود. این انتخاب فقط تقویم را واقعی و قابل‌فهم می‌کند؛ شهر همچنان خیالی و اقلیم آن مستقل و ساده باقی می‌ماند.
 
-### 7.3 No canonized opening season
+### 7.3 Calendar and leap-year rules
+
+- Use the Gregorian month sequence and month lengths: January 31, February 28/29, March 31, April 30, May 31, June 30, July 31, August 31, September 30, October 31, November 30, December 31.
+- A year is leap when divisible by 4, except century years unless divisible by 400.
+- The four broad seasons use three calendar months each: Spring (March–May), Summer (June–August), Autumn (September–November), Winter (December–February).
+- Season lengths are derived from month lengths, not forced to equal 90 days. In a common year they are 92, 92, 91 and 90 days; in a leap year winter is 91 days.
+- The game calendar is an in-world calendar. It does not need to match the player's real current date or real-world clock.
+- The opening date and starting season remain a separate narrative choice; no opening date is invented by this calendar decision.
+
+### 7.4 No canonized opening season
 The opening season, initial weather, date, and exact local climate remain unspecified. The city is fictional; no real-world location needs to be chosen. Level design and narrative content must use neutral placeholders or explicitly labeled test scenarios until an opening condition is deliberately selected.
 
-### 7.4 Seasonal transitions
+### 7.5 Seasonal transitions
 A seasonal transition should update the environment context and notify dependent systems. It must not:
 - Reset weather arbitrarily.
 - Instantly alter all temperatures without a plausible transition.
@@ -262,7 +271,7 @@ A seasonal transition should update the environment context and notify dependent
 - Create or destroy resources without an owning system and recorded cause.
 - Re-run seasonal effects multiple times after save/load.
 
-### 7.5 Seasonal preparation
+### 7.6 Seasonal preparation
 Communities may prepare for environmental transitions through storage, clothing, shelter maintenance, route planning, and agricultural work where those systems exist. These activities depend on actual labor, materials, knowledge, and time.
 
 No community should receive free preparation or output solely because a season changed. Regional activity design owns the eligibility and execution of these tasks.
