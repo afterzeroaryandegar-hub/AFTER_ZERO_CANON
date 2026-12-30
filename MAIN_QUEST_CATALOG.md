@@ -209,7 +209,7 @@ On load, resolve dependencies against current world state. Never resurrect a dea
 - **Trigger / prerequisites:** A route, crossing, or service connection matters to a player-selected objective or a systemic world need.
 - **Scenario compatibility:** Route topology and controlling actors vary. A route may be open, dangerous, restricted, blocked, or unknown; no specific gatekeeper is guaranteed.
 - **Knowledge state:** The player can observe visible hazards and discover local claims. Threat estimates may be incomplete.
-- **References:** District route families; optional proposed FAC_LOG_002 or FAC_SEC_005; travel, zombie perception, trade, and regional state.
+- **References:** Route segments within the four-area city; Relay Network where relevant; watch/guard personnel only as a role within an existing community, never as a separate faction; travel, zombie perception, trade, and regional state.
 - **Approaches:** Take the known dangerous route; find an alternate path; negotiate access; trade for passage; travel stealthily; clear a bounded hazard; wait for conditions to change; abandon the destination.
 - **Objectives:** Primary: reach, assess, or deliberately bypass the relevant connection. Optional: document a safer route or resolve one local obstruction.
 - **Resolution:** Success: passage is usable under recorded conditions. Partial: access is possible at higher cost or with restrictions. Failure: route remains unusable or the attempt causes a setback. Refusal: player does not accept the terms. Abandonment: route state remains as observed. Expiry: access terms or hazard conditions change through simulation. Invalidation: route geometry or controlling actor changes.
