@@ -2221,3 +2221,40 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W2 remains in progress. The main outstanding narrative decision is the opening date/season/weather profile and final truth/continuity cross-check. W1/W3/W6 are design-specified with Proposed values; W4 in progress; W5/W7 open. Overall design NOT 100%. No implementation authorized.
 
 **Exact next action:** select a coherent opening season/date/weather that fits the temperate climate and existing three scenarios, while preserving the established relative collapse timeline and the same start home/map. Then reconcile the Truth Ledger and narrative outline to that opening state.
+
+
+### Checkpoint BE — Shared opening date, season and weather baseline (2026-12-30)
+
+**Work completed:**
+- Selected one proposed opening state shared by all three scenarios:
+  - Solar Hijri: 12 Mehr 1405.
+  - Gregorian: 4 October 2026.
+  - Time: 07:30 local.
+  - Season: early autumn.
+  - Ambient temperature: 16°C.
+  - Weather: overcast, light breeze, dry/no precipitation.
+- The opening is approximately four months after the collapse, preserving the approved "several months after" timeline. The exact collapse day/cause and infected origin remain UNKNOWN.
+- All three scenarios use the same opening date/time/weather, same map and same starting home. Their differences remain resources, threats, community/service condition, routes and information access.
+- The mild opening avoids immediate cold/heat exposure pressure and supports a clear introductory survival/exploration sequence.
+
+**Files changed:**
+- GDD.md — proposed date/time/season/weather.
+- WORLD_TIMELINE_TRUTH_LEDGER.md — proposed opening state while preserving historical unknowns.
+- WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md — climate/start-state distinction.
+- WORLD_DISTRICT_BIBLE.md — common opening state for S01–S03.
+- AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md — early-autumn opening context.
+- OPEN_QUESTIONS.md — updated delegated opening work.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — W2 status and rationale.
+
+**Content commits:**
+- GDD: 50e097944b2e1ac0f15e573a0134a73d4891d2ad
+- Truth Ledger: 334cb46b9d087cbfc63a2b11fad033b45a0c0623
+- Environment: a54144205464d523f65e6e4db33c132bd084ee61
+- World District: 4daafdb2f62dd7fa245471e7f4e3d69c0a7ac0be
+- Agriculture: c996a345e12092d1ba40d91df8413ea369199b94
+- Open Questions: ee2702b284fe24b1c970422330145210fefea37a
+- W2 audit: ac08fbdae487a4f2563483af304a55e5b09591a1
+
+**Status:** W2 remains in progress pending final narrative/truth/continuity review. W1/W3/W6 design-specified with Proposed values; W4 in progress; W5/W7 open. Overall full-game design NOT 100%. No implementation authorized.
+
+**Exact next action:** audit all world timeline facts, opening narrative, scenario start states, quest/event references and intentional unknowns for any remaining contradiction; then reconcile W2 with the city/character/community canon. After W2, proceed to W4 finite content catalogs.
