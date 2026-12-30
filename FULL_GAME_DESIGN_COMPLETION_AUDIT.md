@@ -344,6 +344,14 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Vehicle baseline consumption proposals: passenger car 8 L/100 km, pickup 12 L/100 km, van 10 L/100 km; stated standard-road full-tank range is approximately 250 km. Tank-capacity arithmetic still requires direct verification against the archetype table.
 - No design source was changed in this recovery pass. W3 remains design-specified with Proposed values; W6 in progress; W1/W2/W4/W5/W7 open. Overall design NOT 100%.
 
+### 3.25 Progress update — 2026-12-30 (vehicle fuel arithmetic and modifier ownership)
+
+- Verified the three tank/consumption pairs all yield the same 250 km standard-road planning baseline: 20/8, 30/12, and 25/10.
+- Confirmed a single vehicle-owned additive fuel modifier stack: rough surface +20%, cargo above 75% +10%, sustained aggressive driving +10%, diagnosed fault below condition 50 +10%, capped at +40%.
+- Environment supplies surface context; Navigation supplies route distance/access/travel estimates. No duplicate environment/route fuel modifier was found in the reviewed contract.
+- Fuel use is distance/authoritative-time based; no per-frame consumption and no baseline idling cost.
+- No source changes required. W3 design-specified with Proposed values; W6 in progress; overall design NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
