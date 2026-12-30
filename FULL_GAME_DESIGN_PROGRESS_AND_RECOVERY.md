@@ -2932,3 +2932,28 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W5 is a closeout candidate at specification level, not closed. W4 and W7 remain open; overall design is not 100%.
 
 **Exact next action:** prepare the W5 Product Owner review packet with only material approval decisions, preserving Proposed labels and separating later implementation validation.
+
+
+### Checkpoint BAE — W5 Product Owner review register (2026-12-30)
+
+**Work completed:**
+- Added a Product Owner decision register to W5_DIRECTOR_RECOMMENDATION_PACKET.md.
+- Listed eight explicit Proposed decision areas with director recommendation, rationale and Accept / Revise / Defer disposition.
+- Clarified that approval is item-specific; silence or continued work does not imply approval.
+- Preserved all Proposed labels; did not change DECISIONS.md or claim Canon approval.
+
+**Files changed:**
+- `W5_DIRECTOR_RECOMMENDATION_PACKET.md`
+- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md`
+- `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md`
+
+**Commits:**
+- PO decision register: `802b572f541591389ce2c4bd20064f4f71526460`
+- Audit: `09047167714f24a4a76263c33471b36fb421af51`
+
+**Validation:** document structure and traceability review only; no runtime/UI/usability scenario execution and no PO disposition received.
+
+**Status:** W5 closeout candidate is prepared but not closed. W4 and W7 remain open; overall design is not 100%.
+
+**Exact next action:** obtain the Product Owner's disposition for Decision 1 in the W5 review register, then apply only that explicit decision before proceeding to the next item.
+
