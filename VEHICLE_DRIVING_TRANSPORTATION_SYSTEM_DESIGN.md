@@ -587,12 +587,12 @@ Any MVP change requires separate review and explicit Product Owner approval.
 ## 21. Open Design and Engineering Work
 
 Delegated future work:
-1. Vehicle archetype catalogue completed as three baseline archetypes; remaining work is exact per-archetype data and distribution.
+1. The three archetypes and their baseline capacities, fuel, speed bands and operating modifiers are specified in Sections 4–6; remaining work is instance count/placement and prototype validation of those proposed values.
 2. Prototype simplified driving under the approved elevated camera.
 3. Define collision classes and obstacle interaction.
-4. Define the minimum useful fuel representation and validate range estimates.
-5. Define the smallest mechanical condition model that creates meaningful decisions.
-6. Coordinate repair parts/facilities with crafting and equipment.
+4. Prototype-validate the defined litre-based fuel representation, bounded modifiers and approximate 250 km full-tank baseline; do not add fuel grades or per-frame consumption.
+5. Prototype-validate the single 0–100 vehicle condition index and discrete diagnosed fault flags; do not add separate component durability meters.
+6. Validate shared-item repair inputs, costs, capability and facility requirements against Crafting/Item Catalog; do not create a vehicle-only parts catalog.
 7. Coordinate cargo custody/transfers with inventory and economy.
 8. Coordinate passenger safety/injury with character health.
 9. Define vehicle sound events with zombie perception.
