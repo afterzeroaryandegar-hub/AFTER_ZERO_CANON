@@ -2675,7 +2675,7 @@ The legacy §6.6 compatibility wording and §6.12 material rows were reconciled 
 
 W4.2 remains **2/3** and total documented design coverage remains **97/100**. Actual typed item exports, automated validation, localization text, asset files/rights and remaining recipe/module/building/vehicle/crop/animal data remain open. All tag values remain Proposed pending owner/PO review; no gameplay behavior, MVP scope or approved Canon was changed.
 
-## 96. W4.2 item functional-tag assignment progress — no score change
+## 98. W4.2 item functional-tag assignment progress — no score change
 ITEM_RESOURCE_CONTENT_CATALOG.md §6.15 now assigns a Proposed functional_tags array to each of the 50 active item definitions and declares the complete 72-string vocabulary with consumer ownership in §6.15.1. Tags are explicitly metadata-only: exact item_id, domain behavior, batch state, safety, compatibility and eligibility remain authoritative in their owner systems. No item, recipe, weapon, medical or MVP behavior is created by a tag.
 
 **Focused crosswalk validation:** a read-only content comparison confirmed 50 item rows; 72 unique tags in the per-item assignments; 72 unique tags in the vocabulary registry; no missing or extra registry tags; and no duplicate tag strings within an item row. The repository validator was expanded to check these conditions, but it has not been executed against a local checkout.
@@ -2685,7 +2685,7 @@ ITEM_RESOURCE_CONTENT_CATALOG.md §6.15 now assigns a Proposed functional_tags a
 **Score:** W4.2 remains 2/3; total documented design coverage remains **97/100**. No score is added for metadata assignments without typed exports and owner validation. No runtime, balance or compatibility test is claimed.
 
 
-## 98. W4.2 vehicle collision, controller and acoustic profiles — no score change
+## 99. W4.2 vehicle collision, controller and acoustic profiles — no score change
 
 VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §4.0.4 now supplies Proposed per-archetype field baselines for all three existing vehicles: nominal visual/collision envelopes, wheelbase, ground clearance, turning-radius targets, simplified collision/physics constraints, acceleration-to-30 targets, service braking deceleration, steering-angle targets, derived braking-distance estimates, bounded fault-to-handling behavior, and event-specific relative acoustic stimulus bands for engine, movement, horn, alarm and collision events.
 
@@ -2701,7 +2701,7 @@ The source/owner boundaries were reconciled:
 
 W4.2 remains **2/3** and total documented design coverage remains **97/100**. The vehicle field crosswalk is more complete at design level, but production and prototype evidence remains a separate gate. All values remain Proposed pending Vehicle, Physics, AI, Audio and Product Owner review.
 
-## 97. W4.2 recipe functional-tag assignment progress — no score change
+## 100. W4.2 recipe functional-tag assignment progress — no score change
 CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §4.2.3 now assigns a functional_tags array to each of the nine representative recipes and declares 30 recipe-local family/capability/target/output tags. The arrays reuse the Item Catalog's canonical material and recipe-input tags where appropriate; exact recipe_id/version, item IDs/quantities, target compatibility, station/capability and owner-domain validation remain authoritative.
 
 **Focused static comparison:** all nine recipe IDs appear exactly once; 43 unique tags are used across the arrays; all used tags resolve to either the 30 recipe-local declarations or the Item Catalog's §6.15 vocabulary; arrays are lexicographically sorted and contain no duplicate tags. The repository checker now includes these validations and checks the 30-tag local vocabulary count. The checker has not yet been executed against a local checkout.
@@ -2711,7 +2711,7 @@ CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §4.2.3 now assigns a func
 **Score:** W4.2 remains 2/3; total documented design coverage remains **97/100**. No score is added for tag metadata without typed exports and owner confirmation. No runtime, balance or transaction test is claimed.
 
 
-## 99. W4.2 crop stress/labor/perishability and animal host/lifecycle contracts — no score change
+## 101. W4.2 crop stress/labor/perishability and animal host/lifecycle contracts — no score change
 
 AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md §§6.4.3–6.4.4 now resolve the shared per-entry crop fields for all four existing crop definitions:
 - ADEQUATE / CONSTRAINED / FAILED stress outcomes tied to valid season, plot condition, scheduled irrigation, care and severe disturbance;
@@ -2728,7 +2728,7 @@ BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md §10.8 now carries
 
 W4.2 remains **2/3** and total documented design coverage remains **97/100**. All values remain Proposed pending Agriculture, World/Building, Economy/Storage and Product Owner review. Approved Canon and MVP 0.1 remain unchanged.
 
-## 98. W4.2 proposed item and recipe machine-export progress — no score change
+## 102. W4.2 proposed item and recipe machine-export progress — no score change
 Two proposed machine-readable exports now accompany the Markdown crosswalks:
 - item_catalog_full_game_v1.proposed.json contains 50 ItemDefinition-style records sourced from Item Catalog §§6.13–6.15. Each record carries stable item_id/version, catalog revision, category/category tag, localization keys, numeric unit weight and stack cap, condition/domain disposition, functional tag array, optional Combat profile mapping, persistence class, planned asset references/status and audio disposition.
 - recipe_catalog_full_game_v1.proposed.json contains nine representative recipe records sourced from Crafting §§4.2–4.2.3. Each carries recipe_id/version/status, family tag, localization/icon references, input/output expressions and referenced item IDs, work duration, station/capability expression, tool/condition expression, one-worker labor, N/A skill/knowledge prerequisites and functional tags.
@@ -2740,7 +2740,7 @@ Two proposed machine-readable exports now accompany the Markdown crosswalks:
 **Score:** W4.2 remains 2/3; total documented design coverage remains **97/100**. These exports improve machine readability but do not close typed-schema completeness or the remaining cross-family gaps.
 
 
-## 100. Item-tag export normalization and roster reconciliation — no score change
+## 103. Item-tag export normalization and roster reconciliation — no score change
 
 The 50-record Proposed item export now includes a normalized `tags[]` array equal to the sorted unique union of its canonical category tag and per-entry functional tags. The optional `recipe_tags[]`, `trade_tags[]`, `loot_tags[]` and `storage_tags[]` projections remain empty in this release; this is explicit, not a missing functional-tag assignment. Item Catalog §6.15 now defines that contract and its 50-row crosswalk includes both functional and category tags.
 
@@ -2751,7 +2751,7 @@ The content roster was also reconciled to the current Proposed status of the veh
 **Validation boundary:** targeted data inspection only. The Python checker has not been executed against a local checkout; no runtime, owner-consumer, transaction, localization, asset-rights or production acceptance is claimed. All exports remain Proposed and assets remain unassigned. W4.2 remains 2/3; total documented design coverage remains **97/100**. No new content or MVP scope is added.
 
 
-## 101. Nine-recipe typed input/output export — no score change
+## 104. Nine-recipe typed input/output export — no score change
 
 The nine-record Proposed recipe export now represents inputs as typed requirement groups and outputs as discriminated item batches, target effects, module instances or target-state transitions. It preserves exact source-authored alternatives, target-profile-driven subsystem selection, source expressions and item references. Positive numeric quantities carry explicit source-unit strings; no unsupported conversion to SI, stack count or physical volume/mass is inferred.
 
@@ -2760,7 +2760,7 @@ The focused checker now verifies input-group modes, item-reference parity, posit
 **Evidence boundary:** this is typed-data structure and reference consistency, not execution of the Python checker on a local checkout. It does not validate runtime reservation/consumption, target-profile selection, work-order idempotency, save/restore, station placement/capacity, economy conversion, balance or asset/localization readiness. Source units such as `fuel_unit`, `component_pack` and `bundle` remain as authored and require owning-system definition before conversion. W4.2 remains 2/3; total documented design coverage remains **97/100**. All recipe records remain Proposed; no tenth recipe or MVP scope is added.
 
 
-## 102. Twelve-module machine-readable export — no score change
+## 105. Twelve-module machine-readable export — no score change
 
 The new `construction_module_catalog_full_game_v1.proposed.json` contains all twelve existing module definitions, each with definition version/status, authoritative construction class, nominal footprint, source capability expression, typed capacity descriptor, typed installation inputs, one-worker installation duration, initial module integrity, host/anchor requirement and one versioned repair profile with bounded fault IDs, repair inputs, duration, capability/context and result/exclusions.
 
@@ -2769,7 +2769,7 @@ The new `construction_module_catalog_full_game_v1.proposed.json` contains all tw
 **Evidence boundary:** footprints and capacities are Proposed authoring targets, not placed geometry, live capacity instances, collision/navigation proof or measured performance. Material units preserve source wording and are not converted to SI or assumed interchangeable. Costs, integrity, durations, salvage and repair outcomes require owner/PO review and scenario balance. The Python checker has not been executed on a local checkout; no runtime/repair transaction/save-restore validation is claimed. W4.2 remains 2/3; total documented design coverage remains **97/100**. No new module, building, item or MVP scope is introduced.
 
 
-## 103. Eighteen building graph and twenty module-anchor binding export — no score change
+## 106. Eighteen building graph and twenty module-anchor binding export — no score change
 
 The new `building_graph_and_module_anchor_catalog_full_game_v1.proposed.json` exports the 18 existing building graph definitions and all 20 candidate module-to-host/graph/local-key/fixture-anchor bindings. Graph records include room/site endpoint nodes, existing room archetype references, stable local keys, optionality, multiplicity scope, portal edges, endpoint expressions and source expressions. Repeated apartment/row-house nodes and portals use a stable-unit-key namespace expression rather than generated indices.
 
@@ -2778,7 +2778,7 @@ The new `building_graph_and_module_anchor_catalog_full_game_v1.proposed.json` ex
 **Evidence boundary:** graph and binding identities are semantic templates only. Exact placed building instances, local transforms, coordinates, dimensions, collision/navigation, access/egress, sightlines, camera review, live capacity records and runtime placement remain unvalidated. The checker has not been executed against a local checkout. All data remain Proposed; no new room/building/module archetype or MVP feature is added. W4.2 remains 2/3; documented design coverage remains **97/100**.
 
 
-## 104. Machine-readable building graph and module-anchor binding export — no score change
+## 107. Machine-readable building graph and module-anchor binding export — no score change
 
 The companion `building_graph_and_module_anchor_catalog_full_game_v1.proposed.json` now represents all 18 existing graph templates and 20 module-anchor candidate bindings. Repeated apartment/row-house node and portal keys carry an explicit `unit.<stable_unit_key>` qualification expression; shared nodes remain unqualified. The graph export retains the source expressions and distinguishes room nodes from exterior endpoints.
 
