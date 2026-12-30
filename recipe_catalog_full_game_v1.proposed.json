@@ -405,10 +405,7 @@
         "item.material.metal.component"
       ],
       "output_effect_expression": "Clear one explicitly repairable functional fault on an existing item.utility.light.portable or item.utility.communication.local whose profile declares the required subsystem; no new device is assembled and no routine durability is added",
-      "output_item_refs": [
-        "item.utility.communication.local",
-        "item.utility.light.portable"
-      ],
+      "output_item_refs": [],
       "work_duration_minutes": 60,
       "station_capability_expression": "station.class.workshop_repair_bench.v1; mechanical/electrical capability",
       "physical_tool_item_expression": "No separate carried tool named; compatible workshop bench and subsystem capability",
