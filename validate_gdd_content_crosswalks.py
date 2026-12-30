@@ -174,10 +174,38 @@ def main() -> int:
     if len(recipe_ids) != 9 or len(set(recipe_ids)) != 9:
         errors.append(f"expected 9 unique representative recipe rows; found {len(recipe_ids)}")
 
+    recipe_tags_section = section(
+        craft_doc,
+        "### 4.2.3 Proposed functional tag arrays for the nine representative recipes",
+        "### 4.3 Vehicle repair ownership exception",
+    )
+    recipe_tag_rows = [row for row in table_rows(recipe_tags_section) if row and row[0].startswith("RCP_")]
+    recipe_tag_ids = [row[0].split()[0] for row in recipe_tag_rows]
+    recipe_local_registry = recipe_tags_section.split("Canonical recipe-tag vocabulary", 1)[-1].split("Acceptance and exclusions", 1)[0]
+    recipe_declared_tags = set(re.findall(r"tag\\.[a-z_.]+", recipe_local_registry))
+    recipe_declared_tags = {tag.rstrip(".") for tag in recipe_declared_tags}
+    item_declared_tags = set(re.findall(r"tag\\.[a-z_.]+", item_tags_section))
+    recipe_used_tags: set[str] = set()
+    if len(recipe_tag_rows) != 9 or len(set(recipe_tag_ids)) != 9:
+        errors.append(f"expected 9 unique recipe functional-tag rows; found {len(recipe_tag_rows)}")
+    if set(recipe_tag_ids) != set(recipe_ids):
+        errors.append(f"recipe/tag row mismatch: missing={sorted(set(recipe_ids)-set(recipe_tag_ids))}, extra={sorted(set(recipe_tag_ids)-set(recipe_ids))}")
+    for row in recipe_tag_rows:
+        if len(row) > 1:
+            tags = [tag.strip() for tag in row[1].split(";")]
+            if len(tags) != len(set(tags)):
+                errors.append(f"duplicate functional tag in recipe row: {row[0]}")
+            if tags != sorted(tags):
+                errors.append(f"recipe functional tags are not lexicographically sorted: {row[0]}")
+            recipe_used_tags.update(tags)
+    undeclared_recipe_tags = recipe_used_tags - recipe_declared_tags - item_declared_tags
+    if undeclared_recipe_tags:
+        errors.append(f"recipe functional tags are undeclared: {sorted(undeclared_recipe_tags)}")
+
     print("AFTER ZERO focused content crosswalk validation")
     print(f"  active buildings: {len(building_ids)}; graph templates/IDs: {len(graph_building_ids)}/{len(graph_id_set)}")
     print(f"  active modules: {len(active_modules)}; repair profiles: {len(repair_module_ids)}; candidate bindings: {len(binding_rows)}")
-    print(f"  room archetypes referenced: {len(used_rooms)}; item definitions: {len(item_ids)}; functional tags: {len(registered_tags)}; recipe rows: {len(recipe_ids)}")
+    print(f"  room archetypes referenced: {len(used_rooms)}; item definitions: {len(item_ids)}; functional tags: {len(registered_tags)}; recipe rows: {len(recipe_ids)}; recipe tags: {len(recipe_used_tags)}")
     if errors:
         print("FAIL")
         for error in errors:
