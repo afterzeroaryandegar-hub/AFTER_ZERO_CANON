@@ -237,7 +237,7 @@ The visual envelope and collision footprint are separate authored values. A vehi
 | Maximum global speed cap | 60 km/h | 60 km/h | 60 km/h |
 | Reverse speed cap | 10 km/h | 10 km/h | 10 km/h |
 
-For the Proposed constant-deceleration baseline, pure braking distance is calculated as (d=v^2/(2a)), excluding perception/reaction delay and any slope, surface or fault modifier. At 30 km/h, the resulting targets are approximately 6.9 m (car), 7.6 m (pickup) and 7.9 m (van). At 50 km/h, they are approximately 19.3 m, 21.0 m and 21.9 m respectively. These are controller targets, not guaranteed in-world stopping distances. Surface grip, load, diagnosed brake faults and route slope may reduce performance only through bounded, authored modifiers.
+For the Proposed constant-deceleration baseline, pure braking distance is calculated as (d=v^2/(2a)), excluding perception/reaction delay and any slope, surface or fault modifier. At 30 km/h, the resulting targets are approximately 6.9 m (car), 7.5 m (pickup) and 7.9 m (van). At 50 km/h, they are approximately 19.3 m, 21.0 m and 21.9 m respectively. These are controller targets, not guaranteed in-world stopping distances. Surface grip, load, diagnosed brake faults and route slope may reduce performance only through bounded, authored modifiers.
 
 **Fault-to-handling mapping**
 - The vehicle retains one authoritative 0–100 condition index and a bounded set of diagnosed fault flags. No separate brake, steering, engine or suspension durability meters are introduced.
