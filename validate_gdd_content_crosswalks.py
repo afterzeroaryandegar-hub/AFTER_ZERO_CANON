@@ -119,10 +119,6 @@ def main() -> int:
     if missing_identity_families:
         errors.append(f"identity contract missing domain ID family entries: {missing_identity_families}")
 
-    roster_rows = table_rows(docs["roster"])
-    retained_sq_row = next((row for row in roster_rows if row and row[0] == "Retained authored side-quest templates"), [])
-    active_de_row = next((row for row in roster_rows if row and row[0] == "Active dynamic-event archetypes"), [])
-    retained_sq_ids = id_set(r"\bSQ-\d{3}\b", " | ".join(retained_sq_row))
     all_sq_ids = id_set(r"\bSQ-\d{3}\b", docs["events"])
     merged_sq_section = section(docs["roster"], "### 3.1 Side-quest aliases", "### 3.2 Dynamic-event aliases")
     merged_sq_ids = set(re.findall(r"(?m)^- (SQ-\d{3})\s*→", merged_sq_section))
