@@ -2104,3 +2104,15 @@ Persistence §4 already contains the matching split between Character/Social and
 
 **Validation boundary:** targeted static identity/ownership review only. Character switching, player/NPC transform persistence, exact serialized IDs, restore dependency and duplicate-person tests remain open. No runtime, save/load or identity-migration test was run. The 79/100 documented design-coverage score is unchanged; this clarification does not independently earn points. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged.
 
+## 57. Environment and weather persistent-state field coverage audit — Proposed
+
+**Finding:** WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md §16 defines persistent environment state (season/phase, regional weather, active transition, non-derivable summaries, event identity and deterministic reconstruction reference), but the populated logical field-owner register and Persistence §4 did not list Environment separately.
+
+**Correction applied:** added an Environment row to Ownership Matrix §9.1 and Persistence §4. The row keeps authoritative world time under Session/Time, weather/season transition state under Environment, exposure/health consequences under Survival/Health, crop/animal outcomes under Agriculture/Husbandry, and presentation particles/fog/audio as derived or transient.
+
+The save/load invariants prohibit duplicate transition application, duplicate elapsed-time advancement, replayed seasonal outcomes and simultaneous advancement of the same region by active local and regional simulation.
+
+**Sources:** WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md §§4, 6, 15–16; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§4 and 9.1; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§4 and 12; WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §§5 and 17.
+
+**Validation boundary:** static registry/persistence review only. Exact schema types, region granularity, deterministic weather reconstruction, transition restore, active/inactive region handoff and executable save/load tests remain open. The 79/100 documented design-coverage score is unchanged; registry completeness alone does not independently earn points. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged.
+
