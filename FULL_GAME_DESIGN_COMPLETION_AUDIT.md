@@ -2396,7 +2396,7 @@ W4.3 receives full credit because the weapon/ammunition, vehicle/fuel/repair, cr
 
 This point is earned by the explicit guarantee and deterministic resolver contract, not by the absence of testing or by approval status. All scenario/stock details remain Proposed.
 
-## 78. Current criterion score reconciliation — 87/100
+## 78. Historical criterion score reconciliation — 87/100 (superseded by §79)
 
 Following the W4.5 regrade in §77, the current authoritative workstream scores are:
 - W1 10/10
@@ -2410,7 +2410,7 @@ Following the W4.5 regrade in §77, the current authoritative workstream scores 
 
 W4.5 receives full credit because the scenario-specific supply guarantees, finite scarcity, special-medicine primary/fallback, deterministic seed resolution and invalid-seed rejection contracts are explicit. Executing seed/scenario simulation remains a separate validation gate.
 
-**Current status:** 87/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100 through 86/100 summaries are historical snapshots superseded by this current criterion table.
+**Historical status at that checkpoint:** 87/100 documented design coverage. This was superseded by the W5 regrade in §79; the current score is 90/100 with 10 points withheld. Older 79/100 through 86/100 summaries are historical snapshots superseded by this current criterion table.
 
 ## 79. Community membership, population/reserve and governance/autonomy coverage regrade — W5 full credit
 
@@ -2424,4 +2424,20 @@ W4.5 receives full credit because the scenario-specific supply guarantees, finit
 **Regrade:** W5.1, W5.2 and W5.3 each change from 2/3 to **3/3**. W5 subtotal changes from 12/15 to **15/15**. Total documented design coverage changes from 87/100 to **90/100**, with **10 points withheld**. Scenario simulation, UI comprehension, balance and Product Owner disposition remain separate validation/approval gates; no tests are claimed. All community interaction, population, reserve and governance proposals remain Proposed.
 
 These points are earned by explicit design coverage, not by commit volume or approval status.
+
+## 80. Current criterion score reconciliation — 90/100
+
+Following the W5 regrade in §79, the current authoritative workstream scores are:
+- W1 10/10
+- W2 14/15
+- W3 19/20
+- W4 14/15
+- W5 15/15
+- W6 8/10
+- W7 10/15
+- **Total: 90/100; 10 points withheld.**
+
+W5 receives full design-coverage credit because membership/guest/travel/supplier transitions, population/labor/sleeping capacity, FDSU/WDSU needs and reserves, governance, pairwise community interactions and autonomy/approval conditions are explicitly specified. Scenario simulation, UI comprehension and balance validation remain separate gates.
+
+**Current status:** 90/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100 through 87/100 summaries are historical snapshots superseded by this current criterion table.
 
