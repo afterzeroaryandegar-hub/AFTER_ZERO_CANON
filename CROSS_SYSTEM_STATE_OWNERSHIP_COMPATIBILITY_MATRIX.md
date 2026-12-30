@@ -541,5 +541,5 @@ SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§6.5 and 11.3 define the t
 - Narrative reward payloads identify exact quest/event outcome and reward entry; Narrative owns entitlement/provenance, destination owner creates physical quantity once.
 - Community transition payloads identify character/community, transition authority, slot/support references and Economy participant result; Community owns membership/assignment and Economy owns stock/support accounting.
 
-The type tables are logical contract definitions. The serialization implementation, canonical byte representation, domain-specific schema validators, crash injection and restore tests remain mandatory before production use. No typed proposal changes the approved MVP save envelope, payload, or restore sequence.
+The type tables are logical contract definitions. SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §6.6 now defines typed persistent record families for all listed owner domains, while §§6.5 and 11.3 define snapshot and transaction/reference envelopes. The serialization implementation, canonical byte representation, generated schema validators, crash injection and restore tests remain mandatory before production use. No typed proposal changes the approved MVP save envelope, payload, or restore sequence.
 
