@@ -1271,7 +1271,7 @@ Updated Community Simulation §21 to clarify that its bounded W5 recommendations
 
 ## 4. Evidence-weighted full-game design closure checklist
 
-This checklist defines the denominator for a future completion score. Weights total 100 points. A point is earned only when the stated document evidence is present, internally consistent and traceable; a Proposed value can earn design-coverage credit but never approval or production-evidence credit. The current criterion-level grading is recorded in §4.1: 79/100 documented design-coverage points. This is not a project-completion percentage, approval score or production-readiness measure.
+This checklist defines the denominator for a future completion score. Weights total 100 points. A point is earned only when the stated document evidence is present, internally consistent and traceable; a Proposed value can earn design-coverage credit but never approval or production-evidence credit. The current criterion-level grading is recorded in §4.1: 80/100 documented design-coverage points. This is not a project-completion percentage, approval score or production-readiness measure.
 
 | Workstream | Weight | Evidence required to earn its points | Current status |
 |---|---:|---|---|
@@ -1281,7 +1281,7 @@ This checklist defines the denominator for a future completion score. Weights to
 | W4 — Content catalogs and production data | 15 | Stable IDs, finite active rosters, complete item/building/weapon/vehicle/crop/animal/recipe fields, source/destination mappings, stock/scarcity and scenario guarantees | Roster and proposed production-water input profiles are specified; production/balance validation pending |
 | W5 — Community, economy and long-term simulation | 15 | Membership/guest/supplier transitions, population/capacity/reserves, governance/autonomy, resource flows, trade, succession and non-duplication invariants | Design-specified with Proposed recommendations; PO review and balance evidence pending |
 | W6 — Environment and player experience | 10 | Time/calendar/weather, UI information architecture and critical flows, accessibility, controls, localization fallback, audio/visual/animation system contracts | Design-specified with Proposed baselines; mapping/usability/production evidence pending |
-| W7 — Whole-design integration | 15 | Cross-document authority and reference audit, single-writer ownership, transaction/persistence lifecycle, no scope contradictions, all gaps classified and traceable to owner/gate | In progress; passes 1–15 document selected integration reconciliations, while the exhaustive specialist reference sweep and final closure grading remain |
+| W7 — Whole-design integration | 15 | Cross-document authority and reference audit, single-writer ownership, transaction/persistence lifecycle, no scope contradictions, all gaps classified and traceable to owner/gate | In progress; targeted cross-document reconciliations are recorded in W7 §§16–28, while the exhaustive specialist reference sweep and final closure grading remain |
 
 **Scoring rules:**
 - Each workstream weight is subdivided only when its detailed criteria and evidence references are recorded; no fractional score is inferred from file count, commit count or prose volume.
@@ -1290,7 +1290,7 @@ This checklist defines the denominator for a future completion score. Weights to
 - Any open material design gap, unresolved contradiction, unowned persistent state or undefined consequential transition prevents the affected criterion from earning full points.
 - Overall design closure requires all 100 design-coverage points, no unresolved material design gaps, and a complete consolidated Product Owner review of Proposed material. Runtime, playtest, performance and release gates remain separate and cannot be claimed from document review.
 
-### 4.1 Criterion-level evidence grading — checkpoint BAB (2026-12-30)
+### 4.1 Criterion-level evidence grading — checkpoint Q (2026-12-30)
 
 Scoring rule for this pass: points measure **documented design coverage only**. A criterion receives full credit when a traceable rule/contract and its material boundaries are present; partial credit means a material part remains underspecified or only broadly proposed. Proposed content may earn coverage credit, but this table does not approve it. Runtime, balance, playtest, asset-production and usability evidence are not included in these points.
 
@@ -1334,20 +1334,20 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 | W6.5 Localization, fallback and RTL behavior | 1 | 1 | UX §12 and §17.3; externalized strings, fallback and RTL test expectations are specified. |
 | W6.6 Audio, visual and animation production contracts | 2 | 1 | ART §§3–19; AUDIO §§5–21; event/asset contracts exist, but final asset mapping, licensed inventory and production decisions remain open. |
 | **W6 subtotal** | **10** | **8** | |
-| W7.1 Cross-document authority and reference consistency | 3 | 2 | SPECIALIST_DOCUMENT_REGISTER §§1, 4, 8; W7 passes 1–13; the review is targeted, not exhaustive paragraph-by-paragraph. |
+| W7.1 Cross-document authority and reference consistency | 3 | 2 | SPECIALIST_DOCUMENT_REGISTER §§1, 4, 8; W7 §§16–28 record targeted identity, route, stock and system crosswalks; the review is not exhaustive paragraph-by-paragraph. |
 | W7.2 Single-writer ownership and state boundaries | 3 | 3 | Ownership Matrix §§3–5; Persistence §4; Economy §17; W7 passes 6–9. |
 | W7.3 Transaction identity, atomicity, replay and failure semantics | 3 | 2 | Ownership Matrix §§5.6–5.9; Persistence §§5, 11.1; common transaction envelope and recovery states are now specified, but exact serialized domain schemas and failure-injection evidence remain open. |
 | W7.4 Persistence, restore ordering and content compatibility | 3 | 2 | Persistence §§5–10, 9.4; Ownership Matrix §§6–9.1, 8.4; populated logical field-owner register and fail-closed compatibility rules are documented, but exact typed schemas and executable restore compatibility are not demonstrated. |
-| W7.5 Gap classification, ownership and closure gates | 3 | 1 | W7 dossier passes 1–13; Audit/Recovery track major gaps, but final exhaustive interface/reference sweep and complete criterion closure remain open. |
+| W7.5 Gap classification, ownership and closure gates | 3 | 1 | W7 §§16–28 and Recovery checkpoints I–Q record targeted reconciliations and major gaps; the final exhaustive interface/reference sweep and complete criterion closure remain open. |
 | **W7 subtotal** | **15** | **10** | |
 | **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **80** | **80 points earned; 20 withheld against the criterion-level evidence above.** |
 
 **Interpretation and exclusions:**
-- The 80/100 is a document-coverage score against this audit rubric, not a claim that 79% of the game is built, balanced, tested or production-ready.
+- The 80/100 is a document-coverage score against this audit rubric, not a claim that 80% of the game is built, balanced, tested or production-ready.
 - Proposed content earns design-coverage points only where a sufficiently explicit rule/contract exists. It remains unapproved until the Product Owner reviews it.
 - No implementation, simulation, save/load, replay, failure-injection, playtest, usability or performance evidence is counted.
 - The largest withheld areas are incomplete content-field validation and scenario simulation (W4), open economic/governance balance and transition coverage (W5), final control/asset mappings (W6), and incomplete exhaustive interface/field-schema closure (W7). W2/W3 also retain Proposed cast/ending/tuning values.
-- Product Owner approval and production evidence remain separate gates. The 79 points must not be read as overall project completion or as closure of those gates.
+- Product Owner approval and production evidence remain separate gates. The 80 points must not be read as overall project completion or as closure of those gates.
 
 **Current scoring:** 80/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
 
