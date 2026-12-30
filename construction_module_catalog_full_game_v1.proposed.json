@@ -113,7 +113,8 @@
         ],
         "work_duration_minutes": 90,
         "required_capability_context": "General hand-work; item.tool.hand.general",
-        "result_and_exclusion": "Restores one integrity band and clears one selected frame/support fault; does not create or reassign sleeping slots."
+        "result_and_exclusion": "Restores one integrity band and clears one selected frame/support fault; does not create or reassign sleeping slots.",
+        "definition_version": 1
       },
       "source_section": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§11.2.2, 11.2.8, 11.2.10"
     },
@@ -184,7 +185,8 @@
         ],
         "work_duration_minutes": 60,
         "required_capability_context": "General hand-work; item.tool.hand.general",
-        "result_and_exclusion": "Restores one band and clears one selected joint/load-bearing fault; capacity remains at the authored cap and stock is unchanged."
+        "result_and_exclusion": "Restores one band and clears one selected joint/load-bearing fault; capacity remains at the authored cap and stock is unchanged.",
+        "definition_version": 1
       },
       "source_section": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§11.2.2, 11.2.8, 11.2.10"
     },
@@ -271,7 +273,8 @@
         ],
         "work_duration_minutes": 120,
         "required_capability_context": "Workshop repair bench; mechanical capability",
-        "result_and_exclusion": "Restores one band and clears one leak/frame fault; does not create water or certify potability."
+        "result_and_exclusion": "Restores one band and clears one leak/frame fault; does not create water or certify potability.",
+        "definition_version": 1
       },
       "source_section": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§11.2.2, 11.2.8, 11.2.10"
     },
@@ -350,7 +353,8 @@
         ],
         "work_duration_minutes": 120,
         "required_capability_context": "Workshop repair bench; mechanical capability",
-        "result_and_exclusion": "Restores one band and clears one housing/feed fault; treatment remains disabled until Water authority validates safety capability."
+        "result_and_exclusion": "Restores one band and clears one housing/feed fault; treatment remains disabled until Water authority validates safety capability.",
+        "definition_version": 1
       },
       "source_section": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§11.2.2, 11.2.8, 11.2.10"
     },
@@ -445,7 +449,8 @@
         ],
         "work_duration_minutes": 90,
         "required_capability_context": "General hand-work; item.tool.hand.general",
-        "result_and_exclusion": "Restores one band and clears one fixture/surface fault; does not create sterile status, staff, medicine or treatment eligibility."
+        "result_and_exclusion": "Restores one band and clears one fixture/surface fault; does not create sterile status, staff, medicine or treatment eligibility.",
+        "definition_version": 1
       },
       "source_section": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§11.2.2, 11.2.8, 11.2.10"
     },
@@ -532,7 +537,8 @@
         ],
         "work_duration_minutes": 120,
         "required_capability_context": "Workshop repair bench; mechanical capability",
-        "result_and_exclusion": "Restores one band and clears one frame/clamp fault; compatible recipe tags and concurrent capacity remain unchanged."
+        "result_and_exclusion": "Restores one band and clears one frame/clamp fault; compatible recipe tags and concurrent capacity remain unchanged.",
+        "definition_version": 1
       },
       "source_section": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§11.2.2, 11.2.8, 11.2.10"
     },
@@ -619,7 +625,8 @@
         ],
         "work_duration_minutes": 120,
         "required_capability_context": "Workshop repair bench; mechanical capability",
-        "result_and_exclusion": "Restores one band and clears one surface/drive-mount fault; no food/water is processed by repair and safe-water validation remains mandatory."
+        "result_and_exclusion": "Restores one band and clears one surface/drive-mount fault; no food/water is processed by repair and safe-water validation remains mandatory.",
+        "definition_version": 1
       },
       "source_section": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§11.2.2, 11.2.8, 11.2.10"
     },
@@ -690,7 +697,8 @@
         ],
         "work_duration_minutes": 60,
         "required_capability_context": "General hand-work; item.tool.hand.general",
-        "result_and_exclusion": "Restores one band and clears one bed/edge fault; does not prepare soil, plant seeds, irrigate or change yield."
+        "result_and_exclusion": "Restores one band and clears one bed/edge fault; does not prepare soil, plant seeds, irrigate or change yield.",
+        "definition_version": 1
       },
       "source_section": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§11.2.2, 11.2.8, 11.2.10"
     },
@@ -782,7 +790,8 @@
         ],
         "work_duration_minutes": 90,
         "required_capability_context": "General hand-work; item.tool.hand.general",
-        "result_and_exclusion": "Restores one band and clears one containment/shelter fault; animals remain subject to Husbandry safety and care checks; no animal is spawned or restored."
+        "result_and_exclusion": "Restores one band and clears one containment/shelter fault; animals remain subject to Husbandry safety and care checks; no animal is spawned or restored.",
+        "definition_version": 1
       },
       "source_section": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§11.2.2, 11.2.8, 11.2.10"
     },
@@ -853,7 +862,8 @@
         ],
         "work_duration_minutes": 60,
         "required_capability_context": "General hand-work; item.tool.hand.general",
-        "result_and_exclusion": "Restores one band and clears one post/panel fault; does not grant invulnerability or close a required route."
+        "result_and_exclusion": "Restores one band and clears one post/panel fault; does not grant invulnerability or close a required route.",
+        "definition_version": 1
       },
       "source_section": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§11.2.2, 11.2.8, 11.2.10"
     },
@@ -940,7 +950,8 @@
         ],
         "work_duration_minutes": 120,
         "required_capability_context": "Workshop repair bench; mechanical capability",
-        "result_and_exclusion": "Restores one band and clears one hinge/latch fault on the same existing portal; does not create a portal or change access authority."
+        "result_and_exclusion": "Restores one band and clears one hinge/latch fault on the same existing portal; does not create a portal or change access authority.",
+        "definition_version": 1
       },
       "source_section": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§11.2.2, 11.2.8, 11.2.10"
     },
@@ -1027,7 +1038,8 @@
         ],
         "work_duration_minutes": 120,
         "required_capability_context": "General hand-work; item.tool.hand.general",
-        "result_and_exclusion": "Restores one band and clears one platform/rail fault; sightline remains authored and no observer/patrol/intelligence is created."
+        "result_and_exclusion": "Restores one band and clears one platform/rail fault; sightline remains authored and no observer/patrol/intelligence is created.",
+        "definition_version": 1
       },
       "source_section": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§11.2.2, 11.2.8, 11.2.10"
     }
