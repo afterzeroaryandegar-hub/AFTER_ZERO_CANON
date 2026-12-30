@@ -388,6 +388,13 @@ A proposed attack action has:
 
 Exact timings and animation lengths are prototype parameters, not canon.
 
+**Proposed starting attack timing window:**
+- Anticipation / readable wind-up: **0.8–1.1 seconds**.
+- Active contact window: **0.15–0.25 seconds**.
+- Recovery after hit, miss or blocked contact: **1.1–1.5 seconds** before another full attack can begin.
+- A single attack action can emit at most one validated damage/contact event. A bite event still follows the separate single-event identity contract in Section 9.3.1.
+- These timings are deliberately slow enough to communicate danger and allow a responsive player to evade or reposition, but they remain Proposed until combat animation and playability review.
+
 ### 9.3 Hit validation
 
 A successful hit requires a valid attack window and physical contact under the combat system's authoritative hit-resolution rules. Visual animation overlap alone is insufficient.
