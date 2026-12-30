@@ -5,6 +5,31 @@
 
 ## Current checkpoint
 
+### Checkpoint K — Active item-definition reference crosswalk (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** e1939d0159155324a049b13b78ffa83191912453 (Checkpoint J).
+
+**Work completed:**
+- Extracted the 50 unique active item/resource definitions from ITEM_RESOURCE_CONTENT_CATALOG.md §6.6.
+- Compared item.* references in five consumer specifications: Crafting/Construction, Vehicle, Economy/Trade, Agriculture/Husbandry and Survival/Health. Every item reference in the checked set resolved to the active roster; no unresolved or retired item ID was found.
+- Recorded consumer reference counts (16, 7, 10, 5 and 14 respectively; overlapping sets, not additive) and clarified that narrative catalogs do not duplicate item authority with literal item IDs.
+- Updated W7 and the Full-Game Design Completion Audit with the exact review boundary.
+
+**Files changed and commits:**
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 2faceabba5977476d79a38272b6b84949bcf5c0b.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 708ef967a7a2387b0c98d06916334816f012e957.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint pointer update.
+
+**Validation:** deterministic text-token crosswalk over the active item roster and five consumer documents. No exhaustive all-file scan, typed schema validation, recipe execution, loot generation, transaction replay, runtime, save/load, migration, balance test or playtest was run.
+
+**Score/status:** 79/100 documented design coverage unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. No Canon or MVP change.
+
+**Unresolved / exact next action:** continue checking recipe input/output references and item profile compatibility against the active catalog, then reconcile vehicle fuel/cargo/journey references and remaining numerical baselines.
+
+---
+
 ### Checkpoint J — Recipe, equipment, vehicle and logistics identity reconciliation (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
