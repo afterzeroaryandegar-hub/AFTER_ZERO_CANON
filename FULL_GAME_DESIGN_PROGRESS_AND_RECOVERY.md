@@ -3553,3 +3553,26 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** the quantitative water-input gap is bounded at design level, not validated. W7 remains IN PROGRESS. The 100-point closure checklist remains unscored; criterion-level evidence grading is still required. Overall full-game design remains NOT 100%.
 
 **Exact next step:** grade W1–W7 criterion-by-criterion against named source sections, record earned/withheld design-coverage points only where each subcriterion has traceable evidence, and continue the remaining W7 interface audit. Keep approval and production-evidence gates separate.
+
+### Checkpoint BAC — criterion-level W1–W7 design-coverage grading (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 86f9d32e819d2fe50f5d88b036236f62f3d54dab (BAB).
+
+**Work completed:**
+- Re-verified branch tip before work and reviewed the W1–W7 criterion evidence against the authoritative product documents, specialist documents, register, MVP, decisions and W7 dossier.
+- Expanded Audit §4 into criterion-level rows with weights, earned points, exact source-section references and withheld-credit explanations.
+- Current document-coverage score: W1 10/10; W2 12/15; W3 16/20; W4 12/15; W5 11/15; W6 8/10; W7 10/15. Total 79/100 points earned; 21 withheld.
+- Added W7 pass 12 and Audit entry 3.81. The score is document design coverage only; Proposed is not Approved, and no implementation, balance, runtime, save/load, replay, failure-injection, playtest, usability, performance or release evidence is counted.
+- Main withheld areas: proposed cast/ending detail; selected numeric and balance tuning; cross-catalog field/scenario validation; governance/economy balance; final control and asset mapping; field-level persistence/transaction schemas and exhaustive interface closure.
+- W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. MVP unchanged.
+
+**Files changed and commits:**
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 79736bc46f25636aec064ab2121ae97e19a5ba2e (criterion table), followed by a7e0c5655ab1f25d6e0f3757340e1351472697c6 (W7 pass-count and Audit entry 3.81).
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — a1294632a642f66e72c289320abb965823e00109.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — initial BAC checkpoint commit will be reconciled in the immediate follow-up commit.
+
+**Validation:** source-section and document review only. The numerical score was checked to sum to 79/100; it is not a project-completion percentage or production-readiness claim.
+
+**Exact next step:** continue W7's remaining high-risk interface audit: field-level persistence registry, exact transaction schemas/recovery semantics, content-reference compatibility, and unresolved cross-workstream dependencies. Re-score only if traceable design evidence changes; preserve Product Owner approval and production evidence as separate gates.
