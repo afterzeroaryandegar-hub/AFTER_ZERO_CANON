@@ -829,7 +829,7 @@ This section resolves how the 50 item definitions bind to their owning domain re
 **Tag policy**
 - Required broad category tags use the canonical form tag.category.<category_slug>, with category slugs food_drink, medical_care, materials_components, tools_field_equipment, weapons_ammunition, clothing_protection, utility_access_information and agriculture_animal.
 - Functional tags are added only when an owner actually consumes them (for example recipe input, tool capability, ammunition compatibility, storage/perishability, loot eligibility or trade eligibility). Exact tag strings must be declared in the owning schema/register before use; do not infer compatibility from text labels.
-- Empty optional recipe/trade/loot/storage tag arrays are valid when no consuming system requires them. The current per-entry resolution is recorded in §6.15: all 50 active definitions receive exactly one broad category tag, while functional arrays remain empty because current owner contracts resolve by exact item IDs, owner profiles and category/manifest tables rather than item-tag filtering.
+- Empty optional recipe/trade/loot/storage tag arrays are valid when no consuming system requires them. The current per-entry resolution is recorded in §6.15: all 50 active definitions receive one broad category tag plus their declared functional_tags; the current registry contains 72 unique functional tag strings. Exact item IDs and owner-domain profiles remain authoritative.
 
 **Asset reference policy**
 - Every physical definition receives proposed stable reference keys asset.icon.<item_id>.v1 and asset.world.<item_id>.v1. They are identifiers for planned slots, not proof of created art files.
@@ -851,60 +851,13 @@ This mapping is consistent with §§9.1–9.1.1 and 14. It does not make vehicle
 
 **Acceptance rule:** the catalog data export must materialize these deterministic key conventions, resolve every non-N/A owner/profile/tag reference, mark every uncreated asset reference UNASSIGNED_NOT_SHIP, and pass §16.1 static validation. The profile/key policy is Proposed and does not claim localized text or art assets have been produced.
 
-## 6.15 Per-entry category and functional-tag resolution — PROPOSED
-
-This section resolves the current tag arrays for the exact 50 active definitions in §6.6. It follows the common schema in §4.1 and the consumer rule in §6.14. The tag arrays are data fields, not permission to infer behavior from display names.
-
-**Current owner-consumer audit**
-- Crafting §4.2 and §4.2.1 resolves recipe inputs/outputs by exact item_id and quantity/alternative; recipe-family tags classify recipes and do not replace item compatibility.
-- Economy §§7.1.3–7.1.5 resolves stock/loot from the finite building-archetype category matrix, instance history, manifest, scenario and deterministic seed. It does not filter item eligibility through item loot/trade tags.
-- Storage/perishability and contamination behavior resolve through the owning batch, condition, freshness, provenance and domain records. No current storage rule consumes an item storage_tags filter.
-- Weapon/ammunition compatibility, tool capability, protective effects, treatment eligibility and crop/animal behavior resolve through the exact owner profiles and item_id crosswalks in §6.14 and the specialist documents. A tag must not duplicate or override those authorities.
-
-**Broad category tags**
-
-Every active item receives exactly one `tags[]` category tag. The exact ID membership is:
-
-| Canonical category tag | Count | Active item IDs |
-|---|---:|---|
-| tag.category.food_drink | 8 | item.food.basic.ration; item.food.preserved; item.food.fresh.produce; item.food.raw.ingredient; item.food.prepared.meal; item.water.safe.drink; item.water.untreated; item.water.treated |
-| tag.category.medical_care | 4 | item.medical.dressing; item.medical.general; item.medical.special.infection; item.tool.medical.kit |
-| tag.category.materials_components | 11 | item.material.wood.raw; item.material.wood.processed; item.material.metal.scrap; item.material.metal.component; item.material.fastener; item.material.textile; item.material.glass; item.material.electrical; item.material.mechanical; item.material.fuel; item.material.lubricant |
-| tag.category.tools_field_equipment | 4 | item.tool.hand.general; item.tool.cutting; item.tool.fastening; item.tool.agriculture |
-| tag.category.weapons_ammunition | 7 | item.weapon.melee.improvised; item.weapon.melee.utility; item.weapon.melee.purpose; item.weapon.firearm.compact; item.weapon.firearm.long; item.ammo.compact; item.ammo.long |
-| tag.category.clothing_protection | 6 | item.gear.clothing.weather; item.gear.footwear; item.gear.gloves; item.gear.head.protective; item.gear.body.protective; item.gear.carry.pack |
-| tag.category.utility_access_information | 5 | item.utility.battery; item.utility.light.portable; item.utility.communication.local; item.utility.key.access; item.document.field.record |
-| tag.category.agriculture_animal | 5 | item.agriculture.seed.batch; item.agriculture.compost; item.animal.feed; item.animal.product.egg; item.animal.product.milk |
-| **Total** | **50** | **Exactly the active §6.6 roster; no legacy alias or retired candidate is included.** |
-
-**Functional arrays for the current 50-definition release**
-
-For every active definition at catalog revision `item_catalog.full_game.v1`, definition version 1 and Proposed status, the current resolved values are:
-- `recipe_tags = []`: exact item_id and quantity/alternative references are authoritative for all nine recipes; no generic item-tag input matcher is currently specified.
-- `trade_tags = []`: Economy uses explicit resource category, stock/manifest and owner rules; no current trade-tag consumer is defined.
-- `loot_tags = []`: Economy's 18-archetype category eligibility and deterministic stock resolver are authoritative; no per-item loot-tag filter is defined.
-- `storage_tags = []`: freshness, safety, contamination, condition, batch and persistence policies are owned by the relevant domain records; no storage-tag filter is defined.
-- The `tags[]` category tag is mandatory and exactly one per active item. It is for broad classification only and cannot grant recipe, trade, loot, storage, equipment, weapon or service eligibility.
-
-**No parallel compatibility namespace**
-- Weapon profile IDs WPN_MELEE_IMPROVISED, WPN_MELEE_UTILITY, WPN_MELEE_PURPOSE, WPN_FIREARM_COMPACT and WPN_FIREARM_LONG, and ammunition use-profile IDs AMMO_COMPACT and AMMO_LONG remain in their existing profile fields as defined by §6.14. They are not copied into tag arrays.
-- Tool capability, medical eligibility, treatment safety, water provenance, crop identity, feed/product compatibility and repairability remain exact owner references or metadata in their authoritative documents; this section adds no inferred functional tag.
-- If a future owner introduces a real tag consumer, it must first declare the exact namespace, allowed values, semantics, versioning and validation rules in that owner schema. Only then may the relevant array become non-empty through a catalog revision. Tags never replace exact IDs, profiles or transaction references.
-
-**Acceptance and validation**
-1. Parse the active §6.6 roster and require exactly 50 unique active item IDs.
-2. Require exactly one valid `tag.category.*` value per active item and require category membership to match the eight groups above.
-3. Require `recipe_tags`, `trade_tags`, `loot_tags` and `storage_tags` to be arrays; for this release, require each to be empty unless a cited owner schema revision adds a consuming rule.
-4. Reject unknown tag strings, duplicate category tags, legacy/retired IDs, tags used as a substitute for exact item/profile references, and any tag with no declared consumer.
-5. Preserve the distinction between tag resolution and actual machine-exported typed records, localization/assets/rights, and automated repository-wide validation; those deliverables remain open.
-
-**Status:** this section resolves the current tag-array semantics at documentation level. It does not claim that 50 machine-readable records have been emitted or validated. All values remain Proposed pending domain-owner and Product Owner review.
-
 ### 6.15 Proposed functional tag registry and per-entry arrays — PROPOSED
 
 This section assigns deterministic functional tags to all 50 active item definitions. Tags are lookup/compatibility metadata only: they do not replace exact item_id references, create new behavior, grant eligibility, or authorize substitutions. Every consuming system must still validate the exact item definition/version and its owner-domain rules.
 
 **Tag contract**
+- Canonical ItemDefinition `tags[]` is the sorted, unique union of the item's one `category_tag` and its §6.15 `functional_tags`. The Proposed JSON export keeps `category_tag` and `functional_tags` separately for audit readability and also emits the normalized `tags[]` array.
+- `recipe_tags[]`, `trade_tags[]`, `loot_tags[]` and `storage_tags[]` are optional owner-specific projections; they remain empty in this release because the current consumers use the shared `tags[]` vocabulary plus exact item/profile checks. Do not duplicate the same tag into multiple arrays.
 - Namespace: tag.<domain>.<role>, lowercase ASCII, stable and language-independent.
 - Tags are assigned only where an existing owner system consumes the declared function: Survival/Medical, Crafting, Combat, Inventory/Equipment, Vehicle, Access/Quest or Agriculture/Husbandry.
 - Every active item has the broad category tag from §6.14 plus the exact functional tags in the table. Empty functional arrays are not used in this baseline; where a definition has no gameplay tag consumer, its functional array is explicitly N/A with rationale.
