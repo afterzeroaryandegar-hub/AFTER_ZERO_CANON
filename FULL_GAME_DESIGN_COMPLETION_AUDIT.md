@@ -243,6 +243,13 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Preserved the already-approved bite-only infection, 24-hour active + 48-hour critical window, cold below 5°C, heatstroke above 30°C, slow non-running zombies and no window entry.
 - Resume by refetching latest files and performing the cross-document comparison; no implementation is authorized. Overall design remains NOT 100%.
 
+### 3.19 Progress update — 2026-12-30 (W3 survival, infection, zombie and combat integration)
+
+- GDD 19.3.1 now aligns community consumption/population/reserves with FDSU/WDSU and the three-community model; special-medicine access wording reflects the actual one-entitlement primary/fallback rule.
+- Confirmed hunger, thirst, fatigue, exposure, illness, injury, bite-only infection, 24/48-hour infection timing, physician treatment, physical bite damage and no-window-entry rules align across GDD and their specialist documents.
+- GDD zombie movement/perception ranges remain Proposed and are correctly treated as proposal anchors by Zombie AI; combat damage formula/final weapon tuning remains open while the 15 HP bite / 10 HP ordinary attack boundary is fixed.
+- Movement/camera source and remaining numeric references still require audit. W3 remains partial; full design remains NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
