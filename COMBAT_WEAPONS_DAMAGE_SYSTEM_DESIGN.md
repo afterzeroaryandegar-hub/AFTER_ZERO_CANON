@@ -209,6 +209,20 @@ Melee weapons are tuned by:
 
 No single melee weapon should dominate every dimension.
 
+**Proposed damage bands by the three active weapon roles (aligned to GDD 19.3.1):**
+
+| Weapon role | Proposed base damage | Intended distinction |
+|---|---:|---|
+| Improvised melee | 15–20 | Early access; low reliability and shorter useful life |
+| Utility melee | 20–25 | Balanced tool/weapon trade-off; work and combat share one condition record |
+| Purpose-built melee | 30–40 | Highest melee impact; greater commitment/noise/carry burden |
+| Compact firearm | 25–35 | Lower impact/reach; lighter and easier to handle |
+| Long firearm | 35–45 | Higher impact/reach; heavier, louder and slower to aim |
+
+- Apply GDD hit-region multipliers after base damage: head 2.0×, torso 1.0×, limbs 0.6×. These are proposed anchors, not a final damage formula.
+- Weapon condition uses the shared item profile: Damaged applies the 15% primary-effectiveness reduction; Unusable cannot be used. Do not add a second condition multiplier in Combat.
+- The exact armor/resistance formula and final per-weapon values remain open for controlled balance review.
+
 ## 7. Firearms
 
 Firearms provide reach and strong immediate threat response but create noise, consume scarce ammunition, require handling discipline, and may attract additional danger.
