@@ -271,13 +271,13 @@ A display name or item tag must never be sufficient authority to execute a gamep
 | Concern | Owner | Catalog responsibility |
 |---|---|---|
 | Definition identity | Content registry | Stable ID/version and validation |
-| Inventory quantity | Inventory | Stack and custody runtime state |
+| Inventory quantity and item condition | Inventory | Item/stack instance state and custody across carried and stored locations |
 | Carry weight | Inventory | Read unit weight |
 | Consumption effect | Survival | Resolve item effect and need changes |
 | Medical use | Health/Medical | Validate treatment and apply state |
 | Weapon behavior | Combat/Weapon | Read weapon profile and compatibility |
 | Crafting recipe | Crafting | Reference inputs/tools/outputs |
-| Storage/spoilage | Economy/Storage | Own location, quantity and degradation |
+| Storage/site-stock accounting and spoilage scheduling | Economy/Storage | Owns site-level stock records, storage locations, reservations, transfers and spoilage scheduling; references Inventory-owned item/stack quantity and condition without duplicating them |
 | Trade | Economy | Validate exchange eligibility and value |
 | Agriculture | Agriculture | Produce item output through transaction |
 | Vehicle fuel/cargo | Vehicle/Logistics | Consume fuel and move cargo by transaction |
