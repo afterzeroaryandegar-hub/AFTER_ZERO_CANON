@@ -3268,3 +3268,31 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W7 IN PROGRESS; W4 remains a specification-level closeout candidate; W5 remains open; overall design is not 100%.
 
 **Exact next step:** continue W7 review of remaining specialist open sections, focusing on skill/knowledge, quest catalog, world/environment and audio/art production boundaries.
+
+
+### Checkpoint BAR — W7 environment and main-quest alignment (2026-12-30)
+
+**Work completed:**
+- Updated Environment's delegated worklist to acknowledge the existing Proposed climate and calendar/season specification; remaining work is validation, prototyping and integration, not inventing a second climate/calendar design.
+- Updated Main Quest Catalog with the director's working recommendation to retain 16 bounded main-quest functions unless a demonstrated duplicate outcome, continuity conflict or non-distinct function is found.
+- Recorded both changes in the W7 integration dossier.
+
+**Files changed:**
+- WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md
+- MAIN_QUEST_CATALOG.md
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md
+
+**Commits:**
+- Environment: 86684d71d2404ac5bec85293773e20b604eb5f96
+- Main Quest Catalog: 3e741eb94acf8a1cf768bebbf22704312aefd42c
+- W7 dossier: 07ae5b7e53a1cd44c9cbfdffd6d2a1eaee3922b7
+- Audit: 6902d9664e0a6a3ef80e87c374b4674d61246dfe
+- Recovery: recorded below.
+
+**Validation:** static review only; no simulation, playtest or Product Owner approval.
+
+**Status:** W7 IN PROGRESS; W4 specification closeout candidate; W5 remains open; overall design not 100%.
+
+**Exact next step:** continue W7 review of the remaining specialist worklists, especially character/legacy, world layout, regional simulation, zombie behavior, audio/art and persistence.
