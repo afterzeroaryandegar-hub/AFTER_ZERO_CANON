@@ -812,3 +812,16 @@ The logical shipment header and manifest-line reference contract is now specifie
 Vehicle-local trunk loading is only an Inventory custody/location transfer and does not create a Logistics shipment unless it is part of a committed origin-to-destination operation.
 
 **Validation boundary:** static contract reconciliation only. Exact serialized schema/types and failure-tested participant commit protocol remain technical design work. No runtime shipment, partial delivery, custody transition, return/loss, crash recovery, save/load or multi-leg simulation was run. Multi-leg transshipment and relay depots remain out of scope; no MVP change.
+
+---
+
+## 34. Vehicle cargo-mass aggregation and bulk-stock eligibility — Proposed
+
+Vehicle §9.1 now defines cargo mass as the sum of committed cargo quantities multiplied by the standardized carried-unit weights in ITEM_RESOURCE_CONTENT_CATALOG.md §6.12, including packaging already included in each unit. Vehicle capacity is checked against this derived cargo-only mass; passenger mass remains excluded under the existing deliberate abstraction.
+
+- Moving an item from player/site custody into vehicle custody transfers the same physical quantity once; it cannot remain counted in both locations.
+- Portable fuel counts by its standardized 0.75 kg per litre valid-container unit; fuel already in the vehicle tank is excluded from cargo mass.
+- Abstract FDSU/WDSU and uncontained bulk site quantities are not directly loadable. A valid physical portable unit/container conversion profile is required; no packaging, container, liquid mass or stock is implicitly created.
+- The three vehicle archetypes gain no assumed bulk-liquid tank, freight module or new capacity class. A stock type without a valid carried-unit profile fails closed for vehicle loading.
+
+**Validation boundary:** static crosswalk against Vehicle §4.0.1/§9.1 and Item Catalog §6.12 only. No executable load calculator, transfer, capacity-boundary, container, save/load or runtime test was run. Proposed values and MVP scope remain unchanged.
