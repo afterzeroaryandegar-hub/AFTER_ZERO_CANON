@@ -1495,20 +1495,6 @@ A targeted scan across 12 key content/persistence documents found no old buildin
 
 ---
 
-## 17. Spatial content and construction-definition coverage — 2026-12-30
-
-The spatial/content identity pass now records:
-- 18 building archetype definitions, with 27 historical candidate IDs explicitly dispositioned.
-- 9 reusable landmark role definitions and 10 reusable POI role definitions.
-- 23 room archetypes; room instances remain local-key children of their owning building definition/version.
-- 5 proposed construction project-definition families and 12 proposed functional module definitions.
-
-Static validation confirmed unique IDs and valid lowercase dotted token grammar for all 9 landmark, 10 POI, 5 project and 12 module definitions; 23 room IDs were enumerated with no duplicate room role. The catalog distinguishes definitions from world-scoped placed instances and from local room/portal keys.
-
-**Remaining gap:** this does not complete exact landmark/POI placement, room-by-room layouts, module footprints, capacities, costs, build times, durability, upgrade balance or procedural placement fairness. Those require bounded authored production data and later validation. The new rosters remain Proposed and do not change MVP scope.
-
----
-
 ## 17. Landmark, POI, room, construction and route identity audit — partial, PROPOSED
 
 A targeted static crosswalk across nine current owner/consumer documents established the following documentation evidence:
