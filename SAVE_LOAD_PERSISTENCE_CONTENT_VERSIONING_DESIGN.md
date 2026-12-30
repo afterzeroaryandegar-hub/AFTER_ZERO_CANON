@@ -420,52 +420,35 @@ The transaction ledger is not intended to become a full accounting simulation. P
 
 ### 11.1 Minimum durable transaction record — PROPOSED
 
-A transaction that can change persistent quantities, custody, health, world state, obligations or one-time consequences must have a stable identity and a durable outcome record owned by the domain that owns the operation. This is a logical record contract, not a requirement for a global event bus, database, distributed service or new MVP save field.
+The shared logical field names and bounded state model are defined in CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §5.9. This section applies that contract to persistence; it is not a frozen serialization schema.
 
-Minimum fields, where applicable:
-- `transaction_id`: globally unique within the world/save history; never reused;
-- `transaction_type` and `record_schema_version`;
-- `owner_system_id`: the domain that owns the operation's lifecycle and canonical outcome record;
-- `idempotency_key`: stable key derived from the operation's authored identity/context, not a retry counter;
-- `created_world_time` and, where relevant, last transition time;
-- `status`: Requested, Prepared, CommitDecided, Committed, Aborted, or RecoveryRequired;
-- `participant_refs[]`: stable references to participating owner records/instances;
-- optional source/destination references and requested deltas, using the participants' domain IDs and units;
-- optional committed-result/effect references and a bounded failure/recovery reason.
+A transaction that can change persistent quantities, custody, health, world state, obligations or one-time consequences must have a stable identity and durable outcome record owned by the domain that owns the operation. The minimum logical fields are:
+- `transaction_id`, `transaction_kind`, and `contract_version`;
+- `owner_domain` and `idempotency_scope`;
+- `state` and `requested_world_time`, plus `committed_world_time` only after success;
+- `recovery_policy` and a stable `result_ref` when a terminal result exists;
+- typed `source_ref`, `destination_ref`, `input_refs`, and `output_refs` only where the operation has those endpoints;
+- bounded `domain_payload` only for the owning domain's validation and recovery details.
 
-Fields that do not apply are omitted; this is a common minimum envelope, not a mandate to force all domains into one identical detailed payload. A participant's own record remains authoritative for its state. The coordinator/outcome owner records transaction lifecycle and references; it does not become the owner of another domain's stock, health, membership, inventory or world state.
+Domain-specific state remains with its authoritative owner. The transaction owner records lifecycle, outcome and participant references; it does not become the writer of another domain's stock, health, membership, inventory or world state. Field labels are logical contract names; serialization spelling, types, and exact payloads require technical review before implementation.
 
 ### 11.2 Logical commit and crash recovery — PROPOSED
 
-For a single-owner operation, the owner validates preconditions, records the unique operation identity, applies the state change once, and commits the result as one logical boundary. For a multi-owner operation, use a bounded prepare/commit protocol coordinated by the domain that owns the operation:
-1. Validate all participants and references; no participant mutates committed state during validation.
-2. Record the transaction identity and prepare/reservation intent. Each participant acknowledges preparation idempotently using the same transaction ID.
-3. If any required participant cannot prepare, record Aborted and release only reservations created by this transaction. No committed effect is applied.
-4. Once all required participants are prepared, record the durable CommitDecided outcome. This is the point after which recovery must finish the same transaction, not silently roll it back.
-5. Apply each participant's committed effect idempotently; persist participant acknowledgements against the same transaction ID.
-6. Mark the owner record Committed only after every required participant has acknowledged. Replaying a committed ID returns its stored result.
+Use the bounded state model from Matrix §5.9:
+- `requested`: intent recorded; preconditions not yet accepted;
+- `validated`: all required preconditions and source/destination reservations are accepted, but no terminal effect is committed;
+- `recovery_pending`: interruption left a durable nonterminal record; its declared recovery policy must run before dependent simulation resumes;
+- `committed`: terminal success; replay returns the stored result without applying effects again;
+- `aborted`: terminal no-effect outcome with a reason; replay returns the same outcome.
 
-On restore, a transaction without CommitDecided is safely aborted or resumes preparation only where the operation explicitly allows it; its temporary reservations are reconciled. A transaction with CommitDecided is completed idempotently before dependent gameplay resumes. A transaction marked RecoveryRequired blocks only the dependent operation/domain from being treated as complete; it must not fabricate success or discard the prior committed state. The full-game implementation must define exact participant ordering and failure behavior for each transaction family.
+Allowed transitions are `requested → validated → committed`, `requested → aborted`, `validated → committed`, and `validated → aborted`. Interruption may move a nonterminal record to `recovery_pending`, which must deterministically resolve to `committed` or `aborted`. Terminal states are immutable.
 
-This contract is Proposed and must be validated with crash/failure-injection tests before implementation claims. It does not alter the approved synchronous MVP save architecture or its payload.
+For a single-owner operation, the owner validates preconditions, applies the change once, and persists its terminal result at one logical commit boundary. For a multi-owner operation, all participants validate their own state and acknowledge the same transaction identity; the authoritative owner records the outcome and references each participant's committed result. A retry checks the owner's outcome before attempting another write. If a true single logical commit boundary cannot be guaranteed, the operation-specific design must define a recoverable prepare/commit protocol and failure tests before implementation; this generic contract does not mandate a distributed transaction framework.
 
+An interrupted nonterminal operation follows its declared recovery policy. It must not be guessed successful, silently dropped, or allowed to duplicate source debit, destination credit, reservation release, custody transfer or domain consequences. The owner marks the operation committed only when all required participant results are reconciled; otherwise it remains recoverable and cannot be presented as complete.
 
+This contract is Proposed and must be validated with replay and failure-injection tests before implementation claims. It does not alter the approved synchronous MVP save architecture or its payload.
 
-
-### 11.1 Common transaction record contract — Proposed cross-reference
-
-The Cross-System State Ownership & Compatibility Matrix §5.9 defines the proposed common transaction envelope and bounded recovery states. This persistence design adopts that contract as the design reference, not as a frozen serialization schema.
-
-For every persistent operation with duplication or partial-commit risk:
-- persist a stable transaction identity and owning domain; retries and restore replay must reuse that identity;
-- persist the operation kind, contract version, idempotency scope, bounded state and authoritative world-time basis;
-- retain typed source/destination and input/output references where applicable, plus the owning domain's recovery policy and result reference;
-- keep domain-specific payload and mutable state with the domain that owns them; references do not create duplicate copies;
-- resolve a nonterminal interrupted record through its declared recovery policy before dependent simulation resumes;
-- treat committed and aborted records as immutable terminal outcomes; a replay returns the prior result;
-- reconcile source debit, destination credit, reservations, custody and consequence references against the same transaction identity.
-
-The common envelope does not require every operation to have physical source/destination fields, does not introduce a universal event bus, and does not prescribe a distributed transaction framework. The implementation must prove the chosen logical commit/recovery behavior through failure-injection and replay tests. MVP persistence remains unchanged.
 
 ## 12. Scheduled events and background progress
 
