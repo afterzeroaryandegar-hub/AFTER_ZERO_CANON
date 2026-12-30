@@ -1,10 +1,10 @@
 # AFTER ZERO — Specialist Document Register & Cross-System Consistency Review
 
 - Status: **WORKING PRODUCTION REGISTER — UPDATED AGAINST GDD 1.1 COMPLETION BRANCH**
-- Review date: 2026-12-29
+- Review date: 2026-12-30
 - Repository: `afterzeroaryandegar-hub/AFTER_ZERO_CANON`
-- Branch: `gdd/complete-canon-2026-12-29`
-- Root inventory at latest review: 49 Markdown files (33 specialist documents and 16 core/operational documents), including the Persian GDD reading summary, documentation review/order guide, content identity contract, production readiness report and MVP acceptance traceability register.
+- Branch: `docs/documentation-organization-2026-12-29`
+- Root inventory at latest review: 52 Markdown files — 33 specialist documents, 16 core/operational documents, 2 full-game design audit/recovery records, and 1 legacy audio overview retained for traceability. The controlling detailed audio specification is AUDIO_MUSIC_SOUNDscape_BIBLE.md.
 - Purpose: maintain the authoritative document map, identify coverage and duplication, record cross-system invariants and separate design readiness from implementation evidence.
 - This register does not approve Proposed documents, change product decisions or expand MVP 0.1.
 
@@ -122,7 +122,7 @@ This is a document-level review of authority boundaries and major system interfa
 ### 4.4 Environment and survival
 - Environment owns weather, season and ambient conditions; Survival/Health owns exposure and health effects.
 - Approved human thresholds remain cold danger below 5°C and heatstroke danger above 30°C.
-- GDD 1.1 proposes four seasons in a 360-day year (90 days each); this is Proposed, while the opening season and exact climate remain unspecified.
+- Gregorian and Solar Hijri are accurate display calendars over one authoritative in-game timeline. Solar Hijri seasonal blocks are Spring 93 days, Summer 93 days, Autumn 90 days and Winter 89/90 days; Gregorian UI shows corresponding dates. The Proposed temperate four-season climate is in Environment §7.7; opening date/season/weather remain narrative choices.
 - Crop thresholds must be crop-specific; human thresholds are not agricultural rules.
 - Avoid parallel weather clocks or duplicate environmental modifiers.
 
@@ -144,7 +144,7 @@ This is a document-level review of authority boundaries and major system interfa
 ### 4.7 Narrative, factions, characters and succession
 - Truth, character knowledge, belief and rumor remain distinct.
 - The city is fictional and compact; proposed faction names, leaders, histories and exact locations are not Canon.
-- GDD 1.1 proposes 3–4 major groups; the six dossiers are optional role templates that may be merged, represented by networks/independent survivors, or omitted.
+- The Proposed baseline contains exactly three primary communities: Common Ground, Relay Network and The Works. Medical, watch/security and food-production are integrated service/work roles, not separate factions. Legacy dossier IDs remain trace references only.
 - Character identity, skills, traits and knowledge are distinct state concepts.
 - A successor does not automatically inherit the deceased character's personal skills; shared knowledge and teaching may preserve selected capability.
 - Eligibility thresholds and detailed legacy mechanics remain Proposed.
@@ -188,9 +188,9 @@ This is a document-level review of authority boundaries and major system interfa
 ### Product/world
 - City identity is resolved as fictional and compact; no real city, country, coordinates or detailed geographic backstory is required.
 - Exact authored district layout, routes, limited landmark roster and final building placement remain delegated content work, not Product Owner blockers.
-- Opening season, starting weather and exact fictional climate remain unspecified; the four-season/360-day model in GDD 1.1 is Proposed.
+- The broad fictional temperate four-season climate profile is Proposed in Environment §7.7; opening date, season, initial temperature and weather remain undecided.
 - Cause of collapse, origin of infection and exact historical timeline intentionally remain unknown unless a future story requirement justifies a concrete proposal.
-- Final faction names, leaders, locations and relationships remain Proposed; GDD 1.1 targets only 3–4 major groups in the compact city.
+- The three-community structure is the current Proposed baseline; names, leaders, relationships and scenario-specific presence remain Proposed pending Product Owner review.
 - Final named character roster and narrative canon remain Proposed.
 
 ### Systems/content/balance
@@ -245,14 +245,14 @@ No new Product Owner question is raised by this register. Existing unresolved it
 
 ## 8. Review limitations and evidence
 
-This revision includes a root inventory check (49 Markdown files: 33 specialist documents and 16 core/operational documents), six focused semantic-audit phases, a focused consistency scan across all 33 specialist documents, and targeted reads of the GDD and high-risk cross-document authorities. Corrections were applied where older documents contradicted GDD 1.1.
+This revision includes a root inventory check (52 Markdown files: 33 specialist documents, 16 core/operational documents, 2 full-game design audit/recovery records and 1 legacy audio overview), six focused semantic-audit phases, a focused consistency scan across the 33 registered specialist documents, and targeted reads of the GDD and high-risk cross-document authorities. Corrections were applied where older documents contradicted the current GDD 1.1 and later committed design checkpoints.
 
 **Cross-document invariants reconciled in this pass:**
 - Fictional, compact city identity; no real-world city/country or elaborate geography required.
 - Four GDD narrative stages mapped to the outline's five sub-movements; four ending families separated from succession/open-world continuation states.
 - Three Proposed starting scenarios on the same map and starting home.
-- Three-to-four major groups in the compact city; six faction dossiers retained only as optional role templates.
-- Four-season / 360-day / 90-day seasonal model consistently marked Proposed; opening season and exact climate remain unspecified.
+- Exactly three primary communities in the compact city; medical, watch/security and food-production roles are integrated services/work units, not additional factions.
+- Dual Gregorian/Solar Hijri calendar displays share one world-time sequence; the proposed temperate four-season climate and five primary weather states are documented. Opening date/season/weather remain undecided.
 - Guaranteed special-infection-medicine access path with deterministic primary source and non-duplicating fallback; no mandatory fixed location or easy route.
 - No separate Stamina pool/bar; combat references existing Fatigue/Health rules only.
 - Three broad proposed vehicle families and abstract daily community consumption baseline aligned across their owning documents.
