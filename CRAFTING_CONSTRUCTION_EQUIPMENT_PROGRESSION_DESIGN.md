@@ -688,9 +688,9 @@ Only the narrowest implementation necessary to support already-approved MVP inte
 
 ## 23. Open design questions
 
-- What is the final equipment category and recipe catalog?
-- Which actions are hand-crafted and which require a station?
-- What is the smallest useful set of workstations?
+- Validate the proposed 50-item equipment/resource catalog and nine representative recipe families against loadouts and resource fairness.
+- Validate the hand-work/general-work-surface/workshop-bench/food-processing boundaries; the proposed station roster is three actual workstation classes plus valid hand work.
+- Tune recipe input/output quantities and durations through representative scenario balance; do not expand the recipe families without a clear gameplay need.
 - Which equipment categories need condition tracking?
 - How many upgrade choices create meaningful decisions without excessive complexity?
 - What is the final bounded construction placement model?
