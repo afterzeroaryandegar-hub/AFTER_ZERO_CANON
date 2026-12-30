@@ -1394,6 +1394,17 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 - Targeted static document review only. No executable validator, implementation, runtime, save/load, replay, migration, failure-injection, simulation, playtest, usability or performance test was run.
 
 
+### 3.89 W7 Construction instance identity and Narrative applied-effect reference integrity (2026-12-30)
+
+- Added a Proposed world-scoped `construction_project_id`, exact project/module definition ID+version references and stable `module_instance_id` to the Construction persistence contract. Required site/anchor/material transaction dependencies are distinguished from optional presentation/decorative references; restore validates identities and claims without replaying completed placement or material consumption.
+- Expanded Matrix §9.1 to list project and module instance fields and distinguish Construction project/module state from World/Building authored anchors, Economy/Storage stock/reservations, Inventory carried materials and Crafting/Production work-order/output-claim state.
+- Added stable applied-effect IDs and owning-domain references to the Main Quest and Side Quest/Dynamic Event persistence handoffs. Required outcome/reward/source/destination/transaction references must resolve before commit; optional ancillary Narrative dependencies use explicit deterministic skip/fallback.
+- Clarified that Narrative's effect ledger is provenance/idempotency metadata, not duplicate ownership of domain consequences. Missing optional Narrative references cannot invalidate, revoke, duplicate or roll back a committed physical reward; its authoritative Inventory/Economy transaction and custody/stock record remain controlling.
+- No new global ID namespace, frozen serialized schema, migration, MVP field, payload or approved MVP restore-order change. Full-game additions remain Proposed.
+- W7 pass 20 records this targeted reconciliation. Score remains 79/100; no points added because typed schemas, automated validation, exhaustive reference closure and executable construction/reward replay and recovery evidence remain open.
+- Targeted static document review only. No validator, implementation, runtime, save/load, replay, migration, failure-injection, simulation, playtest, usability or performance test was run.
+
+
 ### 3.88 W7 Construction output claims and Narrative reward identity/version crosswalk (2026-12-30)
 
 - Clarified the distinction between authored definition version, domain record-schema version and catalog/manifest revision for recipes, main quests, side quests and dynamic events. Added quest/side-quest/dynamic-event definition version to the Matrix compatibility dimensions.
