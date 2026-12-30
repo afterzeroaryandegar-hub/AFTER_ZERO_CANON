@@ -60,7 +60,8 @@ The movements are thematic groupings, not chapter locks. A scenario may reorder,
 
 Every implemented quest must use a stable ID independent of its display title or localization. The following fields are mandatory at production handoff:
 
-- **Quest ID / Version:** Stable identifier and content schema version.
+- **Quest ID / Definition Version:** Stable quest definition ID plus a positive integer definition version scoped to that ID. The definition version identifies authored quest meaning and is immutable once referenced by a supported save.
+- **Record Schema Version:** The serialized/runtime quest-state record schema version, tracked separately from quest definition version, catalog/manifest revision, save-schema version and game build.
 - **Movement / Thread:** One primary movement and one or more MN references.
 - **Purpose:** Player-facing and dramatic purpose.
 - **Trigger / Prerequisites:** World-state conditions; distinguish hard gates from optional clues.
@@ -95,7 +96,7 @@ Approach options are not a checklist to force into every quest. Each card should
 ### 2.3 Persistence and continuity minimum
 
 For any quest with persistent consequences, save at minimum:
-- Quest ID and content version.
+- Quest definition ID and exact definition version; quest-state record schema version is tracked separately.
 - Current state and completed objective flags.
 - Trigger source and relevant scenario ID/version.
 - Choice/outcome IDs and the information available when chosen.
