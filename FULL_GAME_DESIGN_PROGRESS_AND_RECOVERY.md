@@ -767,3 +767,34 @@ Medical, security, agriculture and logistics remain building/service functions, 
 **Current status:** W4 has the functional item roster, category/building distribution, source classes and scenario fairness rules drafted. Remaining W4 work includes exact item weights/stack/condition data, recipe inputs/outputs/durations, loot placement balancing, and vehicle archetype data. W3 and W5–W7 remain incomplete; W1 remains in progress. Overall design remains NOT 100%. No implementation is authorized.
 
 **Exact next action:** audit the vehicle system against the three-family roster, the compact city road topology and resource distribution. Define only the minimum vehicle archetype variants, fuel/condition/cargo/repair categories, and availability states; ensure vehicles do not create a fourth family, an oversized transport network or a mandatory travel requirement. Then checkpoint.
+
+
+### Checkpoint X — Three-archetype vehicle roster and world availability (2026-12-30)
+
+Completed the vehicle roster integration against the three-family GDD direction, compact four-area city, finite item/resource catalog and route system.
+
+**Vehicle roster now bounded to exactly three proposed archetypes:**
+- VEH_PASS_01 — compact passenger car; 4 seats including driver; low enclosed cargo; standard-road access.
+- VEH_UTIL_01 — utility pickup; 4 seats including driver; medium exposed cargo; standard-road and moderate rough-surface access.
+- VEH_CARGO_01 — light cargo van; 3 seats including driver; high enclosed cargo; standard-road access with rough/narrow restrictions.
+- No separate ambulance, tow truck, bus, armored vehicle, military vehicle, two-wheeler or heavy-truck class in the baseline.
+- Specialist medical/maintenance/recovery uses are job or fit-out variants of the three families, not a fourth archetype.
+- All three use one common vehicle-fuel family; no petrol/diesel/grade split or alternative propulsion in the baseline.
+- Vehicle instance distribution is mapped to the four city areas; no exact count or guaranteed working/fueled vehicle is assumed in any scenario.
+- S01 may have no working vehicle near the starting home; S02 may expose vehicles in the existing city areas; S03 may restrict/damage/block vehicles through actual world state. The main game remains playable on foot and no quest/ending requires vehicle ownership.
+- Vehicle repair parts reuse the shared item catalog (mechanical/metal, electrical/battery, glass, lubricant and fuel); no separate bolt/hose/fuse inventory catalog is introduced.
+- Condition, fuel, cargo custody, access/ownership and availability remain separate states; no duplicated vehicle health or fuel state.
+
+**Files changed:**
+- VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md — added three exact proposed archetypes, seats/cargo/route trade-offs, one-fuel-family rule, four-area distribution, scenario availability and shared repair-part crosswalk.
+- ITEM_RESOURCE_CONTENT_CATALOG.md — aligned the shared fuel definition with the one-family vehicle baseline.
+
+**Content commits:**
+- Three vehicle archetypes and fuel simplification: 3aca7a606e21a9a481fd9e247328da0aec94b334
+- Shared fuel alignment: 05dd5efa59bcd8fa1617d6af31829f87bea187d7
+- Vehicle distribution/scenario availability: 571e3960405c9e2145173e513580fe931f339c51
+- Vehicle repair part crosswalk: 196b8d50275984baf9124020e1d1803c01665cfd
+
+**Current status:** W4 now has a proposed 50-definition item/resource roster, four crop archetypes, two optional animal group archetypes, three vehicle archetypes, a compact weapon/ammunition roster, nine recipe families, three crafting workstation classes, 18-building distribution matrix and finite/renewable source classes. W4 remains in progress for exact item/vehicle data, recipe inputs/outputs/durations, loot placement balancing and production/capacity values. W3 and W5–W7 remain incomplete; W1 remains in progress. Overall full-game design remains NOT 100%. No implementation is authorized.
+
+**Exact next action:** audit the remaining W4 catalogs for cross-system completeness: weapon item definitions against combat roles, agriculture outputs against item categories, crafting recipes against actual inputs/outputs, and vehicle repair/fuel/cargo against economy ownership. Then identify the next largest content gap without reopening already bounded categories or expanding the city/rosters. Checkpoint each meaningful completion.
