@@ -678,3 +678,48 @@ Completed the first W4 content-catalog design unit. The former item/resource cat
 **Current status:** W4 is in progress. The functional item/resource roster, crop/animal archetype proposal, weapon/ammunition roles and vehicle family cross-check are drafted. Exact recipe catalog, crafting workstation roster, loot/distribution tables, vehicle archetype detail, per-item weights/stack/condition values, and final resource substitutions remain open. W3 and W5–W7 remain incomplete; W1 remains in progress. Overall full-game design remains NOT 100%. No implementation is authorized.
 
 **Exact next action:** reconcile the 51-definition roster with the economy/resource, crafting/repair and survival/medical systems. Identify which resources are physical inventory items versus abstract site/settlement stocks or services; define the compact crafting workstation set and a bounded set of meaningful recipe families; ensure no item has duplicated state ownership or unsupported effects. Then checkpoint.
+
+
+### Checkpoint V — Item ownership, resource abstraction, recipes and workstation integration (2026-12-30)
+
+Completed the next W4 integration unit by reconciling the proposed content roster with Economy, Crafting, Survival/Medical, Agriculture and Combat ownership rules.
+
+**Roster refinement:**
+- Removed the proposed antiseptic item because the current approved Survival/Medical model does not define an independent antiseptic effect or mandatory antiseptic consumption. Its function is not needed as a separate inventory definition.
+- The active full-game item/resource roster is now **50 unique functional definitions**, not 51. Static validation found 50 IDs and 50 unique IDs in Section 6.6, with no duplicate active ID.
+- Medical/care category count is now four: dressing, general medicine, special infection medicine and reusable medical tool kit.
+- The Survival document explicitly binds basic ration (+35 Hunger), safe/verified treated water (+40 Thirst), general medicine (General Illness only) and special infection medicine (Zombie Infection only). Dressings have no independent Health-restoration effect; medical kits are reusable tools.
+
+**Ownership boundaries added:**
+- Physical carried items: Inventory owns quantity, custody, carried weight and live instance condition.
+- Bulk food/water/fuel/materials/seeds/animal products: batch/site/settlement stock, owned by Economy/Storage/Agriculture until an atomic transfer into player inventory.
+- Medical care, repair, transport, watch/security and labor: service-capacity records, never fake inventory tokens.
+- Knowledge/access: domain records; only physical notes/maps/keys are items.
+- Containers, doors, workstations, plots, animal enclosures and vehicles: world/system entities, not carried items.
+- Single-writer rules prevent Inventory/Economy/Agriculture/Survival/Combat from duplicating the same state.
+
+**Crafting/production scope:**
+- Defined nine bounded recipe/work-order families: food preparation, water treatment, food preservation, general tool repair, workshop component repair/assembly, weapon maintenance, protective gear repair, basic shelter construction/repair, and soil/compost preparation.
+- Defined three actual crafting workstation classes: general work surface, workshop repair bench, and food/water processing surface.
+- Hand work without a station remains valid for simple actions. Medical treatment locations and agricultural plots are not crafting workstations.
+- Explicitly excluded medicine/special infection medicine crafting, ammunition/firearm manufacture, attachment trees, complex industrial chains and infinite resource loops.
+
+**Files changed:**
+- ITEM_RESOURCE_CONTENT_CATALOG.md — refined roster to 50 and added Section 6.10 physical-vs-abstract resource/service/world-object ownership.
+- ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md — roster authority count corrected to 50.
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md — added nine recipe families and three workstation classes.
+- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md — linked economy stock to the item ownership boundary.
+- PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md — added item effect/eligibility bindings and explicitly excluded antiseptic as a separate effect.
+- AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md — crop/animal proposal reconciled in the prior checkpoint.
+- COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md — compact weapon roster remains aligned.
+
+**Content commits:**
+- Item/resource ownership boundary: 60aecb7c80b2edaeca7f88a422ab14390a7bd9fe
+- Crafting recipes and workstations: 6da2867323e93907eae3d56e717e957a043dd6b7
+- Economy ownership alignment: 12d81072b9fcd8bfc8d03c0a8c4eb2077f2dbc12
+- Survival item bindings: 6370ca9c1fc26101816547b571a13dca5060b0fe
+- Framework roster count correction: 632b77c7280b90b3108fd4a6b9542340c7dae04c
+
+**Current status:** W4 has a bounded 50-definition item/resource roster, four crops, two optional animal groups, three vehicle families, a compact weapon/ammunition roster, nine recipe families and three crafting workstation classes. W4 remains in progress because individual item data (weights/stack/condition), recipe input/output quantities and durations, loot/distribution matrices, exact vehicle archetype details and production/animal balance still require completion. W3 and W5–W7 remain incomplete; W1 remains in progress. Full-game design remains NOT 100%. No implementation is authorized.
+
+**Exact next action:** define the bounded full-game loot/resource distribution model using the four city areas and 18 building archetypes. Map only plausible item/resource categories to each building/area; define finite versus renewable sources, scarcity and fair access to essential survival/infection resources. No exact per-container random percentages or hundreds of tables; use a compact deterministic distribution matrix with scenario/seed fairness rules. Then checkpoint.
