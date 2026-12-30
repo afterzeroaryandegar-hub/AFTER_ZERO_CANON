@@ -634,3 +634,47 @@ Completed the final cross-document review of MAIN_NARRATIVE_OUTLINE.md, MAIN_QUE
 **W2 status:** The narrative/community/character/quest/ending architecture is internally reconciled at the current design level. W2 can be marked **design-draft complete, pending final Product Owner review**, not Canon-approved. Remaining work across W1–W7 includes whole-document authority review, full gameplay numeric baselines and cross-system rules (W3), complete finite item/weapon/equipment/vehicle/crop/animal/building content (W4), community/economy/long-term simulation (W5), climate/weather/UX/accessibility/controls/audio/visual/animation (W6), and final whole-design integration/review dossier (W7). Overall full-game design remains **NOT 100%**. No implementation is authorized.
 
 **Exact next action:** begin W4's finite content catalog pass by auditing the existing item/resource/weapon/equipment/vehicle/food/medicine/crop/animal catalogs against the GDD's survival, combat, economy, infection and complexity rules. Do not invent hundreds of variants; define a compact functional full-game roster with clear categories, roles, states, and ownership. Checkpoint the first completed catalog and update the audit.
+
+
+### Checkpoint U — First bounded full-game content roster (2026-12-30)
+
+Completed the first W4 content-catalog design unit. The former item/resource catalog contained only broad candidate categories and deferred the actual full-game roster. It now contains a finite proposed roster and is reconciled with the domain systems.
+
+**Selected proposed content scope:**
+- **51 functional item/resource definitions** across eight categories:
+  - Food/drink: 8
+  - Medical/care: 5
+  - Materials/components/maintenance: 11
+  - Tools/field equipment: 4
+  - Weapons/ammunition: 7
+  - Clothing/protection/carrying: 6
+  - Utility/access/physical information: 5
+  - Agriculture/animal inputs and outputs: 5
+- Static validation of the authored roster found 51 IDs and 51 unique IDs; no duplicate ID was detected in Section 6.6.
+- **Crops:** four proposed archetypes — potato, bean, cabbage and tomato.
+- **Animals:** two optional group archetypes — poultry and goats. No cattle, pigs, sheep, horses, work animals, pets or separate veterinary simulator in the baseline proposal.
+- **Vehicles:** three role families remain the only baseline — passenger car, utility pickup and cargo/light van. Vehicle entities remain owned by the vehicle system, not item inventory.
+- **Weapons:** three melee roles, two firearm roles and two ammunition families. No specific real-world makes/models or caliber list is introduced.
+- **Legacy candidate IDs:** mapped to the new active roster, merged as metadata/variants, or retired where they implied an unsupported feature (for example generic lock-access tool, separate animal product, or standalone salvage item).
+
+**Cross-document updates:**
+- ITEM_RESOURCE_CONTENT_CATALOG.md — added Section 6.6 bounded 51-definition roster, Section 6.7 four crop/two animal proposal, Section 6.8 three-family vehicle reference and Section 6.9 legacy-ID crosswalk.
+- ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md — clarified that it owns schema/identity/stack/weight/condition/persistence contracts, while the main item catalog owns the proposed roster.
+- AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md — added four crop archetypes and two animal group archetypes; retired open-ended animal categories and removed stale statements that no species proposal existed.
+- COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md — defined the three-melee/two-firearm/two-ammunition roster and constrained firearms to two roles.
+- Vehicle design was cross-checked and already matched the three-family baseline.
+
+**Content commits (in order):**
+- Bounded item/resource roster: 037ddf9d6cbfadfbb26fe4267cf8eddd7b0ae593
+- Crop/animal roster: 3cc824525a6b72ebfd02c1f4923467d25a68af41
+- Weapon/ammunition roster: 96cd94a6ad673920639fe268744d8d41e6bc6862
+- Item framework authority: 3e800859b70fedb4259977cdaa9bf623d2fe0ea3
+- Crop/animal stale-reference correction: a409411236654135fba9de3f4c935a1da87ad850
+- Legacy item-ID crosswalk: ba425954b133683e7cad63e1e8d67c771064bdcd
+- Firearm taxonomy constraint: c2249e3b10539779630d5bf3717e2df940200ad6
+- Animal taxonomy constraint: df272377fd5e6824aca36cad63efe889400881d7
+- Textile legacy-alias correction: 99ecf3ee3219db8dc6357241d870dfddb2ec7afc
+
+**Current status:** W4 is in progress. The functional item/resource roster, crop/animal archetype proposal, weapon/ammunition roles and vehicle family cross-check are drafted. Exact recipe catalog, crafting workstation roster, loot/distribution tables, vehicle archetype detail, per-item weights/stack/condition values, and final resource substitutions remain open. W3 and W5–W7 remain incomplete; W1 remains in progress. Overall full-game design remains NOT 100%. No implementation is authorized.
+
+**Exact next action:** reconcile the 51-definition roster with the economy/resource, crafting/repair and survival/medical systems. Identify which resources are physical inventory items versus abstract site/settlement stocks or services; define the compact crafting workstation set and a bounded set of meaningful recipe families; ensure no item has duplicated state ownership or unsupported effects. Then checkpoint.
