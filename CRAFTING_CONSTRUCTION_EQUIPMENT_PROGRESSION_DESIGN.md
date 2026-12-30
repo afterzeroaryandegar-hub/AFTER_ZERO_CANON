@@ -162,6 +162,44 @@ This crosswalk checks all nine representative recipe definitions in §4.2 agains
 
 **Acceptance rule:** a recipe row is content-complete only when every required §5 field is populated or explicitly N/A with rationale, all item/module/tool/station/capability references resolve to stable IDs and versions, all quantities use the standardized units, and its output/target transaction passes static and runtime idempotency tests. This crosswalk exposes the current nine-row field gaps; it does not close W4.2 by itself.
 
+### 4.2.2 Recipe metadata defaults and unresolved-field policy — PROPOSED
+
+The following common defaults complete the design-level fields for the nine §4.2 recipe definitions without adding recipes, item IDs or mandatory specialist progression gates.
+
+**Common metadata**
+- All nine recipes use definition_version = 1 and status = PROPOSED.
+- Deterministic localization keys: loc.recipe.<recipe_id>.name and loc.recipe.<recipe_id>.description.
+- Proposed icon reference key: asset.icon.recipe.<recipe_id>.v1. The reference remains UNASSIGNED_NOT_SHIP until an approved source file and import record exist. audio_profile_id is N/A unless a recipe-specific sound is required; work-order audio should otherwise be emitted from the authoritative action event.
+- Recipe family/category tags are assigned from §4.1. Exact item IDs and quantities remain the compatibility authority; tags cannot replace exact input/output references.
+- No recipe in the current nine declares a skill or knowledge prerequisite. This is intentional N/A, not an omitted hidden gate. Capability, station, worker readiness, physical condition, access and material checks remain required through §5.1 and §6.3.
+
+**Labor and tool-condition defaults**
+- Each recipe uses one eligible worker/actor per work order. The player counts as that worker. A delegated job requires one available survivor who independently passes the full task-readiness gate.
+- The baseline does not apply parallel-worker speedup. Adding multi-worker acceleration requires a separate balance proposal; it must not shorten the authored work duration silently.
+- A recipe's declared physical tool/capability must be present and compatible. If the required tool has a four-band condition profile, Serviceable and Worn are valid; Damaged remains usable with the existing +25% work-duration modifier; Unusable is a hard blocker. No current recipe adds a special Serviceable-only requirement.
+- A station-provided capability does not imply a carried tool item unless the recipe explicitly names one. Do not charge or wear an unlisted tool.
+- The exact physical tool item requirement for each recipe is shown below. "No separate tool item" means the required capability is supplied by the station/action context, not that the recipe may bypass its station or readiness gates.
+
+| Recipe ID | Category tag | Physical tool item | Tool condition | Labor |
+|---|---|---|---|---|
+| RCP_FOOD_MEAL_01 | recipe.family.food_preparation | None separately specified; processing-surface capability | N/A | 1 eligible worker |
+| RCP_WATER_TREAT_01 | recipe.family.water_treatment | None separately specified; safe heat/treatment capability | N/A | 1 eligible worker |
+| RCP_FOOD_PRESERVE_01 | recipe.family.food_preservation | None separately specified; preservation-surface capability | N/A | 1 eligible worker |
+| RCP_TOOL_REPAIR_01 | recipe.family.general_tool_repair | item.tool.hand.general | Not Unusable; Damaged adds +25% duration | 1 eligible worker |
+| RCP_WORKSHOP_REPAIR_01 | recipe.family.workshop_device_repair | No separate carried tool named; compatible workshop bench and subsystem capability | N/A | 1 eligible worker |
+| RCP_WEAPON_MAINT_01 | recipe.family.weapon_maintenance | item.tool.hand.general for melee hand-work; workshop capability for firearms | Not Unusable; Damaged adds +25% duration where the hand tool is required | 1 eligible worker |
+| RCP_GEAR_REPAIR_01 | recipe.family.protective_gear_repair | item.tool.hand.general | Not Unusable; Damaged adds +25% duration | 1 eligible worker |
+| RCP_SHELTER_BUILD_01 | recipe.family.basic_shelter_construction | item.tool.hand.general | Not Unusable; Damaged adds +25% duration | 1 eligible worker |
+| RCP_COMPOST_PLOT_01 | recipe.family.soil_compost_preparation | None separately specified; eligible plot/action capability | N/A | 1 eligible worker |
+
+**Output quality and risk**
+- No recipe adds an independent quality bonus, grade roll, contamination state or risk event beyond the owning input/output domain rules. Food and water safety remain owned by Survival/Water; item freshness by Economy/Storage; repair condition by Inventory; plot readiness by Agriculture; construction placement by World/Building.
+- A recipe with an output batch inherits only the quality/safety facts explicitly defined by its input and owning domain. If the owner has not defined a quality transition, record it UNKNOWN and block release of that recipe record rather than silently assuming a perfect output.
+- Risk/noise/heat/exposure tags are N/A unless an owning system defines an actual emitted event. Do not invent a hazard solely because a recipe name suggests one.
+- Destination capacity, exact input reservation/consumption, cancellation, interruption, exactly-once completion and persistence remain governed by §§4.2, 5.1 and 6.1.
+
+These defaults are Proposed design completion for the nine representative records, not approved Canon. Exact output-quality transitions and any recipe-specific risk events remain explicit domain-owner decisions.
+
 **Quantity conventions:**
 - Item units follow ITEM_RESOURCE_CONTENT_CATALOG.md Section 6.12. Fractional units are allowed for bulk consumables such as fuel, lubricant and fasteners; the player UI presents a sensible measured quantity rather than hidden decimal noise.
 - No implicit material substitution is allowed. The only baseline alternatives are packaged safe water versus field-treated water after its authoritative safety validation in RCP_FOOD_MEAL_01, and mechanical versus electrical subsystem packs in RCP_WORKSHOP_REPAIR_01 when the target profile permits them.
