@@ -2046,3 +2046,18 @@ Persistence §4 already contains the matching split between Character/Social and
 
 **Validation boundary:** targeted static comparison of the ownership matrix and Persistence registry. Exact field types, nullability, bounds, per-domain schema versions, event compaction, restore dependencies and executable validator/tests remain open. No runtime, serialization, save/load, replay or failure-injection test was run. The 79/100 documented design-coverage score is unchanged; this register correction does not independently earn points. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged.
 
+## 53. Regional population, resource, route and information ownership audit — Proposed
+
+**Finding:** Regional Simulation's summary table used broad subsystem labels that did not expose the established single-writer boundaries for roster lifecycle, travel, site stock, carried cargo, route topology and information provenance. The Vehicle responsibility table also grouped fuel, cargo and route interfaces under broad combined labels.
+
+**Corrections applied:**
+- Regional population now separates Character/Social roster availability, Survival/Health terminal-death authority, Logistics journey state and derived capability groups.
+- Regional resources now separate Economy/Storage site stock/reservations from Inventory carried and in-transit quantity/custody.
+- Regional routes now separate World/District topology/durable access from Navigation/Regional Simulation traversability assessment.
+- Regional information now separates Community/Faction institutional records/reports, Character/Social personal belief/episodic interpretation, Character/Progression learned procedures and Narrative/World authoritative truth. Regional §16 explicitly limits its information "knowledge" to claims/reports/observations rather than procedural KnowledgeState.
+- Vehicle's responsibility table now separates Vehicle in-tank fuel state, Inventory portable/cargo custody, Economy/Storage site stock, Logistics journey/shipment lifecycle, World/District route topology and Survival/Health occupant injury.
+
+**Sources:** WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §§5, 8, 16–17; VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §§3.1–3.2 and 12–13; AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md §4; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§4.1, 5.1, 5.10 and 9.1; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§4 and 12.
+
+**Validation boundary:** targeted static documentation review only. No regional simulation, vehicle driving, route graph, cargo transfer, save/load, transaction replay, failure-injection, runtime, balance, playtest or performance test was run. The 79/100 documented design-coverage score is unchanged; wording/ownership corrections do not independently earn points. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged.
+
