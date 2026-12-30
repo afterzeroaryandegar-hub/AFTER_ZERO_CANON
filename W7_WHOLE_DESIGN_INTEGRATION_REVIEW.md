@@ -1075,3 +1075,28 @@ The GDD growth-premise audit confirms:
 This aligns Player Progression with GDD §5's approved growth premise and six-domain/five-band proposal. It does not change the GDD or introduce XP, classes, permanent locks or numeric thresholds.
 
 **Validation boundary:** static premise and persistence-footprint reconciliation only. No growth curve, all-domain mastery, NPC simulation, performance, save/load or playtest test was run.
+
+---
+
+## 51. Progression documentation closure versus prototype validation — Proposed
+
+Player Progression §18 now separates documentation-level baselines from prototype/balance/technical validation.
+
+Documentation-level questions now reconciled:
+- Six domain-level proficiency tracks and five bands aligned with GDD §5.
+- Internal competencies are task/effect tags, not separate sub-skill progression tracks by default.
+- All six domains remain learnable; no permanent class lock; highest-band mastery across all six is possible but exceptionally difficult/time-intensive.
+- Knowledge ownership, evidence-based acquisition, teaching-session lifecycle, task-readiness gates, persistence/idempotency and low-noise UI boundaries are documented.
+
+Remaining work is explicitly validation-only:
+- representative gameplay-task validation for each domain;
+- five-band thresholds, diminishing returns and all-domain mastery pace;
+- learning-source pace and anti-farming;
+- domain effects/anti-stacking against equipment, facilities, traits and condition;
+- detailed profile usability, accessibility, localization and RTL;
+- CPU/save-data cost for compact six-band survivor profiles and bounded knowledge/event state;
+- deterministic learning cursor, teaching interruption/resumption and restore tests.
+
+No numeric values or new progression systems were introduced. These open items do not authorize XP, classes, permanent locks, additional sub-skill tracks or MVP progression.
+
+**Validation boundary:** static open-item and acceptance-test reconciliation only. Prototype, balance, usability, performance and runtime validation remain unperformed.
