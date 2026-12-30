@@ -762,3 +762,22 @@ The husbandry-host gap recorded in the prior audit is now resolved at the docume
 - Exact enclosure footprint, geometry and capacity remain open level-design content and must not be invented from the animal group count.
 
 **Validation boundary:** static cross-document contract review only. The building catalog still needs an authored farmstead site brief with an actual local host key and geometry/capacity. No placement, navigation, containment, construction, animal simulation, runtime, save/load or playtest validation was run. This is a Proposed full-game design resolution; approved Canon and MVP 0.1 remain unchanged.
+
+---
+
+## 31. Vehicle, journey, shipment and cargo-manifest single-writer crosswalk — Proposed
+
+A targeted crosswalk across Vehicle, Regional Simulation, Economy, the ownership matrix, shared identity contract and Save/Load found that the core identities existed, but cargo-manifest ownership and the boundary between trade-agreement status and physical shipment status were not explicit enough. The following single-writer resolution is now recorded:
+
+- **World/District:** owns route topology and route-graph definition/version. Neither Vehicle nor Logistics creates a second route catalog.
+- **Vehicle:** owns each physical vehicle instance, its local physical state (position, fuel, condition, access) and capacity limits. It stores only cargo-manifest references and a derived load/capacity summary; it does not own item quantities, shipment lifecycle or the persistent journey record.
+- **Inventory:** owns physical item/stack quantity and custody while player- or vehicle-carried/in transit.
+- **Economy/Storage:** owns site-stock quantities, reservations, source/destination accounting and trade transaction records.
+- **Logistics (within Regional Simulation):** owns persistent journey/shipment records, manifest references, journey mode/progress/outcome and custody-transition provenance. The regional scheduler evaluates due work but is not a second writer.
+- **Trade agreement:** owns negotiated terms, parties, obligations, disputes and settlement. Any displayed In Transit/Partially Delivered/Completed delivery status is derived from linked Logistics shipment outcomes, not a second movement/custody state machine.
+
+A manifest is a reference/provenance index, not a second quantity ledger. Every manifest line must resolve to one exact Inventory stack/cargo record or Economy/Storage site-stock lot and quantity. Local vehicle movement may report progress, but only Logistics commits the persistent journey transition; local driving and abstract regional travel remain mutually exclusive for one journey.
+
+Save/Load reconstruction now places vehicle state after world/definition validation and restores Logistics journey/shipment/manifest/occupant records only after Vehicle, Inventory, Economy/Storage and route references are available. Each manifest line must reconcile before movement is enabled.
+
+**Remaining gaps:** exact manifest-line schema, partial-delivery quantity allocation, terminal shipment outcomes and any multi-leg/transshipment policy still require an operation-level content/technical contract. No runtime cargo transfer, local/abstract transition, partial delivery, crash recovery, save/load, route compatibility or performance test was run. This is a Proposed full-game ownership clarification; MVP 0.1 remains unchanged.
