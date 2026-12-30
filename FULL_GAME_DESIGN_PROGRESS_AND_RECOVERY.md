@@ -369,3 +369,39 @@ Updated the completion audit so its initial gap register no longer incorrectly c
 - Overall design: NOT 100%; no implementation authorized.
 
 **Exact next action:** reconcile all four ending families with their measurable world-state conditions, optional/failed/refused quest states, character death/absence, community continuity, player-character succession and the no-successor run-ending rule. Update MAIN_NARRATIVE_OUTLINE.md and CHARACTER_BIBLE.md together, then checkpoint the result. Do not invent a fifth ending family or guarantee any named character's survival/succession.
+
+
+### Checkpoint M — Four ending families and generational succession reconciliation (2026-12-30)
+
+Reconciled the proposed ending framework with the approved GDD rules for permanent player-character death, successor eligibility, legacy transfer and no-successor run termination.
+
+**Narrative ending model clarified:**
+- Exactly four ending families remain: END-A Connected Future; END-B Strongholds and Boundaries; END-C An Independent Path; END-D A Fractured Inheritance.
+- They are evidence-based thematic modules, not mutually exclusive moral ranks. Multiple families may be reflected in one epilogue; no hidden good/evil score or arbitrary tie-breaker is used.
+- Each family now has minimum observable eligibility indicators based on functional communities, durable service/agreement links, maintained local capabilities, independent survival and preserved people/places/knowledge.
+- “Functional” and resource thresholds must come from authoritative community/economy system definitions, not duplicated or invented here.
+- If no ending family qualifies, MQ-16 open-world continuation remains valid; the game does not fabricate a formal ending.
+- A formal story ending preserves world state and does not itself kill the player or stop the simulation.
+
+**Succession rules reconciled to GDD:**
+- Playable succession is distinct from NPC leadership/service-role succession.
+- A playable successor must be a real, living, accessible adult aged 18+, be a member or accepted/recognized person in the player's close-community network, have no active hostility toward that community, and have at least one valid social tie to the community or prior character.
+- Player chooses from actual eligible candidates; no hidden absolute score, automatic selection, resurrection or generated successor.
+- If no eligible successor exists after player-character death, the playable run ends with a summary of the surviving community and legacy.
+- Shared assets, structures, supplies, records and preserved knowledge may remain; personal assets are not automatically transferred; relationships and skills are not copied wholesale.
+- NPC leader death/retirement transfers only a social responsibility through a valid community process. It does not trigger player-character succession.
+- The seven proposed named cast members are not guaranteed eligible successors; age, state, access and social ties must be true in the current world.
+
+**Files changed:**
+- MAIN_NARRATIVE_OUTLINE.md — added explicit family eligibility indicators, evidence-based blended epilogue rules and post-ending continuity.
+- CHARACTER_BIBLE.md — replaced vague succession notes with exact player-successor eligibility, transfer rules, NPC-role succession and no-successor handling.
+- MAIN_QUEST_CATALOG.md — aligned MQ-15 with the GDD's eligibility and no-successor rules.
+
+**Content commits (in order):**
+- Narrative ending conditions: 2ebc8db3763999a4e44828a36bc0e6a504e4949c
+- Character succession and legacy rules: 2218f42189c34c4675aa4acdc2b98e8a8738697d
+- MQ-15 eligibility alignment: 2338c9fa042236d9f493a007799b4d05d8f83093
+
+**Current status:** W2 remains in progress. Ending and succession logic is now specified at the narrative/character/quest level, but must still be reconciled with community state definitions, actual scenario population, the community/economy systems and full-game persistence. W1 remains in progress; W3–W7 remain pending/in progress as recorded in the completion audit. Full-game design remains **NOT 100%**. No implementation is authorized.
+
+**Exact next action:** audit the ending family indicators against the existing GDD community/settlement state vocabulary and the narrative quest catalog. Ensure no numeric threshold or capability is invented twice. Then define scenario-presence rules for the three proposed communities and seven named characters, including cases where a community or named person is absent, dead, missing or never discovered. Update the scenario/world docs and checkpoint.
