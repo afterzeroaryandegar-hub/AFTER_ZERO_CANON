@@ -1205,3 +1205,18 @@ Updated Community Simulation §21 to clarify that its bounded W5 recommendations
 **Commits:** Ownership Matrix `0dbf4708705fa6c74ca558c89cc7f7d341d947c0`; Persistence `9038da3553075eab220b0322d28c57d1b2bea3fe`; Community Management `ded574705151fbe85b4c9790bd4e53cdff720ec8`; W7 dossier `2423d03a78acaf9fb1a6424d20f402bd62aa88c1`.
 
 **Validation:** targeted static document review only. No scenario simulation, implementation, save/load, replay or failure-injection tests. Proposed full-game contracts remain Proposed; MVP boundaries unchanged.
+
+
+### 3.79 W7 quest/event reward and consequence ownership (2026-12-30)
+
+- Found a direct ownership ambiguity in Ownership Matrix §5.6: Inventory was described as owning all physical reward creation even when the reward destination was shared storage, conflicting with Economy §17.1 and Persistence §4.
+- Corrected §5.6: Narrative owns objective completion/resolution and reward entitlement; Inventory owns physical reward quantity/custody only for player-carried destination; Economy/Storage owns shared/site stock and source/reservation/transfer accounting.
+- Required stable reward transaction keys tied to quest/event instance, content version, outcome and reward entry; retry/replay must return the prior committed result.
+- Required physical rewards to reference real source stock/lot or a valid production/recovery output claim. Narrative cannot create unbacked goods. Domain systems own their consequences; Narrative retains causal provenance and applied-effect references.
+- Rechecked catalog contracts: main quests persist applied world deltas and continuity; side quests/events require bounded causal triggers, owner-tagged consequences, applied-effect ledger and idempotency; event patterns cannot be scheduled without valid source state. No new quest/event system or MVP scope was added.
+
+**Files changed:** CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md; W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md.
+
+**Commits:** Ownership Matrix `(recorded in Recovery checkpoint BAZ)`; W7 dossier `(recorded in Recovery checkpoint BAZ)`.
+
+**Validation:** targeted static document cross-check only. No executable transaction/replay, save/load, failure-injection, scenario simulation or playtest validation. Full-game contracts remain Proposed where marked; overall GDD remains NOT 100%.
