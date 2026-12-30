@@ -3526,3 +3526,30 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** the weighted denominator is now defined but not scored. W7 remains IN PROGRESS. Overall full-game design remains NOT 100%.
 
 **Exact next step:** grade the weighted checklist criterion by criterion using source evidence; resolve or explicitly bound the Agriculture/Economy water-input gap and any other material design gaps found; then perform the final W7 reference/ownership pass. Do not report a completion percentage until the weighted evidence is actually scored.
+
+
+### Checkpoint BAB — W4 production-water input profiles bounded (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** b0a841607b4318306a86426a585db4cafa8c3a53 (BAA).
+
+**Work completed:**
+- Replaced the previously open Agriculture/Economy water-input gap with bounded Proposed profiles.
+- One standard crop plot uses a proposed 250 L per rolling seven in-game days of active growth; all four crop archetypes share the same initial profile. Effective rainfall reduces demand by 0%, 25% or 50%, capped at 50%; rain is not inventory or WDSU.
+- One 4–6-bird poultry group uses a proposed 2 L/day of clean animal-care water; one two-goat group uses 8 L/day. These group-level quantities do not count as human-safe WDSU unless independently validated.
+- Economy/Infrastructure owns physical litre stock, source quality, reservations and actual draws. Rain capture requires an explicit source transaction; the same precipitation cannot be credited twice.
+- W7 pass 11 and Audit entry 3.80 record the new boundary. W4 status was updated to design-specified at roster/input-contract level; all values remain Proposed.
+
+**Files changed and commits:**
+- AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md — afb3efa9ff7d4fc3734ffc557e61a44460e8c365
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 621f722a759dbdb2c9bb60f87bd0e17462441d04
+- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md — d5ed441c74fcb4dbe8a5e9425fda334176edcbbf
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — c38e8b2f1d830b876feb2e19f8b2ee11ac847fbd
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint; exact recovery-log commit will be reconciled immediately after this update.
+
+**Validation:** targeted static document and unit/ownership review only. No hydrology, crop or animal simulation; no balance or seed-level resource simulation; no runtime, playtest or Product Owner approval. Proposed values remain subject to consolidated review. MVP scope unchanged.
+
+**Status:** the quantitative water-input gap is bounded at design level, not validated. W7 remains IN PROGRESS. The 100-point closure checklist remains unscored; criterion-level evidence grading is still required. Overall full-game design remains NOT 100%.
+
+**Exact next step:** grade W1–W7 criterion-by-criterion against named source sections, record earned/withheld design-coverage points only where each subcriterion has traceable evidence, and continue the remaining W7 interface audit. Keep approval and production-evidence gates separate.
