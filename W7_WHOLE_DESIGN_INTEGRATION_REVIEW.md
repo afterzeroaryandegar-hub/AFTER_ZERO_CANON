@@ -542,3 +542,20 @@ A targeted content-continuity review compared MAIN_QUEST_CATALOG, SIDE_QUEST_DYN
 - Historical facts, testimony, personal memory, belief, rumor, disputed claims and UNKNOWNs remain separate. No quest, character or ending may silently promote an unknown history into objective truth.
 
 **Review boundary:** this closes the targeted scenario/cast/roster crosswalk, not a complete dialogue, beat-sheet, localization or paragraph-by-paragraph content audit. No automated validator, runtime quest execution, playtest or implementation test was run. All new matrix details remain Proposed and MVP 0.1 remains unchanged.
+
+---
+
+## 16. Bounded content-roster and reference register — partial, PROPOSED
+
+A new FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md consolidates the current bounded rosters and their authoritative sources without duplicating the specialist catalogs:
+
+- 3 primary communities and 3 integrated legacy service/work-role IDs.
+- 7 proposed named recurring characters.
+- 18 building archetypes (8 Tier A, 8 Tier B, 2 Tier C).
+- 50 active item/resource definitions; 4 crop archetypes; 2 animal-group archetypes; 3 vehicle archetypes.
+- 8 narrative threads; 16 main quest cards; 5 retained side-quest templates; 13 active dynamic-event archetypes.
+- 4 proposed ending families, 2 continuation states and 3 starting scenarios.
+
+The register explicitly identifies merged SQ and DE aliases, retired building candidates, ownership boundaries, scenario source-of-truth and the requirement to recompute counts from the owning catalog. It is an index, not a new global ID namespace, runtime schema or Canon approval.
+
+**Review limit:** counts were checked against the currently fetched specialist roster sections and the stated tier/category subtotals. This is not yet an exhaustive automated ID/reference validator or full repository-wide orphan-reference scan. All content remains Proposed where its source says Proposed; MVP 0.1 remains unchanged.
