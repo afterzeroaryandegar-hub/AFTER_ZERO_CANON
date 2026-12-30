@@ -610,6 +610,8 @@ A targeted static review covered the Crafting/Construction design, item catalog 
 - Route topology remains World/District-owned. Regional journey references use the exact route graph tuple and do not duplicate route geometry. Local driving and abstract regional travel remain mutually exclusive modes for one journey identity.
 - No finite named roster of all journeys, shipments, cargo manifests or equipment profiles is implied. These are runtime records or item-owned profiles; their schemas and runtime validation remain open.
 
+**Recipe/profile closure added in this pass:** the nine recipe definitions are all at Proposed definition_version 1. The recipe table's 18 distinct item references all resolve to the 50 active Item Catalog definitions. ITEM_RESOURCE_CONTENT_CATALOG §6.11 now cross-references meal, water-treatment, preservation, tool repair, workshop device repair, gear repair, weapon maintenance, shelter barrier construction and compost application to their owning RCP recipe or construction module. Utility devices retain battery/functional state only; RCP_WORKSHOP_REPAIR_01 clears a diagnosed compatible fault without recharging the battery or creating network availability. RCP_SHELTER_BUILD_01 creates one barrier module instance, not an inventory item or extra building archetype.
+
 **Validation boundary:** static ID inventory across seven documents found nine distinct recipe IDs and three vehicle archetype IDs, with no duplicate recipe/vehicle identity in the checked owners. This is not an exhaustive all-file reference scan or executable resolver; no runtime cargo transfer, journey transition, save/load, migration, playtest or performance test was run. Proposed status and MVP scope are unchanged.
 
 ---
