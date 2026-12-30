@@ -320,15 +320,15 @@ Protective clothing, helmets, gloves, and other equipment may reduce selected in
 
 The full-game baseline is deliberately small: **three melee roles, two firearm roles and two compatible ammunition families**. These are functional archetypes, not specific real-world makes/models.
 
-| Archetype ID | Role | Design boundary |
-|---|---|---|
-| WPN_MELEE_IMPROVISED | Improvised melee | Early access, variable condition and limited reliability; useful but not dominant. |
-| WPN_MELEE_UTILITY | Dual-purpose tool/melee | Work and combat wear affect one shared physical item; using it as a weapon risks tool availability. |
-| WPN_MELEE_PURPOSE | Purpose-built melee | More consistent handling/durability, but still carries reach, recovery, noise and close-contact risk. |
-| WPN_FIREARM_COMPACT | Compact firearm | Limited role and capacity; ammunition scarcity and noise keep it situational. |
-| WPN_FIREARM_LONG | Long firearm | Greater effective reach with handling, carry and noise trade-offs. |
-| AMMO_COMPACT | Compact-firearm ammunition family | Exact compatibility declared by weapon definition; no assumed universal fit. |
-| AMMO_LONG | Long-firearm ammunition family | Exact compatibility declared by weapon definition; no assumed universal fit. |
+| Archetype/profile ID | Catalog item_id | Role | Design boundary |
+|---|---|---|---|
+| WPN_MELEE_IMPROVISED | item.weapon.melee.improvised | Improvised melee | Early access, variable condition and limited reliability; useful but not dominant. |
+| WPN_MELEE_UTILITY | item.weapon.melee.utility | Dual-purpose tool/melee | Work and combat wear affect one shared physical item; using it as a weapon risks tool availability. |
+| WPN_MELEE_PURPOSE | item.weapon.melee.purpose | Purpose-built melee | More consistent handling/durability, but still carries reach, recovery, noise and close-contact risk. |
+| WPN_FIREARM_COMPACT | item.weapon.firearm.compact | Compact firearm | Limited role and capacity; ammunition scarcity and noise keep it situational. |
+| WPN_FIREARM_LONG | item.weapon.firearm.long | Long firearm | Greater effective reach with handling, carry and noise trade-offs. |
+| AMMO_COMPACT | item.ammo.compact | Compact-firearm ammunition family | Exact compatibility declared by weapon definition; no assumed universal fit. |
+| AMMO_LONG | item.ammo.long | Long-firearm ammunition family | Exact compatibility declared by weapon definition; no assumed universal fit. |
 
 **Baseline ammunition compatibility:**
 
@@ -338,6 +338,8 @@ The full-game baseline is deliberately small: **three melee roles, two firearm r
 | WPN_FIREARM_LONG | AMMO_LONG only | AMMO_COMPACT |
 
 No cross-loading or universal ammunition compatibility is implied. Any future compatibility change requires an explicit versioned weapon-definition update.
+
+**Identity boundary:** the WPN_* and AMMO_* values above are combat/equipment profile IDs, not physical inventory identities. ITEM_RESOURCE_CONTENT_CATALOG.md §6.14 maps each physical item_id to its owning profile ID. Inventory persists the catalog item_id and item-instance state; Combat resolves weapon behavior and ammunition compatibility through the profile mapping. No duplicate physical weapon or ammunition item identity is created.
 
 - Defensive protection is equipment, not a weapon family; the item catalog owns its shared inventory identity.
 - No weapon model, caliber, attachment tree or cosmetic variant becomes a separate gameplay definition unless it changes a meaningful compatibility or handling rule.
