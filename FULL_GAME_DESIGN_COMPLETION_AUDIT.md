@@ -142,6 +142,15 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Vehicle repair parts reuse the 50-definition shared item/resource roster rather than creating a separate component catalog.
 - W4 remains in progress for exact capacities, fuel/condition balance, item weights, recipe data and loot placement.
 
+### 3.9 Progress update — 2026-12-30 (W4 cross-system identity audit)
+
+- The 50 active item/resource definitions are cross-mapped to combat weapon/ammunition roles, four crop archetypes, two animal group outputs, nine recipe families and three vehicle archetypes.
+- Crop/animal outputs reuse existing food/resource definitions; no new IDs are created for each crop species or growth stage.
+- Baseline husbandry outputs eggs/milk only, with no slaughter or breeding simulation.
+- Vehicle repairs reuse shared resources; vehicle-specific bolts/hoses/fuses are not separate item families.
+- Static check: 50 unique item IDs; 18 building distribution rows; 5 weapon + 2 ammunition roles; 3 vehicle archetypes.
+- W4 remains in progress for quantitative item/recipe/vehicle data and loot balancing.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
