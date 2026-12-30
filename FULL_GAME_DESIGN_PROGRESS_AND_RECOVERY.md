@@ -4889,3 +4889,21 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Unresolved / next action:** W7.4 still needs typed per-domain persistent record schemas and a complete restore/compatibility matrix; W7.1 still needs the exhaustive authority/reference sweep; W7.5 needs final gap ownership and closure evidence. W4.2 per-entry content fields and W6.6 visual/audio asset mapping also remain open. Keep runtime and seed/scenario validation separate until implementation is ready.
 
+### Checkpoint AQ — Typed owner-domain persistence schemas and 94-point coverage (2026-12-31)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Verified content HEAD before this recovery-log update:** e4274389001acf863ab249687d194f132cea5c18.
+
+**Work completed:**
+- SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §6.6 now defines typed persistent record families for 20 owner domains, including required/conditional fields, type/reference rules, uniqueness and range constraints, restore dependencies and cross-owner invariants. File commit: 778df2310a49087db5f6e8f99e4aa4cd76565421.
+- CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §9.3 now cross-references the typed owner-domain record families, snapshot/reference schemas and transaction payloads against each single-writer owner. File commit: a8f43cf6b25a5cd6b89c0ee49935e27396adffd5.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md regraded W7.4 from 2/3 to 3/3, W7 from 11/15 to 12/15 and total documented design coverage from 93/100 to **94/100**. Current criterion reconciliation is Audit §88. File commit: 13b2c8998af290aae48b3c3cc966fa310bfeed31.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md records typed owner-domain persistence integration in §87 and current 94/100 score in §88. File commit: e4274389001acf863ab249687d194f132cea5c18.
+
+**Validation:** static typed-schema/owner crosswalk review only. No generated schema validator, serialized save fixture, compatibility migration, save/load restore, crash recovery, runtime or performance test was run. These remain separate implementation/QA gates.
+
+**Score/status:** W1 10/10; W2 15/15; W3 19/20; W4 14/15; W5 15/15; W6 9/10; W7 12/15; **total 94/100, 6 points withheld**. This is documented design coverage, not implementation or production readiness. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. New material remains Proposed; approved Canon and MVP 0.1 are unchanged.
+
+**Unresolved / next action:** W7.1 still needs the exhaustive authority/reference sweep; W7.5 needs final gap ownership and closure evidence. W4.2 per-entry content fields and W6.6 visual/audio asset mapping remain open. W7.4's design contract is complete, but executable compatibility and restore validation remain future QA.
+
