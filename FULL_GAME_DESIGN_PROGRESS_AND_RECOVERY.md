@@ -5617,3 +5617,25 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Exact next action:** continue the remaining registered-source sweep, especially GDD/DECISIONS/README/roadmap/production status and the full roster, and verify that every numeric value, decision ID, test ID, event/state transition and cross-reference has one authoritative owner and a correct Proposed/Approved/Unknown status. Then expand the explicit section-reference scan from 20 to all 56 Markdown files, add deterministic checks for any proven discrepancies, and only then consider W7.1 regrading. Full checker execution and runtime validation remain separate gates.
 
 **Status:** active work may continue; this is a checkpoint, not a pause instruction.
+
+
+### Checkpoint CW — W7.1 top-level authority, inventory and status reconciliation (2026-12-31)
+
+**Verified branch HEAD immediately before this recovery-log update:** 03b7b25313874dfb95a052f8e8f39d57388626ce.
+
+**Work completed since Checkpoint CV:**
+- Corrected DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md §5 from the stale 52-file inventory to 56 Markdown files with the current category split; replaced the fixed “six audit phases” count with non-numeric wording and updated the next action to run the already-authored validator. Commit 475b4c8e926fe084c72458aad0fcb9c4bc2ab369; validator step commit 22ef97ec84544b478fc7ecbec2699630f6f8579a.
+- Corrected SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md opening inventory categories: W7 is an integration review record, not a third director/Product Owner review packet; the two review packets are W4 and W5. Removed the stale fixed “six audit phases” count. Commit 23e0e6ede56bd25031bf5f5f78314612333e6f8d.
+- Clarified GDD.md header and README status: product-level draft complete does not mean integrated full-game design closure; current audit remains 97/100 and W7 IN PROGRESS. Commits 552c433d84b9881e5c36e130af355779bef202d3 and 21e3680c1f385d779dca2b541582c23c50d1bab7.
+- Updated PRODUCTION_READINESS_AND_REMAINING_WORK_REPORT.md to state that multiple semantic-audit passes have occurred, W7 remains in progress, the Python validator exists but has not been executed locally, and runtime proof remains open. Commit 576d0282c41abf80fc88382b02c2fb5cb32371f2.
+- Updated OPEN_QUESTIONS.md to distinguish the existing Narrative & Content Bible from remaining content-production detail and to record the validator's authored-but-not-executed state. Commit 83d093192113e250e90f7ab0d8f0f7d89199e16e.
+- Added corresponding source/target rows for GDD, DECISIONS, MVP, README/ROADMAP/production status, documentation inventory/register, Open Questions and Full Roster in W7 §118. Commit 42ca2b0fa6768e7520e8609d4085e8ad30d27ed8.
+- Added Audit §117 and W7 §121 to record these corrections. Latest commits: Audit 43310e7c79fcedced62a51225e8bd422a282d6cd; W7 03b7b25313874dfb95a052f8e8f39d57388626ce.
+
+**Validation boundary:** this is top-level authority/status reconciliation. The 56-file inventory is current, but the exhaustive paragraph-level authority/ID/reference sweep is still open. No product decision, approved MVP scope, save schema, implementation status, numeric balance or Canon status changed.
+
+**Score/status:** unchanged at **97/100 documented design coverage**. W7.1 remains 2/3; W7.5 remains 2/3; W4.2 remains 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%.
+
+**Exact next action:** continue the remaining registered-document sweep through all 56 files. Prioritize exact source/target validation of GDD normative values, DECISIONS and open-question status, then full roster and section-reference checks. The current validator still needs an actual run against a repository checkout; no full checker pass is claimed. Keep implementation/runtime/benchmark evidence separate from design coverage.
+
+**Status:** active work may continue; this is a checkpoint, not a pause instruction.
