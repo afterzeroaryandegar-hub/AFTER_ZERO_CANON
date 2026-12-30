@@ -1658,3 +1658,14 @@ Item Catalog §6.15 now assigns 50 per-item functional-tag arrays and declares a
 W4.2 remains **2/3**. Consumer-owner confirmation, typed machine exports, localized text/assets/rights, remaining vehicle/crop/animal/building fields and repository-wide automated validation remain open. Tags do not replace exact item IDs or owner-domain rules.
 
 **Score:** unchanged at **97/100**; W7 IN PROGRESS; Full Game Design OPEN and NOT 100%. No new item or gameplay behavior was added.
+
+
+## 101. W4.2 vehicle physical, controller and acoustic profile authority — no score change
+
+Vehicle §4.0.4 now defines Proposed first-pass geometry/controller/stimulus baselines for the three existing vehicle archetypes. It supplies nominal envelope dimensions, collision footprints, wheelbase, ground clearance, turning-radius targets, a bounded low-cost collision contract, acceleration/braking/steering targets, derived braking-distance estimates, and relative event bands for engine/movement/horn/alarm/collision.
+
+Authority is explicit: Vehicle owns archetype-specific source-side event bands and vehicle operational/collision outcomes; Zombie AI owns whether a listener can hear the event and how it affects perception/memory/search; Audio owns presentation and asset rights, never gameplay stimulus strength; Physics/World supplies contact evidence; Survival/Health owns occupant injury. The vehicle controller remains deliberately bounded and does not introduce per-wheel rigid-body simulation, detailed drivetrain/suspension systems or per-panel damage.
+
+The braking estimates are internally consistent with (d=v^2/(2a)) at 30 and 50 km/h, excluding reaction delay and environmental modifiers. This is a calculation check, not a physical prototype test.
+
+All three per-archetype field sets are now specified as Proposed design targets. Final mesh dimensions, collision/nav blockout, controller tuning, measured stopping behavior, acoustic distance/falloff, environment attenuation and target-hardware profiling remain unvalidated. W4.2 remains **2/3**; total documented design coverage remains **97/100**. W7 remains IN PROGRESS; Full Game Design remains OPEN and NOT 100%. No new vehicle, gameplay feature or MVP scope is added.
