@@ -30,6 +30,11 @@ FILES = {
     "world": "WORLD_DISTRICT_BIBLE.md",
     "roster": "FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md",
     "identity": "CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md",
+    "timeline": "WORLD_TIMELINE_TRUTH_LEDGER.md",
+    "art": "ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md",
+    "dialogue": "DIALOGUE_CONVERSATION_BIBLE.md",
+    "technical": "TECHNICAL_ARCHITECTURE.md",
+    "qa": "QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md",
 }
 ITEM_EXPORT_FILE = "item_catalog_full_game_v1.proposed.json"
 RECIPE_EXPORT_FILE = "recipe_catalog_full_game_v1.proposed.json"
@@ -118,6 +123,26 @@ def main() -> int:
     missing_identity_families = [family for family in required_identity_families if family not in docs["identity"]]
     if missing_identity_families:
         errors.append(f"identity contract missing domain ID family entries: {missing_identity_families}")
+
+    timeline_period_ids = id_set(r"\bT-\d{2}\b", docs["timeline"])
+    truth_record_ids = id_set(r"\bTR-\d{3}\b", docs["timeline"])
+    if timeline_period_ids != {f"T-{i:02d}" for i in range(0, 7)}:
+        errors.append(f"timeline period/event ID roster mismatch: {sorted(timeline_period_ids)}")
+    if truth_record_ids != {f"TR-{i:03d}" for i in range(1, 16)}:
+        errors.append(f"truth-record ID roster mismatch: {sorted(truth_record_ids)}")
+
+    asset_ids = id_set(r"\bart\.[a-z0-9_.-]+\b", docs["art"])
+    if len(asset_ids) != 20:
+        errors.append(f"expected 20 unique proposed art asset IDs; found {len(asset_ids)}")
+    architecture_trace_ids = id_set(r"\bTA-\d{3}\b", docs["technical"])
+    if architecture_trace_ids != {f"TA-{i:03d}" for i in range(1, 11)}:
+        errors.append(f"technical architecture trace ID roster mismatch: {sorted(architecture_trace_ids)}")
+    mvp_test_ids = id_set(r"\bMVP-AT-\d{2}\b", docs["qa"])
+    qa_full_test_ids = id_set(r"\bQA-FT-[A-Z0-9-]+\b", docs["qa"])
+    if mvp_test_ids != {f"MVP-AT-{i:02d}" for i in range(1, 11)}:
+        errors.append(f"MVP acceptance test ID roster mismatch: {sorted(mvp_test_ids)}")
+    if len(qa_full_test_ids) != 10:
+        errors.append(f"expected 10 proposed full-product QA test IDs; found {len(qa_full_test_ids)}")
 
     all_sq_ids = id_set(r"\bSQ-\d{3}\b", docs["events"])
     merged_sq_section = section(docs["roster"], "### 3.1 Side-quest aliases", "### 3.2 Dynamic-event aliases")
@@ -553,6 +578,7 @@ def main() -> int:
     print(f"  active modules/export: {len(active_modules)}/{len(module_export_records)}; repair profiles: {len(repair_module_ids)}; candidate bindings: {len(binding_rows)}/{len(module_binding_records)}; building graphs: {len(graph_export_records)}")
     print(f"  domain IDs: factions {len(faction_ids)}; characters {len(character_ids)}; vehicles {len(vehicle_ids)}; crops/animals {len(crop_ids)}/{len(animal_ids)}; quests/threads/endings {len(main_quest_ids)}/{len(main_thread_ids)}/{len(ending_ids)}; scenarios {len(scenario_ids)}")
     print(f"  retained side quests/events: {len(retained_sq_ids)}/{len(active_de_ids)}; rooms/landmarks/POIs: {len(known_rooms)}/{len(landmark_ids)}/{len(poi_ids)}")
+    print(f"  timeline/truth IDs: {len(timeline_period_ids)}/{len(truth_record_ids)}; art assets: {len(asset_ids)}; architecture/test IDs: {len(architecture_trace_ids)}/{len(mvp_test_ids)}/{len(qa_full_test_ids)}")
     print(f"  room archetypes referenced: {len(used_rooms)}; item definitions/export: {len(item_ids)}/{len(exported_records)}; functional tags: {len(registered_tags)}; recipe rows/export: {len(recipe_ids)}/{len(recipe_export_records)}; recipe tags: {len(recipe_used_tags)}")
     if errors:
         print("FAIL")
