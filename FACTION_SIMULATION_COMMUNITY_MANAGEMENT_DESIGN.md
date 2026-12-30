@@ -322,6 +322,17 @@ Use the Economy system's FDSU/WDSU ledger units. Each supported adult requires 1
 - **Stable:** at least 2 days of both resources; 3 days or more is the operating target.
 - The same stock cannot be counted as both a community reserve and a site/container reserve. A transfer changes custody once.
 
+**Initial planning examples (22 organized members):**
+
+| Community | Initial members | Daily demand (FDSU + WDSU) | Protected 2-day reserve | 3-day operating target | Tradeable only above 4 days |
+|---|---:|---:|---:|---:|---:|
+| Common Ground | 10 | 10 + 10 | 20 + 20 | 30 + 30 | 40 + 40 |
+| Relay Network | 6 | 6 + 6 | 12 + 12 | 18 + 18 | 24 + 24 |
+| The Works | 6 | 6 + 6 | 12 + 12 | 18 + 18 | 24 + 24 |
+| **Total** | **22** | **22 + 22** | **44 + 44** | **66 + 66** | **88 + 88** |
+
+At the maximum 28 organized members, total daily demand is 28 FDSU + 28 WDSU; the two-day protected reserve is 56 + 56 and the three-day operating target is 84 + 84. These are planning calculations, not additional stock sources.
+
 **Recruitment and rationing:**
 - Recruitment is allowed only when a valid bed slot exists and the post-recruit projected reserve remains at least 2 days for both food and safe water.
 - Below the 2-day protected reserve, trade and discretionary projects pause before routine rationing begins.
