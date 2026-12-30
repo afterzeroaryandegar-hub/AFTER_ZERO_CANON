@@ -24,6 +24,7 @@ FILES = {
 ITEM_EXPORT_FILE = "item_catalog_full_game_v1.proposed.json"
 RECIPE_EXPORT_FILE = "recipe_catalog_full_game_v1.proposed.json"
 MODULE_EXPORT_FILE = "construction_module_catalog_full_game_v1.proposed.json"
+BUILDING_GRAPH_EXPORT_FILE = "building_graph_and_module_anchor_catalog_full_game_v1.proposed.json"
 
 
 def section(text: str, start: str, end: str | None = None) -> str:
@@ -56,6 +57,7 @@ def main() -> int:
     export_data = json.loads((root / ITEM_EXPORT_FILE).read_text(encoding="utf-8"))
     recipe_export_data = json.loads((root / RECIPE_EXPORT_FILE).read_text(encoding="utf-8"))
     module_export_data = json.loads((root / MODULE_EXPORT_FILE).read_text(encoding="utf-8"))
+    building_graph_export_data = json.loads((root / BUILDING_GRAPH_EXPORT_FILE).read_text(encoding="utf-8"))
     errors: list[str] = []
 
     building_doc = docs["buildings"]
@@ -104,6 +106,43 @@ def main() -> int:
     if not used_rooms.issubset(known_rooms):
         errors.append(f"graph templates reference unknown room archetypes: {sorted(used_rooms-known_rooms)}")
 
+    graph_export_records = building_graph_export_data.get("graphs", [])
+    graph_export_building_ids = [record.get("building_definition_id") for record in graph_export_records]
+    graph_export_ids = [record.get("graph_id") for record in graph_export_records]
+    source_graph_rows = {row[0]: row for row in graph_rows if len(row) >= 5}
+    if building_graph_export_data.get("schema_id") != "building_graph_and_module_anchor_catalog.full_game.v1" or len(graph_export_records) != 18:
+        errors.append("building graph JSON export must declare the expected schema and exactly 18 graphs")
+    if len(set(graph_export_building_ids)) != 18 or set(graph_export_building_ids) != set(building_ids):
+        errors.append("building graph JSON building IDs do not exactly match the 18-building roster")
+    if len(set(graph_export_ids)) != 18 or set(graph_export_ids) != graph_id_set:
+        errors.append("building graph JSON graph IDs do not exactly match the 18 source graph IDs")
+    graph_export_by_building = {record.get("building_definition_id"): record for record in graph_export_records}
+    for record in graph_export_records:
+        building_id = record.get("building_definition_id", "<missing>")
+        source_row = source_graph_rows.get(building_id, [])
+        if record.get("graph_version") != 1 or record.get("status") != "PROPOSED":
+            errors.append(f"building graph JSON version/status mismatch: {building_id}")
+        if len(source_row) < 5 or record.get("graph_id") != source_row[1]:
+            errors.append(f"building graph JSON source identity mismatch: {building_id}")
+        source_expressions = record.get("source_expressions", {})
+        if len(source_row) >= 4 and (source_expressions.get("nodes") != source_row[2] or source_expressions.get("portal_edges") != source_row[3]):
+            errors.append(f"building graph JSON source expression mismatch: {building_id}")
+        nodes = record.get("nodes", [])
+        edges = record.get("portal_edges", [])
+        node_keys = {node.get("local_key") for node in nodes}
+        qualified_node_keys = {node.get("qualified_local_key_expression") for node in nodes}
+        if not nodes or not edges or len(node_keys) != len(nodes):
+            errors.append(f"building graph JSON has empty or duplicate nodes/edges: {building_id}")
+        for node in nodes:
+            room_id = node.get("room_archetype")
+            if room_id and room_id not in known_rooms:
+                errors.append(f"building graph JSON references unknown room archetype: {building_id}/{room_id}")
+        for edge in edges:
+            for endpoint in (edge.get("from_endpoint_expression"), edge.get("to_endpoint_expression")):
+                if endpoint != "exterior" and endpoint not in node_keys and endpoint not in qualified_node_keys:
+                    errors.append(f"building graph JSON has unresolved portal endpoint: {building_id}/{edge.get('local_portal_key')}/{endpoint}")
+
+
     module_roster = section(
         craft_doc,
         "### 11.2.2 Bounded functional construction-module roster",
@@ -131,6 +170,44 @@ def main() -> int:
         errors.append(f"module/repair profile mismatch: missing={sorted(set(active_modules)-set(repair_module_ids))}, extra={sorted(set(repair_module_ids)-set(active_modules))}")
     if set(active_modules) != set(binding_module_ids):
         errors.append(f"module/host binding mismatch: missing={sorted(set(active_modules)-set(binding_module_ids))}, extra={sorted(set(binding_module_ids)-set(active_modules))}")
+
+    module_binding_records = building_graph_export_data.get("module_anchor_bindings", [])
+    if len(module_binding_records) != 20 or building_graph_export_data.get("module_anchor_binding_count") != 20:
+        errors.append("building graph JSON export must contain exactly 20 module anchor bindings")
+    exported_binding_ids = [record.get("binding_id") for record in module_binding_records]
+    if len(set(exported_binding_ids)) != 20:
+        errors.append("module anchor binding IDs are not unique")
+    if {record.get("module_definition_id") for record in module_binding_records} != set(active_modules):
+        errors.append("module anchor export does not cover exactly the active module roster")
+    source_binding_by_key = {
+        (row[0], row[1], row[2], row[3]): row
+        for row in table_rows(binding_matrix)
+        if len(row) >= 5 and row[0].startswith("construction.module.def.")
+    }
+    graph_to_building = {record.get("graph_id"): record.get("building_definition_id") for record in graph_export_records}
+    for record in module_binding_records:
+        module_id = record.get("module_definition_id", "<missing>")
+        source_expr = record.get("source_expression", {})
+        source_key = (module_id, source_expr.get("candidate_host"), source_expr.get("graph_and_local_key"), source_expr.get("fixture_binding"))
+        source_row = source_binding_by_key.get(source_key)
+        if source_row is None or record.get("eligibility_note") != source_row[4]:
+            errors.append(f"module anchor binding does not match source row: {record.get('binding_id')}")
+        if not set(record.get("candidate_host_definition_ids", [])).issubset(set(building_ids)):
+            errors.append(f"module anchor binding references unknown host building: {record.get('binding_id')}")
+        graph_id = record.get("graph_id")
+        if graph_id and graph_id not in graph_id_set:
+            errors.append(f"module anchor binding references unknown graph: {record.get('binding_id')}")
+        if graph_id:
+            host = graph_to_building.get(graph_id)
+            if host not in record.get("candidate_host_definition_ids", []):
+                errors.append(f"module anchor binding graph/host mismatch: {record.get('binding_id')}")
+            graph_record = next((g for g in graph_export_records if g.get("graph_id") == graph_id), {})
+            local_expression = record.get("room_or_portal_local_key_expression", "")
+            for local_key in re.split(r"\\s+OR\\s+", local_expression):
+                local_key = local_key.strip()
+                if not any(local_key in {node.get("local_key"), node.get("qualified_local_key_expression")} for node in graph_record.get("nodes", [])) and not any(local_key in {edge.get("local_portal_key"), edge.get("qualified_local_portal_key_expression")} for edge in graph_record.get("portal_edges", [])):
+                    errors.append(f"module anchor binding local key unresolved: {record.get('binding_id')}/{local_key}")
+
 
     module_export_records = module_export_data.get("records", [])
     module_export_ids = [record.get("module_id") for record in module_export_records]
@@ -382,7 +459,7 @@ def main() -> int:
 
     print("AFTER ZERO focused content crosswalk validation")
     print(f"  active buildings: {len(building_ids)}; graph templates/IDs: {len(graph_building_ids)}/{len(graph_id_set)}")
-    print(f"  active modules/export: {len(active_modules)}/{len(module_export_records)}; repair profiles: {len(repair_module_ids)}; candidate bindings: {len(binding_rows)}")
+    print(f"  active modules/export: {len(active_modules)}/{len(module_export_records)}; repair profiles: {len(repair_module_ids)}; candidate bindings: {len(binding_rows)}/{len(module_binding_records)}; building graphs: {len(graph_export_records)}")
     print(f"  room archetypes referenced: {len(used_rooms)}; item definitions/export: {len(item_ids)}/{len(exported_records)}; functional tags: {len(registered_tags)}; recipe rows/export: {len(recipe_ids)}/{len(recipe_export_records)}; recipe tags: {len(recipe_used_tags)}")
     if errors:
         print("FAIL")
