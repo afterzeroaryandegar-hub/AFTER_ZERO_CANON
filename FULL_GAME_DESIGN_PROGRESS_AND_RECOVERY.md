@@ -5280,3 +5280,26 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Status:** active work may continue; this checkpoint is not a pause instruction.
 
+
+### Checkpoint CG — Vehicle physical, controller and acoustic baselines (2026-12-31)
+
+**Repository:** afterzeroaryandegar-hub/AFTER_ZERO_CANON  
+**Branch:** docs/documentation-organization-2026-12-29  
+**Verified branch HEAD immediately before this recovery-log update:** 10b9a3e11eddc4e334fa46643afb80de49514fe7.
+
+**Work completed since Checkpoint CF:**
+- VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §4.0.4 now defines Proposed per-archetype nominal visual/collision envelopes, wheelbase, ground clearance, turning-radius targets, bounded low-cost collision/physics constraints, acceleration/braking/steering targets, derived braking distances, fault-to-handling rules and relative acoustic stimulus bands for all three existing vehicle archetypes. File commit: 460489db628db5ebba01e734c9f88a7cf385d2a8.
+- Corrected the derived pickup braking distance at 30 km/h to 7.5 m using the stated (d=v^2/(2a)) formula. Final vehicle file commit: 53412e853455cbfdf60cef5793d8549829e8273b.
+- FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md §7 now indexes vehicle §§4.0.1–4.0.4 and distinguishes Proposed targets from measured/validated production evidence. File commit: 8e6e2ba8598829bbd0c2e7990e6d0559a0be6cbb.
+- ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md §5.5 now references the vehicle source-side stimulus bands while retaining AI authority over audibility, listener eligibility, propagation, memory and search. File commit: c1542af483b110f25086796e3c16cbdc0e5b137b.
+- AUDIO_MUSIC_SOUNDscape_BIBLE.md vehicle-engine loop contract now references Vehicle §4.0.4 and preserves the separation between gameplay stimulus and playback. File commit: 6aad3be4dfb7c66c39846d7d61fc66bfacb70e3c.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md §98 records the vehicle profile progress, authority boundaries, arithmetic check and evidence limits. File commit: 27c5945f9cee77a806ed5ee9c51e80f7719e87e9.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md §101 records the cross-document authority and unchanged score. File commit: 10b9a3e11eddc4e334fa46643afb80de49514fe7.
+
+**Validation:** calculated (d=v^2/(2a)) at 30 and 50 km/h for all three proposed deceleration values; the rounded results match §4.0.4. This is arithmetic/document consistency only. No vehicle prototype, collision/nav blockout, sound-distance test, controller test or target-hardware profiling was run.
+
+**Score/status:** unchanged at **97/100 documented design coverage, 3 points withheld**. W4.2 remains 2/3; W7.1 2/3; W7.5 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%. Approved Canon and MVP 0.1 unchanged. All new vehicle values remain Proposed.
+
+**Exact next action:** continue W4.2 with crop/animal per-entry field completion. Resolve the four crop definitions' stress/water/labor/perishability fields and the two animal-group definitions' enclosure geometry, care/transition, capacity and output-state fields. Use existing Agriculture and Item Catalog authorities; keep numeric/geometry UNKNOWN where no source or prototype evidence exists. Then consolidate the typed-record and static-validation plan before W7.1 exhaustive authority/reference audit and W7.5 independent closeout.
+
+**Status:** active work may continue; this is a checkpoint, not a pause instruction.
