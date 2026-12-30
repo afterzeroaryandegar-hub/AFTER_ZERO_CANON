@@ -5,6 +5,38 @@
 
 ## Current checkpoint
 
+### Checkpoint AG — Formal teaching-session and delegated-training contract (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 1e478c5bf62eb2dce4440fd997f30c91895b7204 (Checkpoint AF).
+
+**Work completed:**
+- Expanded Player Progression §12 with a bounded formal teaching-session contract: stable session identity/version, named instructor/learners, subject definition/version, eligibility evidence, time/location/access, tools/materials/reservations, lifecycle state, valid progress and per-learner result references.
+- Defined instructor eligibility as personally holding the subject knowledge and meeting current competency; a manual, reputation or faction report is insufficient. Learners are individually named and eligible; no automatic group/member-wide learning.
+- Defined interruption/resumption: only valid completed progress is retained; uncompleted work does not award completion; resumption revalidates participants/resources; each learner outcome commits independently and idempotently.
+- Added Community §9.3.1: Community/Faction owns delegated teaching assignment/status only; Character/Progression owns eligibility, learning progress and outcomes; Time, Building/World and Inventory/Economy retain their own state.
+- Added persistence restore gates for nonterminal teaching sessions, participant eligibility, valid progress, resource reservations and per-learner outcome idempotency.
+- Updated the cross-system ownership matrix, W7 §41 and Full-Game Design Completion Audit §39.
+- Left numeric thresholds, duration, group-size limits and progress rates OPEN for prototype/balance validation.
+
+**Files changed and commits:**
+- PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md — 763c98df8483bdd6b11b136be7a5bddcf1fc7c82.
+- FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md — 54aa322d8b3683aa4ce39257721b1076344e2b18.
+- SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md — c9b170b1e7df2c661f695bb2fd75da38464d348d.
+- CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md — cf3b8323f4bfc68f3e10f52e8f976568ba3d0079.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 5a71c9fe9e4106b0085ec579aa4484b652cda6ee.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — cf16f7e43a6d6ef2fb8cb7d678e9e9bfa8488fa0.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
+
+**Validation:** static task/owner/persistence contract review only. No training simulation, participant scheduling, resource reservation, save/load, runtime or playtest test was run.
+
+**Score/status:** documented design coverage remains 79/100; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All refinements remain Proposed; approved Canon and MVP 0.1 unchanged.
+
+**Unresolved / exact next action:** review skill acquisition outside formal teaching (practice, observation, manuals/study, experimentation and failure) against the same provenance/idempotency contract. Then reconcile the task-readiness gates so every delegated non-training work order checks current skill, knowledge, physical condition, access, tools, supplies and time without double-counting penalties.
+
+---
+
 ### Checkpoint AF — Knowledge custody, individual competence and provenance integration (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
