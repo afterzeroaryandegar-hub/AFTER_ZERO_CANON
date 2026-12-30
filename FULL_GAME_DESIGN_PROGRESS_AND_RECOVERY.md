@@ -3240,3 +3240,31 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W7 IN PROGRESS; W4 remains a specification-level closeout candidate; W5 remains open; overall full-game design is not 100%.
 
 **Exact next step:** continue W7 pass over specialist open sections and stale integration checklists, especially item/building identity, persistence and delegated design tasks.
+
+
+### Checkpoint BAQ — W7 stale specialist checklist reconciliation (2026-12-30)
+
+**Work completed:**
+- Corrected CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md from stale 43-item/27-building counts to 50 active item IDs / 50 matching weight-stack rows and 18 active building archetypes.
+- Updated ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md to recognize the populated 50-definition full-game catalog, current cross-domain mapping and Economy-owned deterministic building stock contract; removed obsolete duplicate-content creation tasks.
+- Updated BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md to use the finite 18-archetype roster as its controlling content baseline and distinguish authored interior/placement/validation tasks from missing product-level roster work.
+
+**Files changed:**
+- CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md
+- ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md
+- BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md
+
+**Commits:**
+- Ownership Matrix: 02592042f81122371e6bba53813e3920ea096ffe
+- Catalog Framework: 38e93c9f887751e889ba0095eb2513d914a6b371
+- Building Access: b52c2e60244e087ff4230f572d6bb74e49a30a3f
+- Audit: 64616e875f1aaf48009a69ebfc6f06282d3dab41
+- Recovery: recorded below.
+
+**Validation:** static documentation review only; no validator/runtime/save-load/level prototype.
+
+**Status:** W7 IN PROGRESS; W4 remains a specification-level closeout candidate; W5 remains open; overall design is not 100%.
+
+**Exact next step:** continue W7 review of remaining specialist open sections, focusing on skill/knowledge, quest catalog, world/environment and audio/art production boundaries.
