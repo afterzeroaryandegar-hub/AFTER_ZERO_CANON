@@ -330,6 +330,15 @@ The full-game baseline is deliberately small: **three melee roles, two firearm r
 | AMMO_COMPACT | Compact-firearm ammunition family | Exact compatibility declared by weapon definition; no assumed universal fit. |
 | AMMO_LONG | Long-firearm ammunition family | Exact compatibility declared by weapon definition; no assumed universal fit. |
 
+**Baseline ammunition compatibility:**
+
+| Weapon archetype | Accepted ammunition | Incompatible ammunition |
+|---|---|---|
+| WPN_FIREARM_COMPACT | AMMO_COMPACT only | AMMO_LONG |
+| WPN_FIREARM_LONG | AMMO_LONG only | AMMO_COMPACT |
+
+No cross-loading or universal ammunition compatibility is implied. Any future compatibility change requires an explicit versioned weapon-definition update.
+
 - Defensive protection is equipment, not a weapon family; the item catalog owns its shared inventory identity.
 - No weapon model, caliber, attachment tree or cosmetic variant becomes a separate gameplay definition unless it changes a meaningful compatibility or handling rule.
 - The three melee roles and two firearm roles do not imply equal availability or that firearms are the preferred response.
