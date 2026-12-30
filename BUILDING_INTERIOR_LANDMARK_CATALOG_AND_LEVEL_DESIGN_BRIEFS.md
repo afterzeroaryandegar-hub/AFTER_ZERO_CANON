@@ -200,13 +200,13 @@ The candidate roster is intentionally broad. The final production roster should 
 - `room.medical.storage`
 - `room.restricted.lab`
 
-Room archetypes are semantic starting points. A final room must be composed and tested for circulation, visibility, interaction anchors and collision. Reusing a room tag does not require identical geometry.
+Room archetypes are semantic starting points. The current grammar contains 23 room definitions across circulation, residential, commercial/work and medical/restricted functions. A final room must be composed and tested for circulation, visibility, interaction anchors and collision. Reusing a room tag does not require identical geometry. A room definition is not a room instance; a placed room uses a stable local_key qualified by its owning building definition/version.
 
 ## 8. Landmark and POI catalog
 
 ### 8.1 Landmark roles
 
-| Candidate ID | Role | Player-facing purpose |
+| Proposed definition ID | Role | Player-facing purpose |
 |---|---|---|
 | `landmark.def.tall.silhouette` | Distant skyline anchor | orientation across multiple streets |
 | `landmark.def.civic.node` | Civic/public anchor | district identity and route convergence |
@@ -220,20 +220,30 @@ Room archetypes are semantic starting points. A final room must be composed and 
 
 These roles do not assert that the final city contains a river, rail line, bridge, hospital tower or any specific real-world feature.
 
-### 8.2 POI roles
+### 8.2 POI roles — Proposed definition roster
 
-- resource discovery point;
-- sheltered rest point;
-- blocked or alternate route;
-- environmental storytelling cluster;
-- human trace / community evidence;
-- encounter space;
-- observation point;
-- service/utility access;
-- quest/narrative anchor;
-- safehouse or outpost candidate.
+| Proposed definition ID | Role | Player-facing purpose |
+|---|---|---|
+| poi.def.resource.discovery | Resource discovery point | A bounded resource lead or cache; no guaranteed loot. |
+| poi.def.shelter.rest | Sheltered rest point | A readable temporary rest opportunity; not automatically a safehouse. |
+| poi.def.route.blocked_alternate | Blocked or alternate route | Communicates a route constraint and a plausible alternative. |
+| poi.def.story.environmental_cluster | Environmental storytelling cluster | Delivers local history through attributable environmental evidence. |
+| poi.def.story.human_trace | Human trace / community evidence | Shows a credible human presence without asserting current survival. |
+| poi.def.encounter.space | Encounter space | Composes a threat/route decision using existing world entities. |
+| poi.def.observation.point | Observation point | Supports sightline, scouting or information gathering. |
+| poi.def.service.utility_access | Service/utility access | Provides access to an existing utility/service node; not a new district. |
+| poi.def.narrative.quest_anchor | Quest/narrative anchor | Hosts a quest interaction only when its actor, evidence and prerequisites exist. |
+| poi.def.shelter.outpost_candidate | Safehouse or outpost candidate | A candidate site for a player/community decision; not a guaranteed base. |
 
-A POI must provide a reason to notice it and a clear interaction or interpretation, even when the reward is information rather than loot.
+A POI must provide a reason to notice it and a clear interaction or interpretation, even when the reward is information rather than loot. These are ten reusable POI role definitions, not ten guaranteed placed locations.
+
+### 8.2.1 Landmark/POI identity and placement boundary
+
+- The nine landmark definitions in §8.1 and ten POI definitions in §8.2 are Proposed reusable role/archetype definitions. Their existence does not assert that a river, rail line, bridge, hospital tower, park, wall, or other specific feature exists in the fictional city.
+- Every placed landmark or POI requires a separate world-scoped instance ID using the shared identity contract and a stable authored placement key. Repeated instances may share a definition but never an instance identity.
+- No final landmark names, exact coordinates, district assignments or placement counts are fixed by this catalog. Level Design may place only the roles supported by the four-area city topology and scenario truth; it must not create extra districts or building archetypes.
+- A POI may reference a building, route, character, service, resource batch or narrative record, but does not own or duplicate those records.
+- A POI/landmark that becomes unavailable remains a historical instance/state where required; it is not recreated under the same identity to restore a quest or navigation cue.
 
 ### 8.3 Landmark placement rules
 
