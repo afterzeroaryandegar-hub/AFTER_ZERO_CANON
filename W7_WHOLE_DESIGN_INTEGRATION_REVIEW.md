@@ -238,3 +238,21 @@ The first draft of PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md introduced eigh
 **Validation:** targeted static terminology/ownership review only. No transaction implementation, failure-injection test, save/load test or runtime validation was run.
 
 **Finding:** the Inventory versus Economy/Storage single-writer boundary is now explicit at document level. Exact runtime transaction-ID schema, commit protocol and failure recovery remain implementation-contract/QA gates; no MVP persistence change is authorized.
+
+### W7 pass 7 — persistence registry single-writer reconciliation (2026-12-30)
+
+**Conflicts found in Persistence §4:**
+- Inventory was described as owning carried, stored and in-transit quantities, while Economy/Storage also owned site-stock quantity/projections. This contradicted the corrected Economy §17.1 and Ownership Matrix §§4.1/5.1.
+- Survivor was listed as owning personal needs while Survival/Health separately owned needs and health.
+- Crafting/Construction was assigned site/module state, overlapping Construction and World/Buildings ownership.
+- The farm example implied Inventory always created output stacks even when harvest entered shared storage.
+
+**Corrections applied in SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §4:**
+- Inventory owns player-carried item/stack instances and individually tracked cargo while carried/in transit; Economy/Storage owns site/settlement stock quantity, storage locations and reservations.
+- Harvest output is created exactly once by its destination owner: Economy/Storage for shared stock, Inventory only after transfer to player/in-transit custody.
+- Survival/Health owns needs/health; Survivor owns identity, attributes, skills, relationships and memory records.
+- Crafting owns work-order identity/progress/output claim until commit; Construction owns placed modules/structural state; World/Buildings owns authoritative world/building identity.
+
+**Cross-check:** Economy §17.1; Ownership Matrix §§4.1, 5.1, 5.4, 5.5; Persistence §§4.1 and 5.2. MVP save fields and restore order remain unchanged.
+
+**Validation:** targeted static ownership and wording reconciliation only. No code, runtime, save/load, transaction replay or failure-injection test was run. The broader full-game registry remains Proposed pending domain field contracts and tests.
