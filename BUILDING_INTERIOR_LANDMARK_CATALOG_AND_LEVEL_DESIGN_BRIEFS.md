@@ -662,4 +662,44 @@ This registry assigns candidate host archetypes and stable semantic local anchor
 
 All mappings remain Proposed. The register closes the semantic host/key crosswalk, not actual blockout geometry, placement testing or Product Owner approval.
 
+### 18.10 Proposed per-archetype blockout and capacity profiles — PROPOSED
+
+This table supplies a first bounded data profile for all 18 roster definitions. Dimensions are nominal exterior blockout envelopes in metres, not final collision meshes or exact room geometry. Room counts are semantic room instances/areas within the existing 23-room grammar; repeated room modules do not create new room archetypes. A profile may be reduced during blockout, but it may not be expanded beyond its stated cap without a documented review. All profiles remain Proposed.
+
+| Definition ID | Tier / area | Nominal footprint | Maximum floors | Interior grammar / room-count envelope | Portal envelope | Capacity and service boundary | Production tier |
+|---|---|---:|---:|---|---:|---|---|
+| building.def.residential.starting_home | A / Residential | 10 × 8 m | 1 | 4–5 rooms: entry, living, kitchen, bedroom, optional storage/service | 1–2 | No guaranteed resident, stock or extra sleeping slot; MVP start anchor only where separately approved | Hero interior, compact |
+| building.def.residential.community_shelter | A / Residential or Central/Commercial | 16 × 12 m | 1 | 5–7 rooms: entry, shared living, kitchen, 2 sleeping rooms, storage, optional treatment/service room | 2–3 | No automatic community membership, staff or supplies; sleeping slots only from authored room/slot records or approved module | Hero interior, compact |
+| building.def.medical.small_center | A / Central/Commercial | 18 × 12 m | 1 | 5–7 rooms: reception, consultation, 1–2 treatment rooms, medical storage, staff/service room | 2 | Treatment capacity only from authored valid treatment position/module; no guaranteed doctor, medicine or special infection treatment | Hero interior, high readability |
+| building.def.commercial.general_grocery | A / Central/Commercial | 14 × 10 m | 1 | 3–5 rooms/areas: sales floor, counter/service, stockroom, optional office/cold-storage area | 2 | Stock quantity and quality are Economy-owned and finite; no guaranteed food or water | Hero interior, compact |
+| building.def.industrial.main_workshop | A / Industrial/Services | 20 × 14 m | 1 | 4–6 rooms/areas: workshop bay, tool storage, material storage, office, service access, optional utility room | 2–3 | Work capacity only from authored station/tool/labor availability; no guaranteed tools, parts or workers | Hero interior, high readability |
+| building.def.industrial.warehouse_storage | A / Industrial/Services | 24 × 16 m | 1 | 3–5 zones: loading bay, main storage, secondary storage, office/control, service access | 2–3 | Capacity and stock are explicit Economy/Storage records; no guaranteed cargo or duplicate shipment stock | Hero interior, large but bounded |
+| building.def.industrial.municipal_utility | A / Industrial/Services | 14 × 10 m | 1 | 3–4 rooms: control room, utility/service room, storage, optional staff/entry room | 2 | One limited utility function only; no city-scale power/water network or guaranteed operating service | Hero interior, restricted |
+| building.def.outskirts.small_farmstead | A / Outskirts | 14 × 10 m building + 12 × 10 m bounded yard | 1 | 4–6 rooms: entry, living, kitchen, bedroom, storage, optional laundry/utility; yard anchors in §10.8 | 2 | Up to two garden plots, one poultry group and one optional goat group only when their exact anchors/inputs exist; no self-sufficient settlement | Hero interior + compact exterior |
+| building.def.residential.detached_row_houses | B / Residential | 10 × 8 m per detached unit; 8 × 8 m per row unit | 1–2 | 3–5 rooms per unit using residential grammar; row variants share walls and access rules | 1–2 per unit | No guaranteed occupant, loot or sleeping assignment; modular room/prop variants only | Modular interior |
+| building.def.residential.small_apartment_block | B / Residential | 18 × 12 m | 2 | Shared entry/stair plus 4–8 compact units; 2–4 rooms per unit; no high-rise extension | 2–3 | No assumed occupancy count, bed capacity or communal service; each unit/slot is authored and separately assigned | Modular repeated interior |
+| building.def.commercial.local_pharmacy | B / Central/Commercial | 10 × 8 m | 1 | 3–4 rooms/areas: sales/counter, restricted medical storage, back room, optional office | 2 | Medicine stock is finite and Economy-owned; no guaranteed general or special medicine | Modular interior |
+| building.def.commercial.hardware_general_goods | B / Central/Commercial | 12 × 8 m | 1 | 3–4 rooms/areas: sales floor, counter, stockroom, optional service access | 2 | Tools/materials only where stock and provenance records exist; no guaranteed rare components | Modular interior |
+| building.def.commercial.small_service_office | B / Central/Commercial | 12 × 10 m | 1–2 | 3–5 rooms: reception, 1–3 work/records rooms, storage/service | 1–2 | No assumed public authority, records truth or staffed service; information has provenance | Modular interior |
+| building.def.industrial.garage_vehicle_repair | B / Industrial/Services | 16 × 10 m | 1 | 3–4 areas: service bay, tool/parts storage, small office, optional yard | 2–3 | Vehicle repair only with compatible tools, parts, labor and valid work order; no guaranteed working vehicle | Modular interior |
+| building.def.outskirts.agricultural_shed | B / Outskirts | 10 × 8 m | 1 | 2–3 areas: tool/storage bay, covered work area, optional small office | 1–2 | Seed/feed/tools are finite site stock; no barn complex, animal group or production capacity implied | Modular/small interior |
+| building.def.outskirts.roadside_service_stop | B / Outskirts | 12 × 8 m | 1 | 2–3 areas: public room, service/storage room, optional small bay | 2 | No guaranteed fuel, vehicle repair, food, staff or functioning service | Modular/small interior |
+| building.def.security.small_watch_post | C / Any of four areas, optional | 6 × 6 m | 1 | 1–2 compact rooms/areas: sheltered post and optional service/store | 1–2 | No security faction, guard roster, patrol or guaranteed equipment; observation only at authored safe sightline | Exterior/limited access |
+| building.def.industrial.large_shell | C / Industrial/Services | 24 × 18 m | 1 | Exterior shell and at most one explicitly authored limited-access area; no full factory floor plan | 1–2, may be blocked | No production line, stock, factory service or interior content implied | Exterior shell only |
+
+**Shared definition fields for every row**
+- stable building definition ID/version and exact four-area placement family;
+- nominal footprint, floor cap, room/portal graph revision and local-key namespace;
+- authored access/entry/egress and collision/navigation acceptance;
+- capacity profile with explicit zero/none where the archetype provides no service;
+- resource/service anchors and their owner domains, with no guaranteed stock/actors;
+- structural/damage/destruction policy and save-state owner;
+- exterior/interior visual kit, material/lighting/audio profile and LOD/performance tier;
+- camera occlusion/readability, accessibility and interaction anchor requirements;
+- level-brief status, required dependencies, QA cases and known limitations.
+
+**Capacity rule:** this table does not grant population, sleeping slots, treatment jobs, workshop jobs, vehicle bays, food/water, inventory stock or community ownership. Each such capability must be authored as an explicit slot/anchor/module/service record and committed by its owning domain. Missing capacity means zero available capacity, not an inferred default.
+
+**Blockout gate:** before a building archetype can be called content-complete, its brief must replace nominal envelopes with exact exterior dimensions, room/portal graph and stable local keys; validate collision, navigation, sightlines, camera occlusion, access/egress, actor traversal, module-host compatibility, resource/service anchors and target-hardware performance. These proposed profiles are a bounded data baseline, not proof of completed geometry or a production asset.
+
 **End of document.**
