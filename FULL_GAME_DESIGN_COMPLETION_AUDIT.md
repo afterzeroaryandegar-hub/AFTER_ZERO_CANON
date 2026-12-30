@@ -337,6 +337,13 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Preserved the approved rules: minimal contextual HUD, input remapping, accessibility without gameplay-rule changes, Persian RTL, Gregorian English display, Solar Hijri Persian display and shared authoritative world time.
 - Dedicated Audio Bible is missing despite being referenced by the UX specification; create it next. W6 remains in progress; overall design NOT 100%.
 
+### 3.24 Progress update — 2026-12-30 (connection recovery; fuel and repair unit crosswalk)
+
+- Re-fetched the current branch and source docs after a connection interruption.
+- Verified standardized fuel/lubricant carried units, fractional bulk-consumable recipe support, vehicle fuel litres, partial refueling, and economy stock units are compatible in principle.
+- Vehicle baseline consumption proposals: passenger car 8 L/100 km, pickup 12 L/100 km, van 10 L/100 km; stated standard-road full-tank range is approximately 250 km. Tank-capacity arithmetic still requires direct verification against the archetype table.
+- No design source was changed in this recovery pass. W3 remains design-specified with Proposed values; W6 in progress; W1/W2/W4/W5/W7 open. Overall design NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
