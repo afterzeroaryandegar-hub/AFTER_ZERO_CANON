@@ -3400,3 +3400,27 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W4 remains a specification-level closeout candidate; W5 remains a specification-level closeout candidate with numeric production-water quantities still requiring balance data; W7 remains IN PROGRESS. Proposed values remain Proposed. MVP scope is unchanged. Overall full-game design is NOT 100%.
 
 **Exact next step:** proceed with W7's remaining high-risk interfaces: persistence/version compatibility, transaction ownership/replay, player/community state transitions, and production/resource inputs. Update only genuine gaps and avoid duplicating already completed W4 roster checks.
+
+### Checkpoint BAW — W7 Inventory/Economy single-writer boundary (2026-12-30)
+
+**Branch:** `docs/documentation-organization-2026-12-29`
+
+**Work completed:**
+- Found and corrected the broad Economy §17.1 phrase “Inventory/economy owns physical stock,” which could imply two owners for one stock quantity.
+- Made Inventory the sole owner of player-carried item instances, quantity, custody, weight and condition.
+- Made Economy/Storage the sole owner of site/settlement stock, reservations, site custody, transfer/delivery records and aggregate supply projections.
+- Clarified that each physical item/stack has one custody location; source debit and destination credit commit atomically, while provenance/transaction records do not duplicate stock.
+- Aligned Production output claims, Community reserve policy and Regional aggregate simulation with the single-writer rule.
+- Added W7 pass 6 and Audit entry 3.76.
+
+**Files changed:**
+- `ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md` — commit `3d98c7380c1a386a7cb4c21e1e2a004bd91b5f9b`
+- `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md` — commit `efa89d745bfd0bfff62bf91634ab701c55151fb9`
+- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md` — commit `b2ef9639d54fb5a10f062dfe76dd5e8781bfab46`
+- `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md` — this checkpoint.
+
+**Validation:** targeted static ownership review only; no transaction, failure-injection, save/load or runtime test. No MVP persistence change.
+
+**Status:** Inventory/Economy ownership is aligned at document level. Exact runtime transaction IDs, commit protocol and failure recovery remain implementation/QA gates. W4 and W5 remain specification-level closeout candidates; W7 remains IN PROGRESS; overall full-game design is NOT 100%. Proposed design remains Proposed.
+
+**Exact next step:** audit the remaining W7 system interfaces for conflicting transaction owners, lifecycle authority, state duplication and persistence dependencies; then consolidate only genuine unresolved design gaps.
