@@ -2881,3 +2881,26 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W5 UI/scenario requirements are specified but not validated. W5 remains open pending scenario traceability/execution, usability validation, Product Owner review and W7 integration. W4/W7 remain open; overall design is not 100%.
 
 **Exact next action:** cross-check the new scenario set against authoritative system owners and existing acceptance criteria, identify missing dependencies or unresolved assumptions, and prepare W5 closeout evidence.
+
+
+### Checkpoint BAC — W5 community QA traceability (2026-12-30)
+
+**Work completed:**
+- Added QA-FT-COM-01..05 for full-product persistence/atomicity of recruitment, guest lifecycle, travel handoff, player-community formation and save/load boundaries.
+- Added QA-FT-UI-COM-01..05 for stable autonomy, reserve alerts, blocked admission, pending support handoff and delegated-task blockers.
+- Marked all ten cases FUTURE / NOT MVP and linked them to Community Simulation §4.8 and UX §8.3.
+- Preserved the MVP save contract and did not claim execution.
+
+**Files changed:**
+- `QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md`
+- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md`
+- `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md`
+
+**Commits:**
+- Persistence traceability: `da769200d442c51341a27623aa22945f64b4f92d`
+- UI traceability: `ac3c40451ddf2ca3edf28017ea5cd6fc3678681d`
+- Audit: `a3c1db43f2db65870d32c444aa5e5c1a0788e9c3`
+
+**Validation:** document-level traceability only; no tests executed. W5 remains open pending final ownership/terminology/authority audit, future scenario/usability evidence and Product Owner review. W4/W7 remain open; overall design is not 100%.
+
+**Exact next action:** complete the final W5 cross-document audit and prepare a closeout candidate that clearly separates specified design, Proposed recommendations, future runtime evidence and Product Owner decisions.
