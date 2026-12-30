@@ -1468,3 +1468,17 @@ A central proposed crosswalk now records the bounded full-game roster families a
 The register also records the 11 merged SQ aliases, 3 merged DE aliases and retired/merged building candidates. It prevents a legacy alias, room type, POI, service role or narrative reference from silently becoming an extra production commitment.
 
 **Evidence boundary:** counts were manually reconciled against the owning document sections and their explicit subtotals. The repository-wide reference scan is not yet exhaustive; no automated ID resolver, catalog validator, runtime database check or production validation was run. The register does not approve Proposed content or alter MVP scope.
+
+---
+
+## 15. Domain identifier and building roster consistency findings — 2026-12-30
+
+A targeted identity/reference sweep produced the following corrections and evidence:
+
+1. Removed the ambiguous proposed FAC_REL/FAC_EVT/FAC_RUMOR/FAC_ASSET prefix families from FACTION_DOSSIERS. The three primary community IDs and three integrated legacy service/work trace IDs remain unchanged; relationship, event, rumor and asset records belong to their actual domain owners.
+2. Assigned 18 unique Proposed building definition IDs to the finite 18-archetype roster. A static check confirmed 18 unique lowercase dotted IDs with no duplicates or grammar violations. Building instances remain separately world-scoped.
+3. Extracted the 50 active item definitions from ITEM_RESOURCE_CONTENT_CATALOG §6.6 and checked references in 11 consumer documents. No unresolved item IDs or retired legacy item IDs were found in the checked consumers.
+4. Scanned FAC/CHR/VEH/CROP/ANM tokens in 14 relevant documents. No unexpected identifiers were found beyond the declared three primary communities, three integrated service/work IDs, seven character IDs, three vehicle archetypes, four crop archetypes and two animal group archetypes.
+5. Clarified in CONTENT_IDENTITY_AND_REFERENCE_CONTRACT §3.1 that compact domain-owned identifiers are not automatically global definition namespaces and cannot be repurposed as instance IDs, schemas or catalog versions.
+
+**Evidence boundary:** these are targeted static checks over named files and identifier families, not a complete repository-wide orphan/reference audit. Landmarks/POIs, route/placement keys, construction identities, narrative record versions and other reference families remain open. No automated validator, runtime content load, save/load, migration, simulation, playtest or performance test was run. All newly assigned building IDs and other full-game additions remain Proposed; approved MVP scope is unchanged.
