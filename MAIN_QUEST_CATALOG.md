@@ -442,6 +442,22 @@ The four ending families may blend. No ending should require all 16 quests or a 
 
 ---
 
+### 4.4 Quest/event concurrency and cross-content arbitration — PROPOSED
+
+Main quests and side/dynamic events share world facts and domain owners, but they do not share one mutable progress record or a global linear scheduler.
+
+- A quest/event instance owns its own stable identity, definition/version and lifecycle. A shared causal occurrence is referenced by the same source_cause_id; it is not duplicated as independent historical truth by each content record.
+- Narrative owns quest objective/resolution and event lifecycle/entitlement records. World, Inventory, Economy/Storage, Character/Social, Community, Health, Vehicle, Logistics and other domain owners remain authoritative for their own facts and transactions.
+- Two content records may observe the same fact. They may not both consume the same exclusive stock lot, production claim, reward entry, actor assignment, service capacity or one-time evidence record. The relevant owner arbitrates and returns one reservation/commit result to all requesters.
+- When two valid quests request the same actor, the actor's authoritative availability, capability, current accepted obligation and authority determine whether either can be accepted. Presentation does not reserve the actor. If the first accepted task makes the actor unavailable, the second remains waiting, is offered a credible alternate actor, or follows its declared partial/invalidated path.
+- When two content records request the same physical resource, Economy/Storage or Inventory validates exact source, quantity, reservation and custody. A quest/event may not assume a source remains available because it was visible when the card appeared.
+- If one causal fact satisfies multiple objectives, each objective may record that it observed the fact, but any one-time consequence, physical transfer or applied effect is committed once under its stable owner transaction/effect ID. No duplicated reward or double-counted progress.
+- Cross-content prerequisites are explicit typed references. A main quest may depend on a retained side-quest outcome only when the dependency is authored as a hard prerequisite; otherwise it reads the resulting world fact and remains independent of the optional content card.
+- On load, each content record revalidates unresolved prerequisites and references before continuing. Already committed outcomes remain immutable; optional dialogue/knowledge/presentation loss does not revoke physical rewards or authoritative world consequences.
+- When content records compete for attention, notification priority may suppress or defer presentation, but it cannot alter world truth, transaction eligibility, event expiry or underlying simulation time. Quiet periods and unpresented opportunities remain valid.
+
+The shared conflict and deduplication contract is detailed in SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md §6.6. Physical commit and replay rules remain governed by CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§5.6 and 5.9. This section does not add a global quest chain, mandatory side quests, a fourth community or an MVP feature.
+
 ## 5. Scenario adaptation matrix
 
 Each starting scenario must define its own availability matrix before a quest enters production. The authoritative community and named-character start-state profiles are in WORLD_DISTRICT_BIBLE.md Section 13.1 (S01 Quiet Neighborhood, S02 Signs of Life, S03 Local Siege); this catalog must follow that matrix rather than inventing a separate cast or faction roster.
