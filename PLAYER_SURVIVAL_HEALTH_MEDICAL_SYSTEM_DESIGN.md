@@ -156,9 +156,15 @@ The item identity source is ITEM_RESOURCE_CONTENT_CATALOG.md Section 6.6. Surviv
 
 | Item ID | Survival/medical binding |
 |---|---|
-| item.food.basic.ration | Applies the approved basic-food restoration of +35 Hunger. |
-| item.water.safe.drink | Applies the approved safe-water restoration of +40 Thirst. |
-| item.water.treated | Applies +40 Thirst only after the authoritative water state confirms it is safe. |
+| item.food.basic.ration | +35 Hunger per 0.5 kg package (approved baseline). |
+| item.food.preserved | +30 Hunger per 0.5 kg package (Proposed); shelf-stable. |
+| item.food.fresh.produce | +25 Hunger per 0.5 kg batch (Proposed); Fresh/Use Soon is consumable, Spoiled/Unsafe is not. |
+| item.food.raw.ingredient | Not directly consumable in the baseline; recipe input only. |
+| item.food.prepared.meal | +40 Hunger per 0.5 kg package (Proposed); ready-to-eat and perishable. |
+| item.animal.product.egg | +25 Hunger per six-egg carton (Proposed); perishable. |
+| item.animal.product.milk | +30 Hunger per 1 L container (Proposed); perishable. |
+| item.water.safe.drink | +40 Thirst per 0.5 L factory-sealed safe-water bottle. |
+| item.water.treated | +40 Thirst per 0.5 L bottle only after a valid treatment process; same hydration effect as packaged safe water, with distinct production provenance. |
 | item.water.untreated | No safe-water restoration assumption; contamination/general-illness rules apply only when supported by its actual state. |
 | item.medical.general | General Illness recovery support; doubles recovery speed under the approved rule; never treats Zombie Infection. |
 | item.medical.special.infection | Only the Zombie Infection state machine may consume it; Active and Critical treatment follow the exact approved rules. |
@@ -206,9 +212,9 @@ Time acceleration, pause, save/load, and offline progression must follow the pro
 
 ### 5.2 Hunger behavior
 
-Hunger decreases at the approved rate. Food items apply their authored restoration values. Basic food restores +35, while other food values must be defined by the item catalog and balanced through testing.
+Hunger decreases at the approved rate. Food restoration per standard item unit is defined in Section 3.8. The basic ration's +35 Hunger is the approved anchor; other listed food values are Proposed and require balance validation. Do not add a separate satiety/nutrition meter.
 
-The system should not require a meal at every small interval. The threshold bands create escalating consequences and give players time to plan supply runs.
+The system should not require a meal at every small interval. The threshold bands create escalating consequences and give players time to plan supply runs. Fresh and Use Soon food retains its listed restoration; Spoiled/Unsafe food cannot be consumed as ordinary food. Do not add generic food-poisoning effects; a specific food-contamination source requires a separately authored and validated General Illness rule.
 
 At zero, the approved Health damage rate applies. The system must apply elapsed-time damage deterministically and avoid repeated damage when a save is restored or an update is replayed.
 
