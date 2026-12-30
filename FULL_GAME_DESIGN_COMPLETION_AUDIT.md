@@ -933,3 +933,23 @@ No arithmetic or ownership contradiction was found in the checked passages. The 
 **Status:** W5 has improved specification-level ownership consistency but remains open pending remaining quantitative content and W7 integration. W4/W7 remain open; overall full-game design is not 100%.
 
 **Exact next action:** review the 50-item catalog against the economy/crafting/agriculture crosswalk, then close any missing content IDs, quantity units or ownership mismatches without expanding the roster.
+
+
+### 3.62 W5 active item-roster and cross-domain ID integrity pass (2026-12-30)
+
+**Static audit completed:** checked the 50 active definitions in ITEM_RESOURCE_CONTENT_CATALOG.md §6.6 against Economy, Agriculture and Crafting references, and checked the catalog's §6.12 weight/stack table.
+
+**Results:**
+- Exactly 50 unique active item IDs are present in §6.6.
+- Exactly 50 unique item IDs are present in §6.12; there are no missing weight/stack rows, extra rows or duplicate active IDs.
+- Every item ID referenced by Economy, Agriculture/Animal Husbandry and Crafting resolves to one of the 50 active definitions. No missing cross-domain item ID was found.
+- Legacy candidate IDs remain outside the active roster and are not treated as additional definitions.
+- The existing Agriculture/Crafting crosswalk uses the active seed, compost, feed, egg, milk, food, water, material, tool and equipment identities consistently at ID level.
+
+**Files changed:** FULL_GAME_DESIGN_COMPLETION_AUDIT.md; FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md. No catalog or domain item definition was changed because this pass found no ID/weight-table mismatch.
+
+**Validation:** deterministic text/ID-set comparison and static document review only. This does not validate gameplay balance, physical quantities, recipe fairness, item utility, runtime inventory behavior or save compatibility.
+
+**Status:** item identity and weight/stack crosswalk are internally complete at static specification level. W5 remains open for remaining numerical/balance data and W7 integration. W4 and W7 remain open; overall full-game design is not 100%.
+
+**Exact next action:** audit proposed food and animal-product FDSU conversions against crop yields, recipe outputs and community demand; identify any supply-equivalence or production-cycle imbalance before closing W5.
