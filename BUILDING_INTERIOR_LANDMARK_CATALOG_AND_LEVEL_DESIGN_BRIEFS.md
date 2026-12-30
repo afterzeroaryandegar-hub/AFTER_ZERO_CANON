@@ -511,6 +511,8 @@ These are not all immediate Product Owner questions. The team should develop rep
 | Small municipal utility facility | building.def.industrial.municipal_utility | industrial.utility | One limited service site; no city-scale utility campus. |
 | Small farmstead/garden | building.def.outskirts.small_farmstead | outskirts.farm.home | Farm residence, garden and small service/storage combine into one compact site, not a compound. |
 
+**Proposed husbandry host constraint:** `building.def.outskirts.small_farmstead` is the only currently named candidate host for a goat-compatible enclosure zone. If a placed farmstead is authored to host a goat group, its site brief must explicitly include a contained, sheltered and accessible enclosure zone with a stable building-local key and a declared capacity. The building archetype name alone does not imply that the zone exists. This is an optional site feature within the existing farmstead, not a new building archetype, barn or compound. If no compatible zone is authored, no goat group may be assigned there. Exact footprint, capacity and geometry remain open level-design data.
+
 ### 18.2 Eight Tier B modular archetypes
 
 | Roster archetype | Legacy candidate IDs / briefs retained | Consolidation rule |
