@@ -1,0 +1,421 @@
+{
+  "schema_id": "afterzero.recipe_catalog.export.v1",
+  "status": "PROPOSED",
+  "source_document": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md",
+  "source_sections": [
+    "§4.2",
+    "§4.2.1",
+    "§4.2.2",
+    "§4.2.3",
+    "§5",
+    "§19"
+  ],
+  "record_count": 9,
+  "records": [
+    {
+      "recipe_id": "RCP_FOOD_MEAL_01",
+      "definition_version": 1,
+      "status": "PROPOSED",
+      "category_tag": "tag.recipe.family.food_preparation",
+      "localization_keys": {
+        "name": "loc.recipe.RCP_FOOD_MEAL_01.name",
+        "description": "loc.recipe.RCP_FOOD_MEAL_01.description"
+      },
+      "icon_asset_id": "asset.icon.recipe.RCP_FOOD_MEAL_01.v1",
+      "icon_asset_status": "UNASSIGNED_NOT_SHIP",
+      "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored recipe-specific sound is required",
+      "inputs_expression": "1 item.food.raw.ingredient + 1 item.water.treated (only after the water system has committed a valid safe-treatment result) OR 1 item.water.safe.drink + 0.10 unit item.material.fuel",
+      "input_item_refs": [
+        "item.food.raw.ingredient",
+        "item.material.fuel",
+        "item.water.safe.drink",
+        "item.water.treated"
+      ],
+      "output_effect_expression": "1 item.food.prepared.meal",
+      "output_item_refs": [
+        "item.food.prepared.meal"
+      ],
+      "work_duration_minutes": 20,
+      "station_capability_expression": "station.class.food_water_processing_surface.v1; basic food preparation",
+      "physical_tool_item_expression": "None separately specified; processing-surface capability",
+      "tool_condition_rule": "N/A",
+      "labor": {
+        "count": 1,
+        "eligibility": "one eligible worker; full task-readiness gate applies"
+      },
+      "required_skill_prerequisite": null,
+      "required_knowledge_prerequisite": null,
+      "functional_tags": [
+        "tag.material.fuel",
+        "tag.recipe.capability.food_processing",
+        "tag.recipe.family.food_preparation",
+        "tag.recipe.input.raw_ingredient",
+        "tag.recipe.input.safe_water",
+        "tag.recipe.output.prepared_meal"
+      ],
+      "transaction_contract_refs": [
+        "Crafting §§5.1–6.1",
+        "Crafting §19"
+      ],
+      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation."
+    },
+    {
+      "recipe_id": "RCP_WATER_TREAT_01",
+      "definition_version": 1,
+      "status": "PROPOSED",
+      "category_tag": "tag.recipe.family.water_treatment",
+      "localization_keys": {
+        "name": "loc.recipe.RCP_WATER_TREAT_01.name",
+        "description": "loc.recipe.RCP_WATER_TREAT_01.description"
+      },
+      "icon_asset_id": "asset.icon.recipe.RCP_WATER_TREAT_01.v1",
+      "icon_asset_status": "UNASSIGNED_NOT_SHIP",
+      "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored recipe-specific sound is required",
+      "inputs_expression": "2 item.water.untreated + 0.25 unit item.material.fuel",
+      "input_item_refs": [
+        "item.material.fuel",
+        "item.water.untreated"
+      ],
+      "output_effect_expression": "2 item.water.treated, committed only after authoritative treatment/safety validation",
+      "output_item_refs": [
+        "item.water.treated"
+      ],
+      "work_duration_minutes": 20,
+      "station_capability_expression": "station.class.food_water_processing_surface.v1; safe heat/treatment capability",
+      "physical_tool_item_expression": "None separately specified; safe heat/treatment capability",
+      "tool_condition_rule": "N/A",
+      "labor": {
+        "count": 1,
+        "eligibility": "one eligible worker; full task-readiness gate applies"
+      },
+      "required_skill_prerequisite": null,
+      "required_knowledge_prerequisite": null,
+      "functional_tags": [
+        "tag.material.fuel",
+        "tag.recipe.capability.water_treatment",
+        "tag.recipe.family.water_treatment",
+        "tag.recipe.input.untreated_water",
+        "tag.recipe.output.treated_water"
+      ],
+      "transaction_contract_refs": [
+        "Crafting §§5.1–6.1",
+        "Crafting §19"
+      ],
+      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation."
+    },
+    {
+      "recipe_id": "RCP_FOOD_PRESERVE_01",
+      "definition_version": 1,
+      "status": "PROPOSED",
+      "category_tag": "tag.recipe.family.food_preservation",
+      "localization_keys": {
+        "name": "loc.recipe.RCP_FOOD_PRESERVE_01.name",
+        "description": "loc.recipe.RCP_FOOD_PRESERVE_01.description"
+      },
+      "icon_asset_id": "asset.icon.recipe.RCP_FOOD_PRESERVE_01.v1",
+      "icon_asset_status": "UNASSIGNED_NOT_SHIP",
+      "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored recipe-specific sound is required",
+      "inputs_expression": "2 item.food.fresh.produce + 0.25 unit item.material.fuel",
+      "input_item_refs": [
+        "item.food.fresh.produce",
+        "item.material.fuel"
+      ],
+      "output_effect_expression": "2 item.food.preserved",
+      "output_item_refs": [
+        "item.food.preserved"
+      ],
+      "work_duration_minutes": 45,
+      "station_capability_expression": "station.class.food_water_processing_surface.v1; preservation capability",
+      "physical_tool_item_expression": "None separately specified; preservation-surface capability",
+      "tool_condition_rule": "N/A",
+      "labor": {
+        "count": 1,
+        "eligibility": "one eligible worker; full task-readiness gate applies"
+      },
+      "required_skill_prerequisite": null,
+      "required_knowledge_prerequisite": null,
+      "functional_tags": [
+        "tag.material.fuel",
+        "tag.recipe.capability.food_processing",
+        "tag.recipe.family.food_preservation",
+        "tag.recipe.input.fresh_produce",
+        "tag.recipe.output.preserved_food"
+      ],
+      "transaction_contract_refs": [
+        "Crafting §§5.1–6.1",
+        "Crafting §19"
+      ],
+      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation."
+    },
+    {
+      "recipe_id": "RCP_TOOL_REPAIR_01",
+      "definition_version": 1,
+      "status": "PROPOSED",
+      "category_tag": "tag.recipe.family.general_tool_repair",
+      "localization_keys": {
+        "name": "loc.recipe.RCP_TOOL_REPAIR_01.name",
+        "description": "loc.recipe.RCP_TOOL_REPAIR_01.description"
+      },
+      "icon_asset_id": "asset.icon.recipe.RCP_TOOL_REPAIR_01.v1",
+      "icon_asset_status": "UNASSIGNED_NOT_SHIP",
+      "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored recipe-specific sound is required",
+      "inputs_expression": "1 item.material.mechanical + 0.10 unit item.material.lubricant",
+      "input_item_refs": [
+        "item.material.lubricant",
+        "item.material.mechanical"
+      ],
+      "output_effect_expression": "Restore one condition band on one supported general/cutting/fastening/agricultural tool",
+      "output_item_refs": [],
+      "work_duration_minutes": 30,
+      "station_capability_expression": "work_context.hand_work.v1 OR station.class.general_work_surface.v1; repair capability",
+      "physical_tool_item_expression": "item.tool.hand.general",
+      "tool_condition_rule": "Not Unusable; Damaged adds +25% duration",
+      "labor": {
+        "count": 1,
+        "eligibility": "one eligible worker; full task-readiness gate applies"
+      },
+      "required_skill_prerequisite": null,
+      "required_knowledge_prerequisite": null,
+      "functional_tags": [
+        "tag.material.lubricant",
+        "tag.material.mechanical",
+        "tag.recipe.capability.general_repair",
+        "tag.recipe.family.general_tool_repair",
+        "tag.recipe.output.condition_band",
+        "tag.recipe.target.tool"
+      ],
+      "transaction_contract_refs": [
+        "Crafting §§5.1–6.1",
+        "Crafting §19"
+      ],
+      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation."
+    },
+    {
+      "recipe_id": "RCP_WORKSHOP_REPAIR_01",
+      "definition_version": 1,
+      "status": "PROPOSED",
+      "category_tag": "tag.recipe.family.workshop_device_repair",
+      "localization_keys": {
+        "name": "loc.recipe.RCP_WORKSHOP_REPAIR_01.name",
+        "description": "loc.recipe.RCP_WORKSHOP_REPAIR_01.description"
+      },
+      "icon_asset_id": "asset.icon.recipe.RCP_WORKSHOP_REPAIR_01.v1",
+      "icon_asset_status": "UNASSIGNED_NOT_SHIP",
+      "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored recipe-specific sound is required",
+      "inputs_expression": "1 item.material.metal.component + 1 compatible subsystem pack (item.material.mechanical OR item.material.electrical; both only when the target profile requires both)",
+      "input_item_refs": [
+        "item.material.electrical",
+        "item.material.mechanical",
+        "item.material.metal.component"
+      ],
+      "output_effect_expression": "Clear one explicitly repairable functional fault on an existing item.utility.light.portable or item.utility.communication.local whose profile declares the required subsystem; no new device is assembled and no routine durability is added",
+      "output_item_refs": [
+        "item.utility.communication.local",
+        "item.utility.light.portable"
+      ],
+      "work_duration_minutes": 60,
+      "station_capability_expression": "station.class.workshop_repair_bench.v1; mechanical/electrical capability",
+      "physical_tool_item_expression": "No separate carried tool named; compatible workshop bench and subsystem capability",
+      "tool_condition_rule": "N/A",
+      "labor": {
+        "count": 1,
+        "eligibility": "one eligible worker; full task-readiness gate applies"
+      },
+      "required_skill_prerequisite": null,
+      "required_knowledge_prerequisite": null,
+      "functional_tags": [
+        "tag.material.electrical",
+        "tag.material.mechanical",
+        "tag.material.metal.component",
+        "tag.recipe.capability.workshop_repair",
+        "tag.recipe.family.workshop_device_repair",
+        "tag.recipe.output.diagnosed_fault_clear",
+        "tag.recipe.target.portable_utility_device"
+      ],
+      "transaction_contract_refs": [
+        "Crafting §§5.1–6.1",
+        "Crafting §19"
+      ],
+      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation."
+    },
+    {
+      "recipe_id": "RCP_WEAPON_MAINT_01",
+      "definition_version": 1,
+      "status": "PROPOSED",
+      "category_tag": "tag.recipe.family.weapon_maintenance",
+      "localization_keys": {
+        "name": "loc.recipe.RCP_WEAPON_MAINT_01.name",
+        "description": "loc.recipe.RCP_WEAPON_MAINT_01.description"
+      },
+      "icon_asset_id": "asset.icon.recipe.RCP_WEAPON_MAINT_01.v1",
+      "icon_asset_status": "UNASSIGNED_NOT_SHIP",
+      "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored recipe-specific sound is required",
+      "inputs_expression": "1 item.material.metal.component + 0.10 unit item.material.lubricant",
+      "input_item_refs": [
+        "item.material.lubricant",
+        "item.material.metal.component"
+      ],
+      "output_effect_expression": "Restore one condition band on one supported existing weapon; does not create ammunition or a new weapon",
+      "output_item_refs": [],
+      "work_duration_minutes": 45,
+      "station_capability_expression": "Melee: work_context.hand_work.v1 OR station.class.general_work_surface.v1; firearm: station.class.workshop_repair_bench.v1 and relevant capability",
+      "physical_tool_item_expression": "item.tool.hand.general for melee hand-work; workshop capability for firearms",
+      "tool_condition_rule": "Not Unusable; Damaged adds +25% duration where the hand tool is required",
+      "labor": {
+        "count": 1,
+        "eligibility": "one eligible worker; full task-readiness gate applies"
+      },
+      "required_skill_prerequisite": null,
+      "required_knowledge_prerequisite": null,
+      "functional_tags": [
+        "tag.material.lubricant",
+        "tag.material.metal.component",
+        "tag.recipe.capability.weapon_maintenance",
+        "tag.recipe.family.weapon_maintenance",
+        "tag.recipe.output.condition_band",
+        "tag.recipe.target.weapon"
+      ],
+      "transaction_contract_refs": [
+        "Crafting §§5.1–6.1",
+        "Crafting §19"
+      ],
+      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation."
+    },
+    {
+      "recipe_id": "RCP_GEAR_REPAIR_01",
+      "definition_version": 1,
+      "status": "PROPOSED",
+      "category_tag": "tag.recipe.family.protective_gear_repair",
+      "localization_keys": {
+        "name": "loc.recipe.RCP_GEAR_REPAIR_01.name",
+        "description": "loc.recipe.RCP_GEAR_REPAIR_01.description"
+      },
+      "icon_asset_id": "asset.icon.recipe.RCP_GEAR_REPAIR_01.v1",
+      "icon_asset_status": "UNASSIGNED_NOT_SHIP",
+      "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored recipe-specific sound is required",
+      "inputs_expression": "1 item.material.textile + 0.50 unit item.material.fastener",
+      "input_item_refs": [
+        "item.material.fastener",
+        "item.material.textile"
+      ],
+      "output_effect_expression": "Restore one condition band on one supported head/body protective-gear item whose profile declares textile/fastener repair compatibility",
+      "output_item_refs": [],
+      "work_duration_minutes": 30,
+      "station_capability_expression": "work_context.hand_work.v1 OR station.class.general_work_surface.v1; textile repair capability",
+      "physical_tool_item_expression": "item.tool.hand.general",
+      "tool_condition_rule": "Not Unusable; Damaged adds +25% duration",
+      "labor": {
+        "count": 1,
+        "eligibility": "one eligible worker; full task-readiness gate applies"
+      },
+      "required_skill_prerequisite": null,
+      "required_knowledge_prerequisite": null,
+      "functional_tags": [
+        "tag.material.fastener",
+        "tag.material.textile",
+        "tag.recipe.capability.textile_repair",
+        "tag.recipe.family.protective_gear_repair",
+        "tag.recipe.output.condition_band",
+        "tag.recipe.target.protective_gear"
+      ],
+      "transaction_contract_refs": [
+        "Crafting §§5.1–6.1",
+        "Crafting §19"
+      ],
+      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation."
+    },
+    {
+      "recipe_id": "RCP_SHELTER_BUILD_01",
+      "definition_version": 1,
+      "status": "PROPOSED",
+      "category_tag": "tag.recipe.family.basic_shelter_construction",
+      "localization_keys": {
+        "name": "loc.recipe.RCP_SHELTER_BUILD_01.name",
+        "description": "loc.recipe.RCP_SHELTER_BUILD_01.description"
+      },
+      "icon_asset_id": "asset.icon.recipe.RCP_SHELTER_BUILD_01.v1",
+      "icon_asset_status": "UNASSIGNED_NOT_SHIP",
+      "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored recipe-specific sound is required",
+      "inputs_expression": "2 item.material.wood.processed + 1 item.material.fastener",
+      "input_item_refs": [
+        "item.material.fastener",
+        "item.material.wood.processed"
+      ],
+      "output_effect_expression": "Construct one construction.module.def.defense.barrier_segment at a valid site; doors/gates and storage modules use their own module definitions and the module-installation project, not this recipe",
+      "output_item_refs": [],
+      "work_duration_minutes": 120,
+      "station_capability_expression": "station.class.general_work_surface.v1 OR work_context.valid_construction_site.v1; general hand-tool capability",
+      "physical_tool_item_expression": "item.tool.hand.general",
+      "tool_condition_rule": "Not Unusable; Damaged adds +25% duration",
+      "labor": {
+        "count": 1,
+        "eligibility": "one eligible worker; full task-readiness gate applies"
+      },
+      "required_skill_prerequisite": null,
+      "required_knowledge_prerequisite": null,
+      "functional_tags": [
+        "tag.material.fastener",
+        "tag.material.wood.processed",
+        "tag.recipe.capability.basic_construction",
+        "tag.recipe.family.basic_shelter_construction",
+        "tag.recipe.output.module_instance",
+        "tag.recipe.target.construction_module"
+      ],
+      "transaction_contract_refs": [
+        "Crafting §§5.1–6.1",
+        "Crafting §19"
+      ],
+      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation."
+    },
+    {
+      "recipe_id": "RCP_COMPOST_PLOT_01",
+      "definition_version": 1,
+      "status": "PROPOSED",
+      "category_tag": "tag.recipe.family.soil_compost_preparation",
+      "localization_keys": {
+        "name": "loc.recipe.RCP_COMPOST_PLOT_01.name",
+        "description": "loc.recipe.RCP_COMPOST_PLOT_01.description"
+      },
+      "icon_asset_id": "asset.icon.recipe.RCP_COMPOST_PLOT_01.v1",
+      "icon_asset_status": "UNASSIGNED_NOT_SHIP",
+      "audio_profile_id": null,
+      "audio_profile_disposition": "N/A unless an owner-authored recipe-specific sound is required",
+      "inputs_expression": "1 item.agriculture.compost",
+      "input_item_refs": [
+        "item.agriculture.compost"
+      ],
+      "output_effect_expression": "Prepare one standard small plot for the next eligible planting cycle; no item output",
+      "output_item_refs": [],
+      "work_duration_minutes": 30,
+      "station_capability_expression": "Eligible agricultural plot; agriculture system owns soil/plot state",
+      "physical_tool_item_expression": "None separately specified; eligible plot/action capability",
+      "tool_condition_rule": "N/A",
+      "labor": {
+        "count": 1,
+        "eligibility": "one eligible worker; full task-readiness gate applies"
+      },
+      "required_skill_prerequisite": null,
+      "required_knowledge_prerequisite": null,
+      "functional_tags": [
+        "tag.agriculture.soil_amendment",
+        "tag.recipe.capability.soil_preparation",
+        "tag.recipe.family.soil_compost_preparation",
+        "tag.recipe.output.plot_prepared_state",
+        "tag.recipe.target.agricultural_plot"
+      ],
+      "transaction_contract_refs": [
+        "Crafting §§5.1–6.1",
+        "Crafting §19"
+      ],
+      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation."
+    }
+  ]
+}
