@@ -91,11 +91,11 @@ Every persistent vehicle field has one authoritative writer. Consumers may recei
 
 The full-game baseline contains **exactly three vehicle archetypes**, one per role family. All remain PROPOSED until final Product Owner review. Variations in color, body damage, trim and condition are not separate archetypes.
 
-| Archetype ID | Vehicle archetype | Seats (including driver) | Cargo role | Route capability | Main trade-off |
-|---|---|---:|---|---|---|
-| VEH_PASS_01 | Compact passenger car | 4 | Low, enclosed trunk | Standard roads; limited rough/narrow access | Best passenger balance, weakest cargo/rough-route capability |
-| VEH_UTIL_01 | Utility pickup | 4 | Medium, exposed cargo bed | Standard roads and moderate rough-surface tolerance | Flexible load role, exposed cargo and higher fuel burden |
-| VEH_CARGO_01 | Light cargo van | 3 | High, enclosed cargo space | Standard roads; restricted on rough/narrow routes | Best protected cargo, bulkier handling and limited passenger seats |
+| Archetype ID | Vehicle archetype | Seats (including driver) | Cargo limit | Fuel tank | Baseline consumption | Route capability | Main trade-off |
+|---|---|---:|---:|---:|---:|---|---|
+| VEH_PASS_01 | Compact passenger car | 4 | 120 kg, enclosed trunk | 45 L | 8 L / 100 km | Standard roads; limited rough/narrow access | Best passenger balance, weakest cargo/rough-route capability |
+| VEH_UTIL_01 | Utility pickup | 4 | 350 kg, exposed cargo bed | 65 L | 12 L / 100 km | Standard roads and moderate rough-surface tolerance | Flexible load role, exposed cargo and highest fuel burden |
+| VEH_CARGO_01 | Light cargo van | 3 | 450 kg, enclosed cargo space | 60 L | 10 L / 100 km | Standard roads; restricted on rough/narrow routes | Best protected cargo, bulkier handling and limited passenger seats |
 
 **Role rules:**
 - The compact passenger car is the ordinary travel option; it is not an armored shelter.
@@ -196,17 +196,22 @@ Fuel creates planning decisions around distance, load, condition, and access. It
 
 ### 6.2 Proposed representation
 
-A vehicle stores a compatible fuel type, current quantity, capacity, and a simple validity state. Use one normalized quantity internally. The UI may show a gauge and approximate remaining range; range is an estimate, not a guarantee.
+A vehicle stores current fuel quantity in litres and an archetype-defined tank capacity. The authoritative gameplay gauge is normalized to **0–100%**, matching GDD; litre quantity is the conversion/custody representation for refueling. All three baseline archetypes accept the one common vehicle-fuel family. The UI shows a gauge and approximate remaining range; range is an estimate, not a guarantee.
 
 ### 6.3 Consumption factors
 
-Consumption may depend on:
-- Vehicle class and base profile.
-- Distance traveled.
-- Sustained high speed or aggressive acceleration.
-- Cargo/passenger load within bounded limits.
-- Mechanical condition when a defined fault justifies it.
-- Idling only if meaningful and not burdensome.
+Baseline consumption on a standard road, normal driving and moderate load is:
+- Compact passenger car: 8 L / 100 km.
+- Utility pickup: 12 L / 100 km.
+- Light cargo van: 10 L / 100 km.
+
+Apply only bounded modifiers:
+- Rough surface: +20%.
+- Cargo above 75% of the archetype limit: +10%.
+- Sustained aggressive acceleration/high speed: +10%.
+- Condition below 50 only when a diagnosed fault justifies extra consumption: +10%.
+
+Modifiers are additive and capped at +40% over the archetype baseline. Do not calculate consumption per rendered frame; use distance traveled and authoritative movement intervals. Routine idling does not consume fuel in the baseline.
 
 Do not calculate consumption per rendered frame. Use authoritative time and traveled distance or bounded movement intervals.
 
@@ -235,18 +240,20 @@ An empty tank disables powered travel but does not destroy the vehicle. The vehi
 
 ### 7.1 Minimal condition model
 
-A compact proposed model may track:
-- **Overall condition:** summary state.
-- **Engine/powertrain:** starting and sustained powered movement.
-- **Mobility/running gear:** steering, braking, and wheel function.
-- **Body/glass:** protection, access, visibility, and presentation.
-- **Electrical/accessory state:** lights, alarm, and supported accessories.
+The authoritative vehicle condition is **one overall index from 0–100**, matching GDD. Do not maintain separate continuous engine, transmission, brake, wheel, body or electrical health meters.
 
-These are abstractions, not a requirement to expose every subsystem.
+A small set of discrete diagnosed fault flags may explain a specific functional problem (for example, StartFault, BrakeFault, SteeringFault, ElectricalFault, AccessFault or GlassFault). A fault flag is either present/absent and must have a causal event/diagnosis; it is not another durability bar. The overall index remains the single condition value used for balance, UI and persistence.
 
 ### 7.2 Condition bands
 
-Candidate UI bands: Good, Worn, Damaged, Critical, Inoperable. Exact thresholds and whether every domain uses all bands require testing. Communicate practical consequences, not only a percentage.
+The GDD condition bands are the baseline and must be used consistently:
+- **75–100:** Usable — normal operation.
+- **50–74:** Worn — limited issues may occur; maintenance is advisable.
+- **25–49:** Damaged — noticeable performance loss and higher fault risk.
+- **1–24:** Critical — high-risk operation; major repair is required.
+- **0:** Inoperable — cannot be driven until a valid repair restores condition above zero.
+
+Communicate the band and practical consequences; the exact 0–100 value may be available in inspection detail but need not dominate the HUD.
 
 ### 7.3 Causal degradation
 
@@ -276,12 +283,12 @@ Repair restores a defined function or condition when suitable materials, tools, 
 
 Proposed repair tiers:
 
-| Tier | Intended use | Limits |
-|---|---|---|
-| Field check | Inspect and identify a fault | Does not restore major damage |
-| Emergency repair | Restore limited mobility/basic function | Temporary or restricted |
-| Workshop repair | Restore a defined subsystem | Requires parts, capability, facility, and time |
-| Specialist recovery | Handle severe immobilization | Rare service, equipment, or community capability |
+| Tier | Time | Intended result | Inputs / limits |
+|---|---:|---|---|
+| Field check | 10 min | Diagnose condition band and visible fault flags; no condition gain | No repair inputs; requires inspection access |
+| Emergency repair | 30 min | Restore +10 condition points; cannot raise condition above 49 and cannot revive a 0-condition vehicle | 1 item.material.mechanical + 0.10 item.material.lubricant; one supported simple fault |
+| Workshop repair | 90 min | Restore +25 condition points; may restore a repairable 0-condition vehicle to 25 | 1 item.material.mechanical + 1 item.material.metal.component + 0.50 item.material.lubricant; add 1 item.material.electrical only for an electrical fault |
+| Specialist recovery | 60–120 min (route-dependent) | Move a disabled/immobilized vehicle to a valid workshop/recovery site; no automatic condition gain | Requires real compatible recovery capability, driver, access and route; never teleports or repairs by itself |
 
 Repairs may be partial. Outcomes must be predictable before resources are committed. Basic valid repairs should not randomly consume rare materials and fail without warning.
 
