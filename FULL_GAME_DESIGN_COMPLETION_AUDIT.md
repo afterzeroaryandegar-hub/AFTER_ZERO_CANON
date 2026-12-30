@@ -913,3 +913,23 @@ No arithmetic or ownership contradiction was found in the checked passages. The 
 **Status:** one ambiguity corrected at specification level. W5 remains open pending remaining cross-system checks and W7 integration. W4/W7 remain open; overall full-game design is not 100%.
 
 **Exact next action:** reconcile agriculture/animal water inputs and crafting/processing water costs against this separation so production demand cannot be omitted or double-counted in the community drinking-water ledger.
+
+
+### 3.61 W5 production-water ownership and reservation boundary (2026-12-30)
+
+**Cross-system reconciliation:** reviewed Agriculture §6.6/§8.5.1 and Crafting §4.2 against Economy §7.1.2 and Community §5.4. The community WDSU ledger represents safe drinking-water coverage only; irrigation and recipe water are separate production inputs drawn from the same authoritative physical stock where applicable.
+
+**Corrections recorded:**
+- Agriculture now states that irrigation is a production draw, not an extra charge hidden inside baseline daily drinking-water demand. A water reservation for irrigation is excluded from accessible/unreserved WDSU exactly once if it was previously counted in the community projection. Crop-specific quantities remain a balance-data deliverable tied to the standard-plot scale; implicit/unbounded water consumption is prohibited.
+- Crafting now states that recipe water is reserved from physical stock before work, excluded from WDSU while reserved, consumed on completion, and released only if unconsumed on valid cancellation. The 0.5 L safe/treated bottle's 0.25 WDSU equivalent is removed from the drinking-water projection when allocated to a recipe.
+
+**Files changed:** AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md; CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md.
+**Commits:** Agriculture dadae92c3529d1cd13226e5ccbd7bb1d5657ebb2; Crafting 9ad438b400b00fc7c961e685c1d2eb65e405507f.
+
+**Remaining quantitative gap:** animal-group clean-water quantities and crop-specific irrigation quantities are not yet numerically baselined. They remain explicit balance-data tasks, not implicit free inputs. This prevents false precision while retaining a clear ownership and reservation contract.
+
+**Validation:** static cross-document review only. No agriculture simulation, crafting transaction test, resource balance test or Product Owner approval is claimed. Proposed WDSU conversion and production quantities remain pending consolidated review.
+
+**Status:** W5 has improved specification-level ownership consistency but remains open pending remaining quantitative content and W7 integration. W4/W7 remain open; overall full-game design is not 100%.
+
+**Exact next action:** review the 50-item catalog against the economy/crafting/agriculture crosswalk, then close any missing content IDs, quantity units or ownership mismatches without expanding the roster.
