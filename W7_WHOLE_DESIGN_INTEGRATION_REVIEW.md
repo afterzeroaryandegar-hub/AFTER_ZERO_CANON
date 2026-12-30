@@ -186,3 +186,19 @@ The first draft of PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md introduced eigh
 - No new weather system, quest, district, faction or narrative fact was introduced.
 
 **Commits:** Environment 86684d71d2404ac5bec85293773e20b604eb5f96; Main Quest Catalog 3e741eb94acf8a1cf768bebbf22704312aefd42c.
+
+
+### W7 pass 4 — narrative content bounds, population scope and succession (2026-12-30)
+
+**Narrative/content bounds checked:**
+- Main Narrative Outline uses eight narrative threads and four ending families; Main Quest Catalog maps 16 quest functions across the eight threads.
+- Side Quest/Dynamic Events Catalog contains five side-quest templates and 13 dynamic-event archetypes. Side quests and state-driven dynamic events remain distinct; event triggers require real source state and cannot spawn people, stock, threats or obligations to satisfy a card.
+- The 16 main-quest functions remain the bounded working roster under the Proposed retention recommendation in Main Quest Catalog §9.
+
+**Population and succession checks:**
+- Clarified that 18–28 organized members, 28 initial assigned beds and 0–4 unaffiliated/transient survivors describe the opening scenario envelope for the three initial communities, not a global/lifetime population cap.
+- Later arrivals, independent groups and player-created communities require causal population transitions and valid route, shelter, capacity, resource and support constraints.
+- GDD, Character Bible, Community Simulation and Main Narrative Outline agree that a successor is a real, eligible, distinct person; no artificial successor is created, and private memory, personal skills and all prior relationships do not transfer automatically.
+- Community dissolution/departure/death closes support obligations once while preserving appropriate history and assigning people/stock explicit outcomes.
+
+**Commits:** Community 42a2995e65274888b9d6c8c34d6ca39f4040a1fa; Regional Simulation 0cdcce1d541aa940e0274e25e3959b935e3776c8; W5 packet fc013b9deefbb3bd1160cd687074429e5ba50a3d.
