@@ -949,7 +949,7 @@ Remaining work is validation and integration, not an invitation to invent additi
 - Confirm the three-community model, player-created community exception and all Proposed values in the final Product Owner review.
 - Determine release scheduling for the already-defined full-game systems without changing the approved MVP boundary.
 
-No recommendation in this section becomes Canon without Product Owner approval.
+Under DECISIONS.md G-006, these bounded recommendations are the working design proposals for continued W5/W7 integration; no item-by-item disposition is required before work proceeds. They remain Proposed pending the Product Owner's consolidated review and do not become Approved Canon through implementation or repetition.
 
 ## 22. Change governance
 
