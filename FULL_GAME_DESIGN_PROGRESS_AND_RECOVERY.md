@@ -1752,3 +1752,40 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 - Completion audit before checkpoint: 6698af6c0dca446c60218b4f045a81231a679406
 
 **Remaining W3 tasks:** inspect environmental modifiers and vehicle condition/fuel interactions for ownership duplication, then audit weapon damage/recovery values and zombie attack/contact timings against the GDD. W3 is still partial; W6/W7 and other packages remain open. Overall design remains NOT 100% complete. No implementation/Godot work is authorized.
+
+
+### Checkpoint AP — Weapon damage role mapping and zombie attack timing (2026-12-30)
+
+**Work completed:**
+- Compared GDD proposed damage ranges with the three melee and two firearm roles in Combat.
+- Added a Proposed role-to-damage mapping:
+  - Improvised melee 15–20.
+  - Utility melee 20–25.
+  - Purpose-built melee 30–40.
+  - Compact firearm 25–35.
+  - Long firearm 35–45.
+- Retained GDD hit-region anchors: head 2.0×, torso 1.0×, limbs 0.6×. Exact armor/resistance formula and final individual weapon values remain open.
+- Confirmed weapon condition remains single-owned by Inventory; Damaged applies the shared 15% primary-effectiveness reduction; Unusable cannot be used. Combat must not add a second condition multiplier.
+- Added Proposed zombie attack phases: anticipation 0.8–1.1 s, active contact 0.15–0.25 s, recovery 1.1–1.5 s. One attack action emits at most one validated contact/damage event.
+- Reaffirmed fixed ordinary zombie attack damage 10 HP and bite damage 15 HP total, with infection increment exactly once from the same validated bite event.
+
+**Files changed:**
+- COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md — weapon-role damage bands.
+- ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md — attack phase timing.
+- GDD.md — summary of proposed damage and zombie timing anchors.
+
+**Content commits:**
+- Combat role damage mapping: 7804bd493c6d2f4078807e06ca88f662edfb0f6c
+- Zombie attack timing: 38cb73f6e321492bc303a05c1581a28ec59ca73f
+- GDD numeric baseline update: 423b84caadff40683110e2111f9783bbbde5aaec
+
+**Latest content blobs:**
+- Combat: e726b050b5b00f0c1a9f9bde94014a9f16811476
+- Zombie AI: e0d81f258df233cc53e2f7bd4bce6386fe1b5cad
+- GDD: 4c32b1d993d228a5a81076612dd4b72e2e9aede0
+- Recovery log before checkpoint: 9b1ec12b97f275d70db9adb36370c9864ce4d9d8
+- Completion audit before checkpoint: b661f31891b068dcd178ca8af49f2444a4e51220
+
+**Open W3 items:** melee wind-up/recovery timing per action and exact armor formula remain Proposed/open; audit zombie damage capability thresholds and combat interruption/stagger to ensure no duplicate stun/damage rules. Then W3 can be assessed for closure. No new zombie archetypes, senses, or tactical intelligence were introduced.
+
+**Status:** W3 remains partial pending final combat/zombie cross-system closure. W1/W2/W6/W7 remain open; W4/W5 need final W7 reconciliation. Overall full-game design NOT 100% complete. No implementation/Godot work is authorized.
