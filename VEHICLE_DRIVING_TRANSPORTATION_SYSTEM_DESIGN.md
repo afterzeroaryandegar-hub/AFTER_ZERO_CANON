@@ -460,6 +460,9 @@ Abandoned vehicles may be intact, damaged, empty, locked, or mechanically unusab
 
 Persistent state may include:
 - Stable vehicle instance ID and archetype/version.
+- The vehicle instance ID is the persistent identity of one physical vehicle in one world; it is not the archetype ID and is never regenerated from model, registration-like display text, location, transform, scene path or spawn order. The referenced archetype definition ID/version resolves through `CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md`; this document does not create a parallel global namespace.
+- Journey, cargo-manifest, occupant-assignment and reservation references are owner-scoped records with stable identities and explicit lifecycle. Reassigning a driver, moving regions, unloading cargo or changing vehicle ownership does not create a new vehicle identity. A destroyed/removed vehicle's identity is retired with its history retained, never recycled.
+- Vehicle profile/content definition version, vehicle-state record schema, catalog/manifest revision, world-generation revision and game build are separate compatibility dimensions. A missing required archetype/version or cargo-custody reference follows the shared fail-closed policy; optional presentation assets may use only their declared fallback.
 - World position, orientation, and region.
 - Operational/parked/disabled state.
 - Fuel type and quantity.
