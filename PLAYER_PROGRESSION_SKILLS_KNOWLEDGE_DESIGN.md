@@ -430,6 +430,21 @@ When a specialist dies or is absent:
 
 Community capability is a current, evidence-based assessment of available people, their relevant competencies, accessible knowledge, tools, facilities, supplies and time. It is recalculated from those inputs; it is not a permanent faction stat. A community may retain the procedure for a task while losing the only person currently capable of performing it. This distinction must be visible in work-order availability and failure reasons.
 
+### 11.6 Initial domain proficiency assignment — PROPOSED
+
+Every character begins with one initial proficiency band in each of the six domains. The profile is compact and domain-level; it does not assign a separate level to every internal competency.
+
+Initial bands must be justified by credible prior-life experience, post-collapse activity, meaningful practice or valid instruction. Use the following rules:
+- **Player character:** remains an ordinary survivor with no mandatory class, profession or heroic background. Starting domain bands should reflect the approved opening premise and basic lived experience; no Specialized band or rare professional credential is granted by appearance, player customization or an arbitrary origin label.
+- **Named recurring NPC:** each band must be supported by the character's authored history, demonstrated experience and explicit limitations. A role title alone does not prove mastery or credential eligibility.
+- **Background/generated survivor:** use a compact, deterministic profile based on a bounded background/experience record. Variation is allowed, but no profession class grants a fixed universal package and no background person requires a full internal sub-competency vector.
+- **Uncertain or undocumented experience:** do not invent specialist competence. Use a conservative baseline and allow later learning through valid events.
+- **Traits/aptitude:** personality traits and potential learning tendencies remain separate from current proficiency. Do not apply an unexplained hidden aptitude multiplier or treat a trait as a skill band.
+- **Credentials and roles:** a domain band does not automatically grant a professional credential, job authority or access. Medical doctor/staff eligibility and other regulated/authorized roles follow their owning system's explicit rules.
+- **Community capability:** aggregate available labor from actual members' domain bands, availability, condition, knowledge, tools, facilities, supplies and time. The aggregate is derived for planning; it is not a second community-owned skill score.
+
+All six domains remain open to later growth. Initial profiles are starting evidence, not permanent class locks or an upper bound. Exact initial distributions remain scenario/content authoring and balance work; no arbitrary numeric allocation table is introduced here.
+
 ### 11.5 Task capability and availability evaluation — PROPOSED
 
 A task's required capability is a conjunction of independent gates, not a single community skill score. Before assignment/start and whenever a paused task resumes, validate the named actor against:
