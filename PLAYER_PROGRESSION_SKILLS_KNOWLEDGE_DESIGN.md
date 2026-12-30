@@ -556,6 +556,7 @@ SkillState
   definition_version
   proficiency_state
   learning_progress
+  applied_learning_event_cursor_ref
   last_meaningful_practice_reference
 ```
 
@@ -582,6 +583,18 @@ Exact field requirements must be reconciled with the project's approved save arc
 - Content updates must not silently reset character proficiency.
 - Migration requires an explicit old/new mapping and regression tests.
 
+### 15.5 Learning-event idempotency and bounded history — PROPOSED
+
+Character/Progression is the sole writer of SkillState and character-held KnowledgeState. Each learning event has a stable event identity and a recipient-specific result. Replaying an already-applied event returns the existing result and does not add proficiency progress or create another knowledge record.
+
+- The per-skill learning-progress accumulator is authoritative only if it cannot be deterministically reconstructed from retained event data. Do not persist both a duplicate accumulator and a second competing source of truth.
+- Persist an owner-scoped applied-event cursor or deduplication reference sufficient to reject replay after restore. `applied_learning_event_cursor_ref` is a logical reference, not a prescribed serialization type.
+- Keep detailed learning history only where required for deterministic progression, provenance, player feedback or narrative. Compact bounded history only when the remaining cursor/deduplication state still prevents old events from being applied again.
+- A KnowledgeState's `acquisition_event_id` is the unique recipient-specific acquisition reference. Institutional record custody, faction reports/beliefs and private episodic memories remain in their respective owning systems.
+- A teaching session's assignment/schedule/lifecycle is stored by its initiating task owner; Character/Progression stores only each learner's eligibility result, valid progress and committed acquisition/proficiency outcome.
+- Inactive/background survivors use bounded role-relevant updates. Do not simulate or persist full per-action learning histories for every inactive person; any abstract progression must be deterministic, evidence-backed and preserve the same owner/identity boundaries.
+
+This is a logical persistence contract only. Exact field serialization, event compaction strategy and performance budgets remain technical validation tasks; no save-schema change is authorized.
 ## 16. Balance and validation
 
 ### 16.1 Balance principles
