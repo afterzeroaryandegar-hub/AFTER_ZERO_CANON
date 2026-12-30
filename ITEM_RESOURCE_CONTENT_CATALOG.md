@@ -290,22 +290,18 @@ Physical notes, maps, manuals and records may be inventory items if the player c
 
 ## 6. Candidate first-pass catalog
 
-The following IDs are proposed naming candidates, not a final item roster. They establish a controlled vocabulary for subsequent content authoring. No unapproved values, prices, drop rates or locations are implied.
+Sections 6.1–6.5 preserve legacy candidate vocabulary for traceability only; those candidate strings are not active item definitions and must not be used by implementation. The only active item IDs are the 50 definitions in §6.6, with legacy candidates dispositioned in §6.9. The MVP subset below uses active IDs only. No unapproved prices, drop rates or locations are implied.
 
-### 6.1 MVP candidate subset
+### 6.1 MVP item subset
 
-| Candidate ID | Role | MVP status |
+| Active item ID / object | Role | MVP status |
 |---|---|---|
-| `item.food.basic.ration` | Basic food item; carries the approved basic-food restoration rule | Candidate for MVP only if used by its approved survival acceptance flow |
-| `item.water.safe.drink` | Safe drinking water; carries the approved safe-water restoration rule | Candidate for MVP only if used by its approved survival acceptance flow |
-| `item.medical.general` | General medicine; not an infection cure | Outside MVP unless required by approved acceptance |
-| `item.medical.special.infection` | Special medicine governed by approved infection treatment rules | Outside MVP; infection system is excluded from MVP |
-| `item.tool.basic.utility` | Generic basic utility tool reference | Candidate only if a current MVP interaction requires it |
-| `item.weapon.mvp.basic` | One basic combat item/weapon definition | Only the minimum combat method needed by MVP; exact item choice remains a content decision |
-| `item.material.common.salvage` | Generic salvage resource | Candidate only if the approved MVP loop needs a material pickup |
-| `item.utility.container` | Searchable container interaction/content reference | Container identity is owned by loot/inventory; not necessarily a carried item |
+| `item.food.basic.ration` | Basic food; +35 Hunger | Required survival consumable |
+| `item.water.safe.drink` | Factory-sealed safe water; +40 Thirst | Required survival consumable |
+| `item.weapon.melee.improvised` | Existing full-game improvised melee role | Not required by the current MVP item loop; use only if the accepted basic combat method explicitly needs a physical weapon. No new MVP-only weapon ID. |
+| Searchable container | World object that owns a finite loot/inventory interaction | Required world interaction; not a carried item ID |
 
-MVP implementation must use the smallest set of actual items needed to satisfy `MVP.md`. A candidate row does not itself authorize implementation.
+General medicine, special infection medicine, crafting materials, repair tools and full-game equipment are outside the current MVP item subset. A basic defense/shove/escape action does not require a new item identity. MVP implementation must use only the minimum set above and the current MVP acceptance scope; this table does not authorize expansion of MVP.
 
 ### 6.2 Survival and medical candidate entries
 
