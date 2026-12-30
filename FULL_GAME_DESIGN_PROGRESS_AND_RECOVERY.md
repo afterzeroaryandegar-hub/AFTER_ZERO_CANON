@@ -1278,3 +1278,51 @@ Completed the next W5/W4 interface unit by resolving the previously open local p
 **Current status:** W5 now has a proposed bounded population/housing/reserve baseline. W4/W5 still need end-to-end production/trade/consumption and scarcity validation, especially whether the stock ranges, crop/animal output and crafting inputs support meaningful but non-infinite resource loops. W1, W3, W5, W6 and W7 remain open; W2 needs final story/ending integration. Full-game design remains **NOT 100% complete**. No implementation or Godot work is authorized.
 
 **Exact next action:** validate the economy as a closed but non-infinite loop: community daily consumption, scavenged starting stock, crop/animal production, crafting/preservation, trade and fuel use. Check that no recipe increases FDSU/WDSU, no community can grow beyond bed/food/water capacity, no essential resource has one mandatory source, and scarcity still creates meaningful choices. Record only the resulting rules and any necessary corrections; then checkpoint.
+
+
+### Checkpoint AH — Closed-loop economy and non-infinite resource invariants (2026-12-30)
+
+Completed the cross-system economy-loop review after Checkpoint AG. Added a single set of invariants spanning scavenging, FDSU/WDSU, daily consumption, crop/animal production, crafting, trade, fuel and recruitment.
+
+**Closed-loop invariants now explicit:**
+1. Finite site stock depletes once and never rerolls on leave/re-enter, wait, reload or repeated search.
+2. FDSU/WDSU are derived ledger equivalents of physical food/water, not duplicate inventory; custody changes once.
+3. Daily demand is 1 FDSU + 1 WDSU per supported adult; a traveller is charged to exactly one supplying community.
+4. Meal preparation preserves 0.5 FDSU input/output; preservation preserves 1 FDSU input/output; processing consumes time/fuel but creates no net food supply.
+5. Water treatment preserves the same physical water volume; safe WDSU is credited only after validated treatment.
+6. Crops consume one seed batch per cycle, remain within crop yield bounds, have no seed return, and require valid storage capacity.
+7. Animal output is limited by weekly group profile, feed, water access, shelter and care; no breeding or hidden replacement.
+8. Trade transfers the same compatible stock between owners; in-transit stock is unavailable to both; no universal currency or instant arbitrage.
+9. Crafting consumes declared inputs once; repair changes condition rather than creating items.
+10. Fuel is finite and distance-consumed; waiting/reload cannot regenerate it.
+11. Recruitment requires an assigned bed and projected two-day food/water reserve.
+12. Every valid scenario/seed retains food/water opportunity paths and the single special-infection-medicine entitlement/fallback.
+
+**Cross-system reconciliation findings:**
+- Starting home opening balance: 2 FDSU + 2 WDSU, once per valid scenario.
+- Shared community hall stock: 2–4 FDSU + 2–4 WDSU per assigned adult, matching the two-day protected reserve and three-day operating target.
+- Three-community population: 18–28 members, initial 22; daily demand 22 FDSU + 22 WDSU at the initial planning value.
+- Crop yields now provide meaningful but supplemental output: potato 20–30 FDSU per standard plot cycle; bean/cabbage/tomato 15–22.5 FDSU.
+- Animal groups provide 1.5–2.5 FDSU per seven-day interval each, with feed consumption and clean-water access.
+- Farmstead on-site stock cap 8 FDSU prevents the small farm from becoming an unlimited warehouse; harvest needs alternate valid storage when above that cap.
+- Fuel is finite; the three vehicle tanks/rates and site fuel bounds do not imply guaranteed fuel or automatic replenishment.
+- Essential resources have multiple acquisition/production/trade routes; special infection medicine remains the one explicit entitlement with fallback.
+
+**File changed:**
+- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md — added Section 8.4.2 with 12 non-infinite loop invariants.
+
+**Content commit:**
+- Closed-loop economy invariants: f930b53e513dc598d3e08bb3180537fa584cb0d5
+
+**Current verified blobs before this checkpoint:**
+- Economy: 1179a73b42fa0942564793a2bf44825753b1095b
+- Community management: b2a2f561efba48ccabf61f022f3064359d4a846b
+- Agriculture: fd4c78f52ac92eda8dd09afd64e30d777ab37980
+- Crafting: 403019d59d6939ab670433151806729579cefb61
+- Vehicle design: 3a2e1d44b77b426d1dea0b5accd4084bed2ef085
+- Recovery log before checkpoint: 51f83e3dad90bc9f87d981d023db6d389d0ffa40
+- Completion audit before checkpoint: 7a558c91c4c57d8a49ca2a4acb1cbe9e5a5e6863
+
+**Current status:** The economy loop now has explicit invariants and the population/reserve/production numbers are cross-referenced. W4 still requires final placement validation and recipe scarcity tuning. W5 still requires relationship/governance/leadership continuity and long-horizon service/production balance. W1, W3, W6 and W7 remain open; W2 requires final story/ending integration. Overall design remains **NOT 100% complete**. No implementation or Godot work is authorized.
+
+**Exact next action:** perform a targeted contradiction audit of all current quantitative baselines across GDD, Survival, Economy, Crafting, Agriculture, Vehicles, Community and World Simulation. Flag any duplicate ownership, conflicting units, stale statements or numeric rules that cannot coexist. Correct only demonstrated contradictions, then checkpoint.
