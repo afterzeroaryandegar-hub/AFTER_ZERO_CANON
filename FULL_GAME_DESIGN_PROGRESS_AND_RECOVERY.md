@@ -5,6 +5,34 @@
 
 ## Current checkpoint
 
+### Checkpoint AK — Competency taxonomy and proficiency-band semantics (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 17324e75d84deff16e1bfa1342b613d99ee46e1a (Checkpoint AJ).
+
+**Work completed:**
+- Reconciled Character Bible §21 with the ownership matrix: Character/Social owns episodic/private memories, subjective beliefs and relationships; Character/Progression owns learned procedural knowledge and skill/proficiency state. Social memory may retain the source account but does not write procedural competence.
+- Resolved competency taxonomy overlap: Survival/Fieldcraft handles safe field food/water handling and basic camp preparation; recipe-based cooking/preservation/processing belongs to Crafting/Food Processing; Agriculture ends at cultivation, husbandry and harvest handoff; downstream processing remains Crafting-owned.
+- Clarified that Social/logistics competencies support planning/coordination only; Vehicle/Logistics owns actual journey, route execution and cargo custody. Awareness/perception does not write combat or world truth.
+- Clarified the five proficiency bands apply per individual competency and measure practical proficiency only—not knowledge possession, credentials, role eligibility, physical condition or task availability. Studied knowledge may exist without practical proficiency.
+- Added W7 §45 and Full-Game Design Completion Audit §43. No new skill, class, XP economy, skill tree or numerical balance value was introduced.
+
+**Files changed and commits:**
+- CHARACTER_BIBLE.md — 1b935192a970da8a2cff766327de7da5131e7da1.
+- PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md — a8ee9bc1a3b6df0d799d788dcf4ded3ccb381133.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — c2a16d020e5613fa16126502010552d92e5cb275.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 7ed8e4484091c9478f67381871208c5760484453.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
+
+**Validation:** static taxonomy, ownership and Character Bible consistency review only. No skill simulation, balance, UI, learning, runtime, save/load or playtest test was run.
+
+**Score/status:** documented design coverage remains 79/100; W7 IN PROGRESS; full-game design OPEN and NOT 100%. Taxonomy and bands remain Proposed; approved Canon and MVP 0.1 unchanged.
+
+**Unresolved / exact next action:** continue the progression audit by checking the proposed skill-effect categories against each domain's actual gameplay loops and task contracts. Remove or qualify any effect that has no owner, no observable player decision, overlaps equipment/condition, or risks becoming a hidden numerical modifier.
+
+---
+
 ### Checkpoint AJ — Explicit skill/knowledge prerequisite declarations across domains (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
