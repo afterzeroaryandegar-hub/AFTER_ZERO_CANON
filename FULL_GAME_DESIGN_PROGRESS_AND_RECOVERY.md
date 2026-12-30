@@ -5,6 +5,37 @@
 
 ## Current checkpoint
 
+### Checkpoint AR — Evidence-backed initial survivor proficiency profiles (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 93e43a3cfbabc821a4332949a529000ce3b8dfd4 (Checkpoint AQ).
+
+**Work completed:**
+- Added Progression §11.6: every character has one initial band per six GDD domains, justified by credible prior-life experience, post-collapse activity, meaningful practice or instruction.
+- Preserved the ordinary-survivor player premise: no mandatory class/profession/heroic background and no Specialized band or credential inferred from appearance or arbitrary origin label.
+- Required named NPC starting bands to be supported by authored history, demonstrated experience and limitations; background/generated survivors use compact deterministic profiles without profession-class packages or per-subskill vectors.
+- Separated traits/aptitude from current proficiency; prohibited unexplained hidden aptitude multipliers. Professional credentials/role eligibility (including medical doctor/staff status) remain with the owning system.
+- Updated Character Bible's standard character template with an evidence-backed six-domain starting profile and separate learned knowledge/credential fields.
+- Updated Community §3.3 so labor capability derives from actual member domain bands plus knowledge, condition, availability, tools, facilities, supplies and time; no separate stored community skill score.
+- Added W7 §52 and Full-Game Design Completion Audit §50.
+
+**Files changed and commits:**
+- PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md — 4222854f8bcfad04218c5108062b535d16ec8cb2.
+- CHARACTER_BIBLE.md — b07195d96ac3140bc1638b74544a3725b3b42476.
+- FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md — bd141439c8cc6123f48eb5231066cdca7b4bf60b.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 14f927a0c3b1bdf205a4d5f7195f119fbcb8cbf2.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 08e060490c0045da38aebe83d92518ed832d6db4.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
+
+**Validation:** static initial-profile and ownership crosswalk only. No named NPC numerical profile assignment, procedural generation, balance, runtime or performance test was run.
+
+**Score/status:** documented design coverage remains 79/100; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All additions remain Proposed; approved Canon and MVP 0.1 unchanged.
+
+**Unresolved / exact next action:** audit whether initial proficiency and post-collapse progression are compatible with character age, injury, illness, fatigue and life history without double-counting or unfairly hard-locking capabilities. Check that the same six-domain profile applies to NPCs, player and successors, while role credentials and physical capability remain separate.
+
+---
+
 ### Checkpoint AQ — Progression open-work and acceptance-test reconciliation (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
