@@ -176,3 +176,15 @@ This register is the W5 closeout review surface. The items below remain Proposed
 - No acceptance is inferred from silence, continued work, or this packet's presence in the repository.
 
 **Current status:** awaiting Product Owner dispositions. No item in this register is marked Approved by this document.
+
+
+## 13. Operating directive — autonomous design completion (2026-12-30)
+
+The Product Owner has directed the design director to continue all remaining GDD work without pausing for item-by-item approval. The Product Owner will review the consolidated design later.
+
+Accordingly:
+- The eight recommendations in §12 are adopted as the **director's working design proposals** for purposes of completing and integrating the GDD.
+- Their status remains **PROPOSED — pending consolidated Product Owner review**. This execution instruction is not retroactive Canon approval and does not authorize implementation or MVP expansion.
+- The director may resolve routine design gaps, select bounded defaults, reconcile documents and record rationale without further approval requests.
+- Material alternatives, assumptions, unresolved risks and any conflict with existing Approved Canon must remain explicit in the final review dossier.
+- The previous item-by-item Accept / Revise / Defer workflow is superseded as a prerequisite for continuing work; it remains available as a later review mechanism.
