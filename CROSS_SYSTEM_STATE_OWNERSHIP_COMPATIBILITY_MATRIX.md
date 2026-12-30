@@ -172,6 +172,18 @@ Invariant: neither effect nor item consumption can occur twice if the event is r
 - Repeated quest event delivery cannot duplicate the reward.
 - Knowledge rewards update the relevant character/community knowledge owner, not a physical item stack unless the reward is an actual document/object.
 
+### 5.7 Service exchange and community work agreements — PROPOSED
+
+**Owner:** Economy/Storage owns the accepted exchange agreement, reciprocal obligations and any resource reservation; the relevant service domain owns fulfillment/work-order state; Character owns the responsible person's capability, availability and condition; Time owns deadlines and elapsed duration.
+
+- A service offer is not a physical item and cannot be fulfilled by stock transfer alone.
+- Before acceptance, validate a named responsible person/team, capability, availability, location, required tools/materials, time window, scope and completion condition.
+- Reserve only the physical inputs that the agreement explicitly commits. Do not reserve a person's time as an inventory quantity; the service work order owns the schedule/assignment.
+- Fulfillment is committed by the owning service domain and acknowledged by the agreement ledger exactly once.
+- Partial completion, interruption, refusal, incapacity, delay and breach must have explicit states and agreed consequences.
+- A community cannot promise a service beyond its current capability or create an output solely because an agreement exists.
+- Replayed events and save/load recovery must not duplicate completed service, consume inputs twice or clear an outstanding obligation without a recorded resolution.
+
 ## 6. Persistence contract by phase
 
 ### 6.1 MVP 0.1 — controlling boundary
