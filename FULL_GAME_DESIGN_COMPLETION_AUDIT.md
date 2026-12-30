@@ -1242,9 +1242,9 @@ Updated Community Simulation §21 to clarify that its bounded W5 recommendations
 ### 3.81 Criterion-level W1–W7 evidence grading (2026-12-30)
 
 - Replaced the unscored 100-point denominator with criterion-level rows that record maximum points, earned points, evidence source sections and withheld-credit rationale.
-- Documented design-coverage score: W1 10/10; W2 12/15; W3 16/20; W4 12/15; W5 11/15; W6 8/10; W7 10/15. Total: **79/100 points**.
+- Documented design-coverage score: W1 10/10; W2 12/15; W3 16/20; W4 12/15; W5 12/15; W6 8/10; W7 10/15. Total: **80/100 points**.
 - Proposed content may earn design-coverage points only when its rule/contract is explicit. This score does not represent Product Owner approval, implementation, balance validation, QA, playtest, usability, performance or release readiness.
-- 21 points remain withheld for identified gaps: proposed cast/ending detail; selected numeric/balance/tuning work; incomplete content-field and scenario validation; governance/economy balance; concrete control and asset mapping; and remaining field-level persistence/transaction/interface closure.
+- 20 points remain withheld for identified gaps: proposed cast/ending detail; selected numeric/balance/tuning work; incomplete content-field and scenario validation; governance/economy balance; concrete control and asset mapping; and remaining field-level persistence/transaction/interface closure.
 - W7 pass 12 records the grading method and outcome. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%.
 
 **Files changed:** FULL_GAME_DESIGN_COMPLETION_AUDIT.md; W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md.
@@ -2173,4 +2173,24 @@ The save/load invariants prohibit duplicate transition application, duplicate el
 **Sources:** WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §§5, 8, 12, 13 and 17; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§4.1, 5.4–5.10 and 9.2; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §4.
 
 **Validation boundary:** targeted static identity/ownership review only. Exact activity schemas, scheduler cursor/recovery, fidelity-transition replay, cancellation and executable idempotency tests remain open. The 79/100 documented design-coverage score is unchanged; this clarification does not independently earn points. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged.
+
+## 63. Criterion score reconciliation — current score 80/100
+
+A consistency review found that the criterion table in §4.1 already totals **80/100**, while §3.81 and later status notes retained an older 79/100 summary.
+
+**Authoritative current calculation:**
+- W1 10/10
+- W2 12/15
+- W3 16/20
+- W4 12/15
+- W5 12/15
+- W6 8/10
+- W7 10/15
+- **Total: 80/100; 20 points withheld.**
+
+The one-point difference is the W5.5 criterion (succession, causal ledger and non-duplication invariants), which is evidenced by Community §§11, 13–14, Regional Simulation §§14–17 and Ownership Matrix §§5.6/5.8. The documented rules cover succession/no-eligible-successor outcomes, institutional versus personal memory, causal event records, owner boundaries, atomic transitions and replay prevention. This is design-document evidence only; it does not claim executable proof or Product Owner approval.
+
+The §3.81 summary has been corrected to match the detailed criterion table. Older W7 pass notes that state 79/100 are historical snapshots and are superseded by the current §4.1 calculation; recent terminology/ownership edits did not earn this point. The score remains a document-coverage measure, not implementation, balance, QA, approval or project-completion percentage.
+
+**Current status:** 80/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; production evidence gates remain separate.
 
