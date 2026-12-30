@@ -399,6 +399,29 @@ The approved temperature boundaries and ExposureIndex thresholds in §§3.4 and 
 
 All accumulation/recovery values and modifiers remain Proposed. They require scenario/balance tests against the approved temperature and damage thresholds. The model does not change the approved cold danger below 5°C, heat danger above 30°C, ExposureIndex thresholds, infection rules or treatment values.
 
+### 6.7 Consolidated survival numeric and ownership contract
+
+This table is the cross-system implementation reference for the approved personal survival meters and the Proposed ExposureIndex interpolation. Where a value is Proposed, the approved baseline in §3 remains authoritative until Product Owner approval.
+
+| Variable | Range / unit | Depletion or accumulation | Thresholds / consequence | Recovery | Authoritative owner and inputs | UI projection |
+|---|---|---|---|---|---|---|
+| Hunger | 0–100 points | Approved: −1 point per in-game hour; deterministic minute rate −1/60 point | 60–100 Normal; 40–59 Warning; 20–39 −10% mapped sustained-exertion performance; 1–19 −20%; 0: 1 Health damage per in-game hour | Food item effect on successful consumption; basic ration +35 approved; other catalog item values remain Proposed | Survival/Needs owns meter and depletion; Inventory validates/commits item custody; Health applies accepted damage events | HUD as needed; detailed value/status in inspection |
+| Thirst | 0–100 points | Approved: −2 points per in-game hour; deterministic minute rate −2/60 points | Same performance bands as Hunger; 0: 2 Health damage per in-game hour | Safe-water item effect on successful consumption; +40 approved; contaminated-water illness handled by General Illness | Survival/Needs owns meter and depletion; Inventory validates/commits item custody; Water/World supplies source safety knowledge; Health applies accepted damage events | HUD as needed; source safety only to the extent the character can know it |
+| Fatigue | 0–100 points; 100 rested, 0 exhausted | Proposed linear awake rate −100/24 per in-game hour (−100/1440 per minute) | 60–100 Normal; 30–59 Tired; 10–29 Severe fatigue; 0–9 Exhaustion; Proposed capability effects in §5.5 | Proposed: valid rest +10/hour; safe sleep +12.5/hour; eight cumulative valid sleep hours restore 100 from zero | Survival/Needs owns meter; World/Building/Safety confirms sleep safety; threat/AI emits interruption; only valid elapsed action intervals count | HUD as needed; status view shows need band and interruption/recovery feedback |
+| ExposureIndex | 0–100 internal points | Proposed: temperature branch and owner-computed modifier product in §6.6; world-time accumulation only | 25 warning; 50 approved −10% mapped performance; 75–89: 1 Health/hour; 90–100: 2 Health/hour replacing lower band | Proposed: −4/hour in thermally suitable shelter/interior or −2/hour in safe ambient conditions; danger-temperature branch otherwise accumulates unless thermal control is confirmed | Survival/Health alone owns index and consequences; Environment supplies temperature/weather/wind/rain; Character/Equipment supplies clothing; World/Building supplies shelter/shade/ventilation/thermal-control state | No permanent bar required; contextual warning and status inspection |
+
+**Common update and damage contract**
+- All rates use authoritative world time. A one-minute integration step is the canonical precision for needs; implementations may batch elapsed minutes but must produce the same result as minute-by-minute integration.
+- Apply committed consumption/recovery at its authoritative action boundary. Inventory custody changes and meter restoration must be one idempotent transaction; rejected or replayed actions cannot restore twice.
+- Clamp each meter to its declared range after each segment. A value cannot be negative or exceed 100.
+- When a large time step crosses a threshold or reaches zero, split at the exact crossing time. Apply performance only over the interval in its band and Health damage only over elapsed time at zero or in the applicable ExposureIndex damage band.
+- Health is the common damage endpoint. Survival/Needs emits a uniquely identified, time-bounded damage event; Health validates and applies it once. Replaying the same event after save/load cannot apply damage twice.
+- Hunger, Thirst, Fatigue and Exposure may each identify their own consequence, but generic Survival-condition penalties on the same mapped capability do not stack: apply the strongest single penalty from this group once. Independent encumbrance, injury, equipment, action and terrain modifiers follow their own documented combination rules.
+- No Environment, Equipment, Inventory, UI or AI system may directly mutate a Survival meter. These domains provide authoritative inputs or commit their own actions; Survival/Needs computes the player meter.
+- The four player meters are not community supply units. FDSU/WDSU are Economy planning abstractions and have no direct write path to Hunger, Thirst, Fatigue or ExposureIndex.
+
+**Validation boundary:** the approved Hunger/Thirst values and thresholds are fixed. Fatigue interpolation and ExposureIndex accumulation/recovery modifiers are Proposed. Scenario tests, balance review and Product Owner approval are still required before Proposed values become approved Canon.
+
 ## 7. General Illness
 
 ### 7.1 Separation from Zombie Infection
