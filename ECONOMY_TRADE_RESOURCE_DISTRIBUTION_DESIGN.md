@@ -112,6 +112,8 @@ The final item catalog is a separate content deliverable. For simulation and bal
 
 Information, access, labor, and services are not ordinary inventory items. They may be exchanged or committed, but require their own state and fulfillment rules.
 
+**Item/resource representation authority:** ITEM_RESOURCE_CONTENT_CATALOG.md Section 6.10 distinguishes carried physical items, batch/site/settlement stock, services/labor, knowledge/access facts and world objects. Economy aggregates stock by location/settlement but never duplicates Inventory custody. Services such as medical care, repair, transport and security remain capacity records, not item stacks.
+
 ### 4.1 Resource properties
 
 Where relevant, each resource definition should declare:
