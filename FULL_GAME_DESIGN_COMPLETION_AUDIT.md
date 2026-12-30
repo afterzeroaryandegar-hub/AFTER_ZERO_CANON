@@ -1633,3 +1633,13 @@ The crop and animal production profiles were checked against Economy's 22-member
 - The feed input maps to the one catalog identity item.animal.feed, one 2 kg sack; no duplicate feed item namespace is needed.
 
 **Evidence boundary:** arithmetic and static text reconciliation only. No real-world agronomy/husbandry, source-capacity simulation, production scheduling, storage-transfer, spoilage, runtime, save/load, playtest or balance validation was run. All values remain Proposed; no approved GDD or MVP change.
+
+---
+
+## 23. Construction module content-readiness audit — OPEN, PROPOSED
+
+The five project-definition families and twelve module-definition families are bounded, but their content profiles remain incomplete. Only RCP_SHELTER_BUILD_01 provides a module-specific construction cost/time baseline: 2 processed-wood bundles plus 1 fastener pack for one barrier segment, 120 in-game minutes. The other eleven modules lack module-specific materials, labor effort, build duration, footprint/anchor rules, capacity/effect, durability and salvage data. These values are explicitly left open in Construction §11.2.2 and cannot be inferred or copied from the barrier recipe.
+
+Agriculture requires enclosure/shelter for both poultry and goat groups, but the current module roster includes a poultry-specific pen only. No goat-compatible enclosure or explicit compatibility rule is documented. This must be resolved without silently assuming cross-compatibility or adding a thirteenth module.
+
+**Status:** construction identity/ownership is documented; numerical module content and one husbandry-host compatibility rule remain OPEN. No build-capacity, material-reservation, labor, time, salvage, placement or runtime test was run. No Canon/MVP change.
