@@ -143,7 +143,7 @@ Exact hue families and color scripts remain open until the city geography, clima
 | Human-made repairs / lived-in fabric | Faded teal | #5F8581 |
 | Rust / aged signage accent | Muted rust | #A06C55 |
 | Human warmth / practical light accent | Warm ochre | #C49A5C |
-| Interaction/focus accent | Clear amber | #D7AA62 |
+| Interaction/focus accent | Clear amber | #F0C878 |
 
 Area identity uses material/context first and palette second:
 - Residential: warm stone, weathered brick and timber; small human-made color traces.
@@ -409,6 +409,7 @@ Only the animations required by the current production stage should be created. 
 
 - Reuse shared base sets for ordinary survivors; only recurring named characters receive selected identity-specific gestures or performance.
 - Zombie damage/capability states must change posture/locomotion only where the authoritative Zombie AI state changes. Do not add a new zombie archetype or cosmetic injury state that has no gameplay counterpart.
+- Zombies never run. Pursuit may use a more urgent cadence and posture, but locomotion remains within the approved slow-walk movement model. Zombie attack anticipation/contact/recovery must align with ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md; player melee anticipation/active/recovery must align with COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md. These gameplay documents own timing and hit validation.
 - Combat timing is owned by Combat/Weapon systems. Animation must visually communicate anticipation, active contact and recovery without becoming the authority for hit/damage resolution.
 - No requirement exists to author every animation variant, frame, facial micro-expression, or unique NPC work loop.
 
