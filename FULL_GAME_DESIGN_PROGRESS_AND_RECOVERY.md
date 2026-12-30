@@ -3909,3 +3909,29 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Score/status:** 79/100 documented design coverage, unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. The new register is a Proposed crosswalk, not approval or production evidence. MVP scope and approved Canon remain unchanged.
 
 **Unresolved / next action:** perform the repository-wide orphan/duplicate/retired-reference audit using the current register. Check every named ID family and every cross-document mention against its owning source; distinguish intentional aliases and history from unresolved active references. Then close remaining numeric/system baselines and document intentional abstractions. Update W7, Audit and Recovery after the sweep.
+
+---
+
+### Checkpoint F — Domain identifier and building roster reconciliation (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** cc8db969754326f124c0da2d1f70448148292750 (Checkpoint E current Recovery pointer; branch API and commit verified).
+
+**Work completed:** removed ambiguous FAC-prefixed relationship/event/rumor/asset identifier families; assigned 18 unique Proposed building definition IDs; linked the district roster to the building-definition crosswalk; clarified domain-owned compact IDs versus global definitions; statically reconciled the 50 active item IDs against 11 consumer documents; checked FAC/CHR/VEH/CROP/ANM identifiers across 14 relevant documents; updated the content roster register, W7 and audit.
+
+**Files changed in this checkpoint:**
+- FACTION_DOSSIERS.md — 61084541041e24a9279d5abec5f1c8bd581a3de4.
+- BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md — 64b6ed247cc3572e210b8cc4ce9e1a841c4e9167.
+- WORLD_DISTRICT_BIBLE.md — f4101d235de22706f09f7ef9d7a746fbb9d669d2.
+- CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md — 8c62f5a1fa9340d55d100c8049bf113cd4c0b370.
+- FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md — recorded in this checkpoint's commit history.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — recorded in this checkpoint's commit history.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — recorded in this checkpoint's commit history.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update follows the verified content HEAD above.
+
+**Validation:** targeted static identifier grammar/uniqueness checks and item-reference comparison described in W7 §17 and Audit §15. No exhaustive repository-wide reference scan, automated validator, runtime/save-load, migration, simulation, playtest, localization or performance test was run.
+
+**Score/status:** 79/100 documented design coverage, unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All new IDs and crosswalks remain Proposed. Approved Canon and MVP scope remain unchanged.
+
+**Unresolved / next action:** continue the full orphan/duplicate/retired-reference sweep for building, landmark, POI, room, construction, route, world-placement, quest-definition and save-reference families. Then reconcile numerical baselines and remaining system behavior gaps.
