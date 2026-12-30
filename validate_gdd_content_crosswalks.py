@@ -182,7 +182,7 @@ def main() -> int:
     landmark_section = section(building_doc, "### 8.1 Landmark roles", "### 8.2 POI roles")
     poi_section = section(building_doc, "### 8.2 POI roles — Proposed definition roster", "### 8.2.1 Landmark/POI identity and placement boundary")
     landmark_ids = id_set(r"landmark\.def\.[a-z.]+", landmark_section)
-    poi_ids = id_set(r"poi\.def\.[a-z.]+", poi_section)
+    poi_ids = id_set(r"poi\.def\.[a-z_.]+", poi_section)
     if len(known_rooms) != 23:
         errors.append(f"expected 23 semantic room archetypes; found {len(known_rooms)}")
     if len(landmark_ids) != 9:
