@@ -22,6 +22,7 @@ FILES = {
     "items": "ITEM_RESOURCE_CONTENT_CATALOG.md",
 }
 ITEM_EXPORT_FILE = "item_catalog_full_game_v1.proposed.json"
+RECIPE_EXPORT_FILE = "recipe_catalog_full_game_v1.proposed.json"
 
 
 def section(text: str, start: str, end: str | None = None) -> str:
@@ -52,6 +53,7 @@ def main() -> int:
     root = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent
     docs = {key: (root / name).read_text(encoding="utf-8") for key, name in FILES.items()}
     export_data = json.loads((root / ITEM_EXPORT_FILE).read_text(encoding="utf-8"))
+    recipe_export_data = json.loads((root / RECIPE_EXPORT_FILE).read_text(encoding="utf-8"))
     errors: list[str] = []
 
     building_doc = docs["buildings"]
@@ -229,10 +231,26 @@ def main() -> int:
     if undeclared_recipe_tags:
         errors.append(f"recipe functional tags are undeclared: {sorted(undeclared_recipe_tags)}")
 
+    recipe_export_records = recipe_export_data.get("records", [])
+    recipe_export_ids = [record.get("recipe_id") for record in recipe_export_records]
+    expected_recipe_tags = {row[0].split()[0]: [tag.strip() for tag in row[1].split(";")] for row in recipe_tag_rows if len(row) > 1}
+    if recipe_export_data.get("record_count") != 9 or len(recipe_export_records) != 9:
+        errors.append("recipe JSON export must declare exactly nine records")
+    if len(set(recipe_export_ids)) != 9 or set(recipe_export_ids) != set(recipe_ids):
+        errors.append("recipe JSON export IDs do not exactly match the nine Markdown recipe rows")
+    for record in recipe_export_records:
+        recipe_id = record.get("recipe_id", "<missing>")
+        if record.get("definition_version") != 1 or record.get("status") != "PROPOSED":
+            errors.append(f"recipe JSON version/status mismatch: {recipe_id}")
+        if record.get("functional_tags") != expected_recipe_tags.get(recipe_id):
+            errors.append(f"recipe JSON functional_tags mismatch: {recipe_id}")
+        if not set(record.get("input_item_refs", [])).issubset(item_ids) or not set(record.get("output_item_refs", [])).issubset(item_ids):
+            errors.append(f"recipe JSON contains unknown item references: {recipe_id}")
+
     print("AFTER ZERO focused content crosswalk validation")
     print(f"  active buildings: {len(building_ids)}; graph templates/IDs: {len(graph_building_ids)}/{len(graph_id_set)}")
     print(f"  active modules: {len(active_modules)}; repair profiles: {len(repair_module_ids)}; candidate bindings: {len(binding_rows)}")
-    print(f"  room archetypes referenced: {len(used_rooms)}; item definitions/export: {len(item_ids)}/{len(exported_records)}; functional tags: {len(registered_tags)}; recipe rows: {len(recipe_ids)}; recipe tags: {len(recipe_used_tags)}")
+    print(f"  room archetypes referenced: {len(used_rooms)}; item definitions/export: {len(item_ids)}/{len(exported_records)}; functional tags: {len(registered_tags)}; recipe rows/export: {len(recipe_ids)}/{len(recipe_export_records)}; recipe tags: {len(recipe_used_tags)}")
     if errors:
         print("FAIL")
         for error in errors:
