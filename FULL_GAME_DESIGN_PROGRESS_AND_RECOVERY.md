@@ -2132,3 +2132,28 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W6 climate/art/audio/UX behavior is now substantially specified, but W6 is not closed until final cross-document audit. W3 remains design-specified with Proposed values. W1/W2/W4/W5/W7 remain open. Overall design NOT 100%. No implementation or production execution authorized.
 
 **Exact next action:** perform a final W6 consistency scan across GDD, Environment, Agriculture, Survival, Zombie AI, Audio, Art, UX and World Simulation. Correct only stale authority/status statements or actual contradictions; then update W6 status in the audit and recovery log.
+
+
+### Checkpoint BB — W6 design specification closeout (2026-12-30)
+
+**Work completed:**
+- Completed the final W6 cross-document scan across GDD, Environment, Agriculture, Survival/Exposure, Zombie AI, Audio, Art, UX and World Simulation.
+- Corrected stale Environment wording: the broad climate profile is Proposed; only the opening date, season, temperature and initial weather remain undecided.
+- Verified five primary weather states and fog/wind secondary modifiers align across GDD and Environment.
+- Verified Agriculture consumes the shared calendar/climate, retains broad crop windows, and does not add daily planting micromanagement.
+- Verified ownership boundaries: Environment supplies conditions; Health owns exposure; Zombie AI owns perception/response; Navigation owns traversal; Audio and Art provide presentation only.
+- No duplicated weather penalty, second calendar, or real-world geography introduced.
+
+**Files changed in this closeout:**
+- WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md — clarified climate profile versus opening conditions.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — marked W6 design-specified with Proposed values and updated environment status.
+
+**Content commits:**
+- Environment clarification: 31c677b60871d5ca2b9a201a46fca5d6b69dad00
+- W6 audit closeout: 51119c89c90122ee3188643fcf5d8a7429636080
+
+**W6 status:** DESIGN-SPECIFIED WITH PROPOSED VALUES. This is not Canon approval, asset completion, final audio mix, final art approval or production completion. W7 integration and Product Owner review remain mandatory.
+
+**Current overall status:** W3 and W6 are design-specified with Proposed values. W1/W2/W4/W5/W7 remain open. Overall full-game design NOT 100%. No implementation/Godot/production execution authorized.
+
+**Exact next action:** begin W7 integration planning after completing remaining W1/W2/W4/W5 design gaps. First resume from the latest W1/W2 gap inventory and reconcile current source authority/status language; then close W2 narrative/cast/ending, W4 finite content catalogs and W5 community/economy/legacy details before W7.
