@@ -1,0 +1,98 @@
+# AFTER ZERO — Design Completion Progress & Recovery Log
+
+> **Purpose:** durable handoff/checkpoint for continuing full-game design completion across chat sessions.
+> **Rule:** update and commit this file immediately after every meaningful completed unit of work. Do not rely on chat history alone.
+
+## Current checkpoint
+
+- Last updated: 2026-12-30
+- Repository: `afterzeroaryandegar-hub/AFTER_ZERO_CANON`
+- Working branch: `docs/documentation-organization-2026-12-29`
+- Latest known commit: `7aaa553927230dbe4266a0d96f42cd76cd0416f1`
+- Latest work package status: **Initial full-game design audit recorded; detailed design completion not yet started.**
+- Overall full-game design completion: **NOT 100%**.
+- Implementation status: **Not authorized; do not start.**
+- Product Owner review: Required only after the full design dossier is complete.
+
+## Non-negotiable operating instructions
+
+1. Work exclusively on completing the **full-game design content** for AFTER ZERO. Do not divert into implementation, Godot, code, FPS, performance, runtime tests, QA execution, release or launch.
+2. User delegated the selection and completion of remaining design details to the director. Use the user's established preferences and approved decisions; choose the simplest coherent best-fit design and document rationale.
+3. Do not ask for routine approvals while filling delegated design gaps. Do not silently overwrite or contradict previously approved product decisions. If a genuine conflict with an approved decision is discovered, preserve the approved decision and record the conflict for final review.
+4. Keep the fictional city compact and fictional. Avoid real-world geography, excessive lore, or unnecessary complexity.
+5. Preserve the approved distinction between full-game design and MVP 0.1. Do not expand MVP silently.
+6. When work is completed, commit it promptly. After each meaningful unit, update this log with changed files, commit SHA, status, unresolved items and exact next action.
+7. Do not report 100% until the full-game design completion gate is met.
+8. Once complete, present the user a comprehensive final dossier with all material numbers, rules, rosters, options selected, and changes. Do not begin implementation until the user has read and approved it.
+
+## User's intended 100% design-completion standard
+
+The design must specify all player-facing systems, mechanics, rules, states, dependencies, content rosters, material numeric baselines, progression, failure/recovery, succession, endings and continuation. A developer must not need to invent product behavior or core content. Remaining unknowns must be intentional mysteries or explicitly out of scope, not accidental omissions.
+
+## Preserved approved product constraints
+
+- Single-player, fully offline 3D zombie survival / exploration / survivor-community / legacy game.
+- Current product platform: Windows PC; Android is not part of current approved scope.
+- Elevated third-person oblique/isometric-readable camera; not first-person or over-the-shoulder.
+- Stylized Realistic 3D identity; not pixel art, generic low-poly, voxel or 2D.
+- One compact fictional city; no real city/country or oversized world geography.
+- Survival, exploration, survivor community and generational legacy are connected pillars.
+- Combat is not the only response; stealth, evasion and rerouting remain meaningful.
+- Infection is bite-caused and distinct from general illness.
+- Zombies do not enter buildings through windows.
+- Avoid unnecessary micro-management and simulation complexity.
+- MVP 0.1 scope remains unchanged.
+
+## Work completed and committed
+
+### Checkpoint A — Initial audit baseline
+
+- Created `FULL_GAME_DESIGN_COMPLETION_AUDIT.md`.
+- Recorded a strict 100% completion definition, approved constraints, design-domain gaps, director-led completion method, work packages W1–W7, exclusions, and completion gate.
+- Added a link to the audit in `README.md`.
+- No product decisions were approved or changed by this audit.
+- GDD.md and MVP.md were not changed in this step.
+- Commit adding audit: `2df6f410481b33715cc132e1b52a7233ce3f2977`.
+- Commit linking audit in README: `7aaa553927230dbe4266a0d96f42cd76cd0416f1`.
+
+### Audit findings
+
+1. Narrative/world truth: frameworks exist; detailed story, cast, arcs, missions, events, endings and continuation remain incomplete/proposed.
+2. Characters/factions: role templates and concepts exist; compact final cast and community roster remain incomplete.
+3. City/buildings: compact fictional-city direction exists; district topology, landmarks, routes, building roster, access and interiors remain proposed.
+4. Item/resource/content catalogs: framework and candidates exist; finite actual full-game rosters and gameplay properties remain incomplete.
+5. Survival/health/infection: foundations exist; numeric baselines, edge cases and interactions remain proposed.
+6. Zombies/combat: broad behavior exists; perception, memory, search, movement, damage, weapon profiles and tuning remain proposed.
+7. Skills/knowledge: framework exists; domains, progression, effects and caps remain proposed.
+8. Community/succession: high-level principles exist; recruitment, roles, relationships, trust, autonomy, governance, population limits and inheritance remain incomplete.
+9. Economy/crafting/construction: architecture exists; prices, resource flows, recipes, stations, repairs, construction and scarcity remain proposed.
+10. Agriculture/animals: model remains proposed; decide a bounded, coherent full-game scope and specify the chosen content.
+11. Vehicles: broad families proposed; exact roster and operational rules incomplete.
+12. Environment/calendar: temperature boundaries exist; climate, seasons, weather and effects remain proposed.
+13. UX/accessibility/controls: principles exist; complete player-facing flows and settings remain incomplete.
+14. Audio/art/animation: production frameworks exist; product-facing behavior and minimum content sets remain proposed.
+15. Persistence/cross-system behavior: ownership framework exists; full-game state coverage and transaction rules need reconciliation.
+
+## Work packages and status
+
+| Package | Scope | Status |
+|---|---|---|
+| W1 | Product/design authority reconciliation | Pending |
+| W2 | World, narrative, characters, factions, missions | Pending |
+| W3 | Gameplay systems and numeric baselines | Pending |
+| W4 | Actual content catalogs | Pending |
+| W5 | Community, economy and long-term simulation | Pending |
+| W6 | Environment and player experience | Pending |
+| W7 | Whole-design integration and final audit | Pending |
+
+## Exact next action
+
+Resume by fetching the current branch versions of `GDD.md`, `DECISIONS.md`, `MVP.md`, `OPEN_QUESTIONS.md`, the specialist register and relevant specialist documents. Build a detailed, file-by-file design gap matrix for W1–W7. Then begin W1/W2 authored design completion in small, committed increments. After every meaningful unit, update this log immediately.
+
+## Recovery instructions for a new chat
+
+1. Open this file first: `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md`.
+2. Confirm the current branch and latest commit from this log; verify the latest branch head before editing.
+3. Read `FULL_GAME_DESIGN_COMPLETION_AUDIT.md` and the current GDD/DECISIONS/MVP before making design changes.
+4. Continue from the exact next action above, updating and committing this log after each meaningful unit.
+5. Do not ask the user to repeat the project context or start implementation.
