@@ -1007,6 +1007,16 @@ These questions remain unresolved:
 
 No answer is approved by this document.
 
+### 22.1 Director recommendation — barter and local accounting (PROPOSED)
+
+Barter and negotiated service exchange are the default exchange model for the base game. Do not introduce a universal currency item or globally accepted money system.
+
+Communities may maintain local records of debts, favors, work obligations, agreed reference values or reciprocal services. These records are accounting/relationship data, not physical inventory and not a new universal currency. They do not automatically transfer between communities or guarantee acceptance by another party.
+
+Trade terms remain contextual and may depend on scarcity, trust, urgency, route access, quality, delivery risk and prior fulfillment. Any local accounting convention must resolve to an explicit accepted agreement before goods or services are reserved or transferred. No exchange value may create stock, erase an obligation, or bypass the economy's transaction and custody rules.
+
+A universal currency, standardized city-wide exchange medium or player-facing money economy would materially change the product and therefore requires a separate Product Owner decision and a world rationale. This recommendation does not authorize such a system.
+
 ## 23. Change governance
 
 - This is a proposed design reference, not a Canon approval.
