@@ -35,7 +35,7 @@ The player camera is Elevated Third-Person Oblique / Isometric-readable, with fr
 - Elevated Third-Person Oblique / Isometric-readable camera.
 - Smart camera follow, free 360-degree rotation and adjustable distance.
 - Indoor readability through controlled fading, transparency or hiding of obstructing geometry.
-- A large, connected city in the full product, with distinct regional families.
+- One compact, connected fictional city with exactly four functional map areas; service-use categories are not additional districts.
 - Most buildings should be enterable, but not every building needs a complete interior.
 - Partial, purposeful destruction rather than full physical collapse of every structure.
 - Character customization includes gender, face, hair and base clothing, with later appearance changes through clothing/equipment.
@@ -164,26 +164,24 @@ Avoid applying the same grunge overlay to every surface. Decay should tell a loc
 
 ### 7.1 Authored structure with controlled reuse
 
-The city uses authored anchors and a coherent district framework. The visual pipeline should support:
+The city uses authored anchors and a coherent four-area framework. The visual pipeline should support:
 - authored landmarks and high-value buildings;
 - modular building families;
 - reusable façade and interior kits;
-- district-specific prop and material sets;
+- area-specific prop and material sets;
 - selected procedural variation only where deterministic rules and quality gates exist.
 
 Procedural generation must not produce arbitrary incoherent building entrances, blocked routes or impossible interior/exterior relationships.
 
-### 7.2 District visual identity
+### 7.2 Four-area visual identity
 
-The six approved district families are:
+The four map areas are:
 - Residential;
-- Commercial;
-- Industrial;
-- Medical;
-- Military/Security;
+- Central/Commercial;
+- Industrial/Services;
 - Outskirts.
 
-Each district should have a visual profile:
+Medical, security/watch, agriculture and logistics are building/service-use categories inside these areas, not separate map districts. Each area should have a concise visual profile:
 - building massing and height range;
 - street width and block rhythm;
 - dominant materials and construction age;
@@ -344,7 +342,7 @@ Variation must not imply a different gameplay archetype unless one is separately
 
 ### 10.4 Readability
 
-Zombie silhouettes and motion must remain recognizable in crowds, shadows, interiors and varied district materials. Distinguish idle, detection, pursuit, attack commitment, hit reaction and incapacitation through animation and posture, not color alone.
+Zombie silhouettes and motion must remain recognizable in crowds, shadows, interiors and varied area materials. Distinguish idle, detection, pursuit, attack commitment, hit reaction and incapacitation through animation and posture, not color alone.
 
 ## 11. Animation principles
 
@@ -584,7 +582,7 @@ P0 technical blockout is not final art. Do not expand the approved MVP by treati
 ### 19.2 Art consistency
 - exterior and interior geometry align;
 - material scale is consistent;
-- district identity is recognizable without arbitrary color coding;
+- area identity is recognizable without arbitrary color coding;
 - damage states match gameplay state;
 - character appearance persists across save/load;
 - repeated modular assets do not create obvious copy-paste patterns in nearby views.
