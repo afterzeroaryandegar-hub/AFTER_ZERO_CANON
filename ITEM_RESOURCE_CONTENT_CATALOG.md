@@ -822,7 +822,7 @@ Use provenance for high-value, progression-critical, perishable or batch-tracked
 
 | Granularity | Applies to | Required state |
 |---|---|---|
-| Per-instance | Condition-tracked weapons, tools and head/body protective gear; unique access keys; unique quest/evidence records | Stable instance ID; condition/wear only where §8.2 declares it; no duplicate subsystem-owned durability. |
+| Per-instance | Condition-tracked weapons, tools and head/body protective gear; unique access keys and quest/evidence records; portable utility devices only when a specific authored functional fault must persist | Stable instance ID; condition/wear only where §8.2 declares it; no duplicate subsystem-owned durability. |
 | Batch-level | Fresh produce, raw ingredients, prepared meals, eggs, milk, treated/untreated water, seeds, and any bulk stock whose provenance or quality affects use | Batch ID only where freshness, safety, production source or custody must persist; quantity and state move atomically. |
 | Simple stack | Shelf-stable ration/preserved food, ordinary ammunition, fuel, batteries, medical consumables and common materials without special provenance needs | Item ID plus quantity; do not create per-unit records without a gameplay reason. |
 | World entity | Buildings, searchable containers, crop plots, animal groups and vehicles | Stable world-entity ID and owning-system state; these are not carried item stacks. |
