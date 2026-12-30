@@ -5,6 +5,33 @@
 
 ## Current checkpoint
 
+### Checkpoint AB — Module-to-building host candidate crosswalk (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 8e0153debbe0ecd58669fd67e35d267a79ce0499 (Checkpoint AA).
+
+**Work completed:**
+- Mapped the twelve module definitions to candidate hosts in the finite 18-building roster in Construction §11.2.6.
+- Distinguished candidates backed by existing briefs (clinic treatment room, main workshop, small farmstead garden/animal anchors) from roster-only candidates still lacking site/room/fixture briefs (community shelter, warehouse, municipal utility, garage/vehicle repair, communal food-processing surface).
+- Marked barrier and gate as site/portal-bound capabilities requiring explicit physical anchors; observation point remains dependent on reconciling the checkpoint brief to the merged small-watch-post archetype.
+- Added a fail-closed host eligibility rule: building name, room archetype or visual resemblance does not grant compatibility; actual host instance, stable local key, geometry, capacity, access and navigation/egress must be authored and validated.
+- Updated Construction, W7 and the Full-Game Design Completion Audit. No building archetype or construction module was added.
+
+**Files changed and commits:**
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md — 8256772db4a740e5a417fb92c157de83c14b5cdf.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 146f4dcd4aaba2ecb6fb3c6c6c8525e503e1fc8c.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 113631c9d74b85ecffea177648de1cebe2bb7e1a.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
+
+**Validation:** static roster/brief crosswalk only. No scene graph, portal, collision, navigation, structural support, module placement, runtime or playtest validation was run.
+
+**Score/status:** documented design coverage remains 79/100; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All mappings remain Proposed; approved Canon and MVP 0.1 unchanged.
+
+**Unresolved / exact next action:** reconcile the optional small-watch-post/checkpoint brief against the finite archetype roster and identify which existing portal/sightline anchors are actually supported. Then continue module host profiles and remaining full-game system baselines.
+
+---
+
 ### Checkpoint AA — Small farmstead level brief and husbandry host anchors (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
