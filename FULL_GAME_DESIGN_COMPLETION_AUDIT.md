@@ -117,6 +117,14 @@ W4 has its first bounded proposed content roster:
 
 W4 remains in progress: recipe/workstation roster, loot distribution, resource substitutions, exact per-item data and vehicle archetype details still need design. This content is Proposed and not Canon-approved.
 
+### 3.6 Progress update — 2026-12-30 (item/resource and crafting integration)
+
+- The active proposed item/resource roster has been refined to **50 unique functional definitions** after removing an unsupported standalone antiseptic item.
+- Item identity is separated from physical custody, site/settlement stock, services/labor, knowledge/access and world objects; subsystem single-writer rules are explicit.
+- Nine recipe families and three actual crafting workstation classes are defined. Medical treatment sites and agricultural plots are not crafting workstations.
+- Survival item bindings preserve the approved +35 basic food, +40 safe water, General Illness medicine and bite-only infection treatment rules.
+- W4 remains in progress: exact item data, recipe inputs/outputs/durations, loot distribution and vehicle/production balance remain open.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
