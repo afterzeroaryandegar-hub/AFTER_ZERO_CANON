@@ -1039,3 +1039,26 @@ No arithmetic or ownership contradiction was found in the checked passages. The 
 **Validation:** textual governance and count consistency review against DECISIONS.md G-006, W4/W5 packets, Item Catalog and World District roster. No implementation or runtime test.
 
 **W7 finding:** a stale workflow instruction that could have incorrectly delayed full-game design completion has been removed. Continue whole-design integration and identify any further stale status language.
+
+
+### 3.68 W7 whole-design integration dossier — first pass (2026-12-30)
+
+Created W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md as the dedicated integration dossier. The first pass records checked consistency across product identity/authority, fictional city and community structure, narrative/character/legacy continuity, survival/infection/combat, content/economy/community, environment/UX/art/audio and persistence ownership.
+
+**Confirmed document-level alignments:**
+- Approved camera, visual identity, single-player/offline Windows PC scope and compact fictional city remain consistent across GDD, Decisions and specialist documents.
+- Three primary communities, four functional map areas, 18 active building archetypes, four-stage narrative/five sub-movements and four ending families are reconciled; succession/open-world continuation are not extra endings.
+- Bite-only infection, 24-hour pre-critical deadline, 48-hour Critical window and approved temperature boundaries are consistent across Survival and related documents.
+- 50 active item IDs/50 weight-stack rows, three vehicle archetypes, four crop archetypes, two animal groups, five weapon roles/two ammunition families and nine recipe families have bounded owning documents.
+- Inventory, Economy, Community, Character, Time and Persistence ownership boundaries are aligned at document level.
+
+**Open findings recorded in the dossier:** Proposed content requires consolidated PO review; crop/animal water quantities need bounded balance data; WDSU conversion needs balance validation; seed-level resource fairness and other balance/asset/localization/save compatibility evidence remain production gates.
+
+**File created:** W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md.
+**Commit:** 5b41cc454f33a22777942096dcd90d572b710e69.
+
+**Validation:** targeted document cross-check only, not a paragraph-by-paragraph audit of all specialist documents; no runtime tests, seed simulation, playtests or Canon approval.
+
+**Status:** W7 IN PROGRESS. W4 is a specification-level closeout candidate; W5 remains open pending remaining quantitative and integration checks. Overall full-game design is not 100%.
+
+**Exact next action:** inspect the remaining specialist-document open sections and cross-system interfaces for unassigned ownership, conflicting terms, incomplete state transitions and unbounded core mechanics.
