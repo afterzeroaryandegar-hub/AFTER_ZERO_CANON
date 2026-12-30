@@ -236,6 +236,13 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - No additional direct contradiction found in the targeted W4/W5 scan; this is not yet the final W7 whole-document audit.
 - W3 quantitative integration is the next active work package; full design remains NOT 100%.
 
+### 3.18 Progress update — 2026-12-30 (W3 audit staged; interrupted)
+
+- W3 quantitative integration audit began by fetching GDD, Survival/Health/Medical, Zombie AI/Perception, Combat/Weapons, Environmental Exposure and Progression design documents.
+- Connection interruption occurred before source comparison was completed. No W3 source documents were changed in this pass.
+- Preserved the already-approved bite-only infection, 24-hour active + 48-hour critical window, cold below 5°C, heatstroke above 30°C, slow non-running zombies and no window entry.
+- Resume by refetching latest files and performing the cross-document comparison; no implementation is authorized. Overall design remains NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
