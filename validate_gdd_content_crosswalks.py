@@ -123,7 +123,7 @@ def main() -> int:
         errors.append(f"retained side-quest roster mismatch: {sorted(retained_sq_ids)}")
     if active_de_ids != {"DE-001", "DE-002", "DE-003", "DE-004", "DE-005", "DE-006", "DE-007", "DE-008", "DE-010", "DE-011", "DE-012", "DE-014", "DE-016"}:
         errors.append(f"active dynamic-event roster mismatch: {sorted(active_de_ids)}")
-    if "SQ-005 is" not in docs["characters"] or "نباید به‌عنوان مأموریت مستقل فعال یا شمارش شود" not in docs["characters"]:
+    if "SQ-005 شناسهٔ قدیمیِ ادغام‌شده" not in docs["characters"] or "نباید به‌عنوان مأموریت مستقل فعال یا شمارش شود" not in docs["characters"]:
         errors.append("Character Bible SQ-005 reference is not explicitly marked as a merged alias")
 
     building_profiles = section(
