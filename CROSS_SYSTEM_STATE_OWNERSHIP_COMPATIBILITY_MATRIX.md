@@ -285,9 +285,11 @@ Proposed high-level sequence:
 7. restore Economy/Storage site-stock records, reservations, transfer ledger and authoritative food-freshness batch records after the authoritative time baseline is available;
 8. restore player identity and Inventory carried stacks/cargo custody, resolving each perishable-food reference to the already-restored Economy-owned batch record;
 9. reconcile cross-domain custody and transaction records so each physical quantity has exactly one location and every carried food batch has exactly one freshness record;
-10. restore community, work orders, agriculture and vehicle logistics against the validated stock/custody state;
-11. restore active local actors and bounded AI state, then narrative/knowledge/event state and validate their references;
-12. rebuild derived navigation, UI projections and audio/visual presentation; enable simulation only after all required domains pass validation.
+10. restore survivors/communities and their ownership, membership, sleeping-slot and support-responsibility relations;
+11. restore Treatment Coordinator jobs only after their target Health cases, authoritative time, facility/staff identities and required reservations have been restored and validated; resolve each job's completion/idempotency reference without reapplying a medical outcome;
+12. restore work orders, agriculture and vehicle logistics against the validated stock/custody state;
+13. restore active local actors and bounded AI state, then narrative/knowledge/event state and validate their references, including committed reward-transaction references;
+14. rebuild derived navigation, UI projections and audio/visual presentation; enable simulation only after all required owners pass validation.
 
 This is a proposed full-game ordering. It must be refined with actual implementation dependencies and must not replace the approved MVP restore order.
 
