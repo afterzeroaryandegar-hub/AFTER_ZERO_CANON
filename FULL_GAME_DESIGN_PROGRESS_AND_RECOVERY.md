@@ -2432,3 +2432,24 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W4 remains IN PROGRESS. Item/building/weapon/equipment/vehicle identity and major source/ownership contracts are reconciled. Quantitative stock tuning, per-seed simulation, condition/loadout validation and final catalog integration remain. W5 and W7 remain open. Overall design is NOT 100%. No implementation is authorized before final Product Owner review.
 
 **Exact next action:** continue W4 by auditing all remaining content crosswalks for duplicate/orphaned IDs and stale references, then review condition and loadout values as a bounded quantitative balance package. Keep runtime validation explicitly separate from design completion.
+
+
+### Checkpoint BM — W4 repository-wide item identity audit (2026-12-30)
+
+**Work completed:**
+- Scanned the four core authority documents and all 33 specialist documents on the working branch for concrete `item.*` references.
+- All concrete references in Survival, Economy, Crafting, Agriculture and Vehicle resolve to the active 50-definition roster. Narrative, world, UX, audio, art, persistence and QA documents introduce no additional concrete item IDs.
+- Audited the 30 non-active legacy candidate IDs in Item Catalog §6.9: all are mapped, merged, retired or explicitly treated as a world-object/stock abstraction. The generic `item.ammo.*` and `item.part.*` strings are namespace/schema patterns, not concrete item IDs.
+- No orphaned concrete item ID or duplicate active definition was found in the repository-wide scan.
+- Recorded the scan and its static-only limitation in the completion audit.
+
+**Files changed:**
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — repository-wide item-ID audit result.
+
+**Commit:** `3cb88f7724fb9508629f05f8192f714aa85fac34`
+
+**Validation:** 50 unique active item IDs; all concrete cross-document item references resolve; all 30 legacy candidates have a disposition. This does not validate runtime catalog loading, save migration, loot distribution or balance.
+
+**Status:** W4 remains IN PROGRESS. Item identity is repository-wide reconciled. Quantitative balance, loot/stock tuning, condition/loadout validation and final full-game catalog review remain. W5 and W7 remain open. Overall design is NOT 100%. No implementation is authorized before final Product Owner review.
+
+**Exact next action:** review the remaining weapon/equipment numerical baselines and any open content-profile values; decide a minimal complete set of stats that supports meaningful choices without creating unnecessary micro-management. Then reconcile those values with combat damage, survival, inventory, repair and vehicle rules.
