@@ -1596,3 +1596,13 @@ Economy §7.1.3's exact 2 FDSU + 2 WDSU opening balance was previously ambiguous
 This removes ambiguity between abstract community ledger values and physical items at the player's starting location. The authored stock remains Proposed, is not rerolled on reload and does not change MVP 0.1.
 
 **Evidence boundary:** source-document and item-ID crosswalk only. No seed generation, inventory runtime, playtest or balance validation was run.
+
+---
+
+## 26. Scenario essential-resource path sufficiency — Proposed
+
+Economy §7.1.4 now defines a minimum viable scenario path rather than counting any non-zero stock. A food source must expose at least 1 FDSU of usable, accessible, unreserved food; a drinking-water source must expose at least 1 WDSU of human-safe water. At least one non-home source for each resource must be reachable from the common starting home within two in-game days in every scenario. S03 must also retain a second distinct viable path for each resource over intended progression.
+
+A production path counts only if its first usable output can be committed before the protected reserve is exhausted; a 50–90 day crop cycle cannot satisfy an immediate opening path. Untreated water requires a reachable valid treatment path and all inputs. A seed that fails the gate is rejected/regenerated, never patched by spawning or teleporting stock.
+
+**Evidence boundary:** this is a Proposed design threshold only. The authored placement/route roster is not yet complete, so no actual seed-level path validation has been executed. No runtime or playtest evidence is claimed.
