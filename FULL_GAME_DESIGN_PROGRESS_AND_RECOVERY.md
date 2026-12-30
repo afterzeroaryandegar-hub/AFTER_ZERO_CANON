@@ -5,6 +5,32 @@
 
 ## Current checkpoint
 
+### Checkpoint L — Vehicle fuel item and litre-unit reconciliation (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** e573d7d8c212462eba856745a78c94c9dd408762 (Checkpoint K).
+
+**Work completed:**
+- Explicitly bound all three vehicle archetypes to the single active item definition item.material.fuel; no per-vehicle fuel IDs or additional fuel grades were introduced.
+- Aligned the vehicle design to the item catalog's standard fuel unit: one carried unit is one litre in a valid container, 0.75 kg, stack limit ten.
+- Rechecked the proposed full-tank range arithmetic: 20 L at 8 L/100 km, 30 L at 12 L/100 km and 25 L at 10 L/100 km each yield 250 km nominal range.
+- Recorded the source-level reconciliation and validation limits in W7 and the completion audit.
+
+**Files changed and commits:**
+- VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md — f94460e210077628ca12fee4938b4bcb6c8a30ef.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 96abc9e7e068738d9a540e4d309b55110335d2c6.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 098b98392255cad8dbdd46c0b0343496ea40acfb.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint pointer update.
+
+**Validation:** static document reconciliation and arithmetic only. No fuel-transfer, weight/capacity, vehicle simulation, save/load, runtime, playtest or balance test was run.
+
+**Score/status:** 79/100 documented design coverage unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. Proposed values remain Proposed; MVP unchanged.
+
+**Unresolved / exact next action:** continue numerical cross-checks for fuel/cargo, resource conversion, recipe yields and community consumption, then move to other remaining system baselines and explicit abstraction boundaries.
+
+---
+
 ### Checkpoint K — Active item-definition reference crosswalk (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
