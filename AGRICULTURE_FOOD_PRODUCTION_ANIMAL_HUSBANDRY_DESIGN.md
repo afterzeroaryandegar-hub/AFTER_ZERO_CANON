@@ -51,7 +51,7 @@ The following are controlling:
 
 Do not assume:
 - a real-world city or country; the setting is a fictional compact city;
-- the exact fictional climate or starting season; GDD 1.1 proposes four seasons and 90 in-game days per season, but this calendar remains Proposed rather than Canon;
+- the exact fictional climate or starting season; the calendar uses 12 Gregorian months, 365 days in a common year and 366 in a leap year; the four seasons follow three-month calendar blocks of unequal real-world length;
 - exact crop, livestock, fish or wild food species;
 - crop yields, growth durations, spoilage rates or nutrition values;
 - guaranteed fertile land, reliable irrigation or safe water;
@@ -234,7 +234,7 @@ No species or exact value is approved by this template.
 
 ### 6.5 Growth model
 
-Growth should be advanced through bounded time steps or scheduled stage transitions, not per-frame simulation of every plant.
+Growth should be advanced through bounded time steps or scheduled stage transitions, not per-frame simulation of every plant. Crop suitability should use broad seasonal windows and a small number of growth stages, not daily player-managed planting calendars.
 
 A simplified model may use:
 - crop stage;
@@ -437,7 +437,7 @@ A food process definition may include:
 
 Preservation extends usable storage life only when a valid process and storage condition exist. It does not create food or guarantee indefinite preservation.
 
-Any freshness/condition model must align with the Economy document. Avoid two competing spoilage clocks.
+Any freshness/condition model must align with the Economy document. Food freshness is batch-based with a few readable states (Fresh, Use Soon, Spoiled/Unsafe); no per-item expiry dates, individual countdowns or daily food-stock micromanagement. Avoid two competing spoilage clocks.
 
 ## 11. Storage, distribution and food logistics
 
@@ -549,7 +549,7 @@ Relevant inputs may include:
 - severe weather and local damage.
 
 Rules:
-- The Environment system owns authoritative weather, season and temperature.
+- The Environment system owns authoritative calendar, weather, season and temperature. Agriculture consumes broad seasonal context; it does not require exact day-by-day crop scheduling from the player.
 - The water/resource system owns water stock and quality.
 - Agriculture applies only crop-specific environmental suitability rules.
 - The same environmental condition must not be applied twice through both a global multiplier and a local plot modifier.
