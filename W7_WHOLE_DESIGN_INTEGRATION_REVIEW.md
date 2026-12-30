@@ -571,3 +571,13 @@ The finite 18-building roster now has 18 unique Proposed lowercase dotted defini
 A targeted item-reference scan extracted the 50 active item IDs from ITEM_RESOURCE_CONTENT_CATALOG §6.6 and compared references in 11 consumer documents (Combat, Crafting/Construction, Survival/Medical, Building access, Technical Architecture, MVP, Main Quest, Side Quest/Event, Economy, Agriculture and Vehicle). No unresolved item IDs or references to retired legacy item IDs were found in those consumers. A targeted FAC/CHR/VEH/CROP/ANM scan across 14 narrative, faction, world, matrix, persistence and register documents found no unexpected IDs beyond the declared three communities, three integrated role IDs, seven named character IDs, three vehicle archetypes, four crop archetypes and two animal groups.
 
 **Review limit:** this is a targeted static scan of named documents and token families, not an exhaustive scan of all 56 repository files or an executable validator. Other content families (landmarks/POIs, construction definitions, route keys, authored placements and all cross-document references) remain to be audited. No runtime, save/load, migration or production test was run. All new IDs remain Proposed; MVP and approved Canon remain unchanged.
+
+---
+
+## 18. Legacy building-definition ID disposition — partial, PROPOSED
+
+The building catalog's earlier candidate taxonomy contained 27 building.def IDs in addition to the 18-definition roster. These are now explicitly dispositioned in BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md §18.8: one-to-one merge aliases map to the 18 current Proposed definitions; ambiguous or semantically downgraded candidates are retired without automatic mapping. In particular, the old residential.small.home candidate is ambiguous between the unique starter home and generic modular houses, while industrial.factory.small is not an alias for the new exterior-only industrial shell.
+
+The starter-home level brief and the shared identity-contract example now use building.def.residential.starting_home. A targeted scan across 12 key documents found the retired building.def candidate vocabulary only in the owning building catalog's historical candidate/disposition sections, with one stale contract example corrected. No other checked consumer document used an old building.def candidate ID.
+
+**Review limit:** this was a targeted scan of 12 key documents, not all 56 repository files. The 27 candidate IDs are authoring-time history; no shipped-save migration is assumed. Any future persisted legacy reference requires exact source preservation or a separately approved deterministic mapping. No runtime or save/load test was run.
