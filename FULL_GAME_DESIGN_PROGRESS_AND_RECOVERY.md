@@ -5,6 +5,40 @@
 
 ## Current checkpoint
 
+### Checkpoint V — Vehicle, journey, shipment and cargo-manifest ownership reconciliation (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 32385111529bb34c2503e5bcde3bc46eb4c9339e (Checkpoint U).
+
+**Work completed:**
+- Reconciled vehicle, route, journey, shipment, cargo-manifest, trade-agreement and persistence responsibilities across six owner/consumer documents.
+- Clarified World/District owns route topology; Vehicle owns physical vehicle instance/state and capacity; Inventory owns physical item/stack quantity and custody while carried/in transit; Economy/Storage owns site stock, reservations and source/destination accounting; Logistics within Regional Simulation owns journey/shipment records, manifest references and custody-transition provenance.
+- Clarified that the vehicle stores only manifest references and a derived load/capacity summary, not a second cargo quantity ledger or journey lifecycle.
+- Clarified that a manifest is a reference/provenance index resolving to exact Inventory cargo records or Economy/Storage stock lots; it is not a duplicate quantity ledger.
+- Clarified that trade agreements own negotiated terms/obligations while displayed delivery progress is derived from linked Logistics shipment outcomes, not a second delivery state machine.
+- Clarified that local vehicle movement may report progress, but only Logistics commits the persistent journey transition; local and abstract travel remain mutually exclusive for one journey.
+- Updated full-product restore order so Logistics journey/shipment/manifest/occupant references restore only after Vehicle, Inventory, Economy/Storage and route references resolve.
+- Recorded remaining gaps: exact manifest-line schema, partial-delivery allocation, terminal shipment outcomes and any multi-leg/transshipment policy.
+
+**Files changed and commits:**
+- VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md — 2fc221e5b6e4b2ccfe198bd36055c544e359d6c5.
+- WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md — 74c196008320f993d89406652424d2193ca45f68.
+- CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md — cc50c43ecb2fda32698928f5edf71dfa9c8cf169.
+- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md — c88ffe2966a06b3efe0aa8f620d59db6d03caa59.
+- SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md — afade4df2a31f2560ad1a0b316c4c78c21ea9fc1.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — b6791e97d2f5ed0aa3a76f697c68f6678a0a4905.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 3c530958505fa2299c345e716803330407840fbe.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
+
+**Validation:** static cross-document contract review only. No runtime cargo transfer, local/abstract journey transition, partial delivery, crash recovery, save/load, route compatibility or performance test was run.
+
+**Score/status:** documented design coverage remains 79/100; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All additions remain Proposed; approved Canon and MVP 0.1 unchanged.
+
+**Unresolved / exact next action:** define a minimal shipment/manifest lifecycle and partial-delivery reconciliation contract using the shared transaction envelope, without introducing a freight-network simulator. Then resume remaining construction module profiles and other uncovered system baselines.
+
+---
+
 ### Checkpoint U — Goat-host compatibility resolved without module expansion (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
