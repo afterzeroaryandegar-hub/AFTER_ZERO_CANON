@@ -5,6 +5,33 @@
 
 ## Current checkpoint
 
+### Checkpoint I — Route, landmark, POI, room and construction reference integrity (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 7baed123a6799fd6e89fa5b91061ce884bd8981d. This was the live branch head fetched at the start of the resumed session; 44 commits were present after the earlier 005a36140f4736f189bf265085ef9b5b7bc8592e anchor.
+
+**Work completed:**
+- Reconciled the shared identity-contract examples against the actual owner catalogs. Replaced three stale examples: landmark.def.water_tower, poi.def.resource.medical_cache and room.storage.small.
+- Added a Proposed owner-scoped route identity tuple (world_id, route_graph_owner_id, route_key, route_definition_version). No parallel global route namespace was invented.
+- Audited nine owner/consumer documents and confirmed 18 active building archetypes (plus 27 historical candidate IDs for merge/retirement traceability), 9 landmark roles, 10 POI roles, 23 room archetypes, 5 construction project-definition families and 12 construction module definitions. No duplicate IDs were found within these checked owner rosters.
+- Recorded that actual world-scoped building/landmark/POI placement keys and final placement data are not yet enumerated; this remains a content/level-design gap rather than an assumed pass.
+- Updated the W7 integration review and Full-Game Design Completion Audit with evidence boundaries and remaining gaps.
+
+**Files changed and commits:**
+- CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md — 88ab405a4a39eecc73d6298f9f31b2d96a93624b.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — bb7c0eadb93daddc5c4899857792f505f6032b0a.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — ee5c12afdb5b5018c923c5a908ae4f9ba1b67e4e.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint pointer update.
+
+**Validation:** static token inventory and example-resolution review across nine documents. No exhaustive repository-wide scan, automated resolver, authored placement/geometry validation, generator determinism, runtime, save/load, migration, playtest or performance test was run.
+
+**Score/status:** 79/100 documented design coverage unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All additions remain Proposed; approved Canon and MVP 0.1 are unchanged.
+
+**Unresolved / exact next action:** reconcile crafting recipe and equipment definition/reference identities, then vehicle/journey/cargo/shipment identity and custody references. Continue with remaining cross-system numerical baselines and explicit abstraction boundaries. Do not increase the coverage score without criterion-level evidence.
+
+---
+
 ### Checkpoint H — Landmark, POI, room and construction identity rosters (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
