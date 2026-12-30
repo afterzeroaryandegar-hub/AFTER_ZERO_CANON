@@ -256,3 +256,21 @@ The first draft of PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md introduced eigh
 **Cross-check:** Economy §17.1; Ownership Matrix §§4.1, 5.1, 5.4, 5.5; Persistence §§4.1 and 5.2. MVP save fields and restore order remain unchanged.
 
 **Validation:** targeted static ownership and wording reconciliation only. No code, runtime, save/load, transaction replay or failure-injection test was run. The broader full-game registry remains Proposed pending domain field contracts and tests.
+
+### W7 pass 8 — character lifecycle, community handoffs and sleeping-slot ownership (2026-12-30)
+
+**Gaps found:**
+- The system ownership matrix still described Inventory as owning stored custody, overlapping Economy/Storage's site-stock ownership.
+- Character/Social held an undifferentiated absence/death status while Survival/Health owned medical condition, without stating who validates terminal death.
+- Community membership/guest/bed/support transitions were described as atomic, but the authored sleeping-slot capacity owner and cross-domain transition authority were not explicit.
+- Persistence did not fully reflect the distinction between building capacity, community assignment and economy support accounting.
+
+**Corrections applied:**
+- Ownership Matrix: Inventory now owns player-carried and individually tracked in-transit item quantities/condition/custody; Economy/Storage owns site/settlement stock. Building/World owns authored sleeping-slot capacity; Community owns assignments and support/membership transitions.
+- Ownership Matrix §5.8: Survival/Health validates terminal death and emits one stable lifecycle event; Character/Social owns evidence-backed roster availability; Community owns membership/guest/slot/supplier transitions; Economy/Storage settles the support ledger. Save capture cannot split the logical transition.
+- Persistence §4: added the same ownership split to the registry and clarified that authored slot capacity is Building/World state, while character-to-slot assignments and transition IDs are Community state.
+- Community Management §4.8.1: formalized the proposed transition authority, one-time commit/replay behavior, death versus missing distinction, and no implicit bed/furniture simulation.
+
+**Cross-check:** Ownership Matrix §§4, 5.8 and 6; Persistence §§4–5; Community Management §§3.3.1, 4.7–4.8.1. Opening 28-slot planning envelope and MVP persistence remain unchanged.
+
+**Validation:** targeted static document ownership/transition reconciliation only. No implementation, runtime, save/load, transaction replay, failure-injection or scenario simulation was run. These full-game contracts remain Proposed.
