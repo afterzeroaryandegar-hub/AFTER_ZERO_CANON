@@ -2281,3 +2281,29 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W2 remains in progress pending final Truth Ledger and narrative/quest/ending continuity scan. W1/W3/W6 design-specified with Proposed values; W4 in progress; W5/W7 open. Overall full-game design NOT 100%. No implementation authorized.
 
 **Exact next action:** finish W2 truth/continuity scan, confirm all intentional unknowns remain protected and no stale faction/ending/date claims remain. Then mark W2 design-specified and move to W4 finite content catalogs.
+
+
+### Checkpoint BG — W2 design-specification closeout (2026-12-30)
+
+**Work completed:**
+- Completed the final W2 continuity scan across GDD, World District, Truth Ledger, Narrative Outline, Narrative Content Bible, Character Bible, Main Quest Catalog, Side Quest/Dynamic Event Catalog, Faction Dossiers and Community Simulation.
+- Verified the bounded full-game narrative/world inventory: fictional compact four-area city; exactly three communities; three scenarios on one map/home; seven named recurring-character proposals; 16 main quest functions; 5 active side-quest templates; 13 active event archetypes; four ending families.
+- Selected and cross-linked the shared Proposed opening baseline: 12 Mehr 1405 / 4 October 2026, 07:30 local, early autumn, 16°C, overcast, light breeze, dry/no precipitation; approximately four months after collapse.
+- Preserved UNKNOWN status for exact collapse day/cause, zombie origin and first infection.
+- Removed stale END-E/END-F continuation labels and stale 3–4 faction/six-dossier wording.
+- Clarified the Proposed base-game mystery policy: no definitive reveal of collapse cause or infected origin; future reveal requires explicit Product Owner approval and Truth Ledger update.
+- Confirmed named characters are replaceable, have no predetermined fates, and are not mandatory for critical quests/endings; no artificial successor is generated.
+
+**Files changed in this closeout:**
+- MAIN_NARRATIVE_OUTLINE.md — updated opening authority and reduced open questions to production validation; added Proposed base-game mystery policy.
+- WORLD_TIMELINE_TRUTH_LEDGER.md — recorded Proposed TR-015 mystery policy.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — W2 closeout and current status.
+
+**Content commits:**
+- Narrative Outline: c93b8a979246b29f474e7193416b569774cd696b
+- Truth Ledger: 2b00eb2e0997e2a0943714112bdd1b9da82b5361
+- W2 audit: 1d016878ce4b6bbef92d6266c3695c4d42a6e90b
+
+**W2 status:** DESIGN-SPECIFIED WITH PROPOSED VALUES. W7 still performs final integration. W1/W2/W3/W6 are design-specified; W4 in progress; W5/W7 open. Overall full-game design NOT 100%. No implementation authorized.
+
+**Exact next action:** begin W4 finite content catalog audit. Reconcile the 50 active item/resource definitions and weights, weapons/equipment, vehicle archetypes and cargo, building archetypes/interiors, crop/animal roster, medicine and crafting recipes. Identify duplicate/legacy IDs, missing player-facing categories and any cross-catalog orphan before changing content.
