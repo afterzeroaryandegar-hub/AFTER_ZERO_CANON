@@ -367,6 +367,14 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Added reusable full-game animation coverage tiers for Player, Zombie and Survivor NPCs; animation remains presentation-only and cannot resolve gameplay damage.
 - W6 remains in progress pending cross-document visual/animation and climate/weather integration. Overall design NOT 100%.
 
+### 3.28 Progress update — 2026-12-30 (art/combat/zombie animation crosswalk)
+
+- Verified animation coverage against Combat and Zombie AI state/timing ownership.
+- Added explicit no-running rule for zombies; pursuit remains a more urgent slow-walk presentation.
+- Confirmed animation cannot own hit validation or damage; Combat and Zombie AI remain authoritative for action timing.
+- Updated interaction accent reference to #F0C878; color remains supplementary to shape, value, icon and placement.
+- W6 remains in progress pending climate/weather and final cross-document consistency. Overall design NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
