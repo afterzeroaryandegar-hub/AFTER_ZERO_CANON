@@ -2343,7 +2343,6 @@
   ],
   "module_anchor_bindings": [
     {
-      "binding_id": "module.binding.def.shelter_sleeping_area.residential_community_shelter.sleep_a_or_sleep_b",
       "module_definition_id": "construction.module.def.shelter.sleeping_area",
       "candidate_host_definition_ids": [
         "building.def.residential.community_shelter"
@@ -2358,10 +2357,10 @@
         "candidate_host": "building.def.residential.community_shelter",
         "graph_and_local_key": "building.graph.residential.community_shelter.v1 / sleep.a OR sleep.b",
         "fixture_binding": "fixture.module_anchor.sleeping_area.primary"
-      }
+      },
+      "binding_key": "shelter_sleeping_area.residential_community_shelter.sleep_a_or_sleep_b"
     },
     {
-      "binding_id": "module.binding.def.shelter_sleeping_area.residential_small_apartment_block.unit_stable_unit_key_bedroom",
       "module_definition_id": "construction.module.def.shelter.sleeping_area",
       "candidate_host_definition_ids": [
         "building.def.residential.small_apartment_block"
@@ -2376,10 +2375,10 @@
         "candidate_host": "building.def.residential.small_apartment_block",
         "graph_and_local_key": "building.graph.residential.small_apartment_block.v1 / unit.<stable_unit_key>.bedroom",
         "fixture_binding": "fixture.module_anchor.sleeping_area.primary qualified by the unit local namespace"
-      }
+      },
+      "binding_key": "shelter_sleeping_area.residential_small_apartment_block.unit_stable_unit_key_bedroom"
     },
     {
-      "binding_id": "module.binding.def.storage_shelving.industrial_warehouse_storage.main_or_secondary",
       "module_definition_id": "construction.module.def.storage.shelving",
       "candidate_host_definition_ids": [
         "building.def.industrial.warehouse_storage"
@@ -2394,10 +2393,10 @@
         "candidate_host": "building.def.industrial.warehouse_storage",
         "graph_and_local_key": "building.graph.industrial.warehouse_storage.v1 / main OR secondary",
         "fixture_binding": "fixture.module_anchor.storage.shelving.primary"
-      }
+      },
+      "binding_key": "storage_shelving.industrial_warehouse_storage.main_or_secondary"
     },
     {
-      "binding_id": "module.binding.def.storage_shelving.industrial_main_workshop.tools_or_materials",
       "module_definition_id": "construction.module.def.storage.shelving",
       "candidate_host_definition_ids": [
         "building.def.industrial.main_workshop"
@@ -2412,10 +2411,10 @@
         "candidate_host": "building.def.industrial.main_workshop",
         "graph_and_local_key": "building.graph.industrial.main_workshop.v1 / tools OR materials",
         "fixture_binding": "fixture.module_anchor.storage.shelving.primary"
-      }
+      },
+      "binding_key": "storage_shelving.industrial_main_workshop.tools_or_materials"
     },
     {
-      "binding_id": "module.binding.def.storage_shelving.outskirts_small_farmstead.storage",
       "module_definition_id": "construction.module.def.storage.shelving",
       "candidate_host_definition_ids": [
         "building.def.outskirts.small_farmstead"
@@ -2430,10 +2429,10 @@
         "candidate_host": "building.def.outskirts.small_farmstead",
         "graph_and_local_key": "building.graph.outskirts.small_farmstead.v1 / storage",
         "fixture_binding": "fixture.module_anchor.storage.shelving.primary"
-      }
+      },
+      "binding_key": "storage_shelving.outskirts_small_farmstead.storage"
     },
     {
-      "binding_id": "module.binding.def.utility_water_storage.industrial_municipal_utility.utility",
       "module_definition_id": "construction.module.def.utility.water_storage",
       "candidate_host_definition_ids": [
         "building.def.industrial.municipal_utility"
@@ -2448,10 +2447,10 @@
         "candidate_host": "building.def.industrial.municipal_utility",
         "graph_and_local_key": "building.graph.industrial.municipal_utility.v1 / utility",
         "fixture_binding": "fixture.module_anchor.utility.water_storage.primary"
-      }
+      },
+      "binding_key": "utility_water_storage.industrial_municipal_utility.utility"
     },
     {
-      "binding_id": "module.binding.def.utility_water_storage.outskirts_small_farmstead.yard_or_storage",
       "module_definition_id": "construction.module.def.utility.water_storage",
       "candidate_host_definition_ids": [
         "building.def.outskirts.small_farmstead"
@@ -2466,10 +2465,10 @@
         "candidate_host": "building.def.outskirts.small_farmstead",
         "graph_and_local_key": "building.graph.outskirts.small_farmstead.v1 / yard OR storage",
         "fixture_binding": "fixture.module_anchor.utility.water_storage.primary"
-      }
+      },
+      "binding_key": "utility_water_storage.outskirts_small_farmstead.yard_or_storage"
     },
     {
-      "binding_id": "module.binding.def.utility_water_storage.residential_community_shelter.storage",
       "module_definition_id": "construction.module.def.utility.water_storage",
       "candidate_host_definition_ids": [
         "building.def.residential.community_shelter"
@@ -2484,10 +2483,10 @@
         "candidate_host": "building.def.residential.community_shelter",
         "graph_and_local_key": "building.graph.residential.community_shelter.v1 / storage",
         "fixture_binding": "fixture.module_anchor.utility.water_storage.primary"
-      }
+      },
+      "binding_key": "utility_water_storage.residential_community_shelter.storage"
     },
     {
-      "binding_id": "module.binding.def.utility_water_treatment.industrial_municipal_utility.utility",
       "module_definition_id": "construction.module.def.utility.water_treatment",
       "candidate_host_definition_ids": [
         "building.def.industrial.municipal_utility"
@@ -2502,10 +2501,10 @@
         "candidate_host": "building.def.industrial.municipal_utility",
         "graph_and_local_key": "building.graph.industrial.municipal_utility.v1 / utility",
         "fixture_binding": "fixture.module_anchor.utility.water_treatment.primary"
-      }
+      },
+      "binding_key": "utility_water_treatment.industrial_municipal_utility.utility"
     },
     {
-      "binding_id": "module.binding.def.utility_water_treatment.outskirts_small_farmstead.kitchen",
       "module_definition_id": "construction.module.def.utility.water_treatment",
       "candidate_host_definition_ids": [
         "building.def.outskirts.small_farmstead"
@@ -2520,10 +2519,10 @@
         "candidate_host": "building.def.outskirts.small_farmstead",
         "graph_and_local_key": "building.graph.outskirts.small_farmstead.v1 / kitchen",
         "fixture_binding": "fixture.module_anchor.utility.water_treatment.primary"
-      }
+      },
+      "binding_key": "utility_water_treatment.outskirts_small_farmstead.kitchen"
     },
     {
-      "binding_id": "module.binding.def.medical_treatment_station.medical_small_center.treatment_a_or_treatment_b",
       "module_definition_id": "construction.module.def.medical.treatment_station",
       "candidate_host_definition_ids": [
         "building.def.medical.small_center"
@@ -2538,10 +2537,10 @@
         "candidate_host": "building.def.medical.small_center",
         "graph_and_local_key": "building.graph.medical.small_center.v1 / treatment.a OR treatment.b",
         "fixture_binding": "fixture.module_anchor.medical.treatment_station.primary"
-      }
+      },
+      "binding_key": "medical_treatment_station.medical_small_center.treatment_a_or_treatment_b"
     },
     {
-      "binding_id": "module.binding.def.workshop_workbench.industrial_main_workshop.bay",
       "module_definition_id": "construction.module.def.workshop.workbench",
       "candidate_host_definition_ids": [
         "building.def.industrial.main_workshop"
@@ -2556,10 +2555,10 @@
         "candidate_host": "building.def.industrial.main_workshop",
         "graph_and_local_key": "building.graph.industrial.main_workshop.v1 / bay",
         "fixture_binding": "fixture.module_anchor.workshop.workbench.primary"
-      }
+      },
+      "binding_key": "workshop_workbench.industrial_main_workshop.bay"
     },
     {
-      "binding_id": "module.binding.def.workshop_workbench.industrial_garage_vehicle_repair.bay",
       "module_definition_id": "construction.module.def.workshop.workbench",
       "candidate_host_definition_ids": [
         "building.def.industrial.garage_vehicle_repair"
@@ -2574,10 +2573,10 @@
         "candidate_host": "building.def.industrial.garage_vehicle_repair",
         "graph_and_local_key": "building.graph.industrial.garage_vehicle_repair.v1 / bay",
         "fixture_binding": "fixture.module_anchor.workshop.workbench.primary"
-      }
+      },
+      "binding_key": "workshop_workbench.industrial_garage_vehicle_repair.bay"
     },
     {
-      "binding_id": "module.binding.def.food_processing_station.outskirts_small_farmstead.kitchen",
       "module_definition_id": "construction.module.def.food.processing_station",
       "candidate_host_definition_ids": [
         "building.def.outskirts.small_farmstead"
@@ -2592,10 +2591,10 @@
         "candidate_host": "building.def.outskirts.small_farmstead",
         "graph_and_local_key": "building.graph.outskirts.small_farmstead.v1 / kitchen",
         "fixture_binding": "fixture.module_anchor.food.processing.primary"
-      }
+      },
+      "binding_key": "food_processing_station.outskirts_small_farmstead.kitchen"
     },
     {
-      "binding_id": "module.binding.def.food_processing_station.residential_community_shelter.kitchen",
       "module_definition_id": "construction.module.def.food.processing_station",
       "candidate_host_definition_ids": [
         "building.def.residential.community_shelter"
@@ -2610,10 +2609,10 @@
         "candidate_host": "building.def.residential.community_shelter",
         "graph_and_local_key": "building.graph.residential.community_shelter.v1 / kitchen",
         "fixture_binding": "fixture.module_anchor.food.processing.primary"
-      }
+      },
+      "binding_key": "food_processing_station.residential_community_shelter.kitchen"
     },
     {
-      "binding_id": "module.binding.def.agriculture_garden_plot.outskirts_small_farmstead.exterior_yard_endpoint",
       "module_definition_id": "construction.module.def.agriculture.garden_plot",
       "candidate_host_definition_ids": [
         "building.def.outskirts.small_farmstead"
@@ -2628,10 +2627,10 @@
         "candidate_host": "building.def.outskirts.small_farmstead",
         "graph_and_local_key": "building.graph.outskirts.small_farmstead.v1 / exterior yard endpoint",
         "fixture_binding": "fixture.garden_plot.primary OR fixture.garden_plot.secondary"
-      }
+      },
+      "binding_key": "agriculture_garden_plot.outskirts_small_farmstead.exterior_yard_endpoint"
     },
     {
-      "binding_id": "module.binding.def.husbandry_poultry_pen.outskirts_small_farmstead.exterior_yard_endpoint",
       "module_definition_id": "construction.module.def.husbandry.poultry_pen",
       "candidate_host_definition_ids": [
         "building.def.outskirts.small_farmstead"
@@ -2646,10 +2645,10 @@
         "candidate_host": "building.def.outskirts.small_farmstead",
         "graph_and_local_key": "building.graph.outskirts.small_farmstead.v1 / exterior yard endpoint",
         "fixture_binding": "fixture.husbandry.poultry_pen_anchor"
-      }
+      },
+      "binding_key": "husbandry_poultry_pen.outskirts_small_farmstead.exterior_yard_endpoint"
     },
     {
-      "binding_id": "module.binding.def.defense_barrier_segment.authored_perimeter.exact_authored_exterior_perimeter_segment_key_no_interior_room_key_is_inferred",
       "module_definition_id": "construction.module.def.defense.barrier_segment",
       "candidate_host_definition_ids": [],
       "candidate_host_scope": "AUTHORED_PERIMETER_ON_ACTIVE_ARCHETYPE",
@@ -2662,10 +2661,10 @@
         "candidate_host": "Any of the 18 active archetypes only where a level brief authors a perimeter boundary",
         "graph_and_local_key": "Exact authored exterior perimeter segment key; no interior room key is inferred",
         "fixture_binding": "fixture.module_anchor.defense.barrier_segment.<stable_local_key>"
-      }
+      },
+      "binding_key": "defense_barrier_segment.authored_perimeter.exact_authored_exterior_perimeter_segment_key_no_interior_room_key_is_inferred"
     },
     {
-      "binding_id": "module.binding.def.defense_reinforced_gate.any_compatible_portal.reuse_the_exact_existing_portal_local_key_in_that_building_s_18_11_graph_instance",
       "module_definition_id": "construction.module.def.defense.reinforced_gate",
       "candidate_host_definition_ids": [],
       "candidate_host_scope": "ANY_ACTIVE_ARCHETYPE_WITH_COMPATIBLE_PORTAL",
@@ -2678,10 +2677,10 @@
         "candidate_host": "Any active archetype/site with a compatible authored portal",
         "graph_and_local_key": "Reuse the exact existing portal local key in that building's §18.11 graph instance",
         "fixture_binding": "No module-owned portal anchor; module references the existing portal identity"
-      }
+      },
+      "binding_key": "defense_reinforced_gate.any_compatible_portal.reuse_the_exact_existing_portal_local_key_in_that_building_s_18_11_graph_instance"
     },
     {
-      "binding_id": "module.binding.def.defense_observation_point.security_small_watch_post.post",
       "module_definition_id": "construction.module.def.defense.observation_point",
       "candidate_host_definition_ids": [
         "building.def.security.small_watch_post"
@@ -2696,7 +2695,8 @@
         "candidate_host": "building.def.security.small_watch_post",
         "graph_and_local_key": "building.graph.security.small_watch_post.v1 / post",
         "fixture_binding": "fixture.observation.primary"
-      }
+      },
+      "binding_key": "defense_observation_point.security_small_watch_post.post"
     }
   ]
 }
