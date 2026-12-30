@@ -726,6 +726,21 @@ Use the dialogue bible's epistemic categories. A rumor is not promoted to fact j
 
 Information may travel through direct conversation, messengers, trade routes, radio/communication services if available, or visible events. Propagation depends on reach, delay, reliability, and interruption. Avoid global instantaneous knowledge updates.
 
+### 12.4 Knowledge custody, individual learning and authority — PROPOSED
+
+Faction information and individual procedural competence are separate state layers. Community/Faction owns institutional record custody, access policy, collective policy and faction-level reports/beliefs. Character/Progression owns each named character's learned procedural knowledge and skill/proficiency state. Character/Social owns personal relationships, episodic memory and subjective beliefs. Narrative/World owns authoritative world facts and quest truth. These ownership assignments follow CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §4.1.
+
+Operational consequences:
+- A community may possess a manual, map, procedure or institutional record without every member knowing or understanding its contents.
+- A character may use an institutional record only after valid access and study, or acquire a procedure through a valid teaching/communication event addressed to that character.
+- A faction report can change faction awareness or policy only through a valid information path; it does not automatically create personal procedural knowledge or prove the report's claim.
+- A character's private observation or belief is not automatically faction knowledge. It must be communicated through a valid path, with source, time, recipient and reliability preserved.
+- A successor may inherit institutional custody, public commitments and accessible records under community rules, but does not inherit the former leader's personal knowledge, private memories, relationships or proficiency.
+- If the only knowledgeable specialist dies or leaves, the community may retain its records and reports while losing the active capability to perform the task. Work availability must be recalculated from present qualified people, access, tools, facilities, supplies and time.
+- Conflicting reports and corrected beliefs retain provenance and history; repeated retelling from one source does not count as independent corroboration.
+
+Faction-level knowledge therefore informs planning and governance but cannot substitute for a qualified actor. No membership-wide broadcast, global omniscience or automatic skill inheritance is implied. This is a Proposed integration contract and does not change MVP 0.1.
+
 ## 13. Simulation architecture and time
 
 This section is a design contract for later technical architecture, not a commitment to a specific code structure.
