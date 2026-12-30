@@ -2595,7 +2595,7 @@ W7.5 earns 2/3 because remaining design/validation gaps now have accountable own
 
 This point is earned by the complete proposed production mapping and gates, not by asset creation or rights evidence that does not yet exist.
 
-## 92. Current criterion score reconciliation — 96/100
+## 92. Historical criterion score reconciliation — 96/100 (superseded by §94)
 
 Following the W6.6 regrade in §91, the current authoritative workstream scores are:
 - W1 10/10
@@ -2609,7 +2609,7 @@ Following the W6.6 regrade in §91, the current authoritative workstream scores 
 
 W6 receives full design-coverage credit because the visual/animation asset-family manifest, gameplay-event-to-audio mapping, source authority, fallback, stimulus separation, performance and rights gates are specified. Actual asset creation, licensing, mix review, animation review and profiling remain separate production/validation gates.
 
-**Current status:** 96/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100 through 95/100 summaries are historical snapshots superseded by this current criterion table.
+**Status at that checkpoint:** 96/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%. This historical snapshot is superseded by §94 after the W3.1 regrade. Implementation, balance, QA and production evidence gates remain separate.
 
 ## 93. Survival numeric and ownership contract design-coverage regrade — W3.1 full credit
 
