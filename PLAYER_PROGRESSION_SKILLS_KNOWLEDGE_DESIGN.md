@@ -194,7 +194,7 @@ A skill should not grant all of these effects by default. Each skill needs a spe
 | Competency domain | Bounded candidate effects | Hard boundary / owning system |
 |---|---|---|
 | Survival & Fieldcraft | Better preparation, safer handling, more useful field-assessment options | Survival/World owns actual needs, exposure and world state. Do not reveal hidden contamination/weather/threat data or gate essential basic survival actions. |
-| Medical Care | Better first-aid execution, wound assessment, treatment preparation or recognition of a supported complication | Medical/Health/Treatment Coordinator owns eligibility, case truth and outcomes. Skill alone cannot confer doctor status, shorten approved infection deadlines or cure infection. |
+| Medical Care | Better first-aid execution, wound assessment, treatment preparation or recognition of a supported complication | Medical/Health/Treatment Coordinator owns eligibility, case truth and outcomes. Skill alone cannot confer doctor status, alter the approved treatment duration/deadlines, replace the facility-upgrade time modifier or cure infection. |
 | Combat & Defense | More consistent handling, practiced recovery/reload execution and bounded defensive options | Combat owns action resolution; Health owns injury. No automatic hit, aim, damage, immunity or removal of stealth/escape alternatives. Equipment condition and physical condition are separate inputs. |
 | Crafting, Construction & Repair | Explicit advanced procedure access, diagnosis, bounded quality/time/waste effects where a recipe defines them | Crafting/Construction owns recipe, work order and output. No bypass of tools, inputs, station, labor, time, compatibility or atomic transactions; no free material creation. |
 | Agriculture & Animal Care | Better crop/animal issue recognition, planning and execution of explicitly authored specialist tasks | Agriculture owns crop/animal process and bounded output formulas. No implied yield multiplier or skill gate for basic gathering; no bypass of seed, water, feed, care or time. |
@@ -608,6 +608,7 @@ Exact field requirements must be reconciled with the project's approved save arc
 | Combat | Skill does not create automatic hits or remove tactical choices |
 | NPC | Specialist capability is limited by location, condition, tools and workload |
 | Task readiness | Competence, knowledge, condition, availability, access, tools, inputs and time are checked through their authoritative owners; failed gates block start/resume and reassignment revalidates the new actor |
+| Effect ownership | Skill, equipment, facility, trait and physical-condition effects are applied only through the owning domain's explicit contract and are not double-stacked |
 | Teaching | Instructor must hold the subject knowledge and meet current competency; each learner is individually eligible; interruption preserves only valid progress; completed outcomes are recipient-specific and idempotent |
 | Death | Personal capability is not automatically inherited |
 | Succession | Successor retains their own state and can learn from community sources |
