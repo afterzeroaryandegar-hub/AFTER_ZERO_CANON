@@ -1790,3 +1790,19 @@ Key integration closure:
 - Barrier installation remains the only module-specific cost/time baseline. Operating inputs, service capacity and module-installation costs are never conflated.
 
 **Validation boundary:** static recipe/owner/profile crosswalk only. No module placement, treatment execution, production simulation, work-order, water-quality, inventory transaction, runtime or playtest test was run. No roster or MVP change.
+
+---
+
+## 38. Knowledge ownership, transfer and persistence audit — Proposed
+
+The knowledge/competency review reconciled three previously adjacent but insufficiently explicit layers:
+
+1. **Individual learned competence:** Character/Progression owns personal skill/proficiency and character-held procedural knowledge. Each acquisition is recipient-specific and carries a stable acquisition event and provenance.
+2. **Personal memory and subjective belief:** Character/Social owns episodic/private memory, relationships and personal beliefs; these do not become procedural proficiency.
+3. **Institutional/faction information:** Community/Faction owns institutional record custody, access policy, collective policy and faction-level reports/beliefs. Narrative/World owns authoritative world facts and quest truth.
+
+The skill document now defines bounded holder scopes, acquisition/study/teaching requirements, provenance and reliability separation, specialist-loss behavior and task-use gates. The Community document now states that faction knowledge informs planning but cannot substitute for a named qualified actor. The ownership matrix resolves the former overlap between Character/Progression and Character/Social. Persistence now requires holder identity, definition/version, acquisition-event and provenance validation before dependent tasks resume.
+
+**Critical invariants:** no membership-wide broadcast; no automatic learning from proximity or inventory visibility; no promotion of rumor/report to world truth; no procedural competence from faction reports; no duplicate acquisition on restore; no automatic transfer of a deceased specialist's personal knowledge. Institutional records can survive while operational capability is lost.
+
+**Validation boundary:** static ownership, lifecycle and restore-contract review only. No runtime knowledge propagation, teaching, task assignment, save/load, migration or performance tests were run. All refinements remain Proposed; no MVP 0.1 or approved Canon behavior changed.
