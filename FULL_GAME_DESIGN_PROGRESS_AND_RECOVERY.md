@@ -5,6 +5,36 @@
 
 ## Current checkpoint
 
+### Checkpoint S — Crop, animal output, production-water and storage-scale reconciliation (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** b1b991a033dd163e0c4ae70b05df8f16880d127e (Checkpoint R Recovery update).
+
+**Work completed:**
+- Cross-checked the four crop output/cycle profiles against FDSU conversions: approximately 0.19–0.45 FDSU per standard plot per in-game day.
+- Cross-checked animal groups: poultry and goat each yield 1.5–2.5 FDSU per seven days; combined average is 0.43–0.71 FDSU/day, only 1.9–3.2% of the 22-member community's 22 FDSU/day demand. Animal production remains supplemental.
+- Derived that one plot plus both animal groups averages approximately 0.62–1.16 FDSU/day before losses.
+- Reconciled production water: crop irrigation 125–250 L per active plot per seven days after rainfall offset; poultry 2 L/day and goat 8 L/day. Two plots plus both animal groups require about 45.7–81.4 L/day averaged over the week, separate from 44 L/day human drinking demand for 22 people.
+- Reconfirmed the protected human drinking reserve is 88 L for two days and the three-day operating target is 132 L. Production reservations must not breach the protected reserve.
+- Identified and documented that the local 8 FDSU farmstead storage cap is below one 15–30 FDSU crop harvest. Excess must remain unharvested or transfer to valid alternate storage with capacity checks; it must not be deleted or double-counted.
+- Confirmed animal feed is the single active item identity item.animal.feed, standardized as one 2 kg sack; no duplicate feed ID is needed.
+- Added the arithmetic cross-check to Agriculture §8.5.3, W7 §24 and the Full-Game Design Completion Audit §22.
+
+**Files changed and commits:**
+- AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md — d8a3458be025c8c239844d0c5f10c518ea3491ff.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 9e108d5421ce3344ee056157c8a5e35bf3cb4177.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 9e345191ca199c44b4e738d3f99ebc97892eb665.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
+
+**Validation:** arithmetic and static source reconciliation only. No agronomy/husbandry validation, source-capacity simulation, production scheduling, storage-transfer execution, spoilage test, runtime, save/load, playtest or balance test was run.
+
+**Score/status:** 79/100 documented design coverage unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All production values remain Proposed. Approved Canon and MVP scope remain unchanged.
+
+**Unresolved / exact next action:** audit construction-site material demand and module capacity against the 50-item resource catalog and storage/transfer rules; then continue vehicle cargo limits, shipment custody and scenario resource-path coverage.
+
+---
+
 ### Checkpoint R — Recipe-to-item profile compatibility closure (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
