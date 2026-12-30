@@ -2017,3 +2017,29 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Current status:** W3 design-specified with Proposed balance values. W6 in progress. W1/W2/W4/W5/W7 open. Overall full-game design NOT 100%. No implementation or production execution authorized.
 
 **Exact next action:** continue W6 with Art Bible: define a compact proposed palette and visual hierarchy/readability rules that do not depend on color alone; then reconcile minimum player/zombie animation states against Combat/Zombie AI timing and avoid authoring every animation frame. Continue cross-checking climate/weather and audio behavior against GDD.
+
+
+### Checkpoint AX — Proposed visual palette and actor animation coverage (2026-12-30)
+
+**Work completed:**
+- Added a compact 12-swatch proposed visual reference palette to the Art Bible, using grounded structural, organic, human, and interaction colors. These are swatches, not rigid object assignments or map-area color codes.
+- Defined area signatures within the existing four map areas:
+  - Residential: warm stone, weathered brick, timber.
+  - Central/Commercial: neutral concrete, glass, muted blue-grey signage.
+  - Industrial/Services: muted steel, charcoal, concrete, localized rust.
+  - Outskirts: dry earth, muted olive vegetation, timber and open-sky blue-grey.
+- Added rules that threat/interaction readability must use silhouette, value contrast, shape, posture, iconography and placement; never color alone. No global brown/grey filter or all-green infected palette.
+- Added concise Proposed full-game animation coverage for Player, Zombie and Survivor NPC actors. Shared animation sets are reused; named recurring characters may receive selective identity gestures. Animation never owns damage or hit resolution.
+- Explicitly excluded frame-by-frame lists, unique animation per NPC, facial micro-expression catalogs and cosmetic damage states without gameplay correspondence.
+
+**File changed:**
+- ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md — proposed palette and animation coverage tiers.
+
+**Content commit:** 419162c41c19dfe8c054b0a3e20d68b77b9b4c84
+**Latest Art Bible blob:** fd33990d3e5b5c0d9a0cdb3554e8a3a3420e9108
+**Recovery log before checkpoint:** 94430666ba6effd22994f41630bf926a6fcad8a9
+**Completion audit before checkpoint:** c3b58fab157970bc93369bfdf4fa9f0527183e0a
+
+**Status:** W6 remains in progress; palette and actor coverage now have concrete Proposed baselines. Remaining W6 work: verify art/animation details against GDD, Character Bible, Zombie AI and Combat timing; reconcile climate/weather presentation; close UX/audio cross-document conflicts. W3 remains design-specified with Proposed values. W1/W2/W4/W5/W7 remain open. Overall design NOT 100%. No implementation or production execution authorized.
+
+**Exact next action:** cross-check the new animation coverage against Combat and Zombie AI action timings, then review Art Bible against Character Bible and World/Environment visual rules. Do not invent per-frame or per-character animation detail.
