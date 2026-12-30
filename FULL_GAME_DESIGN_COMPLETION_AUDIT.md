@@ -94,6 +94,17 @@ Additional integration completed after the prior progress update:
 - Corrected a stale MQ-09 reference that implied Greenbelt was a separate faction. Remaining legacy service labels in the faction dossier are explicitly integrated roles, not independent factions.
 - W2 is close to completion but is not complete until the final ending, succession, character-arc and post-ending continuity audit passes.
 
+### 3.4 Progress update — 2026-12-30 (W2 narrative integration)
+
+W2 is now **design-draft complete, pending Product Owner review** at the current level of design detail:
+- The four ending families and their shared-state eligibility conditions are reconciled.
+- Playable succession after player-character death is distinct from NPC/community role succession.
+- No-successor termination, open-world continuation, community dispersal/dissolution and settlement vacancy are mutually consistent.
+- The seven proposed character arcs/roles and three-community structure align with quest/event content and scenario availability.
+- MQ-15 now explicitly distinguishes playable succession from voluntary/ordinary NPC role handover.
+
+This is not Canon approval, implementation readiness or overall GDD completion. W1 and W3–W7 remain open.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
