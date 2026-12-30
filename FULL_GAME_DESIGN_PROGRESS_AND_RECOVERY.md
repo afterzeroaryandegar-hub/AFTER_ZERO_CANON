@@ -4852,3 +4852,22 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Score/status:** 79/100 documented design coverage, unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All newly enumerated content remains Proposed. Approved Canon and MVP scope remain unchanged.
 
 **Unresolved / next action:** continue with construction/crafting recipe and equipment ID crosswalks, route/vehicle/shipment identities, then complete the remaining numerical/system baselines and explicit abstraction boundaries.
+
+### Checkpoint AO — Quest/event concurrency arbitration and 92-point design coverage (2026-12-31)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Verified content HEAD before this recovery-log update:** 9e0d46ce7d419a388722286e3c0f2dfd0f164def.
+
+**Work completed:**
+- MAIN_QUEST_CATALOG.md §4.4 now defines cross-content causal identity, actor/resource/service arbitration, shared fact versus one-time consequence handling, explicit cross-content hard dependencies, restore revalidation and notification-only prioritization. File commit: 1e141d35f63d9ec4d5bafb693f01718aa5ace613.
+- SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md §6.6 now defines event deduplication keys, same-cause replay, competition for exclusive dependencies, owner-controlled reservations, deterministic arbitration, stale-eligibility revalidation, immutable terminal outcomes, bounded history cleanup and ten future acceptance cases. File commit: 0924879773242bd119f04bb36c584d559410424e.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md regraded W2.4 from 3/4 to 4/4, W2 from 14/15 to 15/15, and total documented design coverage from 91/100 to **92/100**. Current criterion reconciliation is Audit §84. File commit: 16fc10194b7ce7b106006a623ba9dd737a8b2aa0.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md records the concurrency integration in §83 and current 92/100 score in §84. File commit: 9e0d46ce7d419a388722286e3c0f2dfd0f164def.
+
+**Validation:** documentation cross-reference and contract consistency review only. No runtime event scheduler, concurrent quest execution, race, save/load, failure-injection, player-comprehension or performance tests were run. Ten acceptance cases are specified for future implementation validation.
+
+**Score/status:** W1 10/10; W2 15/15; W3 19/20; W4 14/15; W5 15/15; W6 9/10; W7 10/15; **total 92/100, 8 points withheld**. This is documented design coverage, not implementation or production readiness. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. New material remains Proposed; approved Canon and MVP 0.1 are unchanged.
+
+**Unresolved / next action:** continue with W7.3/W7.4 exact typed persistence record contracts and cross-domain restore validation; then complete the exhaustive reference/authority sweep. W4.2 per-entry definition fields and W6.6 asset/production mapping also remain open. Runtime and seed/scenario QA must be performed later when the implementation is ready.
+
