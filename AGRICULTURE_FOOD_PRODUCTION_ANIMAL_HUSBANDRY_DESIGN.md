@@ -101,7 +101,7 @@ The food system coordinates several authoritative domains but must not duplicate
 | Domain | Authoritative owner | Food-system relationship |
 |---|---|---|
 | Food item identity and quantity | Inventory for carried/in-transit stacks; Economy/Storage for site stock and freshness batches | Stores physical quantity and custody once; Inventory references the authoritative Economy freshness record where applicable |
-| Hunger and consumption | Survival/Health | Owns hunger/need state and applies consumption effects; Inventory/Economy commits the corresponding physical quantity change |
+| Hunger and consumption | Survival/Health | Owns hunger/need state and applies consumption effects; Inventory commits carried-food quantity/custody changes, while Economy/Storage commits site-stock changes |
 | Land and plot geometry | World/Construction | Validates usable area, access, placement and structures |
 | Weather and season | Environment | Supplies time-consistent environmental conditions |
 | Water availability | Economy/Infrastructure | Supplies usable water quantity and quality |
