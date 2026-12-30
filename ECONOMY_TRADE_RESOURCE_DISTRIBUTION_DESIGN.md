@@ -671,6 +671,8 @@ Proposed states:
 
 State transitions require valid authority and conditions. A completed agreement is immutable in its historical record; corrections are appended as compensating events.
 
+**Shipment-state ownership boundary — PROPOSED:** the trade agreement owns commercial terms, parties, reserved obligations and settlement/dispute state. Logistics owns each physical shipment's manifest references, route/journey progress, custody transitions and delivery outcomes. Agreement UI may display In Transit, Partially Delivered or Completed as a projection of linked Logistics shipment outcomes, but it must not maintain a second authoritative movement/delivery state machine. A quote or accepted agreement does not itself move stock; source release, in-transit custody and destination credit are committed through the shared transaction contract. A multi-shipment agreement aggregates its linked shipment outcomes without copying cargo quantities.
+
 ### 10.6 Credit and obligations
 
 Deferred exchange creates an obligation, not free stock. Record debtor, creditor, scope, due condition, evidence, permitted transfer, dispute state, and settlement. Avoid complex interest/debt instruments unless later approved. A promise to deliver is not equivalent to goods already delivered.
