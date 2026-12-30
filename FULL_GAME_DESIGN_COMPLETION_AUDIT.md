@@ -1381,3 +1381,14 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 - MVP restore order, save envelope/payload, content IDs, namespace, schema version, migration policy and product scope remain unchanged.
 - W7 pass 17 records this targeted reconciliation. Score remains 79/100; no points added because typed schemas, exhaustive domain crosswalk and executable restore evidence remain open.
 - Targeted static document review only. No executable validator, implementation, runtime, save/load, replay, migration, failure-injection, simulation, playtest, usability or performance test was run.
+
+
+### 3.87 W7 Treatment/Health restore dependency crosswalk (2026-12-30)
+
+- The specialist review confirmed that Survival/Health owns medical case truth and terminal outcomes; Treatment Coordinator owns treatment-job lifecycle and idempotent completion; Community owns staff/member assignments; Building/World owns facility identity; Economy/Storage owns physical stock/reservations; Inventory owns player-carried custody; Narrative owns reward entitlement and committed transaction references.
+- The previous proposed full-game restore graph did not explicitly place active treatment jobs, although their target case, facility/staff references and reservations must already exist.
+- Matrix §7 and Persistence §8.1 now restore treatment jobs only after Health, Economy and Community/facility dependencies are available. Job completion/idempotency references are validated without replaying a committed medical outcome.
+- Vehicle cargo single-custody, construction output-claim and Narrative reward source/destination transaction rules were cross-checked; no additional correction was justified in this pass.
+- No new ID namespace, version dimension, schema, migration, MVP field, payload or approved MVP restore-order change. All full-game additions remain Proposed.
+- W7 pass 18 records this targeted reconciliation. Score remains 79/100; no points added because exhaustive typed-schema/reference closure and executable restore/recovery evidence remain open.
+- Targeted static document review only. No executable validator, implementation, runtime, save/load, replay, migration, failure-injection, simulation, playtest, usability or performance test was run.
