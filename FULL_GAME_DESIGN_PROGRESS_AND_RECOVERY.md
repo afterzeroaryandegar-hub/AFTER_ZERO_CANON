@@ -5,6 +5,38 @@
 
 ## Current checkpoint
 
+### Checkpoint X — Manifest-line data contract and transaction participant sequence (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 90cc38c979af70f3795adc739bea46e019572419 (Checkpoint W).
+
+**Work completed:**
+- Specified the minimum logical shipment header references: world/shipment identity and record-schema version, one source, one destination, one carrier, optional trade-agreement reference, optional active journey/route reference and stable manifest-line keys.
+- Specified the minimum manifest-line references: stable shipment-scoped key, exact item definition/version, positive declared quantity/unit, one exact source lot/stack/cargo reference, required condition/batch provenance and transaction references for reservation, release, delivery, return or loss.
+- Clarified that declared manifest quantity is a commitment/reference, not physical stock; delivered/returned/lost/remaining amounts derive from committed Inventory/Economy participant results, not duplicate mutable counters.
+- Defined the prepare → reserve → dispatch → partial/full delivery → return/loss sequence, pre-release-only cancellation and Logistics commit only after participant reconciliation.
+- Added restore gates requiring manifest references and quantity conservation to validate before movement resumes.
+- Distinguished ordinary vehicle trunk loading (Inventory custody/location transfer) from a Logistics shipment (committed origin-to-destination operation).
+- Updated Regional Simulation, ownership matrix, Save/Load, Vehicle, W7 and Full-Game Design Completion Audit.
+
+**Files changed and commits:**
+- WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md — 501e0cc141ec8a9220e9975485442e25828a5d63 and 4484889cdfcb1fb661b76bb52bb203fc530ae404 (the manifest lifecycle section was committed first; the line contract was committed after a failed no-write insertion attempt, so the verified final line-contract commit is 501e0cc141ec8a9220e9975485442e25828a5d63).
+- CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md — 07530326ea345b043f5d95c7cdd2e4b7506a4b88.
+- SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md — 03b81ec29fdedd9a598501d72425477280275ed3.
+- VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md — 0a26daa1adc6b8b4037e2bbcf2d7c662d8cd30d9.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — f83aa13bbc531f5ace98279d126122bf910efc83.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 0c3c59ce6397964f64d4d64c0c9660dc553b5a01.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
+
+**Validation:** static contract review only. Exact serialized field types, manifest implementation and failure-tested participant commit protocol remain open. No runtime shipment, partial delivery, custody transition, return/loss, crash recovery, save/load or multi-leg test was run.
+
+**Score/status:** documented design coverage remains 79/100; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All additions remain Proposed; approved Canon and MVP 0.1 unchanged.
+
+**Unresolved / exact next action:** reconcile any remaining shipment lifecycle wording in Trade/Community/Vehicle UI and define the minimum cargo weight/load aggregation rule without duplicating item weights. Then continue the remaining construction module content profiles and other uncovered system baselines.
+
+---
+
 ### Checkpoint W — Bounded shipment/manifest lifecycle and partial-delivery reconciliation (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
