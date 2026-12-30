@@ -627,3 +627,13 @@ A targeted static review covered the Crafting/Construction design, item catalog 
 - No finite named roster of all journeys, shipments, cargo manifests or equipment profiles is implied. These are runtime records or item-owned profiles; their schemas and runtime validation remain open.
 
 **Validation boundary:** static ID inventory across seven documents found nine distinct recipe IDs and three vehicle archetype IDs, with no duplicate recipe/vehicle identity in the checked owners. This is not an exhaustive all-file reference scan or executable resolver; no runtime cargo transfer, journey transition, save/load, migration, playtest or performance test was run. Proposed status and MVP scope are unchanged.
+
+---
+
+## 21. Active item-definition reference crosswalk — targeted static pass, PROPOSED
+
+The 50 active item/resource IDs in ITEM_RESOURCE_CONTENT_CATALOG.md §6.6 were extracted from the owning roster and compared against item references in five major consumer specifications: Crafting/Construction, Vehicle, Economy/Trade, Agriculture/Husbandry and Survival/Health. All 50 owner IDs were unique in the roster, and every item reference found in those five consumers resolved to the active roster. No unresolved or retired item ID was found in this checked consumer set.
+
+Crafting references 16 distinct active item IDs; Vehicle 7; Economy 10; Agriculture 5; Survival/Health 14. Counts overlap across consumers and are not additive. The Main Quest and Side Quest/Dynamic Event catalogs contained no literal item.* references in the scanned text; their reward/consequence ownership remains governed by the domain transaction contracts rather than hard-coded item aliases.
+
+**Review boundary:** this was a deterministic text-token crosswalk over the named documents, not a full repository-wide reference scan, schema/type validation, recipe execution, loot generation, transaction replay, runtime, save/load, migration, playtest or balance validation. It does not prove that every item has a valid gameplay profile or that all recipes/events are balanced. MVP scope remains unchanged.
