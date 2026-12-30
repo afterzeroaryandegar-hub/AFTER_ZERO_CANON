@@ -1269,7 +1269,7 @@ Updated Community Simulation §21 to clarify that its bounded W5 recommendations
 - W7 pass 14 records the correction. Criterion score remains 79/100; no points added because typed domain schemas, exhaustive reference validation and executable recovery evidence remain open.
 - Targeted static document review only. No automated validator, implementation, runtime, save/load, replay, failure-injection, migration, playtest, usability or performance test. MVP unchanged.
 
-## 4. Evidence-weighted full-game design closure checklist
+## 4.1 Evidence-weighted full-game design closure checklist
 
 This checklist defines the denominator for a future completion score. Weights total 100 points. A point is earned only when the stated document evidence is present, internally consistent and traceable; a Proposed value can earn design-coverage credit but never approval or production-evidence credit. The current criterion-level grading is recorded in §4.1: 80/100 documented design-coverage points. This is not a project-completion percentage, approval score or production-readiness measure.
 
@@ -1621,7 +1621,7 @@ The evaluation order is explicit: hard authority/stock/condition/compatibility/r
 
 ---
 
-## 22. Crop, animal output and production-water scale audit — targeted, PROPOSED
+## 22.1 Crop, animal output and production-water scale audit — targeted, PROPOSED
 
 The crop and animal production profiles were checked against Economy's 22-member planning population, FDSU/WDSU conversion, protected water reserve and local storage cap.
 
@@ -1636,7 +1636,7 @@ The crop and animal production profiles were checked against Economy's 22-member
 
 ---
 
-## 23. Construction module content-readiness audit — OPEN, PROPOSED
+## 23.1 Construction module content-readiness audit — OPEN, PROPOSED
 
 The five project-definition families and twelve module-definition families are bounded, but their content profiles remain incomplete. Only RCP_SHELTER_BUILD_01 provides a module-specific construction cost/time baseline: 2 processed-wood bundles plus 1 fastener pack for one barrier segment, 120 in-game minutes. The other eleven modules lack module-specific materials, labor effort, build duration, footprint/anchor rules, capacity/effect, durability and salvage data. These values are explicitly left open in Construction §11.2.2 and cannot be inferred or copied from the barrier recipe.
 
