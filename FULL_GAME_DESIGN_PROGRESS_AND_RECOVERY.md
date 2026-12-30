@@ -3689,3 +3689,25 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** 79/100 documented design coverage unchanged; W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. Targeted static document comparison only. No executable validator, runtime, save/load, migration, failure-injection, simulation, playtest, usability or performance test was run.
 
 **Next:** continue the specialist reference sweep for stable IDs, content/domain schema versions, required/optional references and restore prerequisites. Verify every proposed claim against its specialist source; do not change score without criterion-level evidence.
+
+
+### Checkpoint BAG — W7 restore dependency ordering (2026-12-30)
+
+**Branch:** `docs/documentation-organization-2026-12-29`
+
+**Starting verified HEAD:** `57e7141a819efcb5faa9c8dbff96891b95ebc928`.
+
+**Finding and correction:**
+- Matrix §7 and Persistence §8.1 grouped Economy and Inventory restore without guaranteeing that Inventory's perishable-food reference could resolve to an existing Economy-owned freshness batch record.
+- The proposed full-game order now restores authoritative time/environment first; Economy/Storage site stock, reservations, transfer ledger and food-freshness batch records next; player identity and Inventory carried/cargo custody after that; then validates food-batch references and reconciles unique physical custody before dependent community/work/logistics state is activated.
+- Matrix §8.2 now records that WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §3.5 ID-family prefixes are illustrative only, not approved namespaces or a parallel identity system.
+- MVP restore order and save payload remain untouched. No ID namespace, content version, schema or migration was approved.
+
+**Commits:**
+- CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md: `1ee2ab5e27947708c696e6d08aab5ec56e78f644`.
+- SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md: `5b5c605bf92ef3e7bd34df2ff9b3d9b85e4de2e3`.
+- W7 and Audit commits are recorded in the branch history immediately before this checkpoint.
+
+**Status:** 79/100 documented design coverage unchanged; W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. Targeted static document review only; no executable validator or runtime/persistence test was run.
+
+**Next:** continue domain-specific restore/version crosswalk: Treatment/Health, Community/Economy, Construction/stock, Vehicle/Inventory and Narrative/reward transaction references. Keep all additions Proposed and preserve MVP behavior.
