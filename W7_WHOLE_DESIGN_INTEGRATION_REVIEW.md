@@ -291,3 +291,31 @@ The first draft of PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md introduced eigh
 **Cross-check:** Main Quest Catalog §§2.3 and 2.1; Side Quest & Dynamic Events Catalog §§2–3 and event archetypes; Ownership Matrix §§4, 5.1, 5.6 and 5.8; Economy §§17.1–17.4; Persistence §§4, 11–12. The catalogs already prohibit fabricated source actors/stock/threats and require saved applied-effect/idempotency state; no new quest/event framework was added.
 
 **Validation:** targeted static cross-document ownership review only. No executable transaction, save/load, replay, failure-injection, scenario or playtest validation. All full-game contracts remain Proposed where their source documents say Proposed; MVP scope unchanged.
+
+
+### W7 pass 10 — final workstream cross-reference and evidence-gate reconciliation (2026-12-30)
+
+**Repository and authority check:**
+- Reconfirmed the current working branch and the authority chain: GDD/DECISIONS for product decisions, MVP.md for the approved MVP boundary, approved technical authority only within its delegated MVP/P0 scope, and specialist full-game proposals remain Proposed.
+- Confirmed that G-006 authorizes autonomous design drafting and reconciliation, not Canon approval, implementation or MVP expansion.
+- Rechecked the full-game design / GDD completion distinction. GDD v1.1 can be product-level complete while the full specialist design package remains open.
+
+**Cross-workstream status reconciliation:**
+- **W1 — Design-specified:** authority, approval/coverage/evidence vocabulary, change control and MVP protection are documented. Final whole-package traceability remains part of W7.
+- **W2 — Design-specified; Proposed content pending consolidated Product Owner review:** fictional compact city, three initial communities, shared opening scenarios, bounded character/quest/event rosters, four ending families, truth provenance and succession/no-successor continuity are documented. No real-city geography or extra initial faction is introduced.
+- **W3 — Design-specified with Proposed quantitative baselines; Needs Validation:** survival, infection, injury, combat, zombie behavior, movement, inventory and vehicle interfaces are documented. Remaining combat/AI tuning, selected formula/value confirmation and balance/playtest evidence must remain visible; no claim of validated balance.
+- **W4 — Design-specified at bounded-roster/contract level; Proposed and Needs Validation:** 50 item IDs and 50 matching weight/stack rows, 18 building archetypes, three vehicle archetypes, four crop archetypes, two animal groups and nine recipe families are documented. Exact irrigation and animal clean-water inputs remain an open quantitative design gap; deterministic scenario stock simulations, balance and asset/localization mapping remain production evidence/deliverables.
+- **W5 — Design-specified with director recommendations; Proposed pending Product Owner review:** three-community structure, membership/guest/supplier handoffs, governance, autonomy, barter/local accounting, succession and resource/reserve rules are documented. Proposed numerical values and systemic balance remain unvalidated.
+- **W6 — Design-specified with Proposed presentation/environment baselines; Needs Validation:** calendar/climate, weather, UX information hierarchy, accessibility categories, audio, visual, and animation coverage are documented. Final screen/layout/control/localization/asset mapping and usability/performance evidence remain production deliverables; no new MVP UI requirement is implied.
+- **W7 — In progress:** passes 1–10 record the authority, narrative, content identity, resource units, stock ownership, persistence registry, lifecycle transitions and quest/event consequence integration checked to date. This is not a paragraph-by-paragraph audit of every specialist document and not final closure.
+
+**Evidence classification — do not collapse these statuses:**
+1. **Design coverage:** whether the rule, owner, states, dependencies and material baseline are specified.
+2. **Approval:** whether a proposal has been explicitly accepted by the Product Owner; all director-selected full-game proposals remain Proposed until that review.
+3. **Production evidence:** whether implementation, simulation, executable validation, playtest, asset/localization, usability or benchmark results exist. No such evidence is claimed by this documentation pass.
+
+**Material open design gap retained:** Agriculture/Economy still need bounded irrigation-water quantities per standard plot/cycle and clean-water quantities per standard animal group/day, including the source-stock unit and rainfall/renewable-source treatment. These values affect scarcity and must not be silently invented or inferred from WDSU, which represents drinking-water planning only. Owner: Agriculture + Economy; resolve as explicit Proposed input profiles or document a justified abstraction before design closure.
+
+**Finding:** the seven workstreams have been status-reconciled against the latest source documents and prior W7 findings. W1, W2, W3, W5 and W6 are design-specified at the current proposal level, not Approved Canon; W4 is design-specified at roster/contract level but retains the named water-input gap; W7 remains in progress until the remaining interface audit and weighted checklist are completed. Overall full-game design remains NOT 100%.
+
+**Validation:** targeted static document cross-reference and repository-tree inventory only. No exhaustive paragraph-by-paragraph audit, executable catalog validator, simulation, implementation, runtime, save/load, replay, playtest, usability or performance benchmark was run. MVP scope unchanged.
