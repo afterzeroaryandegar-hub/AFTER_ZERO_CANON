@@ -1017,3 +1017,63 @@ Resumed directly from Checkpoint AB after verifying that the recovery log and co
 **Current status:** Vehicle quantitative baselines are now proposed and cross-system repair ownership is explicit. W4 still needs loot placement/stock quantity balancing, recipe/scarcity validation and any remaining item condition profiles that affect decisions. W1, W3, W5, W6 and W7 remain open; W2 still requires final story/ending integration audit. Overall design remains **NOT 100% complete**. No implementation or Godot work is authorized.
 
 **Exact next action:** audit the 50-item catalog for condition/durability requirements. For each item category, determine whether condition materially changes player decisions. Use a small set of condition profiles for weapons, tools, clothing/protection, portable utility devices and vehicles; do not add durability to consumables, documents, keys or bulk materials unless a clear gameplay reason exists. Reconcile all item/weapon/vehicle condition bands with their owning system, then checkpoint.
+
+
+### Checkpoint AD — Bounded item condition, wear and repair compatibility (2026-12-30)
+
+Completed the next W4 consistency unit: item condition is now assigned only to item families where degradation changes a gameplay decision. Routine durability has not been spread across the entire inventory.
+
+**Chosen condition models:**
+- Weapons: four discrete bands — Serviceable, Worn, Damaged, Unusable.
+  - Improvised melee: one band per 8 valid impacts.
+  - Dual-purpose utility melee: one band per 12 valid impacts; work and combat wear share the same condition record.
+  - Purpose-built melee: one band per 20 valid impacts.
+  - Firearms: one band per 150 rounds fired; reload does not cause wear.
+  - Worn is a warning only; Damaged reduces the primary effectiveness value by 15%; Unusable cannot be used. No random firearm jam simulation; only causal, diagnosed blocking faults.
+- Tools: same four bands; one band per 10 completed heavy work orders. Failed/cancelled/simple interactions do not cause wear. Damaged tools take 25% longer on supported work or cannot satisfy tasks requiring Serviceable condition; Unusable tools cannot satisfy tool requirements.
+- Head/body protective gear: same four bands; one band per 3 significant impacts actually mitigated. Damaged gear provides 50% of authored protection; Unusable provides none.
+- Vehicles retain their existing numeric 0–100 index and five GDD bands; they are not converted to item bands.
+- Food/animal products retain batch freshness/safety states; no durability.
+- Seeds have no baseline condition/viability decay. Crop species, quantity and custody are batch metadata; only an explicit authored event can make a seed batch unusable.
+- All remaining item families have no condition. No routine decay for clothes, footwear, gloves, lights, communication devices, batteries, backpack, ammo, fuel, water, medicine, documents, keys or bulk materials.
+- No real-time decay: condition changes only through discrete use/impact/work events. Inventory is the single writer for physical item condition; domain systems submit validated events and do not keep duplicate durability values.
+- Repair restores at most one condition band per valid work order and resets that item's current-band wear counter.
+
+**Repair ownership alignment:**
+- Tools use RCP_TOOL_REPAIR_01.
+- Weapons use RCP_WEAPON_MAINT_01.
+- Head/body protective gear use RCP_GEAR_REPAIR_01 only through their declared textile/fastener-compatible construction.
+- Vehicle repairs remain specialized vehicle-system actions; generic crafting recipes cannot repair vehicles.
+- No new item IDs, crafting families or vehicle archetypes were introduced.
+
+**Files changed:**
+- ITEM_RESOURCE_CONTENT_CATALOG.md — defined condition model by item family, wear thresholds, gameplay effects, no-condition categories and repair compatibility; removed baseline seed viability decay; updated remaining-work wording.
+- COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md — aligned melee/firearm wear and condition effects with the shared item profile; explicitly excluded random jam simulation.
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md — clarified tool/weapon/gear repair compatibility and vehicle repair exception.
+
+**Content commits:**
+- Item condition/wear profile: 069bc6da9626c36fb6d641da1df6cca9e827586c
+- Combat condition integration: edcc8e7e16b8452a32f9d452cee166f9075401e3
+- Crafting repair compatibility: ad4eb8936fcbc8e5bb07ee83dea96fa90dde115d
+- Protective gear repair compatibility: e06aa30d82d8b2f07568183addd945cf286ec214
+- Seed condition simplification and follow-up wording: 2a9c57a8d74a77097c13632d5de617c4f5ab7a07
+
+**Static consistency checks:**
+- Active item/resource definitions: 50 unique IDs.
+- Weight/stack definitions: 50 rows, 50 unique IDs.
+- Condition matrix covers melee weapons, firearms, dual-purpose utility tool, general tools, head/body protective gear, vehicles, perishable food/animal products, seeds and all other item families.
+- Combat no longer retains the old "condition only if later justified" placeholder.
+- Crafting explicitly excludes vehicle repair from generic portable-item recipes.
+- The item condition matrix adds no item IDs and no new condition meter for routine consumables.
+
+**Current verified blobs before this checkpoint:**
+- Item catalog: fa67dca3efe7447ad769f6bc7b1ebd17776aa89b
+- Combat design: 46a2274437de0c78a36acfafe970dd2b264b44b6
+- Crafting design: 403019d59d6939ab670433151806729579cefb61
+- Vehicle design: 3a2e1d44b77b426d1dea0b5accd4084bed2ef085
+- Recovery log before checkpoint: 06c862640ee2e3836a560ca7f1ec953268343282
+- Completion audit before checkpoint: 0993caf58476f3d3d794f8e5f2565590fd8a5e15
+
+**Current status:** W4 now has a 50-item identity/weight/stack/condition baseline, recipe inputs/outputs/durations, vehicle quantitative baseline, 18-building resource distribution and finite/renewable source classes. W4 remains open for loot placement/stock quantity balancing and recipe/scarcity validation. W1, W3, W5, W6 and W7 remain open; W2 needs the final story/ending integration audit. Overall design remains **NOT 100% complete**. No implementation or Godot work is authorized.
+
+**Exact next action:** complete the finite loot/stock quantity and scarcity model at a compact, decision-useful level. Use the 18-building distribution matrix and four city areas; define stock bands by resource category/building type/scenario, protect food/water/special-infection-medicine fairness, and avoid per-container random percentage tables. Reconcile with community consumption, agriculture outputs, trade and crafting inputs, then checkpoint.
