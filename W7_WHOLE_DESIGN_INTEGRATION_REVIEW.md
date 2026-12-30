@@ -526,3 +526,19 @@ The following domains were reconciled against the shared identity contract, owne
 - World/District/Regional: district definition, district instance, authored placement, generated entity and regional activity identities are distinct; seeded variation cannot derive persistent identity from labels, array order, timestamps, transforms or runtime node IDs.
 
 Review limit: this is a targeted cross-document pass over the named identity/custody contracts, not a complete paragraph-by-paragraph audit of every specialist document. No executable validator, runtime restore, migration, failure injection, simulation, playtest or performance test was run. The proposed rules remain subject to consolidated Product Owner review and do not change approved MVP scope.
+
+---
+
+## 15. Narrative roster and scenario continuity review — partial, PROPOSED
+
+A targeted content-continuity review compared MAIN_QUEST_CATALOG, SIDE_QUEST_DYNAMIC_EVENTS_CATALOG, MAIN_NARRATIVE_OUTLINE, FACTION_DOSSIERS, WORLD_DISTRICT_BIBLE and WORLD_TIMELINE_TRUTH_LEDGER.
+
+- The main-quest baseline contains 16 distinct cards (MQ-01–MQ-16); per-quest scenario availability is now explicit. MQ-01/02 carry the functional opening need; optional/conditional cards are suppressed when their actual prerequisites do not exist.
+- The side/event catalog retains five distinct authored side-quest templates and thirteen active dynamic-event archetypes. SQ-001/003/005/006/007/008/010/011/012/013/014 and DE-009/013/015 remain merged traceability aliases, not separate production commitments or schedulable event types.
+- S01/S02/S03 share the same compact fictional city and starting home. Their difference is starting-state availability and pressure, not a different city or a guaranteed cast. A scenario never spawns a character, community, shipment, route, clinic, workshop or threat merely to satisfy content.
+- The initial major-community roster remains exactly Common Ground, Relay Network and The Works. Medical, watch and food-production references remain integrated service/work roles.
+- MQ-15 distinguishes playable successor selection after player death from NPC/institutional role transfer. No eligible playable successor ends the run; it does not create an artificial successor or a fifth ending family.
+- END-A through END-D remain four proposed thematic families; MQ-16 remains open-world continuation by choice. Formal endings do not reset the world.
+- Historical facts, testimony, personal memory, belief, rumor, disputed claims and UNKNOWNs remain separate. No quest, character or ending may silently promote an unknown history into objective truth.
+
+**Review boundary:** this closes the targeted scenario/cast/roster crosswalk, not a complete dialogue, beat-sheet, localization or paragraph-by-paragraph content audit. No automated validator, runtime quest execution, playtest or implementation test was run. All new matrix details remain Proposed and MVP 0.1 remains unchanged.
