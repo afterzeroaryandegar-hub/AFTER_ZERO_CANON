@@ -80,7 +80,7 @@
           }
         }
       ],
-      "installation_work_duration_minutes": null,
+      "installation_work_duration_minutes": 240,
       "initial_integrity": {
         "value": 80,
         "scale": "0_TO_100",
@@ -111,7 +111,7 @@
             }
           }
         ],
-        "work_duration_minutes": null,
+        "work_duration_minutes": 90,
         "required_capability_context": "General hand-work; item.tool.hand.general",
         "result_and_exclusion": "Restores one integrity band and clears one selected frame/support fault; does not create or reassign sleeping slots."
       },
@@ -151,7 +151,7 @@
           }
         }
       ],
-      "installation_work_duration_minutes": null,
+      "installation_work_duration_minutes": 90,
       "initial_integrity": {
         "value": 70,
         "scale": "0_TO_100",
@@ -182,7 +182,7 @@
             }
           }
         ],
-        "work_duration_minutes": null,
+        "work_duration_minutes": 60,
         "required_capability_context": "General hand-work; item.tool.hand.general",
         "result_and_exclusion": "Restores one band and clears one selected joint/load-bearing fault; capacity remains at the authored cap and stock is unchanged."
       },
@@ -230,7 +230,7 @@
           }
         }
       ],
-      "installation_work_duration_minutes": null,
+      "installation_work_duration_minutes": 300,
       "initial_integrity": {
         "value": 80,
         "scale": "0_TO_100",
@@ -269,7 +269,7 @@
             }
           }
         ],
-        "work_duration_minutes": null,
+        "work_duration_minutes": 120,
         "required_capability_context": "Workshop repair bench; mechanical capability",
         "result_and_exclusion": "Restores one band and clears one leak/frame fault; does not create water or certify potability."
       },
@@ -317,7 +317,7 @@
           }
         }
       ],
-      "installation_work_duration_minutes": null,
+      "installation_work_duration_minutes": 300,
       "initial_integrity": {
         "value": 75,
         "scale": "0_TO_100",
@@ -348,7 +348,7 @@
             }
           }
         ],
-        "work_duration_minutes": null,
+        "work_duration_minutes": 120,
         "required_capability_context": "Workshop repair bench; mechanical capability",
         "result_and_exclusion": "Restores one band and clears one housing/feed fault; treatment remains disabled until Water authority validates safety capability."
       },
@@ -404,7 +404,7 @@
           }
         }
       ],
-      "installation_work_duration_minutes": null,
+      "installation_work_duration_minutes": 240,
       "initial_integrity": {
         "value": 75,
         "scale": "0_TO_100",
@@ -443,7 +443,7 @@
             }
           }
         ],
-        "work_duration_minutes": null,
+        "work_duration_minutes": 90,
         "required_capability_context": "General hand-work; item.tool.hand.general",
         "result_and_exclusion": "Restores one band and clears one fixture/surface fault; does not create sterile status, staff, medicine or treatment eligibility."
       },
@@ -491,7 +491,7 @@
           }
         }
       ],
-      "installation_work_duration_minutes": null,
+      "installation_work_duration_minutes": 180,
       "initial_integrity": {
         "value": 80,
         "scale": "0_TO_100",
@@ -530,7 +530,7 @@
             }
           }
         ],
-        "work_duration_minutes": null,
+        "work_duration_minutes": 120,
         "required_capability_context": "Workshop repair bench; mechanical capability",
         "result_and_exclusion": "Restores one band and clears one frame/clamp fault; compatible recipe tags and concurrent capacity remain unchanged."
       },
@@ -578,7 +578,7 @@
           }
         }
       ],
-      "installation_work_duration_minutes": null,
+      "installation_work_duration_minutes": 240,
       "initial_integrity": {
         "value": 75,
         "scale": "0_TO_100",
@@ -617,7 +617,7 @@
             }
           }
         ],
-        "work_duration_minutes": null,
+        "work_duration_minutes": 120,
         "required_capability_context": "Workshop repair bench; mechanical capability",
         "result_and_exclusion": "Restores one band and clears one surface/drive-mount fault; no food/water is processed by repair and safe-water validation remains mandatory."
       },
@@ -657,7 +657,7 @@
           }
         }
       ],
-      "installation_work_duration_minutes": null,
+      "installation_work_duration_minutes": 90,
       "initial_integrity": {
         "value": 50,
         "scale": "0_TO_100",
@@ -688,7 +688,7 @@
             }
           }
         ],
-        "work_duration_minutes": null,
+        "work_duration_minutes": 60,
         "required_capability_context": "General hand-work; item.tool.hand.general",
         "result_and_exclusion": "Restores one band and clears one bed/edge fault; does not prepare soil, plant seeds, irrigate or change yield."
       },
@@ -741,7 +741,7 @@
           }
         }
       ],
-      "installation_work_duration_minutes": null,
+      "installation_work_duration_minutes": 240,
       "initial_integrity": {
         "value": 65,
         "scale": "0_TO_100",
@@ -780,7 +780,7 @@
             }
           }
         ],
-        "work_duration_minutes": null,
+        "work_duration_minutes": 90,
         "required_capability_context": "General hand-work; item.tool.hand.general",
         "result_and_exclusion": "Restores one band and clears one containment/shelter fault; animals remain subject to Husbandry safety and care checks; no animal is spawned or restored."
       },
@@ -820,7 +820,7 @@
           }
         }
       ],
-      "installation_work_duration_minutes": null,
+      "installation_work_duration_minutes": 120,
       "initial_integrity": {
         "value": 70,
         "scale": "0_TO_100",
@@ -851,7 +851,7 @@
             }
           }
         ],
-        "work_duration_minutes": null,
+        "work_duration_minutes": 60,
         "required_capability_context": "General hand-work; item.tool.hand.general",
         "result_and_exclusion": "Restores one band and clears one post/panel fault; does not grant invulnerability or close a required route."
       },
@@ -899,7 +899,7 @@
           }
         }
       ],
-      "installation_work_duration_minutes": null,
+      "installation_work_duration_minutes": 240,
       "initial_integrity": {
         "value": 85,
         "scale": "0_TO_100",
@@ -938,7 +938,7 @@
             }
           }
         ],
-        "work_duration_minutes": null,
+        "work_duration_minutes": 120,
         "required_capability_context": "Workshop repair bench; mechanical capability",
         "result_and_exclusion": "Restores one band and clears one hinge/latch fault on the same existing portal; does not create a portal or change access authority."
       },
@@ -986,7 +986,7 @@
           }
         }
       ],
-      "installation_work_duration_minutes": null,
+      "installation_work_duration_minutes": 240,
       "initial_integrity": {
         "value": 75,
         "scale": "0_TO_100",
@@ -1025,7 +1025,7 @@
             }
           }
         ],
-        "work_duration_minutes": null,
+        "work_duration_minutes": 120,
         "required_capability_context": "General hand-work; item.tool.hand.general",
         "result_and_exclusion": "Restores one band and clears one platform/rail fault; sightline remains authored and no observer/patrol/intelligence is created."
       },
