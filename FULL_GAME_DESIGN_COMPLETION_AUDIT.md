@@ -1482,3 +1482,13 @@ A targeted identity/reference sweep produced the following corrections and evide
 5. Clarified in CONTENT_IDENTITY_AND_REFERENCE_CONTRACT §3.1 that compact domain-owned identifiers are not automatically global definition namespaces and cannot be repurposed as instance IDs, schemas or catalog versions.
 
 **Evidence boundary:** these are targeted static checks over named files and identifier families, not a complete repository-wide orphan/reference audit. Landmarks/POIs, route/placement keys, construction identities, narrative record versions and other reference families remain open. No automated validator, runtime content load, save/load, migration, simulation, playtest or performance test was run. All newly assigned building IDs and other full-game additions remain Proposed; approved MVP scope is unchanged.
+
+---
+
+## 16. Building candidate ID lifecycle and crosswalk audit — 2026-12-30
+
+The 27 earlier building.def candidate IDs are now explicitly dispositioned against the finite 18-definition roster. One-to-one compatible candidates are marked as merge aliases; candidates with ambiguous one-to-many semantics or material downgrade are retired and fail closed if ever encountered in a future supported save. The unique starter-home brief now points to building.def.residential.starting_home, and the shared identity contract no longer uses the retired ambiguous residential.small.home example.
+
+A targeted scan across 12 key content/persistence documents found no old building.def candidate IDs in checked consumers outside the owning building catalog's historical candidate/disposition sections. The current roster remains 18 unique Proposed definition IDs.
+
+**Evidence boundary:** targeted static source review only; not an exhaustive repository-wide scan or executable resolver. No migration, save/load, runtime, level-generation, playtest or performance validation was run. All definitions and mappings remain Proposed.
