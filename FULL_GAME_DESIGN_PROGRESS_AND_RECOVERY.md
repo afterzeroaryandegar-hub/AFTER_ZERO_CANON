@@ -5,6 +5,38 @@
 
 ## Current checkpoint
 
+### Checkpoint AI — Evidence-based learning events and domain prerequisite alignment (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** bf23fad96c3211e6e1ee5476897bb22f20067d9b (Checkpoint AH).
+
+**Work completed:**
+- Added Progression §6.6 as a unified evidence-based learning event contract for meaningful practice, formal instruction, manual/record study, observation, experimentation, learning from failure and challenging tasks.
+- Defined stable event identity, recipient, target skill/knowledge definition/version, method, source/evidence references, world-time reference, preconditions and bounded outcome; replay cannot grant progress twice.
+- Explicitly separated proficiency growth from procedural unlocks: practice may improve proficiency without unlocking a procedure; unlocks require an authored knowledge definition and evidence/prerequisites; studying a manual does not instantly raise broad skill.
+- Preserved anti-exploit boundaries: manual possession/visibility is not study; observation cannot reveal hidden facts; experimentation does not guarantee a recipe; repeated unchanged failure cannot farm progress.
+- Clarified that medical proficiency does not certify doctor/staff eligibility; Medical/Treatment Coordinator rules remain authoritative.
+- Aligned Agriculture's no-mandatory-skill-gate for basic gathering and Combat's bounded progression with the shared evidence/readiness contracts.
+- Added learning provenance/idempotency QA and W7 §43 / Full-Game Design Completion Audit §41.
+
+**Files changed and commits:**
+- PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md — 421f4f7a82f2e6eefb287ed58ae5d9c235ef679e; 3e27d101b11337d43d39d0dbd6ca85c707abbc0a.
+- PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md — 1af30505d86ad1cea8349361ce5a3887df49cca7.
+- AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md — dbc15310097512e98a2626f42656ddd042895cff.
+- COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md — aa7574550042b995a9a98989e3504a36d845c1be.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 94189cda629b8b54cd2694cd320a4586ac3592a6.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 06a86e8a346ce5f2869697efb419a835d89babe5.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
+
+**Validation:** static source/evidence and domain-ownership crosswalk only. No learning simulation, progression balance, manual study, observation, experimentation, combat, medical, agriculture, save/load or runtime tests were run.
+
+**Score/status:** documented design coverage remains 79/100; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All refinements remain Proposed; approved Canon and MVP 0.1 unchanged.
+
+**Unresolved / exact next action:** review the task/recipe/procedure prerequisite contracts across Crafting, Medical, Combat and Agriculture. Ensure every declared skill/knowledge prerequisite points to a stable definition and uses the shared readiness gate; avoid implied or duplicated hidden checks. Then continue remaining uncovered full-game criteria.
+
+---
+
 ### Checkpoint AH — Cross-domain task capability and readiness gates (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
