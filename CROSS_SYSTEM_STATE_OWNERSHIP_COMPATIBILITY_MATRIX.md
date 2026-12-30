@@ -168,11 +168,13 @@ Invariant: neither effect nor item consumption can occur twice if the event is r
 
 ### 5.6 Quest and event rewards
 
-**Owner:** Narrative owns objective completion; Inventory owns physical reward item/stack creation and quantity; Economy/Storage updates site-stock accounting when the reward is placed in a shared store.
+**Ownership:** Narrative is the sole authority for quest objective completion, resolution state and reward entitlement. The physical destination system is the sole authority for reward quantity and custody: Inventory for player-carried items; Economy/Storage for shared/site stock. Economy/Storage also owns the source, reservation and transfer ledger when a reward is drawn from site stock. A quest or event record is not a second item ledger.
 
-- Quest completion emits a unique reward transaction request.
-- Reward is granted once only after inventory/economy validation.
-- Repeated quest event delivery cannot duplicate the reward.
+- A resolved quest outcome may emit a reward request only after its prerequisites and outcome are validated. The request carries a stable unique transaction key tied to the quest/event instance, content version, outcome and reward entry; retries return the committed result.
+- A reward must identify a real source lot/stock, a valid production/recovery output claim, or an explicitly authored non-physical knowledge/access effect. Narrative cannot conjure physical goods or bypass the Economy/Storage source and destination checks.
+- Destination ownership is determined before commit. Player custody is created/updated by Inventory; shared-store quantity is created/updated by Economy/Storage. Source debit, reservation release and destination credit commit once as one logical transaction. A failed/interrupted commit leaves the prior committed state or a recoverable transaction state; it cannot grant a partial duplicate.
+- Repeated quest/event delivery, save retry, load recovery or re-entry cannot reapply a committed reward or consequence. Narrative stores the applied transaction/effect reference and outcome, not a duplicate physical quantity.
+- Knowledge, relationship, reputation evidence, access and world-state consequences are committed by their respective owning systems using stable effect IDs. Narrative records the cause/provenance and resulting references; it does not become the owner of those domain states.
 - Knowledge rewards update the relevant character/community knowledge owner, not a physical item stack unless the reward is an actual document/object.
 
 ### 5.8 Character lifecycle and community support transitions — PROPOSED
