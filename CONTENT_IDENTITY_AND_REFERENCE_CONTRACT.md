@@ -41,6 +41,7 @@ A local key uses the same token grammar but is validated only within its declare
 | Content type | Definition namespace | Example shape | Notes |
 |---|---|---|---|
 | Building | `building.def.<family>.<archetype>` | `building.def.residential.starting_home` | Reusable building archetype |
+| Building graph | `building.graph.<family>.<archetype>.v1` | `building.graph.residential.starting_home.v1` | Versioned semantic room/portal topology for one building definition; `.v1` is part of the graph ID and must agree with the separate positive `graph_version` field. It is not a placed building/graph instance. |
 | Landmark | `landmark.def.<archetype>` | `landmark.def.tall.silhouette` | Reusable landmark role from the owning landmark catalog |
 | POI | `poi.def.<type>.<archetype>` | `poi.def.resource.discovery` | Reusable POI role from the owning POI catalog |
 | Item | `item.<category>.<name>` | `item.food.preserved` | Reusable item definition |
@@ -48,6 +49,7 @@ A local key uses the same token grammar but is validated only within its declare
 | Level brief | `level_brief.<family>.<purpose>` | `level_brief.res.starter.home` | Production brief, not runtime instance |
 | Construction project | `construction.project.def.<family>.<purpose>` | `construction.project.def.module.installation` | Authored project definition; project runtime identity is world-scoped |
 | Construction module | `construction.module.def.<family>.<purpose>` | `construction.module.def.utility.water_storage` | Authored module definition; placed module runtime identity is world-scoped |
+| Module repair profile | `construction.module.repair.def.<family>.<purpose>` | `construction.module.repair.def.utility.water_storage.v1` | Reusable module-specific diagnosed repair profile; distinct from a fault ID, repair work order or module instance |
 
 The existing item catalog contains candidate item IDs; their presence does not approve them for a shipped build or save.
 
@@ -133,6 +135,16 @@ Do not flatten this tuple into a new global string unless a future storage/API c
 - Container inventory contents remain owned by Inventory; the building/fixture system owns only the authored anchor and its world interaction state.
 - A container's contents must not be duplicated in both building state and inventory state.
 
+### 5.5 Building graph, portal and module-anchor identity — PROPOSED
+
+- A semantic room/portal graph is a reusable child definition of one exact building definition/version. Its global `graph_id` uses the `building.graph.*.v1` namespace and carries a separate positive `graph_version`; the suffix and numeric field must agree.
+- A graph node's `room_local_key` and a graph edge's `portal_local_key` are building-local keys scoped by the exact building definition/version, graph ID/version and placed building instance. The reusable room archetype (for example `room.kitchen`) is not the room instance/local key.
+- Shared graph nodes retain their authored local key. Repeated apartment/row-house nodes and portals require a unit-local namespace qualified by the exact stable `unit_key`; use an expression such as `unit.<stable_unit_key>.bedroom` until the level brief authors the actual unit key. Never derive a unit key from array order or generated index.
+- A module's candidate host/graph/local-key/fixture-anchor binding is a Building Catalog registry entry, not a placed instance or a globally reusable content definition. Its `binding_key` is unique within that registry revision and is not persisted as an independent world identity.
+- A fixture anchor key is stable within the exact building definition/version and graph scope. A placed anchor has a distinct world-scoped `anchor_instance_id` and references the exact building instance, graph revision, room/portal/site endpoint, fixture key and coordinate frame.
+- A reinforced gate references an existing portal identity and access-state owner; it has no independent portal transform or module-owned portal key. An exterior/perimeter module references an authored site/perimeter endpoint. Neither may synthesize a graph edge.
+- The graph and binding export does not imply a placed building instance, geometry, transform, collision/navigation result, access/egress evidence or placement permission. Missing or unresolved host/graph/local-key/anchor references fail closed before material reservation.
+
 ## 6. Definition versioning and compatibility
 
 - `definition_version` is a positive integer scoped to one definition ID.
@@ -193,7 +205,11 @@ The exact MVP save fields and restore order remain controlled by `TECHNICAL_ARCH
 
 ## 9. Ownership and implementation handoff
 
-- Building Content authors definition IDs, versions, and local child keys.
+- Building Content authors building definition IDs/versions, semantic graph IDs/versions, room/portal local keys, fixture-anchor keys and candidate module-binding registry entries.
+- World/Building owns placed building/graph/anchor instances, portal and fixture state, coordinate-frame references and structural support; it does not own reusable room archetypes or module definitions.
+- Construction/Building owns placed module instances, module host references, module placement state and repair transaction state. The module repair-profile definition and bounded fault vocabulary remain authored by the Construction/Crafting owner.
+- Crafting/Production owns recipe definitions, definition versions, typed input requirement groups, output/effect specifications and work-order lifecycle; source quantities/custody remain with Inventory or Economy/Storage.
+- Item Catalog owns immutable item definitions and their category/functional-tag metadata. Inventory references the exact item definition/version and owns mutable stack quantity/custody, subject to the Economy/Storage freshness exception.
 - World Placement authors world-scoped instance IDs and placement keys.
 - The building/world state owner persists portal and fixture interaction state.
 - Inventory owns physical item/stack quantity and custody, plus condition/durability for non-food items. For perishable food, Economy/Storage owns the single batch freshness state and elapsed-exposure accumulator regardless of custody; Inventory references that batch record and must not duplicate or advance freshness. This exception does not transfer physical quantity/custody ownership away from Inventory.
