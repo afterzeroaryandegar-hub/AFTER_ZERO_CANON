@@ -547,8 +547,8 @@ This section resolves the physical-host requirements and group-level lifecycle f
 | Group state | Entry condition | Allowed transition / consequence |
 |---|---|---|
 | UNASSIGNED | Group exists but has no committed compatible host/capacity reservation | → READY only after exact host, local key and one-group capacity validate and assignment commits; otherwise remains non-producing |
-| READY | Valid host; feed/water available; daily care current; health/condition permits production; output destination capacity can be reserved | Advances one valid seven-day production window; no extra output outside the group profile |
-| CONSTRAINED | Any critical prerequisite is unavailable or invalid: host/access/containment, feed, clean water, overdue care, health restriction or destination capacity | Production pauses; one stable block reason is surfaced; no partial/free output |
+| READY | Valid host; feed/water available; daily care current; health/condition permits production; a valid destination policy exists (capacity is checked/reserved at output commit, not held for the whole week) | Advances one valid seven-day production window; no extra output outside the group profile |
+| CONSTRAINED | Any critical prerequisite is unavailable or invalid: host/access/containment, feed, clean water, overdue care, health restriction, or no valid destination capacity at the due output commit | Production pauses; one stable block reason is surfaced; no partial/free output |
 | TRANSFER_PENDING | An explicit group transfer has reserved a compatible destination and is awaiting one atomic commit | On success, old host capacity is released and new host committed once; on failure, the original host/group state remains authoritative |
 | LOST | Explicit loss/death transaction closes the group | Terminal for this group identity; history remains, no hidden replacement or breeding |
 
