@@ -294,6 +294,13 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Defined single-owner, no-double-application rules; load, aiming, relevant injury and terrain remain independent capability modifiers combined multiplicatively when applicable.
 - Injury body/function mapping and terrain/vehicle cross-check remain open. W3 partial; overall design NOT 100%.
 
+### 3.24 Progress update — 2026-12-30 (injury capability and vehicle condition audit)
+
+- Added a Proposed body/function injury map to prevent broad penalties and duplicate debuffs.
+- Confirmed environmental surface movement effects are qualitative proposals with ownership correctly assigned to Environment (context) and Movement/Navigation (actual traversal).
+- Confirmed vehicle condition bands and fuel-consumption modifiers align with GDD; fractional fuel/lubricant use is already permitted by Crafting; repair tiers are compatible with condition bands.
+- Weapon damage/recovery and zombie attack/contact timing remain in W3 audit. Overall design remains NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
