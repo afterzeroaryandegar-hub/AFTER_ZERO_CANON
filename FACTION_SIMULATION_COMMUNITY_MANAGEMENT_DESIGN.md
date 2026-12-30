@@ -618,6 +618,14 @@ Community/Faction owns the assignment and delegation status only. Character/Prog
 
 If the instructor or learner becomes unavailable, the session pauses, is reassigned to another independently qualified instructor, or is cancelled under its task policy. A completed learner result remains valid if another learner's participation fails. Resource reservations and releases remain with Inventory/Economy; location/access remains with Building/World. These rules prevent duplicate task ownership and false training completion.
 
+### 9.3.2 Delegated-task readiness and reassignment — PROPOSED
+
+Assigning a person to a task is not proof that the task is executable. Before acceptance/start and after any material change, the task coordinator must resolve the shared readiness gates in PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md §11.5: competence/knowledge, physical condition, availability/workload, tools/facilities, authority/access, inputs and time.
+
+Community/Faction owns the delegated assignment, priority, policy, blocker presentation and reassignment decision. It reads, but does not overwrite, Character/Progression competence, Survival/Health condition, Character/Social availability, Building/World access or Inventory/Economy stock. If a gate fails, report the specific blocker and owning system; do not silently mark the task active or consume reserved stock.
+
+Reassignment requires a fresh full readiness check for the new named actor. Task progress may persist only under the task's explicit handoff rule; the replacement does not inherit the former worker's personal skill, knowledge, condition or learning progress. The task may be delayed, paused, split or cancelled according to its declared fallback policy.
+
 ### 9.4 Autonomy and player intervention
 
 Community members generally cooperate with legitimate shared plans; refusal should be exceptional and grounded in serious danger, conflicting duty, personal boundary, incapacity, or loss of legitimacy. This is consistent with the product's intended broad cooperation model. Do not use random disobedience as routine difficulty.
