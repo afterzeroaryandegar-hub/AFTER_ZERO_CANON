@@ -1640,3 +1640,14 @@ The 18-row evidence ledger maps one graph ID/version to each active building def
 A focused static check found 18 unique graph/building IDs, 18 unique evidence-ledger rows, and 20 candidate module-binding rows covering all 12 module definitions. The check is not a repository-wide validator and does not establish production geometry, runtime placement, save/restore, or QA pass.
 
 W4.2 remains **2/3** and total documented design coverage remains **97/100**. W7 remains IN PROGRESS; Full Game Design remains OPEN and NOT 100%. Remaining work includes actual placed-host/anchor/capacity evidence, item/recipe/module/building typed exports and automated reference validation, functional tags, localization/assets/rights, vehicle/crop/animal field closure, then W7.1 exhaustive authority/reference audit and W7.5 independent closeout. Approved Canon and MVP 0.1 remain unchanged.
+
+
+## 100. W4.2 item category and functional-tag authority — no score change
+
+Item Catalog §6.15 resolves one canonical `tag.category.*` value for each of the 50 active item IDs and explicitly resolves the four optional functional arrays as empty for the current catalog revision. This is deliberate, not missing data: Crafting resolves exact item IDs and quantities; Economy resolves stock through its building/category/manifest matrix and deterministic resolver; storage/freshness/contamination use owner-domain batch and condition records; Combat, tool capability, treatment and agriculture use their existing exact profiles and owner references. No inspected current consumer requires a generic item-tag filter.
+
+The compatibility language in Item Catalog §§6.6 and 6.12 was aligned so it no longer implies undeclared item-tag matchers. Weapon/ammunition role IDs, tool capability, medical eligibility, water safety, feed compatibility and repair behavior remain with their existing authoritative owners.
+
+A static parse confirmed exact one-to-one category membership: 50 active IDs, 50 unique category-tag entries, no missing/extra/duplicate IDs. This is document-level validation only; the 50 typed ItemDefinition exports and repository-wide automated validator remain outstanding.
+
+W4.2 remains **2/3**; total documented design coverage remains **97/100**. W7 remains IN PROGRESS; Full Game Design remains OPEN and NOT 100%. No new item identity, compatibility namespace, gameplay effect or MVP feature is added. All tag conventions remain Proposed pending domain-owner and Product Owner review.
