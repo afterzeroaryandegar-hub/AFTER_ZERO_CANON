@@ -5,6 +5,39 @@
 
 ## Current checkpoint
 
+### Checkpoint AM — Knowledge ownership and persistence reconciliation (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 5d9e1f8 (Checkpoint AL; exact full SHA to be confirmed from GitHub commit metadata during resume).
+
+**Work completed in this unit:**
+- Reworked Progression knowledge holder semantics into three distinct record classes: personal learned procedural knowledge (Character/Progression), institutional source-record custody/access (Community/Faction plus Inventory for physical custody), and personal/faction reports or beliefs (Character/Social / Community/Faction); Narrative/World retains authoritative facts.
+- Removed generic holder-scope/confidence fields from the personal KnowledgeState concept; personal knowledge now records exact character identity, stable knowledge definition/version, acquisition event/source/provenance and acquired world time. Confidence/reliability belongs to uncertain claims/reports, not procedural knowledge by default.
+- Clarified formal teaching-session ownership: initiating task owner manages assignment/schedule/lifecycle; Character/Progression owns instructor/learner eligibility and recipient-specific outcomes.
+- Clarified inactive-survivor persistence is role-relevant, durable and event-driven; no full six-domain vector or derived community capability score for every background survivor.
+- Updated Character/Progression UI guidance to distinguish personally learned procedures from accessible institutional records/manuals and uncertain reports/rumors.
+- Updated SAVE/LOAD persistence guidance so learned knowledge, personal memory/belief, institutional source custody, physical item custody, faction reports and world truth restore through their separate owners; teaching session lifecycle and recipient outcomes are restored separately.
+- Reviewed CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md against the above. Its existing Character/Progression vs Character/Social ownership rows are already aligned; no matrix edit was required in this unit.
+
+**Files changed and commits in this unit:**
+- PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md — a582648d12adfa083cd626cf93169bf2d9151e17.
+- SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md — 9bff47008baccf87a46c16a12502eb3474256f81.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
+
+**Other work completed since Checkpoint AL:**
+- Progression domain effect ownership/anti-overlap crosswalk and QA — 1fcd360089977c1b05cc2aa2f1b266f30dde16ff; b9d8ab14f0d91bd4973521322d764e241a882158.
+- W7 progression effect crosswalk — 7c6cb79a30024de77abcc5f8d657d1bfdd8e6b03.
+- Full-game audit progression effect review — 4911bb2b2f7b6d032b932651e90ed813fa11c98a.
+
+**Validation boundary:** static documentation/ownership/persistence consistency review only. No runtime learning, teaching, save/load, restore, serialization, NPC simulation, skill balance or playtest validation was run.
+
+**Score/status:** documented design coverage remains 79/100; W7 IN PROGRESS; full-game design OPEN and NOT 100%. Proposed status retained; approved Canon and MVP 0.1 unchanged.
+
+**Unresolved / exact next action:** verify the exact current branch HEAD and reconcile the above commit SHAs into this checkpoint record if needed. Then inspect remaining Progression persistence/UI sections for obsolete holder-scope fields or wording that contradicts the new split ownership model. Only after that continue remaining uncovered full-game criteria.
+
+---
+
 ### Checkpoint AR — Evidence-backed initial survivor proficiency profiles (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
