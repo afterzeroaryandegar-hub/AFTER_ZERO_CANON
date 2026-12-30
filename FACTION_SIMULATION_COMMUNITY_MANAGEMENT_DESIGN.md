@@ -267,11 +267,12 @@ These are Proposed starting models, not immutable identities. A community may ch
 
 ### 4.7 Membership overlap — PROPOSED
 
-- A character may hold one primary full-community membership at a time.
-- A member may maintain service, trade, work, family, guest or personal ties with other communities without becoming a second full member.
+- An NPC survivor may hold one primary full-community membership at a time.
+- An NPC member may maintain service, trade, work, family, guest or personal ties with other communities without becoming a second full member.
+- The player character follows the GDD exception: they may join or leave a community and may establish an independent player community when the world conditions allow. This does not create an additional primary community in the initial city roster; it is a later player-driven world state.
 - Temporary hosted/guest status is not full membership and must have a defined host and support obligation.
 - A transfer requires acceptance by the receiving community and a recorded release/transfer of the previous membership and its obligations.
-- A character has one authoritative sleeping assignment. Food and water demand follows the current support/custody obligation and must never be counted twice.
+- An NPC has one authoritative sleeping assignment. Food and water demand follows the current support/custody obligation and must never be counted twice. Player-community membership changes must likewise update support and reserve accounting atomically.
 - Membership state, personal relationships and service/work roles are separate concepts; changing one does not silently rewrite the others.
 
 This is a bounded design recommendation intended to prevent duplicate population, bed and reserve accounting while preserving cross-community relationships.
