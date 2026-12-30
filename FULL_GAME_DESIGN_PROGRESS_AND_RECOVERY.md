@@ -5043,3 +5043,24 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Status:** active work may continue; this is a checkpoint, not a pause instruction.
 
+### Checkpoint AY — All 50 item IDs mapped to weight, stack, condition and domain behavior (2026-12-31)
+
+**Repository:** afterzeroaryandegar-hub/AFTER_ZERO_CANON  
+**Branch:** docs/documentation-organization-2026-12-29  
+**Verified content HEAD before this recovery-log update:** d11994aeeb1fb1091d02b8f46b21942cdf5bd014.
+
+**Work completed since Checkpoint AX:**
+- ITEM_RESOURCE_CONTENT_CATALOG.md §6.13 adds a per-entry crosswalk for all **50/50 item IDs**, each with standard unit, proposed base weight, max stack, stack policy, condition policy, primary domain behavior and exact wear thresholds where defined. It maps common schema defaults and explicitly lists remaining machine-record fields: catalog release revision, localization keys, concrete icon/world/audio asset IDs, canonical tags, stable domain profile IDs and per-entry persistence/provenance records. File commits: 2a03bf9bb4a27d5fb42482cc2975cba3b3a029ad; 8bd63fbd254119ccd8c2af3ab14f05f4e2098c87 (condition threshold correction).
+- ITEM_RESOURCE_CONTENT_CATALOG.md §6.13 was checked for row count: exactly 50 numbered item rows; first is item.food.basic.ration and last is item.animal.product.milk. Preserved food condition and the exact wear thresholds for tools, melee/firearms and protective gear were reconciled against §8.2.
+- FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md §7 now references the 50-item field crosswalk and enumerates remaining metadata gaps. File commit: a5305adcf989d550a92d35a62f7768c66cefec57.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md W4.2 evidence now references Item Catalog §6.13 and records the remaining missing profile/asset/tag/localization/provenance and automated validation work. W4.2 remains 2/3. File commit: 6b56de097813973c20c528df7cd41da04c6cadee.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md §89 W4.2 closure row and §97 progress note now record the 50-item crosswalk and remaining field/validation gaps. File commits: 464e54eacab041282a16fa295310aebc2dd39f3d; d11994aeeb1fb1091d02b8f46b21942cdf5bd014.
+
+**Validation:** documentation-level row count and crosswalk consistency only. No machine-readable export, JSON/schema validator, duplicate-ID scan, runtime inventory transaction test, balance test or playtest was run. The 50 rows are a traceability matrix, not completed production records. All values remain Proposed where stated.
+
+**Score/status:** unchanged at **97/100 documented design coverage, 3 points withheld**. W1 10/10; W2 15/15; W3 20/20; W4 14/15; W5 15/15; W6 10/10; W7 13/15. Remaining design gaps: W4.2 per-entry typed field/profile completion, W7.1 exhaustive authority/reference consistency, W7.5 independent final closure audit. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%. Approved Canon and MVP 0.1 unchanged.
+
+**Exact next action:** resolve item-level stable domain profile IDs, canonical tag arrays, localization keys, asset references and persistence/provenance policies where applicable; then create a nine-row recipe definition-field crosswalk against the 50-item roster and 12 construction modules. Continue with exact building/host room/portal anchors and module repair profiles. Do not mark W4.2 complete until typed records and static validation evidence exist.
+
+**Status:** active work may continue; this is a checkpoint, not a pause instruction.
+
