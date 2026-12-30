@@ -147,18 +147,16 @@ These should influence the quality or options of an interaction only when the re
 
 ### 4.7 Selected bounded skill-domain baseline — PROPOSED
 
-Use eight broad domains as the full-game planning taxonomy:
+Use the six broad domains already specified in GDD §17 as the full-game planning taxonomy:
 
-1. **Fieldcraft & Navigation** — awareness, route assessment, concealment, orientation, shelter/weather preparation and safe field handling.
+1. **Survival & Fieldcraft** — awareness, route assessment, concealment, orientation, shelter/weather preparation and safe field handling.
 2. **Medical Care** — first aid, wound assessment, treatment preparation and care coordination; never changes the approved infection state machine.
 3. **Combat & Defense** — melee/firearm handling, defensive positioning, threat awareness and weapon maintenance; never grants automatic hits or removes stealth/escape viability.
-4. **Crafting & Repair** — tool use, fabrication, mechanical/electrical repair and equipment maintenance; cannot bypass recipe inputs, tools, time or compatibility.
-5. **Construction & Shelter** — site preparation, structural work, barriers, shelter maintenance and safehouse improvements.
-6. **Agriculture & Animal Care** — cultivation, soil/crop care, animal handling, harvest and food preservation.
-7. **Logistics & Operations** — inventory planning, transport/cargo handling, route scheduling, stock movement and task coordination.
-8. **Social & Leadership** — negotiation, mediation, teaching, delegation, morale support and community coordination.
+4. **Crafting, Construction & Repair** — tool use, fabrication, mechanical/electrical repair, structural work, barriers, shelter maintenance and safehouse improvements; cannot bypass recipe inputs, tools, time or compatibility.
+5. **Agriculture & Animal Care** — cultivation, soil/crop care, animal handling, harvest and food preservation.
+6. **Social & Organization** — negotiation, mediation, teaching, leadership, delegation, morale support, logistics, transport/cargo handling, route scheduling and task coordination.
 
-These are broad domains, not mandatory classes or a requirement to expose eight permanent skill meters. Individual competencies may remain internal where showing them would add micromanagement without meaningful player choice. Each domain must reference the owning system for actual task effects.
+These six broad domains are not mandatory classes or a requirement to expose six permanent skill meters. Individual competencies may remain internal where showing them would add micromanagement without meaningful player choice. Each domain must reference the owning system for actual task effects.
 
 ## 5. Skill representation
 
@@ -526,7 +524,7 @@ If a test requires a deterministic player action, use a fixed baseline rather th
 
 ## 18. Open design work
 
-- Validate the selected eight-domain taxonomy against representative gameplay tasks; merge internal competencies where they do not create a meaningful player decision.
+- Validate the six-domain taxonomy already aligned with GDD §17 against representative gameplay tasks; merge internal competencies where they do not create a meaningful player decision.
 - Decide which competencies are truly player-facing and which should remain internal; do not add a permanent meter for every domain.
 - Balance numeric thresholds/effects for the five proposed proficiency bands through representative prototypes.
 - Determine and validate practice, instruction and knowledge-discovery pace; prevent repetitive no-risk progression farming.
