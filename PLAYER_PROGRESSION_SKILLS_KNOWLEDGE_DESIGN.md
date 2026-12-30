@@ -310,16 +310,16 @@ Information may be incomplete, outdated or mistaken. Narrative truth, rumors and
 
 A knowledge definition describes a learnable topic or procedure; a holder record states who has actually acquired it. These are separate identities and must not be conflated with a physical manual, report, rumor or world-truth fact.
 
-Use the following bounded holder scopes:
-- **Character-held:** one identified character has acquired the knowledge through a valid source and meets its prerequisites.
-- **Community/institution-held:** a governed procedure, manual, map or record is held by an identified institution or community custodian. This preserves the source material, not automatic competence in every member.
-- **Report/belief-held:** a character or faction has received a claim/report. It may inform belief or decisions, but it is not automatically verified truth or procedural competence.
+Keep three separate record classes:
+- **Character-held learned knowledge:** one identified character has acquired a specific procedure/topic through a valid source and meets its prerequisites. Character/Progression owns this personal KnowledgeState.
+- **Institution-held source record:** a manual, map, procedure or log is held by an identified institution/community custodian and has actual custody, location and access rules. Community/Faction owns institutional custody/access; Inventory owns any physical item custody. This preserves source material, not member competence.
+- **Report/belief record:** a character or faction has received or formed a claim. Character/Social owns personal belief/episodic interpretation; Community/Faction owns faction-level reports/beliefs; Narrative/World owns authoritative facts. These are not Character/Progression procedural KnowledgeState and do not grant competence.
 
-The holder record must preserve the stable knowledge ID and definition version, holder scope and exact holder ID, acquisition/recording source, provenance reference, world-time reference, and confidence/reliability where uncertainty applies. A report's source reliability, a recipient's confidence in the claim, and a character's skill proficiency are separate values.
+A personal KnowledgeState preserves the stable knowledge ID and definition version, exact character ID, acquisition event ID, acquisition source, provenance reference and acquired world-time reference. Confidence/reliability belongs to uncertain factual claims or reports, not to a procedural knowledge definition by default. A report's source reliability, a recipient's confidence in the claim, and a character's skill proficiency are separate values.
 
 A valid acquisition event must identify the recipient and source path. Teaching or direct communication creates a recipient-specific acquisition only for each actual learner; it does not broadcast to all members. Studying an institutional record requires real custody/access, permission, time and any authored prerequisites. Merely being a member, standing near a building, seeing a manual in another person's inventory, or receiving a faction-level report does not grant personal knowledge.
 
-A learned procedure may remain with a character after the source manual is lost. Conversely, an institution may retain a manual after its former custodian dies, but no survivor gains competence until they independently study it. If an institutional record is lost, that does not erase knowledge already learned by individual holders.
+A learned procedure may remain with a character after the source manual is lost. Conversely, an institution may retain a manual after its former custodian dies, but no survivor gains competence until they independently study it. If an institutional record is lost, that does not erase knowledge already learned by individual holders. Faction reports and personal beliefs remain in their respective Character/Social or Community/Faction records; they are not converted into Character/Progression knowledge merely because they are stored or repeated.
 
 ### 7.4 Knowledge authority, reliability and task use — PROPOSED
 
@@ -405,7 +405,7 @@ Each survivor may have:
 - current responsibilities and workload;
 - willingness/availability for teaching or assigned tasks.
 
-Not every survivor needs a full skill vector across every domain. Use role-relevant data and abstract inactive survivors.
+Not every survivor needs a full skill vector across every domain. Use role-relevant data and abstract inactive survivors. Persist only competencies/knowledge needed for current roles, durable character history or deterministic progression; do not materialize a six-domain skill vector for every background person or persist derived community capability scores. Inactive updates remain bounded and event-driven.
 
 ### 11.2 Specialist limits
 
@@ -486,7 +486,7 @@ A formal teaching session is a scheduled learning activity, not an instant knowl
 - Teaching may establish fundamentals or a supervised procedure. It does not copy the instructor's proficiency, judgment, personal memories or traits; specialized mastery still requires independent practice.
 - Exact thresholds, session duration, group-size limits and progress rates remain OPEN for balance/prototype validation; do not invent numerical values here.
 
-**Ownership:** Community/Faction or the relevant task coordinator may assign, schedule and track a delegated teaching task. Character/Progression owns instructor/learner eligibility, learning progress and recipient-specific outcomes. Time owns world time; Inventory/Economy owns physical resource reservations and consumption; Building/World owns location/access. No coordinator may directly write another owner's state.
+**Ownership:** The initiating task owner (normally Community/Faction for delegated teaching) owns the session assignment, schedule and lifecycle. Character/Progression owns instructor/learner eligibility, per-learner learning progress and recipient-specific outcomes. Time owns world time; Inventory/Economy owns physical resource reservations and consumption; Building/World owns location/access. No coordinator may directly write another owner's state.
 
 **Failure/recovery:** a session may be planned, active, paused, completed, interrupted or cancelled. Re-evaluate eligibility before resumption. Release unused reservations through their owning systems. A completed learner outcome remains committed even if a later participant fails; each learner result is independently idempotent. Do not roll back a valid learner's completed result because another learner was absent.
 ## 13. Legacy, death and succession
@@ -517,9 +517,12 @@ The succession system owns eligibility and character control. This document only
 The character/progression interface should present:
 - relevant competencies and proficiency bands;
 - recent meaningful learning;
-- known procedures and manuals;
+- procedures personally learned by this character;
+- institutional records/manuals the character can currently access, clearly distinguished from learned knowledge;
 - task requirements and reasons for failure;
 - available instructors or training opportunities where appropriate.
+
+Do not present a faction report, rumor, private belief or unstudied manual as a procedure the character personally knows. Where information is uncertain, preserve the source/confidence distinction in the owning information UI.
 
 It should not present:
 - unexplained hidden modifiers;
@@ -542,7 +545,7 @@ Candidate persistent data:
 - training/work order references;
 - character ID and schema version.
 
-Do not persist UI display state, transient learning notifications or derived aggregate community scores as authoritative facts.
+Do not persist UI display state, transient learning notifications or derived aggregate community scores as authoritative facts. Institutional record custody/access and report/belief state are persisted by Community/Faction or Character/Social under their own contracts, not duplicated inside a character's procedural KnowledgeState.
 
 ### 15.2 Proposed SkillState
 
@@ -562,12 +565,10 @@ SkillState
 KnowledgeState
   knowledge_id
   definition_version
-  holder_scope
-  holder_id
+  character_id
   acquisition_event_id
   acquisition_source
   provenance_ref
-  confidence_state
   acquired_world_time
 ```
 
