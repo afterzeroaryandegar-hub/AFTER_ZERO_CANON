@@ -5,6 +5,37 @@
 
 ## Current checkpoint
 
+### Checkpoint C — W7 cross-domain identity and custody sweep (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 005a36140f4736f189bf265085ef9b5b7bc8592e (vehicle instance/logistics identity lifecycle alignment; commit and diff fetched).
+
+**Final verified checkpoint HEAD before this Recovery update:** b6963e757a6455045bd29b3d2bab0d9345d926a2.
+
+**Work completed:** reconciled character identity, evidence-backed availability, death authority and succession; agriculture plot/crop-cycle/animal-group identities and idempotent output claims; district/placement/generated-entity identity; regional activity/shipment identity and active-vs-abstract journey continuity; Economy/Storage stock/batch/transfer identity and single freshness ownership; expanded the cross-system owner register; added full-game restore dependencies; updated W7 and the criterion-level audit.
+
+**Files changed and verified blob SHAs:**
+- CHARACTER_BIBLE.md — 2038cee920e69035e354dab2affc7df66d209419 (content commit); blob a9f1e30700fec753d5e6c66de4d2eaf6288a7989
+- AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md — 1c1ff1bd95e40c0edf444f41ee7110199e216c88; blob 6c0cc9391c7f08f76f0b99b1ac44544ec5ed72d4
+- WORLD_DISTRICT_BIBLE.md — c8ff439b918ec73c11824d302851b2dfb178595f; blob a483c226a4afda1e7b01161795f643510eedb451
+- WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md — 601ee23d0d21e7627a2aeb6b2251940cdf6ed219; blob e7940b1f19860ce8d2996f69bc5ee15728bc019c
+- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md — a1e8205545d11c0434c99a7933541124bd9dde52; blob da3d0681b838ec3a6365e30d17d668ada7665043
+- CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md — 0052b08b2248807c6dd916b609bf8f08229793bc; blob 0010a4fefe1a916a544238c40f9e5d908fd73cb7
+- SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md — b61ebdabfb52a75b3d93f15fce10df0468f66e03; blob 53a4a210d7594cde8ff3bccc34198b39e1af7d61
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 946f77075752ffa21022e3c04e759213b980fa13; blob e971c63061eca6da62deefa6233362f1ec7d32ed
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — b6963e757a6455045bd29b3d2bab0d9345d926a2; blob 4d29dd19202cd1aca328e3c554261d28ed380fce
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update follows the verified content HEAD above.
+
+**Validation:** targeted static cross-document review of identity, owner boundaries, custody, idempotency, lifecycle and restore dependencies. No automated validator, runtime/save-load, migration, failure-injection, simulation, playtest, usability or performance test was run.
+
+**Score/status:** 79/100 documented design coverage, unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. No score increase is claimed because exhaustive reference closure, typed schemas, executable validation and evidence gates remain open. Approved MVP envelope, payload, synchronous behavior and restore order remain unchanged. All new full-game rules remain Proposed.
+
+**Unresolved / next action:** conduct a broad content-roster and narrative continuity audit across main/side quests, dynamic events, character cast, faction dossiers, district/building catalog and timeline truth ledger. Reconcile named references to one canonical owner and scenario availability; identify missing outcomes and dead-end dependencies without inventing real-world geography or expanding MVP.
+
+---
+
+
 ### Checkpoint BAK — W7 Stable identity lifecycle and compatibility resolution (2026-12-30)
 
 **Branch:** `docs/documentation-organization-2026-12-29`
