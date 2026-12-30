@@ -65,7 +65,7 @@ Do not assume:
 - that all communities accept the same exchange medium;
 - that any specific faction controls a particular supply chain;
 - exact authored city layout or district placement; the city itself is fictional and compact;
-- exact community population sizes and scenario-specific final stock instances; the 1 FDSU + 1 WDSU per adult/day demand baseline, physical-item conversion, and bounded per-building stock ranges are proposed in Sections 7.1.2–7.1.4; final population totals and production yields remain open;
+- final scenario-specific stock instances and population realization; proposed community ranges/defaults are in FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md 3.3.1, and crop/animal yield ranges are in AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md 6.4.2 and 8.5.1; all remain Proposed pending final review/balance;
 - a guaranteed source of fuel, ordinary medicine or ammunition. Food and safe-water access follow the protected opening balance and multi-route fairness rules in Section 7.1.4. The special Zombie Infection medicine has its separate one-entitlement discoverable path and non-duplicating fallback;
 - that pre-collapse commercial prices remain meaningful after collapse.
 
@@ -335,7 +335,7 @@ The following ranges are starting content bands for one building instance. They 
 | Starting home | Exactly 2 FDSU + 2 WDSU | 0–1 basic hand-tool set; 0–1 dressing packet | Authored opening balance; not rerolled on reload. |
 | Shared community hall/shelter | 2–4 FDSU + 2–4 WDSU per assigned adult | 1–3 general tool sets; 1–3 dressings; 0–2 general medicine doses per site | Community-owned protected reserve; assigned population determines total, not arbitrary container loot. |
 | Small medical center | 0–2 FDSU + 1–3 WDSU | 3–6 dressings; 2–4 general medicine doses; 1 reusable medical kit | Controlled finite stock. Special infection medicine only if this is the selected entitlement source. |
-| General grocery | 8–20 FDSU + 4–12 WDSU | 0–4 FDSU of fresh produce, subject to batch state | Food/water retail is finite; no automatic restock. |
+| General grocery | 8–20 FDSU + 4–12 WDSU | 0–4 FDSU of fresh produce included in the food total, subject to batch state | Food/water retail is finite; no automatic restock. |
 | Main workshop | 0–1 FDSU + 0–1 WDSU | 1–3 general tool sets; 2–5 each across wood/metal/mechanical components; 1–3 lubricant units; 0–5 L fuel | Stock follows workshop use and recorded deliveries. |
 | Warehouse/cargo storage | 0–20 FDSU + 0–20 WDSU, only if manifest supports it | One primary manifest category 6–20 standard units; optional secondary category 0–8 | One or two coherent cargo categories, not a random warehouse of every rare item. |
 | Small municipal utility facility | 0–1 FDSU + 0–2 WDSU | 2–5 electrical packs; 2–4 batteries; 1–3 mechanical packs; 0–8 L fuel | Tied to the actual utility node and its recorded service stock. |
