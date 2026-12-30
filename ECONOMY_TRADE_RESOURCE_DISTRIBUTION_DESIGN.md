@@ -381,6 +381,25 @@ Classify sources as:
 
 Renewable does not mean unlimited. Soil, water, growing time, environmental conditions, labor, and infrastructure constrain output.
 
+### 8.4.1 Resource source classes mapped to the active roster — PROPOSED
+
+| Source class | Current roster examples | Replenishment rule |
+|---|---|---|
+| Finite authored/site stock | Packaged/preserved food, safe/untreated water in containers, medical supplies, special infection medicine, weapons/ammunition, batteries, tools, clothing, fuel, mechanical/electrical components | Depletes through pickup/consumption/transfer. No automatic respawn. New stock requires recorded delivery, authored placement, production or recovery. |
+| Conditional renewable production | Potatoes, beans, cabbage, tomatoes; poultry eggs; goat milk | Requires viable plot/group, season/climate, water/feed, labor, care, time and storage. Output is bounded and can fail or pause. |
+| Processed/produced stock | Prepared meals, preserved food, treated water, compost, repaired components | Requires declared inputs, capability/station and work order; outputs commit once. Processing does not create net resources without inputs. |
+| Recovered/recycled stock | Scrap/materials from dismantling, salvage and repair recovery | Requires an actual source object and valid recovery process; recovery yield is bounded and source state persists. |
+| Service capacity (not inventory) | Medical care, repair labor, transport, watch/security, treatment slots | Exists only while qualified staff, time, equipment and operating conditions are available. It cannot be looted or stacked as an item. |
+| Knowledge/access (not inventory) | Route knowledge, hazard reports, trusted introduction, access permission | Changes only through observation, communication, authority or a recorded agreement. A physical paper/key may be an item; the learned fact/permission is not. |
+
+**Finite versus renewable guardrails:**
+- The presence of a farmstead does not guarantee active crops, harvest or animal output.
+- Crop and animal outputs stop or decline when water, feed, labor, shelter, care or seasonal conditions fail.
+- Water sources are renewable only when the environment/water system explicitly supports a replenishment process; a container of water is finite.
+- Food preservation changes storage life/handling, not the amount of food created.
+- Dismantling converts an existing object into bounded recoverable materials; it does not create unlimited raw materials.
+- Special infection medicine remains a rare finite item with the Survival system's one logical guaranteed-access entitlement per valid world seed; this entitlement must never duplicate a dose.
+
 ### 8.5 Service capacity
 
 Medical care, repair, transport, and security are capacity-limited services rather than item stacks. They require staff, skills, equipment, time slots, and operating conditions. A community cannot promise more service than it can deliver.
