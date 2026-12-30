@@ -51,7 +51,7 @@ The following are controlling:
 
 Do not assume:
 - a real-world city or country; the setting is a fictional compact city;
-- the exact fictional climate or starting season; the calendar uses 12 Gregorian months, 365 days in a common year and 366 in a leap year; the four seasons follow three-month calendar blocks of unequal real-world length;
+- the opening season or starting weather; the proposed fictional temperate climate is defined in WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md §7.7; the game calendar presents one seasonal cycle in Gregorian or Solar Hijri form without changing world time;
 - exact crop, livestock, fish or wild food species;
 - crop yields, growth durations, spoilage rates or nutrition values;
 - guaranteed fertile land, reliable irrigation or safe water;
@@ -612,7 +612,7 @@ Rules:
 - The water/resource system owns water stock and quality.
 - Agriculture applies only crop-specific environmental suitability rules.
 - The same environmental condition must not be applied twice through both a global multiplier and a local plot modifier.
-- No exact starting season or climate is inferred from the current design; the Gregorian calendar defines month and season boundaries but does not impose crop-specific daily planting schedules or mandatory crop suitability chores.
+- The proposed temperate four-season climate profile is defined in WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md §7.7; the opening season and opening weather remain undecided. Agriculture uses broad seasonal crop windows and does not impose crop-specific daily planting schedules or mandatory suitability chores.
 - The approved temperature boundaries for human survival are not automatically crop thresholds.
 
 ### 13.1 Weather events
@@ -836,7 +836,7 @@ Record target hardware, active plots, animal group count, settlements, scheduled
 ## 21. Open production tasks
 
 Delegated tasks:
-- define a compact crop roster consistent with the eventual world climate and geography;
+- validate the selected compact crop roster and its seasonal windows against the proposed fictional climate profile;
 - define food resource categories and processing outputs;
 - prototype one small plot and one community-scale production site;
 - define the minimal animal husbandry scope, if it offers enough value to justify cost;
