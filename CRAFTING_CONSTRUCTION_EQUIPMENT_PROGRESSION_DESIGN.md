@@ -193,9 +193,14 @@ The following common defaults complete the design-level fields for the nine §4.
 | RCP_COMPOST_PLOT_01 | recipe.family.soil_compost_preparation | None separately specified; eligible plot/action capability | N/A | 1 eligible worker |
 
 **Output quality and risk**
-- No recipe adds an independent quality bonus, grade roll, contamination state or risk event beyond the owning input/output domain rules. Food and water safety remain owned by Survival/Water; item freshness by Economy/Storage; repair condition by Inventory; plot readiness by Agriculture; construction placement by World/Building.
-- A recipe with an output batch inherits only the quality/safety facts explicitly defined by its input and owning domain. If the owner has not defined a quality transition, record it UNKNOWN and block release of that recipe record rather than silently assuming a perfect output.
-- Risk/noise/heat/exposure tags are N/A unless an owning system defines an actual emitted event. Do not invent a hazard solely because a recipe name suggests one.
+- No recipe adds an independent quality bonus or random grade roll. Food and water safety remain owned by Survival/Water; item freshness by Economy/Storage; repair condition by Inventory; plot readiness by Agriculture; construction placement by World/Building.
+- RCP_FOOD_MEAL_01 commits a prepared-meal batch only when the ingredient is not Spoiled/Unsafe and the selected water input has valid safe provenance. The new batch starts Fresh and follows the existing proposed prepared-meal window (24 hours Fresh + 24 hours Use Soon) from Economy §9.2; ingredient and water provenance are retained.
+- RCP_WATER_TREAT_01 emits treated-water output only after the authoritative Water system confirms the treatment result safe. The output retains source and treatment provenance and uses the same +40 Thirst effect as packaged safe water; a failed/unknown safety result produces no treated output.
+- RCP_FOOD_PRESERVE_01 accepts only Fresh or Use Soon produce, rejects Spoiled/Unsafe input, and commits the existing shelf-stable preserved-food definition. It does not create additional food quantity or a separate nutrition/quality bonus.
+- RCP_TOOL_REPAIR_01, RCP_WEAPON_MAINT_01 and RCP_GEAR_REPAIR_01 restore at most one target condition band per successful work order. RCP_WORKSHOP_REPAIR_01 clears one explicitly compatible diagnosed fault and does not add routine durability or charge.
+- RCP_SHELTER_BUILD_01 creates the exact construction module instance defined by its module profile; initial integrity, host compatibility and placement state are owned by Construction/World, not a recipe quality roll.
+- RCP_COMPOST_PLOT_01 changes only the eligible plot's prepared-for-next-cycle state; it does not directly multiply yield or create an item output.
+- Recipe-level risk/noise/heat/exposure tags are N/A in the baseline. Actual risk is derived from the validated site, weather, visibility, station and work context under §16 and the owning Environment/AI systems; it is not a fixed penalty attached to every recipe.
 - Destination capacity, exact input reservation/consumption, cancellation, interruption, exactly-once completion and persistence remain governed by §§4.2, 5.1 and 6.1.
 
 These defaults are Proposed design completion for the nine representative records, not approved Canon. Exact output-quality transitions and any recipe-specific risk events remain explicit domain-owner decisions.
