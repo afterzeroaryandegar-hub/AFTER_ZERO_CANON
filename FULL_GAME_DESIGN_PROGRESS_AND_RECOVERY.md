@@ -900,3 +900,74 @@ Added a representative quantitative recipe sheet for the nine approved recipe fa
 **Current status:** W4 now has the proposed 50-item roster, 50 weight/stack rows, nine recipe families and representative quantities/durations, three workstation classes, four crops, two animal groups, three vehicles, 18-building distribution and finite/renewable source model. Remaining W4 tasks include validating the quantitative baselines, defining condition bands where meaningful, and tuning vehicle capacities/fuel/repair and loot placement. W3 and W5–W7 remain incomplete; W1 remains in progress. Full-game design remains NOT 100%. No implementation is authorized.
 
 **Exact next action:** complete the vehicle quantitative baseline: cargo weight limits, passenger protection/seat rules, fuel capacity and distance-consumption bands, condition/repair thresholds and recovery limits for the three archetypes. Keep the three archetypes only and align every numeric value with the 20 kg player inventory baseline and the compact city road topology.
+
+
+### Checkpoint AB — Consolidated W4 status and recovery point (2026-12-30)
+
+This checkpoint consolidates the work completed after Checkpoint AA and is the mandatory resume point for the next chat/session.
+
+**Additional completed work since AA:**
+1. Refined the active item/resource roster to 50 functional definitions; removed the unsupported standalone antiseptic item because no distinct approved gameplay effect justified it.
+2. Added physical-vs-abstract ownership boundaries: carried items, bulk/site stock, service capacity/labor, knowledge/access and world objects are separate state classes with single-writer ownership.
+3. Added nine bounded recipe/work-order families and three actual workstation classes; medical locations and farm plots are not crafting workstations.
+4. Aligned the economy/resource model to exactly four city areas and added an 18-row building-archetype distribution matrix.
+5. Defined finite authored stock, conditional renewable production, processed stock, recovered stock, service capacity and knowledge/access source classes.
+6. Protected food/water routes and the special infection medicine access entitlement across valid scenarios/seeds without guaranteeing arbitrary loot drops or duplicating a medicine dose.
+7. Bounded the vehicle roster to exactly three archetypes: compact passenger car (4 seats), utility pickup (4 seats), light cargo van (3 seats); one common vehicle-fuel family, no additional vehicle classes. Vehicle ownership is never mandatory for a main quest or ending.
+8. Added cross-system item identity mapping: five weapon roles, two ammunition families, four crops, poultry eggs, goat milk, seed/compost/feed, vehicle repair materials and recipe outputs all reuse the existing 50 item IDs. Baseline animal breeding and slaughter/meat production are excluded.
+9. Added initial weight/stack values for all 50 item IDs, reconciled to the approved 20 kg base inventory, +10 kg standard backpack and encumbrance thresholds. All values remain Proposed/Needs Validation.
+10. Added nine representative quantitative recipes/work orders with input/output quantities and in-game durations; all referenced IDs were validated against the active item roster.
+
+**Verified current quantitative checks:**
+- Active item/resource definitions: 50 IDs, 50 unique.
+- Item weight/stack entries: 50 rows, 50 unique; no missing or extra IDs.
+- Building distribution matrix: 18 archetype rows.
+- Combat roles: 5 weapon + 2 ammunition roles.
+- Vehicle archetypes: exactly 3.
+- Recipe sheet: 9 recipes; 15 distinct referenced item IDs; all resolve to active roster IDs.
+
+**Content commit references recorded in this branch history:**
+- Item/resource ownership boundary: 60aecb7c80b2edaeca7f88a422ab14390a7bd9fe
+- Crafting recipe families/workstations: 6da2867323e93907eae3d56e717e957a043dd6b7
+- Economy ownership alignment: 12d81072b9fcd8bfc8d03c0a8c4eb2077f2dbc12
+- Survival item bindings: 6370ca9c1fc26101816547b571a13dca5060b0fe
+- Framework roster count correction: 632b77c7280b90b3108fd4a6b9542340c7dae04c
+- Four-area resource distribution matrix: f69b288ee9ee591e586a7d892d972bfd8b8bbdad
+- Finite/renewable/service source classes: 0139c06dfa49f9eda4ed1ba055a332e8ad9b2e2f
+- World four-area/landmark correction: 36cfea874f26d824cd8644e6569c4fa627e7f2cf
+- Three vehicle archetypes/fuel baseline: 3aca7a606e21a9a481fd9e247328da0aec94b334
+- Vehicle fuel crosswalk: 05dd5efa59bcd8fa1617d6af31829f87bea187d7
+- Vehicle distribution/scenario availability: 571e3960405c9e2145173e513580fe931f339c51
+- Vehicle repair part crosswalk: 196b8d50275984baf9124020e1d1803c01665cfd
+- Item/domain crosswalk: e7ad46602977d44c8518a2f1040d3b7f128b0fbb
+- Animal output/reproduction boundary: 6fae74a044e7503b2585252e620eeb738eceab3d
+- No breeding simulation clarification: 8c9cd73b1bdf3a57a58bf83cc11f4a1d979566da
+- Proposed item weights/stack table: 7e327ea84880e38b32d2d55ab2638fc9265ab83b
+- Item catalog reference reconciliation: 49c0a49cb18d11fd981d28197908f302d26d983a
+- Quantitative recipe/work-order sheet: b72883d27b69e17019135f2eb22fb33b906d505f
+
+**Current exact GitHub state when this checkpoint was written:**
+- Branch: docs/documentation-organization-2026-12-29
+- Repository: afterzeroaryandegar-hub/AFTER_ZERO_CANON
+- Recovery log blob before this checkpoint: 43789b4a7b0d4b1beb27bf99b337c6c22cc663ea
+- Audit blob before this checkpoint: 197b1fbff5000bcdb64dd742f5a8e2bb641d5d18
+- Item catalog blob: f49af4cd1a2bb54a07453cbb646fb95660acd63e
+- Agriculture design blob: 0abdb4ac75926f75a806db450247807423eb2c48
+- Vehicle design blob: 25b6974e244404c4555217d1287e33b3973a9412
+- Economy design blob: 20fba684d9c4e52ebb4533cf50c1d59d9f3e6f95
+
+**Open work remaining in W4:**
+- Vehicle quantitative baseline: cargo capacities, fuel capacities/consumption, condition bands, repair quantities/time, recovery limits.
+- Recipe balance validation across scarcity and work time.
+- Per-item condition profiles only where they change decisions.
+- Loot placement and stock quantity balancing by building/scenario.
+- Reconcile item/vehicle values with survival, movement, combat, economy and community consumption.
+
+**Work packages still open:** W1, W3, W4, W5, W6 and W7. W2's main cast/quest/world content has been substantially authored, but its whole-story/ending integration still needs the final W7 cross-check. Full-game design is **NOT 100% complete**. No implementation, production or Godot work is authorized before full design completion and the user's final review/approval.
+
+**Exact next action for a fresh session:**
+1. Fetch this branch's latest HEAD and this recovery log before doing anything else.
+2. Fetch GDD.md Sections 19.3.1 and 19.3.2 plus VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md Sections 4–8.
+3. Define the quantitative baseline for the three vehicles only: cargo weight, fuel capacity/consumption over the compact city, operational condition, repair and recovery. Do not add archetypes or expand the city.
+4. Update the vehicle design, then this recovery log and completion audit in the same work batch. Verify all values and IDs; record exact commit SHAs and blob SHAs.
+5. Continue W4 only after this checkpoint; do not reopen completed roster/ownership decisions unless a concrete contradiction is found.
