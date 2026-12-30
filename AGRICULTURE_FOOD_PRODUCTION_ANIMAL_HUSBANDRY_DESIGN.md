@@ -448,6 +448,7 @@ Animal production is a small supplemental source, not a replacement for scavengi
 
 - These are group-level planning quantities, not per-animal simulation values. Use clean water suitable for animal care; it need not be counted as human-safe drinking water unless the water authority independently validates that quality.
 - Economy/Infrastructure owns the physical litre stock, source quality, reservation and draw ledger. Husbandry requests and consumes the quantity once per daily care interval; no second WDSU debit is applied.
+- Animal-care reservations use dedicated production-water stock or accessible water above the 2-day protected human drinking reserve. If this is unavailable, care/production becomes constrained; do not silently take the protected reserve or create substitute water.
 - Rainfall does not automatically satisfy animal clean-water demand. A captured rainwater source may satisfy it only after an explicit collection/storage transaction and a valid quality state.
 - If clean water is unavailable, care status becomes constrained and production pauses under the existing no-output-without-critical-input rule. No implicit substitution from the human drinking reserve is allowed.
 - The proposed values are intentionally simple starting profiles; validate them against feed/output cadence, group size, storage, drought and community resource balance before approval.
