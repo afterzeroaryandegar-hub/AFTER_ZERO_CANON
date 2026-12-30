@@ -189,7 +189,7 @@ Maintain a traceability register with:
 
 ## 7. MVP 0.1 acceptance test suite
 
-The following suite maps directly to MVP.md. It is the required vertical-slice acceptance baseline; detailed implementation tests may be added without expanding scope.
+The following suite maps directly to MVP.md. The requirement-to-owner/test/evidence mapping is maintained in [MVP_ACCEPTANCE_TEST_TRACEABILITY.md](MVP_ACCEPTANCE_TEST_TRACEABILITY.md). It is the required vertical-slice acceptance baseline; detailed implementation tests may be added without expanding scope.
 
 ### MVP-AT-01 — Complete session start and finish
 
