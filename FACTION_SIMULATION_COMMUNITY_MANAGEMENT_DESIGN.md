@@ -481,6 +481,26 @@ The player should not receive hidden exact relationship scores or private belief
 
 A consequential diplomacy or conflict response requires a traceable chain: a known cause or credible report; receipt of that information by the affected community; a relevant obligation, policy, access rule or threat; feasible capability and response; and authorization under the current governance model. Responses should normally progress through communication, restriction, negotiation, mediation or withdrawal before coercion. Violence must never trigger solely from a hidden relationship score. Record the cause, evidence and decision authority for every consequential change.
 
+### 6.5 Three-community interaction matrix — PROPOSED
+
+The three initial communities have distinct dependency surfaces, but no pair begins as an automatic ally, enemy or treaty partner. The default relationship stance is **cautious/undetermined** until scenario-authored evidence, witnessed conduct or a committed agreement establishes a more specific state. Each relationship remains directional and multi-dimensional under §6.1.
+
+| Community pair | Primary interaction surfaces | Valid cooperation opportunities | Default constraints and non-automatic outcomes |
+|---|---|---|---|
+| Common Ground ↔ Relay Network | Medical/care support, food/water assistance, communications, route and delivery coordination | Request/offer aid, negotiate a delivery, exchange verified information, request passage, coordinate an escort or medical transfer | No automatic route access, free stock transfer, shared membership, shared bed assignment or assumed service capacity; each delivery has a manifest/custody record |
+| Common Ground ↔ The Works | Repair, maintenance, limited production, medical support, material and labor exchange | Request a repair/service, trade materials or output, negotiate a work order, request safe access to a workshop or care facility | No automatic labor assignment, material reservation, ownership transfer, guaranteed repair slot or release of protected reserves |
+| Relay Network ↔ The Works | Cargo movement, vehicle/route repair, infrastructure maintenance, parts and fuel exchange | Negotiate a shipment, repair service, route inspection, escort, parts trade or infrastructure work order | No automatic cargo custody transfer, route control, vehicle ownership transfer, repair completion or unrestricted industrial access |
+
+**Pairwise resolution rules:**
+- Every pair may use the interaction categories in §6.3, but each request is checked against the receiving party's local authority, capability, stock, route/access state, current obligations and evidence.
+- The relationship vector is stored per direction (A's view of B and B's view of A). Trust, reputation, trade access, territorial access, security posture, obligations and knowledge do not collapse into one score.
+- A pair's primary dependency surface does not grant authority over the other community's people, stock, beds, buildings, routes or services.
+- Aid, trade, service, passage and joint-operation agreements require named parties/authorized representatives, scope, exclusions, resource/time commitment, validity, verification, breach and termination rules under §6.4.
+- A failed or refused request creates no hidden hostility by itself. Any relationship change requires a recorded cause and proportionate, observable evidence.
+- Scenario-specific opening trust, access, obligations or conflict must be authored as explicit start-state records. Do not infer them from faction identity, location or the pair's primary interaction surface.
+
+This matrix covers the three possible initial community pairs only. It does not create a fourth initial faction, a universal alliance system or automatic resource/territory sharing.
+
 ## 7. Territory, access, and influence
 
 ### 7.1 Territory is layered
@@ -636,6 +656,29 @@ The player may intervene, revise policy, or accept the autonomous decision. The 
 - active task;
 - completed outcome;
 - failed or blocked task.
+
+### 9.4.1 Decision autonomy and player-approval matrix — PROPOSED
+
+Autonomy is a rule for who may authorize a decision, not a hidden community-wide obedience score. Routine work proceeds without repetitive player confirmation; high-impact decisions remain with the relevant community authority; emergency exceptions are scoped and reviewed.
+
+| Decision class | Autonomous execution condition | Player/leadership notification | Approval or authority requirement |
+|---|---|---|---|
+| Routine care, stock rotation, ordinary maintenance, assigned gathering/production and local patrol | Within accepted policy, available labor, safe route, valid tools and capacity; no protected-reserve breach | Surface blockers, shortages, injuries or material deviations | No player approval when already delegated; a task owner cannot exceed their domain permission |
+| Routine trade or service exchange | Only within delegated scope and only from stock above reservations, commitments and the protected reserve; tradeable surplus follows Economy §5.4.1 | Report committed value, delivery/verification and remaining coverage | Authorized representative required for new/changed obligations or any protected-reserve use |
+| Admission, guest hosting, membership transfer or expulsion | Never auto-committed solely by simulation; checks may be prepared automatically | Show invitation, bed/support capacity, coverage and receiving-party response | Receiving community acceptance and scoped membership authority; all bed, supplier and stock participants must validate before atomic commit |
+| Protected-reserve release, rationing or emergency allocation | No routine autonomous release | Immediate warning with projected coverage and consequence | Explicit authorized emergency decision with cause, scope, amount, duration and review; no silent global ration slider |
+| Treaty, long-term agreement, territorial access or shared infrastructure commitment | Routine status updates may proceed under an existing agreement | Notify parties of delivery, breach, expiry or review | Authorized representatives of all parties; scope, exclusions, resources, time, verification and termination must be recorded |
+| Evacuation, relocation, raid or lethal joint operation | Only a previously authorized, bounded emergency policy may trigger immediate life-saving action | Immediate alert and post-action report | Relevant security/leadership authority; emergency action must have a recorded trigger, limited scope and expiry/review |
+| Player override or reprioritization | The player may issue only within their current role/delegation and available resources | UI identifies authority, cost, risk, duration and reversibility | Outside the player's authority, present a request to the authorized decision-maker; never silently grant command |
+
+**Autonomy state transitions:**
+- **Routine:** all capability, authority, resource, access and safety gates pass; the task executes under existing policy.
+- **Notify:** the action remains valid but crosses an operating target, creates a meaningful obligation, or needs a review; execution may continue only if the existing delegation permits it.
+- **Approval required:** a new high-impact obligation, protected-reserve use, membership change, treaty, territory change or operation exceeds delegated authority.
+- **Blocked:** a hard gate fails; no stock, membership, slot, obligation or task outcome is committed.
+- **Emergency exception:** a named life-safety/security trigger permits only the minimum necessary action; it records cause, scope, consumed resources and review/expiry.
+
+Refusal remains exceptional and cause-based under §9.4: serious danger, conflicting duty, personal boundary, incapacity or loss of legitimacy. The UI distinguishes recommendation, accepted plan, active task, completed outcome, blocked task and failed outcome. The matrix does not add per-survivor micromanagement or require confirmation for routine reversible work.
 
 ### 9.5 Avoiding management overload
 
