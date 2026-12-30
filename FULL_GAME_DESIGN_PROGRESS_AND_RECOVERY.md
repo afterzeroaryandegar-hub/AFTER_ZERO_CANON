@@ -405,3 +405,30 @@ Reconciled the proposed ending framework with the approved GDD rules for permane
 **Current status:** W2 remains in progress. Ending and succession logic is now specified at the narrative/character/quest level, but must still be reconciled with community state definitions, actual scenario population, the community/economy systems and full-game persistence. W1 remains in progress; W3–W7 remain pending/in progress as recorded in the completion audit. Full-game design remains **NOT 100%**. No implementation is authorized.
 
 **Exact next action:** audit the ending family indicators against the existing GDD community/settlement state vocabulary and the narrative quest catalog. Ensure no numeric threshold or capability is invented twice. Then define scenario-presence rules for the three proposed communities and seven named characters, including cases where a community or named person is absent, dead, missing or never discovered. Update the scenario/world docs and checkpoint.
+
+
+### Checkpoint N — Scenario-specific community and cast availability (2026-12-30)
+
+Completed the scenario-presence design unit using the three existing GDD starting scenarios. The same four-area map and starting home are retained; only initial human presence, threat, resource access and route/service conditions vary.
+
+**Scenario profiles added to WORLD_DISTRICT_BIBLE.md Section 13.1:**
+- **S01 — Quiet Neighborhood:** no organized community contact is guaranteed in the starting area; all three communities may be discovered later. Absence/unconfirmed presence is not treated as death.
+- **S02 — Signs of Life:** all three primary communities are active and discoverable, with limited services and routes; this remains the default proposed scenario.
+- **S03 — Local Siege:** all three communities remain in the world, but local threat, route disruption and service damage put them under pressure.
+- Named-character availability is explicitly constrained per scenario. The seven-person cast is not guaranteed to appear simultaneously or at the opening; Rowan remains optional. Character state distinguishes active/present, active/absent, undiscovered, inactive/dispersed, missing/unconfirmed and confirmed dead.
+- Seed variation cannot silently reverse the authored scenario's major community or named-character state.
+- Main quest and Character Bible now point to the scenario matrix as the authority; no additional faction or cast is introduced.
+
+**Files changed:**
+- WORLD_DISTRICT_BIBLE.md — added Section 13.1 scenario community/cast start-state matrix.
+- MAIN_QUEST_CATALOG.md — made the world scenario matrix authoritative for quest availability.
+- CHARACTER_BIBLE.md — added the scenario actor-availability cross-reference.
+
+**Content commits:**
+- World scenario start states: fa035c892638e8c85313160a1ffab253a8fc5485
+- Quest scenario cross-reference: a507620c763f7a6daeb08119d3cc07f009f92930
+- Character scenario cross-reference: 22212009dae0310fa93529ae1a977fcb0dd9d0bf
+
+**Current status:** W2 is closer to completion but remains in progress. Scenario presence, cast, city archetypes, ending-family conditions and succession rules are drafted; remaining integration includes verifying community functional-state definitions, scenario-specific building occupancy/ownership, event and quest fallback behavior, and consistency with W5 community/economy systems. W1 remains in progress; W3–W7 remain pending/in progress as shown in the audit. Overall design remains **NOT 100%**. No implementation is authorized.
+
+**Exact next action:** cross-check the newly defined ending-family indicators (functional communities, durable links, maintained shelter, essential local capabilities) against the GDD's existing community crisis/settlement rules. Define one shared categorical vocabulary for community viability and local capability without duplicating economy or population formulas. Then map those states to the three scenarios and ending evaluation.
