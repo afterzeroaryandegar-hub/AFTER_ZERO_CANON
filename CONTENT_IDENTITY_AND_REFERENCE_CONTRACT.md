@@ -41,10 +41,10 @@ A local key uses the same token grammar but is validated only within its declare
 | Content type | Definition namespace | Example shape | Notes |
 |---|---|---|---|
 | Building | `building.def.<family>.<archetype>` | `building.def.residential.starting_home` | Reusable building archetype |
-| Landmark | `landmark.def.<archetype>` | `landmark.def.water_tower` | Reusable landmark definition |
-| POI | `poi.def.<type>.<archetype>` | `poi.def.resource.medical_cache` | Reusable point-of-interest definition |
+| Landmark | `landmark.def.<archetype>` | `landmark.def.tall.silhouette` | Reusable landmark role from the owning landmark catalog |
+| POI | `poi.def.<type>.<archetype>` | `poi.def.resource.discovery` | Reusable POI role from the owning POI catalog |
 | Item | `item.<category>.<name>` | `item.food.preserved` | Reusable item definition |
-| Room archetype | `room.<function>[.<variant>]` | `room.storage.small` or `room.living` | Reusable semantic room type; the variant token is optional where the function token is already unambiguous |
+| Room archetype | `room.<function>[.<variant>]` | `room.storage` or `room.living` | Reusable semantic room type; the variant token is optional where the function token is already unambiguous |
 | Level brief | `level_brief.<family>.<purpose>` | `level_brief.res.starter.home` | Production brief, not runtime instance |
 | Construction project | `construction.project.def.<family>.<purpose>` | `construction.project.def.module.installation` | Authored project definition; project runtime identity is world-scoped |
 | Construction module | `construction.module.def.<family>.<purpose>` | `construction.module.def.utility.water_storage` | Authored module definition; placed module runtime identity is world-scoped |
@@ -78,6 +78,10 @@ A placed instance must resolve independently of runtime scene composition.
 The `world_id` and `placement_key` must each be valid tokens. A placement key is assigned by the authored placement/content record; it must not be derived from a mutable scene-tree index, node path, display name, or raw transform alone.
 
 For a fixed world identity and supported world-generation/content revision, the same logical placement must resolve to the same instance ID. If a new world-generation revision materially changes placement identity, compatibility must be handled explicitly; the loader must not silently bind old saved state to a different building.
+
+### 4.1 Route and route-segment identity — PROPOSED
+
+Routes are owned by the World/District route graph, not by landmark, POI, quest or vehicle catalogs. Do not introduce a parallel global `route.def` namespace merely to identify a path. A persistent route reference uses the owner-scoped tuple `(world_id, route_graph_owner_id, route_key, route_definition_version)`. `route_key` is authored by the route graph or produced from a stable domain-separated generation key; it must not be derived from display labels, array order, current path geometry or mutable coordinates alone. A route segment, when independently addressable for closure/access state, uses a distinct local key within the same route-graph owner and version. A journey or itinerary references the exact route tuple and owns its travel/transition provenance; it does not duplicate route topology. Route-graph changes that alter persistent identity or connectivity require an explicit version/compatibility disposition. This tuple is a Proposed owner-scoped reference shape, not a new global namespace or MVP requirement.
 
 ## 5. Building child identity: floor, room, portal and fixture
 
