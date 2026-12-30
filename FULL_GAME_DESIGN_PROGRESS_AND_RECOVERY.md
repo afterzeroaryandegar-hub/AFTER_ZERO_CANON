@@ -4996,3 +4996,28 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Exact resume point:** continue with PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md and the sections inspected immediately before this pause. Consolidate the existing survival/exposure numeric rules into one owner-aware table without inventing or silently changing canon. Trace temperature thresholds, exposure accumulation/recovery, hydration/nutrition/fatigue and infection/treatment timing back to their authoritative sections and dependent systems. Distinguish fixed approved values, derived formulas, tunable proposals and unresolved values. Then reconcile the W3.1 evidence in the Full Game Design Completion Audit and W7 review. Do not award the withheld point until all required fields and cross-system validation evidence are present.
 
 **Paused at user request. Do not resume until the user asks to continue.**
+
+### Checkpoint AW — Survival numeric contract completed; W3.1 design coverage closed (2026-12-31)
+
+**Repository:** afterzeroaryandegar-hub/AFTER_ZERO_CANON  
+**Branch:** docs/documentation-organization-2026-12-29  
+**Verified content HEAD before this recovery-log update:** a492e761a043a10325af4899353828508a327435.
+
+**Work completed since Checkpoint AU-2 / superseding the earlier AV pause snapshot:**
+- PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md §5.6 defines Proposed deterministic Fatigue interpolation: exact minute/world-time rates, approved anchors, rest/sleep semantics, cumulative valid sleep, interruption boundaries and partition-invariant large time steps. File commit: 9504f5e00426e567889f8a1a3bed19a630d62719.
+- Survival/Health §6.6 defines Proposed ExposureIndex accumulation/recovery, mutually exclusive cold/heat branches, explicit modifier tables, authoritative input ownership, positive accumulation during danger-temperature branches, recovery rules and exact threshold-crossing damage bands. File commit: 9504f5e00426e567889f8a1a3bed19a630d62719.
+- Survival/Health §6.7 consolidates Hunger, Thirst, Fatigue and ExposureIndex into one numeric/ownership/update/damage contract: range, units, depletion, thresholds, recovery, owners, inputs, UI projection, world-time precision, idempotent Health damage, non-stacking and FDSU/WDSU separation. File commit: df3c79a875dbc1525e92adee932f1ee33c3819c8.
+- QA cases and open tasks in Survival/Health were reconciled: design specification is present; deterministic scenario, balance, interruption, large-time-step and Product Owner approval gates remain open.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md regraded W3.1 from 4/5 to 5/5; W3 is now 20/20 and total documented design coverage is **97/100**, with 3 points withheld. Audit §93 records the rationale; §94 is current score authority. Audit commits: e8db1783f579300b8dab87acf6bb8c7523f094b3 (evidence update), 838ea7b1bfe0064b7c96db0e4957fb7aad486541 (W3.1 regrade), a492e761a043a10325af4899353828508a327435 (historical score label correction).
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md §89 removes W3.1 from the remaining-gap register; the three withheld points are now W4.2, W7.1 and W7.5. §95 records W3.1 closure and §96 records the current 97/100 score. W7 update commit: 4b88508ab5ecffa9ed9fe33bd209bec496067140.
+- W7 §90 duplicate W6.6 reconciliation prose was removed. Cleanup commit: 7b8b687027a05f6a7ed7c990f3913d6cecc1cf87.
+- Earlier Checkpoint AV's pause statement and 96/100 score are historical; the user resumed work, and this checkpoint supersedes that pause state.
+
+**Current score/status:** W1 10/10; W2 15/15; W3 20/20; W4 14/15; W5 15/15; W6 10/10; W7 13/15; **total 97/100, 3 points withheld**. Remaining design gaps: W4.2 per-entry definition fields, W7.1 exhaustive authority/reference consistency, W7.5 final gap-ledger/independent closure audit. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%. Approved Canon and MVP 0.1 unchanged. Fatigue/Exposure numeric proposals remain Proposed and require Product Owner approval and scenario/balance validation; no approved baseline or infection/treatment value was changed.
+
+**Validation boundary:** documentation-only. No Python, Godot/runtime, balance simulation, playtest, seed simulation, blockout, asset production, licensing, performance or QA tests were run.
+
+**Exact next action:** continue W4.2 with row-by-row validation of the 50 active items, 18 buildings, 3 vehicles, 4 crops, 2 animal groups and 9 representative recipes against typed definition schemas. Close exact building room/portal graphs and placed host/local anchors, module repair recipes, vehicle/animal fields and static schema/reference checks. Then complete W7.1 paragraph-level authority/reference reconciliation and W7.5 independent closeout. Do not claim W4.2 closed from nominal profiles alone.
+
+**Status:** active work may continue; this is a checkpoint, not a pause instruction.
+
