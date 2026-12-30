@@ -220,7 +220,7 @@ Proposed work-order lifecycle:
 9. Cancelled
 10. Failed / Invalidated
 
-A work order records a stable `work_order_id`; the exact `recipe_id` plus `definition_version`; its domain-record schema version where applicable; owner, location, typed input/source references, reservations, labor assignment, start time, progress basis, interruptions, output destination, output-claim references and final transaction IDs. A recipe definition version is not interchangeable with a work-order record schema version or the catalog/manifest revision.
+A work order records a stable `work_order_id`; the exact `recipe_id` plus `definition_version`; its domain-record schema version where applicable; owner, location, typed input/source references, reservations, labor assignment, start time, progress basis, interruptions, output destination, output-claim references and final transaction IDs. A recipe definition version is not interchangeable with a work-order record schema version or the catalog/manifest revision. Required skill/knowledge references and the labor-assignment identity must be explicit when a recipe actually requires them; do not infer a hidden specialist check from the recipe name.
 
 ### 6.1 Atomic input/output handling
 
@@ -237,6 +237,24 @@ Work duration should represent meaningful effort, not force the player to watch 
 
 Never complete work twice because of save/load, region activation, or repeated event delivery.
 
+### 6.3 Worker capability and task-readiness gate — PROPOSED
+
+Before input reservation and work start, the work-order owner must validate every assigned worker against the requirements declared by that recipe/job. Revalidate when work resumes, a worker is replaced, the location/facility changes, or a material prerequisite changes.
+
+The readiness check consumes authoritative read-only results from the owning systems:
+- Character/Progression: required skill/proficiency and character-held procedural knowledge, when explicitly required.
+- Survival/Health: current injury, illness, fatigue and physical ability relevant to the task.
+- Character/Social and Community/Faction: identity, location, availability, workload, assigned duties and willingness/authority where applicable.
+- Inventory: required tools, custody and condition; Economy/Storage: material availability and reservations.
+- Building/World: valid facility/site, supported capability and access; Time: valid work window and duration.
+
+All required gates must pass. If a required check fails or cannot be resolved, the work order remains Draft/Blocked or Paused as appropriate; do not consume inputs or create output. The UI/reason record should identify the blocker and its owning system without exposing unexplained numeric modifiers.
+
+If a worker becomes unavailable during execution, pause or invalidate according to the job's interruption policy. A replacement worker must independently pass the complete readiness check. Work-order progress remains with the work order only where its recipe/process explicitly permits handoff; the replacement does not inherit the former worker's skill, knowledge or learning progress.
+
+Character skill and physical condition are separate inputs. Apply each effect once; do not double-count injury/fatigue as a second skill penalty. Do not require specialist checks for a basic recipe unless its definition explicitly declares that requirement. Never consume rare inputs through an undisclosed hidden skill check.
+
+These are Proposed full-game gates. Exact skill thresholds, condition limits, handoff policy and numeric balance remain OPEN for recipe-level validation; MVP 0.1 unchanged.
 ## 7. Workstations and facilities
 
 Workstations should be introduced only when they create a meaningful spatial or capability constraint.
