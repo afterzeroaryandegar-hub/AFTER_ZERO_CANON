@@ -1056,6 +1056,14 @@ Integrity requirements:
 
 This document does not authorize a save schema change or implementation against existing persistence code.
 
+### 19.1 Recipe, work-order, construction and module-repair writer boundary — PROPOSED
+
+Crafting/Production owns immutable recipe definitions and versions, typed input requirements, output/effect specifications, work-order identity, progress, reservation references, completion/cancellation state and the single-use output claim until commit. Inventory or Economy/Storage remains the source owner of each physical input quantity/custody; Crafting cannot copy or directly mutate a second stock ledger. The destination owner creates the output quantity once after the validated completion transaction.
+
+Construction/Building owns construction-project identity, placed module instance identity, host/anchor reference, placement/operational/integrity/diagnosis/repair state and repair transaction identity. Building Content owns authored building/graph/room/portal/fixture definitions and candidate module-host bindings. The module definition and version plus repair-profile definition/version and its bounded fault vocabulary are immutable content references, not mutable placed-module state. World/Building owns the resulting building structural damage/destruction deltas.
+
+A repair transaction validates the exact module instance, definition/version, repair profile/version, diagnosis and fault ID, required tools/material reservations and current integrity band before commit. It changes the existing module instance once; it cannot create a replacement module, duplicate a repair outcome or directly edit raw stock. Save/restore preserves either the pending transaction with its original ID or its committed result. These clauses clarify ownership only and do not authorize a save-schema change or MVP scope expansion.
+
 ## 20. Balancing principles
 
 Balance against:
