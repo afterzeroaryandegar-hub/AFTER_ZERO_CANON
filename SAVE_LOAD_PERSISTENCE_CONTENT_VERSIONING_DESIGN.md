@@ -885,7 +885,7 @@ Document completion is not implementation, save reliability certification or app
 
 ---
 
-## 12. Persistent identity coverage and cross-domain restore gates — PROPOSED
+## 12.1 Persistent identity coverage and cross-domain restore gates — PROPOSED
 
 The restore contract must preserve the following distinctions and dependencies in addition to the registry in §4:
 
