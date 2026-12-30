@@ -847,3 +847,38 @@ For each manifest line, the declared quantity must reconcile across unreserved, 
 **Ownership:** Economy/Storage validates and commits site-stock reservations/debits/credits; Inventory owns physical stack quantity and custody while carried or in transit; Logistics owns shipment/manifest lifecycle and transition provenance; Vehicle owns physical vehicle state and capacity; World/District owns route topology; Trade owns agreement terms and obligations. Required source, destination, carrier, route and manifest references fail closed. A missing optional presentation reference cannot block or mutate physical custody.
 
 This is a minimal Proposed contract, not a distributed freight simulator. Exact serialized fields, line-allocation schema and transaction protocol remain implementation design work and must be failure-tested before runtime claims.
+
+### 12.2 Manifest-line contract and custody transaction sequence — PROPOSED
+
+The following is a logical contract, not a frozen serialized schema.
+
+**Shipment header references:**
+- world identity and stable shipment_id, plus the Logistics record-schema version;
+- one exact source owner/stock reference and one destination owner/location reference;
+- one carrier reference and, after dispatch, at most one active journey_id;
+- optional trade_agreement reference where a commercial agreement exists;
+- a collection of stable manifest-line keys unique within this shipment.
+
+**Each manifest line identifies:**
+- stable line key scoped to shipment_id (never array order);
+- exact item definition ID and definition_version;
+- positive declared quantity and unit;
+- one exact source lot/stack/cargo reference;
+- condition, quality, freshness or provenance reference where that item requires it;
+- source reservation and release transaction references after those operations commit;
+- current in-transit custody reference after dispatch;
+- committed delivery, return or loss transaction references for any settled portions.
+
+The declared quantity is the shipment commitment, not a second stock ledger. Delivered, returned, lost and remaining quantities are derived from committed participant transaction results; do not persist independent mutable counters in the manifest. If one item is drawn from multiple source lots/stacks, create separate manifest lines. A shipment has one destination and one active carrier/journey at a time; a different destination or multi-leg transshipment requires a separate shipment or a later approved design.
+
+**Transaction sequence:**
+1. **Prepare:** Logistics validates required identities, source availability, destination, carrier, route compatibility, item definition/version, quantity/unit and capacity. Creating a prepared record does not move stock.
+2. **Reserve:** Economy/Storage reserves site stock, or Inventory reserves carried cargo, using a stable transaction identity. The quantity remains at its source but is unavailable to competing operations.
+3. **Dispatch:** the source owner commits release/debit once; Inventory commits physical in-transit custody once; Logistics records In Transit only after participant results reconcile. Vehicle state changes only through its own owner and references the manifest.
+4. **Partial/full delivery:** validate exact in-transit custody, destination permission and capacity. One stable delivery transaction commits the exact portion; Inventory releases in-transit custody and Economy/Storage or Inventory credits the one destination. Logistics records the committed result. Replays return that result.
+5. **Return/loss:** return requires a valid receiving destination and a custody-credit transaction. Loss requires a supported causal event and an explicit terminal transaction; no silent deletion.
+6. **Cancel:** before source release, abort and release reservations. After source release, cancellation alone is invalid; all remaining quantity must be delivered, returned or causally recorded lost.
+
+A multi-owner operation follows Matrix §5.9: each participant validates and commits only its own domain state under the shared transaction identity. Logistics must not mark a shipment transition committed until all required participant results reconcile. Interrupted validated operations enter the declared recovery path; retries inspect the durable result before any write. This does not mandate a distributed transaction framework.
+
+All required source, destination, item/version, custody and carrier references fail closed. Optional trade, rumor or presentation references may be absent only under their declared policy.
