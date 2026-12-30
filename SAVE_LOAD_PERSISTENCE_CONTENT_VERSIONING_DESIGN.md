@@ -97,7 +97,8 @@ Every persistent system must publish a persistence contract.
 | Economy/storage | site/settlement stock quantities and projections, storage locations, reservations, transfer/trade ledger, support-demand inputs, and one food freshness batch record plus elapsed-exposure accumulator per batch | player-carried/in-transit item instances and their physical custody; non-food item condition/durability; community membership/bed ownership |
 | Crafting/construction | work-order identity, progress basis and output claim until commit; Construction owns placed modules/structural state | raw stock quantities, item condition and authoritative world/building identity |
 | Agriculture/husbandry | crop/animal process state and job references; emits harvest/production claims for destination transactions | physical food item quantity, custody or post-harvest freshness state |
-| Vehicle/logistics | vehicle state, journey state and custody-transition records | duplicate cargo item instances or quantities |
+| Vehicle | physical vehicle instance/archetype identity, condition, in-tank fuel, position, operational and access state; manifest references only | cargo item quantity/custody, shipment lifecycle and persistent journey state |
+| Logistics | journey/shipment identity and lifecycle, cargo manifest/line references, exact route references, progress, custody-transition provenance and delivery outcomes | physical cargo item quantity/custody, vehicle condition/fuel, route topology and site-stock accounting |
 | Narrative | quest/event state, discovered knowledge and rumor provenance | world truth not yet discovered |
 | Preferences | UI/input/audio/language settings | gameplay world state |
 
