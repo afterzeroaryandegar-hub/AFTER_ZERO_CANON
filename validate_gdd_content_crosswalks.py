@@ -259,6 +259,8 @@ def main() -> int:
     if undeclared_recipe_tags:
         errors.append(f"recipe functional tags are undeclared: {sorted(undeclared_recipe_tags)}")
 
+    if recipe_export_data.get("typed_quantity_contract", {}).get("schema_version") != 1:
+        errors.append("recipe JSON export missing typed quantity contract schema version 1")
     recipe_export_records = recipe_export_data.get("records", [])
     recipe_export_ids = [record.get("recipe_id") for record in recipe_export_records]
     expected_recipe_tags = {row[0].split()[0]: [tag.strip() for tag in row[1].split(";")] for row in recipe_tag_rows if len(row) > 1}
@@ -308,6 +310,10 @@ def main() -> int:
         typed_output_refs = {
             item.get("item_id") for item in output_spec.get("items", [])
         }
+        for output_item in output_spec.get("items", []):
+            quantity = output_item.get("quantity", {})
+            if not isinstance(quantity.get("value"), (int, float)) or quantity.get("value", 0) <= 0 or not quantity.get("unit"):
+                errors.append(f"recipe JSON typed output quantity invalid: {recipe_id}/{output_item.get('item_id')}")
         target_items = set(output_spec.get("target", {}).get("target_items", []))
         if not typed_output_refs.issubset(item_ids) or not target_items.issubset(item_ids):
             errors.append(f"recipe JSON typed output/target references unknown item: {recipe_id}")
