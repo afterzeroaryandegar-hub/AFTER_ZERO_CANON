@@ -398,7 +398,6 @@ This is the selected compact full-game content roster for design review. It repl
 | Proposed ID | Display/function identity | Key rule |
 |---|---|---|
 | item.medical.dressing | Wound dressing | Supports only the wound-care effects defined by the injury system. |
-| item.medical.antiseptic | Cleaning/antiseptic supply | No unsupported cure or infection-prevention guarantee. |
 | item.medical.general | General medicine | Supports General Illness recovery; doubles recovery speed per approved Survival rule; never cures Zombie Infection. |
 | item.medical.special.infection | Special infection medicine | Only the approved Zombie Infection state machine may consume it. |
 | item.tool.medical.kit | Reusable medical tool kit | A tool/capability item; supplies consumed during treatment remain separate. |
@@ -471,7 +470,28 @@ This is the selected compact full-game content roster for design review. It repl
 | item.animal.product.egg | Eggs | Output from eligible poultry groups; batch quality/safety rules apply. |
 | item.animal.product.milk | Milk | Output from eligible dairy groups; requires safe handling/storage. |
 
-**Roster size:** 51 functional item/resource definitions across eight categories. This is a bounded content target, not 51 mandatory loot drops, not a count of visual assets and not an MVP requirement. Resource stocks such as water, food, fuel and construction material may be represented as site/settlement quantities where they are not carried by the player.
+**Roster size:** 50 functional item/resource definitions across eight categories. This is a bounded content target, not 51 mandatory loot drops, not a count of visual assets and not an MVP requirement. Resource stocks such as water, food, fuel and construction material may be represented as site/settlement quantities where they are not carried by the player.
+
+### 6.10 Physical inventory versus abstract stock, services and world objects
+
+The item roster is not a mandate to represent every resource as a carried object. Use the following ownership boundary:
+
+| Representation | Examples from this catalog | Authoritative state |
+|---|---|---|
+| Player-carried physical items | ration, safe water, dressing, medicine, tools, weapons, ammunition, clothing, battery, portable light, local communication device, key, physical record | Inventory owns quantity, custody, carried weight and live item-instance condition. |
+| Batch/site/settlement stock | bulk food, water, fuel, raw/processed materials, seeds, compost, animal feed, eggs and milk | Economy/Storage/Agriculture owns stock quantity, batch quality, reservation, production and custody. A carried amount becomes an Inventory item only when physically transferred. |
+| Equipment entities | weapons, tools, protective gear, packs, portable devices | Item Catalog owns definition metadata; Inventory owns item instance/custody; Combat/Survival/Vehicle systems own domain behavior. |
+| Services and labor | medical care, repair capacity, transport, watch/security, work hours, treatment slots | Service/Community/Economy records; never fake these as inventory tokens. |
+| Knowledge and access facts | learned routes, trusted introductions, known hazards, access permissions | Knowledge/Access/Quest records. Only a physical paper/map/key uses an item definition. |
+| World objects / production sites | containers, doors, workbenches, crop plots, animal enclosures, vehicles, generators | World/Building/Agriculture/Vehicle systems own object identity and state; they are not carried items merely because the player can interact with them. |
+
+**Single-writer rules:**
+- Inventory does not own site stock or service capacity.
+- Economy does not duplicate physical item custody; it references the same source/destination stock records and transfer transactions.
+- Agriculture owns crop/animal production state and emits catalogued outputs; Economy/Storage owns the resulting stock after transfer.
+- Survival/Medical owns treatment eligibility and effects; item definitions only identify required consumables/tools.
+- Combat owns weapon handling/damage; Inventory owns the physical weapon instance and condition record.
+- A batch moved from a site to the player must be removed from site stock and added to inventory in one atomic transfer. No simultaneous availability.
 
 ### 6.7 Compact crop and animal archetype proposal
 
