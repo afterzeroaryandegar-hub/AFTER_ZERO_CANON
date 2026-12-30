@@ -553,7 +553,7 @@ The earlier candidate rows in Sections 6.1–6.5 are preserved for traceability.
 | item.animal.feed.generic | Map to item.animal.feed. |
 | item.animal.product.raw | Retired as a generic output; poultry/goat outputs use egg or milk. Any future meat output would use raw-ingredient provenance only after separate approval. |
 | item.tool.basic.utility | Map to item.tool.hand.general. |
-| item.weapon.mvp.basic | Retired as a generic full-game definition; the MVP may select one concrete approved item independently. |
+| item.weapon.mvp.basic | Retired; no new MVP-only weapon ID. If the MVP requires a physical weapon, reuse item.weapon.melee.improvised after Product Owner confirmation; otherwise the basic shove/escape action needs no weapon item. |
 | item.material.common.salvage | A loot/container bundle or economy stock abstraction, not an additional item definition. |
 | item.utility.container | A searchable-container/world-object definition, not a carried item. |
 
