@@ -53,7 +53,7 @@ The existing item catalog contains candidate item IDs; their presence does not a
 
 ### 3.1 Domain-owned identifiers versus global definition IDs — PROPOSED
 
-Some existing specialist catalogs use compact domain-owned identifiers such as FAC_COMM_001, CHR_NPC_001, VEH_PASS_01, CROP_POTATO, ANM_POULTRY, MQ-01, SQ-002 and DE-001. These are retained as owner-scoped domain identifiers in their current design documents; they are not all global definition namespaces and must not be reinterpreted as such.
+Some existing specialist catalogs use compact domain-owned identifiers such as FAC_COMM_001, CHR_NPC_001, VEH_PASS_01, CROP_POTATO, ANM_POULTRY, RCP_FOOD_MEAL_01, MQ-01, SQ-002 and DE-001. Recipe IDs (RCP_*) are owned by the crafting/recipe catalog and require their own exact definition_version; they are not global item IDs. These compact identifiers are retained as owner-scoped domain identifiers in their current design documents; they are not all global definition namespaces and must not be reinterpreted as such.
 
 - Faction/community IDs identify community records; Character IDs identify people; vehicle IDs identify vehicle archetypes; crop and animal IDs identify domain definitions; MQ/SQ/DE IDs identify narrative content records.
 - The owning specialist document remains responsible for the exact meaning, lifecycle, definition/version and reference contract of each family. A persisted reference must include sufficient owner and version context to resolve exactly.
