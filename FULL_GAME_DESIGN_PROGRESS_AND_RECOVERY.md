@@ -2695,3 +2695,36 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W5 remains IN PROGRESS pending GDD-level synthesis and checks against Character Bible, Progression, Persistence and the remaining Economy/Community rules. W4 remains open; W7 remains open; overall design is NOT 100%.
 
 **Exact next action:** reconcile institutional continuity and collective knowledge with Character Bible and Progression/Skills, then verify the save/persistence document and complete the W5 GDD summary without expanding MVP scope.
+
+
+### Checkpoint BV — W5 knowledge continuity and GDD synthesis (2026-12-30)
+
+**Work completed:**
+- Character Bible: separated personal knowledge, taught/shared knowledge, durable institutional records and collective rumor/belief; specified what survives death/absence and what does not.
+- Progression/Skills: defined knowledge provenance/scope/access and capability requirements; confirmed that records do not transfer tacit judgment, personal skill, private memory, traits or relationships.
+- Community Simulation: closed its former open design questions at recommendation level, including governance mapping, NPC membership, player membership exception, evidence-based relationship visibility, diplomacy gates, barter and management complexity.
+- GDD: replaced the stale three-to-four/four-role initial faction proposal with exactly three starting communities; integrated medical/watch/food-production roles; preserved player join/leave and independent-community creation as later player-driven states; added concise governance, trade and knowledge continuity summary.
+- W5 recommendation packet: corrected membership wording to preserve the GDD player-community exception.
+
+**Files changed:**
+- `CHARACTER_BIBLE.md`
+- `PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md`
+- `FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md`
+- `GDD.md`
+- `W5_DIRECTOR_RECOMMENDATION_PACKET.md`
+- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md`
+
+**Commits:**
+- Character knowledge boundary: `674606978adf6fbc176f5aa5322a5ea15cde3aca`
+- Progression knowledge/succession: `21cbe7b0df1a46c2548c087145a6897a4f3eeb56`
+- Community player-membership exception: `adc9036cc6956a513a0cb64af84df724e60bcb94`
+- GDD community synthesis: `f3a87e1894caadf4d298cfe51840ed477bc6bebc`
+- Community open-question resolution: `9042959b7f3b3d9bfdd2ab1c7fde433e694d7954`
+- W5 packet correction: `5340b7f2ff6068707699cea793255834ab32b8e0`
+- Audit update: `8ddedcaca92af62f81df0d12902eb9462bbc25fd`
+
+**Validation:** static document review and targeted cross-document conflict checks. No runtime simulation, UI test, economy balance test or Product Owner approval was performed.
+
+**Status:** W5 is substantially integrated but not closed. Remaining W5 work: verify population/needs/autonomy and reserve rules; validate the bounded management/UI model; check trade, agreements and resource transaction constraints; then run W7 whole-design integration. W4 remains open pending review/validation; W7 remains open; overall design is NOT 100%.
+
+**Exact next action:** inspect the remaining Community Simulation and Economy open-work items and ownership contracts, reconcile any contradictions with GDD and the cross-system matrix, and then prepare the W5 closeout evidence list. Keep Proposed values distinct from approved Canon.
