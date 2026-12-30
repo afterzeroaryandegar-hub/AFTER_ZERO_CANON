@@ -56,7 +56,7 @@ These are approved product decisions:
 
 ### 2.2 Proposals introduced here
 
-The three vehicle archetypes, seat counts, cargo roles and common-fuel simplification are now proposed in Section 4. Remaining proposals include driving inputs/handling, exact fuel capacity/consumption, mechanical condition thresholds, repair-part quantities, collision/rollover tuning, keys/access, recovery, fleet jobs, UI, persistence details and QA thresholds.
+The three vehicle archetypes, seat counts, cargo roles and common-fuel simplification are now proposed in Section 4. Remaining proposals include fine driving/handling tuning, collision/rollover tuning, keys/access, fleet jobs, UI, persistence details and QA thresholds. The baseline capacity, fuel, condition and repair values are proposed in Sections 4, 6 and 8.
 
 No proposal becomes canon merely by appearing in this document.
 
@@ -265,7 +265,7 @@ Refueling requires compatible fuel, available stock and permission, a valid cont
 
 Plausible sources include service/industrial locations, storage areas, abandoned vehicles, and community reserves where authored. Stock is finite unless an explicit renewable process exists. Access, contamination, containers, and transfer risk may matter.
 
-Fuel must not respawn because the player leaves, reloads, or waits. Communities cannot dispatch vehicles without reserving sufficient fuel or a valid abstract travel allowance. No exact abundance, starting quantity, or consumption rate is approved here.
+Fuel must not respawn because the player leaves, reloads, or waits. Communities cannot dispatch vehicles without reserving sufficient fuel or a valid abstract travel allowance. Exact starting stock and site abundance remain scenario/content data; per-archetype consumption is defined in Sections 4 and 6.3.
 
 ### 6.6 Empty tank
 
