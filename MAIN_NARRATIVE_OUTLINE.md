@@ -577,6 +577,8 @@ Dynamic events should be grounded in the world simulation. They are not random i
 
 The GDD approves multiple authored starting scenarios that vary initial regional, resource, threat and community conditions within the same world identity. This outline must therefore support scenario variants.
 
+The authoritative scenario start-state matrix for communities, named-character presence and building/access conditions is WORLD_DISTRICT_BIBLE.md §13.1–13.2. This outline consumes that matrix; it must not create a second or contradictory starting roster.
+
 For each scenario, production must specify:
 - Initial home and local conditions.
 - Nearby threats and resource availability.
