@@ -268,7 +268,9 @@ No live state is mutated in this phase.
 - instantiate authored world content;
 - restore world/interactable state;
 - restore environment and authoritative time;
-- restore player and inventory;
+- restore Economy/Storage site-stock records, reservations, transfer ledger and authoritative food-freshness batch records;
+- restore player identity and then Inventory carried stacks/cargo custody, resolving every perishable-food reference to its Economy-owned batch record;
+- reconcile cross-domain custody and transaction records before dependent community, work-order or logistics state is activated;
 - restore survivors/communities and their ownership relations;
 - restore active threats and vehicles as applicable;
 - restore pending scheduled work/events;
