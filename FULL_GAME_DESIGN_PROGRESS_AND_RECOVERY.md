@@ -2957,3 +2957,29 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Exact next action:** obtain the Product Owner's disposition for Decision 1 in the W5 review register, then apply only that explicit decision before proceeding to the next item.
 
+
+
+### Checkpoint BAF — Autonomous GDD completion workflow (2026-12-30)
+
+**Work completed:**
+- Recorded the Product Owner's instruction to continue all remaining GDD work without item-by-item approval pauses; consolidated review will occur after the design work is completed.
+- Added G-006 to DECISIONS.md. It authorizes autonomous design drafting, proposal selection and cross-document reconciliation while keeping unreviewed proposals Proposed.
+- Updated W5_DIRECTOR_RECOMMENDATION_PACKET.md §13 so its eight recommendations are the director's working proposals and no longer block continued work pending individual dispositions.
+- Added the workflow change and its boundaries to the full-game completion audit.
+
+**Files changed:**
+- `DECISIONS.md`
+- `W5_DIRECTOR_RECOMMENDATION_PACKET.md`
+- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md`
+- `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md`
+
+**Commits:**
+- G-006 governance: `fe855f08cdbb77a7e14f7d6cfb7e5e994743c961`
+- W5 workflow addendum: `038bbe440129ffe59299d4ee0a827b61a9ade297`
+- Audit: `26397379a0ed66f513284d2ba1daad606e84186a`
+
+**Validation:** documentation-level review only; no runtime tests or simulations were run.
+
+**Status:** item-by-item approval is no longer a prerequisite for design work. Proposed design remains Proposed until the later consolidated Product Owner review. No implementation or MVP scope expansion is authorized by this workflow change.
+
+**Exact next step:** continue W5 design closeout and quantitative cross-system validation, then proceed through W4 and W7 integration gaps. Maintain exact audit/recovery checkpoints after each meaningful unit.
