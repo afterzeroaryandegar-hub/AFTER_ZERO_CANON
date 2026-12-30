@@ -832,14 +832,14 @@ If an implementation detail is necessary to satisfy an already approved MVP acce
 These are delegated design/validation tasks unless they would change an approved product decision:
 
 1. Prototype and compare a minimal melee control set.
-2. Determine whether firearms belong in the first post-MVP combat milestone and define a small differentiated starter catalog.
+2. Determine post-MVP milestone sequencing for firearm introduction; the full-game baseline of three melee roles, two firearm roles and two ammunition families is defined in Section 8.6.1.
 3. Validate camera-aware targeting and optional lock-on with keyboard/mouse and controller.
-4. Define a small, non-overlapping injury taxonomy and treatment outcomes.
+4. Validate the three-severity injury taxonomy and treatment outcomes against representative encounters; any additional subtype requires a demonstrated gameplay need.
 5. Establish damage and attack timing through controlled playtests.
 6. Determine appropriate sound propagation fidelity and performance budgets.
 7. Validate zombie hit reactions, falls, recovery, and limited dismemberment feasibility.
 8. Verify that combat remains readable and performant on the reference hardware.
-9. Coordinate weapon condition and repair rules with the crafting/equipment design.
+9. Validate the shared weapon-condition and repair contract through cross-system integration tests; ownership and recipe mapping are already defined.
 10. Coordinate skill effects with the progression design without making low-skill controls frustrating.
 
 Any recommendation that changes the classic zombie identity, makes combat mandatory, changes the camera, alters bite-only infection, or expands MVP must be escalated for explicit Product Owner approval.
