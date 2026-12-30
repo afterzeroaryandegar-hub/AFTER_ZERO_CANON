@@ -126,7 +126,7 @@ Proposed palette families:
 - threat readability: controlled contrast for infected silhouettes and critical interactions;
 - rebuilding cues: repaired, maintained or repurposed areas that contrast with neglected surroundings.
 
-Exact hue families and color scripts remain open until the city geography, climate and art prototype are established.
+The broad city-area identities and proposed reference swatches are now defined; final color scripts and material response remain subject to integrated visual-prototype review.
 
 **Proposed compact reference palette — full-game starting point, not a rigid color code for map areas:**
 
