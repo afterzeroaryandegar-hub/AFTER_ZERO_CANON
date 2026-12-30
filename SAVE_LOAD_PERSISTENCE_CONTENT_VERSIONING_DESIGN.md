@@ -92,8 +92,8 @@ Every persistent system must publish a persistence contract.
 | Inventory | physical item/stack instances, quantity, condition and custody across carried, stored and in-transit locations | recipe definitions; site-level stock ledger and trade policy |
 | Zombie AI | active encounter state and bounded memory where needed | audio playback voices |
 | Survivor | stable identity, attributes, skills, needs, relationships/memory as scoped | faction-wide duplicate copies |
-| Community/faction | leadership, membership, policies, work assignments and shared obligations | individual character private state and duplicate physical stock |
-| Economy/storage | site-stock projections, storage locations, reservations, transfer/trade ledger and spoilage scheduling | duplicate item instances, item quantity or item condition |
+| Community/faction | leadership, primary membership, stable sleeping-assignment reference, guest-host/support responsibility, policies, work assignments, travel-supply responsibility and shared obligations | individual character private state and duplicate physical stock |
+| Economy/storage | site-stock projections, storage locations, reservations, transfer/trade ledger, support-demand inputs and spoilage scheduling | duplicate item instances, item quantity or item condition; community membership/bed ownership |
 | Crafting/construction | work orders, progress basis, site/module state | raw stock quantities and item condition |
 | Agriculture/husbandry | crop/animal process state and job references | physical food item quantity or condition |
 | Vehicle/logistics | vehicle state, journey state and custody-transition records | duplicate cargo item instances or quantities |
@@ -145,6 +145,8 @@ A save must not begin while a state-changing transaction is half-committed. Cand
 - crafting/harvest completion;
 - trade and cargo transfer;
 - vehicle journey completion;
+- community admission, guest-hosting, sleeping-assignment and support-responsibility handoff;
+- travel departure/arrival/return and community dissolution transitions;
 - quest/event transition.
 
 If a save request occurs during a transaction, the system must either finish the transaction before capture or defer the snapshot to the next safe point.
