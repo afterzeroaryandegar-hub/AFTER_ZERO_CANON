@@ -93,9 +93,9 @@ The full-game baseline contains **exactly three vehicle archetypes**, one per ro
 
 | Archetype ID | Vehicle archetype | Seats (including driver) | Cargo limit | Fuel tank | Baseline consumption | Route capability | Main trade-off |
 |---|---|---:|---:|---:|---:|---|---|
-| VEH_PASS_01 | Compact passenger car | 4 | 120 kg, enclosed trunk | 45 L | 8 L / 100 km | Standard roads; limited rough/narrow access | Best passenger balance, weakest cargo/rough-route capability |
-| VEH_UTIL_01 | Utility pickup | 4 | 350 kg, exposed cargo bed | 65 L | 12 L / 100 km | Standard roads and moderate rough-surface tolerance | Flexible load role, exposed cargo and highest fuel burden |
-| VEH_CARGO_01 | Light cargo van | 3 | 450 kg, enclosed cargo space | 60 L | 10 L / 100 km | Standard roads; restricted on rough/narrow routes | Best protected cargo, bulkier handling and limited passenger seats |
+| VEH_PASS_01 | Compact passenger car | 4 | 120 kg, enclosed trunk | 20 L | 8 L / 100 km | Standard roads; limited rough/narrow access | Best passenger balance, weakest cargo/rough-route capability |
+| VEH_UTIL_01 | Utility pickup | 4 | 350 kg, exposed cargo bed | 30 L | 12 L / 100 km | Standard roads and moderate rough-surface tolerance | Flexible load role, exposed cargo and highest fuel burden |
+| VEH_CARGO_01 | Light cargo van | 3 | 450 kg, enclosed cargo space | 25 L | 10 L / 100 km | Standard roads; restricted on rough/narrow routes | Best protected cargo, bulkier handling and limited passenger seats |
 
 **Role rules:**
 - The compact passenger car is the ordinary travel option; it is not an armored shelter.
@@ -107,7 +107,41 @@ The full-game baseline contains **exactly three vehicle archetypes**, one per ro
 - A rare vehicle is not a universal upgrade; each has clear route, cargo, passenger, noise and fuel trade-offs.
 - The city remains compact with a few main streets and short secondary routes; no highway network or oversized transport map is introduced.
 
-**Fuel simplification:** the three baseline archetypes use one common vehicle-fuel resource family. Do not split petrol/diesel/grades or add alternative propulsion types in the baseline. Fuel quantity/capacity and consumption remain per-archetype balance data, but no exact rate is approved here.
+**Fuel simplification:** the three baseline archetypes use one common vehicle-fuel resource family. Do not split petrol/diesel/grades or add alternative propulsion types in the baseline. The table's tank capacities and baseline consumption rates are the proposed quantitative values. They intentionally compress usable tank capacity for the compact game world; they are gameplay balance values, not a claim about real-world factory specifications.
+
+### 4.0.1 Quantitative capacity and operating baseline — PROPOSED
+
+The Section 4 archetype table is the single source of truth for seats, cargo limit, tank capacity and baseline consumption.
+
+**Cargo and passenger rules:**
+- Cargo limits are cargo-only: 120 kg passenger car, 350 kg pickup, 450 kg light van.
+- The seat count includes the driver: passenger car 3 passenger seats, pickup 3 passenger seats, van 2 passenger seats.
+- Passenger seating does not consume the cargo weight allowance. This is a deliberate abstraction; do not calculate each survivor's body weight or introduce a separate total-payload simulation.
+- Cargo above 75% of the archetype limit applies the existing +10% fuel modifier. The cargo limit itself is a hard limit; oversized objects require a separately authored handling rule.
+- Enclosed passenger-car trunk and van cargo receive basic weather/visibility protection; pickup cargo is exposed. None is invulnerable or protected from every authored hazard.
+- Cargo condition/provenance and unique custody remain owned by Inventory/Economy; vehicle system only enforces capacity and access.
+
+**Fuel and practical range:**
+- Tank capacities: passenger car 20 L; pickup 30 L; van 25 L.
+- Baseline consumption: passenger car 8 L/100 km; pickup 12 L/100 km; van 10 L/100 km.
+- Each archetype therefore has an approximate standard-road full-tank range of **250 km** before modifiers. This is a planning estimate, not a guaranteed range.
+- Apply existing bounded modifiers only: rough surface +20%; cargo above 75% +10%; sustained aggressive driving +10%; diagnosed condition fault below 50 +10%; additive total capped at +40%.
+- At 20% tank capacity, show a low-fuel advisory. At 10%, show a critical-fuel warning. At 0%, powered travel is disabled.
+- Fuel is consumed from actual distance and authoritative movement intervals, never per rendered frame. Idling does not consume fuel in the baseline.
+- Refueling uses item.material.fuel and the atomic transfer rules in Section 6. Partial fills are allowed. Fuel may not be duplicated by cancel/save/load/region transitions.
+
+**Passenger protection bands (qualitative, not another numeric meter):**
+- Compact passenger car: moderate enclosed protection; ordinary seating, no armor.
+- Utility pickup: moderate front-cabin protection; exposed cargo bed and no protected rear passenger compartment beyond its authored seats.
+- Light cargo van: moderate enclosed-cabin/cargo protection; fewer passenger seats. Cargo enclosure is not a substitute for occupant protection.
+- A severe impact produces one occupant injury event through Character/Health. Vehicle condition and character injury are resolved by their respective single owners.
+
+**Driving speed bands:**
+- Low-speed maneuvering: 0–15 km/h.
+- Normal local travel: 15–40 km/h.
+- High-speed travel: 40–60 km/h, available only on suitable clear road segments; noise, stopping distance and collision risk rise.
+- Reverse is limited to 0–10 km/h. These are proposed caps/bands, not a promise that every street supports the top speed.
+- Narrow/rough routes, obstructions, weather and vehicle condition may lower safe speed. No highway network is added.
 
 ### 4.1 Bounded vehicle distribution and availability — PROPOSED
 
@@ -200,10 +234,11 @@ A vehicle stores current fuel quantity in litres and an archetype-defined tank c
 
 ### 6.3 Consumption factors
 
-Baseline consumption on a standard road, normal driving and moderate load is:
+Baseline consumption on a standard road, normal driving and moderate load is defined by the Section 4 archetype table:
 - Compact passenger car: 8 L / 100 km.
 - Utility pickup: 12 L / 100 km.
 - Light cargo van: 10 L / 100 km.
+The tank capacities in that table yield an approximate 250 km full-tank baseline range for each archetype.
 
 Apply only bounded modifiers:
 - Rough surface: +20%.
@@ -281,14 +316,14 @@ Starting may require a valid key/access permission or a supported alternative, s
 
 Repair restores a defined function or condition when suitable materials, tools, skill, and time exist. Maintenance prevents or slows a known degradation process.
 
-Proposed repair tiers:
+Proposed vehicle-specific repair and recovery actions (these are not the generic portable-item crafting recipes):
 
 | Tier | Time | Intended result | Inputs / limits |
 |---|---:|---|---|
 | Field check | 10 min | Diagnose condition band and visible fault flags; no condition gain | No repair inputs; requires inspection access |
-| Emergency repair | 30 min | Restore +10 condition points; cannot raise condition above 49 and cannot revive a 0-condition vehicle | 1 item.material.mechanical + 0.10 item.material.lubricant; one supported simple fault |
-| Workshop repair | 90 min | Restore +25 condition points; may restore a repairable 0-condition vehicle to 25 | 1 item.material.mechanical + 1 item.material.metal.component + 0.50 item.material.lubricant; add 1 item.material.electrical only for an electrical fault |
-| Specialist recovery | 60–120 min (route-dependent) | Move a disabled/immobilized vehicle to a valid workshop/recovery site; no automatic condition gain | Requires real compatible recovery capability, driver, access and route; never teleports or repairs by itself |
+| Emergency repair | 30 min | Restore +10 condition points; cannot raise condition above 49 and cannot revive a 0-condition vehicle | 1 item.material.mechanical + 0.10 item.material.lubricant; one supported simple fault; requires compatible hand tools and repair capability |
+| Workshop repair | 90 min | Restore +25 condition points; may restore a repairable 0-condition vehicle to 25 | 1 item.material.mechanical + 1 item.material.metal.component + 0.50 item.material.lubricant; add 1 item.material.electrical only for an electrical fault; requires workshop bench and suitable capability |
+| Specialist recovery | 60–120 min (route-dependent) | Move a disabled/immobilized vehicle to a valid workshop/recovery site; no automatic condition gain | Requires an available recovery service or compatible recovery equipment/vehicle, capable crew/driver, access and valid route; never teleports or repairs by itself |
 
 Repairs may be partial. Outcomes must be predictable before resources are committed. Basic valid repairs should not randomly consume rare materials and fail without warning.
 
@@ -308,7 +343,7 @@ Maintenance is prompted by condition or known need, not arbitrary timers. Do not
 
 ### 8.1 Recovery and towing
 
-A disabled vehicle may be moved by a compatible recovery vehicle or authored service. Recovery requires access, capability, and a valid route. Towing cannot pass through obstacles or bypass route restrictions. A community recovery job requires people, equipment, time, and route access. Avoid complex rope physics by default; use a bounded attachment/movement contract.
+A disabled vehicle may be moved by a compatible recovery service or an existing baseline vehicle equipped/assigned for a valid recovery task; this does not create a fourth vehicle archetype or a dedicated tow-truck class. A pickup may recover a compact passenger car only when a recovery kit, capable crew and valid route are available. Heavier/blocked cases require an authored community recovery service at a suitable site. Recovery requires access, capability, and a valid route. Towing cannot pass through obstacles or bypass route restrictions. Avoid complex rope physics by default; use a bounded attachment/movement contract.
 
 An unrecoverable vehicle may remain a persistent world obstacle until a valid removal rule applies.
 
