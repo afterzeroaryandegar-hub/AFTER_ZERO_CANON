@@ -730,13 +730,13 @@ This register reconciles all 50 entries in §6.6 with the common ItemDefinition 
 
 **Common record baseline for all 50 rows**
 - definition_version: Proposed v1; status: PROPOSED.
-- catalog_revision: inherited from the catalog data release; the release revision is not yet assigned.
+- catalog_revision: item_catalog.full_game.v1 (Proposed catalog release revision; definition_version remains independently scoped to each item_id).
 - category/subcategory: use the eight §6.6 categories and the per-entry function below.
-- display_name_key / description_key: required localization keys; exact key strings remain unassigned.
-- icon_asset_id / world_visual_asset_id / audio_profile_id: required only where applicable; concrete production asset IDs remain unassigned and must not be guessed.
-- tags, recipe_tags, trade_tags, loot_tags and storage_tags: derive from the named domain use; exact canonical tag arrays remain to be authored and statically checked.
+- display_name_key / description_key: deterministic keys loc.<item_id>.name and loc.<item_id>.description; translated/display text remains unassigned.
+- icon_asset_id / world_visual_asset_id: proposed stable reference keys asset.icon.<item_id>.v1 and asset.world.<item_id>.v1; actual files remain UNASSIGNED_NOT_SHIP. audio_profile_id is N/A unless a distinct item-specific sound is authored.
+- tags, recipe_tags, trade_tags, loot_tags and storage_tags: category-tag convention is in §6.14; functional arrays are optional and must be declared only when an owning system consumes them.
 - condition_policy and domain profiles follow this table and §8.2. A condition or profile marked N/A is intentionally absent, not a default hidden state.
-- persistence_policy and source_provenance_policy must distinguish physical item instances, homogeneous perishable batches, ordinary count stacks, and abstract site stock. Inventory owns carried custody; Economy/Storage owns site stock; source/transfer provenance is retained where the item family requires it.
+- persistence_policy and source_provenance_policy follow the explicit identity-class mapping in §6.14 and the authoritative identity-granularity table in §9.1.1.
 
 | # | Item definition ID | Base weight / standard unit | Max stack | Stack / condition policy | Required domain profile or explicit disposition |
 |---:|---|---:|---:|---|---|
@@ -792,10 +792,10 @@ This register reconciles all 50 entries in §6.6 with the common ItemDefinition 
 | 50 | item.animal.product.milk | 1.03 kg / 1 L container | 3 | Homogeneous perishable batch | Proposed +30 Hunger; goat output and food-safety profile |
 
 **Remaining machine-record fields — not yet complete**
-- Exact localization keys, icon/world/audio asset references, canonical tag arrays and catalog release revision remain unassigned; asset IDs must be supplied by the Art/Audio production registers, not fabricated here.
-- Stable domain profile IDs and exact cross-document references must be reconciled for every item that has a use, equipment, safety, repair, weapon, protection, tool, access, charge, agriculture or animal-care behavior.
-- Exact persistence/provenance policy must be instantiated per row where batch identity, treatment provenance, source custody or physical-item instance identity matters.
-- The matrix records the currently proposed weight, stack and condition baseline; it does not establish final balance, licensed/created assets, item visuals, loot distribution or production readiness.
+- The deterministic localization and asset-reference key conventions, Proposed catalog revision, and category-tag convention are defined in §6.14; translated strings, actual art files, functional tag arrays and asset approval evidence remain unassigned.
+- Domain behavior resolves directly by item_id where an exact owner row exists. Separate profile IDs are required only for independently versioned behavior; the five weapon roles and two ammunition families use the existing Combat profile IDs in §6.14.
+- Per-entry persistence/provenance class is mapped in §6.14 and §9.1.1; the machine export and static reference validation remain outstanding.
+- The matrix records proposed weight, stack and condition baselines; it does not establish final balance, created/licensed assets, loot distribution or production readiness.
 
 **Acceptance rule:** W4.2 item coverage is complete only after all 50 rows are materialized as typed records; required fields are populated, optional fields are N/A only with a valid reason, unresolved fields are explicitly UNKNOWN with an owner, all profile/tag/asset references resolve, duplicate IDs are absent, and automated schema checks pass. This crosswalk advances field visibility but does not by itself close W4.2.
 
@@ -842,7 +842,8 @@ This section resolves how the 50 item definitions bind to their owning domain re
 |---|---|---|
 | Simple stack | item.food.basic.ration, item.food.preserved, ordinary ammo, fuel, batteries, medical consumables, common materials, compost, animal feed | item_id + definition_version + quantity + custody; no per-unit instance ID unless a transaction requires one |
 | Batch-level | fresh produce, raw ingredients, prepared meals, untreated/treated water, seed batches, eggs, milk | batch ID where quality, safety, crop/group source, treatment provenance or custody must persist; quantity and state move atomically |
-| Per-instance equipment | tools, melee weapons, firearms, head/body protective gear, equipped clothing/footwear/gloves/backpack, portable utility devices when a diagnosed fault must persist | item_instance_id + item_id/version + equipment/custody state; condition only where §8.2 declares it |
+| Per-instance equipment | condition-tracked tools, melee weapons, firearms and head/body protective gear; portable utility devices only when a diagnosed fault must persist | item_instance_id + item_id/version + equipment/custody state; condition only where §8.2 declares it |
+| Non-stackable equipment without condition | weather clothing, footwear, gloves, backpack and reusable medical kit | item_id + definition_version + quantity 1 + equipped/custody reference; no wear counter or durability |
 | Unique reference / entitlement | physical access key, quest/evidence record, special infection medicine | stable instance/entitlement reference and exact target/source provenance; special infection medicine remains one primary source plus one fallback reservation, never two physical doses |
 | World entity (not an item instance) | vehicles, buildings, crop plots, animal groups and containers | owning system's world-entity identity and state; no carried-item record |
 
