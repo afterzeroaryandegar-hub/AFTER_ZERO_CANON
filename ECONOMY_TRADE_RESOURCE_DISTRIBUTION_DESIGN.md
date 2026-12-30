@@ -315,7 +315,7 @@ Conversion from physical stock into community supply equivalents:
 | item.food.preserved | 0.5 FDSU per 0.5 kg package |
 | item.food.prepared.meal | 0.5 FDSU per 0.5 kg package |
 | item.food.fresh.produce | 0.5 FDSU per 0.5 kg batch |
-| item.food.raw.ingredient | 0.5 potential FDSU per 0.5 kg batch; counts as usable supply only when a valid preparation path, safe water and fuel are available |
+| item.food.raw.ingredient | 0.5 potential FDSU per 0.5 kg batch; counts as usable supply only when a valid preparation station/capability, safe water and fuel are available |
 | item.animal.product.egg | 0.5 FDSU per six-egg carton |
 | item.animal.product.milk | 0.5 FDSU per 1 L container |
 | item.water.safe.drink | 0.5 WDSU per 0.5 L bottle |
@@ -524,6 +524,7 @@ Perishability uses coarse batch states and two storage classes; no individual ex
 - Transfer between storage locations preserves accumulated state time. It never resets freshness.
 - Fresh and Use Soon items retain their declared Hunger restoration. Spoiled/Unsafe items cannot be consumed as ordinary safe food. No generic food-poisoning system is added.
 - Economy/Storage owns the single deterministic batch clock and updates it from authoritative in-game time.
+- Freshness state time starts at the batch's authoritative creation/production commit: harvest commit for fresh produce, animal-output commit for eggs/milk, acquisition/placement for raw ingredients, and recipe completion for prepared meals. Transfer never restarts the clock. Unharvested crop remains plot state and is not counted as stored FDSU until a valid harvest transaction commits.
 
 ### 9.3 Transport
 
