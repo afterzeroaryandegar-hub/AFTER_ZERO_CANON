@@ -684,3 +684,15 @@ The production-water and recipe pass resolves several cross-system ambiguity poi
 - Vehicle, World/District, Regional Simulation and the cross-system matrix now share the same route-owner tuple; Vehicle/Regional consume route topology and do not create a second route namespace.
 
 **Validation:** targeted source-text, unit, owner and arithmetic reconciliation. No full water-source availability simulation, production-reserve stress test, recipe execution, save/load, runtime or playtest was run. Water-source profiles, recipe versions, production quantities and module choices remain Proposed.
+
+---
+
+## 26. Starting-home physical food/water stock and scenario fairness — targeted, PROPOSED
+
+World/District §13.1–13.2 establishes the same starting home and opening state for S01/S02/S03. Economy §7.1.3 previously specified exactly 2 FDSU + 2 WDSU but did not identify a single physical composition. This was underdetermined because multiple item combinations could satisfy the same abstract ledger values.
+
+Economy §7.1.3 and §7.1.5 now define one fixed physical composition: 2 item.food.basic.ration packages (2 FDSU) and 8 item.water.safe.drink bottles at 0.5 L each (2 WDSU). The composition is identical across all three scenarios; optional 0–1 general tool set and 0–1 dressing packet resolve deterministically once and are not rerolled. The stable building-stock ledger remains authoritative; containers cannot duplicate the items.
+
+This makes the opening balance reproducible and directly playable while preserving the scenario fairness rule: S01/S02/S03 retain the same home stock, and their differences come from external routes, services, threat and information. The home balance is a Proposed full-game opening loadout, not an MVP expansion or Canon approval.
+
+**Validation boundary:** static crosswalk against the 50-item roster and scenario-start authority. No actual seed generation, inventory load, gameplay balance or playtest was run.
