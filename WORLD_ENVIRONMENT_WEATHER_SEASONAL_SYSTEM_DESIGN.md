@@ -583,6 +583,14 @@ Normally reconstruct rather than persist:
 
 This document does not authorize a save-schema expansion for MVP 0.1.
 
+### 16.4 Single-writer event and time handoff — PROPOSED
+
+Environment owns season/phase, regional weather, active transition start/target and the non-derivable environmental summaries needed for deterministic reconstruction. Session/Time owns the authoritative world clock and time-scale; Environment stores a reference/time basis and never advances a parallel clock. Survival/Health owns exposure accumulation and health consequences; Agriculture/Husbandry owns crop/animal production or loss; World/Building owns durable local structural changes; Audio owns playback/presentation.
+
+Environment emits a uniquely identified, versioned weather/season transition or consequence event. Each receiving domain validates and commits its own effect once. Environment may retain the source event/application cursor required to prevent duplicate emission, but it does not persist a second exposure, harvest, stock, injury or structural-damage ledger. Restore reconstructs transient particles, fog and wind presentation from authoritative environment state and the current world-time reference. Catch-up processes elapsed time once and does not replay already committed downstream outcomes.
+
+This clarifies existing ownership only; it does not establish an unapproved starting climate/season, change temperature thresholds or authorize a save-schema expansion for MVP 0.1.
+
 ## 17. UI, Accessibility, and Player Communication
 
 ### 17.1 Information hierarchy
