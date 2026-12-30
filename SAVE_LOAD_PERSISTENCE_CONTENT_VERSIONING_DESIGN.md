@@ -271,7 +271,8 @@ No live state is mutated in this phase.
 - restore Economy/Storage site-stock records, reservations, transfer ledger and authoritative food-freshness batch records;
 - restore player identity and then Inventory carried stacks/cargo custody, resolving every perishable-food reference to its Economy-owned batch record;
 - reconcile cross-domain custody and transaction records before dependent community, work-order or logistics state is activated;
-- restore survivors/communities and their ownership relations;
+- restore survivors/communities and their ownership, membership, sleeping-slot and support-responsibility relations;
+- restore Treatment Coordinator jobs only after target Health cases, authoritative time, facility/staff identities and required reservations are available; validate job idempotency/completion references without replaying a committed medical outcome;
 - restore active threats and vehicles as applicable;
 - restore pending scheduled work/events;
 - rebuild derived indexes and caches;
