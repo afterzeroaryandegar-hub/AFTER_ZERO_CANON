@@ -146,10 +146,13 @@ def main() -> int:
     )
     tag_assignments, _, tag_registry = item_tags_section.partition("#### 6.15.1 Canonical functional-tag vocabulary")
     item_tag_rows = [row for row in table_rows(tag_assignments) if row and row[0].startswith("item.")]
+    tag_item_ids = [row[0] for row in item_tag_rows]
     assigned_tags = set(re.findall(r"tag\.[a-z_.]+", tag_assignments))
     registered_tags = set(re.findall(r"tag\.[a-z_.]+", tag_registry))
-    if len(item_tag_rows) != 50:
-        errors.append(f"expected 50 per-item functional-tag rows; found {len(item_tag_rows)}")
+    if len(item_tag_rows) != 50 or len(set(tag_item_ids)) != 50:
+        errors.append(f"expected 50 unique per-item functional-tag rows; found {len(item_tag_rows)}")
+    if set(tag_item_ids) != item_ids:
+        errors.append(f"item/tag row mismatch: missing={sorted(item_ids-set(tag_item_ids))}, extra={sorted(set(tag_item_ids)-item_ids)}")
     if assigned_tags != registered_tags or len(registered_tags) != 72:
         errors.append(f"functional tag registry mismatch: assigned={len(assigned_tags)}, registered={len(registered_tags)}, missing={sorted(assigned_tags-registered_tags)}, extra={sorted(registered_tags-assigned_tags)}")
     for row in item_tag_rows:
