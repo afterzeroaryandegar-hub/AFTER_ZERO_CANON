@@ -52,8 +52,8 @@ The following are controlling:
 Do not assume:
 - a real-world city or country; the setting is a fictional compact city;
 - the opening season or starting weather; the proposed fictional temperate climate is defined in WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md §7.7; the game calendar presents one seasonal cycle in Gregorian or Solar Hijri form without changing world time;
-- exact crop, livestock, fish or wild food species;
-- crop yields, growth durations, spoilage rates or nutrition values;
+- no additional crop/livestock species beyond the proposed four-crop and two-animal-group baseline; fish/wild food species remain undefined;
+- final approval and balance validation of proposed crop yields/growth durations, Economy-owned spoilage windows and Survival-owned food restoration values;
 - guaranteed fertile land, reliable irrigation or safe water;
 - that all communities can farm or keep animals;
 - that every farm must be a large fenced compound;
@@ -837,14 +837,14 @@ Record target hardware, active plots, animal group count, settlements, scheduled
 
 Delegated tasks:
 - validate the selected compact crop roster and its seasonal windows against the proposed fictional climate profile;
-- define food resource categories and processing outputs;
+- validate the existing food resource/output crosswalk and FDSU mapping against crop and animal production;
 - prototype one small plot and one community-scale production site;
-- define the minimal animal husbandry scope, if it offers enough value to justify cost;
-- define water supply and quality integration;
+- validate the selected poultry/goat group scope, feed use and weekly output against community demand;
+- validate water supply, treatment and quality integration against Survival/Economy rules;
 - establish yield, growth, labor and demand balance through simulation;
 - design wild gathering/hunting resource depletion and recovery;
-- connect food production to settlement labor and economy;
-- define storage and spoilage policy in one authoritative system;
+- validate food-production labor, stock transfer and settlement accounting across Agriculture/Economy;
+- validate the Economy-owned storage/spoilage policy against harvest and animal-output cadence;
 - create UI prototypes and task-based usability tests;
 - establish persistence schemas and deterministic distant progression.
 
