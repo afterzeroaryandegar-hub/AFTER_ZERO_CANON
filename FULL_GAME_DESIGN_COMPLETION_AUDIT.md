@@ -599,3 +599,16 @@ The design may be reported as 100% complete only after W1–W7 are authored and 
 - These are proposed values and static arithmetic checks; food/recipe balance, spoilage timing and actual playtest behavior remain unvalidated.
 
 **W4 status:** IN PROGRESS. Food effects, loadout arithmetic and recipe-condition compatibility now have explicit baselines. Final Product Owner review, playtest validation, deterministic loot tuning and full catalog sign-off remain.
+
+
+### 3.42 Progress update — 2026-12-30 (W4 agriculture, food supply and perishability crosswalk)
+
+- Bound all four crop archetypes to the shared `item.food.fresh.produce` output; preservation converts eligible produce to `item.food.preserved`. Crop species remain batch metadata, not new item IDs.
+- Bound poultry and goat group outputs explicitly to `item.animal.product.egg` and `item.animal.product.milk`; no slaughter/meat output or additional animal group was introduced.
+- Verified all seven consumable food IDs are present in Survival bindings and Economy FDSU conversion. Raw ingredients count as potential FDSU only when a valid preparation path, safe water and fuel are available; they are not directly consumable.
+- Verified processing remains supply-neutral: one raw-ingredient batch becomes one prepared-meal package at the same FDSU; two fresh-produce batches become two preserved packages at the same total FDSU; water treatment preserves physical volume and grants WDSU only after safety validation.
+- Defined simple batch freshness: fresh produce/raw ingredients/eggs/milk 72 hours Fresh + 48 hours Use Soon; prepared meals 24 + 24 hours; powered cold storage halves state-time progression; basic ration and preserved food are shelf-stable. No per-unit expiry UI or generic food-poisoning system.
+- Verified recipe inputs now accept either treated or packaged safe water for meal preparation; repair targets match the shared condition model and do not add routine durability to utility devices.
+- Static crosswalk checks passed for 50 item definitions, seven food-item bindings/conversions, four crop outputs, two animal outputs and nine recipe families. Scenario stock and per-seed balance still require simulation/playtest validation.
+
+**W4 status:** IN PROGRESS. Food production, storage, food effects and FDSU/WDSU ownership are reconciled at specification level. Final Product Owner review, production-balance simulation, deterministic loot tuning and runtime validation remain.
