@@ -201,6 +201,43 @@ This is a Proposed cross-domain contract. It does not add bed furniture, change 
 - A community cannot promise a service beyond its current capability or create an output solely because an agreement exists.
 - Replayed events and save/load recovery must not duplicate completed service, consume inputs twice or clear an outstanding obligation without a recorded resolution.
 
+
+
+### 5.9 Common transaction envelope and recovery semantics — PROPOSED
+
+This is a minimum cross-domain record envelope, not a universal event bus, database schema, or requirement that every domain persist every optional field. Domain-specific payloads remain owned and defined by the system that owns the operation. Field labels below are logical contract names; final serialization spelling and types require technical review before implementation.
+
+| Logical field | Requirement | Meaning / rule |
+|---|---|---|
+| `transaction_id` | Required | Stable opaque identity for one logical operation. Retries, callbacks and restore replay reuse it; timestamps, array positions and node paths are not identity. |
+| `transaction_kind` | Required | Bounded operation type resolved by the owning domain (for example pickup, consume, harvest, delivery, reward or membership handoff). |
+| `contract_version` | Required | Version of this transaction record contract, separate from save schema, game build and content-definition versions. |
+| `owner_domain` | Required | Domain that owns the durable operation result and its terminal state. Coordinating systems do not become duplicate writers. |
+| `idempotency_scope` | Required | Declares the uniqueness scope in which the transaction ID is checked (at minimum the owning world and domain). A retry with the same identity returns the prior result. |
+| `source_ref`, `destination_ref` | Conditional | Typed references to the authoritative source and destination where the operation moves or creates a resource. Omit only when the operation has no such endpoint. |
+| `input_refs`, `output_refs` | Conditional | References to the exact inputs and committed outputs, not duplicate copies of their quantities or state. |
+| `state` | Required | One of the bounded states below; only the owning domain may advance it. |
+| `requested_world_time` | Required | Authoritative world-clock time at request/acceptance; not wall-clock time and not an identity key. |
+| `committed_world_time` | Conditional | Authoritative world-clock time at successful commit; absent until commit. |
+| `result_ref` | Conditional | Stable reference to the committed result or rejection record. |
+| `recovery_policy` | Required | Names the owning domain's deterministic recovery action for an interrupted nonterminal operation. |
+| `domain_payload` | Conditional | Domain-owned details required to validate and complete this operation. It must not duplicate another domain's authoritative mutable state. |
+
+**Bounded state model:**
+- `requested`: intent recorded; preconditions not yet accepted.
+- `validated`: preconditions and source/destination reservations have been accepted, but no terminal effect is committed.
+- `recovery_pending`: an interruption left a durable nonterminal record; restore must invoke its declared recovery policy before simulation resumes.
+- `committed`: terminal success; replay returns the existing result and applies no effect again.
+- `aborted`: terminal no-effect outcome with a reason; replay returns the same outcome.
+
+Allowed transitions: `requested → validated → committed`; `requested → aborted`; `validated → committed`; `validated → aborted`; interruption may mark a nonterminal record `recovery_pending`, which must deterministically resolve to `committed` or `aborted` before dependent simulation continues. A committed or aborted record is immutable. No partial destination credit, source debit, survival effect or membership change may be treated as committed independently of its logical transaction.
+
+**Cross-domain commit rule:** all participating owners validate their own state and acknowledge the same transaction identity. The authoritative owner records the terminal outcome and references to each domain's committed result. A retry must query that outcome before attempting any write. If the implementation cannot guarantee one logical commit boundary, it must define a recoverable prepare/commit protocol and failure tests before implementation; this document does not prescribe a distributed transaction framework.
+
+**Reconciliation requirements:** source debit + destination credit, physical custody, resource reservations, and domain consequence references must reconcile to the same transaction ID. A physical quantity exists in exactly one custody location at a time. A failed or aborted transaction leaves the prior committed state intact; an interrupted transaction remains explicitly recoverable and must never be guessed successful. Transaction history may be compacted only after the owner can still prove idempotency for every supported replay window.
+
+**MVP exclusion:** this proposed envelope does not alter the approved MVP save payload, synchronous save behavior, or restore order. It is a full-game design handoff only.
+
 ## 6. Persistence contract by phase
 
 ### 6.1 MVP 0.1 — controlling boundary
@@ -305,6 +342,23 @@ These are design integration issues, not Product Owner decisions unless they alt
 - Never substitute a different item, building, skill or quest because its display name looks similar.
 - Preserve historical identity for every supported save version.
 - Any migration must be explicit, deterministic, recoverable, and separately approved/tested under the persistence design.
+
+
+
+### 8.4 Reference-resolution and compatibility decision rules — PROPOSED
+
+Resolve persistent references against an explicit compatibility tuple before restoring any dependent live state. The tuple is conceptually composed of: save-envelope/schema version; game build compatibility; world identity and authored/world-content version; generator version when generation is used; domain-record schema version; content-catalog/manifest revision; and the referenced definition ID plus definition version. These dimensions remain separate and must not be collapsed into one version integer.
+
+Resolution rules:
+1. **Exact supported match:** resolve the exact stable ID and version when the saved reference is declared compatible.
+2. **Explicit compatibility mapping:** accept a different supported definition version only when a version-specific compatibility declaration preserves the same persistent meaning and required local identity. The mapping must be deterministic, reviewed and testable; no migration is implied.
+3. **Required missing/ambiguous reference:** fail the complete restore before mutating live state. Do not substitute by display name, category, proximity, array order or “latest” version.
+4. **Optional reference:** skip only when the owning domain explicitly marks it optional and defines a safe deterministic fallback. Otherwise treat it as required and fail closed.
+5. **Instance/local-child reference:** validate the full owner tuple, including world-scoped instance ID, definition ID/version, child kind and local key where applicable. A valid local key under a different owner/version is not a valid match.
+6. **Retired identity:** retain the historical identity for supported saves. A retired ID is never reassigned to a different logical entity.
+7. **Manifest integrity:** validate that every required definition/version is present exactly once in the declared content manifest before any dependent record is restored.
+
+A compatibility decision must record the source version tuple, target version tuple, affected IDs/fields, exact mapping or rejection reason, owner and test evidence. Product/technical approval remains separate from Proposed design coverage. The loader must not auto-upgrade a save merely because newer content is installed.
 
 ## 9. Single-writer registry template
 
