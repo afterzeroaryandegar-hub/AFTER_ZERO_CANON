@@ -807,3 +807,26 @@ No arithmetic or ownership contradiction was found in the checked passages. The 
 **Status:** W5 UI and scenario requirements are now specified at document level. W5 remains IN PROGRESS pending scenario execution/traceability, UI usability validation, final Product Owner review and W7 integration. W4 and W7 remain open; overall design is NOT 100%.
 
 **Exact next action:** inspect cross-document dependencies and acceptance coverage for the five new scenarios, identify any missing authoritative owners or unresolved assumptions, then prepare W5 closeout evidence.
+
+
+### 3.56 W5 QA traceability for community transitions and management UI (2026-12-30)
+
+**Work completed:**
+- Added future full-product persistence test IDs QA-FT-COM-01 through QA-FT-COM-05 for recruitment, guest lifecycle, travel support handoff, player-created community formation and save/load transition atomicity.
+- Added future full-product UI test IDs QA-FT-UI-COM-01 through QA-FT-UI-COM-05 for stable autonomy, protected-reserve warnings, blocked admission, pending supplier handoff and blocked delegated work.
+- Both test groups are explicitly marked FUTURE / NOT MVP. They preserve the current MVP save/UI boundary.
+- Required expected results are linked to the authoritative Community Simulation transition rules and UX §8.3 information hierarchy.
+
+**Files changed:**
+- QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md — §§8.3 and 11.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — this entry.
+
+**Commits:**
+- Persistence traceability: `da769200d442c51341a27623aa22945f64b4f92d`
+- UI traceability: `ac3c40451ddf2ca3edf28017ea5cd6fc3678681d`
+
+**Validation:** static traceability review only. No test execution is claimed. Stable transition/event identity and idempotency-key schema remain technical integration deliverables. These additions do not authorize implementation or alter MVP scope.
+
+**Status:** W5's core community transitions, UI contract and future QA evidence requirements are documented and cross-referenced. W5 remains open pending scenario execution when implemented, usability evidence and Product Owner review; W4 and W7 remain open; overall design is NOT 100%.
+
+**Exact next action:** run a final W5 ownership/terminology/authority audit across Community, Economy, Persistence, Regional Simulation, UX and QA documents; list only true unresolved contradictions and produce a closeout candidate without marking Proposed recommendations as approved Canon.
