@@ -541,3 +541,15 @@ The design may be reported as 100% complete only after W1–W7 are authored and 
 - These are static documentation/identity checks only. Numerical balance, representative loadouts, loot fairness, runtime transactions and target-hardware behavior remain unvalidated.
 
 **W4 status:** IN PROGRESS. Content identity and major cross-catalog references are substantially reconciled, but quantitative balance, condition-profile validation, deterministic loot distribution and final full-game catalog review remain. No implementation or MVP scope change is authorized.
+
+
+### 3.37 Progress update — 2026-12-30 (W4 quantitative units and special-medicine access)
+
+- Checked all nine representative crafting recipes against the standardized carried units in ITEM_RESOURCE_CONTENT_CATALOG.md §6.12. Fractional quantities for bulk fuel, lubricant and fasteners are explicitly permitted; recipe inputs/outputs use the shared units and do not create new item identities.
+- Checked vehicle-specific repair actions against the same item roster: all seven referenced item IDs resolve, and vehicle repair remains separate from generic portable-item recipes.
+- Reconciled the special-infection-medicine access pool across Survival, Economy and the finite building roster. Eligible controlled stock points are now explicitly bounded to the small medical center, local pharmacy, shared community hall or warehouse. An emergency cache is a container/stock point within an existing anchor or an explicitly authored outdoor route/space, not a new building archetype.
+- Clarified that the primary/fallback is one logical entitlement and one dose, not two placed items. Seed validation must confirm both source points exist and that fallback does not share the primary's permanent-access failure dependency; invalid source pairs are rejected before play rather than patched by spawning or teleporting medicine.
+- Verified all three scenario building matrices include the Tier A medical center, community hall and warehouse anchors; scenario fairness still requires a discoverable, reachable entitlement path and independent fallback.
+- These checks are static specification reconciliation only; distribution probability, playtest fairness, item/recipe balance and runtime transaction behavior remain unvalidated.
+
+**W4 status:** IN PROGRESS. Quantitative unit conventions and the special-medicine source contract are reconciled at the document level. Remaining work includes deterministic loot/stock balancing, condition-profile validation, representative loadout checks and final catalog integration.
