@@ -1678,3 +1678,14 @@ The focused repository checker has been extended to verify recipe/tag row identi
 W4.2 remains **2/3**. Consumer-owner confirmation, machine-exported typed records, placed station/capacity instances, localization/assets/rights and remaining cross-family content evidence remain open.
 
 **Score:** unchanged at **97/100**; W7 IN PROGRESS; Full Game Design OPEN and NOT 100%.
+
+
+## 102. W4.2 crop and animal production data contracts — no score change
+
+Agriculture §§6.4.3–6.4.4 now define the shared stress, irrigation, labor and post-harvest contract for all four crop archetypes. The model uses ADEQUATE / CONSTRAINED / FAILED states, existing 250 L/active-growth seven-day irrigation with rainfall offsets, one planting task + one weekly care/irrigation-review task + one harvest task, and the shared 72 h Fresh + 48 h Use Soon item.food.fresh.produce batch policy. Crop-specific hidden water/labor multipliers are explicitly excluded; local climate/soil thresholds and exact yield distribution remain evidence/balance work.
+
+Agriculture §§8.3.2–8.3.3 now define distinct animal host targets and group lifecycle/output contracts. Poultry uses the existing 3.0 × 2.0 m poultry-pen module for one group of 4–6 birds. Goats use the existing farmstead host key with a 4.0 × 3.0 m Proposed clear-zone target for one two-goat group. The lifecycle includes UNASSIGNED, READY, CONSTRAINED, TRANSFER_PENDING and terminal LOST states; daily care/water, seven-day feed/output, atomic host transfer, output-claim replay, capacity-at-commit and shared egg/milk freshness are specified.
+
+Building §10.8 and the content roster now carry the same goat host/footprint reference. The nominal footprints are design targets only. Actual placed transforms, containment/collision/navigation/shelter evidence, source-water placement, local crop suitability, production balance and save/restore remain unvalidated.
+
+W4.2 remains **2/3** and total documented design coverage remains **97/100**. W7 remains IN PROGRESS; Full Game Design remains OPEN and NOT 100%. No new crop, animal, module, item, recipe or MVP feature is added. All proposals remain subject to domain-owner and Product Owner review.
