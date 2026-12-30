@@ -5,6 +5,39 @@
 
 ## Current checkpoint
 
+### Checkpoint BAK — W7 Stable identity lifecycle and compatibility resolution (2026-12-30)
+
+**Branch:** `docs/documentation-organization-2026-12-29`
+
+**Starting verified HEAD:** `56ad4adfb1e61e1fa0809d7342d93b7486cd225d`.
+
+**Work completed:**
+- Expanded the shared Proposed identity contract with construction project/module definition and world-scoped instance identity.
+- Defined Active, Deprecated, Retired and Unresolved/Incompatible identity lifecycle states. Deprecated identities remain resolvable for existing saves; retired identities are never reused and require an explicit compatibility disposition.
+- Specified exact, deterministic, provenance-bearing compatibility mappings with full source/target tuples, local-key context, loss analysis, recovery and test evidence. Ambiguous/lossy mappings fail closed.
+- Aligned building local keys to the full owner tuple and explicit retirement behavior; removed regional illustrative ID-family prefixes as a parallel namespace; reconciled Matrix §8.2.
+- Clarified item replacement metadata is not an automatic redirect/migration. Strengthened Matrix §8.4 and Persistence §9.4 to preserve source saves and block required unresolved references before live mutation while permitting only declared optional skip/fallback.
+- MVP scope, approved save envelope/payload, synchronous behavior and approved MVP restore order unchanged. No namespace, schema, migration or compatibility mapping was approved; all full-game additions remain Proposed.
+
+**Files changed:**
+- `CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md`
+- `WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md`
+- `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md`
+- `ITEM_RESOURCE_CONTENT_CATALOG.md`
+- `CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md`
+- `SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md`
+- `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md`
+- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md`
+- `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md`
+
+**Validation:** targeted static cross-document identity/version/lifecycle review only. No automated ID/reference validator, save/load, migration, runtime, failure-injection, simulation, playtest, usability or performance test was run.
+
+**Score/status:** 79/100 documented design coverage, unchanged; W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%.
+
+**Exact next action:** continue the broad owner-by-owner persistent reference sweep, including character/community, vehicle/logistics, agriculture/production and district/world-generated identities. Reconcile domain-specific patterns with the shared contract without inventing approved namespaces.
+
+
+
 - Last updated: 2026-12-30
 - Repository: `afterzeroaryandegar-hub/AFTER_ZERO_CANON`
 - Working branch: `docs/documentation-organization-2026-12-29`
