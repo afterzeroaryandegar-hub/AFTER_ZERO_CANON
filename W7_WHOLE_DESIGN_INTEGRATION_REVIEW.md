@@ -274,3 +274,20 @@ The first draft of PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md introduced eigh
 **Cross-check:** Ownership Matrix §§4, 5.8 and 6; Persistence §§4–5; Community Management §§3.3.1, 4.7–4.8.1. Opening 28-slot planning envelope and MVP persistence remain unchanged.
 
 **Validation:** targeted static document ownership/transition reconciliation only. No implementation, runtime, save/load, transaction replay, failure-injection or scenario simulation was run. These full-game contracts remain Proposed.
+
+
+### W7 pass 9 — quest/event reward and consequence ownership (2026-12-30)
+
+**Gap found:** Ownership Matrix §5.6 said Inventory owned all physical reward creation, then Economy/Storage updated site stock when rewards entered shared storage. That wording conflicted with the corrected single-writer rule in Economy §17.1 and Persistence §4, where site stock is owned by Economy/Storage and player-carried item instances by Inventory. The catalogs already required idempotency and source-backed consequences, but did not consolidate the destination-owner rule in the cross-system contract.
+
+**Correction applied in Ownership Matrix §5.6:**
+- Narrative owns objective completion, quest resolution and reward entitlement—not physical stock or domain consequences.
+- Inventory owns physical quantity/custody only when the reward is committed to player-carried custody; Economy/Storage owns shared/site stock and the source/reservation/transfer ledger.
+- Reward requests use stable keys tied to quest/event instance, content version, outcome and reward entry. Replay returns the committed result.
+- Physical rewards require a real source stock/lot or valid production/recovery output claim; narrative cannot silently generate goods.
+- Source debit and destination credit commit once as a logical transaction. Failed/interrupted commits retain a recoverable prior/transaction state; no partial duplicate.
+- Character knowledge, relationships, access and world consequences are committed by their domain owners; Narrative stores causal provenance and effect references, not duplicate state.
+
+**Cross-check:** Main Quest Catalog §§2.3 and 2.1; Side Quest & Dynamic Events Catalog §§2–3 and event archetypes; Ownership Matrix §§4, 5.1, 5.6 and 5.8; Economy §§17.1–17.4; Persistence §§4, 11–12. The catalogs already prohibit fabricated source actors/stock/threats and require saved applied-effect/idempotency state; no new quest/event framework was added.
+
+**Validation:** targeted static cross-document ownership review only. No executable transaction, save/load, replay, failure-injection, scenario or playtest validation. All full-game contracts remain Proposed where their source documents say Proposed; MVP scope unchanged.
