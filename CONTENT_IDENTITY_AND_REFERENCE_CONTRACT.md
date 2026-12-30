@@ -72,6 +72,27 @@ Additional owner-specific rules:
 - A carried/equippable equipment item resolves through its ITEM_RESOURCE_CONTENT_CATALOG item_id and applicable equipment_profile_id. The profile is behavior metadata, not a second physical item identity. Do not create an equipment.def namespace for an item already represented by item_id.
 - Journey, shipment/transfer, cargo-manifest, occupant-assignment, reservation and work-order records are persistent owner-scoped records, not reusable content definitions. Their reference shape is (world_id, record_owner_domain, record_key, record_schema_version). The owner assigns a stable record_key and lifecycle; schema version is not a content-definition version. Exact field names remain implementation-neutral and Proposed.
 
+
+
+### 3.2 Domain-owned ID definition and roster authority index — PROPOSED
+
+This index names the canonical definition owner for the existing compact/domain-specific ID families. It is an authority map, not a second roster and not approval of Proposed content. Exact active entries, aliases, retired entries and counts remain in the referenced source and in FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md.
+
+| ID family / example shape | Definition or record owner | Canonical roster / source | Identity boundary |
+|---|---|---|---|
+| `FAC_*` | Community/Faction | FACTION_DOSSIERS.md; FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md | Community/faction record identity; service/work-role trace IDs remain aliases/roles, not independent factions. |
+| `CHR_NPC_*` | Character/Social | CHARACTER_BIBLE.md | One persistent person per world; profile/roster identity is not player-control identity or a role/membership ID. |
+| `VEH_*` | Vehicle | VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md | Reusable vehicle archetype only; each physical vehicle has a separate world-scoped instance ID. |
+| `CROP_*`, `ANM_*) | Agriculture/Husbandry | AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md | Reusable crop/animal-group definition; plot, crop cycle and animal-group instances are separate owner-scoped records. |
+| `RCP_*` | Crafting/Production | CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md | Recipe definition; exact definition version is distinct from work-order identity and schema version. |
+| `MQ-*`, `SQ-*`, `DE-*`, `MN-*`, `END-*` | Narrative / Quest | MAIN_NARRATIVE_OUTLINE.md; MAIN_QUEST_CATALOG.md; SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md | Definition/archetype identity; each instantiated quest/event and applied effect has a separate world-scoped record identity. Merged aliases are not separately schedulable identities. |
+| `S0*` | Scenario / World | WORLD_DISTRICT_BIBLE.md §13.1 | Authored starting-scenario definition; a scenario does not create a new world identity or duplicate district/character identities. |
+| `building.def.*`, `building.graph.*`, `construction.module.def.*`, `construction.module.repair.def.*`, `station.class.*` | Building Content / Construction-Crafting | BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md; CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md | Reusable definitions and local graph/anchor bindings; placed building, module, anchor and station instances are separate world-scoped records. |
+| `item.*` | Item Catalog | ITEM_RESOURCE_CONTENT_CATALOG.md | Immutable physical item definition; Inventory stack and Economy stock/batch records are separate mutable instances. |
+| `landmark.def.*`, `poi.def.*`, `room.*`, `level_brief.*` | Building / World Content | BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md | Reusable role/archetype/production brief; each placement or child is separately scoped and cannot be inferred from display name or transform. |
+
+**Registry maintenance rule:** any new family, ID rename, alias, merge or retirement must update the owning source first, then this identity contract and the full roster register. The change must enumerate every reference site and define compatibility/retirement behavior. A mention in a narrative, quest, level brief, economy row or QA case does not create a new definition. Reuse of a retired ID is prohibited. This rule does not authorize a migration or change to the approved MVP identifiers.
+
 This distinction preserves current domain vocabulary while keeping the global identity contract unambiguous. It does not approve new namespaces or change MVP identifiers.
 
 ## 4. World-scoped instance identity
