@@ -2061,3 +2061,17 @@ Persistence §4 already contains the matching split between Character/Social and
 
 **Validation boundary:** targeted static documentation review only. No regional simulation, vehicle driving, route graph, cargo transfer, save/load, transaction replay, failure-injection, runtime, balance, playtest or performance test was run. The 79/100 documented design-coverage score is unchanged; wording/ownership corrections do not independently earn points. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged.
 
+## 54. Physical stock, carried-item custody and character-health ownership terminology audit — Proposed
+
+**Finding:** a final targeted scan of specialist ownership summaries found residual combined labels (Inventory/Economy, Economy/Inventory, Character/Health) in transaction dependency lists, cargo/food summaries and restore guidance. The detailed contracts already separated these authorities, but the combined labels could still imply multiple writers.
+
+**Corrections applied:**
+- Inventory owns carried/in-transit item quantity, condition and physical custody; Economy/Storage owns site stock, reservations, freshness and stock accounting.
+- Output, harvest, cargo and shipment contracts now identify the exact destination/source owner rather than treating Inventory and Economy as one subsystem.
+- Community task assignment and teaching read the independent competence, availability, physical condition, access and resource owners; resource reservation/release is performed by Inventory for carried stacks or Economy/Storage for site stock.
+- Community's character boundary distinguishes Character/Social identity/availability, Survival/Health condition/death and the appropriate world/actor or Logistics location/travel state.
+- Vehicle owns vehicle state and in-tank fuel; Inventory owns portable/cargo custody; Economy/Storage owns site fuel stock/reservations; Logistics owns shipment/journey; Survival/Health owns occupant injury.
+- Persistence restore guidance now restores physical cargo and site stock through their separate owners.
+
+**Validation boundary:** targeted static terminology scan and document edits only. No transaction execution, runtime, save/load, cargo transfer, vehicle driving, regional simulation or failure-injection test was run. The 79/100 documented design-coverage score is unchanged; terminology corrections do not independently earn points. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged.
+
