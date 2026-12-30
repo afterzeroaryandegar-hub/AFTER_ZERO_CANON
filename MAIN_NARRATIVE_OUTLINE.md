@@ -350,21 +350,24 @@ The narrative should allow the world to continue with consequences. A replacemen
 
 ## 9. Faction and community integration
 
-The six faction dossiers are optional proposed social-role templates, not six required or approved organizations. GDD 1.1 targets only 3–4 major groups in the compact fictional city; role templates may be merged, represented by a service/network or independent survivors, or omitted.
+The selected full-game structure uses **three primary communities** in the compact fictional city. Lifeline, Watchline and Greenbelt are integrated service/work units, not independent factions.
 
-| Faction reference | Potential narrative pressure | Possible contribution to the central story |
+| Primary community | Potential narrative pressure | Possible contribution to the central story |
 |---|---|---|
-| FAC_COMM_001 — Common Ground | Fairness, shared risk and distribution | Local shelter and mutual support |
-| FAC_LOG_002 — Relay Network | Access, information and route obligations | Communication and movement between places |
-| FAC_MED_003 — Lifeline | Treatment capacity and triage | Medical services and care |
-| FAC_WORK_004 — The Works | Production, repair and worker safety | Infrastructure and equipment |
-| FAC_SEC_005 — Watchline | Security and personal freedom | Protection and route safety |
-| FAC_FIELD_006 — Greenbelt | Long-term food production and immediate demand | Food resilience and resource planning |
+| FAC_COMM_001 — Common Ground | Fairness, shared risk and distribution | Local shelter, care and basic community services |
+| FAC_LOG_002 — Relay Network | Access, information and route obligations | Communication, trade and movement between places |
+| FAC_WORK_004 — The Works | Production, repair and worker safety | Infrastructure, equipment and food-production support |
+
+| Integrated role reference | Narrative use | Organizational placement |
+|---|---|---|
+| FAC_MED_003 — Lifeline | Treatment capacity and triage | Medical service unit within Common Ground |
+| FAC_SEC_005 — Watchline | Security and personal freedom | Watch/guard duties distributed within communities |
+| FAC_FIELD_006 — Greenbelt | Long-term food production and immediate demand | Food-production unit associated with The Works and local partners |
 
 **Integration rules:**
-- The story must not require all six role templates to exist; the compact city should use no more than 3–4 major groups in its initial roster.
-- Groups must have internal disagreement and practical limitations.
-- A group can be useful in one context and harmful or unreliable in another.
+- The three primary communities are the complete initial major-group roster for the proposed city design. Do not create additional independent factions from the integrated role references.
+- Each of the three communities must have internal disagreement and practical limitations.
+- A community can be useful in one context and harmful or unreliable in another.
 - Cooperation, trade, neutrality, competition and conflict should remain possible.
 - The player may never join a group and still reach a meaningful narrative conclusion.
 - Group survival or collapse should follow from recorded conditions and actions, not arbitrary plot immunity.
