@@ -2580,3 +2580,38 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W4 remains IN PROGRESS. Production, item identity, supply-unit conversion, storage cap, freshness and transfer ownership are reconciled at specification level. Final Product Owner review, yield/stock balance simulation, deterministic loot validation and runtime integration remain. W5/W7 remain open; overall design is NOT 100%.
 
 **Exact next action:** perform the final W4 stale-reference and completeness pass on the item, building, weapon, vehicle, recipe and loot catalogs; identify any unresolved product-owner decisions separately from implementation/playtest validation, then prepare the W4 closeout only if all content contracts are internally complete.
+
+
+### Checkpoint BR — W4 final content-contract and stale-reference audit (2026-12-30)
+
+**Work completed:**
+- Added deterministic building-stock resolution to Economy §7.1.5. The existing 18-archetype distribution matrix is the authoritative stock table; stable seed/scenario/instance/category keys resolve stock once; container searches draw from one persistent site ledger; reload/search cannot reroll or duplicate stock; special medicine remains on its separate one-dose entitlement.
+- Defined item identity granularity: per-instance records for condition-tracked/unique items, batch records for perishable and provenance-sensitive goods, simple stacks for ordinary consumables/materials, world-entity IDs for buildings/containers/plots/animal groups/vehicles, and one logical special-medicine entitlement.
+- Clarified ownership: Economy owns building-level stock and deterministic resolution; World/Loot owns container placement/search/depletion against that ledger; Item Catalog owns item IDs and shared metadata.
+- Mapped the current MVP item subset to active IDs only: basic ration and safe water are required; searchable containers are world objects; no new MVP-only tool/salvage/container IDs. A physical melee weapon remains a Product Owner choice; if selected, reuse the existing improvised-melee item ID.
+- Updated MVP.md with the active item-catalog reference; updated stale legacy weapon disposition and data-sheet ownership mapping.
+- Refreshed open-task wording in Item Catalog, Building and Economy so completed stock/identity/condition/recipe definitions are listed as validation work rather than missing design.
+- Updated the audit's current domain-status table and added an explicit correction: the early 51-definition count is superseded; the active roster is 50 unique IDs with 50 weight/stack rows.
+- Final static integrity check: 50 item definitions/50 weight rows; 18 building archetypes; 18 scenario building rows; 18 Economy distribution rows; 5 weapon roles/2 ammo families; 3 vehicles; 4 crops; 2 animal groups; 9 recipes. No orphaned concrete item IDs were found in the four core authority docs and 33 specialist docs.
+
+**Files changed:**
+- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md — deterministic stock resolver and open-question status.
+- ITEM_RESOURCE_CONTENT_CATALOG.md — MVP subset, identity granularity, loot ownership, data-sheet owner map, governance, stale-task cleanup and legacy weapon disposition.
+- BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md — stock-resolver validation task.
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md — explicit substitution boundary and recipe references.
+- MVP.md — item subset reference and world-container distinction.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — refreshed current status, 50-item correction and W4 final contract audit.
+
+**Key commits:**
+- Deterministic stock resolver: `7e232d6d696b63d34d1a0b197c3c2bf21fd0c8cd`
+- Item identity granularity: `94060bfbe84f4da9ab2ef8184c422e264e8c5f05`
+- Loot ownership crosswalk: `1e73763be8bc2cf3032e617826d28eeaa439b17c`
+- Versioned data-owner map: `135e5ab1b1d814d4a3260cf8ea84e9a37723d370`
+- MVP active subset: `e5eb7df76d8afe443fbb8df0484fc1f18d63412b`
+- MVP catalog cross-reference: `b4ecbd2a341b511559158ce3a746ba29d3f0c0f5`
+- Final current-status audit: `a8914740b2a2cd3357fb2472ccd19caf0dc8ddf7`
+- W4 final contract audit: `68923efd9866b4dfe9eb5bdcd6245243ad8aef72`
+
+**W4 status:** Content contracts are internally reconciled at specification level, but W4 is NOT CLOSED. Pending: Product Owner approval of the 50-item roster and MVP physical-weapon choice; playtest/balance validation; deterministic seed simulation; asset/localization keys; save-version compatibility; exact building-instance placement and room-graph prototypes. W5/W7 remain open. Overall full-game design is NOT 100%. No implementation is authorized before final Product Owner review.
+
+**Exact next action:** prepare the concise W4 Product Owner review packet containing only the decisions that require approval (50-item roster, MVP physical weapon, proposed food/freshness and stock values), while keeping simulation, save compatibility, localization and level-prototype work clearly marked as validation/production tasks. Do not mark W4 complete until the Product Owner review and required validation gates are satisfied.
