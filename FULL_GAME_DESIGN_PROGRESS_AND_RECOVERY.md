@@ -5420,3 +5420,29 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Exact next action:** create the companion machine-readable building room/portal graph and module anchor-binding export from Building Catalog §§18.9–18.12, retaining exact semantic node/portal keys and candidate bindings while leaving physical placement/transforms and geometry evidence open. Extend the checker to compare the 18 graph records and 20 module binding rows to their source tables. Then resume W4.2 placed-instance evidence and W7.1/W7.5 closeout.
 
 **Status:** active work may continue; this is a checkpoint, not a pause instruction.
+
+
+### Checkpoint CL — Building graph and module anchor export (2026-12-31)
+
+**Repository:** afterzeroaryandegar-hub/AFTER_ZERO_CANON  
+**Branch:** docs/documentation-organization-2026-12-29  
+**Verified branch HEAD immediately before this recovery-log update:** cd16503fef0a76148385d14ec2f9385dedf7a207.
+
+**Work completed since Checkpoint CK:**
+- Created `building_graph_and_module_anchor_catalog_full_game_v1.proposed.json` with exactly 18 existing building graph templates and 20 existing candidate module-anchor bindings. It includes room/site endpoint nodes, stable local keys, room archetypes, optionality, multiplicity scope, portal edges, endpoint expressions, candidate host/graph/local-key/fixture bindings and source expressions. Initial export commit: a4b1cd6b49243b19bf8a3421831347802453f44f.
+- Corrected repeated-unit semantics: PER_UNIT/PER_AUTHORED_UNIT scope now propagates to all following nodes/edges in the source group; repeated local room/portal keys use `unit.<stable_unit_key>.<local_key>`. Shared apartment nodes such as lobby/corridor remain unqualified. Portal endpoint expressions are resolved against the actual node scope. Final graph export commits: 028cbe805bce2e192ee51fd95ac253d57a583620, f801c23eee79f0975683c71aca63cdd32d4ecebf, 55a1823ddba931ac183f32beada98264b0bd0dc2, and df9422937dbc7f8866c0f32142cf00d873e64d75.
+- Normalized the two farmstead exterior-module bindings to the existing graph-local `yard` node while preserving the source phrase in `source_expression`. No new yard node or anchor was created.
+- Extended `validate_gdd_content_crosswalks.py` to load the building graph export; compare all 18 building/graph IDs and source expressions; check room-archetype references, portal endpoint resolution, all 20 binding source rows, module/host/graph references and local-key resolution. Corrected alternative splitting and repeated-endpoint handling. Latest checker commit: 4741906b0ae1fe2eb715067c3f076c74eb545256 (graph/anchor checker additions are in the same branch history).
+- Added Building Catalog §18.14 to document the machine-readable graph export, repeated-unit namespace rule and evidence limits. Commit: 824059fa013b04bbfa6a0234ff1c6e564f7a167a.
+- Updated the content roster building row to index the export and preserve placed geometry as open. Commit: 55b4f45dd51957bfe1642c57106213db5b85ecac.
+- Added Audit §104 and W7 §107. Latest commits: Audit 79cf47b4729f07d0ed169935a75dcac906768491; W7 cd16503fef0a76148385d14ec2f9385dedf7a207.
+
+**Focused read-only validation:** checked 50 item records/72 functional tags and category counts; nine typed recipe records and item-reference parity; twelve module records against source classes, repair profile/fault sets, source durations and item references; 18 building graphs/20 bindings against the 23-room grammar, portal endpoints, source binding rows, module IDs, hosts, graph IDs and local keys. No mismatch was found in this combined structural check.
+
+**Evidence boundary:** the Python checker has not been executed against a local checkout. No GitHub Actions run was used. Graphs and bindings remain semantic Proposed templates only; no placed building instance, exact transforms, coordinates, dimensions, collision/navigation, access/egress, sightline, camera or live capacity evidence exists in this export. No runtime placement permission is claimed.
+
+**Score/status:** unchanged at **97/100 documented design coverage, 3 points withheld**. W4.2 remains 2/3; W7.1 2/3; W7.5 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%. Approved Canon and MVP 0.1 unchanged. No new room, building, module or item is added.
+
+**Exact next action:** continue W4.2 with per-entry placed-instance/anchor evidence and owner-consumer confirmation. The semantic graph and binding records are now exported; the remaining work is actual level blockout, placed transforms/geometry, collision/navigation, access/egress, sightline/camera and capacity instances. Do not invent coordinates or claim geometry validation. Then complete W7.1 exhaustive authority/reference reconciliation and W7.5 independent closeout.
+
+**Status:** active work may continue; this is a checkpoint, not a pause instruction.
