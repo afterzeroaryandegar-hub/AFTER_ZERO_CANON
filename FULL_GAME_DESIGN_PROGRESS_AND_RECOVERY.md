@@ -3296,3 +3296,28 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W7 IN PROGRESS; W4 specification closeout candidate; W5 remains open; overall design not 100%.
 
 **Exact next step:** continue W7 review of the remaining specialist worklists, especially character/legacy, world layout, regional simulation, zombie behavior, audio/art and persistence.
+
+
+### Checkpoint BAS — W5 working-proposal workflow aligned (2026-12-30)
+
+**Work completed:**
+- Updated Community Simulation §21 to align with DECISIONS.md G-006 and W5 packet §13.
+- Clarified that W5's bounded governance, membership, relationship, barter, institutional continuity and management recommendations are working proposals for continued integration; no item-by-item approval is required before work proceeds.
+- Preserved Proposed status pending consolidated Product Owner review; no proposal was promoted to Approved Canon.
+- Recorded W5 as a specification-level closeout candidate pending W7 integration; later runtime scenario/usability evidence remains a production gate.
+
+**Files changed:**
+- FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md
+
+**Commits:**
+- Community: 7c956ad867fc0c18ff4b40b58ef14920d7ccdef5
+- Audit: 9e6ed57dee92dbe4d6a4bd2875d9c6d6c0bc6eba
+- Recovery: recorded below.
+
+**Validation:** governance-language review only; no runtime or usability test.
+
+**Status:** W5 specification-level closeout candidate; W4 specification-level closeout candidate; W7 IN PROGRESS; overall full-game design is not 100%.
+
+**Exact next step:** continue W7 review of character/legacy, world layout, regional simulation, zombie behavior, audio/art and persistence interfaces.
