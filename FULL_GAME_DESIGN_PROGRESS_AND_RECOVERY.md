@@ -9,9 +9,9 @@
 
 **Repository:** `afterzeroaryandegar-hub/AFTER_ZERO_CANON`  
 **Branch:** `docs/documentation-organization-2026-12-29`  
-**Verified source HEAD before this recovery-log update:** `3ff06a6e1652457fae589d9426f8c690d2522bb3`  
+**Verified source HEAD before this recovery-log update:** `c97eb425cad4b99f87fd167ac4a6d9c444f0526a`  
 **Starting checkpoint:** AM — `eef678e2404b19330d9c19afe86ec312e1c02782`  
-**Branch comparison:** 40 commits ahead, 0 behind Checkpoint AM.
+**Branch comparison:** 46 commits ahead, 0 behind Checkpoint AM.
 
 **Work completed since AM:**
 - Reconciled the legacy Progression §7 taxonomy so personal learned procedures, institutional source records, personal memory/belief, faction reports and authoritative world truth are separate record classes with one owner each.
@@ -30,6 +30,8 @@
 - Added W7 §56 and Full-Game Completion Audit §54 to record the final terminology/ownership scan. The reviewed specialist files contain no remaining `Inventory/Economy`, `Economy/Inventory`, `Character/Health` or `inventory/economy owns` combined-owner labels.
 - Split the Vehicle and Logistics persistent field-owner rows in the Ownership Matrix §9.1 and Persistence §4. Vehicle now owns physical vehicle identity/state; Logistics owns journey/shipment/manifest/route-reference/progress/transition/outcome records. Inventory/Economy/Storage and World/District retain cargo, site-stock and route-topology ownership.
 - Added W7 §57 and Full-Game Completion Audit §55 to record the Vehicle/Logistics field-owner split and restore boundary.
+- Clarified Player/Character control identity versus the persistent person's Character/Social `character_id`; Player/Character stores the controlled-character reference and player actor transform/control state, while Character/Social owns person identity, attributes and appearance. Updated both Ownership Matrix and Persistence registries.
+- Added W7 §58 and Full-Game Completion Audit §56 to record the identity separation and open technical validation requirements.
 
 **Changed source design files (11; plus this recovery log):**
 - `PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md`
@@ -44,7 +46,7 @@
 - `FULL_GAME_DESIGN_COMPLETION_AUDIT.md`
 - `WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md`
 
-**Validation:** static document-level review and GitHub compare only. The compare confirms 40 commits ahead / 0 behind AM; the eleven source design files above plus this recovery log are changed. Targeted cross-checks found Crafting and Community teaching/task-readiness contracts aligned with Progression's named-actor gates. No code, automated validator, runtime, save/load, transaction replay, failure-injection, balance simulation, playtest, usability or performance test was run.
+**Validation:** static document-level review and GitHub compare only. The compare confirms 46 commits ahead / 0 behind AM; the eleven source design files above plus this recovery log are changed. Targeted cross-checks found Crafting and Community teaching/task-readiness contracts aligned with Progression's named-actor gates. No code, automated validator, runtime, save/load, transaction replay, failure-injection, balance simulation, playtest, usability or performance test was run.
 
 **Score/status:** documented design coverage remains **79/100**; W7 **IN PROGRESS**; full-game design **OPEN — NOT 100%**. No score change is justified by consistency corrections alone. Approved Canon and MVP 0.1 remain unchanged; all new full-game ownership refinements remain Proposed.
 
