@@ -621,3 +621,13 @@ The 50 active item/resource IDs in ITEM_RESOURCE_CONTENT_CATALOG.md §6.6 were e
 Crafting references 16 distinct active item IDs; Vehicle 7; Economy 10; Agriculture 5; Survival/Health 14. Counts overlap across consumers and are not additive. The Main Quest and Side Quest/Dynamic Event catalogs contained no literal item.* references in the scanned text; their reward/consequence ownership remains governed by the domain transaction contracts rather than hard-coded item aliases.
 
 **Review boundary:** this was a deterministic text-token crosswalk over the named documents, not a full repository-wide reference scan, schema/type validation, recipe execution, loot generation, transaction replay, runtime, save/load, migration, playtest or balance validation. It does not prove that every item has a valid gameplay profile or that all recipes/events are balanced. MVP scope remains unchanged.
+
+---
+
+## 22. Vehicle fuel item and litre-unit reconciliation — targeted, PROPOSED
+
+Vehicle fuel is now explicitly bound to the single active item definition item.material.fuel. ITEM_RESOURCE_CONTENT_CATALOG.md §6.12 defines one carried unit as one litre in a valid container at 0.75 kg, with a stack limit of ten. VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §6.2 now uses that same item and unit for all three vehicle archetypes; no per-vehicle fuel IDs or extra fuel grades are introduced.
+
+The three proposed tank/consumption pairs remain internally consistent at approximately 250 km nominal range: 20 L at 8 L/100 km, 30 L at 12 L/100 km and 25 L at 10 L/100 km. This is arithmetic consistency only, not a measured gameplay range or balance validation. Recipe fuel quantities use the same standardized item unit and the crafting document already permits fractional bulk-consumable quantities.
+
+**Validation boundary:** static source reconciliation and arithmetic only. No fuel transfer, weight/capacity, vehicle simulation, save/load, runtime, playtest or balance test was run. Proposed status and MVP scope remain unchanged.
