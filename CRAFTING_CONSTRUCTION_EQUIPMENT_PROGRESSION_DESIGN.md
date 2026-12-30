@@ -511,6 +511,29 @@ This is a candidate compatibility map against the finite 18-archetype roster, no
 
 **Host eligibility rule:** if an archetype has no listed candidate host, or its required level brief/anchor is absent, module placement is unavailable there. A room label, building name, visual resemblance or nearby open ground is not proof of compatibility. Candidate mappings remain Proposed until the level designer supplies the actual host instance, local key, geometry, capacity and navigation/egress validation.
 
+### 11.2.7 Module prerequisites and operating-dependency crosswalk — PROPOSED
+
+This section separates **installation** from **operation**. The operating inputs below do not define construction cost, install time or labor. Except for the barrier segment baseline already stated in §11.2.4, module-specific installation profiles remain OPEN.
+
+| Module / host feature | Required operating dependencies | Output boundary / no-free-effect rule |
+|---|---|---|
+| `shelter.sleeping_area` | Valid building room/anchor; Building/World-authored slot capacity; Community permission and assignment | Adds only the declared sleeping-slot capability. Does not create occupants, beds/stock or community membership. |
+| `storage.shelving` | Valid storage host, access permissions and declared category/capacity profile | Adds only storage capacity/organization. Does not create items, stock or extra inventory. |
+| `utility.water_storage` | Valid authored source or delivered/captured-water transaction; compatible site anchor; Economy/Storage reservation/custody | Adds capacity only. It never creates or replenishes water and does not make water potable. |
+| `utility.water_treatment` | Valid untreated-water stock, food/water processing capability, fuel and authoritative treatment/safety validation | Uses RCP_WATER_TREAT_01 (2 untreated 0.5 L units + 0.25 L fuel → 2 treated 0.5 L units; 20 in-game minutes). The module enables the process; it does not create water or bypass quality validation. |
+| `medical.treatment_station` | Valid treatment location, qualified caregiver, Treatment Coordinator job, eligible patient/consent, required medical supplies and Survival/Health rules | Enables supported treatment capacity only. Does not create a doctor, medicine, diagnosis, guaranteed recovery or infection cure. |
+| `workshop.workbench` | Compatible recipe/version, declared tool capability, materials, qualified labor, valid work order and output capacity | Enables only declared repair/crafting jobs. It does not create tools, parts, labor or outputs without committed inputs. |
+| `food.processing_station` | Supported recipe, safe/validated water where required, fuel/material inputs, qualified labor, valid work order and output capacity | Supports RCP_FOOD_MEAL_01, RCP_FOOD_PRESERVE_01 and RCP_WATER_TREAT_01 where station capability tags match. Processing preserves or transforms declared inputs; it creates no net food/water. |
+| `agriculture.garden_plot` | One seed batch per planting cycle; suitable season/site; scheduled labor; 250 L irrigation per active plot per rolling 7 in-game days before the defined rainfall offset; optional compost preparation via RCP_COMPOST_PLOT_01 | One module instance represents one standard plot. Crop output follows the bounded crop/cycle table and commits once through Agriculture/Economy; no seed return or yield beyond the defined maximum. |
+| `husbandry.poultry_pen` | One standard poultry group (4–6 birds); 1 × 2 kg feed sack per valid 7-day interval; 2 L clean animal-care water/day; shelter/protection and one routine group-care task/day | Produces 3–5 six-egg cartons per valid 7-day interval only while ready; no breeding, slaughter, hidden replacement or output without critical inputs. |
+| `defense.barrier_segment` | Valid structural/perimeter anchor; site permission and navigation/egress validation | Only known install baseline: 2 processed-wood bundles + 1 fastener pack; 120 in-game minutes. Reduces/redirects risk only; never grants invulnerability. |
+| `defense.reinforced_gate` | Existing compatible portal, access authority, clear opening/egress and structural support | Changes the existing portal's access-control capability; does not create a new portal, duplicate door identity or create a security faction. Installation profile remains OPEN. |
+| `defense.observation_point` | Existing validated sightline anchor, safe access/egress and a real observer/knowledge source if staffed observation is claimed | Provides only the authored sightline/observation capability. It does not create patrols, guards, faction intelligence or global omniscience. Installation profile remains OPEN. |
+
+**Adjacent farmstead host, not a module:** the goat group uses the authored `fixture.husbandry.goat_enclosure` proposed in Building Catalog §10.8. It supports one standard goat group (two goats) only when the host exists and validates. Operation requires 2 × 2 kg feed sacks per valid 7-day interval, 8 L clean animal-care water/day, routine group care and the existing shelter/access requirements; output is 3–5 one-litre milk containers per valid 7-day interval only while production-ready. This host feature is not a thirteenth module and has no invented installation recipe.
+
+**Conservation rule:** module installation, operating consumption, service capacity and produced output are separate owner transactions. No module may silently create stock, occupants, labor, water, food, treatment outcomes, route access or security staffing. All quantities and claims remain Proposed and require balance/runtime validation.
+
 ### 11.3 Site suitability
 
 Before construction, validate:
