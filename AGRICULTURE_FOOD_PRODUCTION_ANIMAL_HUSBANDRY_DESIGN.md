@@ -275,6 +275,37 @@ A **standard plot** is one fixed gameplay planting unit; do not expose square me
 - Harvested/produced food stock held in farmstead storage is capped at 8 FDSU at one time. Unharvested crop remains plot state and is excluded until harvest commits; if storage is full, it remains unharvested or is transferred to a valid alternate store, never deleted or silently created.
 - These are seasonal/plot-level cycles, not daily player-managed farming schedules.
 
+### 6.4.3 Per-archetype crop definition-field validation — PROPOSED
+
+This crosswalk consolidates the four crop archetypes against the definition template in §6.4 and the shared plot, water, growth and harvest contracts. Crop-specific values not yet authored remain explicitly UNKNOWN rather than receiving invented defaults.
+
+| Required definition field | CROP_POTATO | CROP_BEAN | CROP_CABBAGE | CROP_TOMATO |
+|---|---|---|---|---|
+| Stable identity / revision | CROP_POTATO; Proposed v1 | CROP_BEAN; Proposed v1 | CROP_CABBAGE; Proposed v1 | CROP_TOMATO; Proposed v1 |
+| Gameplay role | Staple/root crop; dependable stored food | Legume; food diversity and dry-storage potential | Cool-season leafy crop | Warm-season fresh produce |
+| Seasonal window | Spring planting; warm-season growth; later-cycle harvest | Warm-season planting/growth | Spring or autumn where local climate permits | Warm-season planting/growth |
+| Typical active cycle | 70–90 in-game days | 50–70 in-game days | 60–80 in-game days | 60–80 in-game days |
+| Successful standard-plot output | 40–60 fresh-produce batches; 20–30 FDSU | 30–45 batches; 15–22.5 FDSU | 30–45 batches; 15–22.5 FDSU | 30–45 batches; 15–22.5 FDSU |
+| Output identity | item.food.fresh.produce; crop identity retained as batch metadata | Same | Same | Same |
+| Preservation path | Existing preservation recipe → item.food.preserved | Same | Same | Same |
+| Seed input / return | One seed batch per cycle; no guaranteed seed return | Same | Same | Same |
+| Irrigation profile | Shared 250 L per active-growth 7-day interval; effective rainfall offset 0/25/50% | Same | Same | Same |
+| Plot scale / simultaneous crops | One crop archetype per standard plot; farmstead garden supports one or two plots | Same | Same | Same |
+| Labor / care | Plot-level scheduled care tasks; crop-specific stage labor quantities UNKNOWN | Same shared task model; exact labor quantity UNKNOWN | Same; exact labor quantity UNKNOWN | Same; exact labor quantity UNKNOWN |
+| Growth inputs | Seasonal/climate suitability, water sufficiency, sunlight/exposure band, plot condition and severe disturbance | Same shared growth model | Same shared growth model | Same shared growth model |
+| Storage / perishability | Existing fresh-produce batch quality and perishability rules; no crop-specific shelf-life value authored | Same | Same | Same |
+| Failure / recovery | Visible wrong-season/climate, prolonged water failure, severe plot damage or required-labor loss; no hidden modifier chain | Same shared failure model | Same | Same |
+| Authoritative state | Agriculture owns plot/crop cycle and harvest readiness; Environment supplies season/weather; Economy/Infrastructure owns water stock/reservation; Storage owns output after committed transfer | Same | Same | Same |
+
+**Fields intentionally not specified (UNKNOWN / later validation)**
+- Crop-specific numeric temperature bands, frost/heat tolerance, soil suitability modifiers and photoperiod response.
+- Crop-specific daily labor minutes or exact stage-by-stage task counts.
+- Crop-specific fresh/preserved shelf life, quality decay rates and exact post-harvest processing yield.
+- Exact output distribution within each proposed yield range and any crop-specific weather modifier.
+- Seed-return probability is not an unknown tuning parameter: the baseline explicitly provides no guaranteed seed return.
+
+**Acceptance rule:** each crop definition must resolve to exactly one plot cycle and one versioned crop definition. A cycle can commit output only after season, plot, water reservation, care, harvest readiness and destination capacity validate. Crop identity persists as batch metadata; it does not create separate item IDs for every species or growth stage. All roster, cycle, yield, water and storage values remain Proposed pending Product Owner review and scenario/balance validation.
+
 ### 6.5 Growth model
 
 Growth should be advanced through bounded time steps or scheduled stage transitions, not per-frame simulation of every plant. Crop suitability should use broad seasonal windows and a small number of growth stages, not daily player-managed planting calendars.
