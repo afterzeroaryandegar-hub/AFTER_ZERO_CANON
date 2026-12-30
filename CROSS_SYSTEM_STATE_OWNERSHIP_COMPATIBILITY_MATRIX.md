@@ -69,12 +69,12 @@ This matrix does not:
 | Session and world time | Session/Time | world time, session time, approved time-scale state | Survival, weather, AI, jobs, narrative, UI | one clock identity; no duplicate subsystem timers |
 | World identity | World Identity | world ID, seed, generator/content versions | World, district, placement, persistence | world ID stable; seed and generator compatibility explicit |
 | District and macro world | World/District | authored district state and approved aggregate deltas | Regional simulation, navigation, economy, narrative | district IDs stable; aggregates are not local stock |
-| Building and interiors | Building/World | building instance IDs, door/interactable deltas, supported destruction state | Navigation, AI, audio, loot, narrative, UI | definition/version separate from instance; room/door IDs scoped |
+| Building and interiors | Building/World | building instance IDs, authored shelter/bed-slot capacity definitions, door/interactable deltas, supported destruction state | Navigation, AI, audio, loot, narrative, Community, UI | definition/version separate from instance; room/door/bed-slot IDs scoped; capacity is not a carried bed item or furniture simulation |
 | Navigation and routes | Navigation/World | durable route discoveries/changes where required | Player, zombie, survivor, vehicle, logistics | derived navmesh rebuilt/validated; persistent blockers have stable IDs |
 | Player identity and transform | Player/Character | identity/customization, transform, player-owned state | Camera, UI, interaction, narrative | player ID stable; appearance is not skill |
 | Health and survival | Survival/Health | health, hunger, thirst, injury/illness/infection case state | UI, AI reaction, animation, audio, narrative, Treatment Coordinator | underlying condition/case truth has one writer; effects use stable event IDs |
 | Treatment jobs | Treatment Coordinator | treatment job identity, schedule/progress, facility/staff reservations, completion status | Survival/Health, Community/Medical, UI | owns job lifecycle only; revalidates target case and commits outcome once; does not own medical condition truth |
-| Inventory | Inventory | physical item/stack instance state across carried and stored custody, including quantity and item condition | Survival, Combat, Crafting, Economy/Storage, UI, Trade | item definition ID/version plus stack identity; one authoritative condition value per item/stack |
+| Inventory | Inventory | player-carried item/stack instances and individually tracked cargo quantity, condition and custody while carried or in transit | Survival, Combat, Crafting, Economy/Storage, UI, Trade | item definition ID/version plus stack identity; site/settlement stock is owned by Economy/Storage; one authoritative custody location |
 | Item definitions | Content Catalog | immutable definition metadata in content build; no runtime stock | Inventory, loot, crafting, UI, economy | static definitions referenced by ID/version; catalog digest |
 | Economy and storage | Economy/Storage | site-stock accounting, storage locations, reservations, transfers, spoilage scheduling, transaction ledger | Crafting, agriculture, Inventory, trade, community, vehicle logistics | references Inventory-owned item/stack state; no duplicate item condition or stock; custody has one current location |
 | Combat and damage | Combat resolves hits; Health owns durable health/injury | durable damage outcomes and target state | Player, Zombie, Health, Animation, Audio | hit event unique; animation cannot independently apply damage |
@@ -82,8 +82,8 @@ This matrix does not:
 | Audio and stimulus | Audio presentation / stimulus producer | usually no playback voices; durable gameplay stimulus only if required | Zombie perception, accessibility UI | audible mix is not AI input; stimulus ID emitted once |
 | Environment and weather | Environment | weather state and implemented local environmental deltas | Survival, AI, Agriculture, Audio, Art | one weather/time source; exposure is owned by Survival |
 | Character skills and knowledge | Character/Progression | skill state, learned knowledge, traits, training progress | Community, Crafting, Combat, Medical, UI | personal skill separate from collective knowledge and temporary condition |
-| Survivor relationships/memory | Character/Social | relationships, individual memory, absence/death state | Narrative, Community, UI | individual record has one owner; rumor/knowledge provenance distinct |
-| Community and factions | Community/Faction | membership, leadership, policy, assignments, shared obligations | Economy, Character, Narrative, Regional simulation | do not duplicate individual needs or personal inventory |
+| Survivor relationships/memory/lifecycle | Character/Social | relationships, individual memory, and current roster availability/absence status | Narrative, Community, UI, Survival/Health | identity and roster status have one owner; terminal death outcome is validated by Survival/Health and referenced, not independently re-decided; rumor/knowledge provenance distinct |
+| Community and factions | Community/Faction | membership, leadership, policy, sleeping-slot assignments, guest-host/support responsibility, travel-supply responsibility and shared obligations | Economy, Character, Building/World, Narrative, Regional simulation | Community owns assignment/obligation records; Building/World owns authored slot capacity; Economy owns physical stock and support ledgers; no duplicate needs or inventory |
 | Crafting and work orders | Crafting/Production | recipe/version reference, work order, progress, reservations | Inventory/Economy, Character, Time, UI | inputs reserved/consumed atomically; output committed once |
 | Construction | Construction/Building | site/module identity, placement, work state, structural deltas | Inventory/Economy, Navigation, Building, UI | no duplicate module after restore; materials not copied into second stock |
 | Agriculture and husbandry | Agriculture | crop/animal process state, work assignment, growth basis | Environment, Time, Character, Economy, UI | harvest output enters Economy once; no duplicate food inventory |
@@ -174,6 +174,18 @@ Invariant: neither effect nor item consumption can occur twice if the event is r
 - Reward is granted once only after inventory/economy validation.
 - Repeated quest event delivery cannot duplicate the reward.
 - Knowledge rewards update the relevant character/community knowledge owner, not a physical item stack unless the reward is an actual document/object.
+
+### 5.8 Character lifecycle and community support transitions — PROPOSED
+
+- Survival/Health is the sole authority for durable health, critical condition and the validated terminal death outcome. It emits one stable lifecycle event when death is committed; Character/Social does not independently infer or re-decide medical death.
+- Character/Social owns the character's identity-linked roster availability record (present, travelling, absent, missing, deceased) and its evidence/provenance. The deceased state references the validated Survival/Health outcome; it is not a second medical-state writer. Unknown whereabouts remain missing/unknown, not dead.
+- Community/Faction owns primary membership, guest-host status, sleeping-slot assignment, travel-supply responsibility and the transition record that accepts/rejects admission, hosting, transfer or departure. Each transition has a stable ID and commits once.
+- Building/World owns the authored capacity and stable identity of available sleeping slots. Community owns which character is assigned to one valid slot. No separate furniture/bed-item simulation is implied.
+- Economy/Storage owns physical stock, reservations and the support-demand ledger. It validates the stock/reserve consequences and updates support accounting from the committed Community transition; it does not own membership or sleeping assignments.
+- Death closes the active membership/support obligation and releases the assignment exactly once after the validated death event. Travel or temporary absence does not close membership or transfer supply responsibility without an accepted handoff. Departure, guest expiry/conversion and community dissolution use explicit transition outcomes; failed transitions preserve the prior committed state.
+- A save snapshot must occur before or after the complete logical transition, never between the Community assignment update and Economy support-ledger settlement. Replay uses the stable transition ID and cannot duplicate or erase population, bed, stock or support demand.
+
+This is a Proposed cross-domain contract. It does not add bed furniture, change the initial 28-slot planning envelope, alter MVP scope or authorize a persistence schema change.
 
 ### 5.7 Service exchange and community work agreements — PROPOSED
 
