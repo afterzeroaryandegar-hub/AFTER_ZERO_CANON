@@ -189,6 +189,18 @@ Invariant: neither effect nor item consumption can occur twice if the event is r
 
 This is a Proposed cross-domain contract. It does not add bed furniture, change the initial 28-slot planning envelope, alter MVP scope or authorize a persistence schema change.
 
+### 5.9 Shared transaction envelope and recovery boundary — PROPOSED
+
+Use the minimum transaction record and logical commit/recovery protocol in SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §11.1–11.2. The matrix adds the following ownership constraints:
+- The transaction owner is the domain that owns the operation lifecycle (for example, Economy/Storage for a stock transfer, Community for a membership/hosting transition, Crafting for a work order, or Narrative for quest resolution/reward entitlement). It records the canonical outcome and participant references, not duplicate participant state.
+- Every participant validates and acknowledges using the same stable transaction ID. Participant application is idempotent; retries return or acknowledge the prior result.
+- For multi-owner changes, no participant applies a committed effect before the owner records the durable CommitDecided outcome. Once that decision exists, recovery completes all required participant effects; before it exists, the operation may be aborted and its own reservations released.
+- The owner marks the transaction Committed only after all required participants acknowledge. Unresolved RecoveryRequired state cannot be presented as success or silently dropped.
+- Transaction records are bounded and may be compacted only when a durable idempotency/result reference remains sufficient to reject duplicate replay.
+
+This is a logical transaction contract for later full-game design/implementation. It does not create a universal event bus, database, distributed architecture, or any new MVP save field. The exact operation-specific participants and failure rules remain part of each domain contract.
+
+
 ### 5.7 Service exchange and community work agreements — PROPOSED
 
 **Owner:** Economy/Storage owns the accepted exchange agreement, reciprocal obligations and any resource reservation; the relevant service domain owns fulfillment/work-order state; Character owns the responsible person's capability, availability and condition; Time owns deadlines and elapsed duration.
