@@ -490,6 +490,27 @@ This register turns the generic readiness gate into a bounded worklist. "Candida
 
 **Cross-module invariants:** no module creates a new building archetype, community, staff member, resource stock or unsupported service. A module is not implementation-ready until its exact host/anchor, capacity/effect, materials, labor/time, operation/maintenance, durability and decommission/salvage records are complete. The generic barrier recipe is not a universal installation recipe. Existing production inputs (crop irrigation, animal feed/water, food processing) remain operating costs owned by their domains, not module-installation costs.
 
+### 11.2.6 Module-to-building host candidate crosswalk — PROPOSED
+
+This is a candidate compatibility map against the finite 18-archetype roster, not a placement authorization. A candidate host is valid only after its actual level brief authors a compatible room/portal/fixture anchor and the module's own prerequisites pass. Archetypes not listed below have no implied module compatibility.
+
+| Module | Candidate building/site hosts | Evidence / current limit |
+|---|---|---|
+| `shelter.sleeping_area` | `building.def.residential.community_shelter`; possibly `building.def.residential.small_apartment_block` | Community shelter is the strongest role fit; apartment block is roster-only candidate. Neither has an authored module anchor/capacity profile yet. |
+| `storage.shelving` | `building.def.industrial.warehouse_storage`, `building.def.industrial.main_workshop`, `building.def.outskirts.small_farmstead` | Warehouse/workshop/farmstead are functional candidates; exact storage-room fixture keys, category capacity and access remain un-authored. |
+| `utility.water_storage` | `building.def.industrial.municipal_utility`, `building.def.outskirts.small_farmstead`, `building.def.residential.community_shelter` | Candidate only where a valid physical source, access and safe structural anchor exist. The module adds capacity, never water. |
+| `utility.water_treatment` | `building.def.industrial.municipal_utility`; conditionally `building.def.outskirts.small_farmstead` | Municipal utility is the primary candidate. Farmstead requires an explicitly authored processing surface and valid source/quality. RCP_WATER_TREAT_01 is a process recipe, not install permission. |
+| `medical.treatment_station` | `building.def.medical.small_center` | Strong role match and existing clinic brief with treatment-room grammar; exact fixture anchor, staffing and service capacity remain open. |
+| `workshop.workbench` | `building.def.industrial.main_workshop`, `building.def.industrial.garage_vehicle_repair` | Main workshop has an existing level brief; garage/vehicle-repair is roster-only and needs its own host/anchor brief. |
+| `food.processing_station` | `building.def.outskirts.small_farmstead`; conditionally `building.def.residential.community_shelter` | Farmstead brief provides a kitchen candidate; community shelter requires an authored communal food-processing surface. Neither implies installation or guaranteed inputs. |
+| `agriculture.garden_plot` | `building.def.outskirts.small_farmstead` | Farmstead brief §10.8 proposes primary/secondary garden fixture anchors; one standard plot per module instance, maximum two plot-equivalents in this archetype. |
+| `husbandry.poultry_pen` | `building.def.outskirts.small_farmstead` | Farmstead brief §10.8 proposes a poultry-pen anchor; one standard poultry group only. Exact containment/footprint/install profile remains open. |
+| `defense.barrier_segment` | Any existing site with an explicitly authored valid perimeter/structural anchor | No building archetype is automatically compatible. Structural support, pathing and access impact must validate. |
+| `defense.reinforced_gate` | Any existing building/site with a compatible authored portal | Must attach to an existing portal identity; cannot create a new building entrance or duplicate portal/door state. |
+| `defense.observation_point` | `building.def.security.small_watch_post` as a candidate only | The retained checkpoint brief must be reconciled to the merged watch-post archetype; exact sightline, safe access and anchor remain open. No patrol/security faction is created. |
+
+**Host eligibility rule:** if an archetype has no listed candidate host, or its required level brief/anchor is absent, module placement is unavailable there. A room label, building name, visual resemblance or nearby open ground is not proof of compatibility. Candidate mappings remain Proposed until the level designer supplies the actual host instance, local key, geometry, capacity and navigation/egress validation.
+
 ### 11.3 Site suitability
 
 Before construction, validate:
