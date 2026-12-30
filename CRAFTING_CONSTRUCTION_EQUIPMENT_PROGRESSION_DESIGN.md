@@ -179,7 +179,9 @@ Recommended fields:
 - input resources, quantities, and accepted substitutes;
 - required tool tags and minimum tool condition;
 - required station or valid work location;
-- required skill/capability band, if applicable;
+- required skill ID and minimum proficiency band, if applicable; the skill ID and band are versioned/validated by Character/Progression;
+- required knowledge ID plus exact definition version, if applicable; knowledge prerequisites are recipient-held records, not merely a community report or physical manual;
+- explicit unlock condition referencing the required knowledge definition/version, if any;
 - base work duration;
 - labor count or labor effort;
 - environmental/site requirements;
@@ -200,7 +202,7 @@ Before starting, validate:
 4. substitutes are explicitly permitted;
 5. required tools exist, are compatible, and meet condition thresholds;
 6. station and location are accessible;
-7. labor is available and capable;
+7. labor is available; any declared skill/knowledge prerequisite is checked against the named worker through Character/Progression, while physical condition, availability, access and tools are validated by their authoritative owners;
 8. site and environmental constraints are satisfied;
 9. the player or delegated authority may initiate the work.
 
