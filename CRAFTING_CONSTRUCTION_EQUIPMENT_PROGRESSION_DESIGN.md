@@ -64,7 +64,8 @@ The systems are connected but must not own each other's authoritative state.
 
 | System | Owns |
 |---|---|
-| Inventory/Economy | Authoritative physical item/stack state: quantities, condition, reservations, custody, transfers and consumption |
+| Inventory | Authoritative physical item/stack instance state: quantities, condition, carried custody and item-level mutations |
+| Economy/Storage | Site stock and storage locations, reservations, transfers, spoilage scheduling and transaction ledger; references Inventory-owned item state and must not keep a duplicate condition value |
 | Crafting | Recipe validation, work orders, input reservations, process state, output request |
 | Construction | Site suitability, structure/module state, placement, build/repair jobs |
 | Equipment | Equipped slots/loadout, compatibility, installed-component configuration and functional modifiers derived from Inventory-owned item state; does not own a duplicate item-condition value |
