@@ -2775,3 +2775,34 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** no contradiction found in the checked population/reserve passages. W5 remains open pending state-transition checks for recruitment/guest hosting, support-responsibility transfer and player-created community accounting; W7 remains open; overall design is NOT 100%.
 
 **Exact next action:** inspect and reconcile recruitment/guest hosting, member travel/support transfer, and player-created community accounting across Community Simulation, Economy, GDD and ownership matrix. Do not add capacity or expand the initial three-community roster.
+
+
+
+### Checkpoint BY — W5 membership and support transition reconciliation (2026-12-30)
+
+**Work completed:**
+- Reconciled recruitment, guest hosting, travel support handoff and player-created community accounting across Community Simulation, Economy, Cross-System Ownership and GDD.
+- Recruitment now requires all admission checks before one logical commit of membership, bed assignment and supplier responsibility; failed admission changes none of those states.
+- Guest hosting has one host, one existing slot and one support owner; guest demand is charged once and ends or transfers with the recorded guest-state transition.
+- Travel retains the previous supplier until an accepted atomic handoff. An interrupted/failed handoff preserves the previous owner; the same traveller cannot be charged twice or left without a responsible supplier.
+- Player-created community receives no implicit capacity or resources. Only accepted members, existing assigned beds and physically transferred stock are valid; source and destination ledgers update once.
+
+**Files changed:**
+- `FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md`
+- `ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md`
+- `CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md`
+- `GDD.md`
+- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md`
+
+**Commits:**
+- Community transition rules: `fab051ff10477fe51c23b77311a2b7cb4fa8f0cb`
+- Economy accounting invariants: `a285f1452fa891b3e63e3d3a06c9a54522c7e683`
+- Ownership matrix: `119ba6c9af1e008ab46046957ffb38d032bf51f9`
+- GDD summary: `6c469bd13765dab8dccf4ad3acc0ef1d5725ff20`
+- Audit: 5523222247e2cee60b20b2e3ac63114e4bc71059
+
+**Validation:** static document-level cross-check only. No runtime, persistence replay, UI, balance or Product Owner approval is claimed. No new beds, stock, NPCs, buildings or initial factions were added.
+
+**Status:** these W5 transition rules are reconciled at specification level; W5 remains open pending owner-document compatibility checks and W7 integration. W4 and W7 remain open; overall design is NOT 100%.
+
+**Exact next action:** audit Persistence/Save, Logistics/Travel, Shelter/Building and UI/Community for stable transition identity, atomic handoff, interruption/replay behavior and duplicate bed/supplier prevention.
