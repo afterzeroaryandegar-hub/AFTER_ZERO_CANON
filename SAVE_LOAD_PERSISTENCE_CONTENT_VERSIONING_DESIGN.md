@@ -349,6 +349,10 @@ Before any full-game restore mutates live state, resolve each required reference
 - Resolve instance/child references using their full owner tuple, not a local key or display name in isolation.
 - Never substitute by display name, category, proximity, array position, “latest” version or coordinate alone.
 - Do not automatically migrate a save simply because newer content is installed.
+- **Deprecated** content remains resolvable at its exact historical ID/version for existing saves; deprecation only restricts new authoring/use according to the owning catalog.
+- **Retired** content cannot be newly referenced and must have an explicit per-source-version disposition: retain the historical definition for restore, use an approved exact compatibility mapping, or preserve the record unresolved and reject dependent activation. A `replaced_by` field alone is not a redirect.
+- An unresolved required reference preserves the source save and blocks the dependent restore before live mutation. Do not silently drop the field, substitute another entity, or report a partial restore as successful.
+- A mapping must include the full source and target identity/version tuple, owner scope and local-key context, deterministic transformation, provenance, loss analysis, recovery path and test evidence. Ambiguous split/merge or lossy identity/custody/history transformations are rejected.
 
 A compatibility outcome must retain the source/target version tuple, affected reference, mapping or rejection reason, owner and test evidence. Any actual migration remains a separate, version-specific, non-destructive operation under the existing approval and recovery requirements. This section does not authorize migration or change the MVP schema.
 
