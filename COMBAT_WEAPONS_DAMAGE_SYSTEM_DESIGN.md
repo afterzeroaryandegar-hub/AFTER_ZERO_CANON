@@ -405,7 +405,7 @@ A proposed conceptual pipeline:
 7. Emit combat feedback and an auditable event.
 8. Persist the resulting state according to save rules.
 
-The proposed calculation order is defined below; final per-item numerical tuning, injury thresholds, and any resistance values beyond the proposed localized protection profiles remain open for prototype testing. Avoid opaque stacks of multipliers that are difficult to tune or explain.
+The proposed calculation order is defined below. Survival/Health owns injury classification using the Proposed post-mitigation event-damage thresholds in PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md §8.3.1: 0–14 HP no persistent injury by default, 15–24 Minor, 25–39 Serious, and 40+ Critical, with only explicitly authored catastrophic-event overrides. Combat emits one uniquely identified resolved event containing hit region, damage channel and final damage; Health classifies and persists the injury once. Do not classify from remaining Health or maintain a second Combat injury ledger. Final per-item numerical tuning and resistance values beyond the proposed localized protection profiles remain open for prototype testing. Avoid opaque stacks of multipliers that are difficult to tune or explain.
 
 **Proposed damage calculation order and condition ownership:**
 1. Start from the role's base damage band.
