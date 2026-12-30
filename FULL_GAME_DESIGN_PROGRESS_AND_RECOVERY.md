@@ -5557,3 +5557,24 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Exact next action:** extend W7.1 from conceptual owner alignment to exhaustive reference integrity: (1) audit all explicit Markdown section anchors and file references, (2) enumerate stable IDs and confirm one authoritative definition/owner plus valid uses, (3) reconcile typed owner records and source sections, and (4) correct any proven mismatches. Then update the focused checker only where static evidence is deterministic; local Python execution and runtime tests remain separate validation gates. Do not raise the score on the basis of document additions alone.
 
 **Status:** active work may continue; this is a checkpoint, not a pause instruction.
+
+
+### Checkpoint CT — W7.1 stable-ID authority and section-reference audit (2026-12-31)
+
+**Verified branch HEAD immediately before this recovery-log update:** 8950ccc7c7585594a4c3588bc378e52c5d7a993f.
+
+**Work completed since Checkpoint CQ:**
+- CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md §3.2 now indexes domain-owned ID authority for factions, characters, vehicles, crop/animal archetypes, recipes, narrative/quest/event/scenario IDs, buildings/graphs/modules/repair profiles/station classes, items, landmarks/POIs/rooms and level briefs. It keeps the full roster register as the canonical entry/count/alias source. Commit e8338ab4bb85ec8b11a156abd9df0f744111361f; token typo correction 5bae0de2b5d82cecf6079bd7a6e5f5289f1cd838.
+- Targeted stable-ID scan across authoritative owner sources confirmed: six faction/legacy trace IDs (three primary communities plus three integrated service/work roles); seven named character IDs; three vehicle archetypes; four crop and two animal-group archetypes; nine representative recipes; eight narrative threads; 16 main quests; four ending families; three starting scenarios; 23 room archetypes; nine landmark roles; ten POI roles. Side-quest source contains 16 IDs, of which five are retained and eleven aliases; dynamic-event source contains 16 IDs, of which 13 are active and three aliases.
+- Found and corrected a character-reference ambiguity: Sera's CHARACTER_BIBLE.md entry had described SQ-005 as conditionally active despite the roster classifying it as a merged alias of MQ-07/DE-008. The entry now explicitly says SQ-005 must not be activated or counted as an independent quest. Commit 18a90566b80c75d84e79c16f40ef7a123e67f3b7.
+- A focused cross-document section-reference scan covered 20 core/owner documents and 34 explicit FILE.md section references; all 34 target files and numbered sections resolved. The scan is not yet a full 56-file anchor audit and did not validate every plain-text section mention.
+- Extended validate_gdd_content_crosswalks.py to check domain-owned faction/character/vehicle/crop/animal/narrative/scenario IDs, retained versus merged SQ/DE identities, the SQ-005 alias disposition, identity-family registration, and the 23/9/10 room/landmark/POI rosters. Also corrected module binding-key diagnostics and added output counts. Latest checker commit 8950ccc7c7585594a4c3588bc378e52c5d7a993f.
+- The newly added Python block passed an isolated syntax parse. The full checker was **not run against a local repository checkout**; no pass result is claimed.
+
+**Validation boundary:** focused owner-ID and explicit section-reference evidence only. The scan does not verify every stable ID in every document, every plain-text anchor, duplicate definition/use across all 56 Markdown files, complete schema compatibility, or runtime behavior. No save-schema implementation, approved Canon, numeric balance or MVP 0.1 scope changed.
+
+**Score/status:** unchanged at **97/100 documented design coverage**. W7.1 remains 2/3; W7.5 remains 2/3; W4.2 remains 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%.
+
+**Exact next action:** extend the stable-ID scan to the remaining definition families and all Markdown files; audit section references in every owner document, especially references written as Section N or section ranges; then reconcile any actual mismatch in source/roster/identity contract. After the static audit, request/run the full Python checker on a repository checkout and record its exact result; runtime save/restore and failure-injection remain separate. Do not raise the score until W7.1 evidence is complete.
+
+**Status:** active work may continue; this is a checkpoint, not a pause instruction.
