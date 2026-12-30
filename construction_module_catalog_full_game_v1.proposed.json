@@ -1,0 +1,1030 @@
+{
+  "schema_id": "construction_module_catalog.full_game.v1",
+  "status": "PROPOSED",
+  "source_document": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md",
+  "source_sections": [
+    "11.2.2",
+    "11.2.8",
+    "11.2.10"
+  ],
+  "record_count": 12,
+  "shared_contract": {
+    "footprint_unit": "metre; nominal clear-space only, not placed geometry",
+    "installation_time_unit": "in-game minutes for one qualified worker",
+    "integrity_bands": {
+      "sound": [
+        80,
+        100
+      ],
+      "worn": [
+        50,
+        79
+      ],
+      "damaged": [
+        25,
+        49
+      ],
+      "unsafe": [
+        1,
+        24
+      ],
+      "unusable": [
+        0,
+        0
+      ]
+    },
+    "salvage_policy": "Valid dismantle work order only; 50% processed-wood/metal-component quantities rounded down when above Damaged; 25% when Damaged or worse; 0% fastener/textile; Unusable recovers nothing. Source §11.2.8 remains authoritative.",
+    "quantity_unit_note": "Input units preserve source wording and are not converted to SI or stack counts.",
+    "placement_evidence": "Exact local anchors, transforms, collision/navigation, access and egress remain open; nominal footprints are not placement permission."
+  },
+  "records": [
+    {
+      "module_id": "construction.module.def.shelter.sleeping_area",
+      "definition_version": 1,
+      "status": "PROPOSED",
+      "construction_class": "SEE_SOURCE_CAPABILITY_CLASS",
+      "nominal_footprint": {
+        "width_m": 2,
+        "depth_m": 2,
+        "status": "PROPOSED_CLEAR_SPACE_TARGET"
+      },
+      "capability_expression": "+2 authored sleeping slots; Building/World creates the two slot IDs and Community assigns people",
+      "capacity": {
+        "value": null,
+        "unit": null,
+        "source_expression": "+2 authored sleeping slots; Building/World creates the two slot IDs and Community assigns people"
+      },
+      "installation_inputs": [
+        {
+          "item_id": "item.material.wood.processed",
+          "quantity": {
+            "value": 4,
+            "unit": "bundle",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        },
+        {
+          "item_id": "item.material.textile",
+          "quantity": {
+            "value": 1,
+            "unit": "unit",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        },
+        {
+          "item_id": "item.material.fastener",
+          "quantity": {
+            "value": 1,
+            "unit": "pack",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        }
+      ],
+      "installation_work_duration_minutes": null,
+      "initial_integrity": {
+        "value": 80,
+        "scale": "0_TO_100",
+        "status": "PROPOSED"
+      },
+      "host_anchor_requirement": "Existing eligible residential/shelter room; exact room-local anchor and egress path",
+      "repair_profile": {
+        "repair_profile_id": "construction.module.repair.def.shelter.sleeping_area.v1",
+        "fault_ids": [
+          "fault.module.sleeping_area.frame_joint",
+          "fault.module.sleeping_area.bed_support"
+        ],
+        "repair_inputs": [
+          {
+            "item_id": "item.material.wood.processed",
+            "quantity": {
+              "value": 1,
+              "unit": "bundle",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          },
+          {
+            "item_id": "item.material.fastener",
+            "quantity": {
+              "value": 1,
+              "unit": "pack",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          }
+        ],
+        "work_duration_minutes": null,
+        "required_capability_context": "General hand-work; item.tool.hand.general",
+        "result_and_exclusion": "Restores one integrity band and clears one selected frame/support fault; does not create or reassign sleeping slots."
+      },
+      "source_section": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§11.2.2, 11.2.8, 11.2.10"
+    },
+    {
+      "module_id": "construction.module.def.storage.shelving",
+      "definition_version": 1,
+      "status": "PROPOSED",
+      "construction_class": "SEE_SOURCE_CAPABILITY_CLASS",
+      "nominal_footprint": {
+        "width_m": 2,
+        "depth_m": 1,
+        "status": "PROPOSED_CLEAR_SPACE_TARGET"
+      },
+      "capability_expression": "+40 kg declared storage capacity; category/access limits remain Economy-owned",
+      "capacity": {
+        "value": 40,
+        "unit": "kg",
+        "source_expression": "+40 kg declared storage capacity; category/access limits remain Economy-owned"
+      },
+      "installation_inputs": [
+        {
+          "item_id": "item.material.wood.processed",
+          "quantity": {
+            "value": 2,
+            "unit": "bundle",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        },
+        {
+          "item_id": "item.material.fastener",
+          "quantity": {
+            "value": 1,
+            "unit": "pack",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        }
+      ],
+      "installation_work_duration_minutes": null,
+      "initial_integrity": {
+        "value": 70,
+        "scale": "0_TO_100",
+        "status": "PROPOSED"
+      },
+      "host_anchor_requirement": "Existing storage room/site; capacity and access profile authored before placement",
+      "repair_profile": {
+        "repair_profile_id": "construction.module.repair.def.storage.shelving.v1",
+        "fault_ids": [
+          "fault.module.shelving.anchor_joint",
+          "fault.module.shelving.load_bearing"
+        ],
+        "repair_inputs": [
+          {
+            "item_id": "item.material.wood.processed",
+            "quantity": {
+              "value": 1,
+              "unit": "bundle",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          },
+          {
+            "item_id": "item.material.fastener",
+            "quantity": {
+              "value": 1,
+              "unit": "pack",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          }
+        ],
+        "work_duration_minutes": null,
+        "required_capability_context": "General hand-work; item.tool.hand.general",
+        "result_and_exclusion": "Restores one band and clears one selected joint/load-bearing fault; capacity remains at the authored cap and stock is unchanged."
+      },
+      "source_section": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§11.2.2, 11.2.8, 11.2.10"
+    },
+    {
+      "module_id": "construction.module.def.utility.water_storage",
+      "definition_version": 1,
+      "status": "PROPOSED",
+      "construction_class": "SEE_SOURCE_CAPABILITY_CLASS",
+      "nominal_footprint": {
+        "width_m": 2,
+        "depth_m": 2,
+        "status": "PROPOSED_CLEAR_SPACE_TARGET"
+      },
+      "capability_expression": "+200 L contained capacity; no water creation or quality change",
+      "capacity": {
+        "value": 200,
+        "unit": "L",
+        "source_expression": "+200 L contained capacity; no water creation or quality change"
+      },
+      "installation_inputs": [
+        {
+          "item_id": "item.material.wood.processed",
+          "quantity": {
+            "value": 4,
+            "unit": "bundle",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        },
+        {
+          "item_id": "item.material.metal.component",
+          "quantity": {
+            "value": 2,
+            "unit": "unit",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        },
+        {
+          "item_id": "item.material.fastener",
+          "quantity": {
+            "value": 2,
+            "unit": "pack",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        }
+      ],
+      "installation_work_duration_minutes": null,
+      "initial_integrity": {
+        "value": 80,
+        "scale": "0_TO_100",
+        "status": "PROPOSED"
+      },
+      "host_anchor_requirement": "Valid utility/farmstead/shelter anchor with source access, containment and structural support",
+      "repair_profile": {
+        "repair_profile_id": "construction.module.repair.def.utility.water_storage.v1",
+        "fault_ids": [
+          "fault.module.water_storage.container_leak",
+          "fault.module.water_storage.support_frame"
+        ],
+        "repair_inputs": [
+          {
+            "item_id": "item.material.wood.processed",
+            "quantity": {
+              "value": 1,
+              "unit": "bundle",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          },
+          {
+            "item_id": "item.material.metal.component",
+            "quantity": {
+              "value": 1,
+              "unit": "pack",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          },
+          {
+            "item_id": "item.material.fastener",
+            "quantity": {
+              "value": 1,
+              "unit": "pack",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          }
+        ],
+        "work_duration_minutes": null,
+        "required_capability_context": "Workshop repair bench; mechanical capability",
+        "result_and_exclusion": "Restores one band and clears one leak/frame fault; does not create water or certify potability."
+      },
+      "source_section": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§11.2.2, 11.2.8, 11.2.10"
+    },
+    {
+      "module_id": "construction.module.def.utility.water_treatment",
+      "definition_version": 1,
+      "status": "PROPOSED",
+      "construction_class": "SEE_SOURCE_CAPABILITY_CLASS",
+      "nominal_footprint": {
+        "width_m": 2,
+        "depth_m": 1.5,
+        "status": "PROPOSED_CLEAR_SPACE_TARGET"
+      },
+      "capability_expression": "One treatment work position; supports RCP_WATER_TREAT_01 only at its declared 2 L / 20 min batch",
+      "capacity": {
+        "value": null,
+        "unit": null,
+        "source_expression": "One treatment work position; supports RCP_WATER_TREAT_01 only at its declared 2 L / 20 min batch"
+      },
+      "installation_inputs": [
+        {
+          "item_id": "item.material.wood.processed",
+          "quantity": {
+            "value": 2,
+            "unit": "bundle",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        },
+        {
+          "item_id": "item.material.metal.component",
+          "quantity": {
+            "value": 3,
+            "unit": "unit",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        },
+        {
+          "item_id": "item.material.fastener",
+          "quantity": {
+            "value": 2,
+            "unit": "pack",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        }
+      ],
+      "installation_work_duration_minutes": null,
+      "initial_integrity": {
+        "value": 75,
+        "scale": "0_TO_100",
+        "status": "PROPOSED"
+      },
+      "host_anchor_requirement": "Valid untreated-water source and separate supported processing worksite; quality authority remains external",
+      "repair_profile": {
+        "repair_profile_id": "construction.module.repair.def.utility.water_treatment.v1",
+        "fault_ids": [
+          "fault.module.water_treatment.housing",
+          "fault.module.water_treatment.mechanical_feed"
+        ],
+        "repair_inputs": [
+          {
+            "item_id": "item.material.metal.component",
+            "quantity": {
+              "value": 1,
+              "unit": "pack",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          },
+          {
+            "item_id": "item.material.mechanical",
+            "quantity": {
+              "value": 1,
+              "unit": "pack",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          }
+        ],
+        "work_duration_minutes": null,
+        "required_capability_context": "Workshop repair bench; mechanical capability",
+        "result_and_exclusion": "Restores one band and clears one housing/feed fault; treatment remains disabled until Water authority validates safety capability."
+      },
+      "source_section": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§11.2.2, 11.2.8, 11.2.10"
+    },
+    {
+      "module_id": "construction.module.def.medical.treatment_station",
+      "definition_version": 1,
+      "status": "PROPOSED",
+      "construction_class": "SEE_SOURCE_CAPABILITY_CLASS",
+      "nominal_footprint": {
+        "width_m": 2,
+        "depth_m": 1.5,
+        "status": "PROPOSED_CLEAR_SPACE_TARGET"
+      },
+      "capability_expression": "One concurrent treatment-job position; no staff or outcome creation",
+      "capacity": {
+        "value": null,
+        "unit": null,
+        "source_expression": "One concurrent treatment-job position; no staff or outcome creation"
+      },
+      "installation_inputs": [
+        {
+          "item_id": "item.material.wood.processed",
+          "quantity": {
+            "value": 2,
+            "unit": "bundle",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        },
+        {
+          "item_id": "item.material.metal.component",
+          "quantity": {
+            "value": 3,
+            "unit": "unit",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        },
+        {
+          "item_id": "item.material.textile",
+          "quantity": {
+            "value": 2,
+            "unit": "unit",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        },
+        {
+          "item_id": "item.material.fastener",
+          "quantity": {
+            "value": 2,
+            "unit": "pack",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        }
+      ],
+      "installation_work_duration_minutes": null,
+      "initial_integrity": {
+        "value": 75,
+        "scale": "0_TO_100",
+        "status": "PROPOSED"
+      },
+      "host_anchor_requirement": "Existing medical/treatment room; qualified caregiver, supplies and Treatment Coordinator remain mandatory",
+      "repair_profile": {
+        "repair_profile_id": "construction.module.repair.def.medical.treatment_station.v1",
+        "fault_ids": [
+          "fault.module.medical_station.fixture_mount",
+          "fault.module.medical_station.surface_integrity"
+        ],
+        "repair_inputs": [
+          {
+            "item_id": "item.material.wood.processed",
+            "quantity": {
+              "value": 1,
+              "unit": "bundle",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          },
+          {
+            "item_id": "item.material.textile",
+            "quantity": {
+              "value": 1,
+              "unit": "bundle",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          },
+          {
+            "item_id": "item.material.fastener",
+            "quantity": {
+              "value": 1,
+              "unit": "pack",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          }
+        ],
+        "work_duration_minutes": null,
+        "required_capability_context": "General hand-work; item.tool.hand.general",
+        "result_and_exclusion": "Restores one band and clears one fixture/surface fault; does not create sterile status, staff, medicine or treatment eligibility."
+      },
+      "source_section": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§11.2.2, 11.2.8, 11.2.10"
+    },
+    {
+      "module_id": "construction.module.def.workshop.workbench",
+      "definition_version": 1,
+      "status": "PROPOSED",
+      "construction_class": "SEE_SOURCE_CAPABILITY_CLASS",
+      "nominal_footprint": {
+        "width_m": 2,
+        "depth_m": 1,
+        "status": "PROPOSED_CLEAR_SPACE_TARGET"
+      },
+      "capability_expression": "One concurrent compatible work order; capability tags declared by Crafting",
+      "capacity": {
+        "value": null,
+        "unit": null,
+        "source_expression": "One concurrent compatible work order; capability tags declared by Crafting"
+      },
+      "installation_inputs": [
+        {
+          "item_id": "item.material.wood.processed",
+          "quantity": {
+            "value": 3,
+            "unit": "bundle",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        },
+        {
+          "item_id": "item.material.metal.component",
+          "quantity": {
+            "value": 2,
+            "unit": "unit",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        },
+        {
+          "item_id": "item.material.fastener",
+          "quantity": {
+            "value": 2,
+            "unit": "pack",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        }
+      ],
+      "installation_work_duration_minutes": null,
+      "initial_integrity": {
+        "value": 80,
+        "scale": "0_TO_100",
+        "status": "PROPOSED"
+      },
+      "host_anchor_requirement": "Existing workshop/garage worksite with valid tool access and output clearance",
+      "repair_profile": {
+        "repair_profile_id": "construction.module.repair.def.workshop.workbench.v1",
+        "fault_ids": [
+          "fault.module.workbench.frame_warp",
+          "fault.module.workbench.clamp_mount"
+        ],
+        "repair_inputs": [
+          {
+            "item_id": "item.material.wood.processed",
+            "quantity": {
+              "value": 1,
+              "unit": "bundle",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          },
+          {
+            "item_id": "item.material.metal.component",
+            "quantity": {
+              "value": 1,
+              "unit": "pack",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          },
+          {
+            "item_id": "item.material.fastener",
+            "quantity": {
+              "value": 1,
+              "unit": "pack",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          }
+        ],
+        "work_duration_minutes": null,
+        "required_capability_context": "Workshop repair bench; mechanical capability",
+        "result_and_exclusion": "Restores one band and clears one frame/clamp fault; compatible recipe tags and concurrent capacity remain unchanged."
+      },
+      "source_section": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§11.2.2, 11.2.8, 11.2.10"
+    },
+    {
+      "module_id": "construction.module.def.food.processing_station",
+      "definition_version": 1,
+      "status": "PROPOSED",
+      "construction_class": "SEE_SOURCE_CAPABILITY_CLASS",
+      "nominal_footprint": {
+        "width_m": 2,
+        "depth_m": 2,
+        "status": "PROPOSED_CLEAR_SPACE_TARGET"
+      },
+      "capability_expression": "One concurrent supported food/water processing job; no extra throughput beyond recipe contract",
+      "capacity": {
+        "value": null,
+        "unit": null,
+        "source_expression": "One concurrent supported food/water processing job; no extra throughput beyond recipe contract"
+      },
+      "installation_inputs": [
+        {
+          "item_id": "item.material.wood.processed",
+          "quantity": {
+            "value": 3,
+            "unit": "bundle",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        },
+        {
+          "item_id": "item.material.metal.component",
+          "quantity": {
+            "value": 2,
+            "unit": "unit",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        },
+        {
+          "item_id": "item.material.fastener",
+          "quantity": {
+            "value": 2,
+            "unit": "pack",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        }
+      ],
+      "installation_work_duration_minutes": null,
+      "initial_integrity": {
+        "value": 75,
+        "scale": "0_TO_100",
+        "status": "PROPOSED"
+      },
+      "host_anchor_requirement": "Existing kitchen/processing surface; safe water, recipe inputs and destination capacity validate",
+      "repair_profile": {
+        "repair_profile_id": "construction.module.repair.def.food.processing_station.v1",
+        "fault_ids": [
+          "fault.module.food_station.surface_damage",
+          "fault.module.food_station.drive_mount"
+        ],
+        "repair_inputs": [
+          {
+            "item_id": "item.material.wood.processed",
+            "quantity": {
+              "value": 1,
+              "unit": "bundle",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          },
+          {
+            "item_id": "item.material.metal.component",
+            "quantity": {
+              "value": 1,
+              "unit": "pack",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          },
+          {
+            "item_id": "item.material.fastener",
+            "quantity": {
+              "value": 1,
+              "unit": "pack",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          }
+        ],
+        "work_duration_minutes": null,
+        "required_capability_context": "Workshop repair bench; mechanical capability",
+        "result_and_exclusion": "Restores one band and clears one surface/drive-mount fault; no food/water is processed by repair and safe-water validation remains mandatory."
+      },
+      "source_section": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§11.2.2, 11.2.8, 11.2.10"
+    },
+    {
+      "module_id": "construction.module.def.agriculture.garden_plot",
+      "definition_version": 1,
+      "status": "PROPOSED",
+      "construction_class": "SEE_SOURCE_CAPABILITY_CLASS",
+      "nominal_footprint": {
+        "width_m": 2,
+        "depth_m": 2,
+        "status": "PROPOSED_CLEAR_SPACE_TARGET"
+      },
+      "capability_expression": "One standard crop plot; farmstead cap remains two plot-equivalents",
+      "capacity": {
+        "value": null,
+        "unit": null,
+        "source_expression": "One standard crop plot; farmstead cap remains two plot-equivalents"
+      },
+      "installation_inputs": [
+        {
+          "item_id": "item.material.wood.raw",
+          "quantity": {
+            "value": 2,
+            "unit": "bundle",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        },
+        {
+          "item_id": "item.material.fastener",
+          "quantity": {
+            "value": 1,
+            "unit": "pack",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        }
+      ],
+      "installation_work_duration_minutes": null,
+      "initial_integrity": {
+        "value": 50,
+        "scale": "0_TO_100",
+        "status": "PROPOSED"
+      },
+      "host_anchor_requirement": "Suitable outdoor soil/site anchor; planting, irrigation and crop cycle remain Agriculture-owned",
+      "repair_profile": {
+        "repair_profile_id": "construction.module.repair.def.agriculture.garden_plot.v1",
+        "fault_ids": [
+          "fault.module.garden_plot.bed_frame",
+          "fault.module.garden_plot.edge_containment"
+        ],
+        "repair_inputs": [
+          {
+            "item_id": "item.material.wood.raw",
+            "quantity": {
+              "value": 1,
+              "unit": "bundle",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          },
+          {
+            "item_id": "item.material.fastener",
+            "quantity": {
+              "value": 1,
+              "unit": "pack",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          }
+        ],
+        "work_duration_minutes": null,
+        "required_capability_context": "General hand-work; item.tool.hand.general",
+        "result_and_exclusion": "Restores one band and clears one bed/edge fault; does not prepare soil, plant seeds, irrigate or change yield."
+      },
+      "source_section": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§11.2.2, 11.2.8, 11.2.10"
+    },
+    {
+      "module_id": "construction.module.def.husbandry.poultry_pen",
+      "definition_version": 1,
+      "status": "PROPOSED",
+      "construction_class": "SEE_SOURCE_CAPABILITY_CLASS",
+      "nominal_footprint": {
+        "width_m": 3,
+        "depth_m": 2,
+        "status": "PROPOSED_CLEAR_SPACE_TARGET"
+      },
+      "capability_expression": "One poultry group of 4–6 birds; poultry only",
+      "capacity": {
+        "value": null,
+        "unit": null,
+        "source_expression": "One poultry group of 4–6 birds; poultry only"
+      },
+      "installation_inputs": [
+        {
+          "item_id": "item.material.wood.processed",
+          "quantity": {
+            "value": 3,
+            "unit": "bundle",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        },
+        {
+          "item_id": "item.material.textile",
+          "quantity": {
+            "value": 1,
+            "unit": "unit",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        },
+        {
+          "item_id": "item.material.fastener",
+          "quantity": {
+            "value": 2,
+            "unit": "pack",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        }
+      ],
+      "installation_work_duration_minutes": null,
+      "initial_integrity": {
+        "value": 65,
+        "scale": "0_TO_100",
+        "status": "PROPOSED"
+      },
+      "host_anchor_requirement": "Farmstead poultry anchor with containment, shelter, access and care clearance",
+      "repair_profile": {
+        "repair_profile_id": "construction.module.repair.def.husbandry.poultry_pen.v1",
+        "fault_ids": [
+          "fault.module.poultry_pen.fence_break",
+          "fault.module.poultry_pen.shelter_joint"
+        ],
+        "repair_inputs": [
+          {
+            "item_id": "item.material.wood.processed",
+            "quantity": {
+              "value": 1,
+              "unit": "bundle",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          },
+          {
+            "item_id": "item.material.textile",
+            "quantity": {
+              "value": 1,
+              "unit": "bundle",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          },
+          {
+            "item_id": "item.material.fastener",
+            "quantity": {
+              "value": 1,
+              "unit": "pack",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          }
+        ],
+        "work_duration_minutes": null,
+        "required_capability_context": "General hand-work; item.tool.hand.general",
+        "result_and_exclusion": "Restores one band and clears one containment/shelter fault; animals remain subject to Husbandry safety and care checks; no animal is spawned or restored."
+      },
+      "source_section": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§11.2.2, 11.2.8, 11.2.10"
+    },
+    {
+      "module_id": "construction.module.def.defense.barrier_segment",
+      "definition_version": 1,
+      "status": "PROPOSED",
+      "construction_class": "SEE_SOURCE_CAPABILITY_CLASS",
+      "nominal_footprint": {
+        "width_m": 2,
+        "depth_m": 0.5,
+        "status": "PROPOSED_CLEAR_SPACE_TARGET"
+      },
+      "capability_expression": "One perimeter segment; risk reduction/route shaping only",
+      "capacity": {
+        "value": null,
+        "unit": null,
+        "source_expression": "One perimeter segment; risk reduction/route shaping only"
+      },
+      "installation_inputs": [
+        {
+          "item_id": "item.material.wood.processed",
+          "quantity": {
+            "value": 2,
+            "unit": "bundle",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        },
+        {
+          "item_id": "item.material.fastener",
+          "quantity": {
+            "value": 1,
+            "unit": "pack",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        }
+      ],
+      "installation_work_duration_minutes": null,
+      "initial_integrity": {
+        "value": 70,
+        "scale": "0_TO_100",
+        "status": "PROPOSED"
+      },
+      "host_anchor_requirement": "Valid structural/perimeter anchor; preserve a required walkable/egress route",
+      "repair_profile": {
+        "repair_profile_id": "construction.module.repair.def.defense.barrier_segment.v1",
+        "fault_ids": [
+          "fault.module.barrier_segment.post_joint",
+          "fault.module.barrier_segment.panel_break"
+        ],
+        "repair_inputs": [
+          {
+            "item_id": "item.material.wood.processed",
+            "quantity": {
+              "value": 1,
+              "unit": "bundle",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          },
+          {
+            "item_id": "item.material.fastener",
+            "quantity": {
+              "value": 1,
+              "unit": "pack",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          }
+        ],
+        "work_duration_minutes": null,
+        "required_capability_context": "General hand-work; item.tool.hand.general",
+        "result_and_exclusion": "Restores one band and clears one post/panel fault; does not grant invulnerability or close a required route."
+      },
+      "source_section": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§11.2.2, 11.2.8, 11.2.10"
+    },
+    {
+      "module_id": "construction.module.def.defense.reinforced_gate",
+      "definition_version": 1,
+      "status": "PROPOSED",
+      "construction_class": "SEE_SOURCE_CAPABILITY_CLASS",
+      "nominal_footprint": {
+        "width_m": 2,
+        "depth_m": 1,
+        "status": "PROPOSED_CLEAR_SPACE_TARGET"
+      },
+      "capability_expression": "One existing portal receives reinforced access-control capability; no new portal",
+      "capacity": {
+        "value": null,
+        "unit": null,
+        "source_expression": "One existing portal receives reinforced access-control capability; no new portal"
+      },
+      "installation_inputs": [
+        {
+          "item_id": "item.material.wood.processed",
+          "quantity": {
+            "value": 3,
+            "unit": "bundle",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        },
+        {
+          "item_id": "item.material.metal.component",
+          "quantity": {
+            "value": 2,
+            "unit": "unit",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        },
+        {
+          "item_id": "item.material.fastener",
+          "quantity": {
+            "value": 3,
+            "unit": "pack",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        }
+      ],
+      "installation_work_duration_minutes": null,
+      "initial_integrity": {
+        "value": 85,
+        "scale": "0_TO_100",
+        "status": "PROPOSED"
+      },
+      "host_anchor_requirement": "One existing compatible portal with clearance, support and access authority",
+      "repair_profile": {
+        "repair_profile_id": "construction.module.repair.def.defense.reinforced_gate.v1",
+        "fault_ids": [
+          "fault.module.reinforced_gate.hinge_mount",
+          "fault.module.reinforced_gate.latch_mechanism"
+        ],
+        "repair_inputs": [
+          {
+            "item_id": "item.material.metal.component",
+            "quantity": {
+              "value": 1,
+              "unit": "pack",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          },
+          {
+            "item_id": "item.material.mechanical",
+            "quantity": {
+              "value": 1,
+              "unit": "pack",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          },
+          {
+            "item_id": "item.material.fastener",
+            "quantity": {
+              "value": 1,
+              "unit": "pack",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          }
+        ],
+        "work_duration_minutes": null,
+        "required_capability_context": "Workshop repair bench; mechanical capability",
+        "result_and_exclusion": "Restores one band and clears one hinge/latch fault on the same existing portal; does not create a portal or change access authority."
+      },
+      "source_section": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§11.2.2, 11.2.8, 11.2.10"
+    },
+    {
+      "module_id": "construction.module.def.defense.observation_point",
+      "definition_version": 1,
+      "status": "PROPOSED",
+      "construction_class": "SEE_SOURCE_CAPABILITY_CLASS",
+      "nominal_footprint": {
+        "width_m": 2,
+        "depth_m": 2,
+        "status": "PROPOSED_CLEAR_SPACE_TARGET"
+      },
+      "capability_expression": "One safe observation position; sightline is authored by the level brief; no automatic observer/patrol",
+      "capacity": {
+        "value": null,
+        "unit": null,
+        "source_expression": "One safe observation position; sightline is authored by the level brief; no automatic observer/patrol"
+      },
+      "installation_inputs": [
+        {
+          "item_id": "item.material.wood.processed",
+          "quantity": {
+            "value": 4,
+            "unit": "bundle",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        },
+        {
+          "item_id": "item.material.metal.component",
+          "quantity": {
+            "value": 2,
+            "unit": "unit",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        },
+        {
+          "item_id": "item.material.fastener",
+          "quantity": {
+            "value": 2,
+            "unit": "pack",
+            "unit_status": "PROPOSED_SOURCE_WORDING"
+          }
+        }
+      ],
+      "installation_work_duration_minutes": null,
+      "initial_integrity": {
+        "value": 75,
+        "scale": "0_TO_100",
+        "status": "PROPOSED"
+      },
+      "host_anchor_requirement": "Authored stable site/anchor with validated sightline, safe access and egress",
+      "repair_profile": {
+        "repair_profile_id": "construction.module.repair.def.defense.observation_point.v1",
+        "fault_ids": [
+          "fault.module.observation_point.platform_joint",
+          "fault.module.observation_point.access_rail"
+        ],
+        "repair_inputs": [
+          {
+            "item_id": "item.material.wood.processed",
+            "quantity": {
+              "value": 1,
+              "unit": "bundle",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          },
+          {
+            "item_id": "item.material.metal.component",
+            "quantity": {
+              "value": 1,
+              "unit": "pack",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          },
+          {
+            "item_id": "item.material.fastener",
+            "quantity": {
+              "value": 1,
+              "unit": "pack",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            }
+          }
+        ],
+        "work_duration_minutes": null,
+        "required_capability_context": "General hand-work; item.tool.hand.general",
+        "result_and_exclusion": "Restores one band and clears one platform/rail fault; sightline remains authored and no observer/patrol/intelligence is created."
+      },
+      "source_section": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§11.2.2, 11.2.8, 11.2.10"
+    }
+  ]
+}
