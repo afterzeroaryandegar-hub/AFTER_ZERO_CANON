@@ -91,6 +91,13 @@ This index names the canonical definition owner for the existing compact/domain-
 | `item.*` | Item Catalog | ITEM_RESOURCE_CONTENT_CATALOG.md | Immutable physical item definition; Inventory stack and Economy stock/batch records are separate mutable instances. |
 | `landmark.def.*`, `poi.def.*`, `room.*`, `level_brief.*` | Building / World Content | BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md | Reusable role/archetype/production brief; each placement or child is separately scoped and cannot be inferred from display name or transform. |
 
+| `CONV_*`, `NODE_*`, `LINE_*`, `CHOICE_*`, `INFO_*`, `MEM_*`, `RUMOR_*` | Dialogue / Narrative | DIALOGUE_CONVERSATION_BIBLE.md §12 | Proposed language-neutral dialogue/content-node identifiers; they are not actor, quest or save-record IDs. Example schema tokens are illustrative, not a shipped dialogue roster. |
+| `T-*`, `TR-*` | World Timeline / Truth Ledger | WORLD_TIMELINE_TRUTH_LEDGER.md | Timeline event/period and truth-record references with explicit Truth/Belief/Claim/Rumor/Unknown provenance; they do not replace runtime event-instance or Narrative quest IDs. |
+| `art.*` | Art / Animation Production | ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md §16.2 | Production asset identity/revision; distinct from gameplay definition IDs, world instances and save-record schemas. Asset manifest entries remain UNASSIGNED_NOT_SHIP until production evidence exists. |
+| `D-*` | Product Governance / Decisions | DECISIONS.md | Decision-record identity and approval provenance; never a gameplay/content ID. |
+| `TA-*` | Technical Architecture | TECHNICAL_ARCHITECTURE.md | Architecture requirement/decision trace ID; never a runtime gameplay identity. |
+| `MVP-AT-*`, `QA-FT-*` | QA / Acceptance Traceability | MVP_ACCEPTANCE_TEST_TRACEABILITY.md; QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md | Test-case identity; not runtime content, world or save-record identity. |
+
 **Registry maintenance rule:** any new family, ID rename, alias, merge or retirement must update the owning source first, then this identity contract and the full roster register. The change must enumerate every reference site and define compatibility/retirement behavior. A mention in a narrative, quest, level brief, economy row or QA case does not create a new definition. Reuse of a retired ID is prohibited. This rule does not authorize a migration or change to the approved MVP identifiers.
 
 This distinction preserves current domain vocabulary while keeping the global identity contract unambiguous. It does not approve new namespaces or change MVP identifiers.
