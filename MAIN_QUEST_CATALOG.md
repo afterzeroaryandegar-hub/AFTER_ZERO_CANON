@@ -442,7 +442,7 @@ The four ending families may blend. No ending should require all 16 quests or a 
 
 ## 5. Scenario adaptation matrix
 
-Each starting scenario must define its own availability matrix before a quest enters production.
+Each starting scenario must define its own availability matrix before a quest enters production. The authoritative community and named-character start-state profiles are in WORLD_DISTRICT_BIBLE.md Section 13.1 (S01 Quiet Neighborhood, S02 Signs of Life, S03 Local Siege); this catalog must follow that matrix rather than inventing a separate cast or faction roster.
 
 | Quest family | Scenario requirement | Safe adaptation |
 |---|---|---|
