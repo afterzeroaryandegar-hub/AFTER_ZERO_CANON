@@ -3711,3 +3711,30 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** 79/100 documented design coverage unchanged; W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. Targeted static document review only; no executable validator or runtime/persistence test was run.
 
 **Next:** continue domain-specific restore/version crosswalk: Treatment/Health, Community/Economy, Construction/stock, Vehicle/Inventory and Narrative/reward transaction references. Keep all additions Proposed and preserve MVP behavior.
+
+
+### Checkpoint BAH — W7 Treatment/Health restore dependency crosswalk (2026-12-30)
+
+**Branch:** `docs/documentation-organization-2026-12-29`
+
+**Starting verified HEAD:** `789a89ff13eef5767865a44538e2c04fbb047327`.
+
+**Finding and correction:**
+- The specialist crosswalk found that the proposed full-game restore graph did not explicitly restore active Treatment Coordinator jobs after their target Health cases and facility/staff reservation dependencies were available.
+- Matrix §7 now restores survivors/communities and their assignments first, then validates/restores treatment jobs against Health cases, authoritative time, facility/staff identities and reservations. Treatment completion/idempotency references are resolved without replaying a committed medical outcome. Work orders, agriculture and vehicle logistics follow; Narrative references are validated before simulation activation.
+- Persistence §8.1 mirrors the same Treatment Coordinator dependency stage.
+- The review also cross-checked Community/Economy responsibility, Construction output claims, Vehicle/Inventory cargo custody and Narrative reward transaction/source/destination rules. No additional material contradiction was found in those checked interfaces.
+- MVP save payload and approved MVP restore order remain unchanged. No ID namespace, content version, schema or migration was approved.
+
+**Files changed:**
+- `CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md`
+- `SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md`
+- `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md`
+- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md`
+- `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md`
+
+**Earlier commits in this package:** Matrix `9d9e190b9cf9e44e8286a0e14762efbb567ec4f6`; Persistence `14009babdc6bcd83eb58b0f4448ea0919e5aa8d5`; W7 `22b364ef331be8deb746cfcefd67b2772e6c78d4`; Audit `789a89ff13eef5767865a44538e2c04fbb047327`.
+
+**Status:** 79/100 documented design coverage unchanged; W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. Targeted static document review only. No executable validator, runtime, save/load, replay, migration, failure-injection, simulation, playtest, usability or performance test was run.
+
+**Exact next action:** continue the remaining specialist identity/version and required/optional reference crosswalk, especially Construction output claims and Narrative reward transaction references against the content identity compatibility tuple. Do not change score without criterion-level evidence. Preserve MVP behavior.
