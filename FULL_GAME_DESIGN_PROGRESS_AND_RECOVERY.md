@@ -5,6 +5,33 @@
 
 ## Current checkpoint
 
+### Checkpoint AP — All-domain growth, specialization ceiling and survivor profile alignment (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 8cc4f0bcb7f7c9d0d4116c15a0401b7e8f655f43 (Checkpoint AO).
+
+**Work completed:**
+- Reconciled Player Progression with GDD §5's growth premise: all six domains remain learnable; no permanent class lock or irreversible specialization cap.
+- Clarified that reaching the highest band in all six domains is possible in principle but exceptionally difficult and time/opportunity-intensive. Exact rates remain open for prototype/balance validation.
+- Updated the survivor profile: every character retains a compact six-domain proficiency profile (one band per domain); internal competencies do not create separate sub-skill vectors by default.
+- Inactive survivors use bounded, event-driven abstract updates. Detailed learning history/knowledge records are stored only where needed for role requirements, durable history or deterministic progression; derived community scores are not persisted as authoritative state.
+- Added W7 §50 and Full-Game Design Completion Audit §48.
+
+**Files changed and commits:**
+- PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md — a8a5c776720768be2bc8b9cf330a2a49edfee376.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — da823093d8ba3fe3fdf488e481daad839066dd13.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 49d29848acc546874c582a8129dc2812eb019390.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
+
+**Validation:** static premise and persistence-footprint reconciliation only. No growth curve, all-domain mastery, NPC simulation, performance, save/load or playtest test was run.
+
+**Score/status:** documented design coverage remains 79/100; W7 IN PROGRESS; full-game design OPEN and NOT 100%. Six domains and five bands remain Proposed as marked in GDD §5; approved Canon and MVP 0.1 unchanged.
+
+**Unresolved / exact next action:** inspect the progression document's open-design list and acceptance tests against the newly reconciled contracts. Remove stale open items already resolved by documentation, separate design decisions from prototype-only balance/technical validation, and ensure the 79/100 score is not raised without criterion-level evidence.
+
+---
+
 ### Checkpoint AO — GDD six-domain proficiency-track reconciliation (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
