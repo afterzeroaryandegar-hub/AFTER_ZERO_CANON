@@ -120,11 +120,11 @@ def main() -> int:
     retained_sq_ids = id_set(r"\bSQ-\d{3}\b", " | ".join(retained_sq_row))
     all_sq_ids = id_set(r"\bSQ-\d{3}\b", docs["events"])
     merged_sq_section = section(docs["roster"], "### 3.1 Side-quest aliases", "### 3.2 Dynamic-event aliases")
-    merged_sq_ids = id_set(r"\bSQ-\d{3}\b", merged_sq_section)
+    merged_sq_ids = set(re.findall(r"(?m)^- (SQ-\d{3})\s*→", merged_sq_section))
     retained_sq_ids = all_sq_ids - merged_sq_ids
     all_de_ids = id_set(r"\bDE-\d{3}\b", docs["events"])
     merged_de_section = section(docs["roster"], "### 3.2 Dynamic-event aliases", "### 3.3 Building candidate disposition")
-    merged_de_ids = id_set(r"\bDE-\d{3}\b", merged_de_section)
+    merged_de_ids = set(re.findall(r"(?m)^- (DE-\d{3})\s*→", merged_de_section))
     active_de_ids = all_de_ids - merged_de_ids
     if retained_sq_ids != {"SQ-002", "SQ-004", "SQ-009", "SQ-015", "SQ-016"}:
         errors.append(f"retained side-quest roster mismatch: {sorted(retained_sq_ids)}")
