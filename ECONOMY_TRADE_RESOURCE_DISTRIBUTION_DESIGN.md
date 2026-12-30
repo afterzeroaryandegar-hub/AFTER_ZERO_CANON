@@ -694,6 +694,28 @@ A trade evaluation may consider:
 
 The implementation may use bounded formulas, lookup bands, or authored rules. This document does not prescribe exact coefficients or a single mathematical price equation.
 
+### 11.2.1 Minimal local exchange evaluation — PROPOSED
+
+Use a qualitative local-utility evaluation, not a universal numeric price or spendable value score.
+
+**Availability bands for essential consumables with a forecast demand:**
+- **Critical:** projected coverage is below the 2-day protected reserve. The stock is not tradeable unless a separately authorized emergency transfer is recorded.
+- **Scarce:** coverage is at least 2 but below the 3-day operating target. Trade requires explicit local authority and must not breach the protected reserve.
+- **Limited:** coverage is 3 to less than 5 days. Only stock above commitments and the operating target is ordinary tradeable surplus.
+- **Common:** coverage is at least 5 days. Normal trade evaluation may proceed, subject to other obligations.
+
+For non-consumable capability items, Critical means no usable alternative exists for an active essential service/work order; Scarce means one usable alternative remains; Limited means two or three; Common means four or more accessible usable alternatives and no outstanding demand. These are availability classes, not prices.
+
+**Offer assessment:**
+1. Apply hard constraints first: valid authority, unreserved stock, acceptable condition, compatible use, viable route/custody and no breach of the 2-day protected reserve.
+2. Assess each party's local need and availability class for the offered/requested goods or service.
+3. **Fair** means both parties receive a current need or a credible accepted obligation, with no protected-reserve breach.
+4. **Favorable** means one party exchanges surplus for a higher-priority need or a service it cannot otherwise provide.
+5. **Unfavorable** means a party gives scarce/critical stock for a lower-priority item or an unbacked promise. It may be accepted only with an explicit emergency, political or relationship rationale recorded in the agreement.
+6. Trust and prior fulfillment affect credit eligibility and delivery confidence; route risk affects delivery terms. Neither creates stock or silently changes the physical quantity.
+
+Negotiation is limited to one initial offer and at most one counteroffer before accept, reject, defer or cancel. Do not require repeated haggling. The player sees qualitative bands and exact committed quantities/condition, never a universal monetary price.
+
 ### 11.3 Player-facing output
 
 Prefer:
