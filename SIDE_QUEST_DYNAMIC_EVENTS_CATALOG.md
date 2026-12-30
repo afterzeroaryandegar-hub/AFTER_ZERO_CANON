@@ -57,7 +57,8 @@ Dynamic events may create optional opportunities, hazards, local changes, or fol
 
 Every SQ and DE record must include the fields below. Use `null` or an explicit `NOT_APPLICABLE` when a field genuinely does not apply; do not silently omit a required decision.
 
-- **Stable ID / Version:** Never derive IDs from translated names. Never reuse retired IDs.
+- **Stable ID / Definition Version:** Every SQ/DE definition has a stable ID and a positive integer definition version scoped to that ID. Never derive IDs from translated names or reuse retired IDs.
+- **Record Schema Version:** The persisted quest/event lifecycle record schema is a separate version dimension; do not overload definition version, catalog/manifest revision, save-schema version or game build.
 - **Status / Canon level:** PROPOSED, REVIEW, APPROVED, RETIRED; Canon level separately identifies CANON FACT, PROPOSED, RUMOR, CLAIM, or UNKNOWN as appropriate.
 - **Purpose:** Player-facing and systemic reason for the content.
 - **Trigger / Entry:** The observable condition that makes the content eligible.
