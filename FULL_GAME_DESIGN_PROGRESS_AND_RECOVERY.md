@@ -3890,3 +3890,27 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Score/status:** remains 79/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%. No score increase is claimed because complete per-card beat sheets/dialogue, exhaustive content-reference closure, typed schemas, executable validation and later production evidence remain open. All new material remains Proposed; approved MVP scope is unchanged.
 
 **Unresolved / next action:** continue with a full content-catalog crosswalk: reconcile every named character, faction/service role, building archetype, landmark, item/resource, crop/animal, vehicle archetype, quest/event reference and world-history key to one canonical definition/owner and scenario availability. Identify orphan IDs, duplicate content roles, missing source entries and references to merged/retired content. Then update the register, W7, Audit and Recovery.
+
+---
+
+### Checkpoint E — Bounded content roster and reference register (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** a209cfba0d099e9679f7c1aaa7ffae6f0710216e (Checkpoint D narrative roster/scenario continuity sweep; branch and commit verified).
+
+**Work completed:** created a centralized Proposed roster/reference register; reconciled bounded counts and authoritative sources for communities, characters, buildings, items/resources, crops, animals, vehicles, narrative threads, quests, events, endings and scenarios; recorded merged SQ/DE aliases and building candidate retirement; added the register to repository navigation and specialist document inventory; updated W7 and the completion audit.
+
+**Files changed in this checkpoint:**
+- FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md — created in commit ac4623cccb34e6ddcb2673ec39a5790529d6e2b1.
+- SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md — content commit recorded in this checkpoint history.
+- README.md — content commit recorded in this checkpoint history.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — content commit recorded in this checkpoint history.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — content commit recorded in this checkpoint history.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update follows the verified content HEAD above.
+
+**Validation:** manual roster-count and source-authority reconciliation against the current owning documents. No exhaustive repository-wide reference scan, executable validator, runtime content load, save/load test, migration, playtest, localization or performance test was run.
+
+**Score/status:** 79/100 documented design coverage, unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. The new register is a Proposed crosswalk, not approval or production evidence. MVP scope and approved Canon remain unchanged.
+
+**Unresolved / next action:** perform the repository-wide orphan/duplicate/retired-reference audit using the current register. Check every named ID family and every cross-document mention against its owning source; distinguish intentional aliases and history from unresolved active references. Then close remaining numeric/system baselines and document intentional abstractions. Update W7, Audit and Recovery after the sweep.
