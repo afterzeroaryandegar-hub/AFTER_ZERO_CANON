@@ -3571,7 +3571,7 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Files changed and commits:**
 - FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 79736bc46f25636aec064ab2121ae97e19a5ba2e (criterion table), followed by a7e0c5655ab1f25d6e0f3757340e1351472697c6 (W7 pass-count and Audit entry 3.81).
 - W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — a1294632a642f66e72c289320abb965823e00109.
-- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — initial BAC checkpoint commit will be reconciled in the immediate follow-up commit.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — initial BAC checkpoint commit 218199c473dc52b32bfab25c1744ede005a0801f; this follow-up commit reconciles that exact reference.
 
 **Validation:** source-section and document review only. The numerical score was checked to sum to 79/100; it is not a project-completion percentage or production-readiness claim.
 
