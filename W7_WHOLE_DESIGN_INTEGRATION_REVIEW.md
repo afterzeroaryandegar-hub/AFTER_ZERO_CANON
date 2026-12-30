@@ -1447,3 +1447,13 @@ The score measures documented design coverage only. Proposed material can earn c
 
 W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. Further work must close actual missing contracts and validation/reference gaps, not add points for commit volume or wording cleanup.
 
+## 81. W6.4 keyboard/mouse, controller and UI-navigation coverage regrade
+
+UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md §§9.1–9.6 already defined semantic input actions, device support, rebinding/conflict/reset, keyboard/mouse gameplay defaults, common-controller gameplay defaults and device switching. New §9.7 completes the UI navigation/focus contract for focus movement, confirm, back/close, tabs, scrolling, inspection, map zoom, text entry and focus reset, including non-pointer access and safe disconnect/reconnect behavior. Persian RTL rules are defined in §12.2.
+
+W6.4 is regraded from 1/2 to **2/2**. W6 subtotal becomes 9/10 and total documented design coverage becomes **91/100**, with 9 points withheld. Touch-first Android mapping remains intentionally deferred to the later Android platform design; controller glyph assets and hardware testing remain production/validation tasks. All defaults remain Proposed.
+
+**Evidence:** UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md §§9.1–9.7, 10–12; Audit §§4.1, 81 and 82.
+
+**Boundary:** documentation only; no keyboard/controller hardware test, input implementation, glyph production or Android touch prototype was performed.
+
