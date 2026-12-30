@@ -348,6 +348,41 @@ Each station definition may specify:
 
 Avoid a separate station for every recipe. Prefer a small number of versatile stations with clear capability boundaries.
 
+### 7.1 Stable workstation and production-site class IDs — PROPOSED
+
+The three workstation classes already defined in §7 receive stable versioned class IDs. These are facility/type references, not new carried items, building archetypes, construction modules or guaranteed placed stations.
+
+| Stable class ID | Display/class | Supported recipe families | Required state and owner |
+|---|---|---|---|
+| station.class.general_work_surface.v1 | General work surface | General tool repair, melee weapon maintenance, protective gear repair, basic shelter components where a surface is used | World/Building owns exact placed station instance, access, capacity and condition; Crafting validates supported recipe tags |
+| station.class.workshop_repair_bench.v1 | Workshop repair bench | Portable utility mechanical/electrical fault repair; firearm maintenance | Same; mechanical/electrical capability and input/output access must be authored on the placed instance |
+| station.class.food_water_processing_surface.v1 | Food/water processing surface | Meal preparation, water treatment, food preservation | Same; water/food safety and stock remain owned by their respective domain systems |
+| site.class.agricultural_plot.standard.v1 | Standard agricultural plot | Compost/soil preparation and Agriculture-owned crop actions | Agriculture owns plot/crop state; World/Building owns placement, access and physical suitability |
+
+**Context aliases**
+- work_context.hand_work.v1 is a valid non-station context for simple recipes explicitly allowing hand work; it is not a placed station and provides no additional capability by itself.
+- work_context.valid_construction_site.v1 is a validated site context for a construction recipe; it does not replace placement, host, clearance, access or module-capacity checks.
+- A class ID resolves to a concrete placed instance and revision before work starts. A class ID alone is not proof that a station exists, is accessible, has capacity or is operational.
+- Station IDs are independent from building archetype IDs, building-local anchor keys, construction module IDs, recipe IDs and item IDs. No additional building archetype or construction module is created.
+
+**Recipe-to-context resolution**
+
+| Recipe ID | Accepted station/site class or context |
+|---|---|
+| RCP_FOOD_MEAL_01 | station.class.food_water_processing_surface.v1 |
+| RCP_WATER_TREAT_01 | station.class.food_water_processing_surface.v1 |
+| RCP_FOOD_PRESERVE_01 | station.class.food_water_processing_surface.v1 |
+| RCP_TOOL_REPAIR_01 | work_context.hand_work.v1 OR station.class.general_work_surface.v1 |
+| RCP_WORKSHOP_REPAIR_01 | station.class.workshop_repair_bench.v1 |
+| RCP_WEAPON_MAINT_01 | Melee: work_context.hand_work.v1 OR station.class.general_work_surface.v1; firearm: station.class.workshop_repair_bench.v1 |
+| RCP_GEAR_REPAIR_01 | work_context.hand_work.v1 OR station.class.general_work_surface.v1 |
+| RCP_SHELTER_BUILD_01 | work_context.valid_construction_site.v1 OR station.class.general_work_surface.v1, plus all construction placement checks |
+| RCP_COMPOST_PLOT_01 | site.class.agricultural_plot.standard.v1 |
+
+These class IDs are Proposed authoring references. Exact placed instances, host/local keys, capacities, geometry, condition and production validation remain open.
+
+
+
 ## 8. Repair, maintenance, and condition
 
 ### 8.1 Repair principles
