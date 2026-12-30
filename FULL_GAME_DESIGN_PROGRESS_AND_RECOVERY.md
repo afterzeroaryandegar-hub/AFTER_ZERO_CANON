@@ -5,6 +5,37 @@
 
 ## Current checkpoint
 
+### Checkpoint AF — Knowledge custody, individual competence and provenance integration (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 1503c3ee9b5836de0de307ab9f6d3c489efed3fb (Checkpoint AE).
+
+**Work completed:**
+- Expanded Player Progression §7 with proposed knowledge holder scopes and lifecycle: character-held learned knowledge, community/institution-held records, and report/belief-held information are distinct; access, study, teaching and communication require a valid recipient/source path.
+- Clarified that source reliability, recipient confidence, skill proficiency and world truth are separate. Learning events are recipient-specific and idempotent; losing a manual does not erase already learned knowledge, while an institutional manual does not make every member competent.
+- Reconciled the ownership conflict in the cross-system matrix: Character/Progression owns personal learned procedural competence; Character/Social owns relationships, episodic/private memory and subjective beliefs; Community/Faction owns institutional record custody, access policy and faction-level reports/beliefs; Narrative/World owns authoritative facts and quest truth.
+- Added Community §12.4 to define how faction information informs planning without substituting for a qualified named actor or granting automatic member-wide knowledge.
+- Added persistence restore/validation gates for exact holder identity, knowledge definition/version, acquisition-event identity and provenance references. Restore must not replay teaching/study or turn faction reports into personal procedural competence.
+- Added W7 integration §40 and Full-Game Design Completion Audit §38.
+
+**Files changed and commits:**
+- PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md — df4c9a1bcb04eebf848b559f07527b22ec7286e2.
+- CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md — 21bb5b94b703fa0f3d021a11d8885d5c729d74a5.
+- FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md — 986bdaadf08c900f951b2a0e6ba17d8fe7e2dbb1.
+- SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md — 34ede6eb79e5db529129647f16c1075e711635f6.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — e7aef65e9e554ea22d0859381fc56c1da196c4b3.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — ee894f0b8ce99b61f2455cc37400ec275a6b2b69.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
+
+**Validation:** static cross-document ownership, lifecycle and restore-contract review only. No runtime knowledge propagation, teaching, task assignment, save/load, migration or performance tests were run.
+
+**Score/status:** documented design coverage remains 79/100; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All refinements remain Proposed; approved Canon and MVP 0.1 unchanged.
+
+**Unresolved / exact next action:** audit the actual teaching contract and training/work-order interface for instructor eligibility, learner selection, session interruption, partial progress, shared resource reservation and idempotent acquisition outcomes. Reconcile it with Community task delegation and Character availability without inventing numeric thresholds.
+
+---
+
 ### Checkpoint AE — Skill/knowledge document hierarchy repair (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
