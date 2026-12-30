@@ -1242,9 +1242,9 @@ Updated Community Simulation §21 to clarify that its bounded W5 recommendations
 ### 3.81 Criterion-level W1–W7 evidence grading (2026-12-30)
 
 - Replaced the unscored 100-point denominator with criterion-level rows that record maximum points, earned points, evidence source sections and withheld-credit rationale.
-- Documented design-coverage score: W1 10/10; W2 12/15; W3 16/20; W4 12/15; W5 12/15; W6 8/10; W7 10/15. Total: **80/100 points**.
+- Documented design-coverage score: W1 10/10; W2 13/15; W3 16/20; W4 12/15; W5 12/15; W6 8/10; W7 10/15. Total: **81/100 points**.
 - Proposed content may earn design-coverage points only when its rule/contract is explicit. This score does not represent Product Owner approval, implementation, balance validation, QA, playtest, usability, performance or release readiness.
-- 20 points remain withheld for identified gaps: proposed cast/ending detail; selected numeric/balance/tuning work; incomplete content-field and scenario validation; governance/economy balance; concrete control and asset mapping; and remaining field-level persistence/transaction/interface closure.
+- 19 points remain withheld for identified gaps: proposed cast/ending detail; selected numeric/balance/tuning work; incomplete content-field and scenario validation; governance/economy balance; concrete control and asset mapping; and remaining field-level persistence/transaction/interface closure.
 - W7 pass 12 records the grading method and outcome. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%.
 
 **Files changed:** FULL_GAME_DESIGN_COMPLETION_AUDIT.md; W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md.
@@ -2174,7 +2174,7 @@ The save/load invariants prohibit duplicate transition application, duplicate el
 
 **Validation boundary:** targeted static identity/ownership review only. Exact activity schemas, scheduler cursor/recovery, fidelity-transition replay, cancellation and executable idempotency tests remain open. The 79/100 documented design-coverage score is unchanged; this clarification does not independently earn points. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged.
 
-## 63. Criterion score reconciliation — current score 80/100
+## 63. Historical criterion score reconciliation — 80/100 (superseded by §65)
 
 A consistency review found that the criterion table in §4.1 already totals **80/100**, while §3.81 and later status notes retained an older 79/100 summary.
 
@@ -2222,4 +2222,20 @@ A scoring audit found that W2.2 had withheld one point because the named cast an
 **Regrade:** W2.2 changes from 2/3 to **3/3**. W2 subtotal changes from 12/15 to **13/15**. Total documented design coverage changes from 80/100 to **81/100**, with **19 points withheld**. No character content has been approved or promoted to Canon; all seven named profiles and their arcs remain Proposed pending consolidated Product Owner review.
 
 This is a rubric-consistency correction based on existing explicit design evidence, not a point earned by commit count or the recent ownership edits. No implementation, cast recording, voice, animation, playtest, usability or production evidence is claimed.
+
+## 66. Current criterion score reconciliation — 81/100
+
+Following the W2.2 evidence regrade in §65, the current authoritative workstream scores are:
+- W1 10/10
+- W2 13/15
+- W3 16/20
+- W4 12/15
+- W5 12/15
+- W6 8/10
+- W7 10/15
+- **Total: 81/100; 19 points withheld.**
+
+W2.2 now earns full design-coverage credit because the seven named character profiles, relationship map, arcs, scenario availability, lifecycle/fate boundaries and quest assignments are explicitly documented. Their Proposed status still requires Product Owner review; approval is not implied by the score.
+
+**Current status:** 81/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100 and 80/100 summaries are historical snapshots superseded by this current criterion table.
 
