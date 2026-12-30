@@ -704,3 +704,18 @@ This design is ready for implementation breakdown when:
 - target-machine performance and storage budgets are measured.
 
 Document completion is not implementation, save reliability certification or approval of a new save schema.
+
+---
+
+## 12. Persistent identity coverage and cross-domain restore gates — PROPOSED
+
+The restore contract must preserve the following distinctions and dependencies in addition to the registry in §4:
+
+- Character and community: restore character identity and evidence-backed availability separately from health/death authority, then reconcile membership, guest-host obligations, sleeping-slot assignments and supply responsibility through their stable transition references. A missing character reference is not evidence of death; a deceased roster state must resolve to the committed Health outcome.
+- Vehicles and shipments: restore vehicle instance/definition identity, then journey and route state, cargo manifest and occupant assignments. Physical cargo quantity/custody must resolve through Inventory/Economy; Logistics restores only journey and custody-transition provenance. A local journey and an abstract regional journey cannot both advance the same journey_id.
+- Agriculture and production: restore plot instance, crop definition and crop-cycle identity separately; validate animal-group identity and production progress; reconcile each harvest/animal output claim to one committed destination stock transaction. Loading must not re-run harvest, feeding, collection or processing.
+- Food freshness: restore Economy/Storage's single food-batch freshness record and elapsed-exposure accumulator before dependent carried-food references; Inventory then restores physical quantity/custody and resolves its batch reference. No transfer or restore step restarts exposure.
+- District and generation: validate world ID, seed, scenario, generator/content versions, district definition/instance and authored/generated placement references before enabling regional activity. A changed generator cannot silently recreate or relocate a persisted instance.
+- Transaction integrity: all required owner, source, destination, definition/version and custody references validate before live mutation. A failed restore preserves the source generation and does not partially apply dependent state. Optional presentation or rumor references may be skipped only under their declared deterministic policy.
+
+These are proposed full-game restore requirements. The approved MVP envelope, payload, synchronous behavior and restore order remain unchanged; this section does not authorize migrations or implementation.
