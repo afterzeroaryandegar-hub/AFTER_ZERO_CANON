@@ -996,7 +996,7 @@ The progression taxonomy/band audit resolved three semantic overlaps and one own
 - Survival/Fieldcraft food/water handling is limited to safe field handling and basic camp preparation. Recipe-based cooking, preservation and processing belong to Crafting/Food Processing.
 - Agriculture's competency list now ends at cultivation, soil/crop care, husbandry and harvest timing/handling. Agriculture owns crop/animal process and harvest handoff; downstream processing remains Crafting-owned.
 - Social/logistics competencies can improve planning/coordination only; Vehicle/Logistics owns journey, route execution and cargo custody. Awareness/perception does not write combat or world truth.
-- The five proficiency bands now apply per individual competency and measure practical proficiency only—not knowledge possession, credentials, role eligibility, physical condition or task availability. A character may know a procedure from study while remaining inexperienced in its execution.
+- The five proficiency bands align with GDD's six-domain model: each character has one independent band per domain. Internal competencies are not separate progression tracks by default. Bands measure practical domain proficiency—not knowledge possession, credentials, role eligibility, physical condition or task availability. A character may know a procedure from study while remaining inexperienced in its execution.
 
 No new competency, skill tree, RPG level, XP bar or numerical balance value was added. All taxonomy/band choices remain Proposed.
 
@@ -1041,7 +1041,7 @@ The progression persistence review resolves the remaining overlap between learne
 
 The UI audit adds explicit distinctions needed to keep progression useful without creating micromanagement:
 
-- Proficiency is shown as a human-readable band for a relevant competency, not a decimal score or permanent domain meter.
+- Proficiency is shown as a human-readable band for each of the six domains in the detailed character profile, and contextually for the current task; no permanent HUD meters or decimal score.
 - Personally learned procedures are distinct from accessible-but-unstudied manuals/records.
 - Reports and beliefs remain claims with source/uncertainty, not world truth or procedural competence.
 - Task blockers are separated into knowledge/skill, physical condition, availability, tool/facility, permission/access, inputs and time, with the owning system identified.
@@ -1052,3 +1052,11 @@ The UI audit adds explicit distinctions needed to keep progression useful withou
 Community §15 now asks the player to distinguish who personally knows a procedure, which institutional record is accessible and what is only a faction report/belief.
 
 **Validation boundary:** static UI-information architecture review only. No UI mockup, usability test, localization test, accessibility test or runtime implementation was run. All presentation details remain Proposed; MVP 0.1 unchanged.
+
+---
+
+## 49. GDD six-domain proficiency-track reconciliation — Proposed
+
+The detailed progression contract has been reconciled to GDD §5: each character has one independent human-readable proficiency band in each of the six broad domains. Internal competencies/tags remain explanatory and task-specific; they do not create separate sub-skill progression tracks by default. SkillState is keyed by stable domain ID. The detailed profile may show the six bands, while the HUD remains contextual and low-noise. Crafting recipes reference a required skill-domain ID and minimum band only when an explicit prerequisite is justified. Agriculture's broad domain retains post-harvest preservation awareness, while recipe execution remains Crafting-owned.
+
+This corrects the earlier finer-grained per-competency interpretation recorded in W7 §45; GDD §5 is the controlling product reference. No GDD change or new skill system was introduced.
