@@ -1,0 +1,2310 @@
+{
+  "schema_id": "building_graph_and_module_anchor_catalog.full_game.v1",
+  "status": "PROPOSED",
+  "source_document": "BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md",
+  "source_sections": [
+    "18.9",
+    "18.11",
+    "18.12"
+  ],
+  "graph_count": 18,
+  "module_anchor_binding_count": 20,
+  "identity_contract": "Graph, node, portal and anchor identities are semantic local keys qualified by exact building definition/version and placed building instance. They are not coordinates, transforms, scene-node names, array indices or automatic placement permission.",
+  "evidence_boundary": "No placed transforms, collision/navigation, dimensions, geometry, access/egress, sightline or runtime placement evidence is implied. Candidate bindings remain Proposed.",
+  "graphs": [
+    {
+      "building_definition_id": "building.def.residential.starting_home",
+      "graph_id": "building.graph.residential.starting_home.v1",
+      "graph_version": 1,
+      "status": "PROPOSED",
+      "nodes": [
+        {
+          "local_key": "entry",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.entry.vestibule",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.entry.vestibule"
+        },
+        {
+          "local_key": "living",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.living",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.living"
+        },
+        {
+          "local_key": "kitchen",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.kitchen",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.kitchen"
+        },
+        {
+          "local_key": "bedroom",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.bedroom",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.bedroom"
+        },
+        {
+          "local_key": "storage",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.storage",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.storage"
+        }
+      ],
+      "portal_edges": [
+        {
+          "local_portal_key": "entry.main",
+          "from_endpoint": "exterior",
+          "to_endpoint": "entry",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.main: exterior → entry"
+        },
+        {
+          "local_portal_key": "entry.living",
+          "from_endpoint": "entry",
+          "to_endpoint": "living",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.living: entry → living"
+        },
+        {
+          "local_portal_key": "living.kitchen",
+          "from_endpoint": "living",
+          "to_endpoint": "kitchen",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "living.kitchen: living → kitchen"
+        },
+        {
+          "local_portal_key": "living.bedroom",
+          "from_endpoint": "living",
+          "to_endpoint": "bedroom",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "living.bedroom: living → bedroom"
+        },
+        {
+          "local_portal_key": "bedroom.storage",
+          "from_endpoint": "bedroom",
+          "to_endpoint": "storage",
+          "optional": true,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "bedroom.storage: bedroom → storage (optional node/edge)"
+        }
+      ],
+      "graph_constraint": "Single-floor compact graph; storage is optional; no additional sleeping slot without an authored slot record.",
+      "source_expressions": {
+        "nodes": "entry: room.entry.vestibule; living: room.living; kitchen: room.kitchen; bedroom: room.bedroom; storage: room.storage",
+        "portal_edges": "entry.main: exterior → entry; entry.living: entry → living; living.kitchen: living → kitchen; living.bedroom: living → bedroom; bedroom.storage: bedroom → storage (optional node/edge)"
+      }
+    },
+    {
+      "building_definition_id": "building.def.residential.community_shelter",
+      "graph_id": "building.graph.residential.community_shelter.v1",
+      "graph_version": 1,
+      "status": "PROPOSED",
+      "nodes": [
+        {
+          "local_key": "entry",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.entry.vestibule",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.entry.vestibule"
+        },
+        {
+          "local_key": "shared",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.lobby.shared",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.lobby.shared"
+        },
+        {
+          "local_key": "living",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.living",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.living"
+        },
+        {
+          "local_key": "kitchen",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.kitchen",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.kitchen"
+        },
+        {
+          "local_key": "sleep.a",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.bedroom",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.bedroom"
+        },
+        {
+          "local_key": "sleep.b",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.bedroom",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.bedroom"
+        },
+        {
+          "local_key": "storage",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.storage",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.storage"
+        }
+      ],
+      "portal_edges": [
+        {
+          "local_portal_key": "entry.main",
+          "from_endpoint": "exterior",
+          "to_endpoint": "entry",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.main: exterior → entry"
+        },
+        {
+          "local_portal_key": "entry.shared",
+          "from_endpoint": "entry",
+          "to_endpoint": "shared",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.shared: entry → shared"
+        },
+        {
+          "local_portal_key": "shared.living",
+          "from_endpoint": "shared",
+          "to_endpoint": "living",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "shared.living: shared → living"
+        },
+        {
+          "local_portal_key": "shared.kitchen",
+          "from_endpoint": "shared",
+          "to_endpoint": "kitchen",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "shared.kitchen: shared → kitchen"
+        },
+        {
+          "local_portal_key": "shared.sleep.a",
+          "from_endpoint": "shared",
+          "to_endpoint": "sleep.a",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "shared.sleep.a: shared → sleep.a"
+        },
+        {
+          "local_portal_key": "shared.sleep.b",
+          "from_endpoint": "shared",
+          "to_endpoint": "sleep.b",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "shared.sleep.b: shared → sleep.b"
+        },
+        {
+          "local_portal_key": "shared.storage",
+          "from_endpoint": "shared",
+          "to_endpoint": "storage",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "shared.storage: shared → storage"
+        }
+      ],
+      "graph_constraint": "Two bedroom nodes are not automatically two assigned residents or module sleeping slots; preserve a clear shared egress route.",
+      "source_expressions": {
+        "nodes": "entry: room.entry.vestibule; shared: room.lobby.shared; living: room.living; kitchen: room.kitchen; sleep.a: room.bedroom; sleep.b: room.bedroom; storage: room.storage",
+        "portal_edges": "entry.main: exterior → entry; entry.shared: entry → shared; shared.living: shared → living; shared.kitchen: shared → kitchen; shared.sleep.a: shared → sleep.a; shared.sleep.b: shared → sleep.b; shared.storage: shared → storage"
+      }
+    },
+    {
+      "building_definition_id": "building.def.medical.small_center",
+      "graph_id": "building.graph.medical.small_center.v1",
+      "graph_version": 1,
+      "status": "PROPOSED",
+      "nodes": [
+        {
+          "local_key": "entry",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.entry.vestibule",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.entry.vestibule"
+        },
+        {
+          "local_key": "reception",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.reception",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.reception"
+        },
+        {
+          "local_key": "consult",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.consultation",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.consultation"
+        },
+        {
+          "local_key": "treatment.a",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.treatment",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.treatment"
+        },
+        {
+          "local_key": "treatment.b",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.treatment",
+          "optional": true,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.treatment (optional)"
+        },
+        {
+          "local_key": "med.store",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.medical.storage",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.medical.storage"
+        },
+        {
+          "local_key": "service",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.service.passage",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.service.passage"
+        }
+      ],
+      "portal_edges": [
+        {
+          "local_portal_key": "entry.main",
+          "from_endpoint": "exterior",
+          "to_endpoint": "entry",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.main: exterior → entry"
+        },
+        {
+          "local_portal_key": "entry.reception",
+          "from_endpoint": "entry",
+          "to_endpoint": "reception",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.reception: entry → reception"
+        },
+        {
+          "local_portal_key": "reception.consult",
+          "from_endpoint": "reception",
+          "to_endpoint": "consult",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "reception.consult: reception → consult"
+        },
+        {
+          "local_portal_key": "reception.treatment.a",
+          "from_endpoint": "reception",
+          "to_endpoint": "treatment.a",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "reception.treatment.a: reception → treatment.a"
+        },
+        {
+          "local_portal_key": "treatment.a.treatment.b",
+          "from_endpoint": "treatment.a",
+          "to_endpoint": "treatment.b",
+          "optional": true,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "treatment.a.treatment.b: treatment.a → treatment.b (optional)"
+        },
+        {
+          "local_portal_key": "reception.med.store",
+          "from_endpoint": "reception",
+          "to_endpoint": "med.store",
+          "optional": false,
+          "access_condition": "RESTRICTED",
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "reception.med.store: reception → med.store (restricted)"
+        },
+        {
+          "local_portal_key": "reception.service",
+          "from_endpoint": "reception",
+          "to_endpoint": "service",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "reception.service: reception → service"
+        }
+      ],
+      "graph_constraint": "Medical storage access is restricted; treatment nodes grant no staff, medicine or treatment eligibility.",
+      "source_expressions": {
+        "nodes": "entry: room.entry.vestibule; reception: room.reception; consult: room.consultation; treatment.a: room.treatment; treatment.b: room.treatment (optional); med.store: room.medical.storage; service: room.service.passage",
+        "portal_edges": "entry.main: exterior → entry; entry.reception: entry → reception; reception.consult: reception → consult; reception.treatment.a: reception → treatment.a; treatment.a.treatment.b: treatment.a → treatment.b (optional); reception.med.store: reception → med.store (restricted); reception.service: reception → service"
+      }
+    },
+    {
+      "building_definition_id": "building.def.commercial.general_grocery",
+      "graph_id": "building.graph.commercial.general_grocery.v1",
+      "graph_version": 1,
+      "status": "PROPOSED",
+      "nodes": [
+        {
+          "local_key": "entry",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.entry.vestibule",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.entry.vestibule"
+        },
+        {
+          "local_key": "sales",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.sales.floor",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.sales.floor"
+        },
+        {
+          "local_key": "counter",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.counter.service",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.counter.service"
+        },
+        {
+          "local_key": "stock",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.stockroom",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.stockroom"
+        },
+        {
+          "local_key": "office",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.back.office",
+          "optional": true,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.back.office (optional)"
+        }
+      ],
+      "portal_edges": [
+        {
+          "local_portal_key": "entry.main",
+          "from_endpoint": "exterior",
+          "to_endpoint": "entry",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.main: exterior → entry"
+        },
+        {
+          "local_portal_key": "entry.sales",
+          "from_endpoint": "entry",
+          "to_endpoint": "sales",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.sales: entry → sales"
+        },
+        {
+          "local_portal_key": "sales.counter",
+          "from_endpoint": "sales",
+          "to_endpoint": "counter",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "sales.counter: sales → counter"
+        },
+        {
+          "local_portal_key": "counter.stock",
+          "from_endpoint": "counter",
+          "to_endpoint": "stock",
+          "optional": false,
+          "access_condition": "RESTRICTED",
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "counter.stock: counter → stock (staff/restricted)"
+        },
+        {
+          "local_portal_key": "stock.office",
+          "from_endpoint": "stock",
+          "to_endpoint": "office",
+          "optional": true,
+          "access_condition": "RESTRICTED",
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "stock.office: stock → office (optional/restricted)"
+        }
+      ],
+      "graph_constraint": "Stockroom and office are not public circulation; stock quantity is finite and Economy-owned.",
+      "source_expressions": {
+        "nodes": "entry: room.entry.vestibule; sales: room.sales.floor; counter: room.counter.service; stock: room.stockroom; office: room.back.office (optional)",
+        "portal_edges": "entry.main: exterior → entry; entry.sales: entry → sales; sales.counter: sales → counter; counter.stock: counter → stock (staff/restricted); stock.office: stock → office (optional/restricted)"
+      }
+    },
+    {
+      "building_definition_id": "building.def.industrial.main_workshop",
+      "graph_id": "building.graph.industrial.main_workshop.v1",
+      "graph_version": 1,
+      "status": "PROPOSED",
+      "nodes": [
+        {
+          "local_key": "entry",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.entry.vestibule",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.entry.vestibule"
+        },
+        {
+          "local_key": "bay",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.workshop.bay",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.workshop.bay"
+        },
+        {
+          "local_key": "tools",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.storage",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.storage"
+        },
+        {
+          "local_key": "materials",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.stockroom",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.stockroom"
+        },
+        {
+          "local_key": "office",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.back.office",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.back.office"
+        },
+        {
+          "local_key": "service",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.service.passage",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.service.passage"
+        }
+      ],
+      "portal_edges": [
+        {
+          "local_portal_key": "entry.main",
+          "from_endpoint": "exterior",
+          "to_endpoint": "entry",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.main: exterior → entry"
+        },
+        {
+          "local_portal_key": "entry.bay",
+          "from_endpoint": "entry",
+          "to_endpoint": "bay",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.bay: entry → bay"
+        },
+        {
+          "local_portal_key": "bay.tools",
+          "from_endpoint": "bay",
+          "to_endpoint": "tools",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "bay.tools: bay → tools"
+        },
+        {
+          "local_portal_key": "bay.materials",
+          "from_endpoint": "bay",
+          "to_endpoint": "materials",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "bay.materials: bay → materials"
+        },
+        {
+          "local_portal_key": "entry.office",
+          "from_endpoint": "entry",
+          "to_endpoint": "office",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.office: entry → office"
+        },
+        {
+          "local_portal_key": "bay.service",
+          "from_endpoint": "bay",
+          "to_endpoint": "service",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "bay.service: bay → service"
+        }
+      ],
+      "graph_constraint": "Output clearance and tool/material access must be validated; no tools, workers or production capacity are guaranteed.",
+      "source_expressions": {
+        "nodes": "entry: room.entry.vestibule; bay: room.workshop.bay; tools: room.storage; materials: room.stockroom; office: room.back.office; service: room.service.passage",
+        "portal_edges": "entry.main: exterior → entry; entry.bay: entry → bay; bay.tools: bay → tools; bay.materials: bay → materials; entry.office: entry → office; bay.service: bay → service"
+      }
+    },
+    {
+      "building_definition_id": "building.def.industrial.warehouse_storage",
+      "graph_id": "building.graph.industrial.warehouse_storage.v1",
+      "graph_version": 1,
+      "status": "PROPOSED",
+      "nodes": [
+        {
+          "local_key": "loading",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.loading.bay",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.loading.bay"
+        },
+        {
+          "local_key": "main",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.storage",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.storage"
+        },
+        {
+          "local_key": "secondary",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.stockroom",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.stockroom"
+        },
+        {
+          "local_key": "office",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.back.office",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.back.office"
+        },
+        {
+          "local_key": "service",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.service.passage",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.service.passage"
+        }
+      ],
+      "portal_edges": [
+        {
+          "local_portal_key": "loading.main",
+          "from_endpoint": "exterior",
+          "to_endpoint": "loading",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "loading.main: exterior → loading"
+        },
+        {
+          "local_portal_key": "loading.storage",
+          "from_endpoint": "loading",
+          "to_endpoint": "main",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "loading.storage: loading → main"
+        },
+        {
+          "local_portal_key": "main.secondary",
+          "from_endpoint": "main",
+          "to_endpoint": "secondary",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "main.secondary: main → secondary"
+        },
+        {
+          "local_portal_key": "main.office",
+          "from_endpoint": "main",
+          "to_endpoint": "office",
+          "optional": false,
+          "access_condition": "RESTRICTED",
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "main.office: main → office (restricted)"
+        },
+        {
+          "local_portal_key": "loading.service",
+          "from_endpoint": "loading",
+          "to_endpoint": "service",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "loading.service: loading → service"
+        }
+      ],
+      "graph_constraint": "Main/secondary storage zones share no implied inventory; each storage ledger/capacity is authored by Economy/Storage.",
+      "source_expressions": {
+        "nodes": "loading: room.loading.bay; main: room.storage; secondary: room.stockroom; office: room.back.office; service: room.service.passage",
+        "portal_edges": "loading.main: exterior → loading; loading.storage: loading → main; main.secondary: main → secondary; main.office: main → office (restricted); loading.service: loading → service"
+      }
+    },
+    {
+      "building_definition_id": "building.def.industrial.municipal_utility",
+      "graph_id": "building.graph.industrial.municipal_utility.v1",
+      "graph_version": 1,
+      "status": "PROPOSED",
+      "nodes": [
+        {
+          "local_key": "entry",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.entry.vestibule",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.entry.vestibule"
+        },
+        {
+          "local_key": "control",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.control.room",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.control.room"
+        },
+        {
+          "local_key": "utility",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.service.passage",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.service.passage"
+        },
+        {
+          "local_key": "storage",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.storage",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.storage"
+        },
+        {
+          "local_key": "staff",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.back.office",
+          "optional": true,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.back.office (optional)"
+        }
+      ],
+      "portal_edges": [
+        {
+          "local_portal_key": "entry.main",
+          "from_endpoint": "exterior",
+          "to_endpoint": "entry",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.main: exterior → entry"
+        },
+        {
+          "local_portal_key": "entry.control",
+          "from_endpoint": "entry",
+          "to_endpoint": "control",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.control: entry → control"
+        },
+        {
+          "local_portal_key": "control.utility",
+          "from_endpoint": "control",
+          "to_endpoint": "utility",
+          "optional": false,
+          "access_condition": "RESTRICTED",
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "control.utility: control → utility (restricted)"
+        },
+        {
+          "local_portal_key": "utility.storage",
+          "from_endpoint": "utility",
+          "to_endpoint": "storage",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "utility.storage: utility → storage"
+        },
+        {
+          "local_portal_key": "control.staff",
+          "from_endpoint": "control",
+          "to_endpoint": "staff",
+          "optional": true,
+          "access_condition": "RESTRICTED",
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "control.staff: control → staff (optional/restricted)"
+        }
+      ],
+      "graph_constraint": "One limited utility function only; graph does not imply city-scale network or active service.",
+      "source_expressions": {
+        "nodes": "entry: room.entry.vestibule; control: room.control.room; utility: room.service.passage; storage: room.storage; staff: room.back.office (optional)",
+        "portal_edges": "entry.main: exterior → entry; entry.control: entry → control; control.utility: control → utility (restricted); utility.storage: utility → storage; control.staff: control → staff (optional/restricted)"
+      }
+    },
+    {
+      "building_definition_id": "building.def.outskirts.small_farmstead",
+      "graph_id": "building.graph.outskirts.small_farmstead.v1",
+      "graph_version": 1,
+      "status": "PROPOSED",
+      "nodes": [
+        {
+          "local_key": "entry",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.entry.vestibule",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.entry.vestibule"
+        },
+        {
+          "local_key": "living",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.living",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.living"
+        },
+        {
+          "local_key": "kitchen",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.kitchen",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.kitchen"
+        },
+        {
+          "local_key": "bedroom",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.bedroom",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.bedroom"
+        },
+        {
+          "local_key": "storage",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.storage",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.storage"
+        },
+        {
+          "local_key": "utility",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.laundry.utility",
+          "optional": true,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.laundry.utility (optional)"
+        },
+        {
+          "local_key": "yard",
+          "node_kind": "EXTERIOR_ENDPOINT",
+          "room_archetype": null,
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "exterior yard endpoint"
+        }
+      ],
+      "portal_edges": [
+        {
+          "local_portal_key": "entry.main",
+          "from_endpoint": "exterior",
+          "to_endpoint": "entry",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.main: exterior → entry"
+        },
+        {
+          "local_portal_key": "entry.living",
+          "from_endpoint": "entry",
+          "to_endpoint": "living",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.living: entry → living"
+        },
+        {
+          "local_portal_key": "living.kitchen",
+          "from_endpoint": "living",
+          "to_endpoint": "kitchen",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "living.kitchen: living → kitchen"
+        },
+        {
+          "local_portal_key": "living.bedroom",
+          "from_endpoint": "living",
+          "to_endpoint": "bedroom",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "living.bedroom: living → bedroom"
+        },
+        {
+          "local_portal_key": "entry.storage",
+          "from_endpoint": "entry",
+          "to_endpoint": "storage",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.storage: entry → storage"
+        },
+        {
+          "local_portal_key": "kitchen.yard",
+          "from_endpoint": "kitchen",
+          "to_endpoint": "yard",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "kitchen.yard: kitchen → yard"
+        },
+        {
+          "local_portal_key": "storage.yard",
+          "from_endpoint": "storage",
+          "to_endpoint": "yard",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "storage.yard: storage → yard"
+        }
+      ],
+      "graph_constraint": "Yard is an authored exterior site endpoint governed by §10.8; plots, goat and poultry anchors remain separately keyed and capped.",
+      "source_expressions": {
+        "nodes": "entry: room.entry.vestibule; living: room.living; kitchen: room.kitchen; bedroom: room.bedroom; storage: room.storage; utility: room.laundry.utility (optional); yard: exterior yard endpoint",
+        "portal_edges": "entry.main: exterior → entry; entry.living: entry → living; living.kitchen: living → kitchen; living.bedroom: living → bedroom; entry.storage: entry → storage; kitchen.yard: kitchen → yard; storage.yard: storage → yard"
+      }
+    },
+    {
+      "building_definition_id": "building.def.residential.detached_row_houses",
+      "graph_id": "building.graph.residential.detached_row_houses.v1",
+      "graph_version": 1,
+      "status": "PROPOSED",
+      "nodes": [
+        {
+          "local_key": "entry",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.entry.vestibule",
+          "optional": false,
+          "multiplicity_scope": "PER_UNIT",
+          "source_expression": "room.entry.vestibule"
+        },
+        {
+          "local_key": "living",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.living",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.living"
+        },
+        {
+          "local_key": "kitchen",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.kitchen",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.kitchen"
+        },
+        {
+          "local_key": "bedroom",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.bedroom",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.bedroom"
+        },
+        {
+          "local_key": "storage",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.storage",
+          "optional": true,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.storage (optional)"
+        },
+        {
+          "local_key": "stair",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.stair.core",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.stair.core (upper-floor variant only)"
+        }
+      ],
+      "portal_edges": [
+        {
+          "local_portal_key": "entry.main",
+          "from_endpoint": "exterior",
+          "to_endpoint": "entry",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "PER_UNIT",
+          "source_expression": "entry.main: exterior → entry"
+        },
+        {
+          "local_portal_key": "entry.living",
+          "from_endpoint": "entry",
+          "to_endpoint": "living",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.living: entry → living"
+        },
+        {
+          "local_portal_key": "living.kitchen",
+          "from_endpoint": "living",
+          "to_endpoint": "kitchen",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "living.kitchen: living → kitchen"
+        },
+        {
+          "local_portal_key": "living.bedroom",
+          "from_endpoint": "living",
+          "to_endpoint": "bedroom",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "living.bedroom: living → bedroom"
+        },
+        {
+          "local_portal_key": "living.storage",
+          "from_endpoint": "living",
+          "to_endpoint": "storage",
+          "optional": true,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "living.storage: living → storage (optional)"
+        },
+        {
+          "local_portal_key": "entry.stair",
+          "from_endpoint": "entry",
+          "to_endpoint": "stair",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.stair: entry → stair (upper-floor variant)"
+        }
+      ],
+      "graph_constraint": "Instantiate each unit graph in a unique unit-local namespace; shared party walls do not create cross-unit portals.",
+      "source_expressions": {
+        "nodes": "Per unit: entry: room.entry.vestibule; living: room.living; kitchen: room.kitchen; bedroom: room.bedroom; storage: room.storage (optional); stair: room.stair.core (upper-floor variant only)",
+        "portal_edges": "Per unit: entry.main: exterior → entry; entry.living: entry → living; living.kitchen: living → kitchen; living.bedroom: living → bedroom; living.storage: living → storage (optional); entry.stair: entry → stair (upper-floor variant)"
+      }
+    },
+    {
+      "building_definition_id": "building.def.residential.small_apartment_block",
+      "graph_id": "building.graph.residential.small_apartment_block.v1",
+      "graph_version": 1,
+      "status": "PROPOSED",
+      "nodes": [
+        {
+          "local_key": "lobby",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.lobby.shared",
+          "optional": false,
+          "multiplicity_scope": "SHARED",
+          "source_expression": "room.lobby.shared"
+        },
+        {
+          "local_key": "corridor",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.corridor.short",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.corridor.short"
+        },
+        {
+          "local_key": "stair",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.stair.core",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.stair.core"
+        },
+        {
+          "local_key": "entry",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.entry.vestibule",
+          "optional": false,
+          "multiplicity_scope": "PER_AUTHORED_UNIT",
+          "source_expression": "room.entry.vestibule"
+        },
+        {
+          "local_key": "living",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.living",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.living"
+        },
+        {
+          "local_key": "kitchen",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.kitchen",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.kitchen"
+        },
+        {
+          "local_key": "bedroom",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.bedroom",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.bedroom"
+        },
+        {
+          "local_key": "storage",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.storage",
+          "optional": true,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.storage (optional)"
+        }
+      ],
+      "portal_edges": [
+        {
+          "local_portal_key": "exterior.main",
+          "from_endpoint": "exterior",
+          "to_endpoint": "lobby",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "exterior.main: exterior → lobby"
+        },
+        {
+          "local_portal_key": "lobby.corridor",
+          "from_endpoint": "lobby",
+          "to_endpoint": "corridor",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "lobby.corridor: lobby → corridor"
+        },
+        {
+          "local_portal_key": "corridor.stair",
+          "from_endpoint": "corridor",
+          "to_endpoint": "stair",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "corridor.stair: corridor → stair"
+        },
+        {
+          "local_portal_key": "corridor.unit.entry",
+          "from_endpoint": "corridor",
+          "to_endpoint": "unit.entry",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "PER_UNIT",
+          "source_expression": "corridor.unit.entry: corridor → unit.entry"
+        },
+        {
+          "local_portal_key": "unit.entry.living",
+          "from_endpoint": "unit.entry",
+          "to_endpoint": "unit.living",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "unit.entry.living: unit.entry → unit.living"
+        },
+        {
+          "local_portal_key": "unit.living.kitchen",
+          "from_endpoint": "unit.living",
+          "to_endpoint": "unit.kitchen",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "unit.living.kitchen: unit.living → unit.kitchen"
+        },
+        {
+          "local_portal_key": "unit.living.bedroom",
+          "from_endpoint": "unit.living",
+          "to_endpoint": "unit.bedroom",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "unit.living.bedroom: unit.living → unit.bedroom"
+        },
+        {
+          "local_portal_key": "unit.entry.storage",
+          "from_endpoint": "unit.entry",
+          "to_endpoint": "unit.storage",
+          "optional": true,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "unit.entry.storage: unit.entry → unit.storage (optional)"
+        }
+      ],
+      "graph_constraint": "Unit count is authored and bounded by §18.10; no implied occupancy or cross-unit access; two floors maximum.",
+      "source_expressions": {
+        "nodes": "Shared: lobby: room.lobby.shared; corridor: room.corridor.short; stair: room.stair.core; per authored unit: entry: room.entry.vestibule; living: room.living; kitchen: room.kitchen; bedroom: room.bedroom; storage: room.storage (optional)",
+        "portal_edges": "exterior.main: exterior → lobby; lobby.corridor: lobby → corridor; corridor.stair: corridor → stair; per unit: corridor.unit.entry: corridor → unit.entry; unit.entry.living: unit.entry → unit.living; unit.living.kitchen: unit.living → unit.kitchen; unit.living.bedroom: unit.living → unit.bedroom; unit.entry.storage: unit.entry → unit.storage (optional)"
+      }
+    },
+    {
+      "building_definition_id": "building.def.commercial.local_pharmacy",
+      "graph_id": "building.graph.commercial.local_pharmacy.v1",
+      "graph_version": 1,
+      "status": "PROPOSED",
+      "nodes": [
+        {
+          "local_key": "entry",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.entry.vestibule",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.entry.vestibule"
+        },
+        {
+          "local_key": "sales",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.sales.floor",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.sales.floor"
+        },
+        {
+          "local_key": "counter",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.counter.service",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.counter.service"
+        },
+        {
+          "local_key": "med.store",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.medical.storage",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.medical.storage"
+        },
+        {
+          "local_key": "back",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.back.office",
+          "optional": true,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.back.office (optional)"
+        }
+      ],
+      "portal_edges": [
+        {
+          "local_portal_key": "entry.main",
+          "from_endpoint": "exterior",
+          "to_endpoint": "entry",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.main: exterior → entry"
+        },
+        {
+          "local_portal_key": "entry.sales",
+          "from_endpoint": "entry",
+          "to_endpoint": "sales",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.sales: entry → sales"
+        },
+        {
+          "local_portal_key": "sales.counter",
+          "from_endpoint": "sales",
+          "to_endpoint": "counter",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "sales.counter: sales → counter"
+        },
+        {
+          "local_portal_key": "counter.med.store",
+          "from_endpoint": "counter",
+          "to_endpoint": "med.store",
+          "optional": false,
+          "access_condition": "RESTRICTED",
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "counter.med.store: counter → med.store (restricted)"
+        },
+        {
+          "local_portal_key": "med.store.back",
+          "from_endpoint": "med.store",
+          "to_endpoint": "back",
+          "optional": true,
+          "access_condition": "RESTRICTED",
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "med.store.back: med.store → back (optional/restricted)"
+        }
+      ],
+      "graph_constraint": "Medical storage is restricted and stock remains finite; no guaranteed special medicine.",
+      "source_expressions": {
+        "nodes": "entry: room.entry.vestibule; sales: room.sales.floor; counter: room.counter.service; med.store: room.medical.storage; back: room.back.office (optional)",
+        "portal_edges": "entry.main: exterior → entry; entry.sales: entry → sales; sales.counter: sales → counter; counter.med.store: counter → med.store (restricted); med.store.back: med.store → back (optional/restricted)"
+      }
+    },
+    {
+      "building_definition_id": "building.def.commercial.hardware_general_goods",
+      "graph_id": "building.graph.commercial.hardware_general_goods.v1",
+      "graph_version": 1,
+      "status": "PROPOSED",
+      "nodes": [
+        {
+          "local_key": "entry",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.entry.vestibule",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.entry.vestibule"
+        },
+        {
+          "local_key": "sales",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.sales.floor",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.sales.floor"
+        },
+        {
+          "local_key": "counter",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.counter.service",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.counter.service"
+        },
+        {
+          "local_key": "stock",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.stockroom",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.stockroom"
+        },
+        {
+          "local_key": "service",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.service.passage",
+          "optional": true,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.service.passage (optional)"
+        }
+      ],
+      "portal_edges": [
+        {
+          "local_portal_key": "entry.main",
+          "from_endpoint": "exterior",
+          "to_endpoint": "entry",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.main: exterior → entry"
+        },
+        {
+          "local_portal_key": "entry.sales",
+          "from_endpoint": "entry",
+          "to_endpoint": "sales",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.sales: entry → sales"
+        },
+        {
+          "local_portal_key": "sales.counter",
+          "from_endpoint": "sales",
+          "to_endpoint": "counter",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "sales.counter: sales → counter"
+        },
+        {
+          "local_portal_key": "counter.stock",
+          "from_endpoint": "counter",
+          "to_endpoint": "stock",
+          "optional": false,
+          "access_condition": "RESTRICTED",
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "counter.stock: counter → stock (restricted)"
+        },
+        {
+          "local_portal_key": "stock.service",
+          "from_endpoint": "stock",
+          "to_endpoint": "service",
+          "optional": true,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "stock.service: stock → service (optional)"
+        }
+      ],
+      "graph_constraint": "No guaranteed rare component; back-of-house access is controlled by Building/Access.",
+      "source_expressions": {
+        "nodes": "entry: room.entry.vestibule; sales: room.sales.floor; counter: room.counter.service; stock: room.stockroom; service: room.service.passage (optional)",
+        "portal_edges": "entry.main: exterior → entry; entry.sales: entry → sales; sales.counter: sales → counter; counter.stock: counter → stock (restricted); stock.service: stock → service (optional)"
+      }
+    },
+    {
+      "building_definition_id": "building.def.commercial.small_service_office",
+      "graph_id": "building.graph.commercial.small_service_office.v1",
+      "graph_version": 1,
+      "status": "PROPOSED",
+      "nodes": [
+        {
+          "local_key": "entry",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.entry.vestibule",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.entry.vestibule"
+        },
+        {
+          "local_key": "reception",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.reception",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.reception"
+        },
+        {
+          "local_key": "office.a",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.back.office",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.back.office"
+        },
+        {
+          "local_key": "records",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.storage",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.storage"
+        },
+        {
+          "local_key": "office.b",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.back.office",
+          "optional": true,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.back.office (optional)"
+        },
+        {
+          "local_key": "corridor",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.corridor.short",
+          "optional": true,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.corridor.short (optional)"
+        }
+      ],
+      "portal_edges": [
+        {
+          "local_portal_key": "entry.main",
+          "from_endpoint": "exterior",
+          "to_endpoint": "entry",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.main: exterior → entry"
+        },
+        {
+          "local_portal_key": "entry.reception",
+          "from_endpoint": "entry",
+          "to_endpoint": "reception",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.reception: entry → reception"
+        },
+        {
+          "local_portal_key": "reception.office.a",
+          "from_endpoint": "reception",
+          "to_endpoint": "office.a",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "reception.office.a: reception → office.a"
+        },
+        {
+          "local_portal_key": "office.a.records",
+          "from_endpoint": "office.a",
+          "to_endpoint": "records",
+          "optional": false,
+          "access_condition": "RESTRICTED",
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "office.a.records: office.a → records (restricted)"
+        },
+        {
+          "local_portal_key": "office.a.corridor",
+          "from_endpoint": "office.a",
+          "to_endpoint": "corridor",
+          "optional": true,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "office.a.corridor: office.a → corridor (optional)"
+        },
+        {
+          "local_portal_key": "corridor.office.b",
+          "from_endpoint": "corridor",
+          "to_endpoint": "office.b",
+          "optional": true,
+          "access_condition": "RESTRICTED",
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "corridor.office.b: corridor → office.b (optional/restricted)"
+        }
+      ],
+      "graph_constraint": "Records have provenance and access controls; office count remains within §18.10.",
+      "source_expressions": {
+        "nodes": "entry: room.entry.vestibule; reception: room.reception; office.a: room.back.office; records: room.storage; office.b: room.back.office (optional); corridor: room.corridor.short (optional)",
+        "portal_edges": "entry.main: exterior → entry; entry.reception: entry → reception; reception.office.a: reception → office.a; office.a.records: office.a → records (restricted); office.a.corridor: office.a → corridor (optional); corridor.office.b: corridor → office.b (optional/restricted)"
+      }
+    },
+    {
+      "building_definition_id": "building.def.industrial.garage_vehicle_repair",
+      "graph_id": "building.graph.industrial.garage_vehicle_repair.v1",
+      "graph_version": 1,
+      "status": "PROPOSED",
+      "nodes": [
+        {
+          "local_key": "entry",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.entry.vestibule",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.entry.vestibule"
+        },
+        {
+          "local_key": "bay",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.workshop.bay",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.workshop.bay"
+        },
+        {
+          "local_key": "tools",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.storage",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.storage"
+        },
+        {
+          "local_key": "parts",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.stockroom",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.stockroom"
+        },
+        {
+          "local_key": "office",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.back.office",
+          "optional": true,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.back.office (optional)"
+        },
+        {
+          "local_key": "yard",
+          "node_kind": "EXTERIOR_ENDPOINT",
+          "room_archetype": null,
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "exterior service endpoint"
+        }
+      ],
+      "portal_edges": [
+        {
+          "local_portal_key": "entry.main",
+          "from_endpoint": "exterior",
+          "to_endpoint": "entry",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.main: exterior → entry"
+        },
+        {
+          "local_portal_key": "entry.bay",
+          "from_endpoint": "entry",
+          "to_endpoint": "bay",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.bay: entry → bay"
+        },
+        {
+          "local_portal_key": "bay.tools",
+          "from_endpoint": "bay",
+          "to_endpoint": "tools",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "bay.tools: bay → tools"
+        },
+        {
+          "local_portal_key": "bay.parts",
+          "from_endpoint": "bay",
+          "to_endpoint": "parts",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "bay.parts: bay → parts"
+        },
+        {
+          "local_portal_key": "entry.office",
+          "from_endpoint": "entry",
+          "to_endpoint": "office",
+          "optional": true,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.office: entry → office (optional)"
+        },
+        {
+          "local_portal_key": "bay.yard",
+          "from_endpoint": "bay",
+          "to_endpoint": "yard",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "bay.yard: bay → yard"
+        }
+      ],
+      "graph_constraint": "Vehicle approach and bay clearance must be validated; no guaranteed vehicle, tools, parts or repair service.",
+      "source_expressions": {
+        "nodes": "entry: room.entry.vestibule; bay: room.workshop.bay; tools: room.storage; parts: room.stockroom; office: room.back.office (optional); yard: exterior service endpoint",
+        "portal_edges": "entry.main: exterior → entry; entry.bay: entry → bay; bay.tools: bay → tools; bay.parts: bay → parts; entry.office: entry → office (optional); bay.yard: bay → yard"
+      }
+    },
+    {
+      "building_definition_id": "building.def.outskirts.agricultural_shed",
+      "graph_id": "building.graph.outskirts.agricultural_shed.v1",
+      "graph_version": 1,
+      "status": "PROPOSED",
+      "nodes": [
+        {
+          "local_key": "entry",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.entry.vestibule",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.entry.vestibule"
+        },
+        {
+          "local_key": "bay",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.loading.bay",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.loading.bay"
+        },
+        {
+          "local_key": "storage",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.storage",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.storage"
+        },
+        {
+          "local_key": "work",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.service.passage",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.service.passage"
+        },
+        {
+          "local_key": "office",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.back.office",
+          "optional": true,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.back.office (optional)"
+        }
+      ],
+      "portal_edges": [
+        {
+          "local_portal_key": "entry.main",
+          "from_endpoint": "exterior",
+          "to_endpoint": "entry",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.main: exterior → entry"
+        },
+        {
+          "local_portal_key": "entry.bay",
+          "from_endpoint": "entry",
+          "to_endpoint": "bay",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.bay: entry → bay"
+        },
+        {
+          "local_portal_key": "bay.storage",
+          "from_endpoint": "bay",
+          "to_endpoint": "storage",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "bay.storage: bay → storage"
+        },
+        {
+          "local_portal_key": "bay.work",
+          "from_endpoint": "bay",
+          "to_endpoint": "work",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "bay.work: bay → work"
+        },
+        {
+          "local_portal_key": "work.office",
+          "from_endpoint": "work",
+          "to_endpoint": "office",
+          "optional": true,
+          "access_condition": "RESTRICTED",
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "work.office: work → office (optional/restricted)"
+        }
+      ],
+      "graph_constraint": "Small agricultural shed only; no barn complex or animal group implied.",
+      "source_expressions": {
+        "nodes": "entry: room.entry.vestibule; bay: room.loading.bay; storage: room.storage; work: room.service.passage; office: room.back.office (optional)",
+        "portal_edges": "entry.main: exterior → entry; entry.bay: entry → bay; bay.storage: bay → storage; bay.work: bay → work; work.office: work → office (optional/restricted)"
+      }
+    },
+    {
+      "building_definition_id": "building.def.outskirts.roadside_service_stop",
+      "graph_id": "building.graph.outskirts.roadside_service_stop.v1",
+      "graph_version": 1,
+      "status": "PROPOSED",
+      "nodes": [
+        {
+          "local_key": "entry",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.entry.vestibule",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.entry.vestibule"
+        },
+        {
+          "local_key": "public",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.living",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.living"
+        },
+        {
+          "local_key": "service",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.service.passage",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.service.passage"
+        },
+        {
+          "local_key": "stock",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.storage",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.storage"
+        },
+        {
+          "local_key": "bay",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.loading.bay",
+          "optional": true,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.loading.bay (optional)"
+        }
+      ],
+      "portal_edges": [
+        {
+          "local_portal_key": "entry.main",
+          "from_endpoint": "exterior",
+          "to_endpoint": "entry",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.main: exterior → entry"
+        },
+        {
+          "local_portal_key": "entry.public",
+          "from_endpoint": "entry",
+          "to_endpoint": "public",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "entry.public: entry → public"
+        },
+        {
+          "local_portal_key": "public.service",
+          "from_endpoint": "public",
+          "to_endpoint": "service",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "public.service: public → service"
+        },
+        {
+          "local_portal_key": "service.stock",
+          "from_endpoint": "service",
+          "to_endpoint": "stock",
+          "optional": false,
+          "access_condition": "RESTRICTED",
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "service.stock: service → stock (restricted)"
+        },
+        {
+          "local_portal_key": "service.bay",
+          "from_endpoint": "service",
+          "to_endpoint": "bay",
+          "optional": true,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "service.bay: service → bay (optional)"
+        }
+      ],
+      "graph_constraint": "No guaranteed fuel, food, repair capability, staff or operating service.",
+      "source_expressions": {
+        "nodes": "entry: room.entry.vestibule; public: room.living; service: room.service.passage; stock: room.storage; bay: room.loading.bay (optional)",
+        "portal_edges": "entry.main: exterior → entry; entry.public: entry → public; public.service: public → service; service.stock: service → stock (restricted); service.bay: service → bay (optional)"
+      }
+    },
+    {
+      "building_definition_id": "building.def.security.small_watch_post",
+      "graph_id": "building.graph.security.small_watch_post.v1",
+      "graph_version": 1,
+      "status": "PROPOSED",
+      "nodes": [
+        {
+          "local_key": "shelter",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.entry.vestibule",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.entry.vestibule"
+        },
+        {
+          "local_key": "post",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.control.room",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.control.room"
+        },
+        {
+          "local_key": "store",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.storage",
+          "optional": true,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.storage (optional)"
+        }
+      ],
+      "portal_edges": [
+        {
+          "local_portal_key": "exterior.access",
+          "from_endpoint": "exterior",
+          "to_endpoint": "shelter",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "exterior.access: exterior → shelter"
+        },
+        {
+          "local_portal_key": "shelter.post",
+          "from_endpoint": "shelter",
+          "to_endpoint": "post",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "shelter.post: shelter → post"
+        },
+        {
+          "local_portal_key": "post.store",
+          "from_endpoint": "post",
+          "to_endpoint": "store",
+          "optional": true,
+          "access_condition": "RESTRICTED",
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "post.store: post → store (optional/restricted)"
+        }
+      ],
+      "graph_constraint": "One-floor compact graph; observation anchor in §10.6 requires safe sightline and access/egress; no guard/patrol implied.",
+      "source_expressions": {
+        "nodes": "shelter: room.entry.vestibule; post: room.control.room; store: room.storage (optional)",
+        "portal_edges": "exterior.access: exterior → shelter; shelter.post: shelter → post; post.store: post → store (optional/restricted)"
+      }
+    },
+    {
+      "building_definition_id": "building.def.industrial.large_shell",
+      "graph_id": "building.graph.industrial.large_shell.v1",
+      "graph_version": 1,
+      "status": "PROPOSED",
+      "nodes": [
+        {
+          "local_key": "shell",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.loading.bay",
+          "optional": false,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.loading.bay or exterior-only shell"
+        },
+        {
+          "local_key": "service",
+          "node_kind": "ROOM_NODE",
+          "room_archetype": "room.service.passage",
+          "optional": true,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "room.service.passage (optional limited-access)"
+        }
+      ],
+      "portal_edges": [
+        {
+          "local_portal_key": "exterior.main",
+          "from_endpoint": "exterior",
+          "to_endpoint": "shell",
+          "optional": false,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "exterior.main: exterior → shell"
+        },
+        {
+          "local_portal_key": "shell.service",
+          "from_endpoint": "shell",
+          "to_endpoint": "service",
+          "optional": true,
+          "access_condition": null,
+          "multiplicity_scope": "SINGLE",
+          "source_expression": "shell.service: shell → service (optional/blocked)"
+        }
+      ],
+      "graph_constraint": "Exterior shell may have no traversable interior; at most one explicitly authored limited-access area, with no implied factory production line.",
+      "source_expressions": {
+        "nodes": "shell: room.loading.bay or exterior-only shell; service: room.service.passage (optional limited-access)",
+        "portal_edges": "exterior.main: exterior → shell; shell.service: shell → service (optional/blocked)"
+      }
+    }
+  ],
+  "module_anchor_bindings": [
+    {
+      "binding_id": "module.binding.def.shelter_sleeping_area.residential_community_shelter.sleep_a_or_sleep_b",
+      "module_definition_id": "construction.module.def.shelter.sleeping_area",
+      "candidate_host_definition_ids": [
+        "building.def.residential.community_shelter"
+      ],
+      "candidate_host_scope": "EXPLICIT_OR_CONDITIONAL_HOSTS",
+      "graph_id": "building.graph.residential.community_shelter.v1",
+      "room_or_portal_local_key_expression": "sleep.a OR sleep.b",
+      "fixture_anchor_key": "fixture.module_anchor.sleeping_area.primary",
+      "eligibility_note": "One module binds to one selected bedroom node and authors exactly two distinct sleeping-slot IDs; never bind the same module to both rooms.",
+      "status": "PROPOSED",
+      "source_expression": {
+        "candidate_host": "building.def.residential.community_shelter",
+        "graph_and_local_key": "building.graph.residential.community_shelter.v1 / sleep.a OR sleep.b",
+        "fixture_binding": "fixture.module_anchor.sleeping_area.primary"
+      }
+    },
+    {
+      "binding_id": "module.binding.def.shelter_sleeping_area.residential_small_apartment_block.unit_stable_unit_key_bedroom",
+      "module_definition_id": "construction.module.def.shelter.sleeping_area",
+      "candidate_host_definition_ids": [
+        "building.def.residential.small_apartment_block"
+      ],
+      "candidate_host_scope": "EXPLICIT_OR_CONDITIONAL_HOSTS",
+      "graph_id": "building.graph.residential.small_apartment_block.v1",
+      "room_or_portal_local_key_expression": "unit.<stable_unit_key>.bedroom",
+      "fixture_anchor_key": "fixture.module_anchor.sleeping_area.primary",
+      "eligibility_note": "Conditional candidate only; the exact unit and bedroom node must exist in the placed graph; apartment-unit capacity and module slots are separately authored.",
+      "status": "PROPOSED",
+      "source_expression": {
+        "candidate_host": "building.def.residential.small_apartment_block",
+        "graph_and_local_key": "building.graph.residential.small_apartment_block.v1 / unit.<stable_unit_key>.bedroom",
+        "fixture_binding": "fixture.module_anchor.sleeping_area.primary qualified by the unit local namespace"
+      }
+    },
+    {
+      "binding_id": "module.binding.def.storage_shelving.industrial_warehouse_storage.main_or_secondary",
+      "module_definition_id": "construction.module.def.storage.shelving",
+      "candidate_host_definition_ids": [
+        "building.def.industrial.warehouse_storage"
+      ],
+      "candidate_host_scope": "EXPLICIT_OR_CONDITIONAL_HOSTS",
+      "graph_id": "building.graph.industrial.warehouse_storage.v1",
+      "room_or_portal_local_key_expression": "main OR secondary",
+      "fixture_anchor_key": "fixture.module_anchor.storage.shelving.primary",
+      "eligibility_note": "One shelving instance per unique anchor; Economy authors capacity/category limits and access.",
+      "status": "PROPOSED",
+      "source_expression": {
+        "candidate_host": "building.def.industrial.warehouse_storage",
+        "graph_and_local_key": "building.graph.industrial.warehouse_storage.v1 / main OR secondary",
+        "fixture_binding": "fixture.module_anchor.storage.shelving.primary"
+      }
+    },
+    {
+      "binding_id": "module.binding.def.storage_shelving.industrial_main_workshop.tools_or_materials",
+      "module_definition_id": "construction.module.def.storage.shelving",
+      "candidate_host_definition_ids": [
+        "building.def.industrial.main_workshop"
+      ],
+      "candidate_host_scope": "EXPLICIT_OR_CONDITIONAL_HOSTS",
+      "graph_id": "building.graph.industrial.main_workshop.v1",
+      "room_or_portal_local_key_expression": "tools OR materials",
+      "fixture_anchor_key": "fixture.module_anchor.storage.shelving.primary",
+      "eligibility_note": "Storage capability is limited to the selected authored room; do not duplicate the stock ledger.",
+      "status": "PROPOSED",
+      "source_expression": {
+        "candidate_host": "building.def.industrial.main_workshop",
+        "graph_and_local_key": "building.graph.industrial.main_workshop.v1 / tools OR materials",
+        "fixture_binding": "fixture.module_anchor.storage.shelving.primary"
+      }
+    },
+    {
+      "binding_id": "module.binding.def.storage_shelving.outskirts_small_farmstead.storage",
+      "module_definition_id": "construction.module.def.storage.shelving",
+      "candidate_host_definition_ids": [
+        "building.def.outskirts.small_farmstead"
+      ],
+      "candidate_host_scope": "EXPLICIT_OR_CONDITIONAL_HOSTS",
+      "graph_id": "building.graph.outskirts.small_farmstead.v1",
+      "room_or_portal_local_key_expression": "storage",
+      "fixture_anchor_key": "fixture.module_anchor.storage.shelving.primary",
+      "eligibility_note": "Compact farmstead storage only; no extra warehouse capacity implied.",
+      "status": "PROPOSED",
+      "source_expression": {
+        "candidate_host": "building.def.outskirts.small_farmstead",
+        "graph_and_local_key": "building.graph.outskirts.small_farmstead.v1 / storage",
+        "fixture_binding": "fixture.module_anchor.storage.shelving.primary"
+      }
+    },
+    {
+      "binding_id": "module.binding.def.utility_water_storage.industrial_municipal_utility.utility",
+      "module_definition_id": "construction.module.def.utility.water_storage",
+      "candidate_host_definition_ids": [
+        "building.def.industrial.municipal_utility"
+      ],
+      "candidate_host_scope": "EXPLICIT_OR_CONDITIONAL_HOSTS",
+      "graph_id": "building.graph.industrial.municipal_utility.v1",
+      "room_or_portal_local_key_expression": "utility",
+      "fixture_anchor_key": "fixture.module_anchor.utility.water_storage.primary",
+      "eligibility_note": "Requires source/delivery route, containment and structural support; module adds empty capacity only.",
+      "status": "PROPOSED",
+      "source_expression": {
+        "candidate_host": "building.def.industrial.municipal_utility",
+        "graph_and_local_key": "building.graph.industrial.municipal_utility.v1 / utility",
+        "fixture_binding": "fixture.module_anchor.utility.water_storage.primary"
+      }
+    },
+    {
+      "binding_id": "module.binding.def.utility_water_storage.outskirts_small_farmstead.yard_or_storage",
+      "module_definition_id": "construction.module.def.utility.water_storage",
+      "candidate_host_definition_ids": [
+        "building.def.outskirts.small_farmstead"
+      ],
+      "candidate_host_scope": "EXPLICIT_OR_CONDITIONAL_HOSTS",
+      "graph_id": "building.graph.outskirts.small_farmstead.v1",
+      "room_or_portal_local_key_expression": "yard OR storage",
+      "fixture_anchor_key": "fixture.module_anchor.utility.water_storage.primary",
+      "eligibility_note": "Yard placement requires a contained exterior footprint; indoor storage requires authored load-bearing clearance.",
+      "status": "PROPOSED",
+      "source_expression": {
+        "candidate_host": "building.def.outskirts.small_farmstead",
+        "graph_and_local_key": "building.graph.outskirts.small_farmstead.v1 / yard OR storage",
+        "fixture_binding": "fixture.module_anchor.utility.water_storage.primary"
+      }
+    },
+    {
+      "binding_id": "module.binding.def.utility_water_storage.residential_community_shelter.storage",
+      "module_definition_id": "construction.module.def.utility.water_storage",
+      "candidate_host_definition_ids": [
+        "building.def.residential.community_shelter"
+      ],
+      "candidate_host_scope": "EXPLICIT_OR_CONDITIONAL_HOSTS",
+      "graph_id": "building.graph.residential.community_shelter.v1",
+      "room_or_portal_local_key_expression": "storage",
+      "fixture_anchor_key": "fixture.module_anchor.utility.water_storage.primary",
+      "eligibility_note": "Conditional only; storage room must be separately approved for water containment/load and access.",
+      "status": "PROPOSED",
+      "source_expression": {
+        "candidate_host": "building.def.residential.community_shelter",
+        "graph_and_local_key": "building.graph.residential.community_shelter.v1 / storage",
+        "fixture_binding": "fixture.module_anchor.utility.water_storage.primary"
+      }
+    },
+    {
+      "binding_id": "module.binding.def.utility_water_treatment.industrial_municipal_utility.utility",
+      "module_definition_id": "construction.module.def.utility.water_treatment",
+      "candidate_host_definition_ids": [
+        "building.def.industrial.municipal_utility"
+      ],
+      "candidate_host_scope": "EXPLICIT_OR_CONDITIONAL_HOSTS",
+      "graph_id": "building.graph.industrial.municipal_utility.v1",
+      "room_or_portal_local_key_expression": "utility",
+      "fixture_anchor_key": "fixture.module_anchor.utility.water_treatment.primary",
+      "eligibility_note": "Requires untreated-water source and separate food/water processing work surface; utility room alone is not the processing surface.",
+      "status": "PROPOSED",
+      "source_expression": {
+        "candidate_host": "building.def.industrial.municipal_utility",
+        "graph_and_local_key": "building.graph.industrial.municipal_utility.v1 / utility",
+        "fixture_binding": "fixture.module_anchor.utility.water_treatment.primary"
+      }
+    },
+    {
+      "binding_id": "module.binding.def.utility_water_treatment.outskirts_small_farmstead.kitchen",
+      "module_definition_id": "construction.module.def.utility.water_treatment",
+      "candidate_host_definition_ids": [
+        "building.def.outskirts.small_farmstead"
+      ],
+      "candidate_host_scope": "EXPLICIT_OR_CONDITIONAL_HOSTS",
+      "graph_id": "building.graph.outskirts.small_farmstead.v1",
+      "room_or_portal_local_key_expression": "kitchen",
+      "fixture_anchor_key": "fixture.module_anchor.utility.water_treatment.primary",
+      "eligibility_note": "Conditional only; kitchen requires explicit processing surface, untreated-water source, safe heat and output clearance.",
+      "status": "PROPOSED",
+      "source_expression": {
+        "candidate_host": "building.def.outskirts.small_farmstead",
+        "graph_and_local_key": "building.graph.outskirts.small_farmstead.v1 / kitchen",
+        "fixture_binding": "fixture.module_anchor.utility.water_treatment.primary"
+      }
+    },
+    {
+      "binding_id": "module.binding.def.medical_treatment_station.medical_small_center.treatment_a_or_treatment_b",
+      "module_definition_id": "construction.module.def.medical.treatment_station",
+      "candidate_host_definition_ids": [
+        "building.def.medical.small_center"
+      ],
+      "candidate_host_scope": "EXPLICIT_OR_CONDITIONAL_HOSTS",
+      "graph_id": "building.graph.medical.small_center.v1",
+      "room_or_portal_local_key_expression": "treatment.a OR treatment.b",
+      "fixture_anchor_key": "fixture.module_anchor.medical.treatment_station.primary",
+      "eligibility_note": "One module instance occupies one treatment node and creates one concurrent job position only.",
+      "status": "PROPOSED",
+      "source_expression": {
+        "candidate_host": "building.def.medical.small_center",
+        "graph_and_local_key": "building.graph.medical.small_center.v1 / treatment.a OR treatment.b",
+        "fixture_binding": "fixture.module_anchor.medical.treatment_station.primary"
+      }
+    },
+    {
+      "binding_id": "module.binding.def.workshop_workbench.industrial_main_workshop.bay",
+      "module_definition_id": "construction.module.def.workshop.workbench",
+      "candidate_host_definition_ids": [
+        "building.def.industrial.main_workshop"
+      ],
+      "candidate_host_scope": "EXPLICIT_OR_CONDITIONAL_HOSTS",
+      "graph_id": "building.graph.industrial.main_workshop.v1",
+      "room_or_portal_local_key_expression": "bay",
+      "fixture_anchor_key": "fixture.module_anchor.workshop.workbench.primary",
+      "eligibility_note": "Requires tool access and output clearance inside the bay.",
+      "status": "PROPOSED",
+      "source_expression": {
+        "candidate_host": "building.def.industrial.main_workshop",
+        "graph_and_local_key": "building.graph.industrial.main_workshop.v1 / bay",
+        "fixture_binding": "fixture.module_anchor.workshop.workbench.primary"
+      }
+    },
+    {
+      "binding_id": "module.binding.def.workshop_workbench.industrial_garage_vehicle_repair.bay",
+      "module_definition_id": "construction.module.def.workshop.workbench",
+      "candidate_host_definition_ids": [
+        "building.def.industrial.garage_vehicle_repair"
+      ],
+      "candidate_host_scope": "EXPLICIT_OR_CONDITIONAL_HOSTS",
+      "graph_id": "building.graph.industrial.garage_vehicle_repair.v1",
+      "room_or_portal_local_key_expression": "bay",
+      "fixture_anchor_key": "fixture.module_anchor.workshop.workbench.primary",
+      "eligibility_note": "Conditional until the garage brief/blockout exists; preserve vehicle approach and service-bay clearance.",
+      "status": "PROPOSED",
+      "source_expression": {
+        "candidate_host": "building.def.industrial.garage_vehicle_repair",
+        "graph_and_local_key": "building.graph.industrial.garage_vehicle_repair.v1 / bay",
+        "fixture_binding": "fixture.module_anchor.workshop.workbench.primary"
+      }
+    },
+    {
+      "binding_id": "module.binding.def.food_processing_station.outskirts_small_farmstead.kitchen",
+      "module_definition_id": "construction.module.def.food.processing_station",
+      "candidate_host_definition_ids": [
+        "building.def.outskirts.small_farmstead"
+      ],
+      "candidate_host_scope": "EXPLICIT_OR_CONDITIONAL_HOSTS",
+      "graph_id": "building.graph.outskirts.small_farmstead.v1",
+      "room_or_portal_local_key_expression": "kitchen",
+      "fixture_anchor_key": "fixture.module_anchor.food.processing.primary",
+      "eligibility_note": "Requires safe-water, fuel, supported recipe and destination capacity; does not imply stock.",
+      "status": "PROPOSED",
+      "source_expression": {
+        "candidate_host": "building.def.outskirts.small_farmstead",
+        "graph_and_local_key": "building.graph.outskirts.small_farmstead.v1 / kitchen",
+        "fixture_binding": "fixture.module_anchor.food.processing.primary"
+      }
+    },
+    {
+      "binding_id": "module.binding.def.food_processing_station.residential_community_shelter.kitchen",
+      "module_definition_id": "construction.module.def.food.processing_station",
+      "candidate_host_definition_ids": [
+        "building.def.residential.community_shelter"
+      ],
+      "candidate_host_scope": "EXPLICIT_OR_CONDITIONAL_HOSTS",
+      "graph_id": "building.graph.residential.community_shelter.v1",
+      "room_or_portal_local_key_expression": "kitchen",
+      "fixture_anchor_key": "fixture.module_anchor.food.processing.primary",
+      "eligibility_note": "Conditional communal surface; must not obstruct the shared circulation/egress graph.",
+      "status": "PROPOSED",
+      "source_expression": {
+        "candidate_host": "building.def.residential.community_shelter",
+        "graph_and_local_key": "building.graph.residential.community_shelter.v1 / kitchen",
+        "fixture_binding": "fixture.module_anchor.food.processing.primary"
+      }
+    },
+    {
+      "binding_id": "module.binding.def.agriculture_garden_plot.outskirts_small_farmstead.exterior_yard_endpoint",
+      "module_definition_id": "construction.module.def.agriculture.garden_plot",
+      "candidate_host_definition_ids": [
+        "building.def.outskirts.small_farmstead"
+      ],
+      "candidate_host_scope": "EXPLICIT_OR_CONDITIONAL_HOSTS",
+      "graph_id": "building.graph.outskirts.small_farmstead.v1",
+      "room_or_portal_local_key_expression": "exterior yard endpoint",
+      "fixture_anchor_key": "fixture.garden_plot.primary",
+      "eligibility_note": "Existing §10.8 keys remain authoritative; maximum two plot-equivalents for this host.",
+      "status": "PROPOSED",
+      "source_expression": {
+        "candidate_host": "building.def.outskirts.small_farmstead",
+        "graph_and_local_key": "building.graph.outskirts.small_farmstead.v1 / exterior yard endpoint",
+        "fixture_binding": "fixture.garden_plot.primary OR fixture.garden_plot.secondary"
+      }
+    },
+    {
+      "binding_id": "module.binding.def.husbandry_poultry_pen.outskirts_small_farmstead.exterior_yard_endpoint",
+      "module_definition_id": "construction.module.def.husbandry.poultry_pen",
+      "candidate_host_definition_ids": [
+        "building.def.outskirts.small_farmstead"
+      ],
+      "candidate_host_scope": "EXPLICIT_OR_CONDITIONAL_HOSTS",
+      "graph_id": "building.graph.outskirts.small_farmstead.v1",
+      "room_or_portal_local_key_expression": "exterior yard endpoint",
+      "fixture_anchor_key": "fixture.husbandry.poultry_pen_anchor",
+      "eligibility_note": "Existing §10.8 key remains authoritative; one poultry group; containment and safe separation from goat enclosure required.",
+      "status": "PROPOSED",
+      "source_expression": {
+        "candidate_host": "building.def.outskirts.small_farmstead",
+        "graph_and_local_key": "building.graph.outskirts.small_farmstead.v1 / exterior yard endpoint",
+        "fixture_binding": "fixture.husbandry.poultry_pen_anchor"
+      }
+    },
+    {
+      "binding_id": "module.binding.def.defense_barrier_segment.authored_perimeter.exact_authored_exterior_perimeter_segment_key_no_interior_room_key_is_inferred",
+      "module_definition_id": "construction.module.def.defense.barrier_segment",
+      "candidate_host_definition_ids": [],
+      "candidate_host_scope": "AUTHORED_PERIMETER_ON_ACTIVE_ARCHETYPE",
+      "graph_id": null,
+      "room_or_portal_local_key_expression": "Exact authored exterior perimeter segment key; no interior room key is inferred",
+      "fixture_anchor_key": "fixture.module_anchor.defense.barrier_segment.<stable_local_key>",
+      "eligibility_note": "No default host or free perimeter placement. Structural support and required access/egress must pass.",
+      "status": "PROPOSED",
+      "source_expression": {
+        "candidate_host": "Any of the 18 active archetypes only where a level brief authors a perimeter boundary",
+        "graph_and_local_key": "Exact authored exterior perimeter segment key; no interior room key is inferred",
+        "fixture_binding": "fixture.module_anchor.defense.barrier_segment.<stable_local_key>"
+      }
+    },
+    {
+      "binding_id": "module.binding.def.defense_reinforced_gate.any_compatible_portal.reuse_the_exact_existing_portal_local_key_in_that_building_s_18_11_graph_instance",
+      "module_definition_id": "construction.module.def.defense.reinforced_gate",
+      "candidate_host_definition_ids": [],
+      "candidate_host_scope": "ANY_ACTIVE_ARCHETYPE_WITH_COMPATIBLE_PORTAL",
+      "graph_id": null,
+      "room_or_portal_local_key_expression": "Reuse the exact existing portal local key in that building's §18.11 graph instance",
+      "fixture_anchor_key": null,
+      "eligibility_note": "Gate cannot create, duplicate, rename or move the portal.",
+      "status": "PROPOSED",
+      "source_expression": {
+        "candidate_host": "Any active archetype/site with a compatible authored portal",
+        "graph_and_local_key": "Reuse the exact existing portal local key in that building's §18.11 graph instance",
+        "fixture_binding": "No module-owned portal anchor; module references the existing portal identity"
+      }
+    },
+    {
+      "binding_id": "module.binding.def.defense_observation_point.security_small_watch_post.post",
+      "module_definition_id": "construction.module.def.defense.observation_point",
+      "candidate_host_definition_ids": [
+        "building.def.security.small_watch_post"
+      ],
+      "candidate_host_scope": "EXPLICIT_OR_CONDITIONAL_HOSTS",
+      "graph_id": "building.graph.security.small_watch_post.v1",
+      "room_or_portal_local_key_expression": "post",
+      "fixture_anchor_key": "fixture.observation.primary",
+      "eligibility_note": "Requires authored sightline, stable access and safe egress; no observer, guard or patrol is created.",
+      "status": "PROPOSED",
+      "source_expression": {
+        "candidate_host": "building.def.security.small_watch_post",
+        "graph_and_local_key": "building.graph.security.small_watch_post.v1 / post",
+        "fixture_binding": "fixture.observation.primary"
+      }
+    }
+  ]
+}
