@@ -1324,9 +1324,9 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 | W5.1 Membership, guest, supplier and travel handoffs | 3 | 2 | COMMUNITY §§3–4.8.1; Ownership Matrix §5.8; transition authority is specified, but detailed scenario coverage and executable transition evidence are absent. |
 | W5.2 Population, sleeping capacity, needs and protected reserves | 3 | 2 | COMMUNITY §§3.3.1, 5.4.1–5.5; bounded planning baselines exist, but population/resource balance remains Proposed. |
 | W5.3 Governance, autonomy, delegation and dispute handling | 3 | 2 | COMMUNITY §§4, 9, 16; core authority and autonomy model exists; final governance mappings remain Proposed. |
-| W5.4 Resource flows, trade, barter and scarcity | 3 | 2 | ECONOMY §§3–13; resource and barter model is specified, but valuation coefficients and systemic balance are not closed. |
+| W5.4 Resource flows, trade, barter and scarcity | 3 | 3 | ECONOMY §§3–13, 11.2.1 and 22.1; reserve-based availability bands, trade hard constraints, qualitative offer assessment and bounded negotiation are explicit. Systemic balance remains a separate validation gate. |
 | W5.5 Succession, causal ledger and non-duplication invariants | 3 | 3 | COMMUNITY §§11, 13–14; WORLD_SIMULATION §§14–17; Ownership Matrix §§5.6, 5.8; key ownership boundaries are reconciled. |
-| **W5 subtotal** | **15** | **11** | |
+| **W5 subtotal** | **15** | **12** | |
 | W6.1 Time, calendar, weather and environmental state | 2 | 2 | ENVIRONMENT §§4–8, 15–16; time/weather ownership and state transitions are documented. |
 | W6.2 Information architecture, HUD and critical interaction flows | 2 | 2 | UX §§3–8, 14–17; primary contexts, navigation, HUD and interaction contracts exist. |
 | W6.3 Accessibility and sensory comfort | 1 | 1 | UX §10; accessibility categories and checks are explicit. |
@@ -1340,16 +1340,16 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 | W7.4 Persistence, restore ordering and content compatibility | 3 | 2 | Persistence §§5–10, 9.4; Ownership Matrix §§6–9.1, 8.4; populated logical field-owner register and fail-closed compatibility rules are documented, but exact typed schemas and executable restore compatibility are not demonstrated. |
 | W7.5 Gap classification, ownership and closure gates | 3 | 1 | W7 dossier passes 1–13; Audit/Recovery track major gaps, but final exhaustive interface/reference sweep and complete criterion closure remain open. |
 | **W7 subtotal** | **15** | **10** | |
-| **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **79** | **79 points earned; 21 withheld against the criterion-level evidence above.** |
+| **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **80** | **80 points earned; 20 withheld against the criterion-level evidence above.** |
 
 **Interpretation and exclusions:**
-- The 79/100 is a document-coverage score against this audit rubric, not a claim that 79% of the game is built, balanced, tested or production-ready.
+- The 80/100 is a document-coverage score against this audit rubric, not a claim that 79% of the game is built, balanced, tested or production-ready.
 - Proposed content earns design-coverage points only where a sufficiently explicit rule/contract exists. It remains unapproved until the Product Owner reviews it.
 - No implementation, simulation, save/load, replay, failure-injection, playtest, usability or performance evidence is counted.
 - The largest withheld areas are incomplete content-field validation and scenario simulation (W4), open economic/governance balance and transition coverage (W5), final control/asset mappings (W6), and incomplete exhaustive interface/field-schema closure (W7). W2/W3 also retain Proposed cast/ending/tuning values.
 - Product Owner approval and production evidence remain separate gates. The 79 points must not be read as overall project completion or as closure of those gates.
 
-**Current scoring:** 79/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
+**Current scoring:** 80/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
 
 
 ### 3.84 W7 food freshness ownership across custody states (2026-12-30)
