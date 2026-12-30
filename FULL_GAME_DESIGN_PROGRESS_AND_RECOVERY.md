@@ -1326,3 +1326,51 @@ Completed the cross-system economy-loop review after Checkpoint AG. Added a sing
 **Current status:** The economy loop now has explicit invariants and the population/reserve/production numbers are cross-referenced. W4 still requires final placement validation and recipe scarcity tuning. W5 still requires relationship/governance/leadership continuity and long-horizon service/production balance. W1, W3, W6 and W7 remain open; W2 requires final story/ending integration. Overall design remains **NOT 100% complete**. No implementation or Godot work is authorized.
 
 **Exact next action:** perform a targeted contradiction audit of all current quantitative baselines across GDD, Survival, Economy, Crafting, Agriculture, Vehicles, Community and World Simulation. Flag any duplicate ownership, conflicting units, stale statements or numeric rules that cannot coexist. Correct only demonstrated contradictions, then checkpoint.
+
+
+### Checkpoint AI — Cross-system quantitative contradiction audit (2026-12-30)
+
+Completed a targeted contradiction scan across GDD, Survival, Item Catalog, Crafting, Economy, Agriculture, Vehicles, Community Management, Faction Dossiers and World Simulation. Corrected the specific stale/contradictory statements found.
+
+**Corrections made:**
+- Corrected the tomato yield row to 30–45 fresh-produce batches (15–22.5 FDSU), matching the four-crop production baseline. The prior row still showed the old 6–10 batch value.
+- Updated Crafting's open-work statement: representative recipe quantities/durations are already defined in Section 4.2; only substitutes and balance validation remain open.
+- Reconciled Faction Dossiers to exactly three primary communities, replacing the stale "3–4 communities" statement.
+- Updated Community Management daily consumption wording to include supported members travelling under their community's supply responsibility, not only physically present residents.
+- Reconciled Economy's unknowns with the now-defined proposed population ranges and crop/animal yield bands; scenario-specific final stock instances remain open.
+- Clarified that the grocery's fresh-produce FDSU amount is included in its total food stock, avoiding accidental double counting.
+- Removed GDD's stale claim that individual item weights were still undefined; trade value, scarcity and final production/consumption coefficients remain open.
+- Confirmed the regional simulation document uses the four map areas, not six geographic district families.
+- Confirmed baseline animal slaughter/meat production remains excluded; no generic save/load rule accidentally authorizes it.
+
+**Content commits:**
+- Tomato yield and animal transaction wording: 80bf1b3e1e3de794a90582a93dee8e43efa26f07
+- Crafting recipe status reconciliation: dcc11d52fdb542ef74ace01b9730060e8be30559
+- Exactly-three-community dossier alignment: 4e11a5fa2e20ce2fe6d24583f20fda64257381ec
+- Travelling-member consumption reconciliation: 6cb3f28437bef921ec4fe866d6d8731c58115c76
+- Economy population/grocery stock reconciliation: 490d7c0a55bad45315981c21fdfad802c21ed7af
+- GDD item-weight open-gap correction: 5fa632580a9eee8f1ce756a3e9a758a53001aaa3
+
+**Audit scope and result:**
+- Verified community unit naming and daily demand: 1 FDSU + 1 WDSU per supported adult/day.
+- Verified crop roster: four rows, all with matching output/yield ranges.
+- Verified animal roster: two group rows; no breeding or slaughter baseline.
+- Verified three primary communities and 18–28 proposed member range.
+- Verified four geographic map areas; service-use categories are not additional districts.
+- Verified recipe table values are no longer described as entirely undefined.
+- No further direct numeric contradiction was found in this targeted scan. This is not yet the final W7 whole-document audit.
+
+**Current verified blobs before this checkpoint:**
+- Agriculture: 8e23866463a581571d32a4e824933a6a9ddbb33b
+- Crafting: 3dc4384943b67bf57c76f110cb7525f9705f09d2
+- Faction dossiers: 550650a1d117f5dc78ade75fab8152a03781ec3b
+- Community management: a4953d944dbd890c7e5ccbc80d9cbb5812ab2eba
+- Economy: 582be10199628d124754c08c5012d1bbaf2f18d2
+- GDD: a36c02d76120406e811c06c1819466925c3eb57f
+- Regional simulation: 7a69c9b9380f155af15fd8dc1643c2992a265ea2
+- Recovery log before checkpoint: 54671a62e2c5c0614fd95c91df562369dfd2ad64
+- Completion audit before checkpoint: ad083e2d7aeb16cc0ceae1b5f835508d4819dbf4
+
+**Current status:** W4/W5 quantitative baselines are substantially integrated but still require balance validation and final W7 audit. W1, W3, W6 and W7 remain open; W2 requires final story/ending integration. Full-game design remains **NOT 100% complete**. No implementation or Godot work is authorized.
+
+**Exact next action:** begin W3 quantitative integration audit. Fetch and reconcile GDD Sections 6–9 and 19.3.1 with Survival/Health/Medical, Zombie AI/Perception, Combat/Weapons, Movement/Camera and Environmental Exposure. Preserve bite-only infection, 24-hour active + 48-hour critical window, special medicine rules, zombie slow movement/no running, and no additional survival micro-meters. Identify stale values, undefined decision-critical thresholds and duplicate ownership; correct only what the existing approved design supports, then checkpoint.
