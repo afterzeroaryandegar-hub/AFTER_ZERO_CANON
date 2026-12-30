@@ -575,6 +575,8 @@ The following crosswalk prevents the domain systems from creating duplicate item
 | WPN_FIREARM_COMPACT | item.weapon.firearm.compact | Compact role only; compatibility declared in Combat. |
 | WPN_FIREARM_LONG | item.weapon.firearm.long | Long role only; compatibility declared in Combat. |
 | AMMO_COMPACT / AMMO_LONG | item.ammo.compact / item.ammo.long | Combat validates exact weapon compatibility. |
+
+**Baseline compatibility is one-to-one:** `WPN_FIREARM_COMPACT` accepts only `item.ammo.compact`; `WPN_FIREARM_LONG` accepts only `item.ammo.long`. Cross-loading is not supported.
 | CROP_POTATO / CROP_CABBAGE / CROP_TOMATO | item.food.fresh.produce; item.food.preserved | Crop identity and harvest batch state are metadata, not new item IDs. |
 | CROP_BEAN | item.food.fresh.produce; item.food.preserved | Fresh/dried state is batch metadata and processing state. |
 | ANM_POULTRY | item.animal.product.egg | Eggs only in the baseline husbandry roster; no slaughter/meat output. |
