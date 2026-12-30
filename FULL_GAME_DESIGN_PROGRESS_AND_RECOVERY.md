@@ -226,3 +226,43 @@ The main-quest and side-content catalogs were audited against the four-area fict
 **Current design status:** full-game design remains **NOT 100%**. W2 remains incomplete because the recurring named cast, their individual arcs/relationships, and full quest-to-character assignments still need to be authored and reconciled. No implementation is authorized.
 
 **Next exact action:** complete the compact recurring cast in `CHARACTER_BIBLE.md`: define only the people needed to carry the three communities and the retained main/side quest threads; give each a distinct motive, capability, limitation, relationship map, knowledge boundary, role succession behavior, and scenario availability. Then map MQ/SQ/event references to that cast and checkpoint the result.
+
+
+### Checkpoint H — Compact named recurring cast and narrative-role mapping (2026-12-30)
+
+The W2 character-cast unit has been authored and committed. This converts the previous abstract character-role templates into a bounded, reusable named proposal and maps those characters to the existing narrative spine and content catalogs.
+
+**Selected design proposal: seven recurring named characters, not seven factions or the entire city population.**
+1. **Mara Venn** — leader/coordinator of Common Ground.
+2. **Elias Rook** — coordinator of Relay Network.
+3. **Niko Vale** — operational leader of The Works.
+4. **Sera Hale** — medical-service lead inside Common Ground; not a separate faction.
+5. **Tomas Reed** — watch/patrol coordinator across existing communities; not a separate faction.
+6. **June Mercer** — food-production lead associated with The Works and local partners; not a separate faction.
+7. **Rowan Pike** — independent newcomer/survivor; no predetermined betrayal, family tie, or guaranteed succession.
+
+The cast design records each character's identity, motive, competence, limitation/blind spot, relationship links, knowledge boundaries, personal arc, succession/absence rules, and content availability. A relationship matrix defines the principal interpersonal tensions without locking them as permanent friendship or hostility.
+
+**Quest/event integration:**
+- MQ-01–02 remain independent of named NPCs.
+- MQ-03–16 are mapped to the proposed cast where useful, with explicit scenario-presence and replacement rules.
+- The five retained side-quest templates are mapped: SQ-002→Elias (and optionally Niko); SQ-004→Niko; SQ-009→Tomas; SQ-015→the actual noise-source owner/worker (Niko only if relevant); SQ-016→any survivor with a confirmed loss (Rowan is optional, never mandatory).
+- The 13 active dynamic-event archetypes use relevant characters only when their actual world-state role justifies it; environment/zombie events do not require a named actor.
+- No character is guaranteed to exist in every scenario or is the sole key to a main quest, ending, treatment, or essential capability. Death/absence uses a credible substitute, a changed outcome, or a valid unavailable state.
+- No named character is a guaranteed successor to the player or a community leader. A successor must independently meet eligibility and acceptance conditions.
+
+**Files changed:**
+- `CHARACTER_BIBLE.md` — updated status warning; added Section 20 with seven proposed named character dossiers, relationship map, MQ/SQ/DE assignment crosswalk, continuity/succession rules and intentionally open details.
+- `MAIN_NARRATIVE_OUTLINE.md` — replaced generic role-only map with explicit links to the seven proposed cast members and scenario replacement rules.
+
+**Content commits (in order):**
+- Character Bible: `95b7d2decd25240b343f73d1b012df8c64fb0fa4`
+- Narrative role mapping: `ce00b75bae22f3ae2a44411ccca91a33e9c80cd1`
+
+**Current status:**
+- W2 has advanced but is **not complete**. Named cast and role mapping are now drafted; remaining W2 work includes checking every MQ/SQ/DE assignment against scenario variants and continuity, final compact building/interior roster, and full ending/continuation integration.
+- W1 remains in progress; W3–W7 remain pending.
+- Full-game design remains **NOT 100%**.
+- All named characters and content mappings remain PROPOSED pending the user's final full-design review. No implementation is authorized.
+
+**Exact next action:** reconcile the full quest/event catalogs against the newly named cast and verify no old placeholder role or merged faction is accidentally treated as an additional character/faction. Then complete the compact building/interior roster in WORLD_DISTRICT_BIBLE.md and checkpoint the result. Continue W2 with ending/continuation and scenario-presence consistency before moving into W3. On a new chat, fetch this log and verify the latest branch head before any edit.
