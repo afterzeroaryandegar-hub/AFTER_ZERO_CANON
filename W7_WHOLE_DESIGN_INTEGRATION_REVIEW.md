@@ -222,3 +222,19 @@ The first draft of PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md introduced eigh
 - No MVP content or implementation scope was changed.
 
 **Finding:** W4's bounded roster and cross-document identity counts are internally consistent at document level. W4 remains open for final content/production review and later automated validation; W5 remains a specification-level closeout candidate; W7 remains IN PROGRESS pending the remaining system-ownership and completeness passes.
+
+### W7 pass 6 — physical-stock single-writer boundary (2026-12-30)
+
+**Ambiguity found:** Economy §17.1 previously said "Inventory/economy owns physical stock" as one combined owner. This was broader than the explicit split in Item Catalog §6.10 and the transaction contract in the Ownership Matrix §5.1, and could be read as two systems owning the same quantity/custody.
+
+**Correction applied in Economy §17.1:**
+- Inventory is the sole owner of player-carried item instances, carried quantity, custody, weight and live condition.
+- Economy/Storage is the sole owner of site/settlement stock, reservations, site custody, transfer/delivery records and aggregate supply projections.
+- A physical item/stack has one authoritative custody location. Source debit and destination credit commit as one atomic logical transaction; the transaction/provenance record does not create a second physical quantity.
+- Production owns work orders/output claims only until the output is committed once to Inventory or Economy/Storage. Community policy and regional aggregates do not become duplicate stock ledgers.
+
+**Cross-check:** this wording now agrees with Item Catalog §6.10, Ownership Matrix §§4.1 and 5.1, Economy §§17.2–17.4 and the Persistence transaction-ledger principles.
+
+**Validation:** targeted static terminology/ownership review only. No transaction implementation, failure-injection test, save/load test or runtime validation was run.
+
+**Finding:** the Inventory versus Economy/Storage single-writer boundary is now explicit at document level. Exact runtime transaction-ID schema, commit protocol and failure recovery remain implementation-contract/QA gates; no MVP persistence change is authorized.
