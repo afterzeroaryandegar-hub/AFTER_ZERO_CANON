@@ -14,7 +14,7 @@
 
 This catalog translates the eight narrative threads (`MN-01`–`MN-08`) and five narrative movements into a first-pass set of authored quest cards. It is a planning skeleton for later scenario writing, dialogue, level design, implementation, and QA—not a locked campaign sequence.
 
-The proposed set contains **16 quest concepts**. This is a planning estimate, not a production commitment or a required number of missions. Quests may be combined, split, replaced, omitted in a scenario, or delivered through systemic events after content-cost and playtest review.
+The proposed full-game main-story set contains **16 distinct quest functions**. The count is a bounded planning target, not a promise of 16 mandatory missions. Each card must contribute a distinct narrative or player-decision function; side activities must not duplicate these cards as separate authored quests.
 
 ### 1.1 Non-negotiable design rules
 
@@ -173,7 +173,7 @@ On load, resolve dependencies against current world state. Never resurrect a dea
 - **Trigger / prerequisites:** A scenario supports a credible human contact, or a later world-state event establishes one. Contact is not mandatory in every scenario.
 - **Scenario compatibility:** Replaceable contact model. A community, unaffiliated household, trader, or lone survivor may fill the function; absence is valid.
 - **Knowledge state:** Each side has partial information. Claims about capacity, danger, ownership, or past events may be beliefs, rumors, or self-interested statements.
-- **References:** Optional proposed faction IDs: FAC_COMM_001, FAC_LOG_002, FAC_MED_003, FAC_WORK_004, FAC_SEC_005, FAC_FIELD_006. Character role references only; no named leader required.
+- **References:** Primary communities only: FAC_COMM_001 (Common Ground), FAC_LOG_002 (Relay Network), and FAC_WORK_004 (The Works). Medical care is a service unit within Common Ground; security/watch duties are roles distributed within communities; food production is a work unit associated with The Works and local partners. Character role references only; no named leader required.
 - **Approaches:** Negotiate a limited exchange; offer a bounded service; trade; observe and defer; keep distance; refuse contact; use stealth only to disengage or avoid a credible threat.
 - **Objectives:** Primary: decide whether to establish a limited interaction. Optional: verify one claim or define a narrow agreement.
 - **Resolution:** Success: a specific agreement or neutral contact is recorded. Partial: contact occurs but terms remain unresolved. Failure: contact breaks down or becomes unsafe. Refusal: player declines relationship. Abandonment: unfinished terms remain open. Expiry: offer lapses if the other party's capacity or circumstances change. Invalidation: contact actor becomes unavailable.
@@ -227,7 +227,7 @@ On load, resolve dependencies against current world state. Never resurrect a dea
 - **Trigger / prerequisites:** Player encounters a credible care need and a person or place able to provide some assistance. No specific clinic or faction must exist.
 - **Scenario compatibility:** Optional and replaceable. A trained individual, improvised care point, or community request can provide the narrative function.
 - **Knowledge state:** Symptoms and visible injuries may be observed; diagnosis and prognosis depend on actual knowledge and available tools. Do not introduce a new infection rule or contradict the approved bite-only infection model.
-- **References:** Optional FAC_MED_003; Character Bible role pattern “specialist with limits”; medical district family if present; health, inventory, and time systems.
+- **References:** Common Ground's medical service unit (legacy trace ID FAC_MED_003 only); Character Bible specialist role; a medical building located within the Central/Commercial area; health, inventory, and time systems.
 - **Approaches:** Supply needed materials; help with a bounded task; negotiate priority; seek another provider; offer transport; decline involvement; provide only care the player is qualified to provide.
 - **Objectives:** Primary: decide how to respond to a documented care shortage. Optional: preserve supplies or identify a sustainable resupply path.
 - **Resolution:** Success: one defined care outcome is achieved. Partial: immediate need is addressed but service capacity remains constrained. Failure: care cannot be delivered or the patient worsens for documented reasons. Refusal: player declines. Abandonment: task is left to current caregivers. Expiry: only where a medically and narratively justified window is established and communicated. Invalidation: patient/provider becomes unavailable.
@@ -245,7 +245,7 @@ On load, resolve dependencies against current world state. Never resurrect a dea
 - **Trigger / prerequisites:** A damaged tool, essential component, or useful local worksite becomes relevant through player need or a community request.
 - **Scenario compatibility:** Worksite and expertise are replaceable. The quest may be absent if no credible workshop or specialist exists.
 - **Knowledge state:** The player can inspect visible damage and material requirements. Unknown technical causes must not be presented as confirmed.
-- **References:** Optional FAC_WORK_004; Industrial / Commercial district families; repair, crafting, inventory, and survivor task systems.
+- **References:** The Works (FAC_WORK_004); workshop located in the Industrial/Services area or a suitable Central/Commercial building; repair, crafting, inventory, and survivor task systems.
 - **Approaches:** Repair personally if qualified; source parts; trade; delegate to a capable worker; salvage a substitute; abandon the repair and change the plan.
 - **Objectives:** Primary: choose whether the repair is worth its cost and, if so, complete or redirect it. Optional: record a repeatable maintenance need.
 - **Resolution:** Success: item or worksite reaches its defined functional state. Partial: limited function is restored. Failure: materials are lost or the repair proves infeasible. Refusal: player declines the work. Abandonment: current work and materials remain recorded. Expiry: only if damage or access changes materially. Invalidation: worksite becomes unusable.
@@ -263,7 +263,7 @@ On load, resolve dependencies against current world state. Never resurrect a dea
 - **Trigger / prerequisites:** Player encounters a plausible food-supply problem or a site where longer-term production may be viable.
 - **Scenario compatibility:** Optional; use a garden, stored food, trade route, foraging area, or other credible local source. Do not require Greenbelt to exist.
 - **Knowledge state:** Yield, safety, season, labor, and storage limits should be discoverable. No guaranteed harvest or limitless resource loop.
-- **References:** Optional FAC_FIELD_006; Residential / Outskirts district families; food, weather/season, storage, labor, and trade systems.
+- **References:** The Works' food-production unit (legacy trace ID FAC_FIELD_006 only); production plot or food store in the Outskirts, with local growing where plausible; food, weather/season, storage, labor, and trade systems.
 - **Approaches:** Scavenge immediate food; protect an existing source; trade; help establish a small production effort if the full game systems support it; delegate; relocate or remain independent.
 - **Objectives:** Primary: decide how to address a food continuity problem. Optional: compare short-term and long-term costs.
 - **Resolution:** Success: a viable source or plan is maintained. Partial: short-term food is secured but continuity remains fragile. Failure: source is lost or proves unsuitable. Refusal: player does not commit. Abandonment: the source continues or declines according to world simulation. Expiry: seasonal or environmental conditions may close an opportunity. Invalidation: site is no longer viable.
@@ -281,7 +281,7 @@ On load, resolve dependencies against current world state. Never resurrect a dea
 - **Trigger / prerequisites:** Two or more credible needs conflict over a bounded place, resource, or access condition. The conflict must arise from established world state, not an arbitrary villain event.
 - **Scenario compatibility:** Highly variable. May involve communities, unaffiliated survivors, or a single local authority. If no credible conflict exists, omit the card.
 - **Knowledge state:** Each side has partial evidence and distinct interests. Player must be able to identify uncertainty and avoid treating allegations as facts.
-- **References:** Optional FAC_COMM_001 / FAC_SEC_005 / FAC_LOG_002; proposed role patterns for mediator, cautious observer, or leader.
+- **References:** Any relevant primary community among Common Ground, Relay Network, and The Works; watch/security is a community function, not a fourth faction. Use mediator, cautious observer, or leader character roles only where present.
 - **Approaches:** Mediate; negotiate a time-limited arrangement; trade compensation; propose shared access; withdraw; support one party; use force only if a credible immediate threat exists.
 - **Objectives:** Primary: respond to the conflict or consciously decline. Optional: establish verifiable terms and a review condition.
 - **Resolution:** Success: an arrangement is accepted and its limits recorded. Partial: immediate violence is avoided but dispute remains. Failure: conflict escalates or access is lost. Refusal: player remains neutral or disengages. Abandonment: parties continue without the player. Expiry: agreement review occurs at a stated condition. Invalidation: one party dissolves, relocates, or loses the contested asset.
