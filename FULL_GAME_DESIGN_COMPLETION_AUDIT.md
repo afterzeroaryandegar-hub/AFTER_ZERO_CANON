@@ -316,6 +316,13 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - GDD summary updated. Final balance and animation validation remain open; no new gear types or simulation meters introduced.
 - W3 remains partial pending zombie damage capability and final damage/injury integration. Overall design remains NOT 100%.
 
+### 3.27 Progress update — 2026-12-30 (damage pipeline and zombie capability bands)
+
+- Clarified damage order and condition ownership; firearm condition affects accuracy/handling, while melee Damaged condition reduces damage 15%.
+- Bite remains a fixed 15 HP total event outside ordinary armor/weapon multipliers; infection increment remains exactly once.
+- Added proposed single-Health zombie capability bands (51–100 functional, 1–50 impaired with -20% movement/+20% attack recovery, 0 incapacitated). Temporary stagger/fall is distinct; no per-limb HP bars.
+- W3 closeout still requires item/weapon repair crosswalk and corpse persistence consistency. Overall design remains NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
