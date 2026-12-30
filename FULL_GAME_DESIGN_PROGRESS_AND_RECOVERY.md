@@ -346,3 +346,26 @@ A cross-document audit found that FACTION_DOSSIERS.md still described integrated
 **Current status:** W2 remains in progress; W1 remains in progress; W3–W7 remain pending. Full-game design remains **NOT 100%**. No implementation is authorized.
 
 **Exact next action:** inspect and update FULL_GAME_DESIGN_COMPLETION_AUDIT.md so it reflects the newly completed proposed cast and finite building roster without falsely marking W2 complete. Then perform the detailed ending/continuation reconciliation in MAIN_NARRATIVE_OUTLINE.md and CHARACTER_BIBLE.md, including the four ending families, open-world continuation, successor eligibility and the no-successor end-of-run rule.
+
+
+### Checkpoint L — Completion audit refreshed against actual design progress (2026-12-30)
+
+Updated the completion audit so its initial gap register no longer incorrectly claims that the named cast and city/building roster do not exist. The baseline is preserved for traceability, while a dated progress update distinguishes completed proposal work from remaining design gaps.
+
+**Files changed:**
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — updated narrative, character/faction and city/building status rows; added a 2026-12-30 progress update and current W1–W7 status table.
+
+**Content commit:**
+- 60fb2d1202db5c95473998c329f1d37eabd31d7b
+
+**Current package status recorded:**
+- W1: in progress.
+- W2: in progress; cast, communities, quest/event rosters and building archetypes drafted; scenario and ending continuity still open.
+- W3: pending.
+- W4: in progress; building roster drafted, other content catalogs remain.
+- W5: pending.
+- W6: in progress; calendar foundation drafted, climate/weather/UX/control/accessibility/audio/visual remain.
+- W7: pending.
+- Overall design: NOT 100%; no implementation authorized.
+
+**Exact next action:** reconcile all four ending families with their measurable world-state conditions, optional/failed/refused quest states, character death/absence, community continuity, player-character succession and the no-successor run-ending rule. Update MAIN_NARRATIVE_OUTLINE.md and CHARACTER_BIBLE.md together, then checkpoint the result. Do not invent a fifth ending family or guarantee any named character's survival/succession.
