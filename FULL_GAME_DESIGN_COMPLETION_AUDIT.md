@@ -2785,3 +2785,12 @@ The companion `building_graph_and_module_anchor_catalog_full_game_v1.proposed.js
 Read-only structural validation matched all 18 building/graph identities, all 23 room archetypes, all portal endpoints, all 20 binding source rows, module IDs, explicit host definitions, graph IDs and local-key expressions. No unresolved references remained after correcting repeated-unit endpoint qualification and binding the farmstead exterior modules to the existing `yard` graph key.
 
 **Evidence boundary:** these remain semantic templates and Proposed candidate bindings. No exact placed transform, geometry, collision/navigation, access/egress, sightline, camera, capacity-instance or runtime placement evidence is claimed. The Python checker has not run on a local checkout. W4.2 remains 2/3; total design coverage remains **97/100**. No new content or MVP scope.
+
+
+## 108. W7.1 repository-wide filename and heading-number scan — partial, no score change
+
+A read-only scan fetched all 56 Markdown files on the active branch and checked uppercase Markdown filename references plus numbered H2 collisions. It found 1,875 filename-reference occurrences: 1,869 resolve within AFTER_ZERO_CANON; six intentionally reference `docs/ARCHITECTURE_CONTRACTS.md` and `docs/P0_CODE_REVIEW.md` in the separate AFTER_ZERO_GAME repository. No unresolved in-repository filename reference was found.
+
+Duplicate numbered H2 collisions were found in eight specialist documents and in the Audit/W7 integration records. The appended sections were disambiguated using decimal sub-section numbers. A targeted recheck confirmed no remaining duplicate H2 section numbers in those ten affected documents.
+
+**Limit:** this scan validates filename existence and heading-number uniqueness, not section anchors, every normative claim, value, ID owner, state transition or paragraph-level cross-reference. W7.1 remains **2/3**; this is a partial scan and does not close the exhaustive authority/reference criterion. Total design coverage remains **97/100**.
