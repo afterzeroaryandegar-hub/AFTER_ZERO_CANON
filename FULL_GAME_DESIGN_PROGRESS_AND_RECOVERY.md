@@ -5,6 +5,34 @@
 
 ## Current checkpoint
 
+### Checkpoint AC — Optional watch-post and observation-module reconciliation (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** dff2a046e9441fb820cb11e905b25b51edd6e8ab (Checkpoint AB).
+
+**Work completed:**
+- Reconciled the retained `level_brief.sec.checkpoint` with the finite roster: it maps only to `building.def.security.small_watch_post`, the one optional Tier C exterior/limited-access archetype; no separate checkpoint building is implied.
+- Reframed the brief as one compact sheltered observation post and limited service area, not a security station, fortified base, military compound or security faction.
+- Proposed `fixture.observation.primary` as a candidate anchor only where sightline and safe access validate; the observation-point module remains optional and is not pre-installed.
+- Clarified that barriers/gates attach to existing authored perimeter/portal anchors and that no patrol/guard roster is created.
+- Updated the Construction host map, W7 and Full-Game Design Completion Audit.
+
+**Files changed and commits:**
+- BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md — 8919479bf184a667b1085878c4f44a52bb3e1a35.
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md — 724d1549a95bd591dd2574ca560d6ead14372d98.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 01b3daeedd379289722b8813ebd9e4e5e730df9a.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 7c22f513c8040746d536e15fbad4bc1da64cf554.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
+
+**Validation:** static roster/brief/anchor reconciliation only. No sightline, collision, navigation, portal, module placement, staffing, runtime or playtest test was run.
+
+**Score/status:** documented design coverage remains 79/100; W7 IN PROGRESS; full-game design OPEN and NOT 100%. Tier C optional status and all Proposed boundaries remain; MVP 0.1 unchanged.
+
+**Unresolved / exact next action:** continue closing module host/content profiles and reconcile each remaining module's prerequisites and operating dependencies against the authored host briefs. Then return to other uncovered full-game design criteria.
+
+---
+
 ### Checkpoint AB — Module-to-building host candidate crosswalk (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
