@@ -5,6 +5,35 @@
 
 ## Current checkpoint
 
+### Checkpoint AN — Progression UI and information-boundary contract (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** eb4a004efce0ae364d41367c8e9d4e3036fc6def (Checkpoint AM).
+
+**Work completed:**
+- Added Progression §14.1 with explicit presentation states for proficiency, personally learned procedures, accessible-but-unstudied records, reports/beliefs, task blockers and real training opportunities.
+- Prohibited six permanent domain meters, false-precision decimals, full internal skill vectors for every survivor, XP pop-up spam and exposure of hidden NPC proficiency/private memories/faction beliefs without a valid information path.
+- Required task blockers to identify their type and owning system: competence/knowledge, condition, availability, tools/facilities, access, inputs or time.
+- Clarified that scheduled training is not a completed learning outcome and that background survivors are summarized by relevant role/capability and availability.
+- Updated Community §15 to ask the player to distinguish personally known procedures, accessible institutional records and faction reports/beliefs.
+- Added W7 §48 and Full-Game Design Completion Audit §46.
+
+**Files changed and commits:**
+- PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md — e1c8a7da48355e3ee17f0c149ef7a6b4bd8de7bd.
+- FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md — 35559115ad519b274c31e9644320cb97be2f7f7e.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 44276788c58f600fb54af2254c81e1acaa0037f7.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 3b571401c319bfc5860be21b0431f68d33eab73b.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
+
+**Validation:** static UI-information architecture review only. No UI mockup, usability test, localization test, accessibility test or runtime implementation was run.
+
+**Score/status:** documented design coverage remains 79/100; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All presentation details remain Proposed; approved Canon and MVP 0.1 unchanged.
+
+**Unresolved / exact next action:** continue the progression audit with the six-domain roster and competency granularity. Identify which proposed competencies are truly distinct player-facing decisions, which should be internal sub-competencies, and which should be removed/merged to prevent skill-list sprawl. Do not add numerical values or broaden the skill taxonomy without evidence.
+
+---
+
 ### Checkpoint AM — Progression persistence, knowledge record separation and bounded history (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
