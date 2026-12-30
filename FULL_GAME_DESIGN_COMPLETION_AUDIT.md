@@ -1735,3 +1735,18 @@ Construction §11.2.5 now contains a 12-row module-by-module readiness register.
 - Operating inputs (irrigation, feed, animal-care water, processing inputs) remain separate domain-owned costs, not module installation costs.
 
 **Validation boundary:** static roster/source crosswalk only. No module placement, capacity, materials reservation, labor scheduling, build time, durability, salvage, runtime or playtest validation was run. The 12-module and 18-building rosters remain unchanged; all profiles are Proposed.
+
+---
+
+## 34. Small farmstead level brief and husbandry-host audit — Proposed
+
+A new Proposed full-game brief, `level_brief.out.small_farmstead`, is now recorded as Building Catalog §10.8 for the existing `building.def.outskirts.small_farmstead` archetype. It keeps the site compact and does not add a barn, compound, building archetype or district.
+
+- The brief defines a one-floor compact residence, existing room archetypes, primary entry and yard-service access, and semantic building-local room/portal/fixture keys.
+- It proposes one or two standard garden plot anchors (`fixture.garden_plot.primary`, optional `fixture.garden_plot.secondary`), consistent with Agriculture's existing one-to-two-plot farmstead scale. Each plot remains a separate Agriculture-owned instance.
+- It proposes `fixture.husbandry.goat_enclosure` as a base authored host fixture for exactly one standard goat group (two goats), with containment, shelter and access requirements. It is not a construction module and does not exist unless the placed farmstead's actual blockout authors it.
+- It proposes `fixture.husbandry.poultry_pen_anchor` for the optional poultry-only construction module. That module supports one standard poultry group (4–6 birds); it is not pre-installed or guaranteed.
+- No water source is guaranteed. The 8 FDSU farmstead stock cap, Economy's seed/compost/feed stock bands, production-water reservations and harvest overflow rules remain controlling.
+- Agriculture and Construction now cross-reference the brief. The module readiness matrix marks one standard plot per garden-plot module instance and one poultry group per pen; physical containment, geometry, installation costs and blockout validation remain open.
+
+**Validation boundary:** static identity/ownership/scale crosswalk only. The proposed child keys are semantic and unique within the brief; they have not been tested against an authored scene, room/portal graph, collision, navigation, containment or save/load implementation. All content remains Proposed; MVP 0.1 and the 18-building/12-module rosters are unchanged.
