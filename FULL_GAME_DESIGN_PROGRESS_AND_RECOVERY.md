@@ -5,29 +5,30 @@
 
 ## Current checkpoint
 
-### Checkpoint G — Building definition candidate disposition (2026-12-30)
+### Checkpoint H — Landmark, POI, room and construction identity rosters (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
 
-**Starting verified HEAD:** 2b8bda662fdffaeb4cbd8b81ae4b4eaece8c4367 (Checkpoint F).
+**Starting verified HEAD:** fe80e770f3628fba468aab0d4cf0a9c43847c826 (Checkpoint G).
 
-**Final verified content HEAD before Recovery pointer amendment:** 9272e87ad22e15b05e9858bb32b47b9a9a18c892. Prior Recovery content commit: 22f40cb16abf36c4c2282633d858283c170108f8; this amendment refreshes the top-level checkpoint pointer.
+**Final verified content HEAD before Recovery pointer amendment:** ca1782da5ddffa837139985d0b5c792361140a22. Previous Recovery content commit: eebfe0b274873ab6bc81d5afcbcdab231d27bbb9; this amendment updates the top-level checkpoint pointer.
 
-**Work completed:** dispositioned 27 historical building.def candidates against 18 Proposed roster definitions; marked one-to-one merges, ambiguous and semantically downgraded candidates; aligned starter-home brief and identity-contract example; linked district roster; updated W7 and Audit.
+**Work completed:** defined ten Proposed POI role IDs; confirmed nine landmark role IDs and 23 room archetypes; created five construction project-definition families and twelve functional module definitions; clarified world-scoped landmark/POI instances and building-local room keys; updated central roster, identity-contract examples, W7 and Audit.
 
 **Files changed and commits:**
-- BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md — d36b17e4829aec860798ef8a94bdb7b2107456ba and b6ae45e221062c192767f5df9a6ea014420c15ea
-- WORLD_DISTRICT_BIBLE.md — f4101d235de22706f09f7ef9d7a746fbb9d669d2
-- CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md — d2ce258f5fbebddea6d4fca47dc76925a450ae34
-- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 9a3036c448b18000651be559d0b4e06f8840ef67
-- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 9272e87ad22e15b05e9858bb32b47b9a9a18c892
+- BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md — 091d8a4a4790b81957fc0f863305aaec53cd396a.
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md — d7abf814c9eb7e28544b49bdf12409b6e9e68093.
+- CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md — 5af8b6c25ca2af5f0716ada887a0958f61806a34.
+- FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md — 7baed123a6799fd6e89fa5b91061ce884bd8981d.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — f01dd6e93941aa997fb085679546987a79bd5ee2.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — ca1782da5ddffa837139985d0b5c792361140a22.
 - FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this pointer amendment.
 
-**Validation:** targeted static count/disposition review of 27 legacy candidates and 18 current definitions; grammar/uniqueness check; 12-document scan for old building.def references. No exhaustive repository-wide reference scan, executable resolver, migration, save/load, runtime or playtest was run.
+**Validation:** static unique-ID and grammar checks returned 9 landmark IDs, 10 POI IDs, 23 room IDs, 5 project definitions and 12 module definitions, with no duplicate or malformed values. No exact placement, geometry, balance, runtime, save/load or playtest validation was run.
 
-**Score/status:** 79/100 documented design coverage, unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. No building identity or mapping is approved Canon; MVP remains unchanged.
+**Score/status:** 79/100 documented design coverage, unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All newly enumerated content remains Proposed. Approved Canon and MVP scope remain unchanged.
 
-**Unresolved / next action:** audit landmark, POI, room, construction, route, world-placement and quest/event definition references; then continue remaining cross-system numerical baselines and explicit abstraction boundaries.
+**Unresolved / next action:** continue with construction/crafting recipe and equipment ID crosswalks, route/vehicle/shipment identities, then complete remaining numerical/system baselines and explicit abstraction boundaries.
 
 ---
 
