@@ -1185,3 +1185,17 @@ A targeted terminology scan found remaining combined labels in transaction depen
 
 **Boundary:** static terminology/ownership review only. No transaction implementation, inventory/economy integration test, save/load, vehicle runtime, regional simulation, or failure-injection test was run. No design-coverage points are added for terminology cleanup. Proposed full-game status and MVP 0.1 remain unchanged.
 
+## 57. Vehicle versus Logistics persistent field-owner split — Proposed
+
+The populated field-owner register and Persistence §4 previously grouped Vehicle and Logistics in one row, despite the detailed specialist contracts assigning them different persistent facts. This was a field-register granularity gap.
+
+**Correction applied:**
+- **Vehicle** now has its own persistent field family: vehicle instance/archetype identity, condition, in-tank fuel, world position, operational state and access state. It does not own cargo item quantities, shipment lifecycle or persistent journey progress.
+- **Logistics** now has its own field family: journey/shipment IDs and lifecycle, cargo manifest and manifest-line references, exact route references, journey progress, custody-transition provenance and delivery outcome references.
+- **Inventory** continues to own physical carried/in-transit cargo quantity and custody; **Economy/Storage** owns site stock and reservations; **World/District** owns route topology. Vehicle may retain a manifest reference and derived load/capacity presentation but no second cargo ledger.
+- Persistence §4 now mirrors the split, with Vehicle and Logistics each listing what they do not own.
+
+**Cross-check:** Vehicle §§3.1–3.2 and 15; Regional Simulation §§8 and 17; Ownership Matrix §§4.1, 5.5, 5.10 and 9.1; Persistence §§4 and 12.
+
+**Validation boundary:** static field-register and restore-contract review only. Exact serialized types, nullability, schema versions, participant transaction ordering, local/regional transition recovery and executable tests remain open. No driving, journey, cargo, save/load or failure-injection test was run. No design-coverage points are added for this register split.
+
