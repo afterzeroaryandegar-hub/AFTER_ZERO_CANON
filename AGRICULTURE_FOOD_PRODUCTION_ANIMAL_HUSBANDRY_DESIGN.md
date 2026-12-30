@@ -453,6 +453,28 @@ Animal production is a small supplemental source, not a replacement for scavengi
 - If clean water is unavailable, care status becomes constrained and production pauses under the existing no-output-without-critical-input rule. No implicit substitution from the human drinking reserve is allowed.
 - The proposed values are intentionally simple starting profiles; validate them against feed/output cadence, group size, storage, drought and community resource balance before approval.
 
+### 8.5.3 Crop and animal production scale cross-check — PROPOSED
+
+The following derived figures are a consistency check on the proposed profiles above, not new production targets:
+
+| Production configuration | Food output rate | Dedicated production-water demand |
+|---|---:|---:|
+| One crop plot, no effective-rainfall offset | 250 L / 7 days (35.7 L/day average); crop output depends on the selected crop cycle |
+| One crop plot, maximum 50% rainfall offset | 125 L / 7 days (17.9 L/day average) |
+| One poultry group | 1.5–2.5 FDSU / 7 days (0.21–0.36/day) | 2 L/day |
+| One goat group | 1.5–2.5 FDSU / 7 days (0.21–0.36/day) | 8 L/day |
+| One poultry plus one goat group | 3–5 FDSU / 7 days (0.43–0.71/day) | 10 L/day |
+
+At the 22-member planning population, the proposed demand is 22 FDSU/day and 44 L/day of human-safe drinking water (1 WDSU = 2 L). One poultry-plus-goat pair therefore supplies only about 1.9–3.2% of community food demand on a seven-day average, before spoilage, interruptions and distribution. It is supplemental by design. Its 10 L/day clean-water draw is separate production water and must not be debited again as WDSU.
+
+One standard crop plot averages approximately 0.19–0.45 FDSU/day across the crop/cycle bounds already listed. A plot plus both animal groups therefore yields approximately 0.62–1.16 FDSU/day before losses; this is still not a self-sufficient settlement food system. The crop's 125–250 L/week draw is separate from the animal groups' 10 L/day. For two plots plus both groups, dedicated production-water demand is approximately 45.7–81.4 L/day averaged over the week, before other production uses. Human drinking demand and the protected reserve remain separate.
+
+The 8 FDSU farmstead stock cap is a local storage limit, not a cap on the harvest that may exist in plot state or be routed to another valid store. A single crop harvest of 15–30 FDSU can exceed that local cap; harvest must therefore remain pending or be split across valid destination stores through explicit capacity-checked transfers. The design must never discard the excess or count it twice. This is an operational storage constraint, not permission to raise the 8 FDSU cap silently.
+
+The Economy protected reserve remains 88 L for two days at 22 people, with a 132 L three-day operating target. Production-water reservations must be funded from dedicated stock or water above the protected reserve after existing commitments. No crop/animal input may consume protected human drinking water by default.
+
+**Validation boundary:** arithmetic derived from the proposed crop, animal, Economy and FDSU/WDSU tables only. It does not establish real-world agronomic or husbandry adequacy, source availability, ecological plausibility, nutrition, runtime behavior or balance. All values remain Proposed and require simulation/playtesting before approval.
+
 ### 8.6 Animal welfare and tone
 
 The game may portray animal injury or death where a clear world event justifies it, consistent with the serious, grounded tone. Slaughter and meat production are excluded from the baseline. Any future proposal requires separate Product Owner review and must not be added implicitly.
