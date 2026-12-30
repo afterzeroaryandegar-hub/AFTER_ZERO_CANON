@@ -1930,3 +1930,21 @@ The progression persistence review resolves the remaining overlap between learne
 - The UI distinguishes personally learned procedures from accessible-but-unstudied records and from reports/rumors/beliefs.
 
 **Validation boundary:** static persistence, ownership, UI and performance-contract review only. No save/load, event replay, compaction, background simulation, UI, runtime or performance test was run. Exact serialization and compaction remain technical validation; no schema change authorized.
+
+---
+
+## 46. Progression UI and information-boundary audit — Proposed
+
+The UI audit adds explicit distinctions needed to keep progression useful without creating micromanagement:
+
+- Proficiency is shown as a human-readable band for a relevant competency, not a decimal score or permanent domain meter.
+- Personally learned procedures are distinct from accessible-but-unstudied manuals/records.
+- Reports and beliefs remain claims with source/uncertainty, not world truth or procedural competence.
+- Task blockers are separated into knowledge/skill, physical condition, availability, tool/facility, permission/access, inputs and time, with the owning system identified.
+- Training opportunities appear only when a real eligible instructor/learner, location/access, time and resources exist; a scheduled session is not a completed outcome.
+- Hidden NPC proficiency, private memories and faction beliefs are not exposed without a valid observation/report path. Background survivors are summarized by relevant role/capability and availability, not a full internal skill vector.
+- Feedback remains contextual and low-noise: no XP pop-up spam, level-up fanfare or routine-practice notifications. Localization, accessibility and RTL remain required.
+
+Community §15 now asks the player to distinguish who personally knows a procedure, which institutional record is accessible and what is only a faction report/belief.
+
+**Validation boundary:** static UI-information architecture review only. No UI mockup, usability test, localization test, accessibility test or runtime implementation was run. All presentation details remain Proposed; MVP 0.1 unchanged.
