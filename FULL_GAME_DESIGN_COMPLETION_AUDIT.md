@@ -612,3 +612,15 @@ The design may be reported as 100% complete only after W1–W7 are authored and 
 - Static crosswalk checks passed for 50 item definitions, seven food-item bindings/conversions, four crop outputs, two animal outputs and nine recipe families. Scenario stock and per-seed balance still require simulation/playtest validation.
 
 **W4 status:** IN PROGRESS. Food production, storage, food effects and FDSU/WDSU ownership are reconciled at specification level. Final Product Owner review, production-balance simulation, deterministic loot tuning and runtime validation remain.
+
+
+### 3.43 Progress update — 2026-12-30 (W4 production/stock loop integrity)
+
+- Reconciled the full food-production loop across Agriculture, Economy, Survival, Crafting and Item Catalog: four crop archetypes produce the shared fresh-produce item; preservation produces the shared preserved-food item; poultry/goat groups produce the shared egg/milk items.
+- Confirmed crop yield and animal output FDSU values match the Economy conversion table. Animal output is 1.5–2.5 FDSU per group per valid seven-day interval; one plot's crop yield is 15–30 FDSU depending on crop/range. Community FDSU remains a planning ledger, separate from player Hunger points.
+- Clarified raw ingredients as potential FDSU only when preparation station/capability, safe water and fuel are available. Recipe processing preserves total FDSU; water treatment preserves physical volume and credits safe WDSU only after validation.
+- Reconciled the 8 FDSU farmstead storage cap: it applies to harvested crop and committed animal-product stock held on site. Unharvested crop remains plot state and is not counted as stored stock; animal production pauses rather than committing output without destination capacity.
+- Defined freshness clock start at authoritative batch creation/production commit; transfer never resets it. Perishable batch timing and cold-storage behavior now align between Economy and Item Catalog.
+- Static integrity checks found no hidden duplicate food stock, untracked crop/animal output item, FDSU mismatch, or recipe output outside the 50-item roster. Actual storage/route/seed simulation remains untested.
+
+**W4 status:** IN PROGRESS. Production, item identity, supply-unit conversion, storage cap, freshness and transfer ownership are reconciled at specification level. Final Product Owner review, yield/stock balance simulation, deterministic loot validation and runtime integration remain.
