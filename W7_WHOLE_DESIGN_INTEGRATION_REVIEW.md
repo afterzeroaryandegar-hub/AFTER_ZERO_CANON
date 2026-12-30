@@ -400,3 +400,20 @@ The first draft of PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md introduced eigh
 **Finding:** the ambiguity between batch freshness ownership and physical custody is resolved at document level. This does not establish production readiness or justify a score increase: exact typed domain schemas, automated reference validation and executable persistence/recovery evidence remain open. W7 remains IN PROGRESS; documented design coverage remains 79/100.
 
 **Next:** continue the remaining specialist dependency sweep, focusing on content definition/version references and system-specific restore dependencies. Verify exact IDs and compatibility references against the identity contract without changing approved product scope.
+
+
+### W7 pass 16 — identity and persistence ownership crosswalk (2026-12-30)
+
+**Work completed:**
+- Compared the Content Identity Contract's ownership handoff with the Ownership Matrix food-freshness exception and the Economy/Storage freshness record.
+- Corrected the identity handoff: Inventory owns physical quantity/custody and non-food condition/durability; Economy/Storage owns the single perishable-food batch freshness record and elapsed-exposure accumulator across custody states. Inventory holds a reference only.
+- Aligned the Persistence ownership registry: food freshness is an Economy/Storage persistent fact; Agriculture owns crop/animal process state and production claims, not post-harvest food quantity, custody or freshness.
+- Kept definition/catalog, save-schema, world-generation and game-build versions as separate compatibility dimensions. No new ID namespace, serialized field or migration was authorized.
+
+**Evidence:** CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md §9; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §4; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§4, 9.1; Economy §9.2.
+
+**Validation:** targeted static cross-document owner/reference comparison. No executable ID validator, typed-schema validator, runtime, save/load, migration, failure-injection or simulation test was run. All full-game additions remain Proposed; MVP remains unchanged.
+
+**Finding:** one contradictory ownership sentence in the identity handoff and two underspecified persistence owner rows are reconciled. This is a targeted correction, not proof that the exhaustive specialist sweep is complete. W7 remains IN PROGRESS; documented design coverage remains 79/100.
+
+**Next:** continue checking system-specific content IDs, domain schema versions, required/optional references and restore prerequisites against Matrix §9.1. Do not change score without criterion-level evidence.
