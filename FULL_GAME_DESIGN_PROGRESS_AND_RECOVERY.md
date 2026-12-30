@@ -8,8 +8,8 @@
 - Last updated: 2026-12-30
 - Repository: `afterzeroaryandegar-hub/AFTER_ZERO_CANON`
 - Working branch: `docs/documentation-organization-2026-12-29`
-- Latest known commit: `1100598463a9b447ef3beb0a22c9c61d97898f33` (README now links this recovery log).
-- Latest work package status: **Initial full-game design audit recorded; detailed design completion not yet started.**
+- Latest known commit: `a2d0f859399aff8951275b80db03656cb0e772ac` (latest content update before this recovery-log checkpoint).
+- Latest work package status: **Initial audit complete; first cross-system simplification and calendar-design pass committed. W1 is in progress; W2–W7 remain pending.**
 - Overall full-game design completion: **NOT 100%**.
 - Implementation status: **Not authorized; do not start.**
 - Product Owner review: Required only after the full design dossier is complete.
@@ -88,6 +88,37 @@ The design must specify all player-facing systems, mechanics, rules, states, dep
 ## Exact next action
 
 Resume by fetching the current branch versions of `GDD.md`, `DECISIONS.md`, `MVP.md`, `OPEN_QUESTIONS.md`, the specialist register and relevant specialist documents. Build a detailed, file-by-file design gap matrix for W1–W7. Then begin W1/W2 authored design completion in small, committed increments. After every meaningful unit, update this log immediately.
+
+
+### Checkpoint B — Calendar realism and complexity-control pass (2026-12-30)
+
+The user clarified a global design preference: examples such as individual food expiry dates illustrate a broader requirement to remove unnecessary micro-management across all systems. The user also requested a real-world calendar rather than an artificial 360-day year.
+
+**Director-selected design details recorded as proposals pending final Product Owner review:**
+
+- Replaced the proposed 360-day / 4 × 90-day calendar with the Gregorian calendar: 12 months, 365 days in common years, 366 in leap years, using the real Gregorian leap-year rule.
+- Month lengths follow the real calendar. Four broad seasons are three-month blocks: Spring (March–May, 92 days), Summer (June–August, 92 days), Autumn (September–November, 91 days), Winter (December–February, 90 days in common years / 91 in leap years).
+- The game calendar is an in-world calendar and does not have to match the player's real current date. The opening date/season remains a separate narrative choice.
+- Food spoilage is simplified to batch-level states: Fresh, Use Soon, Spoiled/Unsafe. No individual expiry dates, per-item countdowns or per-unit spoilage tracking. Shelf-stable food avoids routine spoilage micromanagement; storage categories remain few and meaningful.
+- Agriculture uses broad seasonal windows and a small number of growth stages, not daily player-managed planting calendars.
+- Added a game-wide complexity-control policy: use discrete readable states, aggregate same-type stock, abstract routine NPC/community work, expose exact numbers only when they affect decisions, and remove details without clear gameplay value.
+- These are director-selected proposals, not falsely marked as Product Owner-approved Canon. No approved product identity, MVP scope or infection rule was changed.
+
+**Files changed in this checkpoint:**
+- `GDD.md` — Gregorian calendar, seasonal structure, and game-wide complexity policy.
+- `WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md` — calendar/leap-year rules and season lengths.
+- `ITEM_RESOURCE_CONTENT_CATALOG.md` — batch-based freshness and bounded spoilage model.
+- `AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md` — seasonal windows and simplified food freshness alignment.
+
+**Commits (in sequence):**
+- `2432e3318f166bce31a611edc1fdb98b2acae920`
+- `5129d6f8ae5c808b2e7acd10a9d6b4a853ce758d`
+- `2e6d9450ba854b4d96d79b808efc6618111320de`
+- `258f9acec00a5792852e69050549442ba2fee2ae`
+- `f42e2abc8dfa5ea0b1b92837ce79960c320b9c3e`
+- `a2d0f859399aff8951275b80db03656cb0e772ac`
+
+**Next exact action:** continue W1 by reconciling authority/status language and extracting a bounded inventory of player-facing systems. Then complete W2 (compact fictional city, story, cast, factions and mission/event roster) in small commits. Keep applying the complexity-control policy to every domain; do not expand detail merely to fill pages.
 
 ## Recovery instructions for a new chat
 
