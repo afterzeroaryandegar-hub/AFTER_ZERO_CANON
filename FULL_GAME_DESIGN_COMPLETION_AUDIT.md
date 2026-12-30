@@ -2811,3 +2811,10 @@ The ownership matrix now explicitly separates Combat's attack/hit cause and even
 Four source documents now define the handoff: Combat §18.3, Zombie AI §15.2, Survival/Health §12.4 and Audio §17.1. These clauses specify idempotent consequence delivery, the single writer for each durable effect, reconstruction of transient presentation and a separation between audio playback and gameplay stimulus identity. Content Identity and Matrix §9.4 also clarify definition identity versus mutable instance/transaction owners.
 
 This is a focused source/target alignment, not the complete W7.1 authority sweep. No schema expansion, numeric balance, approved Canon or MVP scope changed. Local checker execution, runtime restore/failure injection and transaction tests remain open. W7.1 remains **2/3**; total documented design coverage remains **97/100**.
+
+
+## 111. W7.1 environment, district, character, faction, economy and item ownership sweep — partial, no score change
+
+Focused owner clauses were added to Environment §16.4, Faction/Community §14.4, Economy/Storage §17.6, Item Catalog §14.5, Character Bible §21.1 and World District §14.2. These distinguish authoritative world time from environmental state, community obligation from physical stock, item definitions from item instances, food batch freshness from carried custody, person identity from cross-domain health/skills/membership, and district aggregate state from placed/local instances.
+
+The clauses align with the single-writer matrix and Save/Load registry at the conceptual level. They do not close the full field-level source/target audit; transaction participants, schema/version contracts and all state transitions still require verification. No approved canon, save schema, balance value or MVP 0.1 scope changed. W7.1 remains **2/3** and total documented design coverage remains **97/100**.
