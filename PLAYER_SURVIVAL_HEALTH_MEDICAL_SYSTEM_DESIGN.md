@@ -254,6 +254,29 @@ Do not create an additional persistent Stamina need. Moment-to-moment action lim
 - If Hunger, Thirst, Fatigue and Exposure simultaneously affect the same capability, apply only the strongest single penalty from this Survival-condition group. Do not add the percentages together.
 - Independent effects such as Inventory encumbrance, active firearm aiming, relevant injury and terrain traversal may still modify their own mapped capabilities. The GDD defines their combination rule; each effect is applied once by its authoritative owner.
 
+### 5.6 Deterministic fatigue interpolation — PROPOSED
+
+The approved anchors in §3.3 are preserved by a linear world-time curve. This proposal fills the missing interpolation without adding a Stamina meter.
+
+| Activity state | Fatigue change | Exact anchor |
+|---|---:|---|
+| Awake / not resting | −4.1667 points per in-game hour | 100 → 0 after 24 continuous hours awake |
+| Valid short rest | +10 points per in-game hour | +20 after 2 hours |
+| Safe uninterrupted or cumulative sleep | +12.5 points per in-game hour | +100 after 8 hours from 0 |
+| Unsafe attempted sleep / interrupted sleep after interruption | 0 recovery after the exact interruption time | No recovery is awarded for time after interruption |
+| Ordinary inactive standing/waiting without a valid rest action | Awake depletion continues | No passive recovery |
+
+**Deterministic update**
+- Integrate elapsed authoritative world minutes, not rendered frames: awake −(100/1440) per minute; short rest +(10/60) per minute; safe sleep +(12.5/60) per minute.
+- Clamp Fatigue to 0–100 after every elapsed-time segment. No overshoot or negative value is retained.
+- Rest and sleep are mutually exclusive action states. A valid rest action pauses awake depletion for its duration and applies the rest recovery rate.
+- Safe sleep is valid only while the shelter/safety owner confirms the required conditions. A threat interruption closes the safe-sleep interval at its exact world-time boundary; elapsed valid sleep before interruption remains credited, and later unsafe time receives no recovery.
+- Repeated sleep sessions may accumulate toward the eight-hour full-recovery anchor; interruption does not erase previously completed safe sleep.
+- A large time step is split at action-state transitions and Fatigue threshold crossings so the same elapsed world time produces the same final value as smaller updates.
+- Fatigue thresholds and the proposed capability map in §5.5 remain the only outputs. Fatigue does not directly damage Health and does not create a second combat resource.
+
+The curve is Proposed pending balance/playtest; it interpolates the approved anchors and does not change them.
+
 ## 6. Environmental Exposure and Temperature
 
 ### 6.1 Temperature bands
@@ -304,6 +327,77 @@ The system should not require constant manual temperature adjustments. Environme
 ### 6.5 UI policy
 
 Do not add a permanent exposure bar. Use a contextual warning when the player approaches or crosses the approved warning threshold, and explain the practical response. The player may inspect a more detailed status screen when desired.
+
+### 6.6 Deterministic exposure accumulation and recovery — PROPOSED
+
+The approved temperature boundaries and ExposureIndex thresholds in §§3.4 and 6.1–6.2 remain unchanged. This model fills the missing rate/modifier ownership so clothing, shelter, shade, wind, rain/wetness and thermal sources do not become independent additive penalties.
+
+**Base thermal stress**
+- Cold stress is active only below 5°C: cold_delta = 5 − ambient_temperature_C.
+- Heat stress is active only above 30°C: heat_delta = ambient_temperature_C − 30.
+- In the active danger branch, base_gain = min(8, 0.5 × thermal_delta) exposure points per in-game hour.
+- If ambient temperature is from 5°C through 30°C inclusive, base_gain = 0.
+- Cold and heat branches are mutually exclusive; never calculate both at once.
+
+**Cold-exposure modifiers**
+
+| Input | State | Multiplier |
+|---|---|---:|
+| Clothing | Inadequate | 1.25 |
+| Clothing | Neutral | 1.00 |
+| Clothing | Cold-protective | 0.65 |
+| Shelter | Exposed outdoors | 1.00 |
+| Shelter | Sheltered, not thermally controlled | 0.50 |
+| Shelter | Thermally suitable interior | 0.25 |
+| Wetness | Dry | 1.00 |
+| Wetness | Damp | 1.10 |
+| Wetness | Wet | 1.25 |
+| Wind | Calm | 1.00 |
+| Wind | Moderate | 1.15 |
+| Wind | Strong | 1.30 |
+| Heat source | Valid nearby heat source | 0.60 |
+| Heat source | None / unavailable | 1.00 |
+
+**Heat-exposure modifiers**
+
+| Input | State | Multiplier |
+|---|---|---:|
+| Clothing | Heat-suitable/light | 0.75 |
+| Clothing | Neutral | 1.00 |
+| Clothing | Heavy/heat-inappropriate | 1.25 |
+| Shade | Full shade | 0.65 |
+| Shade | Partial shade | 0.90 |
+| Shade | Direct sun / no shade | 1.25 |
+| Ventilation | Ventilated/cross-flow | 0.85 |
+| Ventilation | Normal | 1.00 |
+| Ventilation | Stagnant/poor | 1.10 |
+| Cooling source | Valid nearby cooling source | 0.60 |
+| Cooling source | None / unavailable | 1.00 |
+
+**Net update and recovery**
+- effective_gain = min(10, base_gain × product_of_active_branch_modifiers).
+- When the player is in an active danger-temperature branch, add effective_gain even when it is below 1.0 point/hour. A small positive gain is still accumulation; it never becomes recovery merely because protection is effective.
+- When ambient temperature is within 5–30°C inclusive, ExposureIndex recovers at −4 points/hour in a thermally suitable shelter/interior, or −2 points/hour in a safe ambient location without suitable shelter. If the player is in an active danger-temperature branch but the authoritative shelter/thermal-control state confirms a thermally controlled environment, use the same −4 points/hour recovery instead of calculating danger accumulation.
+- ExposureIndex is clamped to 0–100. It cannot fall below zero or rise above 100.
+- Wetness, clothing, shelter, shade, wind and source states are categorical inputs from their authoritative domains; they are not separate player-facing meters. Environment owns ambient weather/temperature/wind/rain; Equipment/Character supplies clothing profile; World/Building supplies shelter/indoor/shade/ventilation; Survival/Health alone computes ExposureIndex and its consequences.
+- Do not apply a second exposure modifier in Environment, movement, clothing or UI. Other systems may expose their input state but cannot mutate ExposureIndex.
+
+**Threshold damage and large time steps**
+- At ExposureIndex 25, issue the approved contextual warning.
+- At 50–74, apply the approved 10% Survival-condition performance reduction once to the mapped capability group.
+- At 75–89, apply 1 Health damage per in-game hour.
+- At 90–100, apply 2 Health damage per in-game hour; this replaces, rather than adds to, the 1 damage/hour band.
+- Damage is calculated only for elapsed time actually spent in each band. If a large time step crosses 75 or 90, split the interval at the exact crossing time; do not apply the higher band retroactively to the full interval.
+- Performance penalties follow §5.5: the strongest Survival-condition penalty applies once; do not stack Hunger, Thirst, Fatigue and Exposure percentages on the same capability.
+- Reaching a safe temperature does not instantly reset ExposureIndex. Recovery follows the rates above and stops at zero.
+
+**Worked checks**
+- At 4°C, neutral clothing, exposed, dry and calm: thermal_delta = 1°C; base_gain = 0.5; ExposureIndex accumulates +0.5/hour, not recovery.
+- At −5°C, neutral clothing, exposed, wet and strong wind: thermal_delta = 10°C; base_gain = 5; effective_gain = 5 × 1.00 × 1.00 × 1.25 × 1.30 = 8.125 points/hour.
+- At 35°C, neutral clothing, direct sun, stagnant air and no cooling: thermal_delta = 5°C; base_gain = 2.5; effective_gain = 2.5 × 1.00 × 1.25 × 1.10 × 1.00 = 3.4375 points/hour.
+- At 35°C with heat-suitable clothing, full shade, ventilation and a valid cooling source: effective_gain = 2.5 × 0.75 × 0.65 × 0.85 × 0.60 = 0.4978 points/hour; it remains positive accumulation unless the authoritative environment state confirms a thermally controlled shelter.
+
+All accumulation/recovery values and modifiers remain Proposed. They require scenario/balance tests against the approved temperature and damage thresholds. The model does not change the approved cold danger below 5°C, heat danger above 30°C, ExposureIndex thresholds, infection rules or treatment values.
 
 ## 7. General Illness
 
@@ -710,9 +804,9 @@ Telemetry should be used for development and balancing, not as an excuse to add 
 
 ### 14.2 Fatigue tests
 
-- Continuous wakefulness reaches zero at the approved 24-hour point.
-- Two hours of rest restore +20.
-- Eight hours of safe sleep restore full Fatigue.
+- Continuous wakefulness reaches zero at the approved 24-hour point; test exact minute-level interpolation and partition-invariant large time steps.
+- Two hours of valid rest restore +20; verify the awake-depletion pause applies only during the rest action.
+- Eight hours of safe sleep restore full Fatigue; verify cumulative sleep and exact threat-interruption boundaries.
 - Unsafe environment prevents sleep.
 - Threat interruption stops sleep and communicates the interruption.
 - No separate survival Stamina pool is introduced.
@@ -720,9 +814,10 @@ Telemetry should be used for development and balancing, not as an excuse to add 
 ### 14.3 Exposure tests
 
 - Temperature boundaries use below 5°C and above 30°C as approved.
-- Clothing, shelter, shade, wind, rain, wetness, and heat/cold sources affect exposure.
+- Clothing, shelter, shade, wind, rain, wetness and heat/cold sources affect exposure through one mutually exclusive temperature branch and one owner-computed modifier product.
+- Verify positive accumulation in every active danger-temperature branch, including a sub-1-point/hour result; verify recovery only under the specified safe/thermally controlled conditions.
 - Exposure warnings occur at the approved index thresholds.
-- Health damage rates apply at 75 and 90 as approved.
+- Health damage rates apply at 75 and 90 as approved; crossing either threshold during a large time step splits damage at the exact crossing time.
 - No permanent exposure HUD bar is required.
 
 ### 14.4 General Illness tests
@@ -822,8 +917,8 @@ Only the narrowest implementation required by an existing approved MVP acceptanc
 
 These tasks are delegated to the relevant design, engineering, UX, and QA disciplines unless they would change an approved product decision:
 
-1. Define deterministic interpolation for Fatigue while preserving the approved 24-hour, +20/2-hour, and full-recovery/8-hour anchors.
-2. Validate the exposure accumulation model against weather, clothing, shelter, and wetness.
+1. **Design proposal specified:** deterministic Fatigue interpolation in §5.6 preserves the approved 24-hour, +20/2-hour, and full-recovery/8-hour anchors. **Open validation:** test balance, interruption boundaries, cumulative sleep and large-time-step partition invariance.
+2. **Design proposal specified:** deterministic ExposureIndex accumulation, modifier ownership, recovery and threshold-crossing rules in §6.6 preserve approved temperature and damage thresholds. **Open validation:** scenario-test weather, clothing, shelter, wetness, thermal control and large-time-step threshold crossings.
 3. Author a compact injury-to-capability mapping.
 4. Define non-overlapping General Illness effects and re-exposure escalation.
 5. Define treatment station and doctor capacity without violating concurrent-treatment rules.
