@@ -230,7 +230,7 @@ Remaining work is primarily:
 4. reconcile detailed system schemas with the approved technical architecture before implementation;
 5. maintain the new MVP acceptance-to-test traceability register, implement the mapped tests, and gather target-machine evidence;
 6. define Demo/EA/1.0 milestone content only after playable builds and production capacity are known;
-7. complete the remaining numeric/event/persistence review; the documentation-level ID contract is now recorded, while automated content-ID validation and runtime compatibility evidence remain outstanding.
+7. complete the remaining numeric/event/persistence review; the documentation-level ID contract is recorded, four Proposed typed exports now cover 50 items, nine recipes, 12 construction modules and 18 building graphs/20 module-anchor bindings, and validate_gdd_content_crosswalks.py checks their selected crosswalks. Local execution of the checker, exhaustive repository-wide reference closure and runtime compatibility evidence remain outstanding.
 
 No new Product Owner question is raised by this register. Existing unresolved items remain in OPEN_QUESTIONS.md.
 
@@ -246,7 +246,7 @@ No new Product Owner question is raised by this register. Existing unresolved it
 
 ## 8. Review limitations and evidence
 
-This revision includes a root inventory check (52 Markdown files: 33 specialist documents, 16 core/operational documents, 2 full-game design audit/recovery records and 1 legacy audio overview), six focused semantic-audit phases, a focused consistency scan across the 33 registered specialist documents, and targeted reads of the GDD and high-risk cross-document authorities. Corrections were applied where older documents contradicted the current GDD 1.1 and later committed design checkpoints.
+This revision reconciles the current root inventory of 56 Markdown files: 33 specialist documents, 16 core/operational documents, 4 full-game design audit/roster/recovery/review records, 2 director/Product Owner review packets and 1 legacy audio overview. The repository also contains four Proposed machine-readable exports (50 items, nine recipes, 12 construction modules, and 18 building graphs/20 module-anchor bindings) plus the focused Python crosswalk checker. The present pass includes the prior six focused semantic-audit phases, targeted consistency checks of the four exports against their source crosswalks, and targeted reads of high-risk authority documents; it is not yet the exhaustive paragraph-level audit required for W7.1. Corrections were applied where older documents contradicted the current GDD 1.1 and later committed design checkpoints.
 
 **Cross-document invariants reconciled in this pass:**
 - Fictional, compact city identity; no real-world city/country or elaborate geography required.
@@ -262,7 +262,7 @@ This revision includes a root inventory check (52 Markdown files: 33 specialist 
 
 This remains a focused cross-document alignment pass, not a paragraph-by-paragraph audit of every line in all 33 specialist documents, a source-code audit or a runtime test. Proposed designs remain distinct from approved Canon and implementation evidence.
 
-Remaining review before production lock must validate all numeric rules, catalog references, persistent fields, transaction behavior and event ownership with automated checks and runtime evidence. Stable identity/reference shapes are documented in CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md; they are not yet implemented or runtime-validated.
+Remaining review before production lock must complete the W7.1 paragraph-level authority/reference sweep across all 56 Markdown files, execute the focused checker from a local checkout, and validate all numeric rules, catalog references, persistent fields, transaction behavior and event ownership with automated checks and runtime evidence. Stable identity/reference shapes are documented in CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md; the new JSON exports are Proposed content handoffs, not runtime implementation or approval.
 
 ## 9. Completion statement
 
