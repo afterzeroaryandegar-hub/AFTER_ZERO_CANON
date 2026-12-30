@@ -1,0 +1,91 @@
+# AFTER ZERO — W5 Director Recommendation Packet
+
+- Status: **DRAFT — DIRECTOR RECOMMENDATIONS; NOT CANON**
+- Branch: `docs/documentation-organization-2026-12-29`
+- Scope: Community, economy and long-term simulation (W5)
+- Authority: `GDD.md`, `DECISIONS.md`, and explicit Product Owner direction remain authoritative.
+
+## Purpose
+
+W5 already has substantial system rules across the Community Simulation, Economy, Agriculture, Crafting, Progression, Character and Persistence documents. This packet resolves the remaining design questions with bounded recommendations so the full design can be integrated. It does not convert proposals into approved Canon.
+
+## 1. Three-community structure
+
+**Recommendation:** retain exactly three primary communities in the base fictional city:
+
+- Common Ground (`FAC_COMM_001`): shared shelter, care and community support.
+- Relay Network (`FAC_LOG_002`): communications, route knowledge, transport and logistics.
+- The Works (`FAC_WORK_004`): repair, limited production, infrastructure maintenance and food-production support.
+
+Medical, watch/security and food-production functions remain integrated services or work roles, not additional factions. Do not add a fourth base-city faction or expand the city to justify extra groups.
+
+## 2. Governance models
+
+| Community | Recommended model | Authority boundary |
+|---|---|---|
+| Common Ground | Small council with delegated daily roles | Council retains high-impact decisions on admission, protected reserves, evacuation and shared policy; care and routine work are delegated. |
+| Relay Network | Distributed coordinators with route/station-level authority | Coordinators control only assigned routes, loads and delivery commitments; no omniscient central command. |
+| The Works | Role-based administration with a lead coordinator and specialist leads | Technical leads control safe work procedures and job scheduling; major resource commitments and relocation remain community decisions. |
+
+Emergency authority is temporary, scoped to a recorded trigger, and subject to expiry or review. A leadership model is not a personality or morality label.
+
+## 3. Membership overlap
+
+**Recommendation:** one primary community membership per character at a time. A character may hold service, trade, guest, family or work ties with other communities without becoming a second full member. Temporary hosted status is not membership. Transfers require explicit acceptance and a recorded change of obligations; no duplicate bed, food or water demand is created.
+
+This keeps population, housing, reserve and responsibility accounting tractable while preserving cross-community relationships.
+
+## 4. Relationship dimensions and player visibility
+
+Keep the existing directional relationship vector: Trust, Reputation, Trade Access, Territorial Access, Security Posture, Obligations and Knowledge.
+
+**Player-facing recommendation:**
+- Always show observable access/service states and outstanding commitments.
+- Show trust/reputation only as qualitative bands when the player has enough evidence.
+- Do not expose exact hidden numeric scores or another community's private beliefs.
+- Security posture is communicated through visible behavior, warnings and access decisions rather than a universal friendliness meter.
+- Knowledge is not a reputation score; only information actually learned by the player is shown.
+
+## 5. Diplomacy and conflict thresholds
+
+**Recommendation:** do not use universal numeric friendship/hostility thresholds. Use explicit decision gates:
+1. a known cause or credible report exists;
+2. the affected community has received that information;
+3. a relevant obligation, policy, access rule or threat is involved;
+4. the community has capability and a feasible response;
+5. its governance process authorizes the response.
+
+Responses should escalate through communication, restriction, negotiation, mediation, withdrawal and only then coercive action where justified. Violence is never triggered solely by a hidden relationship score. Each consequential change records its cause and evidence.
+
+## 6. Currency and barter
+
+**Recommendation:** barter and negotiated service exchange are the default. Do not introduce a universal currency in the base game. Communities may use local accounting, debt, favors or agreed reference values, but these are not a globally accepted money item and must not create a new economy subsystem. A universal currency would require a separate product decision and world rationale.
+
+## 7. Institutional continuity
+
+**Recommendation:** preserve institutions through records, procedures, shared knowledge, facilities and obligations—not through automatic transfer of a dead or departed person's private memory or skill.
+
+When a leader becomes unavailable, apply scoped delegation first if valid; otherwise use the community's governance process for interim leadership or succession. A successor keeps their own character state. Institutional records may survive even when a community disperses or dissolves. Dissolution never implies that every member died.
+
+## 8. Community management complexity
+
+**Recommendation:** the player gives priorities and approves consequential commitments; NPCs handle routine feasible work autonomously. The player should not assign every meal, bed, patrol or individual work minute. Show only actionable shortages, unresolved obligations, major policy choices and decisions requiring player authority. Avoid a city-wide spreadsheet or per-survivor micromanagement layer.
+
+## 9. Full-game release boundary
+
+Keep the existing three-community model, finite population baseline and macro simulation as the full-game design target. Do not imply that every advanced governance, diplomacy or regional simulation feature belongs in MVP 0.1. The existing MVP exclusions remain unchanged.
+
+## 10. Cross-document completion actions
+
+These recommendations should be reconciled into the controlling documents during W5 closeout:
+- Community Simulation: governance mapping, membership overlap, visibility and escalation rules.
+- Economy: barter default, no universal currency, and community exchange constraints.
+- Character/Progression: institutional knowledge versus private memory and personal capability.
+- GDD: concise player-facing community-management promise and complexity boundary.
+- Cross-System Ownership Matrix: authority and state ownership for membership, reserves, obligations, knowledge and succession.
+
+## 11. Review status
+
+All items above are director recommendations, not Product Owner-approved Canon. They are intended to close accidental design gaps while preserving the approved product identity and existing three-community structure. Any recommendation that materially changes the approved GDD or `DECISIONS.md` must be escalated before it is treated as final.
+
+**End of packet.**
