@@ -172,6 +172,7 @@ Every recipe should use a stable identifier and explicit, testable inputs.
 
 Recommended fields:
 - `recipe_id` — stable unique identifier;
+- `definition_version` — positive integer scoped to `recipe_id`; immutable once referenced by a supported save. This is distinct from the recipe-record schema version, catalog/manifest revision, save-schema version and game build;
 - display name and localization key;
 - category and tags;
 - output item/module and quantity;
@@ -219,7 +220,7 @@ Proposed work-order lifecycle:
 9. Cancelled
 10. Failed / Invalidated
 
-A work order records recipe version, owner, location, inputs, reservations, labor assignment, start time, progress basis, interruptions, output destination, and final transaction IDs.
+A work order records a stable `work_order_id`; the exact `recipe_id` plus `definition_version`; its domain-record schema version where applicable; owner, location, typed input/source references, reservations, labor assignment, start time, progress basis, interruptions, output destination, output-claim references and final transaction IDs. A recipe definition version is not interchangeable with a work-order record schema version or the catalog/manifest revision.
 
 ### 6.1 Atomic input/output handling
 
