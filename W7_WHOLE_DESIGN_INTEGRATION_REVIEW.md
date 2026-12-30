@@ -1516,13 +1516,13 @@ W7.4 is regraded from 2/3 to **3/3**. W7 subtotal becomes 12/15 and total docume
 **Evidence:** Persistence §§6.5–6.6, 8–10; Ownership Matrix §§6–9.3; Audit §§87–88.
 
 
-## 88. Current documented design-coverage score — 94/100
+## 88. Historical documented design-coverage score — 94/100 (superseded by §90)
 
 The current criterion-level score is W1 10/10, W2 15/15, W3 19/20, W4 14/15, W5 15/15, W6 9/10 and W7 12/15: **94/100, with 6 points withheld**. This follows the criterion-level regrades recorded in Audit §§65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85 and 87.
 
 The score measures documented design coverage only. Proposed material can earn coverage credit when explicit and traceable, but remains unapproved pending Product Owner review. Per-entry field completion, seed/scenario simulation, numeric balance, runtime, QA, playtest, usability, performance and release readiness remain separate evidence gates.
 
-W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. Further work must close actual missing contracts and validation/reference gaps, not add points for commit volume or wording cleanup.
+W7 remained IN PROGRESS at that checkpoint; the score was superseded by the W7.5 partial regrade in §90. Full-game design remains OPEN and NOT 100%.
 
 ## 89. Remaining criterion-gap ownership and closure register — PROPOSED
 
@@ -1546,4 +1546,19 @@ This register converts the remaining six withheld design-coverage points into na
 
 **Closure discipline:** a row closes only when its named artifact exists, exact references resolve, the stated acceptance evidence is attached or explicitly marked as a later validation gate, the responsible owner has reviewed it, and the audit/recovery register is updated. A commit, heading, generic checklist or Proposed label alone is not closure evidence. If a required value or decision is genuinely unavailable, preserve it as UNKNOWN/OPEN and record the dependency; do not invent a value to force a 100% score.
 
+## 90. W7.5 actionable gap ownership and closure-gate register
 
+New §89 consolidates all remaining withheld design-coverage points into five gap families: W3.1 survival/exposure numeric mapping; W4.2 per-entry definition fields; W6.6 audiovisual asset/production mapping; W7.1 exhaustive authority/reference consistency; and W7.5 final gap-ledger/independent audit. Each row names the accountable specialist/integration owner, required closure artifact, acceptance evidence, approval authority and separate validation gates. Non-score runtime/seed/compatibility/performance/usability gates are explicitly excluded from the design score.
+
+W7.5 is regraded from 1/3 to **2/3** because gap classification, ownership and closure evidence are now actionable and traceable. One point remains withheld until the exhaustive paragraph-level reference sweep and independent final closure audit are completed. W7 subtotal becomes 13/15 and total documented design coverage becomes **95/100**, with 5 points withheld. The gap register does not claim any of those open workstreams are closed.
+
+**Evidence:** W7 §89; Audit §§89–90; specialist documents named in the gap table.
+
+
+## 91. Current documented design-coverage score — 95/100
+
+The current criterion-level score is W1 10/10, W2 15/15, W3 19/20, W4 14/15, W5 15/15, W6 9/10 and W7 13/15: **95/100, with 5 points withheld**. This follows the criterion-level regrades recorded in Audit §§65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87 and 89.
+
+The score measures documented design coverage only. Proposed material can earn coverage credit when explicit and traceable, but remains unapproved pending Product Owner review. Per-entry field completion, seed/scenario simulation, numeric balance, runtime, QA, playtest, usability, performance and release readiness remain separate evidence gates.
+
+W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. Further work must close actual missing contracts and validation/reference gaps, not add points for commit volume or wording cleanup.
