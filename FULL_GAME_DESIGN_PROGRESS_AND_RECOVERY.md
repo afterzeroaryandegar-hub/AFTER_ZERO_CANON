@@ -5,6 +5,32 @@
 
 ## Current checkpoint
 
+### Checkpoint P — Production-water, recipe-output and physical starting-home reconciliation (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** be3023cff728c032f5f5cde5026896c0d8b62ace (Checkpoint O).
+
+**Work completed:**
+- Integrated the branch's production-water/recipe reconciliation recorded in W7 §26 and Audit §24: finite site-water source classes; one physical-litre ledger with quality states; production reservations above the two-day protected human reserve; no double-counting rainfall or WDSU; nine recipe definitions at Proposed version 1; treated-water safety validation before use; workshop repair targets existing compatible devices; shelter construction maps to one explicit barrier-segment module.
+- Resolved the previously ambiguous starting-home balance. The fixed 2 FDSU + 2 WDSU is now materialized as 2 item.food.basic.ration packages and 8 item.water.safe.drink bottles (0.5 L each), identical across S01/S02/S03. Optional tool/dressing extras are resolved deterministically once.
+- Recorded the production-water/recipe integration in W7 and Audit; added the physical starting-home stock crosswalk and normalized duplicate section numbering.
+
+**Files changed and commits:**
+- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md — 19e3867748f0a55d131549d191e1e480e57ebb7f (fixed physical starting-home composition).
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — fc761155e06e783e7b271d8b926dddc46147e40e (starting-home crosswalk); production-water/recipe crosswalk is also present in current §26.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — d998c78a2b1cf3a99f0db4f7d5cd9a4f955b8f08 (starting-home crosswalk); section numbering subsequently verified at §25 in commit 82d7c1f9dc54934c368eefe776b65d2c1b2e40ed.
+- W7 production-water/recipe summary commit — bdddd67b20bd1ab38b42fcc170d44af3dd7b246e.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint pointer update.
+
+**Validation:** static item-ID/unit and scenario-authority crosswalk only. No world-seed generation, source availability simulation, water-reserve stress test, recipe execution, inventory runtime, save/load or playtest was run.
+
+**Score/status:** 79/100 documented design coverage unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All additions remain Proposed; MVP 0.1 unchanged.
+
+**Unresolved / exact next action:** complete seed-level source-path and starting-stock validation design, then continue remaining trade valuation, scarcity and economic transition baselines. Keep runtime/production evidence separate from documentation coverage.
+
+---
+
 ### Checkpoint O — Community reserve and usable food/water accounting (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
