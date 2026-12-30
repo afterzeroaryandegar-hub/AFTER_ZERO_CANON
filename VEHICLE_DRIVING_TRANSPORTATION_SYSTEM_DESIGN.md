@@ -370,6 +370,8 @@ A transfer must:
 
 Cargo in transit is not simultaneously available in player inventory, community storage, or the source container.
 
+**Cargo versus shipment distinction — PROPOSED:** loading the player's own items into a vehicle is an Inventory custody/location transfer and does not automatically create a Logistics shipment. A shipment record is required for a committed origin-to-destination transfer with a carrier, source, destination and manifest. Vehicle cargo storage is a custody location; its displayed contents/load are derived from Inventory records. When a shipment uses the vehicle, the vehicle stores the shipment/manifest reference, not a second item quantity. The bounded manifest-line and partial-delivery contract is in WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §§12.1–12.2 and CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §5.10.
+
 ### 9.3 Cargo protection and access
 
 Enclosed cargo receives only defined basic protection; exposed cargo may be easier to inspect or access and more vulnerable to specific authored events. No cargo is automatically protected from every hazard. Do not apply generic theft, spoilage, contamination, or weather loss without item-specific rules.
