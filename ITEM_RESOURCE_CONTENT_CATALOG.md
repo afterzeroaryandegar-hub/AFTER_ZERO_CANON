@@ -799,6 +799,57 @@ This register reconciles all 50 entries in §6.6 with the common ItemDefinition 
 
 **Acceptance rule:** W4.2 item coverage is complete only after all 50 rows are materialized as typed records; required fields are populated, optional fields are N/A only with a valid reason, unresolved fields are explicitly UNKNOWN with an owner, all profile/tag/asset references resolve, duplicate IDs are absent, and automated schema checks pass. This crosswalk advances field visibility but does not by itself close W4.2.
 
+### 6.14 Stable profile, localization, asset and persistence binding policy — PROPOSED
+
+This section resolves how the 50 item definitions bind to their owning domain records without creating duplicate item identities or inventing profile IDs where the owner already keys behavior by item_id.
+
+**Revision and localization keys**
+- Proposed catalog release revision: item_catalog.full_game.v1.
+- Each active definition uses definition_version = 1 and status = PROPOSED until Product Owner approval.
+- Deterministic localization keys are loc.<item_id>.name and loc.<item_id>.description. The key convention is assigned; translated/display text remains a localization deliverable.
+- A renamed display string does not change item_id or definition_version. A material behavior change increments the item definition version and follows §3.2.
+
+**Domain profile resolution**
+
+| Item family / IDs | Authoritative resolution | Separate profile ID |
+|---|---|---|
+| Food, water and medical items: item.food.*, item.water.*, item.medical.*, item.tool.medical.kit | Survival/Medical §3.8 resolves effects/eligibility by exact item_id; Water/World owns source safety and treatment provenance | N/A where the exact item_id row is authoritative; no duplicate use profile |
+| Raw ingredients, preserved food, fuel, materials and repair inputs | Crafting §4.2 resolves exact item_id and quantity; Economy/Storage owns stock/custody | N/A unless a future recipe explicitly introduces a distinct processing profile |
+| Four tool items | Crafting §§4.2, 5, 8–9 resolves exact item_id, capability and repair eligibility; Inventory owns live condition | N/A where capability is directly keyed by item_id; condition follows §8.2 |
+| Weapons: item.weapon.melee.improvised / utility / purpose; item.weapon.firearm.compact / long | Combat §8.6.1 owns the weapon-role profile and resolves the physical item by item_id | equipment_profile_id = WPN_MELEE_IMPROVISED / WPN_MELEE_UTILITY / WPN_MELEE_PURPOSE / WPN_FIREARM_COMPACT / WPN_FIREARM_LONG, respectively |
+| Ammunition: item.ammo.compact / item.ammo.long | Combat §8.6.1 owns compatibility and resolves exact family | use_profile_id = AMMO_COMPACT / AMMO_LONG, respectively; weapon definition remains the authority for accepted compatibility |
+| Head/body protective gear | Combat §11.2 owns localized protection; Item Catalog §8.2 owns condition/wear | N/A where Combat resolves the exact item_id; no generic armor profile for other clothing |
+| Clothing, footwear, gloves and backpack | Survival/Environment and Inventory resolve the exact item_id and declared equipment function | N/A unless an owner document introduces a separately versioned profile |
+| Battery, portable light and local communication device | Utility/World and Crafting repair contracts resolve exact item_id, charge/functional state and diagnosed fault | N/A unless a separately versioned device profile is authored |
+| Key and physical field record | Access/Quest/Character systems resolve exact item_id plus the referenced lock/evidence target | N/A; the target/evidence reference is instance metadata, not a new item definition |
+| Seed, compost, animal feed, eggs and milk | Agriculture §§6.4, 8.5 and Survival §3.8 resolve exact item_id; crop/group identity remains batch/entity metadata | N/A unless a future crop/group-specific processing profile is separately authored |
+
+**Profile rule:** profile IDs are optional fields. If an authoritative owner document contains an exact item_id-keyed behavior row, the item definition omits the separate profile ID and stores only the exact owner reference. If behavior is independently versioned from the item, a stable profile ID is required. Never copy domain behavior into the Item Catalog or create a second item identity.
+
+**Tag policy**
+- Required broad category tags use the canonical form tag.category.<category_slug>, with category slugs food_drink, medical_care, materials_components, tools_field_equipment, weapons_ammunition, clothing_protection, utility_access_information and agriculture_animal.
+- Functional tags are added only when an owner actually consumes them (for example recipe input, tool capability, ammunition compatibility, storage/perishability, loot eligibility or trade eligibility). Exact tag strings must be declared in the owning schema/register before use; do not infer compatibility from text labels.
+- Empty optional recipe/trade/loot/storage tag arrays are valid when no consuming system requires them. Exact per-entry functional tag arrays remain a data-export task.
+
+**Asset reference policy**
+- Every physical definition receives proposed stable reference keys asset.icon.<item_id>.v1 and asset.world.<item_id>.v1. They are identifiers for planned slots, not proof of created art files.
+- Asset status remains UNASSIGNED_NOT_SHIP until the source file, creator/rights evidence, import profile, review and approval exist in the Art/Visual production register.
+- audio_profile_id is N/A by default. Audio is selected from the authoritative world/action event; an item receives a separate audio profile only if a distinct item-specific sound is required by the Audio Bible. Playback never owns item behavior.
+
+**Persistence and provenance binding**
+
+| Identity class | Item IDs / families | Persisted representation |
+|---|---|---|
+| Simple stack | item.food.basic.ration, item.food.preserved, ordinary ammo, fuel, batteries, medical consumables, common materials, compost, animal feed | item_id + definition_version + quantity + custody; no per-unit instance ID unless a transaction requires one |
+| Batch-level | fresh produce, raw ingredients, prepared meals, untreated/treated water, seed batches, eggs, milk | batch ID where quality, safety, crop/group source, treatment provenance or custody must persist; quantity and state move atomically |
+| Per-instance equipment | tools, melee weapons, firearms, head/body protective gear, equipped clothing/footwear/gloves/backpack, portable utility devices when a diagnosed fault must persist | item_instance_id + item_id/version + equipment/custody state; condition only where §8.2 declares it |
+| Unique reference / entitlement | physical access key, quest/evidence record, special infection medicine | stable instance/entitlement reference and exact target/source provenance; special infection medicine remains one primary source plus one fallback reservation, never two physical doses |
+| World entity (not an item instance) | vehicles, buildings, crop plots, animal groups and containers | owning system's world-entity identity and state; no carried-item record |
+
+This mapping is consistent with §§9.1–9.1.1 and 14. It does not make vehicles, buildings, plots, animal groups, services or site stock into carried items.
+
+**Acceptance rule:** the catalog data export must materialize these deterministic key conventions, resolve every non-N/A owner/profile/tag reference, mark every uncreated asset reference UNASSIGNED_NOT_SHIP, and pass §16.1 static validation. The profile/key policy is Proposed and does not claim localized text or art assets have been produced.
+
 ## 7. Consumable effect profiles
 
 A consumable definition references a profile owned by the relevant gameplay system. The item catalog does not directly mutate hunger, thirst, health, infection or fatigue.
