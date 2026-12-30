@@ -223,6 +223,12 @@ The firearm model should represent:
 - Four discrete weapon condition bands and deterministic use-count wear, as defined in ITEM_RESOURCE_CONTENT_CATALOG.md Section 8.2; no random jam simulation. A diagnosed blocking fault is an explicit separate state.
 - Movement penalties while aiming or handling larger weapons.
 
+**Proposed movement baseline for the compact weapon roster:**
+- Aiming with the compact firearm reduces player movement speed by 10% while the aiming state is active.
+- Aiming with the long firearm reduces player movement speed by 15% while the aiming state is active.
+- A lowered firearm adds no passive movement penalty; its physical weight is already counted by Inventory. Melee weapons add no continuous movement penalty while readied; attack commitment and recovery provide their handling cost.
+- These aim modifiers affect movement only while aiming, do not alter Fatigue, and combine multiplicatively with the Inventory encumbrance modifier rather than being added as a second independent flat penalty. They remain Proposed pending final balance review.
+
 Avoid realistic complexity that adds busywork without a meaningful decision.
 
 ### 7.1.1 Weapon condition integration
