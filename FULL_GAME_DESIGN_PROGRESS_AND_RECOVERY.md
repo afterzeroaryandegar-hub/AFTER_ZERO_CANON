@@ -3008,3 +3008,32 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W5 remains open; this correction is Proposed pending consolidated review. W4/W7 remain open; overall full-game design is not 100%.
 
 **Exact next step:** reconcile agriculture/animal water inputs and crafting/processing water costs against the drinking-water ledger boundary.
+
+
+### Checkpoint BAH — W5 production-water ownership and reservation boundary (2026-12-30)
+
+**Work completed:**
+- Reconciled Agriculture and Crafting water use against Economy's Proposed 1 WDSU = 2.0 L safe drinking-water planning conversion.
+- Agriculture now treats irrigation as a production draw from physical water stock, separate from baseline community drinking-water demand; reserved irrigation water is excluded from accessible/unreserved WDSU once. Crop-specific quantities remain an explicit balance-data task tied to standard-plot scale.
+- Crafting now reserves recipe water before work, excludes it from WDSU while reserved, consumes it on completion and releases only unconsumed water on valid cancellation.
+- Clarified that a 0.5 L safe/treated bottle contributes 0.25 WDSU only while available as safe drinking water; recipe allocation removes that equivalent from the community projection.
+
+**Files changed:**
+- AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md
+
+**Commits:**
+- Agriculture: dadae92c3529d1cd13226e5ccbd7bb1d5657ebb2
+- Crafting: 9ad438b400b00fc7c961e685c1d2eb65e405507f
+- Audit: 675ec8722b3a6a5f35fa5c3315827c4a7c7db817
+- Recovery: recorded below.
+
+**Remaining quantitative gaps:** crop-specific irrigation quantities and animal-group clean-water quantities remain unbaselined. They are explicitly owned by agriculture balance data and must not be treated as free inputs.
+
+**Validation:** static cross-document review only; no simulation, transaction test, resource-balance test or Product Owner approval.
+
+**Status:** W5 remains open; W4/W7 remain open; overall full-game design is not 100%.
+
+**Exact next step:** review the 50-item catalog against Economy/Crafting/Agriculture crosswalks for missing IDs, units and ownership mismatches.
