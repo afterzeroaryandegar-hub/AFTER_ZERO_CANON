@@ -1696,3 +1696,12 @@ The repository now contains item_catalog_full_game_v1.proposed.json (50 records)
 Recipe input/output fields still retain source expressions and extracted item references rather than fully normalized typed quantity/alternative structures. The validator has not been run against a local checkout; no domain/runtime/save/asset/localization acceptance is claimed.
 
 W4.2 remains **2/3**; total documented design coverage remains **97/100**. Full-game design remains OPEN and NOT 100%.
+
+
+## 103. Item export tag contract and roster truth reconciliation — no score change
+
+The 50-record Proposed item JSON now carries `tags[]` as the normalized sorted union of category and functional tags. Its four optional specialized projections remain empty by design for this release. Item Catalog §6.15, the JSON export and the focused checker now agree on this contract; the checker compares all 50 records, all 72 functional tag strings and the eight-category distribution. Targeted read-only inspection confirmed no normalized-tag mismatch.
+
+The content roster now reflects the Proposed vehicle field profiles in §4.0.4 and the nine-record recipe export/tag assignments, while explicitly retaining typed recipe quantity/alternative normalization and physical/runtime evidence as open. The Python checker remains unexecuted on a local checkout; no CI run, runtime or domain-owner acceptance is claimed.
+
+W4.2 remains **2/3** and documented design coverage remains **97/100**. W7 remains IN PROGRESS; Full Game Design remains OPEN and NOT 100%. No Canon or MVP 0.1 scope change.
