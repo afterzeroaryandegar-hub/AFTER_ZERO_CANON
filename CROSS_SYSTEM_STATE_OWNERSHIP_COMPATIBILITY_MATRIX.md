@@ -355,6 +355,12 @@ Resolution rules:
 
 A compatibility decision must record the source version tuple, target version tuple, affected IDs/fields, exact mapping or rejection reason, owner and test evidence. Product/technical approval remains separate from Proposed design coverage. The loader must not auto-upgrade a save merely because newer content is installed.
 
+Lifecycle interpretation is explicit: **Deprecated** means no new authored references under the owning content policy, while the exact historical ID/version remains resolvable for existing saves. **Retired** means no new references and requires one recorded disposition for every supported source version: retain the historical definition for restore, apply an explicitly approved exact compatibility mapping, or preserve the affected record unresolved and reject dependent activation. `replaced_by_*` metadata alone is never a redirect or migration.
+
+A compatibility mapping must identify the complete source tuple (owner/world scope, definition ID/version, record schema and local key/child kind where applicable), one exact target tuple or explicit rejection, deterministic transformation, provenance, loss analysis and recovery behavior. It cannot be inferred from a matching label or archetype. If split/merge or many-to-one mapping cannot prove preservation of unique identity, quantity, custody, history and narrative dependencies, fail closed. Keep the original source save/generation untouched; do not partially restore unrelated state as though the complete declared snapshot succeeded.
+
+An unresolved optional reference may be skipped only for the specific optional behavior it owns, with a recorded deterministic fallback. It cannot weaken required references for another transaction or invalidate already committed authoritative state. An unresolved required reference blocks the dependent operation/restore before live mutation.
+
 ## 9. Single-writer registry template
 
 Every new system must submit a row with:
