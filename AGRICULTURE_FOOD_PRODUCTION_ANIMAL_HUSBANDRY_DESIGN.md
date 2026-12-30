@@ -909,3 +909,14 @@ This design is ready for production breakdown when:
 - target-machine performance can be measured with representative content.
 
 Document completion is not implementation completion, balance approval, ecological validation or product acceptance.
+
+---
+
+## 19. Persistent crop, animal-group and output identity contract — PROPOSED
+
+- crop_definition_id identifies an authored crop type; plot_instance_id identifies one persistent world plot; crop_cycle_id identifies one planting-to-harvest cycle on that plot. These identities are distinct and are never inferred from display name, array position, coordinate alone, scene path or current crop stage.
+- A crop cycle remains the same record through growth, pause, stress, harvest readiness and recovery. Replanting creates a new cycle identity; it does not overwrite prior harvest history. A plot's stable instance identity survives crop rotation, owner changes and region unload/reload.
+- animal_group_id identifies one persistent managed group within a world; species/archetype definition ID and version are separate. Group count changes only through explicit acquisition, transfer, loss or death transactions. A named/narrative animal uses an individual identity linked to, not conflated with, its former group count.
+- Every harvest, animal-output collection and food-processing completion has one stable owner-scoped transaction/output-claim identity. The claim records source process/cycle, exact output definition/version, quantity, commit state and one destination transaction. It is provenance, not a second stock ledger; replay returns the committed result and cannot create another batch.
+- Economy/Storage owns the authoritative perishable-food batch freshness record and elapsed-exposure accumulator from the output/acquisition commit, regardless of whether the batch is stored, carried or in transit. Inventory owns physical quantity/custody and references that record. Transfer, crop-cycle closure, re-storage or save/restore never restarts freshness.
+- Crop/group definition version, crop-cycle/group record schema, catalog/manifest revision, world-generation revision and game build remain separate compatibility dimensions. Required unresolved source, output or destination references fail closed before live mutation; no speculative migration is implied.
