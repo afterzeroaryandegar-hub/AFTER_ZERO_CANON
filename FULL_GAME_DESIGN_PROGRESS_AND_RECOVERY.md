@@ -1683,3 +1683,38 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Exact next action:** continue W3 by checking whether protective equipment, injury modifiers, terrain/weather and fatigue apply overlapping movement penalties. Establish a single readable movement-modifier ownership/stacking rule; then audit vehicle condition/repair and fuel range against economy stock units. Do not implement.
 **Status:** W3 remains partial; W4/W5 integration still requires W7 final validation; W1/W2/W6/W7 remain open. Overall design NOT 100% complete. No implementation/Godot work is authorized.
+
+
+### Checkpoint AN — Cross-system movement modifier ownership and stacking (2026-12-30)
+
+**Work completed after Checkpoint AM:**
+- Compared movement-related effects across Survival, Environment, Combat, Inventory and GDD.
+- Found that Hunger/Thirst/Fatigue/Exposure used broad "performance reduction" language without a precise capability map. Injury severity was explicitly tied to a relevant capability, but the body/function mapping remained open. This created a risk of accidentally applying multiple generic penalties to walking, aiming and every action.
+- Added a Proposed capability/stacking policy to GDD 19.3.1:
+  - Inventory encumbrance affects movement at its approved proposed thresholds.
+  - Firearm aim affects movement only while aiming (compact 10%, long 15%).
+  - Hunger/Thirst/Fatigue/Exposure affect sustained exertion, not ordinary walking speed.
+  - Within the Survival-condition group, only the strongest active penalty affecting a given capability applies; do not sum Hunger + Thirst + Fatigue + Exposure percentages.
+  - Injury applies only to a capability relevant to its cause/body function; one injury cannot penalize the same capability twice.
+  - Terrain effects are owned by Environment/Navigation.
+  - Independent modifiers from load, aiming, injury and terrain combine multiplicatively where they affect the same capability; each owner applies its effect once.
+- Added proposed Fatigue exertion penalties in Survival: 10% at Fatigue 10–29 and 20% at 0–9. This fills a decision-critical qualitative gap while retaining the existing 24-hour depletion/rest anchors and no separate Stamina meter.
+- Exposure's approved 10% reduction at index 50 is now mapped to sustained exertion, not every action or ordinary walking.
+
+**Files changed:**
+- GDD.md — added cross-system movement modifier ownership and combination rule.
+- PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md — mapped Survival-condition penalties to sustained exertion and defined a proposed Fatigue capability effect.
+
+**Content commits:**
+- GDD movement modifier ownership: 2b20468d27c71e4aa2e99789c4db01a20bc7d43e
+- Survival capability mapping: 147c7d74b8c2a90ebb87a2411e0fe6643a69c82a
+
+**Latest source blobs after edits:**
+- GDD: dc492cec7e057d8861e365e541f27144eafcd62b
+- Survival/Medical: 6561ee7704b7a2c8296699b0884665914ef0f533
+- Recovery log before checkpoint: be0dcebcb92f0107c327acf1b62d11683c763c4d
+- Completion audit before checkpoint: 50c6624983d8ba95d8e973a21efe09116fadafc3
+
+**Remaining W3 issue:** injury-to-capability mapping still needs a compact, body/function-based proposed table in Survival 8.3. Then verify environment/navigation surface penalties and vehicle condition/repair/fuel integration. Do not invent numeric terrain multipliers without a clear need; keep environmental movement response qualitative where that is sufficient.
+
+**Status:** W3 remains partial. W1, W2, W3, W6 and W7 remain open; W4/W5 still need final whole-design integration. Overall design remains NOT 100% complete. No implementation/Godot work is authorized.
