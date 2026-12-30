@@ -1077,3 +1077,66 @@ Completed the next W4 consistency unit: item condition is now assigned only to i
 **Current status:** W4 now has a 50-item identity/weight/stack/condition baseline, recipe inputs/outputs/durations, vehicle quantitative baseline, 18-building resource distribution and finite/renewable source classes. W4 remains open for loot placement/stock quantity balancing and recipe/scarcity validation. W1, W3, W5, W6 and W7 remain open; W2 needs the final story/ending integration audit. Overall design remains **NOT 100% complete**. No implementation or Godot work is authorized.
 
 **Exact next action:** complete the finite loot/stock quantity and scarcity model at a compact, decision-useful level. Use the 18-building distribution matrix and four city areas; define stock bands by resource category/building type/scenario, protect food/water/special-infection-medicine fairness, and avoid per-container random percentage tables. Reconcile with community consumption, agriculture outputs, trade and crafting inputs, then checkpoint.
+
+
+### Checkpoint AE — Finite building stock, food/water supply conversion and scenario fairness (2026-12-30)
+
+Completed the next W4 resource distribution unit by turning the prior 18-building category matrix into bounded stock quantities and reconciling community food/water accounting.
+
+**New abstract community supply units:**
+- FDSU = one adult-day of adequate food supply for settlement/community planning.
+- WDSU = one adult-day of safe-water supply for settlement/community planning.
+- Community baseline remains 1 FDSU + 1 WDSU per adult per in-game day (proposed GDD rule).
+- FDSU/WDSU are abstract ledger units, not new inventory items and not direct equivalents of player Hunger/Thirst points or hours.
+- Physical conversion:
+  - Basic ration, preserved food, prepared meal: 1 FDSU/package.
+  - Fresh produce and raw ingredient: 0.5 FDSU per 0.5 kg batch.
+  - Six-egg carton and 1 L milk: 0.5 FDSU each.
+  - Safe/treated 0.5 L water bottle: 0.5 WDSU.
+  - Untreated water: 0 WDSU until valid treatment.
+- Economy may aggregate FDSU/WDSU for settlement forecasting, but physical stock remains in one authoritative storage/custody system; conversion cannot duplicate stock.
+
+**Bounded building stock matrix:**
+- Added 18 quantitative rows matching the 18 existing building archetypes.
+- Starting home opening balance is exactly 2 FDSU + 2 WDSU in every valid scenario; it is authored once and never rerolled/refilled by reload.
+- Shared community hall reserve is 2–4 FDSU and 2–4 WDSU per assigned adult.
+- Grocery, clinic, pharmacy, workshop, warehouse, utility facility, farmstead, houses, apartment block, hardware shop, civic office, garage, agricultural shed, roadside stop, optional watch post and industrial shell each have bounded stock ranges.
+- Warehouse cargo is one coherent primary manifest category plus at most one secondary category, not a random high-value mix.
+- Farmstead crop and animal output share a maximum 0–8 FDSU per instance and require valid plot/group, season, labor, water/feed and storage. No guaranteed harvest.
+- Special infection medicine remains exactly one logical entitlement with a non-duplicating fallback. No ordinary medicine/fuel/ammunition stock is guaranteed.
+- Seeded variation is deterministic. No reroll on reload, leaving/re-entering, waiting or repeated search. Stock must have a placement/manifest or valid production/delivery cause.
+
+**Scenario fairness:**
+- S01 Quiet Neighborhood: opening balance remains; at least one additional reachable food path and one additional reachable safe-water path exist.
+- S02 Signs of Life: balanced access to community/retail/production routes without free scenario-only stock.
+- S03 Local Siege: selected sites/routes may be blocked, damaged or contested, but at least two distinct viable food paths and two safe-water paths remain over intended progression.
+- Across valid seeds, the special-infection-medicine path and fallback remain discoverable/reachable. These are opportunity guarantees, not safety or convenience guarantees.
+- No one building is the sole source of all food, safe water, general medicine or an essential crafting input.
+
+**Files changed:**
+- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md — added Sections 7.1.2–7.1.4 for FDSU/WDSU conversion, 18-building stock quantities and scenario/seed fairness; reconciled stale "no food/water guaranteed" unknowns and farm output cap.
+- GDD.md — named the community's abstract daily food/water units FDSU and WDSU and linked their conversion to the economy system.
+
+**Content commits:**
+- Bounded stock quantities and supply conversion: 8aeba410f8b3454cbe2f44d98909c8fab007eb1b
+- Economy stock guarantee/farm cap reconciliation: c1f9a73324498dfedd1a9f9d9459574ffd4d0ff3
+- GDD supply unit naming: 1079c502a25a4f79a456d5534d2a4ea72337aeeb
+
+**Static consistency checks:**
+- Building stock rows: 18.
+- Building resource-distribution rows: 18.
+- Both match the approved 18 archetypes.
+- Four city areas remain the only geographic distribution context.
+- All three scenarios are covered.
+- Starting home 2 FDSU + 2 WDSU rule is explicit and consistent with the GDD naming.
+- No new item IDs, building archetypes, city areas or factions were introduced.
+
+**Current verified blobs before this checkpoint:**
+- Economy distribution design: 5002c183ee76729aecad774ed51df336b7e6b257
+- GDD: 84fab92f7e43c6f377ae27cc55f58ad06c177368
+- Recovery log before checkpoint: e7b11ad9eb9133557a394ad0cb87c4793c5f6e41
+- Completion audit before checkpoint: 3189613271fa57db923579a51d4f7ddc4ba16172
+
+**Current status:** W4 now has item identity/weight/stack/condition, recipe baselines, vehicle quantitative baselines, 18-building category and quantity distribution, FDSU/WDSU conversions and scenario fairness rules. W4 still needs cross-system recipe/scarcity validation and any remaining unresolved output/production quantities. W1, W3, W5, W6 and W7 remain open; W2 still needs final story/ending integration. Overall design remains **NOT 100% complete**. No implementation or Godot work is authorized.
+
+**Exact next action:** reconcile production and consumption balance across the four crops, two animal groups, the 1 FDSU/1 WDSU adult-day demand, the nine crafting recipes, trade and the bounded building stock. Define only coarse plot/group output ranges and production time bands; ensure no infinite food/water loop, no guaranteed farm output and no single-point essential-resource dependency. Then checkpoint.
