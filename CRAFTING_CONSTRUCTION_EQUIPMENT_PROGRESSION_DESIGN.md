@@ -234,6 +234,40 @@ These defaults are Proposed design completion for the nine representative record
 - Vehicle repair is excluded from all generic recipes and follows its own system-specific repair actions.
 - Repair restores one band at most and resets that item's current-band wear counter. It cannot repair an item marked Unusable unless the item profile explicitly allows the selected repair method.
 
+### 4.2.3 Proposed functional tag arrays for the nine representative recipes — PROPOSED
+
+This section assigns typed functional tags to the existing nine representative recipe definitions. It adds no recipe, item, tool, station or capability. Exact item IDs, quantities, target compatibility, worker readiness and station validation remain mandatory even when tags match.
+
+**Recipe tag semantics**
+- Recipe tags support discovery, UI filtering, authoring validation and broad compatibility prechecks. They never replace exact input/output item IDs, recipe_id/version, target instance identity, station class, required capability, or domain-owner validation.
+- Input tags may reuse the exact Item Catalog vocabulary (for example tag.recipe.input.safe_water, tag.recipe.input.untreated_water, tag.recipe.input.fresh_produce, tag.recipe.input.raw_ingredient and tag.material.*). Reuse does not permit material substitution.
+- Each recipe record has unique, lexicographically sorted functional_tags. Tags are metadata; no hidden skill prerequisite, free output, extra capacity, quality bonus or risk modifier is created.
+- All tags remain Proposed until Crafting and each referenced domain owner confirms the consumer semantics and the machine-exported recipe records pass static/runtime validation.
+
+| Recipe ID / v1 | Proposed functional_tags array | Authoritative consumer / target boundary |
+|---|---|---|
+| RCP_FOOD_MEAL_01 | tag.material.fuel; tag.recipe.capability.food_processing; tag.recipe.family.food_preparation; tag.recipe.input.raw_ingredient; tag.recipe.input.safe_water; tag.recipe.output.prepared_meal | Crafting discovers food preparation; Survival/Water validates safe-water provenance; Economy/Storage commits the meal batch and freshness. |
+| RCP_WATER_TREAT_01 | tag.material.fuel; tag.recipe.capability.water_treatment; tag.recipe.family.water_treatment; tag.recipe.input.untreated_water; tag.recipe.output.treated_water | Crafting validates work surface and treatment capability; Water authority validates safety; Economy/Storage commits the source-matched batch. |
+| RCP_FOOD_PRESERVE_01 | tag.material.fuel; tag.recipe.capability.food_processing; tag.recipe.family.food_preservation; tag.recipe.input.fresh_produce; tag.recipe.output.preserved_food | Crafting validates preservation process; Economy/Storage owns freshness/provenance and output custody. |
+| RCP_TOOL_REPAIR_01 | tag.material.lubricant; tag.material.mechanical; tag.recipe.capability.general_repair; tag.recipe.family.general_tool_repair; tag.recipe.output.condition_band; tag.recipe.target.tool | Crafting validates exact supported tool item/condition; Inventory owns the target condition update. |
+| RCP_WORKSHOP_REPAIR_01 | tag.material.electrical; tag.material.mechanical; tag.material.metal.component; tag.recipe.capability.workshop_repair; tag.recipe.family.workshop_device_repair; tag.recipe.output.diagnosed_fault_clear; tag.recipe.target.portable_utility_device | Crafting validates one exact diagnosed fault on a supported portable light/local communication device; Utility owns functional state. |
+| RCP_WEAPON_MAINT_01 | tag.material.lubricant; tag.material.metal.component; tag.recipe.capability.weapon_maintenance; tag.recipe.family.weapon_maintenance; tag.recipe.output.condition_band; tag.recipe.target.weapon | Crafting validates recipe/station and Inventory condition; Combat retains weapon identity and behavior. |
+| RCP_GEAR_REPAIR_01 | tag.material.fastener; tag.material.textile; tag.recipe.capability.textile_repair; tag.recipe.family.protective_gear_repair; tag.recipe.output.condition_band; tag.recipe.target.protective_gear | Crafting validates exact supported protective-gear item and textile/fastener compatibility; Inventory owns condition; Combat owns protection behavior. |
+| RCP_SHELTER_BUILD_01 | tag.material.fastener; tag.material.wood.processed; tag.recipe.capability.basic_construction; tag.recipe.family.basic_shelter_construction; tag.recipe.output.module_instance; tag.recipe.target.construction_module | Crafting/Construction validates exact barrier-segment module, site/anchor, inputs and one-time module-instance claim; Building owns structural state. |
+| RCP_COMPOST_PLOT_01 | tag.agriculture.soil_amendment; tag.recipe.capability.soil_preparation; tag.recipe.family.soil_compost_preparation; tag.recipe.output.plot_prepared_state; tag.recipe.target.agricultural_plot | Agriculture validates exact plot identity and commits prepared-for-next-cycle state; no item output or yield multiplier. |
+
+**Canonical recipe-tag vocabulary — Proposed**
+- Families: tag.recipe.family.food_preparation; tag.recipe.family.water_treatment; tag.recipe.family.food_preservation; tag.recipe.family.general_tool_repair; tag.recipe.family.workshop_device_repair; tag.recipe.family.weapon_maintenance; tag.recipe.family.protective_gear_repair; tag.recipe.family.basic_shelter_construction; tag.recipe.family.soil_compost_preparation.
+- Capabilities: tag.recipe.capability.food_processing; tag.recipe.capability.water_treatment; tag.recipe.capability.general_repair; tag.recipe.capability.workshop_repair; tag.recipe.capability.weapon_maintenance; tag.recipe.capability.textile_repair; tag.recipe.capability.basic_construction; tag.recipe.capability.soil_preparation.
+- Targets: tag.recipe.target.tool; tag.recipe.target.portable_utility_device; tag.recipe.target.weapon; tag.recipe.target.protective_gear; tag.recipe.target.construction_module; tag.recipe.target.agricultural_plot.
+- Outputs: tag.recipe.output.prepared_meal; tag.recipe.output.treated_water; tag.recipe.output.preserved_food; tag.recipe.output.condition_band; tag.recipe.output.diagnosed_fault_clear; tag.recipe.output.module_instance; tag.recipe.output.plot_prepared_state.
+
+**Acceptance and exclusions**
+- Each of the nine recipe IDs must appear exactly once in the matrix. Every functional tag must be declared in this section or reused from the Item Catalog's canonical §6.15.1 vocabulary; no undeclared tag is valid.
+- A recipe tag does not grant a tool, station, material, knowledge, skill, worker, site permission, target eligibility or output capacity. The exact recipe schema and §5.1 readiness/transaction gates remain authoritative.
+- Vehicle repair remains Vehicle-owned and receives no generic recipe tag or tenth recipe. No ammunition manufacturing, medicine crafting, weapon manufacturing or additional construction recipe is introduced.
+- The matrix is Proposed. Typed export, consumer-owner confirmation, static tag/reference validation and runtime compatibility/idempotency tests remain required.
+
 ### 4.3 Vehicle repair ownership exception
 
 Vehicle repair is a specialized action owned by VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md Section 8. It uses the same shared item IDs and atomic reservation/commit rules, but its time, condition gain, fault compatibility and recovery requirements are vehicle-specific. The generic RCP_TOOL_REPAIR_01, RCP_WORKSHOP_REPAIR_01 and other portable-item recipes do **not** repair vehicles and must not be applied to vehicle condition. Vehicle repair does not create new vehicle-part item IDs.
