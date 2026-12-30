@@ -279,6 +279,14 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Normal/fast/stealth speed, camera angle/distance and encumbrance numbers remain Proposed; no contradiction found with stealth fatigue rules or no extra stamina meter.
 - W3 continues with inventory/item weights, vehicle movement/fuel and combat movement modifiers. Overall design remains NOT 100%.
 
+### 3.22 Progress update — 2026-12-30 (inventory, vehicle cargo and combat movement)
+
+- Corrected the medical item category count from five to four actual definitions; total full-game roster remains 50.
+- Clarified that vehicle tank fuel is excluded from cargo capacity while portable fuel containers count as cargo and use standard item weights.
+- Added Proposed compact/long firearm aiming movement penalties (10%/15%); lowered weapons and ready melee weapons do not add passive movement penalties beyond carried weight.
+- Confirmed the player carry model remains weight-based: 20 kg base, +10 kg equipped standard backpack with its own 1 kg weight counted, 10% overload penalty through 125%, and 25% plus fast-movement lock above 125%.
+- No contradiction found among item weights, encumbrance, vehicle cargo and fuel accounting. New firearm aim values remain Proposed. W3 partial; full design NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
