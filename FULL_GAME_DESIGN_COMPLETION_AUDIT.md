@@ -301,6 +301,14 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Confirmed vehicle condition bands and fuel-consumption modifiers align with GDD; fractional fuel/lubricant use is already permitted by Crafting; repair tiers are compatible with condition bands.
 - Weapon damage/recovery and zombie attack/contact timing remain in W3 audit. Overall design remains NOT 100%.
 
+### 3.25 Progress update — 2026-12-30 (weapon damage and zombie attack timing)
+
+- Mapped the five weapon roles to proposed damage ranges consistent with GDD: improvised 15–20, utility melee 20–25, purpose-built melee 30–40, compact firearm 25–35, long firearm 35–45.
+- Retained hit-region multipliers (head 2.0×, torso 1.0×, limbs 0.6×); exact armor/resistance formula remains open.
+- Added a proposed readable zombie attack window: 0.8–1.1 s anticipation, 0.15–0.25 s active contact, 1.1–1.5 s recovery; maximum one validated damage event per attack.
+- Ordinary attack 10 HP and bite 15 HP total remain distinct; infection is incremented exactly once by the validated bite event.
+- W3 remains partial pending melee action timing, armor formula and stagger/interrupt reconciliation. Overall design remains NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
