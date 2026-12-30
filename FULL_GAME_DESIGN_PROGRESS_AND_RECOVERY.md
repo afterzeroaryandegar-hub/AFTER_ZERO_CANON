@@ -5,6 +5,32 @@
 
 ## Current checkpoint
 
+### Checkpoint N — Crop and animal production yield/input arithmetic (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 1e50adfec44b5ec2034b401ed73a40e68467e8cf (Checkpoint M).
+
+**Work completed:**
+- Cross-checked crop yields against 0.5 kg batch and 0.5 FDSU definitions. The documented annualized output range of approximately 0.19–0.45 FDSU per standard plot/day is consistent; two plots at the upper bound supply 0.90 FDSU/day, 4.1% of the 22-member community's 22 FDSU/day demand.
+- Cross-checked animal group output: 1.5–2.5 FDSU per seven-day interval (0.214–0.357/day), with explicit poultry/goat feed and clean-water inputs.
+- Verified irrigation and animal-care water are physical production inputs rather than human WDSU, and the reservation rules prevent double-counting.
+- Checked the 8 FDSU on-site stock cap against crop yields that may exceed it; the design requires valid partial harvest/transfer or leaves produce unharvested, rather than deleting or overfilling stock.
+- Updated W7 and the Full-Game Design Completion Audit with the arithmetic and evidence boundaries.
+
+**Files changed and commits:**
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 948f2a45a4202e6afb9c52c16b3167bff9a1a4b0.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — ddc3fc7bff577089e0db8cc62a78e188a2bd9f89.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint pointer update.
+
+**Validation:** arithmetic and document-level unit review only. No agronomy/nutrition review, simulation, playtest, runtime or performance test was run. All production values remain Proposed.
+
+**Score/status:** 79/100 documented design coverage unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. No Canon or MVP change.
+
+**Unresolved / exact next action:** continue numeric reconciliation across survival item effects, community demand, storage/spoilage and trade/production flows; then review remaining gameplay system baselines.
+
+---
+
 ### Checkpoint M — Community FDSU/WDSU and player-meter scale boundary (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
