@@ -1651,3 +1651,10 @@ The compatibility language in Item Catalog §§6.6 and 6.12 was aligned so it no
 A static parse confirmed exact one-to-one category membership: 50 active IDs, 50 unique category-tag entries, no missing/extra/duplicate IDs. This is document-level validation only; the 50 typed ItemDefinition exports and repository-wide automated validator remain outstanding.
 
 W4.2 remains **2/3**; total documented design coverage remains **97/100**. W7 remains IN PROGRESS; Full Game Design remains OPEN and NOT 100%. No new item identity, compatibility namespace, gameplay effect or MVP feature is added. All tag conventions remain Proposed pending domain-owner and Product Owner review.
+
+## 99. W4.2 50-item functional-tag registry progress — no score change
+Item Catalog §6.15 now assigns 50 per-item functional-tag arrays and declares all 72 unique tag strings plus consumer ownership in §6.15.1. A read-only comparison confirmed exact equality between assigned and registered tag sets, with no duplicate tags within any item row. The focused validator now includes these checks, but has not been run against a local checkout.
+
+W4.2 remains **2/3**. Consumer-owner confirmation, typed machine exports, localized text/assets/rights, remaining vehicle/crop/animal/building fields and repository-wide automated validation remain open. Tags do not replace exact item IDs or owner-domain rules.
+
+**Score:** unchanged at **97/100**; W7 IN PROGRESS; Full Game Design OPEN and NOT 100%. No new item or gameplay behavior was added.
