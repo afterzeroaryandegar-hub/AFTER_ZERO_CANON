@@ -577,3 +577,27 @@ Completed the scenario building-state matrix for all 18 archetypes across the th
 **Current status:** W2's scenario-specific community, cast, building, quest and event availability is now defined at the catalog level. Remaining W2 work is a final named-character crosswalk audit and the last narrative/world integration checks. W5 is in progress with the shared community-state vocabulary; economy, resource, governance and simulation baselines remain open. W1 remains in progress; W3, much of W4, W5, W6 and W7 remain incomplete. Full-game design remains NOT 100%. No implementation is authorized.
 
 **Exact next action:** perform a named-character integrity audit across all MQ/SQ/DE cards and all scenario matrices. Confirm each named character's role, community affiliation, knowledge boundary and availability match CHARACTER_BIBLE.md; remove any stale names/legacy factions or accidental hard prerequisites. Then checkpoint and update the completion audit.
+
+
+### Checkpoint S — Named-character integrity audit across quest/event/scenario documents (2026-12-30)
+
+Completed the named-character and legacy-role cross-check across CHARACTER_BIBLE.md, MAIN_QUEST_CATALOG.md, SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md, WORLD_DISTRICT_BIBLE.md and FACTION_DOSSIERS.md.
+
+**Results:**
+- The seven recurring proposed characters remain the only named core cast: Mara Venn, Elias Rook, Niko Vale, Sera Hale, Tomas Reed, June Mercer and Rowan Pike.
+- All seven have their role, community/service affiliation, knowledge boundary, relationships, arc and continuity policy defined in CHARACTER_BIBLE.md.
+- The world scenario matrix references only those seven names; S01 does not guarantee a named character at the opening, S02 offers the core leaders/service leads as discoverable participants, and S03 permits temporary absence without presuming death or betrayal.
+- Main-quest and side-quest/event cards are intentionally role/function-driven rather than hard-coded to named cast members. This is correct: named people are not universal prerequisites.
+- Corrected one stale reference in MQ-09 that named Greenbelt as though it were a separate faction. It now refers to The Works' food-production unit and retains FAC_FIELD_006 only as a legacy trace ID.
+- Remaining Lifeline/Watchline/Greenbelt references in FACTION_DOSSIERS.md are explicitly labeled as integrated service/work roles, not independent factions. Legacy IDs remain for traceability only.
+- No extra named recurring character, separate medical/security/food faction, or hard-coded all-cast appearance was found in the audited quest/event/scenario references.
+
+**File changed:**
+- MAIN_QUEST_CATALOG.md — removed stale standalone Greenbelt reference from MQ-09.
+
+**Content commit:**
+- ae61a58a5ce69419a1f8349fd292917433a89e2d
+
+**Current status:** W2 is close to completion but remains open for the final whole-narrative consistency pass: verify that the four ending families, MQ-15/16, the character arcs and community succession rules agree after all recent edits. W1 remains in progress; W3 and much of W4/W5/W6/W7 remain open. Full-game design remains NOT 100%. No implementation is authorized.
+
+**Exact next action:** conduct the W2 final narrative integration audit across MAIN_NARRATIVE_OUTLINE.md, MAIN_QUEST_CATALOG.md, CHARACTER_BIBLE.md, FACTION_DOSSIERS.md and FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md. Check all four ending families, no-successor termination, community dissolution/dispersal, NPC leader succession, character arcs, and post-ending continuation for contradictions or undefined state transitions. Fix only concrete issues and checkpoint.
