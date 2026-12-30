@@ -93,6 +93,30 @@ Proposed families:
 
 This is a taxonomy, not a commitment to implement every family in the first release.
 
+### 4.1 Bounded recipe-family roster — PROPOSED
+
+The full-game baseline uses nine recipe/work-order families. This is a functional scope boundary, not a promise of hundreds of individual recipes.
+
+| Recipe family | Representative outputs / actions | Required context |
+|---|---|---|
+| Food preparation | Convert eligible ingredients into a prepared meal | Hand work or food/water processing surface |
+| Water treatment | Make a verified safe-water batch from an eligible source | Food/water processing surface and valid inputs |
+| Food preservation | Preserve eligible produce/ingredients into a shelf-stable batch | Food/water processing surface; valid preservation inputs |
+| General tool repair | Restore a supported hand tool's usable condition | Hand work or general work surface; capability and parts as required |
+| Workshop repair / component assembly | Repair a mechanical/electrical component or assemble a supported utility component | Workshop repair bench; compatible parts and capability |
+| Weapon maintenance | Repair/maintain an existing melee/firearm item | Hand work or workshop bench according to the weapon profile; no new weapon manufacture baseline |
+| Protective gear repair | Restore a supported clothing/protection item | Hand work or general work surface |
+| Basic shelter construction/repair | Build or repair bounded barriers, doors, storage fixtures and simple shelter components | General work surface or valid construction site |
+| Soil/compost preparation | Prepare or apply compost/soil amendment for an eligible plot | Agricultural plot; agriculture system owns production and timing |
+
+**Explicit exclusions from the baseline:**
+- No crafting of special infection medicine or general medicines.
+- No ammunition manufacture, firearm manufacture, attachment/modification tree or weapon tier ladder.
+- No complex industrial production chains, chemical processing or electronics fabrication.
+- No separate station for each recipe.
+- No recipe that creates infinite fuel, food, medicine, metal or other finite resources.
+- Recipe quantities, work durations and exact input substitutes remain Proposed/Needs Validation and are not invented in this roster.
+
 ## 5. Recipe data contract
 
 Every recipe should use a stable identifier and explicit, testable inputs.
@@ -167,17 +191,12 @@ Never complete work twice because of save/load, region activation, or repeated e
 
 Workstations should be introduced only when they create a meaningful spatial or capability constraint.
 
-Proposed station classes:
-- hand work / no dedicated station;
-- general work surface;
-- repair area;
-- mechanical or fabrication station;
-- medical support area;
-- food and water processing area;
-- agricultural support;
-- power/utility installation.
+The bounded full-game proposal uses three actual crafting workstation classes:
+1. **General work surface** — simple assembly, basic tool/gear repair and low-complexity construction components.
+2. **Workshop repair bench** — mechanical/electrical component repair, supported utility assembly and higher-capability maintenance.
+3. **Food/water processing surface** — meal preparation, safe-water treatment and food preservation.
 
-These are functional classes, not approved final names or a mandatory list.
+Hand work without a dedicated station remains valid for simple actions. A medical treatment location is a service location, not a crafting workstation. Agricultural plots and animal enclosures are production sites, not crafting stations. Power/utility installations are construction targets, not separate workstations.
 
 Each station definition may specify:
 - supported recipe tags;
