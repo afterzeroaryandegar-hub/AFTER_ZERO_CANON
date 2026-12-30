@@ -159,13 +159,16 @@ Invariant: neither effect nor item consumption can occur twice if the event is r
 
 ### 5.5 Trade, transport and cargo
 
-**Owner:** Inventory owns physical cargo item/stack quantity and current custody; Economy/Storage owns trade and site-stock transaction records; Logistics owns journey and in-transit transition records. One atomic contract coordinates all three without duplicate physical stock.
+**Owner:** Inventory owns physical cargo item/stack quantity and custody while player- or vehicle-carried/in transit; Economy/Storage owns site stock, reservations and source/destination transaction accounting; Logistics (within Regional Simulation) owns the persistent journey/shipment records, cargo-manifest references and custody-transition provenance. Vehicle owns the physical vehicle and derived load/capacity summary, not cargo quantity or shipment lifecycle. World/District owns route topology. One atomic contract coordinates these owners without duplicate physical stock.
 
 - Trade quotes do not mutate stock.
 - Accepted exchange creates a transaction with explicit source/destination custody.
 - Cargo in transit is not also counted at origin or destination.
 - Local vehicle travel and abstract regional travel are mutually exclusive representations for the same operation.
 - Failed delivery is recorded as returned, still in transit, or lost; never silently duplicated.
+- A manifest is a reference/provenance index, not an independent quantity ledger. Each line resolves to one authoritative Inventory stack/cargo record or Economy/Storage stock lot and exact quantity.
+- A trade agreement owns negotiated terms and obligations; any displayed In Transit/Partially Delivered/Completed delivery status is derived from its linked Logistics shipment outcomes, not a second movement/custody state machine.
+- A journey may carry multiple manifest lines subject to vehicle/carrier capacity; the vehicle's displayed load is derived from the same authoritative cargo records. Local driving and abstract regional travel cannot advance the same journey concurrently.
 
 ### 5.6 Quest and event rewards
 
