@@ -561,6 +561,54 @@ These are guidelines, not final engine import settings.
 - Reuse should be intentional; the same sound should not be used for materially different actions if that confuses the player.
 - Shared assets must be versioned and referenced through stable IDs.
 
+### 15.4 Core gameplay event-to-audio asset manifest — PROPOSED
+
+This manifest maps the minimum full-game audible event families to stable reusable audio asset IDs. It is a production contract, not an asset inventory: no recording, sample, soundtrack, voice or licensed file is claimed to exist. All entries remain UNASSIGNED_NOT_SHIP until §15.1 and §20 rights/provenance evidence is complete.
+
+| Proposed audio asset ID | Source event / authoritative owner | Gameplay stimulus? | Playback contract | Variation / fallback |
+|---|---|---|---|---|
+| sfx.footstep.concrete.v1 | Footstep cadence / Player or NPC locomotion + surface resolver | Yes; strength comes from gameplay surface profile, not clip volume | Short one-shot, cadence controlled by locomotion state | 3–5 variants; generic muted step if surface tag unavailable |
+| sfx.footstep.asphalt.v1 | Footstep cadence / surface resolver | Yes, using asphalt profile | Short one-shot | 3–5 variants; fallback to concrete |
+| sfx.footstep.wood.v1 | Footstep cadence / surface resolver | Yes, using interior wood profile | Short one-shot | 3–5 variants; fallback to generic interior |
+| sfx.footstep.metal.v1 | Footstep cadence / surface resolver | Yes, using metal profile | Short one-shot with bounded resonance | 2–3 variants; fallback to concrete if metal tag unavailable |
+| sfx.footstep.gravel_soil.v1 | Footstep cadence / surface resolver | Yes, using gravel/soil profile | Short one-shot | 3–5 variants; fallback to outdoor generic |
+| sfx.human.exertion.v1 | Validated exertion / Character action | Only if the action class emits a declared human-vocal stimulus | Sparse one-shot, cooldown by actor/action | Shared voice pool; silent fallback if no voice asset |
+| sfx.human.pain.v1 | Health/Combat hit result | Yes only for declared vocalization events; not every damage tick | One-shot with actor/category cooldown | Broad severity variants; nonverbal fallback |
+| sfx.door.open_close.v1 | Portal state transition / Building-Access | Yes only when authored physical action is audible | One-shot per accepted state transition | Door material/size variants; generic mechanism fallback |
+| sfx.door.locked_blocked.v1 | Failed physical interaction / Building-Access | Yes only if a physical impact/handle action occurred; UI rejection alone is not a world stimulus | Short one-shot, deduplicated | Quiet mechanical fallback |
+| sfx.container.open_close.v1 | Container state transition / Inventory-World interaction | Yes when physical movement is audible | One-shot | Small/large container variants; generic fallback |
+| sfx.glass.break.v1 | Committed break event / World-Building | Yes, one event per committed break | One-shot with short bounded tail | Small/large break variants; no repeat on already-broken object |
+| sfx.item.pickup_drop.v1 | Committed custody action / Inventory | Usually no; only emit stimulus for an explicitly audible physical handling action | Short one-shot after commit | Material class variants; quiet UI-only fallback |
+| sfx.melee.swing.v1 | Validated melee action start / Combat | No by default; only emit if Combat declares an audible air-swing stimulus | Short one-shot | Quick/committed action variants |
+| sfx.melee.impact.v1 | Validated hit result / Combat | Yes where the hit/contact event emits sound | One-shot after hit validation | Material/target class variants; no sound-driven damage |
+| sfx.firearm.report.v1 | Validated firearm discharge / Combat | Yes; gameplay strength/direction are emitted by Combat stimulus independently | One-shot with authored tail; spatialized | Compact/long role variants; never substitute music cue |
+| sfx.firearm.reload.v1 | Accepted reload action / Weapon-Inventory | Yes only for declared audible reload actions | One-shot or short sequence | Shared compatible handling variants; no ammo mutation from sound |
+| sfx.zombie.vocal.idle.v1 | Zombie AI vocalization state | Yes only when AI emits a hearing stimulus | Sparse one-shot; actor and category cooldown | Small variant set; silence is valid |
+| sfx.zombie.vocal.detection.v1 | Zombie AI detection/search transition | Yes only when the authored vocal action emits a stimulus | One-shot | Shared family variants; no guaranteed global alert |
+| sfx.zombie.vocal.attack.v1 | Zombie AI attack state | Yes when attack vocalization is emitted | One-shot aligned to AI state, not hit outcome | Anticipation/contact variants; no false hit confirmation |
+| sfx.zombie.vocal.damage.v1 | Validated zombie hit reaction / Health+Zombie AI | Only if the reaction event is audible under its profile | One-shot with actor cooldown | Broad damage-class variants; no extra damage event |
+| sfx.zombie.vocal.neutralized.v1 | Validated terminal zombie state | Optional stimulus only when the terminal event is authored as audible | One-shot | Silence is valid; no repeat on restore |
+| sfx.vehicle.engine.start_stop.v1 | Vehicle operational state / Vehicle | Yes for audible start/stop event | One-shot | Shared engine family with archetype mix variants |
+| sfx.vehicle.engine.loop.v1 | Vehicle running state / Vehicle | Yes as one persistent bounded source state, not per-frame event spam | Loop with distance/occlusion and priority rules | Three archetype mix profiles; stop/release on state change |
+| sfx.vehicle.horn_alarm.v1 | Accepted horn/alarm action / Vehicle | Yes; bounded persistent event with cooldown | One-shot or bounded short loop | One generic horn family; no alarm system expansion |
+| amb.weather.rain.v1 | Environment weather state | Yes only as environmental masking context under the gameplay hearing model | Layered loop with intensity tiers | Low-cost loop fallback; weather state remains authoritative |
+| amb.weather.storm.v1 | Environment weather state | Yes only through declared wind/rain masking parameters | Layered loop; no arbitrary per-frame event | Reduced layer fallback |
+| amb.weather.snow_wind.v1 | Environment weather state | Yes only through declared masking parameters | Loop with low/high intensity tiers | Wind-only fallback |
+| amb.interior.acoustic.small.v1 | Authored acoustic zone / World-Building | No separate stimulus | Lightweight send/zone profile, not a unique looping voice | Neutral dry-room fallback |
+| ui.feedback.confirm_back_error.v1 | UI state / UI | No | Short non-spatial UI cue; respects UI volume | Silent fallback; never heard by zombies |
+| music.state.transition.v1 | Narrative/Threat/Session state transition | No | Adaptive score transition using approved 2–4 s proposed crossfade where appropriate | Silence/ambience fallback; never creates gameplay stimulus |
+
+**Cross-event rules**
+- Gameplay source event identity and audio asset identity are separate. One validated gameplay event may select one audio asset/variant; multiple layers or reverb tails do not create more gameplay events.
+- The gameplay stimulus is computed from authoritative event class, source, position, strength band, directionality, environment and lifetime. It is never computed from playback gain, mute, selected variant, voice priority or audio compression.
+- Audio presentation may be culled, voice-stolen, muted or replaced by silence without changing zombie perception, event state, inventory, damage or world truth.
+- Every continuous source (vehicle engine, weather ambience, machinery where supported) has one bounded source state and update cadence; it must not emit a new gameplay event every frame.
+- Asset variants must not change gameplay stimulus strength unless the authoritative gameplay profile explicitly selects a different event class. A louder recording is not a stronger in-world stimulus.
+- Priority classes are UI, local interaction, actor action, threat-critical, ambience and music. Voice caps and ducking are implementation-tuned under §16; no audio priority may suppress a gameplay event.
+- Each row's asset source, creator/rights holder, commercial-use license, attribution/derivative terms, source file, processed file, format/import settings, loudness review, owner, revision and approval must be populated before release. Until then status is UNASSIGNED_NOT_SHIP.
+
+**Production boundary:** this manifest completes the proposed minimum event-to-asset mapping and fallback behavior. It does not claim any licensed inventory, recording, soundtrack, voice performance, mix, import or performance measurement has been delivered.
+
 ## 16. Performance and memory budget
 
 Audio must be profiled on the target machine: Windows 10, Intel Core i3-1005G1, approximately 4 GB RAM and Intel UHD Graphics.
