@@ -195,6 +195,15 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Weapon/tool/gear repair is mapped to existing recipes; vehicle repair remains system-specific.
 - W4 remains open for loot stock balancing and recipe/scarcity validation; full design remains NOT 100%.
 
+### 3.13 Progress update — 2026-12-30 (finite stock and supply conversion)
+
+- Added FDSU/WDSU as abstract community daily food/water supply units, with explicit physical-item conversion and no confusion with player Hunger/Thirst meter values.
+- Added 18 bounded building stock rows matching the 18 approved building archetypes.
+- Starting home has exactly 2 FDSU + 2 WDSU in every valid scenario; community reserve is scaled per assigned adult.
+- S01/S02/S03 now have explicit essential food/water path fairness rules; special infection medicine remains one entitlement plus fallback.
+- Seeded stock is deterministic and cannot reroll through reload, revisit, waiting or repeated search.
+- W4 remains open for production/consumption and recipe/scarcity reconciliation; overall design remains NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
