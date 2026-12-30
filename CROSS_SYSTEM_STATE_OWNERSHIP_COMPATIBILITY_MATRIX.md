@@ -498,3 +498,18 @@ The field-owner register in §9.1 is extended by the following identity families
 | Regional activity | regional_activity_id, shipment_id / Regional Simulation-Logistics | Macro outcomes preserve cause/time/provenance and cannot reapply committed transfers or consequences. |
 
 All listed IDs remain subject to the shared CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md lifecycle and exact owner/version rules. A reference must carry sufficient world/owner/definition/version context to resolve unambiguously. These rows do not approve namespaces, schema migrations, automatic aliases or MVP fields.
+
+### 5.10 Shipment manifest-line and participant commit contract — PROPOSED
+
+A shipment header is Logistics-owned and identifies world/shipment identity, record-schema version, one source, one destination, one carrier, an optional trade-agreement reference, and an optional active journey/route reference. Each manifest line has a stable key scoped to the shipment, exact item definition/version, positive declared quantity/unit, one exact source lot/stack reference, required condition/batch provenance, and references to reservation, release, delivery, return or loss transactions as they commit.
+
+The manifest's declared quantity is an obligation/reference value, not physical stock. Delivered/returned/lost/remaining quantities are derived from committed Inventory/Economy transaction results; do not maintain duplicate mutable quantity counters. Multiple source lots require multiple lines. One shipment has one destination and one active carrier/journey at a time; multi-leg transshipment is outside the bounded baseline.
+
+**Participant sequence:**
+1. Logistics prepares the shipment and validates all required references/capacities; no stock changes.
+2. Economy/Storage or Inventory reserves the exact source quantity under the shared transaction identity.
+3. At dispatch, the source owner commits release/debit and Inventory commits in-transit custody; Logistics records In Transit only after all required participant results reconcile.
+4. Each partial/full delivery, return or loss is a distinct idempotent transaction for an exact portion. Inventory/Economy commits the physical custody/quantity change; Logistics records the resulting shipment portion/outcome only after participant reconciliation.
+5. Before source release, cancellation aborts and releases reservations. After source release, cargo must receive an explicit delivery, return or causal loss disposition.
+
+The owner of each participant writes only its own domain state. Logistics owns the operation lifecycle/result reference, not physical quantity. Recovery follows §5.9; terminal results are immutable and replay returns the stored result. Exact serialized fields remain implementation-neutral until technical review.
