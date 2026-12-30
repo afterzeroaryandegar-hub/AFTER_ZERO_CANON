@@ -406,6 +406,14 @@ The final decision to include specific bleeding subtypes and numerical rates req
 
 Recovery may involve first aid, treatment facilities, rest, and time. The design should distinguish immediate stabilization from full recovery. Rest should not automatically erase serious injuries. Medical progression and treatment availability should create meaningful value without making the player perform repetitive chores.
 
+### 10.5.1 Bite damage and infection event single-resolution rule
+
+- A validated non-bite ordinary zombie attack applies the GDD ordinary-attack baseline of 10 HP.
+- A validated bite applies **15 HP total**, replacing the ordinary 10 HP attack value; it is not 10 + 15.
+- The same validated bite event increments the unresolved infection-case bite count exactly once. Physical bite damage and infection state are separate effects owned by Health and Survival/Medical respectively.
+- A single contact event must not emit duplicate bite increments because of animation overlap, retries, save/load or multiple collision callbacks.
+- Treating the physical bite wound (6 hours) does not resolve the infection case. Infection treatment follows the separate Suspicious/Active/Critical timing rules.
+
 ### 10.5 Bite and infection boundary
 
 A bite is both a physical injury event and the only approved source of zombie infection. Combat implementation must emit a validated bite event only when an actual bite contact condition is satisfied.
