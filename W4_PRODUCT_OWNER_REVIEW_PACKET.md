@@ -119,3 +119,21 @@ The following remain evidence/production gates and must not be misreported as co
 These gates have owners in the relevant specialist documents and are not reasons to invent more item/building archetypes or expand MVP 0.1. Any discovered contradiction that changes a product-level rule must be recorded as Proposed for the consolidated review.
 
 **Current working status:** W4 content recommendations are now selected for documentation integration; they are not approved Canon. W4 may be closed at specification level only after the cross-document content contract and W7 integration audit pass. Runtime/balance evidence remains a separate production gate.
+
+
+## 6. W4 content deliverable ownership and acceptance map
+
+| Content deliverable | Authoritative owner | Specification acceptance condition | Current document status | Later evidence / production gate |
+|---|---|---|---|---|
+| Item/resource roster and shared units | ITEM_RESOURCE_CONTENT_CATALOG.md; Economy owns stock and conversion | 50 unique active IDs; one matching weight/stack row per ID; cross-domain references resolve | Static ID and weight/stack checks pass | Balance, inventory/loadout and save compatibility tests |
+| Building archetypes and interiors | WORLD_DISTRICT_BIBLE.md; BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md | Finite 18-archetype roster; room/portal/fixture grammar and level briefs do not add archetypes | Crosswalk specified | Authored placement, room-graph and navigation prototypes |
+| Weapons and ammunition | COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md; Item Catalog owns item identities | Five weapon roles; two ammunition families; compatible firearm/ammo pairing explicit | Roster and identity crosswalk specified | Representative loadouts, condition and combat balance tests |
+| Vehicles | VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md; Item Catalog owns shared parts/fuel IDs | Three vehicle archetypes; capacity, fuel, condition, repair, cargo and passenger contracts specified | Proposed quantitative baseline specified | Driving, fuel, cargo, damage and target-hardware tests |
+| Crops and animal groups | AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md | Four crop archetypes and two animal groups; inputs, outputs, cycles and storage limits defined | Proposed baseline specified; water/feed quantities still require balance data | Seasonal production and water/feed balance simulation |
+| Crafting and repair recipes | CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md | Nine bounded recipe families; exact item IDs, inputs, outputs, time, station and interruption rules | Static crosswalk passes | Transaction, interruption, substitution and balance tests |
+| Building stock and scenario fairness | ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md | One deterministic building ledger; 18 stock rows; S01/S02/S03 essential-resource path rules explicit | Design contract specified | Seed-level simulation; reject invalid seeds without spawning stock |
+| Art/localization and exact placements | ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md; UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md; level-design briefs | Content IDs and owner handoff are defined; no unowned product-level content identity | Production mapping remains open | Asset/localization key inventory and authored placement delivery |
+
+**Acceptance interpretation:** a row is specification-complete when its owning document defines the bounded content identity and gameplay contract and cross-references resolve. Runtime simulation, playtests, final asset creation, localization production and save-compatibility evidence are separate production gates; they must not be claimed as completed by this document review.
+
+**W4 closeout candidate:** the content roster and major system contracts are specified and statically cross-referenced. The remaining evidence gates are not blockers to documentation-level completion, but any contradiction found during W7 integration must be corrected before final full-design closure. Proposed content remains pending consolidated Product Owner review.
