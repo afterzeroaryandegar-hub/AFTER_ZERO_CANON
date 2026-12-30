@@ -1608,7 +1608,8 @@ W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. Continue by 
 
 ## 97. W4.2 per-archetype field crosswalk progress — no score change
 
-Three content families now have explicit per-entry field-completeness crosswalks:
+Four content families now have explicit per-entry field-completeness crosswalks:
+- ITEM_RESOURCE_CONTENT_CATALOG.md §6.13 maps all 50 item IDs to Proposed version/status, unit weight, maximum stack, stack/condition policy, primary domain behavior and exact wear thresholds where authored. Localization keys, concrete asset IDs, canonical tags, stable profile references, and per-entry persistence/provenance fields remain unassigned; the matrix is not yet a set of exported typed records.
 - VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §4.0.3 maps all three vehicle archetypes across identity/revision, role, seats, cargo, fuel, operating values, handling, route exclusions, protection, condition, repair, ownership, persistence and UI. Exact collision envelopes, controller curves, acoustic strengths, spawn distribution and production/performance evidence remain UNKNOWN or prototype gates.
 - AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md §6.4.3 maps all four crops across seasonal windows, cycle/yield, outputs, seed, shared irrigation, labor, growth inputs, storage, failure and ownership. Crop-specific stress tolerances, labor quantities, shelf-life/quality decay and exact output distributions remain open.
 - AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md §8.3.2 maps both animal groups across group size, host, feed/water, output cadence, care, lifecycle, storage, ownership, persistence and UI. Exact enclosure geometry/containment, health/production transitions and output distributions remain open.
@@ -1617,6 +1618,6 @@ FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md §7 and Audit W4.2 evidence w
 
 **Score:** W4.2 remains **2/3**; total documented design coverage remains **97/100**. No new species, vehicle archetype, building archetype, module or MVP feature was added. All new numeric profiles remain Proposed; no placement, physical, balance or runtime tests were run.
 
-**Next:** validate the 50 item definitions and 9 representative recipe records row-by-row against their schemas, then close exact building/host anchors and module repair profiles. Keep UNKNOWN values explicit and do not invent production values to force closure.
+**Next:** resolve the 50 item definitions' stable profile/tag/asset/localization and persistence/provenance fields; validate the 9 representative recipe records row-by-row against their schemas; then close exact building/host anchors and module repair profiles. Keep UNKNOWN values explicit and do not invent production values to force closure.
 
 
