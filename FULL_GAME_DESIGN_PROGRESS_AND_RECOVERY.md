@@ -2519,3 +2519,36 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W4 remains IN PROGRESS. Food effects, loadout arithmetic and recipe/condition compatibility have explicit baselines. Final Product Owner review, playtest validation, deterministic loot tuning and full catalog sign-off remain. W5/W7 remain open; overall design is NOT 100%.
 
 **Exact next action:** complete the remaining cross-system audit for perishability/storage and agriculture/animal outputs, then verify all recipe outputs, FDSU/WDSU conversions and scenario stock ranges use the new food profiles without creating duplicated or non-consumable stock.
+
+
+### Checkpoint BP — W4 agriculture, food supply and perishability crosswalk (2026-12-30)
+
+**Work completed:**
+- Bound all four crop archetypes to `item.food.fresh.produce`; eligible output can become `item.food.preserved` through the existing preservation recipe. Crop species remain metadata, not extra item IDs.
+- Bound poultry and goat output explicitly to `item.animal.product.egg` and `item.animal.product.milk`; the two-group/no-slaughter baseline remains unchanged.
+- Verified seven food IDs are present in both Survival bindings and Economy FDSU conversion. Raw ingredients are potential FDSU only when preparation capability, safe water and fuel are available; they are not directly consumable.
+- Reconciled supply-neutral processing: one raw ingredient batch to one prepared meal at the same FDSU; two fresh-produce batches to two preserved packages at the same total FDSU; water treatment preserves volume and credits safe WDSU only after validation.
+- Defined coarse batch freshness: fresh produce/raw ingredients/eggs/milk 72h Fresh + 48h Use Soon; prepared meals 24h + 24h; powered cold storage advances state time at half rate; basic ration and preserved food are shelf-stable. No per-item expiry UI or generic food-poisoning system.
+- Verified meal preparation accepts either field-treated or factory-sealed safe water; repair targets match item condition ownership and utility devices do not gain routine durability.
+- Recorded the crosswalk in the completion audit.
+
+**Files changed:**
+- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md — raw-ingredient potential FDSU and batch spoilage/storage timing.
+- ITEM_RESOURCE_CONTENT_CATALOG.md — spoilage duration reference and exact water/food item semantics.
+- AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md — exact crop and animal output item IDs; resolved storage/output status.
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md — recipe substitutions and repair-target compatibility.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — W4 agriculture/food crosswalk record.
+
+**Commits:**
+- Economy food/storage baseline: `28340893a9e7a8b2843f384ec5241f3970dfa21b`
+- Item Catalog spoilage reference: `7d602a069df22e2d7ecbd5d4300f274457e1cd5b`
+- Agriculture output ID mapping: `738010e31d66d94a8dbd08dd3db707e4833a12eb`
+- Agriculture crop preservation mapping: `25523c875982e825be5d88d268cdc28578057b3a`
+- Economy baseline status: `c66a9b23b99bbe2ec5131d35769dd41b21e92f65`
+- W4 audit update: `bcb82b9743b4817b0f1c2623a9a5933a22579124`
+
+**Validation:** 50 active item IDs; seven food IDs resolve in Survival and FDSU conversion; four crop outputs and two animal outputs map to shared item IDs; nine recipe families remain bounded. Static checks only; no crop/animal simulation, spoilage runtime, seed simulation or balance playtest was run.
+
+**Status:** W4 remains IN PROGRESS. Food production, food effects, storage and FDSU/WDSU ownership are reconciled at specification level. Final Product Owner review, production-balance simulation, deterministic loot tuning and runtime validation remain. W5/W7 remain open; overall design is NOT 100%.
+
+**Exact next action:** audit the final cross-system production and stock loop: confirm crop/animal yields, FDSU/WDSU conversions, farmstead stock caps, spoilage and storage transfers reconcile without duplicated stock or hidden loss. Then identify any remaining stale content references before final W4 sign-off.
