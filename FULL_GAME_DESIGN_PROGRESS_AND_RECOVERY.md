@@ -5195,3 +5195,24 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Status:** active work may continue; this checkpoint is not a pause instruction.
 
+
+### Checkpoint CE — Placed-anchor geometry and evidence contract (2026-12-31)
+
+**Repository:** afterzeroaryandegar-hub/AFTER_ZERO_CANON  
+**Branch:** docs/documentation-organization-2026-12-29  
+**Verified branch HEAD immediately before this recovery-log update:** 1114df5a049bbdde637a9e2021e58440ba9fd666.
+
+**Work completed since Checkpoint CD:**
+- BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md §18.13 now defines the Proposed placed-anchor authoring/evidence contract: world-scoped placed-anchor identity; exact building/graph/local-key binding; explicit coordinate-frame metadata; metre-based transforms and footprints; vertical/clearance envelopes; structural support; collision/navigation/access/egress/camera evidence; module compatibility; separately owned capacity-instance references; evidence ownership; and fail-closed acceptance states. File commit: b8ddaa612a110d70ca3d3e783e6b29ea204960d3.
+- §18.13 includes an 18-row evidence ledger, one row per active building definition and its graph ID/version. All rows are EVIDENCE_NOT_LINKED for placed graph instances, exact transforms/anchor footprints, capacity instances and geometry/traversal evidence. This means no verifiable artifact reference is registered in this GDD ledger; it does not assert that no external blockout work exists. No coordinates, unsupported dimensions or capacity quantities were invented.
+- FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md §7 now indexes Building Catalog §§18.9–18.13 and distinguishes semantic graph/anchor contracts from actual placed-instance evidence. File commit: 9331e241ec27f2aacf8c75536250b18a5d5ae17a.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md §96 records the new contract, evidence ledger and limits. File commit: 18f383352e2cdecbcad540bd0fc8c8940641bb69.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md §99 records the cross-document ownership/evidence boundary and remaining closure work. File commit: 1114df5a049bbdde637a9e2021e58440ba9fd666.
+
+**Focused static check:** 18 unique active building/graph IDs; 18 unique evidence-ledger rows; 20 candidate module-binding rows covering all 12 module definition IDs. This is a document-level identity/row-count check only, not a repository-wide validator or geometry/runtime/QA test.
+
+**Score/status:** unchanged at **97/100 documented design coverage, 3 points withheld**. W4.2 remains 2/3; W7.1 2/3; W7.5 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%. Approved Canon and MVP 0.1 unchanged. No Godot, Python, runtime, save/restore or playtest validation was run.
+
+**Exact next action:** continue W4.2 with machine-readable typed exports and a deterministic static validator, starting from the existing owner schemas and crosswalks rather than duplicating source data. Resolve item/recipe functional tag arrays and remaining localization/assets/rights references; close per-entry vehicle collision/controller/acoustic, crop stress/labor/perishability, and animal enclosure/transition fields. Then validate all IDs, versions, profile/tag/asset references, weights/stacks/conditions/persistence and placed-anchor evidence states. After W4.2 evidence is complete, perform W7.1 exhaustive authority/reference audit and W7.5 independent closeout.
+
+**Status:** active work may continue; this checkpoint is not a pause instruction.
