@@ -213,6 +213,15 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Farmstead on-site food stock cap is 8 FDSU; storage overflow pauses/redirects output rather than deleting it.
 - W4/W5 still require community capacity/reserve sizing, recipe scarcity validation and loot placement reconciliation; overall design remains NOT 100%.
 
+### 3.15 Progress update — 2026-12-30 (community population and reserve capacity)
+
+- Proposed organized population is 18–28 across three communities (initial planning value 22: Common Ground 10, Relay 6, The Works 6).
+- One universal shelter model assigns 28 maximum sleeping slots across the three existing community bases/rest arrangements; no new building archetypes or map areas.
+- Daily community demand is 1 FDSU + 1 WDSU per supported adult; two-day protected reserve, three-day operating target, tradeable surplus only above four days.
+- Recruitment requires a vacant bed and post-recruit two-day reserve; no passive population growth curve.
+- Crop yields were scaled to 20–30 FDSU for potato and 15–22.5 FDSU for other crops per successful plot cycle; animal output remains supplemental.
+- W4/W5 remain open for full economy-loop and scarcity validation; overall design remains NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
