@@ -5537,3 +5537,23 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Exact next action:** fetch and audit the Logistics and any dedicated Inventory source (if separate from Item Catalog), then inspect the entire Matrix §9.1 and Save/Load §4 against the edited source documents. Build a source-to-target discrepancy register with exact sections/fields and explicit disposition. After source-level reconciliation, extend static checks to anchors and stable-ID definition/use, then pursue W7.5 independent closeout. Do not raise the score until the complete evidence set is validated.
 
 **Status:** active work may continue; this is a checkpoint, not a pause instruction.
+
+
+### Checkpoint CQ — W7.1 matrix/save-registry reconciliation and typed zombie restore contract (2026-12-31)
+
+**Verified branch HEAD immediately before this recovery-log update:** fdaa70553ea273dacf8d1cae83c6e550c9cb3d82.
+
+**Work completed since Checkpoint CP:**
+- CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §9.1 now explicitly registers Combat as a cause resolver with no independent durable consequence ledger and Audio as presentation/preferences with gameplay stimuli owned by the declared source/AI contract. Matrix rows specify receiving-owner idempotency and prohibit playback/emitter recreation from replaying stimuli. Commit 78d573fe21cad4c22c2d9d0ccaf27f22fa67bcd7.
+- SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §4 now mirrors those Combat/Audio boundaries and expands Zombie AI's persisted owner record to include actor/archetype, authoritative location/disposition, damage/capability, continuity state, bounded clue/stimulus and simulation-time/version data. Commit 5f2ecff986cbd2abb456d96ecc065d32c3d8bcca.
+- Typed ZombieEncounterRecordV1 in Save/Load §6.6 was updated to the same field family, using already-declared shared types (TypedRef, WorldTime, Version) rather than undefined custom reference types. Commit e4aa8c34702bfe2e9eee55739e37bc27931d83ed, type correction commit 7594d3c732c5c265e5cb3571048c44b65eb4ef02.
+- WORLD_DISTRICT_BIBLE.md §14.2 heading level normalized so it is a peer section, not a nested subsection under §14.1. Commit fdaa70553ea273dacf8d1cae83c6e550c9cb3d82.
+- Targeted read-only verification fetched 16 ownership/source documents. All were readable; no duplicate numbered H2 headings were found in the 16-document set. Matrix and Save/Load Combat/Audio/Zombie rows were confirmed present.
+
+**Validation boundary:** conceptual ownership and typed field-family alignment only. This does not prove concrete wire schema validity, all anchor references, every stable-ID use/definition, Python checker execution, owner approval, runtime restore or failure-injection. No save schema implementation, approved Canon, numeric balance or MVP 0.1 scope changed.
+
+**Score/status:** unchanged at **97/100 documented design coverage**. W7.1 remains 2/3; W7.5 remains 2/3; W4.2 remains 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%.
+
+**Exact next action:** extend W7.1 from conceptual owner alignment to exhaustive reference integrity: (1) audit all explicit Markdown section anchors and file references, (2) enumerate stable IDs and confirm one authoritative definition/owner plus valid uses, (3) reconcile typed owner records and source sections, and (4) correct any proven mismatches. Then update the focused checker only where static evidence is deterministic; local Python execution and runtime tests remain separate validation gates. Do not raise the score on the basis of document additions alone.
+
+**Status:** active work may continue; this is a checkpoint, not a pause instruction.
