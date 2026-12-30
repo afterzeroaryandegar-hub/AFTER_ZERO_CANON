@@ -260,6 +260,11 @@ A **standard plot** is one fixed gameplay planting unit; do not expose square me
 | CROP_CABBAGE | Spring or autumn where climate permits | 60–80 in-game days | 30–45 batches (15–22.5 FDSU) |
 | CROP_TOMATO | Warm-season planting/growth | 60–80 in-game days | 30–45 batches (15–22.5 FDSU) |
 
+**Scale and supply interpretation — PROPOSED:**
+- The yield table is per standard plot, not per farmstead or community. A small farmstead supports one or two standard plots; annualized crop output is approximately 0.19–0.45 FDSU per plot per in-game day across the listed crop/cycle bounds.
+- Two standard plots therefore remain a supplemental source, not a complete community food supply. At the 22-member planning population, community demand is 22 FDSU/day; even two plots at the upper bound provide about 0.90 FDSU/day (about 4.1% of that demand) before storage, interruption and distribution constraints.
+- Community-plot and field-scale production must be represented as additional standard-plot-equivalents with separately valid land, labor, water, protection and storage capacity. Do not silently multiply yields or assume that every community owns such land.
+
 **Yield outcomes:**
 - Failed cycle: 0 output, only when a visible major cause invalidates production (wrong season/climate, prolonged water failure, severe plot damage or loss of required labor).
 - Poor cycle: lower end of the crop's output range, caused by a visible/manageable shortage such as limited water or delayed care.
