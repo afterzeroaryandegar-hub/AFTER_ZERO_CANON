@@ -833,3 +833,34 @@ Completed the next W4 consistency pass across item IDs, combat roles, crop/anima
 **Current status:** W4's core roster and identity crosswalk is consistent. Remaining W4 work: exact per-item weights/stack/condition data, individual recipe input/output quantities and durations, loot placement balancing, and vehicle capacities/fuel/condition values. W3 and W5–W7 remain incomplete; W1 remains in progress. Full-game design remains NOT 100%. No implementation is authorized.
 
 **Exact next action:** define the remaining quantitative content baselines only where they affect player decisions: inventory weights/stack policy, core recipe input/output/duration bands, vehicle fuel/cargo/seat capacity and repair thresholds. Coordinate each value with GDD and system owners; use bounded tables, not dozens of near-identical variants. Then checkpoint.
+
+
+### Checkpoint Z — Proposed item weights, stack limits and inventory load rules (2026-12-30)
+
+Added a complete initial quantitative inventory baseline for the 50-definition full-game item/resource roster.
+
+**Global inventory baseline reconciled to GDD:**
+- Base capacity: 20 kg.
+- One equipped standard backpack: +10 kg capacity; backpack weighs 1.0 kg and counts toward carried weight.
+- Only one active backpack capacity bonus; spare packs do not stack capacity.
+- Above capacity through 125%: 10% movement-speed reduction.
+- Above 125%: 25% movement-speed reduction and sprint/fast movement disabled; slow movement and item transfer/drop remain possible.
+- Weight-based inventory only; no grid, slot puzzle or hidden volume system.
+
+**Per-item data:**
+- Added standardized carried-unit weight and max stack count for all 50 item definitions.
+- Food/water and materials use package/batch units; water is 0.5 L per carried bottle; fuel is 1 L per carried unit; ammo is packaged in 20-round boxes.
+- Tools, weapons, gear, keys, physical records and reusable devices are non-stackable.
+- Fresh/perishable and provenance-sensitive batches stack only when quality/source states match.
+- Static verification: 50 active item IDs, 50 weight rows, 50 unique weight rows, no missing/extra/duplicate mapping.
+
+**File changed:**
+- ITEM_RESOURCE_CONTENT_CATALOG.md — added Section 6.12 with per-item unit weights and stack limits; reconciled Section 4.4, Section 6.6 and open-work wording.
+
+**Content commits:**
+- Proposed 50-item weight/stack table: 7e327ea84880e38b32d2d55ab2638fc9265ab83b
+- Item catalog reference reconciliation: 49c0a49cb18d11fd981d28197908f302d26d983a
+
+**Current status:** The full item roster now has identity, unit weight and stack baseline. All values remain Proposed/Needs Validation. W4 remains in progress for exact condition profiles, recipe inputs/outputs/durations, vehicle capacities/fuel/repair thresholds and loot placement balance. W3 and W5–W7 remain incomplete; W1 remains in progress. Overall full-game design remains NOT 100%. No implementation is authorized.
+
+**Exact next action:** define a compact quantitative recipe sheet for the nine approved recipe families: inputs/outputs, work-time bands, required station/tool/capability, and interruption/refund rules. Use the 50 item IDs and do not create any new item definitions. Exclude medicine/ammunition/firearm manufacture. Then checkpoint.
