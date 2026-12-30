@@ -1618,3 +1618,18 @@ Economy §11.2.1 now defines an explicit qualitative barter evaluation model wit
 The evaluation order is explicit: hard authority/stock/condition/compatibility/route/reserve constraints first; then local need and surplus; then Fair/Favorable/Unfavorable offer classification. Unfavorable exchanges require a recorded emergency, political or relationship rationale. Trust affects credit/delivery confidence; route risk affects delivery terms. Negotiation is capped at one counteroffer. This is sufficient design coverage for W5.4; balance validation remains separate.
 
 **Evidence boundary:** document-level rule review only. No economy simulation, trade exploit test, balance test, scenario playtest or runtime validation was run. Barter/local-accounting remains Proposed pending Product Owner review.
+
+---
+
+## 22. Crop, animal output and production-water scale audit — targeted, PROPOSED
+
+The crop and animal production profiles were checked against Economy's 22-member planning population, FDSU/WDSU conversion, protected water reserve and local storage cap.
+
+- Crop output is approximately 0.19–0.45 FDSU/plot/day across the defined crop/cycle bounds.
+- Poultry and goat groups each produce 1.5–2.5 FDSU per seven days. Together they average 0.43–0.71 FDSU/day, about 1.9–3.2% of 22 FDSU/day community demand; the design correctly treats animal production as supplemental.
+- One plot plus both animal groups averages approximately 0.62–1.16 FDSU/day before losses.
+- Two plots plus one poultry and one goat group require approximately 45.7–81.4 L/day of dedicated production water averaged over the week (rainfall offsets applied to irrigation), separate from 44 L/day human drinking demand. The 22-person protected two-day reserve is 88 L and the three-day operating target is 132 L.
+- The 8 FDSU farmstead storage cap is below a single 15–30 FDSU crop harvest. The cap is local only; excess harvest must remain unharvested or move through explicit capacity-checked transfer to valid alternate storage.
+- The feed input maps to the one catalog identity item.animal.feed, one 2 kg sack; no duplicate feed item namespace is needed.
+
+**Evidence boundary:** arithmetic and static text reconciliation only. No real-world agronomy/husbandry, source-capacity simulation, production scheduling, storage-transfer, spoilage, runtime, save/load, playtest or balance validation was run. All values remain Proposed; no approved GDD or MVP change.
