@@ -526,7 +526,7 @@ The final activity roster depends on the chosen world geography and authored con
 
 ### 9.3 Skill and equipment
 
-Equipment and capability may affect access, efficiency or safety, but avoid a mandatory skill gate for basic gathering. Any tool requirement must be visible before the player commits.
+Equipment and capability may affect access, efficiency or safety, but avoid a mandatory skill gate for basic gathering. Any tool requirement must be visible before the player commits. If a later authored agricultural task explicitly requires a skill or knowledge prerequisite, use Progression's evidence-based learning contract and shared task-readiness gates; do not infer a gate from the activity label.
 
 ## 10. Food processing, preparation and preservation
 
