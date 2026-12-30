@@ -5,6 +5,34 @@
 
 ## Current checkpoint
 
+### Checkpoint T — Construction module content-readiness and husbandry-host gap (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 887813b0b6e22f0d696f196f99b44860426ea4d8 (Checkpoint S Recovery commit).
+
+**Work completed:**
+- Audited the five construction project-definition families and twelve bounded module definitions against the nine-recipe baseline, 50-item catalog, Agriculture husbandry requirements and ownership matrix.
+- Confirmed only RCP_SHELTER_BUILD_01 defines a module-specific construction cost/time baseline: 2 processed-wood bundles + 1 fastener pack for one barrier segment, 120 in-game minutes.
+- Recorded that the other eleven modules still lack module-specific materials, labor effort, build duration, footprint/anchor rules, capacity/effect, durability and salvage data. These values are not inferred from IDs or copied from the barrier recipe.
+- Identified a husbandry-host gap: Agriculture requires enclosure/shelter for both poultry and goat groups, while the module roster contains only a poultry-specific pen and no goat-compatible enclosure/host compatibility rule.
+- Added Construction §11.2.4 as a content-readiness gate and recorded the open gaps in W7 §25 and Full-Game Design Completion Audit §23.
+- Preserved the bounded 12-module proposal; no thirteenth module or implicit compatibility was introduced.
+
+**Files changed and commits:**
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md — 95b8746e07502262a731fb15f93355caea5c5f3a.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 016bc0d5cb9e724602d6e71827efdbaa1491b23c.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 10131588905db807cb3a9fe3cd3ab18b653191ca.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
+
+**Validation:** static document crosswalk only. No module cost/capacity/placement/labor/time/salvage, material reservation, construction runtime, save/load or playtest validation was run.
+
+**Score/status:** 79/100 documented design coverage unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All module proposals remain Proposed. Approved Canon and MVP scope unchanged.
+
+**Unresolved / exact next action:** continue the vehicle cargo, shipment custody and journey resource-path audit. Then return to the open construction module profiles and decide whether the 12-module list can be completed with a generic enclosure compatibility rule without expanding the roster.
+
+---
+
 ### Checkpoint S — Crop, animal output, production-water and storage-scale reconciliation (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
