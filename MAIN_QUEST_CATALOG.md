@@ -261,7 +261,7 @@ On load, resolve dependencies against current world state. Never resurrect a dea
 - **Movement / threads:** III–IV / MN-05, MN-08
 - **Purpose:** Contrast immediate scavenging with the slower work of sustaining a place.
 - **Trigger / prerequisites:** Player encounters a plausible food-supply problem or a site where longer-term production may be viable.
-- **Scenario compatibility:** Optional; use a garden, stored food, trade route, foraging area, or other credible local source. Do not require Greenbelt to exist.
+- **Scenario compatibility:** Optional; use a garden, stored food, trade route, foraging area, or other credible local source. Do not require The Works' food-production unit (legacy FAC_FIELD_006 trace ID) to be active or discovered.
 - **Knowledge state:** Yield, safety, season, labor, and storage limits should be discoverable. No guaranteed harvest or limitless resource loop.
 - **References:** The Works' food-production unit (legacy trace ID FAC_FIELD_006 only); production plot or food store in the Outskirts, with local growing where plausible; food, weather/season, storage, labor, and trade systems.
 - **Approaches:** Scavenge immediate food; protect an existing source; trade; help establish a small production effort if the full game systems support it; delegate; relocate or remain independent.
