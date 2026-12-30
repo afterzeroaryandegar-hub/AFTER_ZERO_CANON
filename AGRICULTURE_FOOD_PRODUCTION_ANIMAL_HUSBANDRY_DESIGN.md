@@ -1006,6 +1006,14 @@ Rules:
 - Unknown content versions fail safely or use an explicitly approved compatibility rule; no speculative migration is allowed.
 - Distant production can be advanced by elapsed authoritative time using deterministic, bounded calculations.
 
+### 17.1 Crop/animal process versus physical output ownership — PROPOSED
+
+Agriculture/Husbandry owns plot/crop-cycle identity and progress, crop archetype/version, soil/plot process state, animal-group identity/count/care/health process state, assigned production work and the unique harvest/production claim. It does not own a second physical food quantity or post-harvest freshness clock.
+
+On harvest/production completion, Agriculture emits one uniquely identified output claim. Crafting/Production owns any processing work order and its inputs/output claim. The destination owner creates the physical output exactly once: Economy/Storage for site/settlement stock, Inventory for player-carried custody. Economy/Storage owns food batch identity, freshness exposure and spoilage regardless of custody; Inventory carries quantity/custody and references that batch. Logistics owns shipment/journey and custody transition, not cargo quantity.
+
+A save during harvest, feeding, processing or delivery restores one pending transaction or one committed outcome. Replayed process completion cannot create a second output, consume feed twice or duplicate a cargo custody location. Active/near/distant fidelity transitions preserve one crop/animal process identity and cannot run the same interval in both local and aggregate representations. No numeric production rates or approved balance values are changed.
+
 ## 18. Simulation and performance
 
 The target hardware is a low-end Windows PC baseline. Food production must not add expensive per-frame simulation.
