@@ -70,7 +70,7 @@ The initial gap register above is retained for traceability, but the following d
 | Package | Current status |
 |---|---|
 | W1 | Design-specified — scoped authority order, approval/coverage/evidence statuses, full-game vs GDD completion boundary, MVP protection and player-facing system inventory documented; W7 performs final integration |
-| W2 | In progress — core cast, communities, quest/event rosters and city archetypes drafted; scenario/ending continuity and remaining world details still required |
+| W2 | In progress — three-scenario start-state matrix, seven-character cast, 16 main quests, 5 side-quest templates, 13 event archetypes and four ending families are documented; opening date/season and final truth/continuity review remain |
 | W3 | Design-specified with Proposed values — survival, injury, infection, zombie behavior, combat, movement, inventory, vehicles and cross-system ownership have baselines; final integration is W7 work |
 | W4 | In progress — building archetypes drafted; item, weapon, equipment, vehicle, crop/animal and other finite catalogs remain |
 | W5 | Pending — community/economy/long-term simulation details |
@@ -400,6 +400,16 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - No duplicate weather penalty, second calendar, or new real-world geography was introduced.
 - **W6 status: DESIGN-SPECIFIED WITH PROPOSED VALUES**, pending W7 integration and final Product Owner review. This is not Canon approval or asset/production completion.
 - Overall full-game design remains NOT 100%.
+
+### 3.32 Progress update — 2026-12-30 (W2 character/ending integrity)
+
+- Cross-checked the seven named character proposals against the three scenario start-state matrix, main-quest availability/fallback rules, four ending families and succession rules.
+- Confirmed scenario start-state authority is WORLD_DISTRICT_BIBLE.md §13.1; no second character-presence matrix is needed.
+- Clarified Character Bible §20.5: future successor identities and each named character's final fate are intentionally not prewritten; they emerge from valid world state and causal events.
+- Added Character Bible §20.6: no named character is a hard prerequisite for a critical quest or ending; none is guaranteed to survive or qualify as successor; death/absence/missing are distinct states.
+- Clarified MQ-15: player-character death requires a real eligible successor for continued play; NPC leader/service succession is a separate institutional process and cannot substitute for a player successor.
+- Confirmed END-A–END-D remain the only ending families; generational succession and open-world play are continuation states, not additional endings.
+- W2 remains in progress pending selection of the opening season/date and final truth/continuity audit. Overall design NOT 100%.
 
 ## 4. Director-led completion method
 
