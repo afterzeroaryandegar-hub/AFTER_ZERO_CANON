@@ -864,3 +864,39 @@ Added a complete initial quantitative inventory baseline for the 50-definition f
 **Current status:** The full item roster now has identity, unit weight and stack baseline. All values remain Proposed/Needs Validation. W4 remains in progress for exact condition profiles, recipe inputs/outputs/durations, vehicle capacities/fuel/repair thresholds and loot placement balance. W3 and W5–W7 remain incomplete; W1 remains in progress. Overall full-game design remains NOT 100%. No implementation is authorized.
 
 **Exact next action:** define a compact quantitative recipe sheet for the nine approved recipe families: inputs/outputs, work-time bands, required station/tool/capability, and interruption/refund rules. Use the 50 item IDs and do not create any new item definitions. Exclude medicine/ammunition/firearm manufacture. Then checkpoint.
+
+
+### Checkpoint AA — Quantitative recipe and work-order baseline (2026-12-30)
+
+Added a representative quantitative recipe sheet for the nine approved recipe families.
+
+**Nine recipe IDs and baselines:**
+- RCP_FOOD_MEAL_01 — one raw ingredient batch + one treated-water bottle + 0.10 fuel unit → one prepared meal; 20 in-game minutes.
+- RCP_WATER_TREAT_01 — two untreated-water bottles + 0.25 fuel unit → two treated-water bottles; 20 minutes.
+- RCP_FOOD_PRESERVE_01 — two fresh-produce batches + 0.25 fuel unit → two preserved-food packages; 45 minutes.
+- RCP_TOOL_REPAIR_01 — one mechanical-component pack + 0.10 lubricant unit → one condition-band restoration on a supported tool; 30 minutes.
+- RCP_WORKSHOP_REPAIR_01 — one mechanical + one electrical + one metal-component pack → one condition-band restoration on a compatible device/component; 60 minutes.
+- RCP_WEAPON_MAINT_01 — one metal-component pack + 0.10 lubricant unit → one condition-band restoration on one existing weapon; 45 minutes.
+- RCP_GEAR_REPAIR_01 — one textile bundle + 0.50 fastener unit → one condition-band restoration on supported soft gear; 30 minutes.
+- RCP_SHELTER_BUILD_01 — two processed-wood bundles + one fastener pack → one small barrier/door/storage-fixture build segment; 120 minutes.
+- RCP_COMPOST_PLOT_01 — one compost sack → one small plot preparation action; 30 minutes.
+
+**Rules and validation:**
+- Every referenced input/output ID was checked against the active 50-item roster; no missing item ID was found.
+- Fractional consumption is permitted for bulk fuel/lubricant/fastener resources; UI must present measured quantities without unnecessary decimal noise.
+- Recipe outputs are existing catalogued items or condition/world-state changes; no new item identity is introduced.
+- No medicine/special infection medicine crafting, ammunition/firearm manufacture, attachment tree, industrial production chain or infinite resource loop.
+- Inputs are reserved before work. Cancellation/interruption returns only unconsumed inputs; completed output/effect commits exactly once.
+- Work time is authoritative in-game time and pauses if the required worker/station/site becomes invalid.
+
+**File changed:**
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md — added Section 4.2 with nine quantitative representative recipes and updated the open-design list.
+
+**Content commit:**
+- b72883d27b69e17019135f2eb22fb33b906d505f
+
+**Static check:** 9 recipe rows; 15 distinct item IDs referenced; all 15 exist in the 50-definition roster; no missing item ID.
+
+**Current status:** W4 now has the proposed 50-item roster, 50 weight/stack rows, nine recipe families and representative quantities/durations, three workstation classes, four crops, two animal groups, three vehicles, 18-building distribution and finite/renewable source model. Remaining W4 tasks include validating the quantitative baselines, defining condition bands where meaningful, and tuning vehicle capacities/fuel/repair and loot placement. W3 and W5–W7 remain incomplete; W1 remains in progress. Full-game design remains NOT 100%. No implementation is authorized.
+
+**Exact next action:** complete the vehicle quantitative baseline: cargo weight limits, passenger protection/seat rules, fuel capacity and distance-consumption bands, condition/repair thresholds and recovery limits for the three archetypes. Keep the three archetypes only and align every numeric value with the 20 kg player inventory baseline and the compact city road topology.
