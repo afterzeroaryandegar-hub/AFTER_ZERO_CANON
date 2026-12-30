@@ -1,0 +1,172 @@
+# AFTER ZERO — W7 Whole-Design Integration Review
+
+- Version: 0.1
+- Status: **IN PROGRESS — DOCUMENTATION REVIEW; NOT CANON APPROVAL**
+- Review date: 2026-12-30
+- Branch: `docs/documentation-organization-2026-12-29`
+- Authority: `GDD.md`, `DECISIONS.md`, `MVP.md`
+- Purpose: record the final cross-workstream integration review required by W7. This dossier distinguishes verified document consistency, Proposed design baselines, genuine design gaps and later implementation/validation evidence.
+
+## 1. Review method and limits
+
+The review compares product authority and the current specialist design set. A finding is marked:
+- **Consistent:** the checked documents express compatible rules and ownership.
+- **Proposed:** the rule is specified for design completion but remains subject to consolidated Product Owner review.
+- **Open design gap:** a material product/system rule is absent, contradictory or not sufficiently bounded.
+- **Production evidence:** implementation, simulation, playtest, asset/localization or runtime proof is required later and is not a documentation-completion claim.
+
+This is an incremental W7 dossier. It is not yet a paragraph-by-paragraph audit of all specialist documents, an executable catalog validator, a runtime test, or final design closure.
+
+## 2. Product identity and authority
+
+### 2.1 Approved product identity — CONSISTENT
+
+- AFTER ZERO remains a single-player, fully offline 3D zombie survival / exploration / community / legacy game.
+- The approved primary camera remains Elevated Third-Person Oblique with isometric readability and free camera rotation; first-person and over-the-shoulder are not the primary camera.
+- The approved visual identity remains Stylized Realistic 3D. Pixel Art, generic low-poly, voxel and 2D are not substitutes for the main identity.
+- Current production platform remains Windows PC. Android, consoles, online services, cloud accounts and microtransactions remain outside the current scope.
+- The world remains one compact, fully fictional city. Real city/country reconstruction and elaborate geographic backstory are not required.
+- The player is an ordinary survivor, not a mandatory pre-established hero or class.
+
+**Sources checked:** GDD §§1–4, 19; DECISIONS D-002–D-011 and D-014; GAME_IDENTITY.md; Art/Visual Bible §§1–3; Combat §§2 and 5; World District Bible §§2–4.
+
+### 2.2 Authority and proposal handling — CONSISTENT
+
+- GDD and DECISIONS remain product authority; MVP.md controls MVP scope.
+- G-006 authorizes autonomous drafting, selection of bounded director recommendations and cross-document reconciliation without item-by-item approval pauses.
+- G-006 does not convert Proposed material into Approved Canon and does not authorize implementation or MVP expansion.
+- Proposed design will be reviewed by the Product Owner as one consolidated package.
+
+**Sources checked:** DECISIONS.md G-001–G-006; W4 and W5 review packets; Documentation Review and Production Order.
+
+## 3. World, narrative, character and faction continuity
+
+### 3.1 City and community structure — CONSISTENT / PROPOSED DETAILS
+
+- The active city design uses four functional map areas; service categories are not extra districts.
+- Exactly three primary communities are represented in the current full-game proposal: Common Ground (`FAC_COMM_001`), Relay Network (`FAC_LOG_002`) and The Works (`FAC_WORK_004`).
+- Medical, watch/security and food-production functions remain integrated services/work roles, not extra primary factions.
+- The active city building roster remains 18 archetypes. Legacy candidates, room types, visual variants, landmarks and POIs do not add building archetypes.
+- Three starting scenarios use the same compact city and starting-home anchor; they vary authored access, threat and resource conditions rather than creating separate maps.
+
+**Sources checked:** GDD world/community sections; World District Bible §§3–7 and 13; Faction Dossiers §§3–7; Building/Interior/Landmark Catalog §18; Narrative Outline §10.
+
+### 3.2 Narrative and ending structure — CONSISTENT / PROPOSED DETAILS
+
+- GDD's four-stage narrative structure is preserved. The five movements in Main Narrative Outline are sub-phases, not five separate acts.
+- Exactly four ending families are defined: END-A through END-D.
+- Generational succession and open-world continuation are continuation states, not additional ending families.
+- The main quest catalog references the same three primary communities and does not require every quest or alliance for an ending.
+- Cause/origin of the collapse and infection remains intentionally unknown where not needed by player-facing narrative truth; no speculative explanation is silently promoted to Canon.
+
+**Sources checked:** GDD narrative sections; Main Narrative Outline §§1–12; Main Quest Catalog; Narrative Content Bible; World Timeline Truth Ledger.
+
+### 3.3 Character and legacy rules — CONSISTENT / PROPOSED DETAILS
+
+- A successor is a distinct person, not a copy of the deceased player character.
+- Personal memory, private relationships, traits and personal proficiency do not transfer automatically.
+- Shared records, taught knowledge, institutions, facilities and eligible material inheritance may persist through explicit rules.
+- Community succession transfers defined authority/responsibilities only; it does not transfer the former leader's private state.
+- If no eligible successor exists, no artificial successor is created; the run ends with a legacy/world summary.
+
+**Sources checked:** GDD legacy sections; Character Bible; Progression/Skills/Knowledge; Community Simulation; Main Narrative Outline §§11–12; Persistence.
+
+## 4. Survival, combat and infection integration
+
+### 4.1 Core survival and infection — CONSISTENT
+
+- Zombie Infection remains bite-only and separate from General Illness.
+- One unresolved bite is Suspicious; two to four are Active; five or more are Critical.
+- The first validated bite starts the 24-hour pre-critical deadline; later bites do not reset it.
+- Active/Suspicious doctor treatment takes 12 hours and must finish before the deadline and before the count reaches five.
+- Special infection medicine treats Suspicious, Active or Critical immediately.
+- Critical has a 48-hour window; only special medicine works; expiry is fatal and irreversible.
+- Cold danger remains below 5°C; heatstroke danger remains above 30°C.
+- General Illness and injury durations are separate from infection timing.
+
+**Sources checked:** DECISIONS D-009; GDD survival sections; Player Survival/Health/Medical §§3–9 and 14; Combat §§10 and 18; Economy special-medicine entitlement; Item Catalog §7.
+
+### 4.2 Combat and zombie identity — CONSISTENT
+
+- Combat is not mandatory; stealth, avoidance and escape remain valid choices.
+- No second Stamina meter is introduced; combat uses the existing fatigue/health rules.
+- Zombie perception, sound stimuli and audio presentation remain separate: audio mix/mute does not alter gameplay hearing.
+- Zombie window-entry remains prohibited; window traversal or building access must use explicitly authored player rules.
+- Weapon roster remains five roles and two ammunition families; compatibility is explicit.
+
+**Sources checked:** GDD; Combat §§3–8, 12–13; Zombie AI; Audio Bible; Building/Interior Access; Item Catalog.
+
+## 5. Content, economy and community integration
+
+### 5.1 Content identity — CONSISTENT
+
+- The active item roster contains 50 unique IDs and the Item Catalog has 50 matching weight/stack rows.
+- Economy, Agriculture and Crafting item references checked in the latest pass all resolve to active IDs.
+- The active building archetype roster is 18; legacy candidates and room/visual variants do not expand it.
+- The current proposed content baselines include three vehicle archetypes, four crop archetypes, two animal groups and nine representative recipe families.
+
+### 5.2 Economy and production — PROPOSED / PARTIALLY RECONCILED
+
+- The proposed community planning baseline is 1 FDSU and 1 WDSU per supported adult per in-game day.
+- The current Proposed WDSU interpretation is 2.0 L safe drinking-water equivalent; a 0.5 L safe/treated bottle contributes 0.25 WDSU while available for drinking.
+- Irrigation and recipe water are production draws from physical stock. Reserved water is excluded from accessible/unreserved WDSU once; it cannot be counted simultaneously for drinking and production.
+- Food processing and preservation preserve FDSU totals; crop/animal outputs map to active catalog IDs.
+- Small-farmstead crop output is supplemental: one standard plot is approximately 0.19–0.45 FDSU/day when annualized; two plots provide up to about 0.90 FDSU/day, approximately 4.1% of 22-member community demand before interruptions/storage/distribution constraints.
+- Crop-specific irrigation quantities and animal-group clean-water quantities remain explicit balance-data gaps. They are not free or implicit inputs.
+- Barter/no universal currency, community governance models, population/reserve values and management UX remain Proposed for consolidated Product Owner review.
+
+**Sources checked:** Economy §§7–10, 12, 17–22; Agriculture §§6, 8, 10–12, 15; Crafting §§4–7, 17; Community Simulation §§4–5, 19–21; Item Catalog §§6, 8–14; Ownership Matrix.
+
+## 6. Environment, presentation and persistence
+
+### 6.1 Environment and calendar — CONSISTENT / PROPOSED DETAILS
+
+- Session/Time owns the single authoritative world clock; Environment consumes it and does not run a parallel calendar.
+- Gregorian and Solar Hijri are display calendars over the same time sequence.
+- Human cold/heat boundaries remain distinct from crop-specific climate requirements.
+- The temperate four-season climate and opening date/season/weather are Proposed; no second weather clock or duplicate environmental modifier is introduced.
+
+**Sources checked:** World Environment/Weather/Seasonal System; World Timeline Truth Ledger; Survival; Agriculture; Specialist Register.
+
+### 6.2 UX, art and audio — CONSISTENT / PROPOSED DETAILS
+
+- The UI presents actionable information without permanent meters for every system or per-survivor micromanagement.
+- Essential gameplay information must not depend on only one sensory channel.
+- Art and animation reflect authoritative gameplay state; visual effects do not independently apply damage, transfer stock or change collision/perception.
+- Audio presentation is not simulation truth; accessibility controls do not change gameplay stimulus behavior.
+- Final layouts, asset inventory, localization order, VO scope and exact mappings remain production deliverables.
+
+**Sources checked:** UX/UI Spec; Art/Visual/Animation Bible; Audio Soundscape Bible; Combat; Zombie AI; Community Simulation.
+
+### 6.3 Persistence and state ownership — CONSISTENT AT DOCUMENT LEVEL
+
+- Each persistent state has one authoritative owner; Persistence serializes/reconciles but does not become the gameplay owner.
+- Inventory owns physical item quantity, condition and custody; Economy owns site/settlement stock projections, reservations, trade and spoilage scheduling.
+- Community owns membership, sleeping assignment and support responsibility; Character owns personal identity, memory and proficiency.
+- Session/Time owns the authoritative clock; domain systems consume it.
+- Transactions must be atomic/idempotent; save/load must not duplicate items, people, reservations, deliveries or outcomes.
+- Full-game persistence remains Proposed and separate from the approved MVP save contract. No schema migration is authorized by this review.
+
+**Sources checked:** Cross-System Ownership Matrix; Persistence Design; Economy; Community; Regional Simulation; Item Catalog; Technical Architecture.
+
+## 7. W7 open findings and required resolution
+
+| ID | Finding | Status | Owner / next action |
+|---|---|---|---|
+| W7-01 | Proposed content and numeric baselines require consolidated Product Owner review | Proposed, not a design blocker | Director: compile final review dossier; Product Owner: review consolidated proposals |
+| W7-02 | Crop-specific irrigation and animal-group clean-water quantities are not numerically baselined | Open quantitative design/balance gap | Agriculture + Economy: define bounded input profiles at standard-plot/group scale |
+| W7-03 | WDSU 2.0 L interpretation needs representative survival/community balance validation | Proposed / Needs Validation | Survival + Economy: verify adequacy and gameplay pacing; retain separate player Thirst effects |
+| W7-04 | Deterministic S01/S02/S03 stock/resource-path guarantees have not been simulated | Production evidence | Economy/World/QA: seed-level simulation; no runtime evidence claimed |
+| W7-05 | Proposed food restoration/freshness, item weights, vehicle, weapon/condition and economy balance values need prototype/playtest evidence | Production evidence | Owning system + QA |
+| W7-06 | Asset/localization keys, final authored placements and room-graph prototypes remain production deliverables | Production deliverable | Art/UX/Level Design |
+| W7-07 | Automated content-ID validator and runtime save/content compatibility evidence do not yet exist | Production/technical evidence | Content/Persistence/QA; no schema expansion implied |
+
+No other product-identity, narrative/faction-count, infection-timing or major ownership contradiction was found in the specific W7 subset reviewed in this pass. This is not yet a claim that all specialist paragraphs have been exhaustively audited.
+
+## 8. W7 status
+
+**W7 remains IN PROGRESS.** The first integration pass found and corrected stale catalog counts and obsolete workflow guidance in repository status documents. The checked product identity, narrative/character continuity, survival/infection, content identity, production-water ownership, UX/art/audio and persistence boundaries are internally aligned at document level, with Proposed values and evidence gaps explicitly preserved.
+
+**Next review pass:** inspect the remaining specialist-document open sections and cross-system interfaces for unassigned ownership, conflicting terms, incomplete state transitions and unbounded core mechanics. Update this dossier and the completion audit after each meaningful pass.
+
+**Completion boundary:** no implementation, runtime validation, balance proof, QA execution, MVP expansion or Canon approval is claimed.
