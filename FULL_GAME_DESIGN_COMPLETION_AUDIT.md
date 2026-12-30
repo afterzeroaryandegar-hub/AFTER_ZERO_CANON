@@ -1531,3 +1531,11 @@ The 50 unique active item/resource definitions in ITEM_RESOURCE_CONTENT_CATALOG.
 The Main Quest and Side Quest/Dynamic Event catalogs contained no literal item.* tokens in this scan. This is not itself a gap: rewards and consequences must resolve through their declared domain transaction owners rather than creating a second item authority in narrative documents.
 
 **Evidence boundary:** text-token comparison against the active catalog section only. No exhaustive all-file reference scan, typed schema validation, recipe execution, loot-generation check, transaction replay, runtime, save/load, migration, balance test or playtest was run. The result is targeted evidence, not proof of full catalog correctness or production readiness.
+
+---
+
+## 20. Vehicle fuel identity and unit reconciliation — targeted, PROPOSED
+
+VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §6.2 now explicitly references the one active fuel definition, item.material.fuel. ITEM_RESOURCE_CONTENT_CATALOG.md §6.12 defines its standard unit as one litre in a valid container (0.75 kg; stack limit ten). All three proposed vehicle archetypes use this same fuel definition. The tank/consumption pairs yield 250 km nominal full-tank range by arithmetic: 20/8×100, 30/12×100 and 25/10×100.
+
+This closes a documentation-level identity/unit ambiguity only. It does not validate actual range, handling, fuel scarcity, vehicle mass, refueling UX or performance. No runtime or playtest evidence was produced; all values remain Proposed.
