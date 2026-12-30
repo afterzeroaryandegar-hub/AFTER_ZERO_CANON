@@ -180,7 +180,6 @@ def main() -> int:
         "tag.category.tools_field_equipment": 4,
         "tag.category.weapons_ammunition": 7,
         "tag.category.clothing_protection": 6,
-        "tag.category.glothing_protection": 0,
         "tag.category.utility_access_information": 5,
         "tag.category.agriculture_animal": 5,
     }
