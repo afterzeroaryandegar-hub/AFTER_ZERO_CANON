@@ -1076,3 +1076,20 @@ Created W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md as the dedicated integration dossi
 **Validation:** static comparison against GDD §17 and the specialist progression taxonomy. No gameplay balance test or Product Owner approval.
 
 **W7 finding:** skill taxonomy now aligns with the GDD's six-domain proposal. Continue reviewing other open sections for stale status or direct cross-document contradictions.
+
+
+### 3.70 W7 stale specialist checklists and content-count correction (2026-12-30)
+
+Updated three specialist references that still described completed content work as future design tasks or carried outdated counts:
+- CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md now records 50 active item IDs / 50 matching weight-stack rows and 18 active building archetypes, replacing stale 43/27 figures. Its remaining validator, stable-ID assignment, transaction and persistence tests are correctly classified as implementation gates.
+- ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md now points to the populated 50-definition catalog and the existing Economy distribution/seed contract rather than asking the team to create duplicate full-game entries, unit conventions or a second distribution table.
+- BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md now references the controlling 18-archetype crosswalk and treats interior kits, authored placements, component tuning and runtime validation as production tasks.
+
+**Files changed and commits:**
+- CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md — 02592042f81122371e6bba53813e3920ea096ffe
+- ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md — 38e93c9f887751e889ba0095eb2513d914a6b371
+- BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md — b52c2e60244e087ff4230f572d6bb74e49a30a3f
+
+**Validation:** static document/status review. No automated validator, runtime identity assignment, save/load test or level prototype was run.
+
+**W7 finding:** obsolete checklist items are now separated from genuine production gates; no new item or building archetype was introduced.
