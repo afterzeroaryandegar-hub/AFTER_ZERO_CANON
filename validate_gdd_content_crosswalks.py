@@ -158,8 +158,8 @@ def main() -> int:
             errors.append(f"module JSON initial integrity invalid: {module_id}")
         repair = record.get("repair_profile", {})
         source_repair = source_repair_rows.get(module_id, [])
-        source_profile_id = re.search(r"construction\\.module\\.repair\\.def\\.[a-z_.]+\\.v1", source_repair[1]) if len(source_repair) > 1 else None
-        source_faults = set(re.findall(r"fault\\.module\\.[a-z_.]+", source_repair[2])) if len(source_repair) > 2 else set()
+        source_profile_id = re.search(r"construction\.module\.repair\.def\.[a-z_.]+\.v1", source_repair[1]) if len(source_repair) > 1 else None
+        source_faults = set(re.findall(r"fault\.module\.[a-z_.]+", source_repair[2])) if len(source_repair) > 2 else set()
         if not source_profile_id or repair.get("repair_profile_id") != source_profile_id.group(0):
             errors.append(f"module JSON repair profile mismatch: {module_id}")
         if set(repair.get("fault_ids", [])) != source_faults or len(repair.get("fault_ids", [])) != len(source_faults):
