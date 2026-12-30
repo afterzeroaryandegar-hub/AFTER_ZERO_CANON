@@ -40,15 +40,15 @@ This is stricter than merely having all GDD headings populated. It does not requ
 | Product identity and core loop | Strong approved foundation | Reconcile any remaining proposed details; keep GDD as concise authority |
 | Narrative and world truth | Main narrative framework, 16 main-quest functions, 5 retained side-quest templates, 13 active dynamic-event archetypes, 4 proposed ending families and a 7-person proposed recurring cast are documented; detailed outcome/continuation conditions remain incomplete | Reconcile scenario-specific character availability, ending conditions, succession/no-successor outcomes and the final narrative state matrix; preserve intentional mysteries |
 | Characters and factions | Seven named recurring character proposals and exactly 3 primary communities are documented; medical, watch and food-production roles are integrated services, not extra factions | Complete scenario presence/absence and succession checks; reconcile relationships and character fates with endings; all names remain Proposed pending final review |
-| City and level content | Four connected city areas and a finite 18-archetype building roster are proposed; medical is one small Central/Commercial center and security has no separate district | Complete the area landmark/route crosswalk, building occupancy/ownership by scenario, and selected interior/access assignments without expanding geography |
-| Items and resources | Catalog framework and candidate entries exist | Select a finite full-game roster; specify use, weight, stack, condition, rarity/source, substitutions and system links |
-| Survival, health and infection | Core rules exist; curves and several edge cases remain Proposed | Complete numeric baselines, state transitions, treatment rules, recovery, injury interactions and seed-safe special-medicine access |
-| Zombies and combat | One zombie identity and broad behavior exist; tuning and weapon content remain Proposed | Complete perception, memory, search, movement, damage, attack, stagger/injury, stealth and weapon profiles |
+| City and level content | Four connected city areas, three scenarios and a finite 18-archetype roster are reconciled; scenario occupancy/access and quest/event fallbacks are specified | Exact building-instance counts/placement, unique landmark assets, room graphs and area performance remain level-design/prototype work |
+| Items and resources | 50 active item/resource definitions, nine recipe families, food/medical/equipment profiles, deterministic building-stock resolver and FDSU/WDSU mappings are cross-reconciled | Final Product Owner roster review, stock/loot simulation, asset/localization keys, save compatibility and balance/prototype validation remain |
+| Survival, health and infection | Core state/medical/infection rules, special-medicine entitlement, seven food profiles and batch freshness baselines are specified | Final balance, spoilage/playtest validation and edge-case integration remain |
+| Zombies and combat | One zombie identity, behavior baselines, five weapon roles, two ammunition families and one-to-one compatibility are specified | Final damage/accuracy/sound/AI tuning and combat playtests remain |
 | Skills and knowledge | Framework only; bands/effects remain Proposed | Select skill domains, progression rules, knowledge acquisition, survivor capability effects and caps |
 | Community and succession | High-level principles exist; many mechanics Proposed | Complete recruitment, roles, needs, relationships, trust, autonomy, governance, population limits, death, eligibility and inheritance |
-| Economy and crafting | Architecture exists; values/catalogs/rules remain Proposed | Complete resource economy, barter/pricing, production, recipes, stations, repair, construction, storage and scarcity |
-| Agriculture and animals | Proposed model only | Decide whether animals are included in full-game scope; define bounded crop/animal roster, cycles, yields, labor, water, storage and risks |
-| Vehicles | Broad role families proposed | Select exact initial roster and define fuel, condition, capacity, access, repair and gameplay utility |
+| Economy and crafting | Nine recipe families, FDSU/WDSU conversions, deterministic building stock, scenario fairness and batch storage rules are specified | Currency/market decisions, final stock balance, recipe playtests and production-system sequencing remain |
+| Agriculture and animals | Four crop archetypes and two animal groups have mapped outputs, proposed yields, feed/output cadence and storage rules | Production/yield balance, seasonal simulation and labor/demand validation remain |
+| Vehicles | Three vehicle archetypes have proposed seat/cargo/fuel/consumption/range/speed/condition baselines | Instance distribution, route utility, repair/fuel balance and prototype validation remain |
 | Environment and calendar | Dual calendar and Proposed temperate four-season climate; five primary weather states | Opening date/season/weather remain narrative choices; W6 cross-system behavior specified with Proposed values |
 | UX, accessibility and controls | Principles and broad IA exist | Complete player-facing screens, HUD priorities, interaction flows, control map and accessible options |
 | Audio, art and animation | Production frameworks exist | Define product-facing audio/visual behavior and minimum content sets; leave asset-by-asset production minutiae outside product design |
@@ -72,7 +72,7 @@ The initial gap register above is retained for traceability, but the following d
 | W1 | Design-specified — scoped authority order, approval/coverage/evidence statuses, full-game vs GDD completion boundary, MVP protection and player-facing system inventory documented; W7 performs final integration |
 | W2 | Design-specified with Proposed values — fictional four-area city, three communities, three scenarios/shared opening, seven-character cast, 16 main quests, 5 side-quest templates, 13 event archetypes, four ending families, succession/continuation and Truth Ledger policy documented; W7 performs final integration |
 | W3 | Design-specified with Proposed values — survival, injury, infection, zombie behavior, combat, movement, inventory, vehicles and cross-system ownership have baselines; final integration is W7 work |
-| W4 | In progress — building archetypes drafted; item, weapon, equipment, vehicle, crop/animal and other finite catalogs remain |
+| W4 | In progress — finite item/building/weapon/ammo/vehicle/crop/animal/recipe catalogs and major cross-system contracts are specified; final PO approval, deterministic stock simulation, asset/localization mapping, save compatibility and prototype validation remain |
 | W5 | Pending — community/economy/long-term simulation details |
 | W6 | Design-specified with Proposed values — calendar/climate, weather, UX/accessibility/controls, audio, visual palette and actor animation coverage documented; final integration is W7 work |
 | W7 | Pending — whole-design integration and final review dossier |
@@ -624,3 +624,8 @@ The design may be reported as 100% complete only after W1–W7 are authored and 
 - Static integrity checks found no hidden duplicate food stock, untracked crop/animal output item, FDSU mismatch, or recipe output outside the 50-item roster. Actual storage/route/seed simulation remains untested.
 
 **W4 status:** IN PROGRESS. Production, item identity, supply-unit conversion, storage cap, freshness and transfer ownership are reconciled at specification level. Final Product Owner review, yield/stock balance simulation, deterministic loot validation and runtime integration remain.
+
+
+### 3.44 Correction to early W4 count (2026-12-30)
+
+The 51-definition count recorded in §3.5 was an early candidate/roster count and is superseded. The active full-game item roster is **50 unique definitions**, with 50 unique weight/stack rows and a one-to-one ID match. See the W4 item reconciliation in §§3.36 and 3.39 and Checkpoint BH in the recovery log. No 51st active item is authorized.
