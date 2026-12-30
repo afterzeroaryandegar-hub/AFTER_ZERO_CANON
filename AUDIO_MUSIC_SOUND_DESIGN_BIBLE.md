@@ -1,6 +1,7 @@
 # AFTER ZERO — Audio, Music & Sound Design Bible
 
-- Status: **WORKING DESIGN — PROPOSED; NOT CANON**
+- Status: **LEGACY OVERVIEW — PROPOSED; NOT AN INDEPENDENT AUTHORITY**
+- Detailed controlling specification: `AUDIO_MUSIC_SOUNDscape_BIBLE.md`. If any wording, number or rule differs, the Soundscape Bible controls. This file is retained as a concise historical overview; do not create new requirements from it.
 - Authority: approved GDD.md, DECISIONS.md and the UX/UI/accessibility/localization specification.
 - Scope: music direction, world ambience, character/zombie/vehicle/weapon sound, spatial behavior, mixing, subtitles/captions, accessibility and audio-content governance.
 - Product identity: grounded Stylized Realistic 3D survival experience in one compact fictional city; one primary classic zombie archetype.
