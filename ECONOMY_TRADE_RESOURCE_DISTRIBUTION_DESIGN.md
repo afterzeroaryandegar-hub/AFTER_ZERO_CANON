@@ -371,6 +371,21 @@ The following ranges are starting content bands for one building instance. They 
 
 **Seed-level path validation:** A food/water path counts only when its source is present, its usable stock or valid production is non-zero, the route and access state permit acquisition, and any required actor/service is actually available. Untreated water counts only when a valid treatment path and required inputs are also reachable. Two paths count as distinct only when they use different source locations and do not depend on the same single blocked route or unavailable actor/service. S01/S02 must each preserve at least one reachable non-home path for food and safe water; S03 must preserve at least two distinct reachable non-home paths for each. If a seed fails these checks, reject/regenerate it before play; do not spawn supplies, teleport stock, or silently reopen a blocked site to satisfy the quota.
 
+### 7.1.5 Deterministic building stock and loot resolution — PROPOSED
+
+The 18-archetype distribution matrix in §7.1.3 is the authoritative stock table. Do not create a second per-container loot catalogue.
+
+1. At world generation, resolve each building instance once from its archetype row, scenario state, occupancy/history, damage/access state and prior-looting state.
+2. Use a stable, domain-separated key containing `world_seed`, `scenario_id`, `building_instance_id` and `stock_category`. The same inputs must always produce the same stock result.
+3. For integer ranges, select a deterministic integer within the scenario-adjusted bounds. For FDSU/WDSU or other half-unit ranges, resolve integer half-units first and divide by two; do not use floating-point random drift.
+4. Resolve the selected stock categories through the shared Item Catalog IDs and FDSU/WDSU conversions. The building-level stock ledger is authoritative; containers only expose portions of that ledger and cannot create duplicate stock.
+5. Commit the result to persistent world state before play. Reloading, reopening a container or changing search order must not reroll stock. Depletion reduces the same ledger.
+6. No generic respawn is permitted. Replenishment occurs only through an explicitly authored event or a renewable production system such as Agriculture/Animal Husbandry.
+7. Special infection medicine is excluded from generic loot resolution and uses the single primary/fallback entitlement in Survival/Economy §7.1.1.
+8. Run the §7.1.4 essential-resource path validation after stock resolution. If the seed fails the scenario minimums, reject/regenerate it before play; never patch the result by spawning or teleporting items.
+
+The stable-hash algorithm itself is an implementation detail; the deterministic inputs, bounds, persistence and no-duplication behavior above are design requirements. This is a seeded stock resolver, not arbitrary per-container random drops.
+
 ### 7.2 Placement rules
 
 - Place resources according to building function, local history, and plausible use.
