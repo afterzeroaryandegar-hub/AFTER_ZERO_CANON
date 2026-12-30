@@ -525,3 +525,30 @@ Reconciled BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md with WO
 **Current status:** W2's city/building taxonomy is reconciled at the document level. Remaining W2 integration includes exact per-scenario building occupancy/ownership/access states and quest/event fallback validation against the actual world state. W1 remains in progress; W3 and much of W4/W5/W6/W7 remain pending or in progress. Overall full-game design remains **NOT 100%**. No implementation is authorized.
 
 **Exact next action:** audit the 16 main quests, five retained side-quest templates and 13 active dynamic-event archetypes against the scenario-specific community and cast states and the finite building roster. For every content item, ensure at least one valid approach remains when a named character, community contact or building is absent, dead, undiscovered, occupied, blocked or destroyed. Update the quest/event catalog and Character Bible with a single fallback policy, then checkpoint.
+
+
+### Checkpoint Q — Quest/event availability, building and actor fallback integration (2026-12-30)
+
+Completed a detailed availability audit across the main-quest catalog, retained side-quest templates, active dynamic events, the scenario start matrix and the finite building roster.
+
+**Key consistency findings:**
+- The 16 main-quest cards already distinguish hard prerequisites, optional clues, substitute approaches, failure/refusal/abandonment/invalidation and actor death/absence. The scenario matrix has now been expanded with a building/actor/community availability crosswalk for MQ-01–16.
+- The side-quest catalog retains exactly five distinct authored templates: SQ-002, SQ-004, SQ-009, SQ-015 and SQ-016. The other eleven IDs remain folded into main quests/reusable interactions and are not independent quest content.
+- The event catalog retains 13 active archetypes: DE-001–008, DE-010–012, DE-014 and DE-016. DE-009, DE-013 and DE-015 remain merged aliases, not separately scheduled events.
+- Added a single active-content fallback matrix for all five retained SQs and all 13 active DEs. It specifies the real evidence/object/actor required and when to omit, defer, invalidate, resolve or use a credible alternative.
+- Explicitly prohibited respawning, duplicating, teleporting or silently relocating an actor, building, shipment, patrol, device, caravan or resource to satisfy content.
+- Confirmed that no quest/event can require retired building candidates such as a hospital wing, standalone lab, security compound, mid-rise apartment or transport depot.
+- Tier C watch post and industrial shell remain optional; no active content may hard-require either.
+- Named-character absence does not block a quest when another real, capable, willing and authorized actor or non-character evidence path exists. Otherwise the content follows its authored unavailable/partial/invalidated outcome.
+
+**Files changed:**
+- MAIN_QUEST_CATALOG.md — added Section 5.1 with a crosswalk from MQ-01–16 to valid building/actor/community anchors and fallback outcomes.
+- SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md — added Section 10.1 with the detailed fallback matrix for the five retained SQs and 13 active DEs, plus cross-cutting location/actor rules.
+
+**Content commits:**
+- Side quest/event fallback matrix: 44951d047d5a81a94648860f47ce4365028c6059
+- Main quest/building/actor alignment: 8f7db4b417d3e8fbf98de8df694a3d88aad120c1
+
+**Current status:** W2's narrative-content availability and fallback design is substantially reconciled. Remaining W2 work includes a scenario-by-scenario occupancy/access matrix for the 18 building archetypes and a final cross-check that all named-character appearances in MQ/SQ/DE cards match the seven-person cast. W1 remains in progress. W3 and substantial portions of W4–W7 remain open. Overall design remains NOT 100%. No implementation is authorized.
+
+**Exact next action:** create a compact scenario building-state matrix for S01/S02/S03 using only the 18 roster archetypes. For each archetype specify present/absent/optional, occupancy, access, and persistent-state assumptions without inventing additional buildings or a larger city. Ensure all quest/event anchors remain valid or correctly unavailable. Then checkpoint and update the completion audit.
