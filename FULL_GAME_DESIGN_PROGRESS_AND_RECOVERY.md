@@ -1566,3 +1566,48 @@ Completed the next W3 cross-system review across Environment, Zombie AI, Combat,
 **Current status:** W3's survival, infection, exposure, movement/camera proposals, zombie environmental responses, weapon condition and injury severity are now reconciled at design-document level. Remaining W3 open items include combat formula/attack timing and selected armor/bleeding consequences where current docs intentionally leave them for prototype validation. W3 is not complete until those open items are judged against player decision value and documented as either bounded Proposed baselines or explicitly deferred. W1, W5, W6 and W7 remain open; W2 still needs ending/story integration. Full-game design remains **NOT 100% complete**. No implementation or Godot work is authorized.
 
 **Exact next action:** inspect combat's open numerical parameters (damage formula, weapon-specific damage/reach/attack timing, armor profiles and bleeding inclusion) alongside GDD's Proposed damage table and Item Catalog gear profiles. Resolve only contradictions and decision-critical omissions; do not invent real-world weapon models/calibers or add a separate stamina meter. Then checkpoint.
+
+
+### Checkpoint AK-R — Recovery after second network interruption (2026-12-30)
+
+**Purpose:** user reported another connection interruption and requested an immediate save before work resumes.
+
+**Working branch:** \`docs/documentation-organization-2026-12-29\`
+
+**Checkpoint AK content state:**
+- GDD survival/community reconciliation content commit: \`bcfd8e53424d6c46883d3f8258ef8e9d5a62d8db\`.
+- The previous attempt to append Checkpoint AK to this log failed before any recovery-log write because the fetched payload was incomplete in the tool call. This recovery checkpoint now records the staged findings and confirms the latest source files below.
+- No further source-document edits were made during this recovery write.
+
+**Latest verified file blob SHAs at recovery:**
+- GDD.md: \`c66df3c32bb614a1f1a6a403fed8e7bb9c517b49\`
+- PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md: \`0f1e5bafc757eaec9a584f54f0650a66a31d0591\`
+- ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md: \`9941aa8e2d1dfa397c5e02e5539d42e745ef5bb2\`
+- COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md: \`7a9e71e7e9a9e5d78032c47749471d19786bddf1\`
+- WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md: \`29c082c94e2f77051d115a54618c91460c8ce855\`
+- PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md: \`b9423e9f7ab7d7eed5d332830316ffc67f6db0f3\`
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md before this recovery: \`c059459393e219a72e0f0f7c8cfb1116af78703a\`
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md before this recovery: \`132849824c26e6f9eed2dd16fe7982839fb57242\`
+
+**Staged W3 findings preserved:**
+- Hunger 0–100; depletion 1/hour; basic food +35; at zero, 1 Health damage/hour.
+- Thirst 0–100; depletion 2/hour; safe water +40; at zero, 2 Health damage/hour.
+- Fatigue reaches zero after 24 hours awake; +20 per two hours rest; full recovery after eight hours safe sleep; no separate stamina meter.
+- Temperature boundaries: cold below 5°C; non-critical inclusive range 5–30°C; heatstroke above 30°C.
+- Exposure index 0–100: warning 25; 10% performance reduction at 50; 1 Health damage/hour at 75; 2 Health damage/hour at 90. Environment supplies conditions; Survival/Health owns exposure accumulation and consequences.
+- General illness is distinct from zombie infection; contaminated water is an exposure source; general medicine doubles recovery speed but never cures zombie infection.
+- Physical Health 0–100; Minor/Serious/Critical injuries; base treatment 4/12/24 hours; physical bite wound 6 hours with doctor/shelter; facility upgrades reduce treatment time only.
+- Bite-only infection: one unresolved bite Suspicious; 2–4 Active; 5+ Critical. First bite starts a 24-hour pre-critical deadline; later bites do not reset it. Doctor treatment takes 12 hours and must finish before deadline/count 5. Five bites trigger Critical immediately; otherwise 24-hour expiry triggers Critical. Critical window 48 hours; only special medicine works; expiry is fatal.
+- Bite damage is 15 HP total, replacing ordinary 10 HP attack damage; validated bite contact increments infection count exactly once.
+- Zombie starting movement/perception ranges in GDD remain Proposed and are proposal anchors for Zombie AI.
+- Zombies cannot traverse open, broken or ground-level windows.
+- Combat roster: three melee roles, two firearm roles, two ammo families. Final weapon damage formula and tuning remain open; fixed bite-damage exception is 15 HP.
+- Progression skill effects must not override medical/infection rules or duplicate condition penalties.
+- GDD was updated to use FDSU/WDSU community demand, proposed population 18–28 (initial 22), 28 sleeping slots, two-day protected reserve and three-day operating target; infection-medicine access must exist as one discoverable logical entitlement with primary/fallback, not duplicate doses.
+
+**Exact resume action:**
+1. Fetch latest player movement/camera source (discover exact filename from repository file listing or known GDD references) and compare speed, camera angle/distance, rotation and encumbrance rules against GDD 19.3.1.
+2. Continue W3 numeric audit for zombie perception, combat damage/recovery, weapons/armor and progression; do not silently convert Proposed values into approved canon.
+3. Update recovery log and completion audit immediately after each meaningful correction.
+
+**Status:** W3 remains partially audited, not complete. W1, W3, W5, W6 and W7 remain open; W2 requires final story/ending integration. Overall full-game design remains **NOT 100% complete**. No implementation or Godot work is authorized.
