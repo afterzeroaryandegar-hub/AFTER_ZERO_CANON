@@ -1338,18 +1338,18 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 | W7.2 Single-writer ownership and state boundaries | 3 | 3 | Ownership Matrix §§3–5; Persistence §4; Economy §17; W7 passes 6–9. |
 | W7.3 Transaction identity, atomicity, replay and failure semantics | 3 | 3 | Ownership Matrix §§5.6–5.10, 9.3; Persistence §§5, 11.1–11.3; typed TransactionRecordV1, TypedPersistentRefV1, ParticipantResultV1 and seven operation-specific V1 payload field sets; immutable terminal states, participant reconciliation, deterministic recovery and nine-point failure/replay injection matrix are explicit. Executing those tests remains a separate QA gate. |
 | W7.4 Persistence, restore ordering and content compatibility | 3 | 3 | Persistence §§6.5–6.6, 8–10, 9.4; Ownership Matrix §§6–9.3, 8.4; typed snapshot manifest, typed persistent references and 20 owner-domain record families are specified, with exact restore dependency order, required/optional resolution, version tuple and fail-closed compatibility outcomes. Executable compatibility/restore tests remain a separate QA gate. |
-| W7.5 Gap classification, ownership and closure gates | 3 | 1 | W7 §§16–28 and Recovery checkpoints I–Q record targeted reconciliations and major gaps; the final exhaustive interface/reference sweep and complete criterion closure remain open. |
-| **W7 subtotal** | **15** | **12** | |
-| **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **94** | **94 points earned; 6 withheld against the criterion-level evidence above.** |
+| W7.5 Gap classification, ownership and closure gates | 3 | 2 | W7 §§16–28, 89 and Recovery checkpoints I–AQ; remaining W3.1/W4.2/W6.6/W7.1/W7.5 gaps now have accountable owners, exact closure artifacts, approval/validation gates and non-score evidence exclusions. The exhaustive paragraph-level reference sweep and final independent closure audit remain open. |
+| **W7 subtotal** | **15** | **13** | |
+| **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **95** | **95 points earned; 5 withheld against the criterion-level evidence above.** |
 
 **Interpretation and exclusions:**
-- The 94/100 is a document-coverage score against this audit rubric, not a claim that 80% of the game is built, balanced, tested or production-ready.
+- The 95/100 is a document-coverage score against this audit rubric, not a claim that 80% of the game is built, balanced, tested or production-ready.
 - Proposed content earns design-coverage points only where a sufficiently explicit rule/contract exists. It remains unapproved until the Product Owner reviews it.
 - No implementation, simulation, save/load, replay, failure-injection, playtest, usability or performance evidence is counted.
 - The largest withheld areas are incomplete content-field validation and scenario simulation (W4), open economic/governance balance and transition coverage (W5), final control/asset mappings (W6), and incomplete exhaustive interface/field-schema closure (W7). W2/W3 also retain Proposed cast/ending/tuning values.
 - Product Owner approval and production evidence remain separate gates. The 80 points must not be read as overall project completion or as closure of those gates.
 
-**Current scoring:** 94/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
+**Current scoring:** 95/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
 
 
 ### 3.84 W7 food freshness ownership across custody states (2026-12-30)
@@ -2555,3 +2555,29 @@ Following the W7.4 regrade in §87, the current authoritative workstream scores 
 W7.4 receives full design-coverage credit because typed owner-domain records, snapshot manifest, reference types, restore dependency ordering and version compatibility outcomes are explicit. Generated validators and executable restore/compatibility tests remain separate gates.
 
 **Current status:** 94/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100 through 93/100 summaries are historical snapshots superseded by this current criterion table.
+
+## 89. Remaining gap ownership and closure-gate design-coverage regrade — W7.5 partial credit
+
+**Finding:** W7.5 previously earned 1/3 because targeted crosswalks and checkpoints existed, but the remaining criterion gaps were not consolidated into one actionable owner/evidence register.
+
+**Correction applied:** W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md §89 now maps all six withheld points across W3.1, W4.2, W6.6, W7.1 and W7.5 to accountable specialist/integration owners, exact closure artifacts, acceptance evidence, approval authorities, dependencies and separate validation gates. It explicitly prohibits treating commits, generic checklists or Proposed status as closure.
+
+**Regrade:** W7.5 changes from 1/3 to **2/3**. W7 subtotal changes from 12/15 to **13/15**. Total documented design coverage changes from 94/100 to **95/100**, with **5 points withheld**. One W7.5 point remains withheld until the exhaustive paragraph-level authority/reference sweep and final independent closure audit are completed. The register itself does not claim those activities are done.
+
+This partial point is earned by actionable gap classification and ownership, not by closing the open work or by claiming validation.
+
+## 90. Current criterion score reconciliation — 95/100
+
+Following the W7.5 partial regrade in §89, the current authoritative workstream scores are:
+- W1 10/10
+- W2 15/15
+- W3 19/20
+- W4 14/15
+- W5 15/15
+- W6 9/10
+- W7 13/15
+- **Total: 95/100; 5 points withheld.**
+
+W7.5 earns 2/3 because remaining design/validation gaps now have accountable owners, exact closure artifacts, acceptance evidence, dependencies and approval/validation gates. The final exhaustive paragraph-level reference sweep and independent closure audit remain open.
+
+**Current status:** 95/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100 through 94/100 summaries are historical snapshots superseded by this current criterion table.
