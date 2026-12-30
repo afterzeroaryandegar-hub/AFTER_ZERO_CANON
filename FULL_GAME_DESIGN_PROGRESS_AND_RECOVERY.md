@@ -3393,7 +3393,7 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Files changed:**
 - `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md` — `acd873b7874b8df42d6c4f17462d4c5364b3ef4b`
 - `FULL_GAME_DESIGN_COMPLETION_AUDIT.md` — `25f2b02aea3004f634a3b744ddd920fa91022bd4`
-- `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md` — this checkpoint.
+- `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md` — `a6aab9452dfbf814709b582aa10e63fc4944af12` (initial checkpoint record; this exact-SHA reconciliation follows).
 
 **Validation:** static parsing and document cross-check only. This re-verification does not replace the previously identified automated ID validator, seed/stock simulation, runtime inventory/transaction tests, balance tests or Product Owner review.
 
@@ -3491,8 +3491,8 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Files changed and commits:**
 - `CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md` — `eab71b764f64cb2c8681193b22690a88e13704f4` (see commit history below for the file-specific commit).
-- `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md` — recorded in sequential commit history.
-- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md` — recorded in sequential commit history.
+- `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md` — `817de078b001073ba83557614d71364693c4cc86`
+- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md` — `eab71b764f64cb2c8681193b22690a88e13704f4`
 - `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md` — this checkpoint.
 
 **Validation:** targeted static document cross-check only; no executable transaction, replay, save/load, failure-injection, scenario simulation or playtest validation. Full-game contracts remain Proposed where marked. MVP scope unchanged.
