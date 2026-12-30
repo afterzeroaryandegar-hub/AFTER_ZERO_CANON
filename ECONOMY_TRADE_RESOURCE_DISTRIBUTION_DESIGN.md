@@ -398,6 +398,23 @@ The 18-archetype distribution matrix in §7.1.3 is the authoritative stock table
 
 The stable-hash algorithm itself is an implementation detail; the deterministic inputs, bounds, persistence and no-duplication behavior above are design requirements. This is a seeded stock resolver, not arbitrary per-container random drops.
 
+### 7.1.6 Bulk site-water sources, quality and production reservation priority — PROPOSED
+
+Bulk water for irrigation and animal care is a physical site-water ledger measured in litres, not an item family or WDSU alias. A source record must identify its world/site owner, stable source key, location, usable capacity/volume, quality/suitability, access state, replenishment rule and reservation/draw history. Economy/Storage owns physical litres, reservations and transfers; Environment owns rainfall inputs; the water-safety authority validates potable treatment; Agriculture/Husbandry request and consume production water.
+
+Supported source classes are intentionally limited:
+- **Stored site water:** finite bulk volume held in an existing tank/container/site stock record. The water-storage construction module adds capacity only; it does not create water.
+- **Existing utility/residual supply:** available only when an authored utility source is present, operational and has a defined finite or bounded replenishment rule. No infinite tap or automatic post-collapse service is assumed.
+- **Authored natural source:** surface or groundwater may be used only where the fictional world layout explicitly contains and validates that source. No river, canal, lake or well is guaranteed by the city template.
+- **Delivered water:** arrives through a committed shipment/transfer; origin stock is debited and destination stock credited once.
+- **Captured rainfall:** enters stock only through a valid authored capture/storage mechanism. Ordinary rainfall used as Agriculture's crop-demand offset is not a stock deposit and cannot be counted twice.
+
+Water quality is a suitability property of the same physical litre, not a second stock. At minimum distinguish potable-safe, animal-care/crop-suitable where explicitly validated, untreated/unknown and unsafe/contaminated. Untreated water contributes 0 WDSU until a valid treatment result is committed. Water suitable for irrigation or animal care is not automatically human-potable.
+
+**Protected-reserve rule:** irrigation and animal-care reservations must use dedicated production-water stock or accessible water above the community's 2-day protected human drinking reserve, after current commitments and reservations. They must not silently draw from the protected WDSU reserve. A post-reservation fall below the 3-day operating target triggers the existing constrained-supply warning; a reservation that would breach the 2-day protected reserve is rejected unless a separately recorded emergency authorization applies. If production water is unavailable, crop growth/care is constrained or paused; no water is created or borrowed invisibly.
+
+Source identity, quality and stock remain one owner-scoped record. Do not create a parallel water-source item ID, a second WDSU ledger or a second physical volume.
+
 ### 7.2 Placement rules
 
 - Place resources according to building function, local history, and plausible use.
