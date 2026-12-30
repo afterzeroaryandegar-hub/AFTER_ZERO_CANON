@@ -1242,3 +1242,18 @@ The populated logical field register still grouped Crafting/Production with Cons
 
 **Validation boundary:** static field-register and owner-boundary review only. Exact field types, structural-delta schema, output-claim recovery, actor health-case references and executable restore/failure tests remain open. No runtime construction, combat, zombie damage, save/load or failure-injection test was run. No design-coverage points are added for register granularity corrections.
 
+## 61. Building damage/destruction versus construction-module persistence ownership — Proposed
+
+The field-owner register used a generic structural-delta family under both World/Building and Construction/Building. The building specialist contract distinguishes persistent changes to authored building structure from construction-project and placed-module state; the register did not make that distinction explicit.
+
+**Correction applied:**
+- **World/Building** owns stable authored building identity/layout, door/fixture/interactable state and persistent building damage/destruction deltas (`building_structural_delta[]`).
+- **Construction/Building** owns construction-project identity, module definition/instance, module placement and module-specific work/operational state. It does not write a second authored-building structural-delta ledger.
+- **Damage/Destruction** resolves bounded damage events and submits permitted persistent building changes through Building/World; it is not a parallel persistent building-state owner.
+- Structural consequences of construction that modify an authored building are committed through World/Building; module identity and placement remain Construction/Building-owned.
+- Ownership Matrix §9.1, Persistence §4 and Building/Interior §3 now use this separation.
+
+**Cross-check:** BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md §§2–3 and persistence sections; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§4.1 and 9.1; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§4 and 12; CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§3 and 11.
+
+**Validation boundary:** static field-owner and restore-contract review only. Exact building structural-delta schema, module-to-building commit protocol, damage/construction ordering, rollback/recovery and executable restore/failure tests remain open. No destruction, construction, runtime or save/load test was run. No design-coverage points are added for this ownership clarification.
+
