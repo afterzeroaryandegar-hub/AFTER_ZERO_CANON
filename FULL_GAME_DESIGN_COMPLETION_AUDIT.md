@@ -2164,3 +2164,13 @@ The save/load invariants prohibit duplicate transition application, duplicate el
 
 **Validation boundary:** targeted static registry/persistence review only. Aggregate field schema, fidelity thresholds, active/regional reconciliation, generated-entity restore, route-graph compatibility and executable tests remain open. The 79/100 documented design-coverage score is unchanged; adding an existing domain to the register does not independently earn points. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged.
 
+## 62. Regional activity identity and persistence ownership audit — Proposed
+
+**Finding:** Ownership Matrix §9.2 grouped `regional_activity_id` with Regional Simulation/Logistics, while the Regional Activity design requires persistent activities to remain owned by the domain that owns the underlying task. The combined label could imply a central scheduler-owned activity ledger duplicating work orders, community tasks or Logistics journeys.
+
+**Correction applied:** `regional_activity_id` is now explicitly owner-scoped to the underlying task domain (for example Crafting/Production, Community/Faction or Logistics); `shipment_id` remains Logistics-owned. Regional Simulation only schedules/evaluates due work and supplies fidelity context. It does not own a parallel activity ledger or commit another domain's state.
+
+**Sources:** WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §§5, 8, 12, 13 and 17; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§4.1, 5.4–5.10 and 9.2; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §4.
+
+**Validation boundary:** targeted static identity/ownership review only. Exact activity schemas, scheduler cursor/recovery, fidelity-transition replay, cancellation and executable idempotency tests remain open. The 79/100 documented design-coverage score is unchanged; this clarification does not independently earn points. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged.
+
