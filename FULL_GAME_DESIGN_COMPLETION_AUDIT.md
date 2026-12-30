@@ -691,3 +691,14 @@ Completed the next W5 integration pass:
 **Conflict check:** the three-community starting roster is preserved; player-created community is treated as a later player-driven world state, not a fourth starting faction. Barter remains compatible with dynamic negotiated trade values and no universal currency. Institutional knowledge remains separate from personal skill and memory. MVP 0.1 remains unchanged.
 
 **Status:** W5 is substantially integrated at document level but remains open pending final review of population/needs/autonomy, community UI and management, economy/trade constraints, and W7 whole-design integration. All new details remain Proposed pending Product Owner review. Overall design remains NOT 100%.
+
+
+### 3.50 W5 economy and service-agreement closure pass — 2026-12-30
+
+- Economy §22 now distinguishes resolved design recommendations from validation gates: barter-first exchange, agreement-specific qualitative value references, explicit service-work agreements, and production sequencing as a production-planning concern.
+- Corrected the Economy overview so it no longer describes currency conventions as wholly unresolved after the barter recommendation.
+- Cross-System Ownership Matrix now defines service exchange ownership: Economy owns agreement/obligation and resource reservation; the relevant service domain owns fulfillment/work order; Character owns capability/availability; Time owns duration/deadlines. Service agreements cannot create stock or promise unavailable capability.
+- Static checks found no stale three-to-four/four-primary-community wording in GDD, Community Simulation or W5 recommendation packet. The player-created community exception remains explicit.
+- Remaining W5 validation is bounded to proposed population/needs/autonomy and reserve assumptions, UI readability/management load, service/trade transaction behavior and W7 integration. No additional currency, diplomacy, faction or micro-management subsystem is proposed.
+
+**W5 status:** substantially integrated at specification level; not closed until W7 cross-domain checks and Product Owner review. Runtime, balance, performance and UI validation remain production evidence, not completed claims.
