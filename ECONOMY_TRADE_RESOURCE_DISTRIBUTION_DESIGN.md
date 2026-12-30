@@ -312,8 +312,8 @@ Conversion from physical stock into community supply equivalents:
 | Physical item | Community supply equivalent |
 |---|---:|
 | item.food.basic.ration | 1 FDSU per package |
-| item.food.preserved | 1 FDSU per package |
-| item.food.prepared.meal | 1 FDSU per package |
+| item.food.preserved | 0.5 FDSU per 0.5 kg package |
+| item.food.prepared.meal | 0.5 FDSU per 0.5 kg package |
 | item.food.fresh.produce | 0.5 FDSU per 0.5 kg batch |
 | item.food.raw.ingredient | 0.5 FDSU per 0.5 kg batch |
 | item.animal.product.egg | 0.5 FDSU per six-egg carton |
@@ -321,6 +321,8 @@ Conversion from physical stock into community supply equivalents:
 | item.water.safe.drink | 0.5 WDSU per 0.5 L bottle |
 | item.water.treated | 0.5 WDSU per 0.5 L bottle |
 | item.water.untreated | 0 WDSU until valid treatment confirms it safe |
+
+Processing is supply-neutral: meal preparation and preservation must preserve total FDSU; water treatment preserves physical volume and converts untreated water into safe WDSU only after validation. No recipe creates net food or water supply.
 
 The economy may aggregate these equivalents for settlement forecasting, but the underlying physical stock remains in one authoritative site/settlement inventory. Conversion is applied once on transfer/reservation; it must not duplicate the physical item or its supply value.
 
@@ -337,7 +339,7 @@ The following ranges are starting content bands for one building instance. They 
 | Main workshop | 0–1 FDSU + 0–1 WDSU | 1–3 general tool sets; 2–5 each across wood/metal/mechanical components; 1–3 lubricant units; 0–5 L fuel | Stock follows workshop use and recorded deliveries. |
 | Warehouse/cargo storage | 0–20 FDSU + 0–20 WDSU, only if manifest supports it | One primary manifest category 6–20 standard units; optional secondary category 0–8 | One or two coherent cargo categories, not a random warehouse of every rare item. |
 | Small municipal utility facility | 0–1 FDSU + 0–2 WDSU | 2–5 electrical packs; 2–4 batteries; 1–3 mechanical packs; 0–8 L fuel | Tied to the actual utility node and its recorded service stock. |
-| Small farmstead/garden | 0–8 FDSU total from actual crop and animal output; 0–2 WDSU only where a safe source exists | 1–3 seed batches; 1–4 compost sacks; 1–4 feed sacks | No harvest or animal output without valid season, plot/group, labor, water/feed and storage; crop and animal output share the 0–8 FDSU cap. |
+| Small farmstead/garden | 0–8 FDSU on-site stock from actual crop and animal output; 0–2 WDSU only where a safe source exists | 1–3 seed batches; 1–4 compost sacks; 1–4 feed sacks | No harvest or animal output without valid season, plot/group, labor, water/feed and storage; combined crop/animal stock on site is capped at 8 FDSU. |
 | Detached/row houses | 1–3 FDSU + 1–2 WDSU | 0–1 household tool set; 0–1 dressing; 0–2 clothing items | Small finite household stock; occupancy/history can reduce it to zero. |
 | Small apartment block | 3–8 FDSU + 2–6 WDSU aggregate | 0–2 general tool sets; 0–2 dressings; 0–3 physical records | Aggregate household/shared storage; do not generate stock per floor or every apartment automatically. |
 | Local pharmacy | 0–1 FDSU + 0–1 WDSU | 2–5 general medicine doses; 1–4 dressings; 0–1 medical kit | Special medicine only if selected as the one entitlement source. |
