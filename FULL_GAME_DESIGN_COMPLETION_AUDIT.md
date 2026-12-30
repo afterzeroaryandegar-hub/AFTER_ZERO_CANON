@@ -266,6 +266,12 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Removed wording implying a separate stamina resource from the Item Catalog.
 - Combat damage formula/attack timings and selected armor/bleeding parameters remain open for a decision-value review. W3 remains partial; full design remains NOT 100%.
 
+### 3.20 Progress update — 2026-12-30 (W3 network recovery)
+
+- Saved staged W3 survival, exposure, injury, infection, zombie and combat findings after the second connection interruption.
+- Confirmed GDD/source document blob SHAs and recorded the exact next audit action: locate movement/camera source and reconcile its numeric rules.
+- No new W3 design source edits in this recovery step. W3 remains partial; overall design remains NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
