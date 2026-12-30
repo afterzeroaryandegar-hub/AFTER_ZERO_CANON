@@ -1497,9 +1497,28 @@ W7.3 is regraded from 2/3 to **3/3**. W7 subtotal becomes 11/15 and total docume
 **Evidence:** Persistence §§6.5, 11.1–11.3; Ownership Matrix §§5.6, 5.9–5.10, 9.1–9.3; Audit §§85–86.
 
 
-## 86. Current documented design-coverage score — 93/100
+## 86. Historical documented design-coverage score — 93/100 (superseded by §87)
 
 The current criterion-level score is W1 10/10, W2 15/15, W3 19/20, W4 14/15, W5 15/15, W6 9/10 and W7 11/15: **93/100, with 7 points withheld**. This follows the criterion-level regrades recorded in Audit §§65, 67, 69, 71, 73, 75, 77, 79, 81, 83 and 85.
+
+The score measures documented design coverage only. Proposed material can earn coverage credit when explicit and traceable, but remains unapproved pending Product Owner review. Per-entry field completion, seed/scenario simulation, numeric balance, runtime, QA, playtest, usability, performance and release readiness remain separate evidence gates.
+
+W7 remained IN PROGRESS at that checkpoint; the score was superseded by the W7.4 regrade in §87. Full-game design remains OPEN and NOT 100%.
+
+## 87. W7.4 typed owner-domain records and restore compatibility design closure
+
+SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §6.5 defines a typed full-product snapshot manifest and typed content references. New §6.6 defines typed persistent record families for 20 owner domains, including required/conditional fields, reference types, uniqueness and range constraints, restore dependencies and cross-owner invariants. Existing §§8–9.4 define two-phase restore, dependency order, exact compatibility tuple, required/optional resolution, deprecated/retired identity handling and fail-closed outcomes.
+
+CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §9.3 maps the typed record families and transaction/reference envelopes to sole-writer owners and participant validation.
+
+W7.4 is regraded from 2/3 to **3/3**. W7 subtotal becomes 12/15 and total documented design coverage becomes **94/100**, with 6 points withheld. Generated validators, serialization/canonicalization, compatibility fixtures, restore tests, crash recovery and performance profiling remain implementation/QA gates; no execution is claimed. The Proposed full-game schemas do not alter MVP 0.1.
+
+**Evidence:** Persistence §§6.5–6.6, 8–10; Ownership Matrix §§6–9.3; Audit §§87–88.
+
+
+## 88. Current documented design-coverage score — 94/100
+
+The current criterion-level score is W1 10/10, W2 15/15, W3 19/20, W4 14/15, W5 15/15, W6 9/10 and W7 12/15: **94/100, with 6 points withheld**. This follows the criterion-level regrades recorded in Audit §§65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85 and 87.
 
 The score measures documented design coverage only. Proposed material can earn coverage credit when explicit and traceable, but remains unapproved pending Product Owner review. Per-entry field completion, seed/scenario simulation, numeric balance, runtime, QA, playtest, usability, performance and release readiness remain separate evidence gates.
 
