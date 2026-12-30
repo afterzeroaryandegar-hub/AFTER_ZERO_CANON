@@ -89,12 +89,12 @@ Every persistent system must publish a persistence contract.
 | Player | transform, identity/customization and player-owned state | community stock |
 | Survival/health | needs, health, injury, general-illness and infection case state when implemented | UI meter values; treatment-job scheduling state |
 | Treatment Coordinator | treatment job identity, schedule/progress, required facility or staff reservations, completion status and idempotency reference | underlying health, injury, illness or infection case truth |
-| Inventory | physical item/stack instances, quantity, condition and custody across carried, stored and in-transit locations | recipe definitions; site-level stock ledger and trade policy |
+| Inventory | player-carried item/stack instances, quantity, condition and custody; individually tracked cargo instances while carried or in transit | site/settlement stock quantities and storage reservations; recipe definitions and trade policy |
 | Zombie AI | active encounter state and bounded memory where needed | audio playback voices |
-| Survivor | stable identity, attributes, skills, needs, relationships/memory as scoped | faction-wide duplicate copies |
+| Survivor | stable identity, attributes, skills, personal relationships and private/shared memory records as scoped | needs/health state owned by Survival; faction-wide duplicate copies |
 | Community/faction | leadership, primary membership, stable sleeping-assignment reference, guest-host/support responsibility, policies, work assignments, travel-supply responsibility and shared obligations | individual character private state and duplicate physical stock |
-| Economy/storage | site-stock projections, storage locations, reservations, transfer/trade ledger, support-demand inputs and spoilage scheduling | duplicate item instances, item quantity or item condition; community membership/bed ownership |
-| Crafting/construction | work orders, progress basis, site/module state | raw stock quantities and item condition |
+| Economy/storage | site/settlement stock quantities and projections, storage locations, reservations, transfer/trade ledger, support-demand inputs and spoilage scheduling | player-carried/in-transit item instances and their condition; community membership/bed ownership |
+| Crafting/construction | work-order identity, progress basis and output claim until commit; Construction owns placed modules/structural state | raw stock quantities, item condition and authoritative world/building identity |
 | Agriculture/husbandry | crop/animal process state and job references | physical food item quantity or condition |
 | Vehicle/logistics | vehicle state, journey state and custody-transition records | duplicate cargo item instances or quantities |
 | Narrative | quest/event state, discovered knowledge and rumor provenance | world truth not yet discovered |
@@ -106,7 +106,7 @@ A system may expose read-only projections to other systems. Those consumers must
 
 Examples:
 - UI displays Hunger; Survival owns Hunger.
-- A farm creates a harvest transaction; Inventory creates/updates the resulting physical item stacks, while Economy/Storage updates site-stock accounting and transaction records.
+- A farm creates a harvest transaction; the destination owner creates the output once: Economy/Storage creates or updates site stock when output enters a shared store, while Inventory creates or updates item stacks only when output is physically transferred into player/in-transit custody. The transaction records the single source-to-destination transfer and never duplicate the quantity.
 - A vehicle carries cargo; Inventory owns the physical item/stack quantity and custody state, while Logistics owns the journey and custody-transition record; the same cargo is not counted twice.
 - A quest panel displays objective state; Narrative owns quest progression.
 - A zombie audio cue is not persisted as an active voice; Zombie/World state owns the gameplay encounter.
