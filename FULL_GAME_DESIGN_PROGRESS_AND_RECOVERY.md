@@ -3085,3 +3085,29 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W5 remains open; W4/W7 remain open; overall full-game design is not 100%.
 
 **Exact next step:** inspect W4 catalog deliverables and content acceptance matrix for incomplete definitions, missing ownership and unassigned balance-data deliverables.
+
+
+### Checkpoint BAK — W4 autonomous content recommendations (2026-12-30)
+
+**Work completed:**
+- Added W4 §5 director working recommendations for the 50-item full-game roster, MVP physical melee weapon choice, proposed food/freshness baselines and deterministic 18-archetype building-stock model.
+- Selected no physical melee weapon as an MVP requirement; the existing shove/escape interaction remains sufficient. If later approved, reuse the existing improvised melee ID rather than creating an MVP-only item.
+- Preserved the 50 active item IDs, 18 building archetypes and single deterministic building-ledger model. No new content identities or MVP features were added.
+- Separated specification work from later evidence gates: seed simulation, balance playtests, asset/localization mapping, save compatibility and authored placement/room-graph prototypes.
+- All recommendations remain Proposed pending consolidated Product Owner review.
+
+**Files changed:**
+- W4_PRODUCT_OWNER_REVIEW_PACKET.md
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md
+
+**Commits:**
+- W4 packet: b982436e56856b4f65c3c1fb600c8ed0c31196f8
+- Audit: 83634e52a861d7d568e37655fac039b3e16d1eb1
+- Recovery: recorded below.
+
+**Validation:** textual consistency review only; no seed simulation, playtest, runtime test or Product Owner approval.
+
+**Status:** W4 remains open pending final content-contract/W7 integration; W5 remains open; overall full-game design is not 100%.
+
+**Exact next step:** map each W4 content deliverable to its owning document and acceptance criterion, then run the final content-contract consistency pass before W7 integration.
