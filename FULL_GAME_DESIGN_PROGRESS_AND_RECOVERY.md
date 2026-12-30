@@ -2043,3 +2043,29 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W6 remains in progress; palette and actor coverage now have concrete Proposed baselines. Remaining W6 work: verify art/animation details against GDD, Character Bible, Zombie AI and Combat timing; reconcile climate/weather presentation; close UX/audio cross-document conflicts. W3 remains design-specified with Proposed values. W1/W2/W4/W5/W7 remain open. Overall design NOT 100%. No implementation or production execution authorized.
 
 **Exact next action:** cross-check the new animation coverage against Combat and Zombie AI action timings, then review Art Bible against Character Bible and World/Environment visual rules. Do not invent per-frame or per-character animation detail.
+
+
+### Checkpoint AY — Art/Combat/Zombie animation crosswalk (2026-12-30)
+
+**Work completed:**
+- Cross-checked the proposed actor animation coverage against Combat and Zombie AI.
+- Confirmed player melee coverage matches the three authored action families: quick strike, committed strike and shove. Combat remains the owner of anticipation/active/recovery timing and validated hit windows.
+- Confirmed zombie coverage matches AI states: idle/shuffle, detection/turn, pursuit, attack anticipation/contact/recovery, hit reaction, fall/downed/recovery, impaired locomotion, crawl where valid, and incapacitation.
+- Added an explicit rule: zombies never run. Pursuit can change cadence/posture but remains within the approved slow-walk model.
+- Explicitly linked zombie animation timing to Zombie AI and player melee timing to Combat; animation remains presentation-only and cannot create damage or hit events independently.
+- Changed the interaction accent swatch from #D7AA62 to #F0C878 for stronger visibility on the dark structural palette; it remains a reference accent, not a universal text color or sole interaction signal.
+- Character Bible's recurring-character identity principles are compatible with shared animation sets plus selective signature gestures; no bespoke animation is required for every survivor.
+
+**File changed:**
+- ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md — animation timing ownership, no-running zombie rule, and interaction accent adjustment.
+
+**Content commit:** 181f5e87401f597b1f86ea0ef493415f8aefac9c
+**Latest Art Bible blob:** 061c7b2cb092df6869b4fe75f6cd6b3fe165772f
+**Combat reviewed:** 42e7ec312040775657a677fa4910836aebf9e0ca
+**Zombie AI reviewed:** be843353e0539ceaaa2c68ef39c6bf1cc58bbdf7
+**Recovery log before checkpoint:** 4007609555b59273a7f54223f70e431f78ef7344
+**Completion audit before checkpoint:** 86792e3c9cb02461add9ff980c65ca203c75c1e4
+
+**Status:** W6 remains in progress. Visual/animation baseline now cross-references gameplay authority. Remaining W6 tasks: climate/weather presentation and final GDD/UX/art/audio consistency pass. W3 remains design-specified with Proposed values. W1/W2/W4/W5/W7 remain open. Overall design NOT 100%. No implementation or production execution authorized.
+
+**Exact next action:** inspect climate/weather presentation and city art against the still-fictional, climate-unspecified world; keep weather visuals generic until the opening climate/season is deliberately selected. Then reconcile all W6 source documents and close W6 as design-specified before W7.
