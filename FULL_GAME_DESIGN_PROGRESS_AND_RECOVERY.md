@@ -4962,3 +4962,21 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Unresolved / next action:** remaining withheld design points are W3.1 survival/exposure numeric mapping, W4.2 per-entry definition fields, W7.1 exhaustive authority/reference consistency and W7.5 final independent closure audit. Continue W4.2 with row-by-row building/vehicle/animal definition validation; then reconcile W3.1 modifiers and complete W7.1.
 
+### Checkpoint AU-2 — Building archetype profiles and module host-anchor coverage (2026-12-31)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Verified content HEAD before this recovery-log update:** e894eba4f57bc4637b907a65af3b54721e8b0614.
+
+**Work completed:**
+- BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md §18.10 now supplies Proposed per-archetype blockout profiles for all 18 building definitions: nominal footprint, maximum floors, room/area envelope, portal envelope, capacity/service boundaries and production tier. It explicitly states that exact dimensions, room/portal graphs and blockout validation remain open. File commit: d62c67923e6edf6dc275b0746a25506cea0e7609.
+- FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md §7 building row now references the 18 archetype profiles and distinguishes them from completed geometry/validated content. File commit: 9beae6ded4d25bea2bd896fe314a6f9e9e0938ff.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md W4.2 evidence now references Building Catalog §18.10 and retains W4.2 at 2/3. File commit: 715b1d6eb3d7eaa0fa65755387aecfaef658dee4.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md §92 now records the building profile progress and remaining W4.2 gaps. File commit: e894eba4f57bc4637b907a65af3b54721e8b0614.
+
+**Validation:** document-level roster and cross-reference review only. No building blockout, exact geometry, room/portal graph, collision/navigation, capacity-instance, asset, performance or level QA test was run. All profiles remain Proposed.
+
+**Score/status:** unchanged at **96/100 documented design coverage, 4 points withheld**. W4.2 remains 2/3; W3.1 remains 4/5; W7.1 remains 2/3; W7.5 remains 2/3. W6 is 10/10 design-specified, but actual asset production and licensing remain separate. W7 remains IN PROGRESS; full-game design OPEN and NOT 100%. Approved Canon and MVP 0.1 unchanged.
+
+**Unresolved / next action:** W4.2 still needs exact authored room/portal graphs and host-instance blockout, row-by-row vehicle and animal definition validation, module repair recipes and cross-family schema validation. W3.1 needs one consolidated numeric survival/exposure owner table. W7.1 needs exhaustive paragraph-level authority/reference validation; W7.5 needs the independent final closure audit.
+
