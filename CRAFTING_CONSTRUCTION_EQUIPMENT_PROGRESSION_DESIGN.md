@@ -115,7 +115,7 @@ The full-game baseline uses nine recipe/work-order families. This is a functiona
 - No complex industrial production chains, chemical processing or electronics fabrication.
 - No separate station for each recipe.
 - No recipe that creates infinite fuel, food, medicine, metal or other finite resources.
-- Representative recipe quantities and work durations are proposed in Section 4.2. Exact substitutes and balance validation remain Proposed/Needs Validation; do not add unlisted recipes or item IDs.
+- Representative recipe quantities and work durations are proposed in Section 4.2. Only the explicit alternatives listed in that table are allowed; all other inputs require exact IDs. Balance validation remains Proposed/Needs Validation; do not add unlisted recipes or item IDs.
 
 ### 4.2 Representative recipe baseline — PROPOSED
 
@@ -135,11 +135,12 @@ The nine families in Section 4.1 receive one representative baseline recipe each
 
 **Quantity conventions:**
 - Item units follow ITEM_RESOURCE_CONTENT_CATALOG.md Section 6.12. Fractional units are allowed for bulk consumables such as fuel, lubricant and fasteners; the player UI presents a sensible measured quantity rather than hidden decimal noise.
+- No implicit material substitution is allowed. The only baseline alternatives are packaged safe water versus field-treated water in RCP_FOOD_MEAL_01, and mechanical versus electrical subsystem packs in RCP_WORKSHOP_REPAIR_01 when the target profile permits them.
 - Work time is in-game time and advances only while the work order is valid and its required worker/location/station conditions remain satisfied.
 - Repair restores one condition band at most per completed work order. It cannot restore an Inoperable item unless the item profile explicitly permits that repair.
 - Recipe outputs are existing catalogued items or condition/world-state changes. No recipe creates a new item identity outside the 50-item roster.
 - Meal preparation and preservation do not create net food quantity. Water treatment preserves source quantity. Compost preparation changes plot readiness, not crop yield directly.
-- The recipe table does not define nutrition values beyond the approved basic ration/water rules; prepared/preserved food effects require a separate declared Survival profile.
+- Survival §3.8 owns per-item Hunger/Thirst values. Basic ration and safe-water anchors are approved; other food restoration values are Proposed and require balance validation.
 
 **Transaction and interruption rules:**
 - Validate recipe, target, inputs, station, capability, destination and permissions before reserving anything.
