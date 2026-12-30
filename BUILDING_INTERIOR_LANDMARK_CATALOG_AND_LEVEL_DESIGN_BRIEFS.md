@@ -484,38 +484,40 @@ These are not all immediate Product Owner questions. The team should develop rep
 
 **Authority:** WORLD_DISTRICT_BIBLE.md Section 7.4 owns the finite roster and four-area placement rules. This section maps legacy candidate IDs and reusable briefs to that roster. Anything not mapped to one of the 18 entries is retired or reduced to a room/prop/visual variant; it cannot become an additional building type without a Product Owner scope decision.
 
+**Proposed stable definition IDs:** the second column of Sections 18.1–18.3 assigns one version-1 candidate ID to each of the 18 roster archetypes using the shared namespace building.def.<family>.<archetype> from CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md. These are owner-controlled definition IDs, not placed instance IDs; each placed building still requires a world-scoped instance ID and authored placement key. The names and version-1 assignments remain Proposed and are not approved Save identities.
+
 ### 18.1 Eight Tier A authored interior anchors
 
-| Roster archetype | Legacy candidate IDs / briefs retained | Consolidation rule |
+| Roster archetype | Proposed definition ID (version 1) | Legacy candidate IDs / briefs retained | Consolidation rule |
 |---|---|---|
-| Starting home | residential.small.home; level_brief.res.starter.home | One authored starting-home definition. Common-home brief is a room-dressing variant, not another archetype. |
-| Small shared community hall/shelter | residential.communal | One compact common-room/shelter building; no separate communal residence and faction headquarters. |
-| Small medical center | medical.clinic; level_brief.med.clinic | The only signature medical interior; treatment, consultation and limited storage share one small clinic grammar. |
-| General grocery | commercial.grocery | Compact local store; no separate market or supermarket archetype. |
-| Main workshop | industrial.workshop; level_brief.ind.workshop | Main repair/production interior for The Works. |
-| Warehouse/cargo storage | industrial.warehouse | Retail storage and transport-depot storage merge into context variants. |
-| Small municipal utility facility | industrial.utility | One limited service site; no city-scale utility campus. |
-| Small farmstead/garden | outskirts.farm.home | Farm residence, garden and small service/storage combine into one compact site, not a compound. |
+| Starting home | building.def.residential.starting_home | residential.small.home; level_brief.res.starter.home | One authored starting-home definition. Common-home brief is a room-dressing variant, not another archetype. |
+| Small shared community hall/shelter | building.def.residential.community_shelter | residential.communal | One compact common-room/shelter building; no separate communal residence and faction headquarters. |
+| Small medical center | building.def.medical.small_center | medical.clinic; level_brief.med.clinic | The only signature medical interior; treatment, consultation and limited storage share one small clinic grammar. |
+| General grocery | building.def.commercial.general_grocery | commercial.grocery | Compact local store; no separate market or supermarket archetype. |
+| Main workshop | building.def.industrial.main_workshop | industrial.workshop; level_brief.ind.workshop | Main repair/production interior for The Works. |
+| Warehouse/cargo storage | building.def.industrial.warehouse_storage | industrial.warehouse | Retail storage and transport-depot storage merge into context variants. |
+| Small municipal utility facility | building.def.industrial.municipal_utility | industrial.utility | One limited service site; no city-scale utility campus. |
+| Small farmstead/garden | building.def.outskirts.small_farmstead | outskirts.farm.home | Farm residence, garden and small service/storage combine into one compact site, not a compound. |
 
 ### 18.2 Eight Tier B modular archetypes
 
 | Roster archetype | Legacy candidate IDs / briefs retained | Consolidation rule |
 |---|---|---|
-| Detached/row houses | residential.small.home; residential.row.home | Detached and row forms are exterior/room-graph variants in one modular family. |
-| Small apartment block | residential.apartment.low | Low-rise only; mid-rise candidate retired. |
-| Local pharmacy | commercial.pharmacy | Small pharmacy only; may share frontage or be combined with a shop. |
-| Hardware/general-goods shop | commercial.corner.shop; level_brief.com.corner.shop | Hardware/general goods are stock/theme variants, not separate buildings. |
-| Small civic/service office | commercial.office.small | One small office; no administrative complex. |
-| Garage/vehicle repair | industrial.depot (service-bay subset) | Reuse service-bay grammar and workshop kit; no separate transport depot. |
-| Agricultural shed/tool store | outskirts.barn | Small shed/tool-store variant, not a large barn complex. |
-| Small roadside service stop | outskirts.roadside.service; level_brief.out.roadside.service | Compact roadside building; no fuel or vehicle service guaranteed. |
+| Detached/row houses | building.def.residential.detached_row_houses | residential.small.home; residential.row.home | Detached and row forms are exterior/room-graph variants in one modular family. |
+| Small apartment block | building.def.residential.small_apartment_block | residential.apartment.low | Low-rise only; mid-rise candidate retired. |
+| Local pharmacy | building.def.commercial.local_pharmacy | commercial.pharmacy | Small pharmacy only; may share frontage or be combined with a shop. |
+| Hardware/general-goods shop | building.def.commercial.hardware_general_goods | commercial.corner.shop; level_brief.com.corner.shop | Hardware/general goods are stock/theme variants, not separate buildings. |
+| Small civic/service office | building.def.commercial.small_service_office | commercial.office.small | One small office; no administrative complex. |
+| Garage/vehicle repair | building.def.industrial.garage_vehicle_repair | industrial.depot (service-bay subset) | Reuse service-bay grammar and workshop kit; no separate transport depot. |
+| Agricultural shed/tool store | building.def.outskirts.agricultural_shed | outskirts.barn | Small shed/tool-store variant, not a large barn complex. |
+| Small roadside service stop | building.def.outskirts.roadside_service_stop | outskirts.roadside.service; level_brief.out.roadside.service | Compact roadside building; no fuel or vehicle service guaranteed. |
 
 ### 18.3 Two Tier C exterior/limited-access archetypes
 
 | Roster archetype | Legacy candidate IDs / briefs retained | Consolidation rule |
 |---|---|---|
-| Optional small watch post | security.checkpoint; level_brief.sec.checkpoint | Merge checkpoint/watch-post into at most one small post. Not a security district, base or guaranteed location. |
-| Large industrial shell | industrial.factory.small (exterior shell only) | Downgrade factory to exterior/limited-access shell; no full factory interior or industrial campus. |
+| Optional small watch post | building.def.security.small_watch_post | security.checkpoint; level_brief.sec.checkpoint | Merge checkpoint/watch-post into at most one small post. Not a security district, base or guaranteed location. |
+| Large industrial shell | building.def.industrial.large_shell | industrial.factory.small (exterior shell only) | Downgrade factory to exterior/limited-access shell; no full factory interior or industrial campus. |
 
 ### 18.4 Retired candidates — not separate building archetypes
 
