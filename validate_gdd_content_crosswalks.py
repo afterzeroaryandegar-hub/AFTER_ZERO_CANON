@@ -203,7 +203,7 @@ def main() -> int:
                 errors.append(f"module anchor binding graph/host mismatch: {record.get('binding_id')}")
             graph_record = next((g for g in graph_export_records if g.get("graph_id") == graph_id), {})
             local_expression = record.get("room_or_portal_local_key_expression", "")
-            for local_key in re.split(r"\\s+OR\\s+", local_expression):
+            for local_key in re.split(r"\s+OR\s+", local_expression):
                 local_key = local_key.strip()
                 if not any(local_key in {node.get("local_key"), node.get("qualified_local_key_expression")} for node in graph_record.get("nodes", [])) and not any(local_key in {edge.get("local_portal_key"), edge.get("qualified_local_portal_key_expression")} for edge in graph_record.get("portal_edges", [])):
                     errors.append(f"module anchor binding local key unresolved: {record.get('binding_id')}/{local_key}")
