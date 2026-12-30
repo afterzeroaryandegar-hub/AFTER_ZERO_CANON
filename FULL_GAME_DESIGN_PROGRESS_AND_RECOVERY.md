@@ -145,6 +145,17 @@ The user clarified a global design preference: examples such as individual food 
 
 **Next exact action:** reconcile the main narrative outline and quest/event catalogs against the four-area city and three-community model. Then select a small named recurring cast and ensure each mission/event uses only those established people, places and communities. Avoid inventing a definitive collapse cause or zombie origin.
 
+
+### Checkpoint E — Narrative/faction alignment (2026-12-30)
+
+- Updated `MAIN_NARRATIVE_OUTLINE.md` to use the same three-community roster as `FACTION_DOSSIERS.md` and `CHARACTER_BIBLE.md`.
+- Main narrative now treats Lifeline, Watchline and Greenbelt as integrated service/work units, not additional factions.
+- Three primary communities are the only major-group roster in the current compact-city proposal: Common Ground, Relay Network and The Works.
+- Commit: `9ea9df6021d2cbbddf91811e2065c26854e08bb7`.
+- W2 remains in progress: the city and community-count structure are aligned, but the named recurring cast, final mission chain, dynamic-event shortlist, district/building roster and narrative ending conditions still need detailed content reconciliation.
+
+**Next exact action:** audit `MAIN_QUEST_CATALOG.md` and `SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md` against the three-community/four-area structure; remove or merge duplicate mission concepts, then define the small recurring cast and assign every retained quest/event to that cast and the compact city.
+
 ## Recovery instructions for a new chat
 
 1. Open this file first: `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md`.
