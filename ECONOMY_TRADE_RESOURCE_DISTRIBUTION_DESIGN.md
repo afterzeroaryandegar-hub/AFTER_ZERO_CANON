@@ -56,7 +56,7 @@ This document proposes:
 - economic event records and anti-exploit controls;
 - player-facing trade and community economy interfaces.
 
-Exact resource catalog, item values, currency conventions, faction specializations, production yields, and market rules remain open.
+The bounded item catalog, proposed item values and production-yield baselines are now specified; final approval/balance validation remains. Currency conventions, faction specializations and market rules remain open.
 
 ### 2.3 Explicit unknowns
 
