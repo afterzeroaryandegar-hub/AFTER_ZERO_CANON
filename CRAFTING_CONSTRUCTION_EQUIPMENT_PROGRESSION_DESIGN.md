@@ -129,7 +129,7 @@ The nine families in Section 4.1 receive one representative baseline recipe each
 | RCP_TOOL_REPAIR_01 | 1 item.material.mechanical + 0.10 unit item.material.lubricant | Restore one condition band on one supported general/cutting/fastening/agricultural tool | 30 min | Hand work or general work surface; repair capability |
 | RCP_WORKSHOP_REPAIR_01 | 1 item.material.mechanical + 1 item.material.electrical + 1 item.material.metal.component | Restore one condition band on one compatible portable utility device or supported mechanical/electrical component | 60 min | Workshop repair bench; mechanical/electrical capability |
 | RCP_WEAPON_MAINT_01 | 1 item.material.metal.component + 0.10 unit item.material.lubricant | Restore one condition band on one supported existing weapon; does not create ammunition or a new weapon | 45 min | Melee: hand/general work; firearm: workshop bench and relevant capability |
-| RCP_GEAR_REPAIR_01 | 1 item.material.textile + 0.50 unit item.material.fastener | Restore one condition band on one supported soft clothing/gear item | 30 min | Hand work or general work surface; textile repair capability |
+| RCP_GEAR_REPAIR_01 | 1 item.material.textile + 0.50 unit item.material.fastener | Restore one condition band on one supported soft clothing or protective-gear item whose profile declares textile/fastener repair compatibility | 30 min | Hand work or general work surface; textile repair capability |
 | RCP_SHELTER_BUILD_01 | 2 item.material.wood.processed + 1 item.material.fastener | Construct one small barrier/door/storage-fixture build segment at a valid site | 120 min | General work surface or valid construction site; general hand-tool capability |
 | RCP_COMPOST_PLOT_01 | 1 item.agriculture.compost | Prepare one standard small plot for the next eligible planting cycle; no item output | 30 min | Eligible agricultural plot; agriculture system owns soil/plot state |
 
@@ -150,6 +150,14 @@ The nine families in Section 4.1 receive one representative baseline recipe each
 - If a worker becomes unavailable, work pauses unless the recipe explicitly supports safe unattended processing. No phantom labor is assigned.
 
 **Explicit exclusions remain:** no medicine or special infection medicine crafting; no ammunition/firearm manufacturing; no weapon attachments; no industrial-scale food/material production; no infinite fuel, food or component loops.
+
+### 4.4 Condition profile and repair compatibility
+
+- General/cutting/fastening/agricultural tools use RCP_TOOL_REPAIR_01; one completed order restores one condition band.
+- Existing weapons use RCP_WEAPON_MAINT_01; firearm repair requires the workshop bench and relevant capability, melee repair may use hand/general work.
+- Clothing/protective gear uses RCP_GEAR_REPAIR_01 only when its item profile declares textile/fastener compatibility. A gear item without a valid repair profile does not silently consume generic materials; it remains non-repairable in the baseline until an explicit supported profile exists.
+- Vehicle repair is excluded from all generic recipes and follows its own system-specific repair actions.
+- Repair restores one band at most and resets that item's current-band wear counter. It cannot repair an item marked Unusable unless the item profile explicitly allows the selected repair method.
 
 ### 4.3 Vehicle repair ownership exception
 
