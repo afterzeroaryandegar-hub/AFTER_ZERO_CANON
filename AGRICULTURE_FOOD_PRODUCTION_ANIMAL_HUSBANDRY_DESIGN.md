@@ -415,6 +415,37 @@ Animal groups require an explicit compatible host reference; a generic building,
 - A group assignment must validate the exact world/building instance and local host key. If the host is absent, inaccessible, full, damaged beyond containment or incompatible, assignment fails closed; an existing group becomes constrained and produces no output until a valid host is restored.
 - Do not infer a capacity, footprint or geometry from the animal group count. These remain open authored level-design values. If a future design requires player-built goat housing rather than a pre-authored farmstead host, that is a separate scope proposal requiring review; it is not included here.
 
+### 8.3.2 Per-archetype animal-group definition-field validation — PROPOSED
+
+This crosswalk consolidates the two approved-for-review group archetypes. It does not authorize new species, individual animal simulation, breeding or slaughter.
+
+| Required definition field | ANM_POULTRY — Laying poultry group | ANM_GOAT — Dairy goat group |
+|---|---|---|
+| Stable identity / revision | ANM_POULTRY; Proposed definition revision v1 | ANM_GOAT; Proposed definition revision v1 |
+| Group size abstraction | 4–6 laying birds; one group record | 2 goats; one group record |
+| Production purpose / output identity | Eggs only; item.animal.product.egg | Milk only; item.animal.product.milk |
+| Compatible host | construction.module.def.husbandry.poultry_pen; exact placed module/host instance required | building.def.outskirts.small_farmstead / fixture.husbandry.goat_enclosure; exact placed farmstead instance/local key required |
+| Feed input | 1 item.animal.feed sack (2 kg) per valid 7-day production interval | 2 item.animal.feed sacks (4 kg) per valid 7-day production interval |
+| Clean-water input | 2 L per in-game day | 8 L per in-game day |
+| Output cadence / quantity | 3–5 cartons per valid 7-day interval; six eggs per carton | 3–5 one-litre containers per valid 7-day interval |
+| Planning-scale output | 1.5–2.5 FDSU per valid 7-day interval | 1.5–2.5 FDSU per valid 7-day interval |
+| Required care | One group-level routine task per in-game day; clean water, feed, shelter, containment and protection | Same, with greater feed/water/space/handling burden; one group-level routine task per day |
+| Failure / pause | Any critical host, feed, water, care, health or storage condition fails → output pauses; no free output | Same |
+| Population changes | Explicit acquisition, transfer, loss or death only; no breeding or hidden replacement | Same |
+| Food safety / storage | Perishable output enters existing food safety/storage; farmstead shared 8 FDSU stock cap applies | Same |
+| Authoritative state | Agriculture owns group/count/care/feed/water/production; World/Building owns host geometry/access/capacity; Economy/Infrastructure owns physical water stock; Storage owns resulting stock after transfer | Same |
+| Persistence | Group identity, archetype revision, count, exact host reference, care/input state and production timestamps; output batch has separate stock identity | Same |
+| Player communication | Group readiness, missing input/host, next output window and collected output | Same |
+
+**Fields intentionally not specified (UNKNOWN / later validation):**
+- Exact enclosure dimensions, containment collision/navigation geometry, shelter rating and local host capacity beyond the explicitly stated group size.
+- Detailed health-condition bands, veterinary treatment, mortality probabilities and disease simulation; these are not invented for the baseline.
+- Individual animal identity, age distribution, sex, breeding/reproduction and slaughter/meat yield; these are excluded from the baseline.
+- Exact output distribution within the 3–5 range, quality variance and environmental stress modifiers; requires balance/scenario validation.
+- Production-water source placement and physical storage capacity are world/economy authoring data, not properties duplicated in the animal definition.
+
+**Acceptance rule:** an animal group is not content-complete until its exact compatible host instance/local key, input reservations, daily care task, seven-day output transaction, storage-capacity check and save/restore identity are all validated. A nominal host key alone does not prove that the enclosure exists in a placed level. All values remain Proposed.
+
 ### 8.4 Care loop
 
 Proposed care responsibilities:
