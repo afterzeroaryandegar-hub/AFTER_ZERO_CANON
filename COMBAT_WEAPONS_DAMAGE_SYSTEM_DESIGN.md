@@ -398,6 +398,16 @@ A proposed conceptual pipeline:
 
 The exact formula and numerical values remain open for prototype testing. Avoid opaque stacks of multipliers that are difficult to tune or explain.
 
+**Proposed damage calculation order and condition ownership:**
+1. Start from the role's base damage band.
+2. Apply the hit-region multiplier (head 2.0×, torso 1.0×, limbs 0.6×).
+3. For a Damaged melee weapon only, apply its 0.85 damage multiplier. Worn has no performance penalty; Unusable cannot attack.
+4. Apply the single strongest valid protection profile for the struck region/channel (15% for the matching head/body protection; 50% of that value when the gear is Damaged; none when Unusable).
+5. Apply the resulting damage once to Health, then evaluate injury thresholds from that same resolved event.
+- Firearm condition does not reduce projectile damage: its Damaged-state 15% penalty applies to accuracy/handling effectiveness as defined by the Item Catalog.
+- Bite damage is a separate fixed 15 HP total event and does not pass through ordinary weapon or armor multipliers. Armor never cancels its infection increment.
+- This is a transparent proposed pipeline; exact injury thresholds and final per-item values remain open.
+
 ## 10. Injury, Recovery, and Medical Consequences
 
 ### 10.1 Proposed injury classes
