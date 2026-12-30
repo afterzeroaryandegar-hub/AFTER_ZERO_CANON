@@ -1330,26 +1330,26 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 | W6.1 Time, calendar, weather and environmental state | 2 | 2 | ENVIRONMENT §§4–8, 15–16; time/weather ownership and state transitions are documented. |
 | W6.2 Information architecture, HUD and critical interaction flows | 2 | 2 | UX §§3–8, 14–17; primary contexts, navigation, HUD and interaction contracts exist. |
 | W6.3 Accessibility and sensory comfort | 1 | 1 | UX §10; accessibility categories and checks are explicit. |
-| W6.4 Input abstraction and concrete control mapping | 2 | 1 | UX §9; device/input abstraction is present, but final bindings and production mappings remain open. |
+| W6.4 Input abstraction and concrete control mapping | 2 | 2 | UX §§9.1–9.7; semantic input abstraction, rebind/conflict/reset rules, keyboard/mouse and common-controller gameplay defaults, UI focus/navigation/confirm/back/tab/scroll/text-entry bindings, context switching and non-pointer access are explicit. Touch-first Android mapping remains intentionally deferred to the later Android platform design. |
 | W6.5 Localization, fallback and RTL behavior | 1 | 1 | UX §12 and §17.3; externalized strings, fallback and RTL test expectations are specified. |
 | W6.6 Audio, visual and animation production contracts | 2 | 1 | ART §§3–19; AUDIO §§5–21; event/asset contracts exist, but final asset mapping, licensed inventory and production decisions remain open. |
-| **W6 subtotal** | **10** | **8** | |
+| **W6 subtotal** | **10** | **9** | |
 | W7.1 Cross-document authority and reference consistency | 3 | 2 | SPECIALIST_DOCUMENT_REGISTER §§1, 4, 8; W7 §§16–28 record targeted identity, route, stock and system crosswalks; the review is not exhaustive paragraph-by-paragraph. |
 | W7.2 Single-writer ownership and state boundaries | 3 | 3 | Ownership Matrix §§3–5; Persistence §4; Economy §17; W7 passes 6–9. |
 | W7.3 Transaction identity, atomicity, replay and failure semantics | 3 | 2 | Ownership Matrix §§5.6–5.9; Persistence §§5, 11.1; common transaction envelope and recovery states are now specified, but exact serialized domain schemas and failure-injection evidence remain open. |
 | W7.4 Persistence, restore ordering and content compatibility | 3 | 2 | Persistence §§5–10, 9.4; Ownership Matrix §§6–9.1, 8.4; populated logical field-owner register and fail-closed compatibility rules are documented, but exact typed schemas and executable restore compatibility are not demonstrated. |
 | W7.5 Gap classification, ownership and closure gates | 3 | 1 | W7 §§16–28 and Recovery checkpoints I–Q record targeted reconciliations and major gaps; the final exhaustive interface/reference sweep and complete criterion closure remain open. |
 | **W7 subtotal** | **15** | **10** | |
-| **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **90** | **90 points earned; 10 withheld against the criterion-level evidence above.** |
+| **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **91** | **91 points earned; 9 withheld against the criterion-level evidence above.** |
 
 **Interpretation and exclusions:**
-- The 90/100 is a document-coverage score against this audit rubric, not a claim that 80% of the game is built, balanced, tested or production-ready.
+- The 91/100 is a document-coverage score against this audit rubric, not a claim that 80% of the game is built, balanced, tested or production-ready.
 - Proposed content earns design-coverage points only where a sufficiently explicit rule/contract exists. It remains unapproved until the Product Owner reviews it.
 - No implementation, simulation, save/load, replay, failure-injection, playtest, usability or performance evidence is counted.
 - The largest withheld areas are incomplete content-field validation and scenario simulation (W4), open economic/governance balance and transition coverage (W5), final control/asset mappings (W6), and incomplete exhaustive interface/field-schema closure (W7). W2/W3 also retain Proposed cast/ending/tuning values.
 - Product Owner approval and production evidence remain separate gates. The 80 points must not be read as overall project completion or as closure of those gates.
 
-**Current scoring:** 90/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
+**Current scoring:** 91/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
 
 
 ### 3.84 W7 food freshness ownership across custody states (2026-12-30)
@@ -2440,4 +2440,14 @@ Following the W5 regrade in §79, the current authoritative workstream scores ar
 W5 receives full design-coverage credit because membership/guest/travel/supplier transitions, population/labor/sleeping capacity, FDSU/WDSU needs and reserves, governance, pairwise community interactions and autonomy/approval conditions are explicitly specified. Scenario simulation, UI comprehension and balance validation remain separate gates.
 
 **Current status:** 90/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100 through 87/100 summaries are historical snapshots superseded by this current criterion table.
+
+## 81. Input abstraction and concrete control-mapping design-coverage regrade — W6.4 full credit
+
+**Finding:** W6.4 previously withheld one point because final bindings and production mappings were open. UX §9.6 already defined proposed gameplay defaults; the missing design detail was complete UI navigation/focus mapping, not Product Owner approval or device testing.
+
+**Correction applied:** UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md §9.7 now maps keyboard/mouse and common-controller defaults for focus movement, confirm, back/close, tab switching, scrolling, inspect/secondary action, map zoom, text entry and focus reset. It defines modal focus restoration, non-pointer reachability, destructive-action confirmation, disconnect/reconnect safety and context-owned inputs. §§9.1–9.6 already define device support, semantic actions, rebinding/conflict/reset, gameplay defaults and switching. RTL rules are specified in §12.2.
+
+**Regrade:** W6.4 changes from 1/2 to **2/2**. W6 subtotal changes from 8/10 to **9/10**. Total documented design coverage changes from 90/100 to **91/100**, with **9 points withheld**. Controller glyph assets, device-specific testing and touch-first Android controls remain separate production/platform tasks; the PC-first keyboard/mouse/controller design contract is complete. All defaults remain Proposed pending Product Owner review.
+
+This point is earned by the complete explicit input contract, not by implementation or hardware testing.
 
