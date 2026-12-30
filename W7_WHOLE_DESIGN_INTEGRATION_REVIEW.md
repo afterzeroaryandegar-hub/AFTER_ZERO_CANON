@@ -1783,3 +1783,10 @@ This remains a focused conceptual alignment, not full field-level closure. W7.1 
 Added owner handoff clauses in Crafting/Construction §19.1, Agriculture/Husbandry §17.1, Vehicle §15.1 and Regional Simulation §17.5. They separate immutable recipe/module/crop/vehicle definitions and mutable process/instance records from physical inventory/economy quantities, Logistics shipment progress, structural deltas, and regional aggregate projections.
 
 Logistics source audit and complete field-by-field matrix/save registry reconciliation remain open. W7.1 remains **2/3**; W7 IN PROGRESS; Full Game Design OPEN and NOT 100%; overall coverage remains **97/100**.
+
+
+## 116. W7.1 matrix/save registry and typed zombie restore alignment — partial, no score change
+
+Matrix §9.1 and Save/Load §4 now register Combat and Audio persistence boundaries consistently. Zombie AI's persistent owner fields and Save/Load §6.6 ZombieEncounterRecordV1 are aligned, and the typed row uses the already declared shared reference/time/version types. A targeted 16-source read-only H2 collision check found no duplicate numbered H2 headings.
+
+This is not exhaustive anchor/ID/reference validation or runtime validation. W7.1 remains **2/3**; W7 IN PROGRESS; Full Game Design OPEN and NOT 100%; total coverage remains **97/100**.
