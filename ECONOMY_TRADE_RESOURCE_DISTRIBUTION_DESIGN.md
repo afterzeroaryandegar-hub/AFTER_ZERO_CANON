@@ -328,6 +328,12 @@ Processing is supply-neutral: meal preparation and preservation must preserve to
 
 The economy may aggregate these equivalents for settlement forecasting, but the underlying physical stock remains in one authoritative site/settlement inventory. Conversion is applied once on transfer/reservation; it must not duplicate the physical item or its supply value.
 
+**Production-water physical accounting — PROPOSED:**
+- Bulk water used by irrigation and animal care is accounted in physical litres in the Economy/Infrastructure site-water ledger, with source, quality, location, reservation and actual draw. It is not converted into WDSU merely because it is water.
+- Safe/treated 0.5 L bottles continue to contribute 0.25 WDSU each only when available for human drinking. Untreated or animal-suitable water contributes no human-safe WDSU until validated by the water authority.
+- Agriculture/Husbandry reservations reduce accessible physical litres at reservation time and are consumed/released once. If a water source is also represented in an aggregate WDSU projection, reserved litres must be excluded from the drinking-available projection once; no second physical stock or debit is created.
+- Rainfall is an Environment input to Agriculture's crop-demand offset, not a stock deposit. Collected rainwater enters Economy stock only through an explicit capture/storage transaction; the same rainfall volume cannot be counted both as an irrigation offset and as captured stock.
+
 ### 7.1.3 Bounded building stock quantities — PROPOSED
 
 The following ranges are starting content bands for one building instance. They are not guaranteed drops. A zero lower bound means the category may be absent. Food/water quantities use FDSU/WDSU; other quantities use the standard carried unit in ITEM_RESOURCE_CONTENT_CATALOG.md Section 6.12; fuel is litres.
