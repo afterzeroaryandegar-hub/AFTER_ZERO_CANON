@@ -289,6 +289,18 @@ All changes to membership, sleeping assignment and food/water support are one lo
 
 These transitions are Proposed rules. They do not add new beds, stock, NPCs, buildings or an additional initial faction.
 
+### 4.8.1 Transition authority and sleeping-slot ownership — PROPOSED
+
+- **Building/World** owns the authored capacity and stable identity of sleeping slots available within each supported building. Capacity is part of the building definition/state; it is not a separate bed item, furniture simulation or player inventory object.
+- **Community/Faction** owns the character-to-slot assignment, primary membership, guest-host state, accepted travel-supply responsibility and the logical transition record for admission, hosting, handoff, departure or dissolution. Each committed transition has a stable identity and is applied once.
+- **Economy/Storage** owns physical stock, reservations and the resulting support-demand/supply ledger. It validates the resource/reserve consequences and settles its ledger from the committed community transition; it does not own membership or bed assignments.
+- **Character/Social** owns evidence-backed roster availability (present, travelling, absent, missing, deceased). **Survival/Health** alone validates the terminal medical/death outcome; the character record references that outcome rather than independently deciding death.
+- A transition validates all participating domains before commit. If any validation fails, the previous membership, slot assignment and supplier remain authoritative. After commit, replay of the same transition ID returns the prior result and cannot double-assign a slot, add population twice, or charge two suppliers.
+- Death closes the active membership/support obligation and releases the assigned slot once after the validated death event. Temporary absence or travel does not release a slot or transfer supply responsibility without an accepted handoff. A missing person is not treated as deceased without evidence.
+- Save capture must occur before or after the complete logical transition, never between Community assignment and Economy support-ledger settlement.
+
+This ownership split is a proposed integration contract. It does not change the 28-slot opening planning envelope, create bed furniture, change MVP save fields, or authorize a full-game persistence implementation.
+
 ## 5. Resource economy and community stewardship
 
 ### 5.1 Resource categories
