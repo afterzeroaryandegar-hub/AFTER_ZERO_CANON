@@ -222,6 +222,13 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Crop yields were scaled to 20–30 FDSU for potato and 15–22.5 FDSU for other crops per successful plot cycle; animal output remains supplemental.
 - W4/W5 remain open for full economy-loop and scarcity validation; overall design remains NOT 100%.
 
+### 3.16 Progress update — 2026-12-30 (closed-loop economy invariants)
+
+- Economy now defines 12 cross-system non-infinite invariants for finite scavenging, FDSU/WDSU custody, daily consumption, supply-neutral food processing, volume-neutral water treatment, bounded agriculture/husbandry, trade, crafting, fuel, recruitment and essential-resource fairness.
+- The 18-building stock ranges, 22-member initial community model, two-day protected reserve and three-day operating target remain mutually referenced.
+- Crop and animal production remain bounded and supplemental; no seed return, breeding or infinite production.
+- W4/W5 remain open for final quantitative contradiction audit and scarcity tuning; overall design remains NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
