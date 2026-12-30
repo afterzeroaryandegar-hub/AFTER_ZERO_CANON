@@ -46,6 +46,8 @@ A local key uses the same token grammar but is validated only within its declare
 | Item | `item.<category>.<name>` | `item.food.preserved` | Reusable item definition |
 | Room archetype | `room.<function>[.<variant>]` | `room.storage.small` or `room.living` | Reusable semantic room type; the variant token is optional where the function token is already unambiguous |
 | Level brief | `level_brief.<family>.<purpose>` | `level_brief.res.starter.home` | Production brief, not runtime instance |
+| Construction project | `construction.project.def.<family>.<purpose>` | `construction.project.def.safehouse.extension` | Authored project definition; project runtime identity is world-scoped |
+| Construction module | `construction.module.def.<family>.<purpose>` | `construction.module.def.utility.water_storage` | Authored module definition; placed module runtime identity is world-scoped |
 
 The existing item catalog contains candidate item IDs; their presence does not approve them for a shipped build or save.
 
@@ -58,6 +60,8 @@ A placed instance must resolve independently of runtime scene composition.
 | Building | `building.inst.<world_id>.<placement_key>` | Authored placement record or deterministic world-generation placement key |
 | Landmark | `landmark.inst.<world_id>.<placement_key>` | Authored placement record |
 | POI | `poi.inst.<world_id>.<placement_key>` | Authored placement record |
+| Construction project | `construction.project.inst.<world_id>.<project_key>` | Accepted authored project/worksite record |
+| Placed construction module | `construction.module.inst.<world_id>.<module_key>` | Committed placement/output record; never derived from node path or array order |
 
 The `world_id` and `placement_key` must each be valid tokens. A placement key is assigned by the authored placement/content record; it must not be derived from a mutable scene-tree index, node path, display name, or raw transform alone.
 
@@ -117,6 +121,23 @@ Do not flatten this tuple into a new global string unless a future storage/API c
 - A removed or repurposed local key must be explicitly retired; it must never be reassigned to a different room, portal, or fixture.
 - No migration is implied. Any migration requires an actual compatibility need, an explicit deterministic mapping, recovery behavior, and separate approval/testing under the persistence authority.
 
+### 6.1 Definition and reference lifecycle — PROPOSED
+
+Every persistent reference resolves against an explicit owner scope and exact identity/version tuple. Resolution has one of these outcomes:
+
+- **Active:** the exact ID and referenced definition version are present and supported.
+- **Deprecated:** the identity remains resolvable for existing saved state, but new authoring, drops, recipes or placements are disallowed by the owning catalog policy. Deprecation alone never deletes or converts existing instances.
+- **Retired:** no new references may be authored. Existing saves still require an explicit compatibility disposition: retain the old definition for read/restore, map through an approved deterministic compatibility entry, or preserve the unresolved record without activating dependent behavior. Retired IDs are never recycled.
+- **Unresolved/incompatible:** the exact required identity/version cannot be resolved safely. Preserve the original save generation and raw reference/payload for recovery; do not guess, bind by display name, substitute a nearby definition, or partially apply dependent state.
+
+A compatibility mapping, if later approved, is keyed by the complete source identity and source version (including owner scope/local key where applicable), names one exact target identity/version or an explicit no-longer-representable disposition, and declares its deterministic transformation, loss limits, provenance and recovery behavior. A mapping is not a general alias and cannot redirect one physical instance to two targets. Many-to-one mapping is permitted only when the source records are proven semantically mergeable and no unique ownership, quantity, history or narrative dependency is lost; otherwise reject and preserve unresolved records.
+
+A local key is immutable within its definition/version. Across definition versions it may carry forward only with the same semantic role. A removed key is retired, not reassigned. If a child is split, merged, or changes meaning, a compatibility entry must explicitly state whether the old state can be mapped losslessly; absent that proof, fail closed for that dependent state. A changed scene layout or runtime node structure alone does not change a persistent key.
+
+Optional references are not a license to ignore integrity: the owning contract must declare them optional and define deterministic skip/fallback behavior. Missing required references block the dependent pending operation before live mutation. Missing optional references suppress only their declared optional dependent behavior; they cannot invalidate already committed authoritative state in another domain.
+
+No compatibility mapping, alias registry, automatic migration, content-pack support or MVP behavior is approved by this Proposed policy.
+
 ## 7. Reference integrity rules
 
 A catalog validator must check:
@@ -133,6 +154,9 @@ A catalog validator must check:
 10. Removed/retired IDs are not reused.
 11. Item IDs and building IDs are not conflated with mutable runtime instance IDs.
 12. Persistent references include enough owner/version context to resolve deterministically.
+13. Every retired definition/local key has an explicit compatibility disposition; a deprecated identity remains resolvable for existing saves.
+14. Every compatibility mapping is exact, deterministic, one-way for the declared source tuple, provenance-bearing and non-destructive; ambiguous or lossy mappings fail closed.
+15. Optional references are explicitly declared and have a deterministic fallback/skip; required references are validated before dependent live mutation.
 
 A validator reports all violations with file, row/entry, offending ID/reference, and rule identifier. It must not auto-correct IDs or rewrite content.
 
