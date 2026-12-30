@@ -277,6 +277,32 @@ When a specialist dies, leaves or becomes unavailable, their active personal ski
 
 Information may be incomplete, outdated or mistaken. Narrative truth, rumors and character belief remain governed by the World Timeline Truth Ledger and Narrative systems. A skill does not make false information true.
 
+### 7.3 Knowledge record lifecycle and holder scope — PROPOSED
+
+A knowledge definition describes a learnable topic or procedure; a holder record states who has actually acquired it. These are separate identities and must not be conflated with a physical manual, report, rumor or world-truth fact.
+
+Use the following bounded holder scopes:
+- **Character-held:** one identified character has acquired the knowledge through a valid source and meets its prerequisites.
+- **Community/institution-held:** a governed procedure, manual, map or record is held by an identified institution or community custodian. This preserves the source material, not automatic competence in every member.
+- **Report/belief-held:** a character or faction has received a claim/report. It may inform belief or decisions, but it is not automatically verified truth or procedural competence.
+
+The holder record must preserve the stable knowledge ID and definition version, holder scope and exact holder ID, acquisition/recording source, provenance reference, world-time reference, and confidence/reliability where uncertainty applies. A report's source reliability, a recipient's confidence in the claim, and a character's skill proficiency are separate values.
+
+A valid acquisition event must identify the recipient and source path. Teaching or direct communication creates a recipient-specific acquisition only for each actual learner; it does not broadcast to all members. Studying an institutional record requires real custody/access, permission, time and any authored prerequisites. Merely being a member, standing near a building, seeing a manual in another person's inventory, or receiving a faction-level report does not grant personal knowledge.
+
+A learned procedure may remain with a character after the source manual is lost. Conversely, an institution may retain a manual after its former custodian dies, but no survivor gains competence until they independently study it. If an institutional record is lost, that does not erase knowledge already learned by individual holders.
+
+### 7.4 Knowledge authority, reliability and task use — PROPOSED
+
+- Character/Progression owns an individual's learned procedural/competency knowledge state. Character/Social owns personal relationships, episodic memories and subjective beliefs; it does not write proficiency or procedural-unlock state.
+- Community/Faction owns its institutional record custody, access policy, collective policy and faction-level reports/beliefs. It cannot overwrite individual learned knowledge or private memory.
+- Narrative/World owns authoritative world facts, authored discoveries and quest truth. A report or belief does not mutate world truth.
+- A task may use personal knowledge only when the assigned actor has the required current knowledge and competency, and all other tools, facilities, materials, condition, time and access requirements pass.
+- A faction-level report may inform a policy or task request, but it cannot satisfy a specialist's procedural prerequisite unless a named character actually studies or is taught the relevant procedure.
+- Contradictory or outdated knowledge remains traceable to its source/version. New evidence may correct a belief or update a record through an explicit event; it must not silently rewrite the historical acquisition.
+- Knowledge transfer, studying and correction must be idempotent: replaying the same acquisition event cannot grant duplicate progress or create a second holder state for the same event.
+
+These are Proposed full-game ownership and lifecycle refinements. They do not add a skill tree, XP economy, omniscient faction memory or MVP 0.1 behavior.
 ## 8. Traits and personal attributes
 
 Traits describe tendencies, not direct skill ranks. Candidate trait dimensions may include:
@@ -467,7 +493,9 @@ KnowledgeState
   definition_version
   holder_scope
   holder_id
+  acquisition_event_id
   acquisition_source
+  provenance_ref
   confidence_state
   acquired_world_time
 ```
