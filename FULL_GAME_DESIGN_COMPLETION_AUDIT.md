@@ -1149,3 +1149,17 @@ Updated Community Simulation §21 to clarify that its bounded W5 recommendations
 **Validation:** static document cross-check only; no event simulation, population simulation or succession runtime test.
 
 **W7 finding:** narrative counts and succession/population continuity are aligned at document level. Continue the final system ownership and quantitative abstraction review.
+
+### 3.75 W4 catalog identity and WDSU quantitative reconciliation (2026-12-30)
+
+- Static parsing of ITEM_RESOURCE_CONTENT_CATALOG.md §6.6 found exactly 50 active item/resource rows and 50 unique IDs.
+- Static parsing of §6.12 found exactly 50 weight/stack rows and 50 unique IDs. The active roster and weight/stack ID sets match exactly, with no missing or extra IDs.
+- WORLD_DISTRICT_BIBLE.md §7.4 defines 18 building archetypes (8 Tier A, 8 Tier B, 2 Tier C). BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md §18 maps legacy candidates and seven level briefs into those 18 archetypes and explicitly retires/merges the remainder.
+- Economy §7.1.2 is internally consistent: 1 WDSU = 2.0 L safe drinking-water equivalent per supported adult-day; a 0.5 L safe/treated bottle = 0.25 WDSU. Player Thirst restoration remains a separate item effect (+40 per bottle). Sanitation, bathing, cleaning and agricultural demand are not silently included in this settlement drinking-water unit.
+- Existing community demand/reserve arithmetic remains in abstract WDSU and therefore does not need a second physical-stock ledger. No stock, building type, item identity or MVP requirement was added.
+
+**Files reviewed:** ITEM_RESOURCE_CONTENT_CATALOG.md; WORLD_DISTRICT_BIBLE.md; BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md; CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md; ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md; SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md; W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md.
+
+**Validation:** deterministic static parsing and document cross-check only. No automated repository validator, seed-generation, runtime, balance, usability or Product Owner validation is claimed.
+
+**Status:** W4 bounded roster consistency is confirmed at document level, but W4 remains open for final production/content review and later automated validation. W5 remains a specification-level closeout candidate; W7 remains IN PROGRESS. Overall full-game design is NOT 100%.
