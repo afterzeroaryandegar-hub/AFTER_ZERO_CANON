@@ -86,3 +86,36 @@ These are validation/production tasks, not reasons to change the design now:
 W4 is **not closed**. The content contracts are internally reconciled, but the decisions above and the validation/production gates remain. W5 and W7 remain open. Overall full-game design is not 100%.
 
 No game implementation or runtime validation is authorized by this review packet.
+
+## 5. Director working recommendations for autonomous completion (2026-12-30)
+
+The Product Owner has directed the design director to continue GDD work without item-by-item approval pauses and to prepare a consolidated review. The following are therefore the working recommendations used to finish W4 documentation. They remain **PROPOSED — pending consolidated Product Owner review** and do not authorize MVP expansion or implementation.
+
+### 5.1 Full-game item roster
+
+**Working recommendation:** retain the 50 active item IDs in Item Catalog §6.6 as the bounded full-game baseline. Keep the one-to-one 50-row weight/stack table. Do not add an item ID for cosmetic, packaging, minor quality or crop-species variants; use instance/batch metadata where appropriate. Add a new ID only when a distinct gameplay function cannot be represented safely by an existing definition.
+
+### 5.2 MVP physical melee weapon
+
+**Working recommendation:** do not require a physical melee weapon in MVP 0.1. The approved MVP combat interaction can remain a basic defensive shove/escape action. If later product review determines that a physical weapon is essential, reuse the existing full-game `item.weapon.melee.improvised` definition; never create an MVP-only duplicate ID. This preserves the narrow approved MVP loop.
+
+### 5.3 Food values and freshness
+
+**Working recommendation:** retain the current proposed food restoration values and batch-freshness durations as initial full-game balance baselines. They remain Proposed and should be tuned only from representative survival/loadout tests. Preserve the approved basic ration and safe-water anchors. Do not introduce individual expiry timers or a generic food-poisoning subsystem.
+
+### 5.4 Building stock and deterministic loot
+
+**Working recommendation:** retain the 18-archetype stock matrix and deterministic building-level ledger as the single full-game stock model. A container exposes stock from its owning building ledger and cannot independently generate or reroll items. Preserve scenario-specific resource-path guarantees and reject invalid world seeds rather than spawning emergency stock, teleporting supplies or silently reopening inaccessible sites.
+
+### 5.5 Validation versus design completion
+
+The following remain evidence/production gates and must not be misreported as completed design or runtime proof:
+- seed-level simulation of S01/S02/S03 resource-path guarantees;
+- survival, loadout, condition, vehicle and food-balance playtests;
+- asset/localization key production;
+- save/content-version compatibility validation;
+- authored building-instance placement and room-graph prototypes.
+
+These gates have owners in the relevant specialist documents and are not reasons to invent more item/building archetypes or expand MVP 0.1. Any discovered contradiction that changes a product-level rule must be recorded as Proposed for the consolidated review.
+
+**Current working status:** W4 content recommendations are now selected for documentation integration; they are not approved Canon. W4 may be closed at specification level only after the cross-document content contract and W7 integration audit pass. Runtime/balance evidence remains a separate production gate.
