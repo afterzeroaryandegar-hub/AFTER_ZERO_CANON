@@ -277,6 +277,25 @@ Firearms may be grouped by operational role, such as compact sidearms, long guns
 
 Protective clothing, helmets, gloves, and other equipment may reduce selected injury risks or damage severity. Protection must have trade-offs such as weight, heat burden, noise, mobility, condition, or resource cost where appropriate.
 
+### 8.6.1 Bounded weapon and ammunition roster — PROPOSED
+
+The full-game baseline is deliberately small: **three melee roles, two firearm roles and two compatible ammunition families**. These are functional archetypes, not specific real-world makes/models.
+
+| Archetype ID | Role | Design boundary |
+|---|---|---|
+| WPN_MELEE_IMPROVISED | Improvised melee | Early access, variable condition and limited reliability; useful but not dominant. |
+| WPN_MELEE_UTILITY | Dual-purpose tool/melee | Work and combat wear affect one shared physical item; using it as a weapon risks tool availability. |
+| WPN_MELEE_PURPOSE | Purpose-built melee | More consistent handling/durability, but still carries reach, recovery, noise and close-contact risk. |
+| WPN_FIREARM_COMPACT | Compact firearm | Limited role and capacity; ammunition scarcity and noise keep it situational. |
+| WPN_FIREARM_LONG | Long firearm | Greater effective reach with handling, carry and noise trade-offs. |
+| AMMO_COMPACT | Compact-firearm ammunition family | Exact compatibility declared by weapon definition; no assumed universal fit. |
+| AMMO_LONG | Long-firearm ammunition family | Exact compatibility declared by weapon definition; no assumed universal fit. |
+
+- Defensive protection is equipment, not a weapon family; the item catalog owns its shared inventory identity.
+- No weapon model, caliber, attachment tree or cosmetic variant becomes a separate gameplay definition unless it changes a meaningful compatibility or handling rule.
+- The three melee roles and two firearm roles do not imply equal availability or that firearms are the preferred response.
+- Stealth, evasion, rerouting and disengagement remain valid encounter solutions.
+
 ### 8.6 Weapon data contract
 
 Each weapon definition should provide, at minimum:
