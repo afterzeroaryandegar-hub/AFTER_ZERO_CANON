@@ -267,7 +267,7 @@ A **standard plot** is one fixed gameplay planting unit; do not expose square me
 - Strong cycle: upper end of the range when conditions and care are favorable; no yield beyond the table maximum.
 - One seed batch is consumed per planting cycle. No guaranteed seed return or self-replicating crop loop.
 - One compost sack prepares one plot for a cycle; compost does not directly multiply yield. Any fertility effect must remain within the stated crop output maximum.
-- A farmstead's on-site food stock is capped at 8 FDSU at one time. If storage is full, output remains unharvested or is transferred to a valid alternate store; it is never deleted or silently created.
+- Harvested/produced food stock held in farmstead storage is capped at 8 FDSU at one time. Unharvested crop remains plot state and is excluded until harvest commits; if storage is full, it remains unharvested or is transferred to a valid alternate store, never deleted or silently created.
 - These are seasonal/plot-level cycles, not daily player-managed farming schedules.
 
 ### 6.5 Growth model
@@ -308,7 +308,7 @@ Harvest is an explicit transaction:
 5. Mark the crop cycle harvested.
 6. No seed return is generated in the baseline; record only by-products explicitly listed in the crop definition.
 
-If storage is full, the system must offer a valid alternative or leave the crop unharvested. It must not silently delete output or create items in an invalid location.
+If storage is full, the system must offer a valid alternative or leave the crop unharvested. Unharvested yield remains plot state, is not counted as stored FDSU, and is subject to explicit crop/season/weather loss rules. It must not silently delete output or create items in an invalid location.
 
 ## 7. Soil, fertility and land management
 
@@ -411,7 +411,7 @@ Animal production is a small supplemental source, not a replacement for scavengi
 - Care is represented as one routine group-level task per in-game day, delegated where possible. Do not simulate individual feeding, milking, egg-laying or veterinary schedules.
 - Output is committed once per seven in-game days only while the group is production-ready. Partial intervals do not create fractional output.
 - No breeding, slaughter, meat output, individual animal inventory or hidden animal replacement occurs.
-- The farmstead's 8 FDSU on-site stock cap applies to combined crop and animal food stock. Overflow requires valid storage/transfer; production pauses if no destination exists.
+- The 8 FDSU cap applies to combined harvested crop and committed animal-product stock held on site. If no destination capacity exists, animal output is not committed and production pauses; unharvested crop remains plot state until a valid harvest transaction.
 
 ### 8.6 Animal welfare and tone
 
