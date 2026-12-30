@@ -241,6 +241,13 @@ Fatigue thresholds affect relevant performance as defined by the GDD and the val
 
 Do not create an additional persistent Stamina need. Moment-to-moment action limits, if needed for combat responsiveness, must be transient action costs or cooldowns rather than a second survival meter that duplicates Fatigue.
 
+**Proposed capability map (to prevent generic penalties from stacking across every action):**
+- Hunger and Thirst performance reductions apply to sustained exertion and demanding physical actions; they do not directly reduce ordinary walking speed.
+- Fatigue uses the same capability family. Proposed starting effects: Fatigue 10–29 reduces sustained-exertion performance by 10%; Fatigue 0–9 reduces it by 20%. These are not a second Stamina meter and do not directly reduce ordinary walking speed.
+- Exposure index 50's approved 10% performance reduction applies to sustained exertion, not every action or ordinary walking speed.
+- If Hunger, Thirst, Fatigue and Exposure simultaneously affect the same capability, apply only the strongest single penalty from this Survival-condition group. Do not add the percentages together.
+- Independent effects such as Inventory encumbrance, active firearm aiming, relevant injury and terrain traversal may still modify their own mapped capabilities. The GDD defines their combination rule; each effect is applied once by its authoritative owner.
+
 ## 6. Environmental Exposure and Temperature
 
 ### 6.1 Temperature bands
