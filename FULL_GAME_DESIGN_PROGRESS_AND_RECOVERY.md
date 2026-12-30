@@ -971,3 +971,49 @@ This checkpoint consolidates the work completed after Checkpoint AA and is the m
 3. Define the quantitative baseline for the three vehicles only: cargo weight, fuel capacity/consumption over the compact city, operational condition, repair and recovery. Do not add archetypes or expand the city.
 4. Update the vehicle design, then this recovery log and completion audit in the same work batch. Verify all values and IDs; record exact commit SHAs and blob SHAs.
 5. Continue W4 only after this checkpoint; do not reopen completed roster/ownership decisions unless a concrete contradiction is found.
+
+
+### Checkpoint AC — Three-vehicle quantitative baseline and repair ownership (2026-12-30)
+
+Resumed directly from Checkpoint AB after verifying that the recovery log and completion audit were present on the active branch. Completed the next W4 unit without adding vehicle families or expanding the city.
+
+**Three vehicle archetypes — proposed values:**
+
+| Archetype | Seats incl. driver | Cargo-only limit | Tank | Standard-road consumption | Approx. full-tank range |
+|---|---:|---:|---:|---:|---:|
+| VEH_PASS_01 compact passenger car | 4 | 120 kg, enclosed | 20 L | 8 L/100 km | 250 km |
+| VEH_UTIL_01 utility pickup | 4 | 350 kg, exposed | 30 L | 12 L/100 km | 250 km |
+| VEH_CARGO_01 light cargo van | 3 | 450 kg, enclosed | 25 L | 10 L/100 km | 250 km |
+
+- Tank capacities are compressed gameplay values for the compact world, not claims about factory specifications.
+- Seat count includes driver. Cargo limits are cargo-only; passenger body weight is not added to cargo weight. No separate total-payload/body-weight simulation.
+- Existing fuel modifiers remain: rough surface +20%, cargo above 75% +10%, sustained aggressive driving +10%, diagnosed condition fault below 50 +10%; additive cap +40%.
+- Fuel range is approximate. Low-fuel advisory at 20%, critical warning at 10%, powered travel disabled at 0%.
+- No per-frame fuel drain; consumption is distance/time-interval based. One common vehicle-fuel family remains.
+- Local speed bands: maneuvering 0–15 km/h; normal 15–40 km/h; high 40–60 km/h only on suitable clear road; reverse 0–10 km/h. These are proposed caps/bands, not guaranteed speeds on every road.
+- Passenger protection is qualitative by archetype; no armor, invulnerable shelter or separate occupant protection meter.
+- Existing condition index and bands remain authoritative: 0–100; 75–100 Usable, 50–74 Worn, 25–49 Damaged, 1–24 Critical, 0 Inoperable.
+- Vehicle-specific repair actions remain: field check 10 min/no gain; emergency repair 30 min/+10 condition (cannot exceed 49 or revive condition 0); workshop repair 90 min/+25 (may restore a repairable 0 to 25); specialist recovery 60–120 min, route-dependent, no automatic condition gain.
+- Emergency repair consumes one mechanical pack and 0.10 lubricant; workshop repair consumes one mechanical pack, one metal-component pack, 0.50 lubricant, plus one electrical pack only for an electrical fault.
+- Recovery is via a compatible recovery service or existing baseline vehicle with appropriate equipment; pickup may recover a compact passenger car only. No tow-truck archetype or complex rope physics.
+- Clarified that generic portable-item crafting recipes do not repair vehicles. Vehicle repair has its own action profile but reuses shared resource IDs and atomic transaction rules.
+
+**Files changed:**
+- VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md — quantitative cargo/tank/consumption/range, passenger/speed/fuel-warning rules, vehicle repair and recovery baseline; removed stale statements that numeric values were still undefined.
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md — added Section 4.3 to separate vehicle-specific repair actions from generic tool/component/weapon recipes.
+
+**Content commits:**
+- Initial vehicle quantitative fuel/cargo/condition baseline: 5886403f1f9afa996df0970ff512a353ce17833c
+- Refined capacity/fuel/repair baseline: fdfb4d8de2c520be3787589f269816bb0fbf2858
+- Vehicle quantitative status reconciliation: a995345095246034c3d2d6297da6f2a068a50709
+- Crafting/vehicle repair ownership boundary: 4a983ea1447e7f73d0274489cdbc01d41a8efadc
+
+**Current verified blobs before this checkpoint:**
+- Vehicle design: 5cf5bc13b6c06cbe3aa61e10bd76ccadc797e4a9
+- Crafting design: 83e49ce2f6cdc72df52723bb2ff42adeb5aa7e59
+- Recovery log before checkpoint: 5b00aacb8e3e30aa4ddc70abfe8869825981683c
+- Completion audit before checkpoint: 27b7daadcf021d7dc97a9f6d65737cfe664e6471
+
+**Current status:** Vehicle quantitative baselines are now proposed and cross-system repair ownership is explicit. W4 still needs loot placement/stock quantity balancing, recipe/scarcity validation and any remaining item condition profiles that affect decisions. W1, W3, W5, W6 and W7 remain open; W2 still requires final story/ending integration audit. Overall design remains **NOT 100% complete**. No implementation or Godot work is authorized.
+
+**Exact next action:** audit the 50-item catalog for condition/durability requirements. For each item category, determine whether condition materially changes player decisions. Use a small set of condition profiles for weapons, tools, clothing/protection, portable utility devices and vehicles; do not add durability to consumables, documents, keys or bulk materials unless a clear gameplay reason exists. Reconcile all item/weapon/vehicle condition bands with their owning system, then checkpoint.
