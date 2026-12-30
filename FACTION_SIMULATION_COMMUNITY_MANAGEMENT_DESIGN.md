@@ -925,7 +925,7 @@ Only the already approved MVP scope may be implemented for the vertical slice. A
 
 ## 21. W5 design resolution and remaining validation
 
-The following items now have bounded director recommendations in §§4.6–4.7 and the related economy/ownership documents. They remain Proposed and are not Product Owner-approved Canon:
+The following items now have bounded director recommendations in §§4.6–4.8 and the related economy, persistence, regional-travel and ownership documents. They remain Proposed and are not Product Owner-approved Canon:
 
 - Governance mapping: Common Ground uses a small council with delegated daily roles; Relay Network uses distributed route/station coordinators; The Works uses role-based technical administration.
 - Membership: NPC survivors hold one primary full membership at a time; cross-community service, work, trade, guest and personal ties remain separate. The player character retains the GDD-approved ability to join, leave or establish an independent community when conditions allow.
@@ -939,6 +939,7 @@ Remaining work is validation and integration, not an invitation to invent additi
 - Validate the proposed 18–28 organized-member baseline and 0–4 unaffiliated/transient range against scenario content and simulation budgets.
 - Validate qualitative relationship feedback and diplomacy gates in representative scenarios.
 - Validate that the community UI surfaces actionable shortages, commitments and blocked work without excessive management.
+- Validate representative admission, guest hosting, travel handoff, return/cancellation and player-community scenarios for one-member/one-bed/one-supplier accounting; no scenario simulation is claimed by the document-only pass.
 - Confirm the three-community model, player-created community exception and all Proposed values in the final Product Owner review.
 - Determine release scheduling for the already-defined full-game systems without changing the approved MVP boundary.
 
