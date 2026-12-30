@@ -435,3 +435,21 @@ The first draft of PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md introduced eigh
 **Finding:** the previously underspecified Economy-to-Inventory restore dependency is explicit and the regional ID examples are correctly bounded as non-authoritative. W7 remains IN PROGRESS; documented design coverage remains 79/100 because this is a contract clarification without executable or complete schema evidence.
 
 **Next:** continue specialist-by-specialist restore dependency and version crosswalk, especially Treatment/Health, Community/Economy, Construction/stock, Vehicle/Inventory and Narrative/reward transaction references. Do not modify MVP order or score without criterion-level evidence.
+
+
+### W7 pass 18 — Treatment/Health restore dependency crosswalk (2026-12-30)
+
+**Work completed:**
+- Compared the Survival/Health treatment model, Community medical staffing/assignment contracts, Economy reservation/stock ownership, Vehicle cargo custody and Narrative reward references against Matrix §§5–9 and Persistence §§4, 8–9.
+- Confirmed the principal boundaries: Survival/Health owns medical case truth and terminal outcomes; Treatment Coordinator owns treatment-job lifecycle and idempotent completion; Community owns staff/member assignments; Building/World owns authored facility identity; Economy/Storage owns physical medical stock and reservations; Inventory owns player-carried item custody; Narrative owns reward entitlement and references the committed destination transaction.
+- Identified that active treatment jobs had no explicit position in the proposed full-game restore sequence, despite requiring an already-restored target Health case and valid facility/staff reservation references.
+- Added an explicit dependency stage after Health, Economy and Community/facility ownership state is available. Treatment jobs must resolve their target case and reservations before activation, and restore must not replay a committed medical outcome. Persistence §8.1 now mirrors this order.
+- Kept the existing vehicle cargo single-custody rule, construction/work-order output-claim rule, and narrative reward transaction/source/destination rules unchanged. No new ID namespace or version dimension was introduced.
+
+**Evidence:** PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md §§3.6–3.8, 8–9 and persistence/QA sections; FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md §§5–6; ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md §§9, 17; CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§3, 6; VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §§3, 17 and cargo/persistence QA; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§4, 5.6–5.9, 7, 9.1; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§4, 8.1, 9.
+
+**Validation:** targeted static document cross-check and restore-order review only. No executable validator, runtime, save/load, replay, migration, failure-injection, simulation, playtest, usability or performance test was run. All full-game contracts remain Proposed; MVP scope, save payload and approved MVP restore order remain unchanged.
+
+**Finding:** treatment-job restoration is now explicitly dependency-ordered and cannot silently reapply an already committed medical outcome. No score increase: exact typed schemas, exhaustive field/reference closure and executable restore/recovery evidence remain open. W7 remains IN PROGRESS; documented design coverage remains 79/100.
+
+**Next:** continue the remaining domain-by-domain identity/version and required/optional reference crosswalk; verify construction output claims and narrative reward transaction references against the final content identity compatibility tuple. Preserve Proposed status and do not change score without criterion-level evidence.
