@@ -1371,3 +1371,13 @@ The score measures documented design coverage only. Proposed material can earn c
 
 W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. Further work must close actual missing contracts and cross-reference/content-field gaps, not add points for commit volume or wording cleanup.
 
+## 73. W3.3 combat damage and injury-severity design-coverage regrade
+
+PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md §8.3.1 now defines Proposed post-mitigation event-damage thresholds: 0–14 HP creates no persistent injury by default; 15–24 Minor; 25–39 Serious; 40+ Critical. It also defines authored catastrophic-event overrides, death precedence, the separate fixed 15 HP/6-hour physical bite-wound path, event idempotency and protection against repeated environmental tick injuries.
+
+COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md §9.4 now emits one uniquely identified resolved hit event and delegates injury classification/persistence to Survival/Health. This closes the missing design threshold/ownership contract.
+
+W3.3 is regraded from 3/4 to **4/4**. W3 subtotal becomes 19/20 and total documented design coverage becomes **85/100**, with 15 points withheld. The new thresholds remain Proposed pending scenario validation; final per-item balance, playtest and runtime evidence are not claimed. Approved Health, bite, infection and treatment values remain unchanged.
+
+**Evidence:** PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md §§8.1–8.6; COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md §§8.6–11.2; Audit §§4.1, 73 and 74.
+
