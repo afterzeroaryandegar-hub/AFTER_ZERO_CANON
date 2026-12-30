@@ -743,7 +743,7 @@ If the effect cannot be committed, the item remains available.
 
 ### 8.1 Use only when meaningful
 
-Condition is appropriate for items where degradation changes a decision: weapons, selected tools, vehicles' components, protective gear or perishable food. Do not add durability to every household object.
+Condition is appropriate only where degradation changes a decision: weapons, selected tools, head/body protective gear, vehicle entities and perishable food quality. Vehicle condition is one vehicle-level 0–100 index; do not create separate durability bars for vehicle components. Do not add durability to every household object.
 
 ### 8.2 Condition models
 
