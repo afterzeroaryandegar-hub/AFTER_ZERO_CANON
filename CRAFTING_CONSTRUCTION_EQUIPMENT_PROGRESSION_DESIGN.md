@@ -449,6 +449,26 @@ The initial full-game proposal is limited to twelve functional module definition
 - A missing required module definition or anchor fails closed before material mutation. Optional visual variants may be skipped under a deterministic presentation fallback.
 - All IDs and module choices in this subsection remain Proposed. No save schema, migration, MVP construction feature or final geometry is approved.
 
+### 11.2.4 Construction module content-readiness gate — OPEN / PROPOSED
+
+The twelve module IDs are a bounded functional roster, not a construction-ready content catalog. Before any module is considered implementation-ready, its owner record must supply, at minimum:
+
+- valid host/site classes and exact anchor/placement rule;
+- footprint and navigation/egress clearance;
+- material inputs using existing Item Catalog IDs and standardized units;
+- labor effort and expected in-game work duration;
+- capacity/effect in owner-system units (for example sleeping slots, storage capacity or production capability);
+- prerequisites, permissions and any required station/tool capability;
+- operating/maintenance inputs only where the capability genuinely requires them;
+- durability/repair/decommission behavior and salvage disposition;
+- output-claim, material-consumption and cancellation/interruption rules.
+
+**Current evidence:** RCP_SHELTER_BUILD_01 provides a Proposed material/time baseline only for one barrier segment (2 processed-wood bundles + 1 fastener pack; 120 in-game minutes). It does not define the costs of the other eleven modules, and it does not define a universal module-installation cost. The module roster explicitly leaves geometry, footprint, capacities, costs, labor, build times and durability open. Do not infer these values from module names or copy the barrier recipe to other modules.
+
+**Husbandry compatibility gap:** the roster names a poultry-specific pen module, while Agriculture defines both poultry and goat groups and requires an enclosure/shelter for both. No goat-compatible enclosure module or explicit host-compatibility rule is currently specified. Do not assume the poultry pen supports goats. Resolve this either by an explicit compatibility profile for an existing valid enclosure or by a reviewed generic husbandry-enclosure proposal; do not add a thirteenth module silently.
+
+These are content-completion gates, not permission to expand the roster or alter MVP 0.1. Exact module cost/capacity profiles remain open until supported by the authored site, capacity and resource model.
+
 ### 11.3 Site suitability
 
 Before construction, validate:
