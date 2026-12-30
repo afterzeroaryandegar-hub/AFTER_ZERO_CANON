@@ -928,3 +928,23 @@ The formal teaching review turns the prior high-level teaching bullets into a bo
 Exact competency thresholds, duration, group-size limits and progress rates remain OPEN for prototype/balance validation.
 
 **Validation boundary:** static task/owner/persistence contract review only. No training simulation, participant scheduling, resource reservation, save/load, runtime or playtest test was run. All refinements remain Proposed; MVP 0.1 unchanged.
+
+---
+
+## 42. Cross-domain task capability and readiness gates — Proposed
+
+The progression/community/crafting review now defines one shared task-readiness gate rather than relying on a vague “capable worker” label.
+
+Before assignment/start and whenever a task resumes, a worker changes, or a material prerequisite changes, validate:
+- required skill/proficiency and character-held procedural knowledge (Character/Progression);
+- physical condition, injury, illness, fatigue and ability (Survival/Health);
+- identity, location, availability, workload, assigned duties and willingness (Character/Social and Community/Faction);
+- tools/custody/condition and facility capability (Inventory and Building/World);
+- permission and access (Community/Faction and Building/World);
+- materials/reservations and valid time window (Economy/Storage and Time).
+
+All required gates must pass. A failed or unresolved gate blocks start/resume and identifies the owning system; no input is consumed and no output is created. Reassignment performs a fresh check. Work-order progress may follow a worker handoff only where the task contract allows it; personal skill, knowledge, condition and learning progress never transfer. Skill and physical-condition effects are applied separately and once.
+
+Crafting §6.3 applies this to work orders. Community §9.3.2 applies it to delegated tasks. Progression §11.5 defines the shared contract and adds a QA case.
+
+**Validation boundary:** static cross-domain readiness and ownership review only. No scheduler, worker simulation, inventory reservation, condition calculation, work-order execution, save/load or runtime test was run. Numeric thresholds and handoff policy remain OPEN; MVP 0.1 unchanged.
