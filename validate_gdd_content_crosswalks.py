@@ -114,6 +114,11 @@ def main() -> int:
     if scenario_ids != {"S01", "S02", "S03"}:
         errors.append(f"starting scenario ID roster mismatch: {sorted(scenario_ids)}")
 
+    required_identity_families = ("FAC_*", "CHR_NPC_*", "VEH_*", "CROP_*", "ANM_*", "RCP_*", "MQ-*", "SQ-*", "DE-*", "MN-*", "END-*", "building.graph.*", "construction.module.repair.def.*", "item.*")
+    missing_identity_families = [family for family in required_identity_families if family not in docs["identity"]]
+    if missing_identity_families:
+        errors.append(f"identity contract missing domain ID family entries: {missing_identity_families}")
+
     roster_rows = table_rows(docs["roster"])
     retained_sq_row = next((row for row in roster_rows if row and row[0] == "Retained authored side-quest templates"), [])
     active_de_row = next((row for row in roster_rows if row and row[0] == "Active dynamic-event archetypes"), [])
@@ -550,6 +555,8 @@ def main() -> int:
     print("AFTER ZERO focused content crosswalk validation")
     print(f"  active buildings: {len(building_ids)}; graph templates/IDs: {len(graph_building_ids)}/{len(graph_id_set)}")
     print(f"  active modules/export: {len(active_modules)}/{len(module_export_records)}; repair profiles: {len(repair_module_ids)}; candidate bindings: {len(binding_rows)}/{len(module_binding_records)}; building graphs: {len(graph_export_records)}")
+    print(f"  domain IDs: factions {len(faction_ids)}; characters {len(character_ids)}; vehicles {len(vehicle_ids)}; crops/animals {len(crop_ids)}/{len(animal_ids)}; quests/threads/endings {len(main_quest_ids)}/{len(main_thread_ids)}/{len(ending_ids)}; scenarios {len(scenario_ids)}")
+    print(f"  retained side quests/events: {len(retained_sq_ids)}/{len(active_de_ids)}; rooms/landmarks/POIs: {len(known_rooms)}/{len(landmark_ids)}/{len(poi_ids)}")
     print(f"  room archetypes referenced: {len(used_rooms)}; item definitions/export: {len(item_ids)}/{len(exported_records)}; functional tags: {len(registered_tags)}; recipe rows/export: {len(recipe_ids)}/{len(recipe_export_records)}; recipe tags: {len(recipe_used_tags)}")
     if errors:
         print("FAIL")
