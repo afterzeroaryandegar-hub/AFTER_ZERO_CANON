@@ -271,6 +271,13 @@ Do not apply cascading collapse automatically. Each dependency must be explicit,
 
 Routes connect districts, services, resource sources, and communities. A route is a network element with state, not merely a line on a map.
 
+### 8.1 Route identity and journey reference — PROPOSED
+
+The World/District route graph is the sole owner of route topology. A regional travel record references the exact tuple (world_id, route_graph_owner_id, route_key, route_definition_version) defined in CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md §4.1, plus a route-segment local key only when that segment has independently persistent access state. Regional Simulation owns journey progress, elapsed time, fidelity transitions and outcome provenance; it does not duplicate route geometry or create a second route identity.
+
+A journey has one stable journey_id and one active travel mode at a time. Local player-controlled driving and abstract regional progress are mutually exclusive for that journey. A transition between modes preserves route tuple, elapsed progress, participants, cargo custody, fuel/condition changes already committed, and pending outcome; it cannot restart or complete the journey twice. A route-graph version change requires explicit compatibility handling; missing required route references fail closed rather than silently selecting a nearby path.
+
+
 Suggested route state:
 - Traversability and restrictions.
 - Known hazards and confidence.
