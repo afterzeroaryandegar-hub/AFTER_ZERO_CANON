@@ -217,6 +217,47 @@ A future full-game snapshot may contain domain sections with:
 
 The manifest must not replace whole-payload integrity verification unless a separately approved format design proves the need.
 
+### 6.5 Typed full-product snapshot manifest — PROPOSED, NOT MVP
+
+The following is a proposed typed logical contract for a future full-product snapshot. It does not modify the MVP envelope in §6.1 or TECHNICAL_ARCHITECTURE.md. All fields below are required unless marked conditional.
+
+| Field | Type / constraint | Meaning |
+|---|---|---|
+| manifest_schema_version | positive integer | Version of this manifest record, separate from save schema and every domain schema. |
+| snapshot_id | stable opaque ID string | Unique identity for this coherent snapshot generation. |
+| world_id | stable opaque ID string | Exact world identity; must equal the envelope's world_id. |
+| world_content_version | non-empty version token | Authored world compatibility dimension. |
+| generator_version | non-empty version token or null | Required only when generated content exists in the save. |
+| content_manifest_version | non-empty version token | Exact catalog/manifest revision used to validate content references. |
+| captured_world_time | signed 64-bit integer, non-negative | Authoritative simulation time at the logical snapshot boundary; not wall-clock time. |
+| sections | bounded array of SnapshotSectionV1 | One section per persistent owner domain; no duplicate owner/schema tuple. |
+| required_content_refs | bounded array of TypedContentRefV1 | Required definition references used by the snapshot. |
+| payload_digest | lowercase 64-character SHA-256 hex string | Integrity digest over the exact canonical payload bytes, subject to the separately approved serialization/canonicalization rule. |
+
+SnapshotSectionV1 fields:
+- owner_domain: one value from the bounded owner-domain registry; required.
+- section_schema_version: positive integer; required.
+- required: boolean; required. A missing required section rejects the complete restore. An optional section may be skipped only under a declared owner fallback.
+- record_count: non-negative integer; required and equal to the number of records in the section.
+- section_payload_ref: stable internal payload key/path token; required, not a filesystem path or node path.
+- section_digest: lowercase 64-character SHA-256 hex string; required when section integrity is enabled by the approved full-product format.
+- content_refs: bounded array of TypedContentRefV1; required (empty array allowed).
+- validation_profile: stable owner-defined token; required.
+- capture_world_time: non-negative signed 64-bit integer; required and equal to the common snapshot time unless the owner explicitly defines a causal snapshot watermark.
+
+TypedContentRefV1 fields:
+- reference_kind: enum {definition, world_instance, owner_local_child}; required.
+- owner_domain: bounded owner-domain token; required.
+- world_id: stable opaque ID; required for world-scoped references.
+- instance_id: stable opaque ID or null; required for world_instance and owner_local_child.
+- definition_id: stable definition ID or null; required for definition references and when an instance is definition-backed.
+- definition_version: positive integer or null; required whenever definition_id is present.
+- record_schema_version: positive integer or null; required when the reference targets a persisted record rather than a static definition.
+- local_key: stable owner-local token or null; required only for owner_local_child.
+- required: boolean; required. Optional references additionally require an owner-declared deterministic fallback.
+
+**Manifest invariants:** each owner has at most one section per declared section schema version in a snapshot; record_count matches actual records; every required reference resolves exactly once against the declared compatibility tuple; section payloads are captured from one logical snapshot boundary; derived caches are excluded; the manifest cannot authorize partial restore. Hashing must use a documented byte/canonicalization rule before implementation. This candidate is not a JSON Schema or a frozen wire format until serialization review and tests approve it.
+
 ## 7. Generation write and recovery protocol
 
 The MVP generation protocol remains the approved reference. A full-product implementation may extend it only with tested compatibility.
@@ -462,6 +503,68 @@ An interrupted nonterminal operation follows its declared recovery policy. It mu
 
 This contract is Proposed and must be validated with replay and failure-injection tests before implementation claims. It does not alter the approved synchronous MVP save architecture or its payload.
 
+
+### 11.3 Typed transaction record and operation-payload contract — PROPOSED
+
+The common envelope in Ownership Matrix §5.9 is now given explicit logical types. This remains a design-level contract, not an approved database schema or a distributed transaction mandate.
+
+**Shared scalar types**
+- OpaqueId: non-empty stable ASCII token; no display labels, whitespace, array indices, timestamps or runtime object paths.
+- Version: positive integer; version dimensions are never overloaded.
+- WorldTime: signed 64-bit integer constrained to the supported non-negative simulation range.
+- Quantity: finite positive decimal in the owning item's declared unit; quantity scale/rounding follows the authoritative item definition. Zero is represented by absence of a line/result, never a negative quantity.
+- Digest: lowercase 64-character hexadecimal SHA-256 string.
+- DomainToken / KindToken / PolicyToken: non-empty stable enumerated tokens from the versioned owning registry.
+
+**TransactionRecordV1 field schema**
+
+| Field | Type | Required / invariant |
+|---|---|---|
+| transaction_id | OpaqueId | Required; unique in idempotency_scope. |
+| transaction_kind | KindToken | Required; resolves to exactly one operation-specific payload schema. |
+| contract_version | Version | Required; version of this envelope. |
+| owner_domain | DomainToken | Required; one authoritative writer for terminal state/result. |
+| idempotency_scope | object {world_id: OpaqueId, owner_domain: DomainToken, scope_key: OpaqueId} | Required; scope_key is the operation-specific uniqueness boundary. |
+| state | enum {requested, validated, recovery_pending, committed, aborted} | Required; only the owner advances it; terminal states immutable. |
+| requested_world_time | WorldTime | Required; authoritative request time. |
+| committed_world_time | WorldTime or null | Null until committed; required for committed state. |
+| recovery_policy | PolicyToken | Required; resolves to one deterministic owner-defined policy. |
+| source_ref | TypedPersistentRefV1 or null | Conditional; required when value/custody originates from a source. |
+| destination_ref | TypedPersistentRefV1 or null | Conditional; required when value/custody is delivered or created at a destination. |
+| input_refs | bounded array of TypedPersistentRefV1 | Required; empty array allowed. |
+| output_refs | bounded array of TypedPersistentRefV1 | Required; empty until output exists. |
+| participant_results | bounded array of ParticipantResultV1 | Required; one result per required owner participant; no duplicate participant domain. |
+| result_ref | TypedPersistentRefV1 or null | Null before terminal result; required for committed/aborted state. |
+| domain_payload | versioned operation-specific object | Required; schema selected by transaction_kind + contract_version; must not duplicate another domain's mutable state. |
+
+TypedPersistentRefV1 fields: owner_domain (DomainToken), world_id (OpaqueId), record_kind (KindToken), record_id (OpaqueId), record_schema_version (Version), and optional definition_id (OpaqueId) plus definition_version (Version) where the referenced record is definition-backed. The full owner/world/record tuple must resolve exactly once.
+
+ParticipantResultV1 fields: participant_domain (DomainToken), participant_transaction_id (OpaqueId), participant_state (enum {prepared, committed, rejected}), result_ref (TypedPersistentRefV1 or null), and result_digest (Digest or null). A participant may report committed only after its own durable write is complete. The transaction owner may mark the parent committed only after every required participant reports committed and reconciliation invariants pass.
+
+**Operation-specific payload minimums**
+- Item pickup/transfer: exact item definition/version, source lot/stack ref, positive quantity/unit, destination custody ref and reservation/transfer result.
+- Consumption: exact item stack ref, quantity/unit, use-event ID, eligibility snapshot ref and one Survival effect ref; item decrement and effect result share the transaction identity.
+- Harvest/production: plot/crop-cycle or animal-group ref, output claim ID, item definition/version, quantity/unit, destination owner/ref and source-cycle cursor.
+- Craft/repair/construction: recipe/project/module definition/version, work-order/project ref, worker/station/tool refs, input reservation refs, progress basis, output claim ref and cancellation/recovery policy.
+- Trade/shipment: shipment/manifest/line refs, exact source lots and quantities, carrier/journey refs, destination ref, reservation/release/delivery/return/loss participant results.
+- Quest/event reward: quest/event instance + definition/version, outcome ID, stable reward-entry ID, exact source stock/output claim, destination custody/stock ref and applied-effect/transaction refs.
+- Membership/support transition: community and character refs, transition kind, authority evidence ref, sleeping-slot/support refs, Economy participant result and prior-state version.
+
+**Failure/recovery matrix — required future tests**
+
+| Interruption point | Required persisted state | Restore/retry behavior | Forbidden outcome |
+|---|---|---|---|
+| Before request record | No transaction | Request may be issued normally | Inventing a transaction result |
+| After requested, before validation | requested | Revalidate all preconditions or abort | Treat as accepted/committed |
+| After validation/reservation, before participant commit | validated or recovery_pending | Owner releases or resumes exact reservations under same ID | Duplicate reservation or source debit |
+| After one participant commits, before another | recovery_pending | Reconcile participant results; finish remaining participants or execute declared compensating recovery | Parent commit with missing participant; duplicate committed participant |
+| After all participants commit, before parent terminal write | recovery_pending | Verify participant digests/results, then write one parent committed result | Reapply participant effects |
+| After parent committed, before UI acknowledgement | committed | Retry returns stored result; UI refreshes from authoritative state | Reapply debit, credit, effect or reward |
+| During abort/reservation release | recovery_pending | Resume deterministic release and persist aborted result | Both retained reservation and available quantity counted |
+| Duplicate callback/replay after restore | committed or aborted | Return exact prior terminal result | Second effect or changed terminal outcome |
+| Corrupt/missing required participant record | unresolved/rejected | Preserve source save; block dependent restore/activation and report owner/reference | Guess success or silently drop the participant |
+
+The runtime suite must inject interruption at every row, replay each operation at least twice, and assert source/destination/custody/participant reconciliation plus unchanged terminal results. These are acceptance requirements, not execution evidence.
 
 ## 12. Scheduled events and background progress
 
