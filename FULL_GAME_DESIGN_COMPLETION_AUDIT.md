@@ -1721,3 +1721,17 @@ Vehicle §9.1 now defines cargo mass as the sum of committed cargo quantities mu
 - The three vehicle archetypes gain no assumed bulk-liquid tank, freight module or new capacity class. A stock type without a valid carried-unit profile fails closed for vehicle loading.
 
 **Validation boundary:** static crosswalk against Vehicle §4.0.1/§9.1 and Item Catalog §6.12 only. No executable load calculator, transfer, capacity-boundary, container, save/load or runtime test was run. Proposed values and MVP scope remain unchanged.
+
+---
+
+## 33. Twelve-module construction content-readiness audit — Proposed
+
+Construction §11.2.5 now contains a 12-row module-by-module readiness register. It distinguishes candidate host/anchor constraints, capability owner and content still missing for each module.
+
+- Only `construction.module.def.defense.barrier_segment` has a module-specific install recipe/time: 2 processed-wood bundles + 1 fastener pack; 120 in-game minutes. This is not a universal module cost.
+- Water treatment has an existing processing recipe (RCP_WATER_TREAT_01), but that recipe does not define the construction module's installation cost, throughput or host geometry.
+- Garden plot and poultry pen have candidate outdoor/farmstead hosts, but exact site/anchor, footprint and capacities remain open. The poultry pen remains poultry-only; the goat host is the separately authored farmstead zone from Checkpoint U.
+- Sleeping area, shelving, water storage, treatment station, workbench, food processing station, reinforced gate and observation point still lack one or more exact host/anchor, capacity, material, labor/time, durability and salvage profiles.
+- Operating inputs (irrigation, feed, animal-care water, processing inputs) remain separate domain-owned costs, not module installation costs.
+
+**Validation boundary:** static roster/source crosswalk only. No module placement, capacity, materials reservation, labor scheduling, build time, durability, salvage, runtime or playtest validation was run. The 12-module and 18-building rosters remain unchanged; all profiles are Proposed.
