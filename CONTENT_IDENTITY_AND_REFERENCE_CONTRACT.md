@@ -44,7 +44,7 @@ A local key uses the same token grammar but is validated only within its declare
 | Landmark | `landmark.def.<archetype>` | `landmark.def.water_tower` | Reusable landmark definition |
 | POI | `poi.def.<type>.<archetype>` | `poi.def.resource.medical_cache` | Reusable point-of-interest definition |
 | Item | `item.<category>.<name>` | `item.food.preserved` | Reusable item definition |
-| Room archetype | `room.<function>.<variant>` | `room.storage.small` | Reusable semantic room type |
+| Room archetype | `room.<function>[.<variant>]` | `room.storage.small` or `room.living` | Reusable semantic room type; the variant token is optional where the function token is already unambiguous |
 | Level brief | `level_brief.<family>.<purpose>` | `level_brief.res.starter.home` | Production brief, not runtime instance |
 
 The existing item catalog contains candidate item IDs; their presence does not approve them for a shipped build or save.
