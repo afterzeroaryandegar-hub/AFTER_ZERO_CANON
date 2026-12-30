@@ -402,6 +402,38 @@ Rules:
 
 The transaction ledger is not intended to become a full accounting simulation. Persist only what is necessary for correctness, recovery and player-facing history.
 
+### 11.1 Minimum durable transaction record — PROPOSED
+
+A transaction that can change persistent quantities, custody, health, world state, obligations or one-time consequences must have a stable identity and a durable outcome record owned by the domain that owns the operation. This is a logical record contract, not a requirement for a global event bus, database, distributed service or new MVP save field.
+
+Minimum fields, where applicable:
+- `transaction_id`: globally unique within the world/save history; never reused;
+- `transaction_type` and `record_schema_version`;
+- `owner_system_id`: the domain that owns the operation's lifecycle and canonical outcome record;
+- `idempotency_key`: stable key derived from the operation's authored identity/context, not a retry counter;
+- `created_world_time` and, where relevant, last transition time;
+- `status`: Requested, Prepared, CommitDecided, Committed, Aborted, or RecoveryRequired;
+- `participant_refs[]`: stable references to participating owner records/instances;
+- optional source/destination references and requested deltas, using the participants' domain IDs and units;
+- optional committed-result/effect references and a bounded failure/recovery reason.
+
+Fields that do not apply are omitted; this is a common minimum envelope, not a mandate to force all domains into one identical detailed payload. A participant's own record remains authoritative for its state. The coordinator/outcome owner records transaction lifecycle and references; it does not become the owner of another domain's stock, health, membership, inventory or world state.
+
+### 11.2 Logical commit and crash recovery — PROPOSED
+
+For a single-owner operation, the owner validates preconditions, records the unique operation identity, applies the state change once, and commits the result as one logical boundary. For a multi-owner operation, use a bounded prepare/commit protocol coordinated by the domain that owns the operation:
+1. Validate all participants and references; no participant mutates committed state during validation.
+2. Record the transaction identity and prepare/reservation intent. Each participant acknowledges preparation idempotently using the same transaction ID.
+3. If any required participant cannot prepare, record Aborted and release only reservations created by this transaction. No committed effect is applied.
+4. Once all required participants are prepared, record the durable CommitDecided outcome. This is the point after which recovery must finish the same transaction, not silently roll it back.
+5. Apply each participant's committed effect idempotently; persist participant acknowledgements against the same transaction ID.
+6. Mark the owner record Committed only after every required participant has acknowledged. Replaying a committed ID returns its stored result.
+
+On restore, a transaction without CommitDecided is safely aborted or resumes preparation only where the operation explicitly allows it; its temporary reservations are reconciled. A transaction with CommitDecided is completed idempotently before dependent gameplay resumes. A transaction marked RecoveryRequired blocks only the dependent operation/domain from being treated as complete; it must not fabricate success or discard the prior committed state. The full-game implementation must define exact participant ordering and failure behavior for each transaction family.
+
+This contract is Proposed and must be validated with crash/failure-injection tests before implementation claims. It does not alter the approved synchronous MVP save architecture or its payload.
+
+
 ## 12. Scheduled events and background progress
 
 Systems with time-based progress must persist their progress basis, not rely on wall-clock time unless explicitly designed.
