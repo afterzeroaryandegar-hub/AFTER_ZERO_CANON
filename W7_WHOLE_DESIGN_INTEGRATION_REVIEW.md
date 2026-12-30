@@ -472,3 +472,21 @@ The first draft of PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md introduced eigh
 **Finding:** definition-version/schema-version ambiguity and the missing stable output-claim/reward-entry binding are resolved at documentation-contract level. No score increase: the exact schemas, content validator and executable idempotency/recovery evidence remain incomplete. W7 remains IN PROGRESS; documented design coverage remains 79/100.
 
 **Next:** continue the remaining field-owner register crosswalk for Construction project/module instances, quest/event applied-effect records and their optional/required references. Verify that no optional narrative dependency can silently invalidate a committed physical reward. Preserve Proposed status and MVP behavior.
+
+
+### W7 pass 20 — Construction instance identity and Narrative applied-effect reference integrity (2026-12-30)
+
+**Work completed:**
+- Cross-checked Construction project/module persistence identity against Matrix §9.1, Content Identity & Stable Reference Contract §§6–7 and Persistence §§4, 8–9. Added a Proposed world-scoped construction project identity, exact project/module definition ID+version references, stable placed-module instance identity, required site/anchor/material-transaction dependencies, optional presentation/decorative references, and restore validation that does not replay completed placement or material consumption.
+- Expanded Matrix §9.1's logical owner register to distinguish construction project lifecycle from placed-module structural state and to list project/module instance references explicitly. Construction remains the project/module state owner; World/Building retains authored world/anchor identity; Economy/Storage and Inventory retain physical material stock/custody; Crafting/Production retains work-order/output-claim lifecycle.
+- Cross-checked Main Quest and Side Quest/Dynamic Event persistence contracts. Added stable applied-effect IDs and owning-domain references, with required dependencies separated from optional ancillary references and deterministic skip/fallback behavior.
+- Clarified that Narrative is an idempotency/provenance index for domain effects, not a second writer of domain state. A missing optional Narrative dependency cannot invalidate, revoke, duplicate or roll back an already committed physical reward; the authoritative destination transaction and custody/stock record remain controlling. Required source, destination, transaction and definition references remain integrity-critical.
+- Preserved Proposed status for full-game additions, all existing Canon authority, MVP save payload and approved MVP restore order. No new global ID namespace, serialized schema, migration or MVP feature was approved.
+
+**Evidence:** CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §11.6; MAIN_QUEST_CATALOG.md §2.3; SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md §3; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§5.6, 9.1; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§4, 8–9; CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md §§6–7.
+
+**Validation:** targeted static cross-document contract review and owner/reference comparison only. No automated validator, runtime, save/load, construction replay, reward replay, migration, failure-injection, simulation, playtest, usability or performance test was run. Exact typed schemas, exhaustive repository-wide reference closure and executable idempotency/recovery evidence remain open.
+
+**Finding:** the previously underspecified construction project/module identities and narrative applied-effect references now have a consistent Proposed ownership and required/optional dependency contract. Documented design coverage remains 79/100; no points added because this pass closes a bounded documentation ambiguity but does not satisfy typed-schema, automated-validation or executable-evidence criteria. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%.
+
+**Exact next step:** continue the remaining specialist field-owner and compatibility sweep, especially stable instance/local-key compatibility and cross-domain reference retirement/fallback cases. Preserve MVP behavior and do not change the score without criterion-level evidence.
