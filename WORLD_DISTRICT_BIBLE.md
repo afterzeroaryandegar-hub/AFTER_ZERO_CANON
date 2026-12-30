@@ -588,6 +588,13 @@ MVP نسخه 0.1 یک Vertical Slice محدود و تألیفی است. طبق M
 6. وضعیت اشیای تعاملی و منابع پس از Save/Load حفظ شود.
 7. محیط با معیارهای بصری و عملکردی MVP ارزیابی شود؛ هدف FPS تا زمان benchmark واقعی تضمین‌شده نیست.
 
+
+### 14.2 District aggregate versus placed world-instance ownership — PROPOSED
+
+World/District owns stable district definition/instance identity, authored district-level route topology and the approved district summary/aggregate state and deltas. World/Building owns placed building identity, authored/generated placement instances, local door/fixture/interactable state and structural damage/destruction. Individual generated actors and people retain their respective Zombie/AI or Character/Social identities; site stock and freshness remain Economy/Storage-owned; carried inventory remains Inventory-owned; regional transfer schedules remain Regional Simulation/Logistics-owned.
+
+A district aggregate is a projection or explicitly bounded coarse simulation state, not a second ledger for local building state, individual actor health, carried inventory, site stock, vehicle cargo or shipment progress. When fidelity shifts between aggregate and active local simulation, the transition must reconcile one source state into one destination representation with stable identity and an idempotent handoff; both representations may not advance the same fact concurrently. Route topology/access state remains World/District-owned while route traversal progress and shipment lifecycle remain with Vehicle/Logistics as defined in the ownership matrix.
+
 ## 15. الزامات فنی و عملکردی برای طراحی جهان کامل
 
 - طراحی محیط باید قابلیت تفکیک نواحی و بارگذاری مرحله‌ای آینده را در نظر بگیرد، بدون آنکه این قابلیت‌ها به MVP تحمیل شوند.
