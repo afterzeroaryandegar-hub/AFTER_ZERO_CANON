@@ -346,13 +346,16 @@ These are abstract briefs for future authoring. They are not approved final loca
 - Risk: visibility and route choices, not arbitrary locked-door frustration.
 - Tier: B or A only if it has major narrative/quest significance.
 
-### 10.6 `level_brief.sec.checkpoint` — Security checkpoint
+### 10.6 `level_brief.sec.checkpoint` — Optional small watch post (legacy checkpoint brief ID)
 
-- Role: route control, evidence of organized human activity and tactical choice.
-- Layout: approach, control point, sheltered post and a limited service area.
-- Routes: multiple visible approaches where possible; no unavoidable kill funnel.
-- Resource context: specialized equipment is possible but not guaranteed.
-- Tier: B or A based on world significance.
+- **Archetype mapping:** `building.def.security.small_watch_post` (Tier C, Section 18.3). The retained brief ID `level_brief.sec.checkpoint` is traceability for the merged legacy checkpoint concept, not a separate building archetype.
+- **Role:** optional compact observation/route-awareness post with limited access control context. It is not a security station, fortified base, military compound or guaranteed location.
+- **Layout:** one small sheltered post and a limited service area, with a readable approach and safe egress. Keep the footprint compact; no large perimeter, multiple outbuildings or complex checkpoint lanes.
+- **Observation anchor:** `fixture.observation.primary` is a proposed fixture anchor only where the site has a validated sightline and safe access. The optional `construction.module.def.defense.observation_point` may use that anchor; the building does not automatically include the module or observation service.
+- **Routes/access:** preserve visible approaches and at least one viable retreat route; do not create an unavoidable kill funnel. Any gate/barrier must attach to an existing authored portal/perimeter anchor and retain normal navigation access.
+- **People/services:** no patrol, security faction, guard roster or staffed checkpoint is created. Any survivor presence must come from an existing character/community assignment or authored narrative event.
+- **Resource context:** specialized equipment may appear only when justified by authored history and Economy's finite-stock rules; no guaranteed weapons, ammunition, vehicle or security supplies.
+- **Tier:** C — optional exterior/limited-access archetype.
 
 ### 10.7 `level_brief.out.roadside.service` — Roadside service site
 
@@ -548,7 +551,7 @@ These are not all immediate Product Owner questions. The team should develop rep
 
 | Roster archetype | Legacy candidate IDs / briefs retained | Consolidation rule |
 |---|---|---|
-| Optional small watch post | building.def.security.small_watch_post | security.checkpoint; level_brief.sec.checkpoint | Merge checkpoint/watch-post into at most one small post. Not a security district, base or guaranteed location. |
+| Optional small watch post | building.def.security.small_watch_post | security.checkpoint; level_brief.sec.checkpoint | Retained legacy checkpoint brief maps only to this one optional Tier C watch post; not a security district, base or guaranteed location. |
 | Large industrial shell | building.def.industrial.large_shell | industrial.factory.small (exterior shell only) | Downgrade factory to exterior/limited-access shell; no full factory interior or industrial campus. |
 
 ### 18.4 Retired candidates — not separate building archetypes
