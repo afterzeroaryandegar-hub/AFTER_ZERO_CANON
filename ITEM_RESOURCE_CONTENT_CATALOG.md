@@ -1020,7 +1020,7 @@ Each sheet must state revision, owner, approval status, source authority and val
 - Validate the Section 6.12 weight/stack and Section 8.2 wear thresholds against representative loadouts/combat/repair loops; retain condition only on the selected item families.
 - Author a small MVP-only item roster against actual acceptance scenarios.
 - Validate food and water effects against Survival rules.
-- Author weapon/ammunition compatibility against Combat.
+- Validate the explicit one-to-one weapon/ammunition compatibility mapping against Combat; no additional ammunition family or cross-loading is part of the baseline.
 - Define material substitutes and recipe chains against Crafting/Economy.
 - Build deterministic loot tables and test critical resource fairness.
 - Decide which items require provenance or per-instance identity.
