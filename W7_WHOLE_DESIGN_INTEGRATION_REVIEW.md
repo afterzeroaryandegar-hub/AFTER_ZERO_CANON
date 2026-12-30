@@ -796,3 +796,19 @@ Regional Simulation §12.1 now defines a bounded shipment/manifest lifecycle usi
 - Trade agreement status is a projection of linked Logistics shipment outcomes; it does not create a second movement/custody state machine.
 
 **Validation boundary:** static document reconciliation only. Exact serialized line-allocation schema and participant commit protocol remain open technical design; no runtime shipment, partial-delivery, return/loss, crash-recovery, save/load or multi-leg test was run. No freight-network simulator, new vehicle archetype, or MVP feature was introduced. Proposed status remains; approved Canon/MVP unchanged.
+
+---
+
+## 33. Manifest-line data and transaction participant contract — Proposed
+
+The logical shipment header and manifest-line reference contract is now specified in Regional Simulation §12.2 and Matrix §5.10, with restore validation in Persistence §11.3 and the local cargo distinction in Vehicle §9.2.
+
+**Minimum header:** world/shipment identity and record-schema version; one source; one destination; one carrier; optional trade-agreement reference; optional active journey/route reference; stable manifest-line keys.
+
+**Minimum line:** stable key scoped to shipment; exact item definition/version; positive declared quantity/unit; one exact source lot/stack/cargo reference; required condition/batch provenance; and references to reservation, release, delivery, return or loss transactions. A line is split when quantity comes from multiple source lots. The manifest's declared quantity is a commitment/reference, not a stock ledger; delivered/returned/lost/remaining amounts are derived from committed participant transaction results.
+
+**Commit sequence:** prepare with no stock mutation; reserve source quantity; dispatch with source debit and Inventory in-transit custody; deliver exact portions through stable idempotent transactions; return to a valid destination or record loss with a causal event. Cancellation is permitted only before source release. Logistics records the shipment outcome only after Economy/Storage and Inventory participant results reconcile. Restore validates all required references and quantity conservation before enabling movement.
+
+Vehicle-local trunk loading is only an Inventory custody/location transfer and does not create a Logistics shipment unless it is part of a committed origin-to-destination operation.
+
+**Validation boundary:** static contract reconciliation only. Exact serialized schema/types and failure-tested participant commit protocol remain technical design work. No runtime shipment, partial delivery, custody transition, return/loss, crash recovery, save/load or multi-leg simulation was run. Multi-leg transshipment and relay depots remain out of scope; no MVP change.
