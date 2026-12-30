@@ -139,6 +139,25 @@ def main() -> int:
     if not repair_item_refs.issubset(item_ids):
         errors.append(f"module repair references unknown item IDs: {sorted(repair_item_refs-item_ids)}")
 
+    item_tags_section = section(
+        item_doc,
+        "### 6.15 Proposed functional tag registry and per-entry arrays",
+        "## 7. Consumable effect profiles",
+    )
+    tag_assignments, _, tag_registry = item_tags_section.partition("#### 6.15.1 Canonical functional-tag vocabulary")
+    item_tag_rows = [row for row in table_rows(tag_assignments) if row and row[0].startswith("item.")]
+    assigned_tags = set(re.findall(r"tag\.[a-z_.]+", tag_assignments))
+    registered_tags = set(re.findall(r"tag\.[a-z_.]+", tag_registry))
+    if len(item_tag_rows) != 50:
+        errors.append(f"expected 50 per-item functional-tag rows; found {len(item_tag_rows)}")
+    if assigned_tags != registered_tags or len(registered_tags) != 72:
+        errors.append(f"functional tag registry mismatch: assigned={len(assigned_tags)}, registered={len(registered_tags)}, missing={sorted(assigned_tags-registered_tags)}, extra={sorted(registered_tags-assigned_tags)}")
+    for row in item_tag_rows:
+        if len(row) > 1:
+            tags = [tag.strip() for tag in row[1].split(";")]
+            if len(tags) != len(set(tags)):
+                errors.append(f"duplicate functional tag in item row: {row[0]}")
+
     if len(binding_rows) != 20:
         errors.append(f"expected 20 module candidate-binding rows; found {len(binding_rows)}")
 
@@ -155,7 +174,7 @@ def main() -> int:
     print("AFTER ZERO focused content crosswalk validation")
     print(f"  active buildings: {len(building_ids)}; graph templates/IDs: {len(graph_building_ids)}/{len(graph_id_set)}")
     print(f"  active modules: {len(active_modules)}; repair profiles: {len(repair_module_ids)}; candidate bindings: {len(binding_rows)}")
-    print(f"  room archetypes referenced: {len(used_rooms)}; item definitions: {len(item_ids)}; recipe rows: {len(recipe_ids)}")
+    print(f"  room archetypes referenced: {len(used_rooms)}; item definitions: {len(item_ids)}; functional tags: {len(registered_tags)}; recipe rows: {len(recipe_ids)}")
     if errors:
         print("FAIL")
         for error in errors:
