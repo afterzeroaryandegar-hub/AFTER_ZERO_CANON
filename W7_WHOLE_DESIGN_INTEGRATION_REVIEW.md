@@ -1478,9 +1478,28 @@ W2.4 is regraded from 3/4 to **4/4**. W2 subtotal becomes 15/15 and total docume
 **Evidence:** MAIN_QUEST_CATALOG.md §§2–7; SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md §§3, 6–12; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§5.6, 5.9; Audit §§83–84.
 
 
-## 84. Current documented design-coverage score — 92/100
+## 84. Historical documented design-coverage score — 92/100 (superseded by §85)
 
 The current criterion-level score is W1 10/10, W2 15/15, W3 19/20, W4 14/15, W5 15/15, W6 9/10 and W7 10/15: **92/100, with 8 points withheld**. This follows the criterion-level regrades recorded in Audit §§65, 67, 69, 71, 73, 75, 77, 79, 81 and 83.
+
+The score measures documented design coverage only. Proposed material can earn coverage credit when explicit and traceable, but remains unapproved pending Product Owner review. Per-entry field completion, seed/scenario simulation, numeric balance, runtime, QA, playtest, usability, performance and release readiness remain separate evidence gates.
+
+W7 remained IN PROGRESS at that checkpoint; the score was superseded by the W7.3 regrade in §85. Full-game design remains OPEN and NOT 100%.
+
+## 85. W7.3 typed transaction schema and failure/replay contract closure
+
+SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §11.3 now defines typed scalar/reference types, TransactionRecordV1, TypedPersistentRefV1, ParticipantResultV1 and seven operation-specific V1 payload field sets for item transfer, consumption, production output, work orders, shipments, quest/event rewards and membership transitions. It also defines owner-only terminal state, participant acknowledgement, exact result references/digests, bounded/numeric validation, deterministic recovery and nine interruption/replay acceptance cases.
+
+CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §9.3 maps the typed contracts to sole-writer domains and their participant responsibilities. The common transaction envelope remains separate from each domain's authoritative mutable state.
+
+W7.3 is regraded from 2/3 to **3/3**. W7 subtotal becomes 11/15 and total documented design coverage becomes **93/100**, with 7 points withheld. Serialization, failure-injection, replay, crash recovery and restore integration tests remain future QA; no test execution is claimed. Proposed contracts do not change MVP save behavior/schema.
+
+**Evidence:** Persistence §§6.5, 11.1–11.3; Ownership Matrix §§5.6, 5.9–5.10, 9.1–9.3; Audit §§85–86.
+
+
+## 86. Current documented design-coverage score — 93/100
+
+The current criterion-level score is W1 10/10, W2 15/15, W3 19/20, W4 14/15, W5 15/15, W6 9/10 and W7 11/15: **93/100, with 7 points withheld**. This follows the criterion-level regrades recorded in Audit §§65, 67, 69, 71, 73, 75, 77, 79, 81, 83 and 85.
 
 The score measures documented design coverage only. Proposed material can earn coverage credit when explicit and traceable, but remains unapproved pending Product Owner review. Per-entry field completion, seed/scenario simulation, numeric balance, runtime, QA, playtest, usability, performance and release readiness remain separate evidence gates.
 
