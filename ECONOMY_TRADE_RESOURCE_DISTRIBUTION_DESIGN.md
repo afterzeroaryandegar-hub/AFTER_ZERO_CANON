@@ -315,7 +315,7 @@ Conversion from physical stock into community supply equivalents:
 | item.food.preserved | 0.5 FDSU per 0.5 kg package |
 | item.food.prepared.meal | 0.5 FDSU per 0.5 kg package |
 | item.food.fresh.produce | 0.5 FDSU per 0.5 kg batch |
-| item.food.raw.ingredient | 0.5 FDSU per 0.5 kg batch |
+| item.food.raw.ingredient | 0.5 potential FDSU per 0.5 kg batch; counts as usable supply only when a valid preparation path, safe water and fuel are available |
 | item.animal.product.egg | 0.5 FDSU per six-egg carton |
 | item.animal.product.milk | 0.5 FDSU per 1 L container |
 | item.water.safe.drink | 0.5 WDSU per 0.5 L bottle |
@@ -511,7 +511,19 @@ Do not impose detailed container volume simulation on every small object if weig
 
 ### 9.2 Spoilage and degradation
 
-Perishability depends on item class, condition, storage, and environment. Use category-level or batch-level timers only where spoilage matters. The system must not spoil all goods at the same rate. The player should receive understandable feedback about risk and storage quality.
+Perishability uses coarse batch states and two storage classes; no individual expiry countdowns.
+
+| Food family | Ordinary storage: Fresh | Ordinary storage: Use Soon | Spoiled/Unsafe |
+|---|---:|---:|---|
+| Fresh produce, raw ingredients, eggs and milk | 72 in-game hours | Following 48 hours | At 120 cumulative hours |
+| Prepared meals | 24 in-game hours | Following 24 hours | At 48 cumulative hours |
+| Basic ration and preserved food | Shelf-stable | Not used | No routine spoilage |
+
+- Powered cold storage advances perishable-food state time at half the ordinary rate (effectively doubles the durations above) while power is valid. Ordinary storage includes carried inventory and non-cooled containers/sites.
+- Losing power does not reset freshness or cause an instant spoilage jump; accumulated state time is preserved and advances at the ordinary rate until valid cold storage returns.
+- Transfer between storage locations preserves accumulated state time. It never resets freshness.
+- Fresh and Use Soon items retain their declared Hunger restoration. Spoiled/Unsafe items cannot be consumed as ordinary safe food. No generic food-poisoning system is added.
+- Economy/Storage owns the single deterministic batch clock and updates it from authoritative in-game time.
 
 ### 9.3 Transport
 
