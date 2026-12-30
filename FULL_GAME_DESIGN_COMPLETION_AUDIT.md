@@ -2709,3 +2709,21 @@ CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §4.2.3 now assigns a func
 **Remaining:** consumer-owner confirmation of recipe tag semantics, machine-exported typed recipe records, actual localization/assets/rights, exact placed station/capacity instances and target-specific repair fault references. These remain Proposed and require static/runtime compatibility validation.
 
 **Score:** W4.2 remains 2/3; total documented design coverage remains **97/100**. No score is added for tag metadata without typed exports and owner confirmation. No runtime, balance or transaction test is claimed.
+
+
+## 99. W4.2 crop stress/labor/perishability and animal host/lifecycle contracts — no score change
+
+AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md §§6.4.3–6.4.4 now resolve the shared per-entry crop fields for all four existing crop definitions:
+- ADEQUATE / CONSTRAINED / FAILED stress outcomes tied to valid season, plot condition, scheduled irrigation, care and severe disturbance;
+- the existing 250 L per active-growth seven-day interval and 0/25/50% effective-rainfall offsets, with no species-specific water multiplier;
+- one planting task, one group-level care/irrigation-review task per active seven-day interval and one harvest task per plot;
+- the same Economy/Storage fresh-produce batch policy for all four crops: 72 hours Fresh + 48 hours Use Soon, then Spoiled/Unsafe;
+- deterministic output-band resolution within existing yield ranges, with exact distribution weights retained as a balance task.
+
+Sections 8.3.2–8.3.3 now define separate Proposed host/capacity and lifecycle/output contracts for both animal groups. Poultry uses the existing 3.0 × 2.0 m poultry-pen module and one group of 4–6 birds. Goats use the existing farmstead local key `fixture.husbandry.goat_enclosure`, with a 4.0 × 3.0 m nominal clear-zone target and one group of two goats. Group readiness/lifecycle, daily care, daily clean-water draw, seven-day feed/output intervals, output-claim replay, destination-capacity checks and shared egg/milk freshness are specified. No new module, species, breeding, slaughter or veterinary simulator is introduced.
+
+BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md §10.8 now carries the same nominal goat-zone footprint and keeps exact placement/blockout evidence open. FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md §7 and its per-entry coverage matrix now index the updated crop/animal contracts.
+
+**Validation boundary:** cross-document identity/footprint/input/output consistency only. The nominal goat footprint is a Proposed level-design target, not measured enclosure geometry. Actual placed transforms, containment/collision/navigation/shelter tests, water-source placement, crop climate/soil suitability, output-distribution balance, animal health detail (excluded from baseline), storage edge cases and save/restore/runtime tests remain unvalidated. No crop or animal instance was simulated.
+
+W4.2 remains **2/3** and total documented design coverage remains **97/100**. All values remain Proposed pending Agriculture, World/Building, Economy/Storage and Product Owner review. Approved Canon and MVP 0.1 remain unchanged.
