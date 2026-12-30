@@ -320,3 +320,29 @@ Completed the next W2 world-content unit. The city document previously described
 **Current status:** W2 has a named recurring cast and finite building archetype roster, but still needs full scenario-presence checks, building-to-community ownership/occupancy consistency, and final ending/continuation integration. W1 remains in progress; W3–W7 remain pending. Full-game design remains **NOT 100%**. No implementation is authorized.
 
 **Exact next action:** perform a cross-document audit of the four-area map, 18 building archetypes, seven named characters, three communities, 16 main quests, five retained side quests and 13 active dynamic-event archetypes. Identify and fix only concrete contradictions or orphan references. Then reconcile the four ending families and post-ending/legacy continuation with character deaths, role succession and community continuity; checkpoint each meaningful unit.
+
+
+### Checkpoint K — Community/service-role and named-leader cross-document reconciliation (2026-12-30)
+
+A cross-document audit found that FACTION_DOSSIERS.md still described integrated medical, watch and food-production roles in a relationship table as if they were separate groups, and still stated that leader names were undetermined. This was inconsistent with Checkpoint H.
+
+**Corrections:**
+- Reframed the faction relationship matrix as relationships between the three primary communities and their integrated service/work units.
+- Explicitly stated that the medical unit, distributed watch function and food-production unit are not independent factions.
+- Replaced the stale “leaders not yet named” statement with the proposed leader mapping: Mara Venn → Common Ground; Elias Rook → Relay Network; Niko Vale → The Works.
+- Replaced the generic leader character ID example with stable character IDs CHR_NPC_001–003.
+
+**File changed:**
+- FACTION_DOSSIERS.md
+
+**Content commit:**
+- 7b373742dd53160e7359f5a587cbc939ef005a80
+
+**Cross-document audit observations:**
+- The four-area city, seven-person proposed cast, 18 building archetypes, three primary communities, 16 main quests, five retained side quests, 13 active dynamic-event archetypes and four ending families are mutually compatible at the structural level.
+- Negative statements such as “not six factions” and “no military district” are intentional guardrails, not contradictions.
+- Remaining work is to update the completion audit's stale baseline descriptions, validate scenario-specific character/building presence and map all four ending families to durable world-state conditions, deaths, succession and no-successor continuation.
+
+**Current status:** W2 remains in progress; W1 remains in progress; W3–W7 remain pending. Full-game design remains **NOT 100%**. No implementation is authorized.
+
+**Exact next action:** inspect and update FULL_GAME_DESIGN_COMPLETION_AUDIT.md so it reflects the newly completed proposed cast and finite building roster without falsely marking W2 complete. Then perform the detailed ending/continuation reconciliation in MAIN_NARRATIVE_OUTLINE.md and CHARACTER_BIBLE.md, including the four ending families, open-world continuation, successor eligibility and the no-successor end-of-run rule.
