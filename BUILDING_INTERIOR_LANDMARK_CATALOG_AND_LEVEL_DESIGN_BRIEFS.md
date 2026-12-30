@@ -463,7 +463,7 @@ Validates navigation, visibility, interactions, save/restore, fairness, localiza
 - Modular room kits and which Tier B layouts receive limited floor variants.
 - Which Tier A interiors need unique authored room graphs.
 - Runtime/seed-specific instance occupancy, access, damage and quest/event bindings within the existing roster. Scenario-level starting rules are specified in `WORLD_DISTRICT_BIBLE.md` §13.2, with content fallbacks in `MAIN_QUEST_CATALOG.md` §5.1 and `SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md` §10.1.
-- Resource distribution by valid world seed.
+- Validate the Economy §7.1.5 deterministic building-stock resolver against the 18-archetype roster and scenario access/fairness rules; exact building-instance counts and placement remain separate open level-design work.
 - Target density and performance budget by area.
 - Any authored destruction set-piece with a clear gameplay purpose.
 
