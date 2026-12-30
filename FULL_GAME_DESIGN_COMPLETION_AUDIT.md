@@ -2015,3 +2015,20 @@ The initial-state audit defines a common evidence-backed six-domain starting pro
 Character Bible's standard profile template now includes an evidence-backed six-domain starting profile and separate learned knowledge/credential fields. Community capability now derives labor from member profiles and current readiness.
 
 **Validation boundary:** static initial-profile and ownership crosswalk only. No named NPC numerical profile assignment, procedural generation, balance, runtime or performance test was run. All additions remain Proposed; MVP 0.1 unchanged.
+
+## 51. Character knowledge ownership and cross-domain labor-state consistency audit — Proposed
+
+**Finding:** targeted cross-document review identified several legacy summary rows and succession statements that could be interpreted as assigning skill, memory, condition, availability, task assignment or physical custody to overlapping owners. These descriptions have been reconciled without changing approved product rules.
+
+**Corrections applied:**
+- Character/Progression owns each person's skill/proficiency and learned procedural KnowledgeState; Character/Social owns personal episodic memory, subjective belief, relationships and evidence-backed availability.
+- Community/Faction owns institutional source-record custody/access, faction reports/beliefs and task assignment/delegation. Inventory owns physical item custody. Narrative/World owns authoritative world and quest truth.
+- Survival/Health owns physical condition and occupant injury outcomes. Character/Progression competence, Character/Social availability and Community/Faction assignment are independent readiness inputs.
+- Crafting and Agriculture labor/ownership summaries were split across those authoritative domains. Agriculture's physical food quantity/freshness and transport interfaces were aligned with Inventory, Economy/Storage, Logistics, Vehicle and World/District.
+- Vehicle occupant injury ownership was aligned to Survival/Health. Vehicle remains authoritative for vehicle instance, condition, fuel and operational state.
+- Persistence registry and restore requirements distinguish personal learned knowledge, personal memory/belief, institutional records, physical document custody, faction reports and world truth. Succession never copies another person's personal proficiency, learned knowledge, memory, beliefs or relationships.
+
+**Sources reconciled:** PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md §§7, 11.5, 12, 13 and 15; CHARACTER_BIBLE.md §§10, 11 and 21; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§4.1 and 9.1; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§4 and 12; CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§3 and 6.3; FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md §§9.3 and 12.4; AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md §4; VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §3.
+
+**Validation boundary:** static document-level review and GitHub compare only. No automated validator, runtime, save/load, transaction replay, failure-injection, balance simulation, playtest, usability or performance evidence was produced. The 79/100 documented design-coverage score is unchanged: wording/ownership consistency corrections do not independently earn coverage points. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged. All proposed full-game contracts remain Proposed.
+
