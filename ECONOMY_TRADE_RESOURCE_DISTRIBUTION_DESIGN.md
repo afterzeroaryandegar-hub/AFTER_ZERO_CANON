@@ -324,6 +324,8 @@ Conversion from physical stock into community supply equivalents:
 | item.water.treated | 0.25 WDSU per 0.5 L bottle |
 | item.water.untreated | 0 WDSU until valid treatment confirms it safe |
 
+**Usable-stock rule:** FDSU counts only accessible, unreserved food that remains safe to consume. Perishable items in Fresh or Use Soon state retain their listed FDSU value; Spoiled/Unsafe batches contribute zero. Shelf-stable ration/preserved food counts only while intact and usable. Raw ingredients remain potential FDSU until valid preparation inputs, station/capability and destination are available. WDSU counts only accessible, unreserved human-safe water; untreated or animal-care-only water contributes zero until the water authority validates it. A reserved or in-transit quantity cannot also remain available in the source site's FDSU/WDSU projection.
+
 **Planning interpretation:** 1 WDSU represents 2.0 L of safe drinking-water equivalent per supported adult-day; therefore four 0.5 L bottles provide 1 WDSU. This is a Proposed community-planning baseline, not a player Thirst-meter conversion and not a claim that all cooking, hygiene, cleaning or agricultural water demand is included. Those uses remain governed by their owning production/activity rules and must not be silently charged again to the daily drinking-water ledger. Physical bottles remain the sole stock; WDSU is only the derived planning equivalent.
 
 Processing is supply-neutral: meal preparation and preservation must preserve total FDSU; water treatment preserves physical volume and converts untreated water into safe WDSU only after validation. No recipe creates net food or water supply.
