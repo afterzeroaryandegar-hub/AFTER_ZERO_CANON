@@ -1321,12 +1321,12 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 | W4.4 Source/destination, stock, quality and production inputs | 3 | 3 | ITEM CATALOG §§2, 9–14; ECONOMY §§6–9; AGRICULTURE §§6.6.1, 8.5.2; W7 pass 11 and Audit §3.80. |
 | W4.5 Scenario guarantees, scarcity and deterministic supply | 3 | 3 | ECONOMY §§5–7.1.6, 8, 17, 20; WORLD_DISTRICT §13; exact opening FDSU/WDSU balance, S01–S03 food/water path guarantees, special-medicine primary/fallback, two-day path checks, seed rejection, deterministic stock resolution, no-respawn and provenance/transaction rules are explicit. Seed simulation is a separate validation gate. |
 | **W4 subtotal** | **15** | **14** | |
-| W5.1 Membership, guest, supplier and travel handoffs | 3 | 2 | COMMUNITY §§3–4.8.1; Ownership Matrix §5.8; transition authority is specified, but detailed scenario coverage and executable transition evidence are absent. |
-| W5.2 Population, sleeping capacity, needs and protected reserves | 3 | 2 | COMMUNITY §§3.3.1, 5.4.1–5.5; bounded planning baselines exist, but population/resource balance remains Proposed. |
-| W5.3 Governance, autonomy, delegation and dispute handling | 3 | 2 | COMMUNITY §§4, 9, 16; core authority and autonomy model exists; final governance mappings remain Proposed. |
+| W5.1 Membership, guest, supplier and travel handoffs | 3 | 3 | COMMUNITY §§3.2, 4.7–4.8.1, 9–10, 13; explicit membership states/causes, one-member/one-bed/one-supplier rules, recruitment, guest hosting, travel and accepted supplier handoffs, departure/death/dissolution and player-created-community transitions are defined. Executable transition tests remain a separate QA gate. |
+| W5.2 Population, sleeping capacity, needs and protected reserves | 3 | 3 | COMMUNITY §§3.3–3.3.1, 5.3–5.5; 18–28 member/0–4 transient opening envelope, 28 assigned slots, six-domain labor capability, one FDSU+WDSU per supported adult/day, two-day protected reserve, three-day operating target, four-day tradeable-surplus threshold and recruitment/rationing gates are explicit. Proposed status and balance simulation are separate gates. |
+| W5.3 Governance, autonomy, delegation and dispute handling | 3 | 3 | COMMUNITY §§4.1–4.8, 6.1–6.5, 9.1–9.5; scoped authority, decision pipeline, three-community pairwise interaction matrix, agreement requirements, autonomy/approval matrix, emergency exception and player-intervention boundaries are explicit. |
 | W5.4 Resource flows, trade, barter and scarcity | 3 | 3 | ECONOMY §§3–13, 11.2.1 and 22.1; reserve-based availability bands, trade hard constraints, qualitative offer assessment and bounded negotiation are explicit. Systemic balance remains a separate validation gate. |
 | W5.5 Succession, causal ledger and non-duplication invariants | 3 | 3 | COMMUNITY §§11, 13–14; WORLD_SIMULATION §§14–17; Ownership Matrix §§5.6, 5.8; key ownership boundaries are reconciled. |
-| **W5 subtotal** | **15** | **12** | |
+| **W5 subtotal** | **15** | **15** | |
 | W6.1 Time, calendar, weather and environmental state | 2 | 2 | ENVIRONMENT §§4–8, 15–16; time/weather ownership and state transitions are documented. |
 | W6.2 Information architecture, HUD and critical interaction flows | 2 | 2 | UX §§3–8, 14–17; primary contexts, navigation, HUD and interaction contracts exist. |
 | W6.3 Accessibility and sensory comfort | 1 | 1 | UX §10; accessibility categories and checks are explicit. |
@@ -1340,16 +1340,16 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 | W7.4 Persistence, restore ordering and content compatibility | 3 | 2 | Persistence §§5–10, 9.4; Ownership Matrix §§6–9.1, 8.4; populated logical field-owner register and fail-closed compatibility rules are documented, but exact typed schemas and executable restore compatibility are not demonstrated. |
 | W7.5 Gap classification, ownership and closure gates | 3 | 1 | W7 §§16–28 and Recovery checkpoints I–Q record targeted reconciliations and major gaps; the final exhaustive interface/reference sweep and complete criterion closure remain open. |
 | **W7 subtotal** | **15** | **10** | |
-| **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **87** | **87 points earned; 13 withheld against the criterion-level evidence above.** |
+| **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **90** | **90 points earned; 10 withheld against the criterion-level evidence above.** |
 
 **Interpretation and exclusions:**
-- The 87/100 is a document-coverage score against this audit rubric, not a claim that 80% of the game is built, balanced, tested or production-ready.
+- The 90/100 is a document-coverage score against this audit rubric, not a claim that 80% of the game is built, balanced, tested or production-ready.
 - Proposed content earns design-coverage points only where a sufficiently explicit rule/contract exists. It remains unapproved until the Product Owner reviews it.
 - No implementation, simulation, save/load, replay, failure-injection, playtest, usability or performance evidence is counted.
 - The largest withheld areas are incomplete content-field validation and scenario simulation (W4), open economic/governance balance and transition coverage (W5), final control/asset mappings (W6), and incomplete exhaustive interface/field-schema closure (W7). W2/W3 also retain Proposed cast/ending/tuning values.
 - Product Owner approval and production evidence remain separate gates. The 80 points must not be read as overall project completion or as closure of those gates.
 
-**Current scoring:** 87/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
+**Current scoring:** 90/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
 
 
 ### 3.84 W7 food freshness ownership across custody states (2026-12-30)
@@ -2411,4 +2411,17 @@ Following the W4.5 regrade in §77, the current authoritative workstream scores 
 W4.5 receives full credit because the scenario-specific supply guarantees, finite scarcity, special-medicine primary/fallback, deterministic seed resolution and invalid-seed rejection contracts are explicit. Executing seed/scenario simulation remains a separate validation gate.
 
 **Current status:** 87/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100 through 86/100 summaries are historical snapshots superseded by this current criterion table.
+
+## 79. Community membership, population/reserve and governance/autonomy coverage regrade — W5 full credit
+
+**Finding:** W5.1–W5.3 each withheld one point because the underlying content remained Proposed or awaited scenario/executable validation, and because the pairwise interaction/autonomy matrices were not yet consolidated. The rubric permits explicit Proposed design to earn coverage credit; approval and simulation are separate gates.
+
+**Corrections/evidence applied:**
+- **W5.1 — 3/3:** Community §§3.2, 4.7–4.8.1 and 9 define membership states and causes, one primary membership, one sleeping slot, one support supplier, recruitment, guest hosting, accepted travel handoffs, departure/death/dissolution and player-created-community transitions with atomic cross-owner validation.
+- **W5.2 — 3/3:** Community §§3.3–3.3.1 and 5.3–5.5 define the 18–28 organized-member/0–4 transient opening envelope, 28 assigned sleeping slots, six-domain labor capability, FDSU/WDSU daily demand, two-day protected reserve, three-day operating target, four-day tradeable-surplus threshold and recruitment/rationing gates.
+- **W5.3 — 3/3:** Community §§4.1–4.8, 6.1–6.5 and 9.1–9.5 define scoped governance, pairwise interaction surfaces for all three initial community pairs, agreement requirements, autonomy classes, player/leadership approval, emergency exceptions and refusal boundaries. New §6.5 and §9.4.1 close the previously missing matrix/authority crosswalk.
+
+**Regrade:** W5.1, W5.2 and W5.3 each change from 2/3 to **3/3**. W5 subtotal changes from 12/15 to **15/15**. Total documented design coverage changes from 87/100 to **90/100**, with **10 points withheld**. Scenario simulation, UI comprehension, balance and Product Owner disposition remain separate validation/approval gates; no tests are claimed. All community interaction, population, reserve and governance proposals remain Proposed.
+
+These points are earned by explicit design coverage, not by commit volume or approval status.
 
