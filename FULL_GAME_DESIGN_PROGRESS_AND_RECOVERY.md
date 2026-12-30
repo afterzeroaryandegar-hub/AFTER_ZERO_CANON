@@ -3475,3 +3475,28 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** lifecycle, bed-slot capacity/assignment and community support ownership are explicit at document level. Remaining work includes quest/event reward lifecycle cross-check, exact transition-field schema, scenario simulation, and executable validation. W4/W5 remain specification-level closeout candidates; W7 IN PROGRESS; overall full-game design NOT 100%.
 
 **Exact next step:** inspect quest/event reward and consequence transitions against narrative, inventory, economy and persistence owners; then perform a final cross-reference pass for unresolved lifecycle or duplicate-state ownership. Do not change MVP scope.
+
+
+### Checkpoint BAZ — W7 quest/event reward and consequence ownership (2026-12-30)
+
+**Branch:** `docs/documentation-organization-2026-12-29`
+
+**Work completed:**
+- Re-verified the branch from the prior BAY checkpoint before editing.
+- Found a real mismatch in Ownership Matrix §5.6: Inventory was described as owner of all physical reward creation, including rewards later placed in shared storage, while Economy §17.1 and Persistence §4 assign site stock to Economy/Storage.
+- Corrected the ownership rule: Narrative owns quest objective completion, resolution and reward entitlement; Inventory owns physical quantity/custody only for player-carried rewards; Economy/Storage owns shared/site stock, reservations and source/transfer accounting.
+- Added stable reward transaction identity, retry/replay protection, destination-owner commit, and recoverable failure semantics.
+- Required physical rewards to reference actual source stock/lot or valid production/recovery output claims. Narrative cannot silently generate goods. Domain systems own relationship, knowledge, access and world consequences; Narrative stores causal provenance/effect references.
+- Confirmed the existing catalogs already require causal triggers, bounded consequences, applied-effect/idempotency records and no fabricated actors, stock or threats. No new quest/event framework was added.
+
+**Files changed and commits:**
+- `CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md` — `eab71b764f64cb2c8681193b22690a88e13704f4` (see commit history below for the file-specific commit).
+- `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md` — recorded in sequential commit history.
+- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md` — recorded in sequential commit history.
+- `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md` — this checkpoint.
+
+**Validation:** targeted static document cross-check only; no executable transaction, replay, save/load, failure-injection, scenario simulation or playtest validation. Full-game contracts remain Proposed where marked. MVP scope unchanged.
+
+**Status:** quest/event reward destination ownership is aligned at document level. Remaining W7 work: exact cross-system transition schema where genuinely needed, final W1–W7 cross-reference/completeness pass, and evidence-weighted closeout checklist. W4/W5 remain specification-level closeout candidates; W7 remains IN PROGRESS; overall GDD is NOT 100%.
+
+**Exact next step:** final cross-reference pass over W1–W7 authority, scope, numeric baselines, content identities, ownership and persistence; then build the evidence-weighted completion checklist without claiming runtime validation.
