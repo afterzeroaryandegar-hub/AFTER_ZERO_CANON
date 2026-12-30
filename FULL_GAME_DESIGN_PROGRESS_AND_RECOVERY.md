@@ -3060,3 +3060,28 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** item identity crosswalk passes at specification level. W5 remains open for food/animal-product FDSU balance and W7 integration; W4/W7 remain open; overall full-game design is not 100%.
 
 **Exact next step:** audit proposed food and animal-product FDSU conversions against crop yields, recipe outputs and community demand.
+
+
+### Checkpoint BAJ — W5 FDSU conversion and crop production scale (2026-12-30)
+
+**Work completed:**
+- Compared Economy FDSU conversions with Agriculture crop and animal outputs, Crafting processing recipes and Item Catalog units.
+- Confirmed the defined processing transformations preserve food supply equivalents: raw ingredient to prepared meal and fresh produce to preserved food do not create net FDSU; egg/milk outputs use the same 0.5 FDSU per catalogued unit conversion.
+- Calculated proposed crop output at approximately 0.19–0.45 FDSU/day per standard plot; two plots provide up to about 0.90 FDSU/day, around 4.1% of the 22-member planning community's daily demand.
+- Clarified in Agriculture §6.4.2 that the crop table is per standard plot and small-farmstead output is supplemental. Community/field-scale production must use additional standard-plot-equivalents with explicit land, labor, water, protection and storage constraints.
+
+**Files changed:**
+- AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md
+
+**Commits:**
+- Agriculture: 6b1f4677fd5ee5fa81ad49df77defb58f07ffd31
+- Audit: 9ce9a1f21043032f7a7df7447e50e35047d5432e
+- Recovery: recorded below.
+
+**Validation:** static arithmetic and cross-document review only; no crop simulation, balance simulation, Product Owner approval or runtime test.
+
+**Status:** W5 remains open; W4/W7 remain open; overall full-game design is not 100%.
+
+**Exact next step:** inspect W4 catalog deliverables and content acceptance matrix for incomplete definitions, missing ownership and unassigned balance-data deliverables.
