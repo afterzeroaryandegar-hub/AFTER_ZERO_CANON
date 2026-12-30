@@ -581,3 +581,19 @@ The building catalog's earlier candidate taxonomy contained 27 building.def IDs 
 The starter-home level brief and the shared identity-contract example now use building.def.residential.starting_home. A targeted scan across 12 key documents found the retired building.def candidate vocabulary only in the owning building catalog's historical candidate/disposition sections, with one stale contract example corrected. No other checked consumer document used an old building.def candidate ID.
 
 **Review limit:** this was a targeted scan of 12 key documents, not all 56 repository files. The 27 candidate IDs are authoring-time history; no shipped-save migration is assumed. Any future persisted legacy reference requires exact source preservation or a separately approved deterministic mapping. No runtime or save/load test was run.
+
+---
+
+## 19. Landmark, POI, room and construction content baselines — partial, PROPOSED
+
+The building/content catalog now has explicit reusable identity rosters for non-building spatial content and a bounded construction capability proposal:
+
+- 9 landmark role definitions using the landmark.def namespace.
+- 10 POI role definitions using the poi.def namespace; these are roles, not guaranteed placed locations.
+- 23 room archetypes using room.* IDs; placed rooms remain owner-scoped local keys within a building definition/version.
+- 5 construction project-definition families and 12 functional module definitions using construction.project.def and construction.module.def namespaces.
+- All listed definition IDs were statically checked for uniqueness and the lowercase dotted token grammar; counts were 9/10/23/5/12 with no duplicate or malformed values.
+- Landmark/POI role definitions do not invent real-world geography or guarantee rivers, bridges, rail, hospitals or exact landmark placements. They do not add building archetypes or districts.
+- Construction modules are capability components within existing approved buildings/sites, not extra building types. Module ownership remains with Building, Economy/Storage, Survival/Health, Crafting, Agriculture/Husbandry and access/defense owners as declared.
+
+**Open boundary:** exact landmark/POI placements, room graphs, module geometry/footprints, capacities, costs, work times, durability and upgrade mutual-exclusion/balance remain content-production or validation work. The module roster is a Proposed bounded baseline, not final geometry or approved construction freedom. No runtime, save/load, placement simulation or playtest was run.
