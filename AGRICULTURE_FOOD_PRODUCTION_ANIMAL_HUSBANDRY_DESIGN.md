@@ -395,10 +395,8 @@ The player should primarily set a care policy and respond to exceptions. Routine
 
 - Output is conditional on animal state, age/production stage, care, feed, water and time.
 - No output is generated if the group lacks required conditions.
-- Reproduction, if included, must be bounded and tied to capacity and care.
-- Population cannot grow without limit; enclosure, feed, water and labor constrain it.
-- Production must not create a self-sufficient infinite loop without ongoing inputs and maintenance.
-- Exact yield, intervals and reproduction rules remain unresolved.
+- No breeding/reproduction simulation is included in the baseline; group counts change only through explicit acquisition, transfer, loss or death.
+- Production is bounded by the group output and feed requirements in Section 8.5.1; it cannot create a self-sufficient infinite loop.
 
 ### 8.5.1 Animal group output and care baseline — PROPOSED
 
@@ -417,9 +415,7 @@ Animal production is a small supplemental source, not a replacement for scavengi
 
 ### 8.6 Animal welfare and tone
 
-The game may portray animal death, injury and slaughter as part of survival, but presentation should remain consistent with the approved serious, grounded tone. Avoid gratuitous detail or turning animal handling into a shock spectacle.
-
-If slaughter or processing is implemented, it must be a clear player/community action with appropriate time, labor, tool and output rules. It must not happen automatically as a hidden background calculation.
+The game may portray animal injury or death where a clear world event justifies it, consistent with the serious, grounded tone. Slaughter and meat production are excluded from the baseline. Any future proposal requires separate Product Owner review and must not be added implicitly.
 
 ### 8.7 Disease and quarantine
 
