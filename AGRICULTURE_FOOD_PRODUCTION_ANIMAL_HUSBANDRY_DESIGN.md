@@ -333,7 +333,7 @@ The full-game baseline supports two optional animal group archetypes only:
 - Animals are optional and never required for minimum food viability; scavenging, trade, gathering and crop production remain alternatives.
 - No cattle, pigs, sheep, horses, work animals, pets, breeding sub-species or separate veterinary disease simulator are in the baseline roster.
 - Production is group/batch-based. Individual animals are simulated only when a specific narrative/gameplay reason exists.
-- No guaranteed reproduction or endless output: group size, feed, water, health, care, shelter and time constrain production.
+- No breeding/reproduction simulation in the baseline; group counts change only through explicit acquisition, transfer, loss or death. Production remains constrained by feed, water, health, care, shelter and time.
 - Animal-derived food enters the existing food safety/storage system; it does not create a separate nutrition model.
 - The baseline husbandry loop does not include slaughter/meat production. Poultry and goats are kept for eggs/milk; adding slaughter would require a separate animal-welfare, population and food-processing review.
 - If care capacity is lost, production falls or stops; the system must not silently generate replacement animals.
