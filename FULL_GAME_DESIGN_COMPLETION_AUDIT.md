@@ -2308,7 +2308,7 @@ The missing numeric balance curves are intentionally reserved for prototype/tele
 
 **Regrade:** W3.6 changes from 1/2 to **2/2**. W3 subtotal changes from 17/20 to **18/20**. Total documented design coverage changes from 83/100 to **84/100**, with **16 points withheld**. This is a rubric-scope correction based on existing explicit interfaces, not a point earned by recent commits. Numeric progression thresholds, balance, usability and runtime validation remain open.
 
-## 72. Current criterion score reconciliation — 84/100
+## 72. Historical criterion score reconciliation — 84/100 (superseded by §73)
 
 Following the W3.6 regrade in §71, the current authoritative workstream scores are:
 - W1 10/10
@@ -2322,7 +2322,7 @@ Following the W3.6 regrade in §71, the current authoritative workstream scores 
 
 W3.6 receives full credit because the inventory, progression and cross-system player interfaces are explicitly defined. Numeric tuning curves, integrated balance, usability and runtime validation remain separate validation tasks and are not missing interface design.
 
-**Current status:** 84/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100, 80/100, 81/100, 82/100 and 83/100 summaries are historical snapshots superseded by this current criterion table.
+**Historical status at that checkpoint:** 84/100 documented design coverage. This was superseded by the W3.3 regrade in §73; the current score is 85/100 with 15 points withheld. Older 79/100, 80/100, 81/100, 82/100 and 83/100 summaries are historical snapshots superseded by this current criterion table.
 
 ## 73. Combat damage and injury-severity design-coverage regrade — W3.3 full credit
 
@@ -2333,4 +2333,20 @@ W3.6 receives full credit because the inventory, progression and cross-system pl
 **Regrade:** W3.3 changes from 3/4 to **4/4**. W3 subtotal changes from 18/20 to **19/20**. Total documented design coverage changes from 84/100 to **85/100**, with **15 points withheld**. The new thresholds are Proposed and require scenario validation; no balance or runtime evidence is claimed. Approved Health, bite, infection and treatment values remain unchanged.
 
 This point is earned by completing the missing design contract, not by commit count or approval status.
+
+## 74. Current criterion score reconciliation — 85/100
+
+Following the W3.3 regrade in §73, the current authoritative workstream scores are:
+- W1 10/10
+- W2 14/15
+- W3 19/20
+- W4 12/15
+- W5 12/15
+- W6 8/10
+- W7 10/15
+- **Total: 85/100; 15 points withheld.**
+
+W3.3 now receives full credit because the weapon-role damage bands, hit-region/condition/protection pipeline and Health-owned post-mitigation injury thresholds are explicit. Per-item balance and scenario validation remain open and receive no runtime/production credit.
+
+**Current status:** 85/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100 through 84/100 summaries are historical snapshots superseded by this current criterion table.
 
