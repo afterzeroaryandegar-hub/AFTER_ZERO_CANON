@@ -830,3 +830,37 @@ No arithmetic or ownership contradiction was found in the checked passages. The 
 **Status:** W5's core community transitions, UI contract and future QA evidence requirements are documented and cross-referenced. W5 remains open pending scenario execution when implemented, usability evidence and Product Owner review; W4 and W7 remain open; overall design is NOT 100%.
 
 **Exact next action:** run a final W5 ownership/terminology/authority audit across Community, Economy, Persistence, Regional Simulation, UX and QA documents; list only true unresolved contradictions and produce a closeout candidate without marking Proposed recommendations as approved Canon.
+
+
+### 3.57 W5 final ownership and authority consistency pass (2026-12-30)
+
+**Cross-document pass:** Community Simulation, Economy, Cross-System Ownership, Persistence, Regional Simulation, UX, QA and GDD were checked against the current W5 transition/UI contract.
+
+**One ambiguity found and corrected:** Community Simulation previously named a guest host and a support-responsibility owner separately, while Economy charged the guest to the host. This could permit different entities to be named. The contract now explicitly makes the host community the guest's sole support-responsibility owner in Community Simulation §4.8, Economy §8.4.2 and the Cross-System Ownership Matrix §4.1.
+
+**Consistency findings:**
+- Three initial communities remain unchanged; legacy service roles are not additional factions.
+- Organized-member baseline, sleeping-slot capacity and transient-survivor limits remain aligned. A guest uses an existing slot and counts once; no additional capacity is implied.
+- Recruitment and player-created community transfers retain the same one-membership/one-bed/one-supplier and no-duplicate-stock rules.
+- Travel retains the previous supplier until an accepted handoff; regional movement and support ownership remain distinct but reconciled.
+- Community/Faction owns membership, sleeping assignment and support responsibility; Economy/Storage owns physical stock, custody and transaction records; Persistence records both owners' state without duplicating it.
+- UX and QA additions are full-product/future scope and explicitly do not expand MVP 0.1.
+- Proposed governance, UI details and transition rules remain Proposed where they have not received Product Owner approval.
+
+**Files changed in this pass:**
+- FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md
+- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md
+- CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md
+
+**Correction commits:**
+- Community host/support owner: `1f7864ba79afd48bdc04865e4a497ea87fb2043c`
+- Ownership matrix: `d8a66b5cc068a9ef1e321538e7e2ec955cb9f26a`
+- Economy guest supplier: `366f799ec8e8d78f5e5c1bb99b137a6144154e83`
+
+**Validation:** static document-level consistency pass only. No scenario execution, save/load test, simulation, usability test or Product Owner approval is claimed.
+
+**W5 closeout candidate:** core design contracts and cross-document ownership are now specified and reconciled. W5 is not marked closed because final Product Owner disposition of Proposed recommendations is outstanding, and runtime scenario/usability evidence belongs to later implementation validation. W4 and W7 remain open; overall design is NOT 100%.
+
+**Exact next action:** prepare the concise W5 Product Owner review/decision packet, separating decisions that need explicit approval from details that can remain Proposed and from implementation-only validation.
