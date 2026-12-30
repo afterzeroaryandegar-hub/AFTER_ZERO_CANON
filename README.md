@@ -39,6 +39,8 @@
 - [Technical Architecture](TECHNICAL_ARCHITECTURE.md)
 - [P0 Execution Plan](P0_EXECUTION_PLAN.md)
 - [MVP Implementation Execution Plan](MVP_IMPLEMENTATION_EXECUTION_PLAN.md)
+- [Production Readiness & Remaining Work Report](PRODUCTION_READINESS_AND_REMAINING_WORK_REPORT.md)
+- [Content Identity & Stable Reference Contract](CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md)
 - [Roadmap](ROADMAP.md)
 - [Open Questions](OPEN_QUESTIONS.md)
 - [Machine Environment](MACHINE_ENVIRONMENT.md)
@@ -82,6 +84,7 @@
 
 ### معماری و یکپارچگی
 - [Cross-System State Ownership & Compatibility Matrix](CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md)
+- [Content Identity & Stable Reference Contract](CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md)
 
 ### محتوای نسخه‌دار
 - [Item, Resource & Content Catalog Framework](ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md)
@@ -94,6 +97,7 @@
 - [Save/Load, Persistence & Content Versioning](SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md)
 - [QA, Test Strategy & Performance Validation](QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md)
 - [Production, Demo, Early Access & Release Plan](PRODUCTION_RELEASE_AND_LAUNCH_PLAN.md)
+- [Production Readiness & Remaining Work Report](PRODUCTION_READINESS_AND_REMAINING_WORK_REPORT.md)
 
 ## وضعیت مرجع و تولید
 - GDD نسخه 1.1: تکمیل سطح طراحی محصول در شاخه کاری؛ پیشنهادهای جدید با برچسب Proposed باقی می‌مانند و به‌صورت خودکار Canon نمی‌شوند.
