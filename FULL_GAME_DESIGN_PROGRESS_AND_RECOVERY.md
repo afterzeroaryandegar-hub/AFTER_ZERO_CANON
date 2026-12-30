@@ -601,3 +601,36 @@ Completed the named-character and legacy-role cross-check across CHARACTER_BIBLE
 **Current status:** W2 is close to completion but remains open for the final whole-narrative consistency pass: verify that the four ending families, MQ-15/16, the character arcs and community succession rules agree after all recent edits. W1 remains in progress; W3 and much of W4/W5/W6/W7 remain open. Full-game design remains NOT 100%. No implementation is authorized.
 
 **Exact next action:** conduct the W2 final narrative integration audit across MAIN_NARRATIVE_OUTLINE.md, MAIN_QUEST_CATALOG.md, CHARACTER_BIBLE.md, FACTION_DOSSIERS.md and FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md. Check all four ending families, no-successor termination, community dissolution/dispersal, NPC leader succession, character arcs, and post-ending continuation for contradictions or undefined state transitions. Fix only concrete issues and checkpoint.
+
+
+### Checkpoint T — W2 final narrative/ending/succession consistency pass (2026-12-30)
+
+Completed the final cross-document review of MAIN_NARRATIVE_OUTLINE.md, MAIN_QUEST_CATALOG.md, CHARACTER_BIBLE.md, FACTION_DOSSIERS.md and FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md.
+
+**Verified alignment:**
+- Exactly four ending families remain: END-A Connected Future, END-B Strongholds and Boundaries, END-C An Independent Path and END-D A Fractured Inheritance.
+- END-E and END-F are explicitly not ending families: they are playable generational succession and open-world continuation states.
+- Ending eligibility uses the shared community/capability/link/settlement vocabulary from the community-management design; narrative does not duplicate economy or population formulas.
+- END-A requires at least two functional communities and one Active cross-community link.
+- END-B requires an Occupied & Maintained shelter/stronghold and at least two essential local capabilities, with at least one Available.
+- END-C requires a viable independent survival basis, not isolation or hostility.
+- END-D requires meaningful surviving people/place/service/knowledge plus a Dispersed/Dissolved community or Broken major link and consequential unresolved loss.
+- Multiple eligible ending families can contribute to one epilogue; no hidden moral score or arbitrary winner.
+- A formal narrative ending does not kill the player character. If the player character remains alive, play continues with that character. After permanent player-character death, only a real eligible successor selected by the player can continue the playable run. If none exists, the run ends with a legacy/community summary and no generated character.
+- NPC leadership/role succession is separate from playable character succession. A leader's death, retirement or voluntary handover changes only a bounded social responsibility; it does not change the controlled player character.
+- Community Dispersed/Dissolved states do not imply all members are dead. Vacant/abandoned settlement state does not imply occupant death. A new community requires real people, location/service and agreement; it does not revive the former institution by name.
+- Character arcs and community affiliations remain consistent: Mara/Common Ground, Elias/Relay Network, Niko/The Works, Sera/medical service within Common Ground, Tomas/distributed watch role, June/food production associated with The Works, Rowan/independent survivor.
+- The quest/event catalog is role-driven and does not hard-require all seven named characters or any integrated service role to exist in every scenario.
+
+**Concrete correction:**
+- MAIN_QUEST_CATALOG.md MQ-15 now explicitly separates (A) playable succession after permanent player-character death from (B) NPC/community role handover. Voluntary NPC handover cannot switch the controlled player character.
+
+**File changed:**
+- MAIN_QUEST_CATALOG.md
+
+**Content commit:**
+- 8d99fbdd73efc1fb5cdf3e8e3176053c4100a46d
+
+**W2 status:** The narrative/community/character/quest/ending architecture is internally reconciled at the current design level. W2 can be marked **design-draft complete, pending final Product Owner review**, not Canon-approved. Remaining work across W1–W7 includes whole-document authority review, full gameplay numeric baselines and cross-system rules (W3), complete finite item/weapon/equipment/vehicle/crop/animal/building content (W4), community/economy/long-term simulation (W5), climate/weather/UX/accessibility/controls/audio/visual/animation (W6), and final whole-design integration/review dossier (W7). Overall full-game design remains **NOT 100%**. No implementation is authorized.
+
+**Exact next action:** begin W4's finite content catalog pass by auditing the existing item/resource/weapon/equipment/vehicle/food/medicine/crop/animal catalogs against the GDD's survival, combat, economy, infection and complexity rules. Do not invent hundreds of variants; define a compact functional full-game roster with clear categories, roles, states, and ownership. Checkpoint the first completed catalog and update the audit.
