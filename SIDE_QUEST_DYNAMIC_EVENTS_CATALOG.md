@@ -652,6 +652,45 @@ Substitution rules:
 - If a prerequisite is absent, skip the card; do not fabricate a substitute event.
 - A scenario's starting population, relationships, and local history remain authoritative over generic catalog assumptions.
 
+
+### 10.1 Active-content availability and fallback matrix
+
+This matrix applies to the **five retained authored side-quest templates** and **13 active dynamic-event archetypes** only. The other eleven SQ IDs and three DE IDs remain folded aliases/traceability entries and must not independently schedule content. The world scenario matrix (WORLD_DISTRICT_BIBLE.md 13.1) defines starting community/actor states; the finite building roster (WORLD_DISTRICT_BIBLE.md 7.4 and the crosswalk in BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md 18) defines valid building types.
+
+| Active content | Required world evidence / asset | If actor, community, or location is absent/unavailable |
+|---|---|---|
+| SQ-002 The Missing Load | A shipment/carry record with traceable custody and at least one real lead | Do not invent a shipment or carrier. If the load/location is inaccessible, preserve the record as unresolved or invalidated; allow report-only or partial recovery only when evidence exists. |
+| SQ-004 The Quiet Generator | An existing generator/powered service, actual condition/fuel/noise state and a credible user | If no generator/powered service exists in the current world, omit the quest. If the device is destroyed or inaccessible, record the loss; do not respawn it for the quest. |
+| SQ-009 The Watch That Did Not Return | A recorded patrol/watch assignment, expected check-in and last known location | A missing check-in is not proof of death. If no patrol was assigned, omit the quest. If the responsible coordinator is absent, use the recorded assignment/evidence; do not create a replacement patrol retroactively. |
+| SQ-015 The Price of Quiet | An actual noise-producing device/activity and a supported local threat response | If no meaningful noise source or threat consequence exists, omit the quest. If the source is gone, close as resolved/invalidated from the actual state; never spawn a noise source. |
+| SQ-016 What Remains | Confirmed loss provenance, a recoverable/preservable object or record, and a willing affected survivor | If death/loss is unconfirmed, do not trigger. If no consenting survivor exists, preserve the record/site or omit the personal recovery branch; no grief reward loop. |
+
+| Active dynamic event | Eligibility anchor | Fallback / suppression rule |
+|---|---|---|
+| DE-001 Local Shelter Distress | Existing occupied shelter with a verified distress condition | No occupied shelter or no verified distress = no event. A destroyed shelter remains destroyed; do not create a replacement shelter. |
+| DE-002 Route Disruption | Existing route segment with a verified obstruction/hazard/access change | If route/segment is not authored or no longer relevant, suppress. Do not relocate the event to another area merely to keep it active. |
+| DE-003 Unconfirmed Patrol | Existing patrol record and missed check-in | If no patrol record exists, no event. Missing remains unconfirmed until evidence resolves it. |
+| DE-004 Local Zombie Pressure | Actual local infected presence/pressure under zombie simulation | Never spawn infected solely because an event notification is due. If threat leaves or is cleared, resolve from simulation. |
+| DE-005 Weather Window | Actual weather state crossing a defined threshold and an affected activity/route | If no relevant activity/location exists, no event card; weather itself still follows its own system. |
+| DE-006 Resource Shortfall | Valid local stock, reserve/need and actual shortfall, including verified crop/food loss | No valid stock/need record = no event. If the responsible community is absent, retain the stock state and allow later discovery; do not create a faction response. |
+| DE-007 Equipment / Infrastructure Failure | Existing tracked device/service node with a supported failure condition | No device/node = no event. Destroyed/inaccessible nodes cannot be repaired through a fictional replacement; use only a real backup or accept outage. |
+| DE-008 Medical Capacity Pressure | Actual care demand and a real provider/service capacity constraint | No patient/provider/service record = no event. If the clinic is inaccessible, use only a real qualified caregiver or defer/leave unresolved. |
+| DE-010 Traveler or Small Group Arrival | A real traveler/group, coherent origin, viable route and arrival outcome | If route or arrival fails, no arrival event. Do not materialize people at the destination to meet a quest quota. |
+| DE-011 Internal Disagreement / Access Dispute | Two or more real parties with conflicting claims and a bounded subject | If a party is absent, defer communication or use a legitimate representative/process only if already supported; otherwise suspend. No invented faction or claim. |
+| DE-012 Caravan or Supply Movement | Existing movement, participants, manifest/custody and route record | If the caravan/route does not exist, no event. Partial arrival/loss updates only confirmed custody; never duplicate cargo. |
+| DE-014 Evidence Contradiction | Two traceable sources about the same bounded claim | If only one source exists, keep a single-source record; do not fabricate contradiction or witness. If a witness dies, prior attributed testimony remains. |
+| DE-016 Consequence Comes Due | A recorded prior decision/obligation with a valid due condition and unapplied effect | No source decision = no event. If the original actor is dead/absent, apply only a previously defined institutional/asset consequence; otherwise mark unresolved/invalidated, never invent a new penalty. |
+
+**Cross-cutting location rules:**
+- A quest/event may use only one of the 18 building archetypes or an explicitly authored outdoor route/space. No quest may require a retired candidate (hospital wing, lab, security compound, mid-rise apartment, standalone depot, etc.).
+- Tier A anchors are not guaranteed to be intact, occupied, powered or accessible in every scenario. Their actual state must be in the scenario/world-state record.
+- Tier B buildings may be absent, repeated as modular instances, occupied, blocked or destroyed; their function cannot be assumed from the exterior alone.
+- Tier C watch post and industrial shell are optional. No active content may hard-require either.
+- If a location is blocked/destroyed, use another already-valid approach only if the quest's meaning remains intact; otherwise defer, invalidate or omit the content.
+- A substitute actor must be an actual living entity with the required capability, authority and willingness. Role substitution never transfers personal trust, memories or identity.
+- A clue, record, report or environmental trace can preserve information when its author is dead or absent, but it cannot prove that author is alive or make the information objectively true without corroboration.
+- Never respawn, duplicate, teleport or silently relocate an actor, building, shipment, patrol, device, caravan or resource to satisfy authored content.
+
 ## 11. Anti-repetition and pacing
 
 - Track event family, causal source, location, participants, and recent player exposure.
