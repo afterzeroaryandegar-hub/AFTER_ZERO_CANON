@@ -1831,3 +1831,10 @@ This ledger records the specific source/target comparisons completed in the curr
 **Ledger acceptance rule:** each row may be promoted to fully closed only after field-level source/target review, exact ID/reference classification, and required static evidence are recorded. Production evidence is tracked separately from documented design coverage. No row in this partial ledger authorizes save-schema expansion, MVP scope change or Canon promotion.
 
 **Current W7.1 status:** **2/3 — PARTIAL.** This ledger improves traceability but does not satisfy the exhaustive paragraph-level scan requirement. Remaining source documents, unclassified references, numeric/derived values and any disputed authority must be recorded before W7.1 can close.
+
+
+## 119. W7.1 authority ledger and remaining source sweep — partial, no score change
+
+Section §118 now provides a partial source-to-target authority ledger with exact source/target sections, classification, disposition, remaining evidence and owner. It captures the domain families reconciled in the current pass and distinguishes document-level consistency from implementation/runtime evidence. Logistics is explicitly recorded as a cross-source responsibility in Regional Simulation, Vehicle and Economy/Storage; no standalone Logistics specialist file exists in the current repository.
+
+Remaining sources for W7.1 include Dialogue, Narrative Content, Timeline Truth Ledger, Progression, UX/UI, Art, the legacy audio overview, Technical Architecture, QA/production documents and any other registered source not yet audited paragraph-by-paragraph. W7.1 remains **2/3**; W7 IN PROGRESS; Full Game Design OPEN and NOT 100%; overall coverage remains **97/100**.
