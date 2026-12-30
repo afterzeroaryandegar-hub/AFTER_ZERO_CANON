@@ -588,6 +588,7 @@ Exact field requirements must be reconciled with the project's approved save arc
 | Learning | Valid practice/instruction grants one bounded learning event |
 | Failure | Repeated identical failure does not farm progress |
 | Knowledge | Manual acquisition and studying are separate from physical inventory |
+| Learning provenance | Practice, instruction, study, observation, experimentation and failure each require a valid source/evidence event; replaying one event cannot grant duplicate progress |
 | Skill/condition | Injury/fatigue penalties are applied once, not duplicated |
 | Crafting | Skill cannot bypass inputs, tools, time or transaction validation |
 | Medical | Skill cannot bypass infection treatment rules |
