@@ -1213,3 +1213,17 @@ The persistence registry used "Player identity/customization" while Character/So
 
 **Validation boundary:** static identity/field-owner consistency review only. The exact serialized control-ID requirement, character switching semantics, transform ownership for non-player actors, schema types and restore dependencies remain technical design/validation items. No runtime identity, character switching, save/load or duplication test was run. No design-coverage points are added for this clarification.
 
+## 59. Environment and weather persistent-state field coverage — Proposed
+
+The Environment system's persistence contract specifies season/phase, regional weather, active transitions, non-derivable summaries, event-application identity and deterministic reconstruction references. Those fields were covered by the high-level ownership matrix but missing as a distinct row in the populated logical field-owner register and Persistence §4.
+
+**Correction applied:**
+- Added an Environment row to Ownership Matrix §9.1 for season/phase reference, regional weather state, active transition records, non-derivable environmental summaries, event-application references and deterministic weather reconstruction reference where required.
+- Added an Environment row to Persistence §4 with the same owner boundary.
+- Session/Time remains the sole owner of authoritative world time. Environment references the time basis and owns weather/season transitions; Survival/Health owns exposure and health consequences; Agriculture/Husbandry owns crop/animal outcomes; render particles, fog layers and audio presentation are transient/derived.
+- The Environment design's save/load invariants remain intact: transitions and elapsed time cannot be applied twice, and regional summaries cannot independently advance a region already running active local simulation.
+
+**Cross-check:** WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md §§4, 6, 15–16; Ownership Matrix §§4 and 9.1; Persistence §§4 and 12; Regional Simulation §§5 and 17.
+
+**Validation boundary:** static field-register and persistence-contract review only. Exact serialized types, region granularity, deterministic weather seed lifecycle, transition restore, active/inactive region handoff and executable save/load tests remain open. No weather simulation or runtime test was run. No design-coverage points are added for this registry-coverage correction.
+
