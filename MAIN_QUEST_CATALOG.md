@@ -317,7 +317,7 @@ On load, resolve dependencies against current world state. Never resurrect a dea
 - **Trigger / prerequisites:** A community or organized effort faces a decision that exceeds one person's capacity, and the player has enough context to participate or withdraw.
 - **Scenario compatibility:** Requires a credible group or collective task; otherwise omit or replace with a smaller-scale delegation choice.
 - **Knowledge state:** The player can observe competence, constraints, and disagreements, but cannot know every private motive.
-- **References:** Optional ROLE-07 “The Leader”; proposed faction leader archetypes; community task and relationship systems.
+- **References:** Optional leadership function represented by the proposed leaders of Common Ground (CHR_NPC_001), Relay Network (CHR_NPC_002), or The Works (CHR_NPC_003), as applicable; community task and relationship systems. No player leadership is presumed.
 - **Approaches:** Accept a bounded responsibility; delegate to a qualified person; support shared decision-making; advise without authority; refuse; leave the group to decide.
 - **Objectives:** Primary: determine who is responsible for a specific decision and how accountability works. Optional: establish a review or handover condition.
 - **Resolution:** Success: responsibility is accepted by a credible person or process. Partial: decision is made but accountability remains weak. Failure: no viable decision-maker is available or the decision causes a documented setback. Refusal: player declines leadership. Abandonment: collective proceeds without the player. Expiry: decision window closes for a stated reason. Invalidation: group dissolves or relevant actors become unavailable.
@@ -476,7 +476,7 @@ The city has four connected functional areas, not six independent districts:
 
 Medical, security, commercial, industrial, agricultural and transport references describe building/use functions within these four areas; they do not create additional map districts. The baseline map has no separate military/security district. A small security-use building may appear only if a scenario has a clear need.
 
-Character role patterns may be drawn from `CHARACTER_BIBLE.md`: specialist, caregiver, cautious observer, mediator, newcomer, builder and `ROLE-07` leader. Roles are not named people or fixed personalities. Every recurring named character requires an individual motive, knowledge boundary, capability, limitation, relationships and continuity record. If a person, community or location is absent in a scenario, omit or credibly substitute the function; never respawn a named person merely to preserve a quest.
+Character functions and the named recurring cast are defined in `CHARACTER_BIBLE.md` Sections 7, 8 and 20. The seven named people are proposed, not guaranteed scenario participants. Every recurring named character has an individual motive, knowledge boundary, capability, limitation, relationships and continuity record. If a person, community or location is absent in a scenario, omit or credibly substitute the function; never respawn a named person merely to preserve a quest.
 
 ---
 
