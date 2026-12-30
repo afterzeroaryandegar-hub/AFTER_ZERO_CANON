@@ -1714,3 +1714,12 @@ All nine Proposed recipe records now carry typed input requirement groups with e
 The checker now validates typed input/output shapes, positive quantities, unit presence, exact input/output reference parity, target item references and the module output reference. Read-only structural validation found no mismatches across nine records. RCP_WORKSHOP_REPAIR_01 correctly treats its supported devices as targets, not newly produced item outputs.
 
 No unit conversion is inferred: fuel_unit, component_pack, subsystem_pack, bottle, batch, bundle and similar terms retain source wording pending owner definitions. Local Python execution, runtime transactions, reservation/cancellation, persistence, station instances, balancing and owner acceptance remain open. W4.2 remains **2/3**, total design coverage **97/100**; W7 IN PROGRESS; Full Game Design OPEN and NOT 100%. No new recipe or MVP feature is added.
+
+
+## 105. Twelve-module typed content export and repair crosswalk — no score change
+
+The new Proposed module export contains exactly the twelve source module definitions and binds each to its installation profile and versioned diagnosed repair profile. It carries source construction class, nominal footprint, capacity descriptor, installation material quantities/source units, duration, initial integrity, host/anchor requirement, bounded repair fault IDs, repair material quantities, repair duration and capability/result contract.
+
+Read-only structural comparison matched all twelve IDs/classes, all twelve repair-profile/fault sets, item material references and populated footprint/capacity/duration fields. The roster and Crafting §11.2.11 now index the export; the focused Python checker includes module export validation. Exact placed anchors/transforms, collision/navigation, access/egress, live capacities, cost/balance review, runtime repair transactions and save/restore remain unvalidated. All values remain Proposed.
+
+W4.2 remains **2/3** and total documented design coverage remains **97/100**. W7 remains IN PROGRESS; Full Game Design remains OPEN and NOT 100%. No additional module or MVP feature is added.
