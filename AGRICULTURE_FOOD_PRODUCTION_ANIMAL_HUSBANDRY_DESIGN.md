@@ -100,18 +100,18 @@ The food system coordinates several authoritative domains but must not duplicate
 
 | Domain | Authoritative owner | Food-system relationship |
 |---|---|---|
-| Food item identity and quantity | Item/Economy | Stores actual food stacks, quality, condition and custody |
-| Hunger and consumption | Survival/Character | Determines need and applies food consumption effects |
+| Food item identity and quantity | Inventory for carried/in-transit stacks; Economy/Storage for site stock and freshness batches | Stores physical quantity and custody once; Inventory references the authoritative Economy freshness record where applicable |
+| Hunger and consumption | Survival/Health | Owns hunger/need state and applies consumption effects; Inventory/Economy commits the corresponding physical quantity change |
 | Land and plot geometry | World/Construction | Validates usable area, access, placement and structures |
 | Weather and season | Environment | Supplies time-consistent environmental conditions |
 | Water availability | Economy/Infrastructure | Supplies usable water quantity and quality |
-| Labor and skills | Character/Community | Supplies worker availability, capabilities and task assignment |
+| Labor and skills | Character/Progression for proficiency/learned knowledge; Character/Social for availability; Survival/Health for physical condition; Community/Faction for task assignment | Supplies read-only actor eligibility inputs; the task coordinator cannot overwrite skill, condition or availability |
 | Crop process | Agriculture | Owns plot/crop stage, work requirements and expected harvest |
 | Animal state | Husbandry | Owns herd identity, health/status, care needs and production state |
 | Hunting/gathering | World activity/resource systems | Owns harvestable wild resources and their depletion/recovery |
 | Processing and recipes | Crafting/Food Processing | Validates transformation inputs, tools, station and outputs |
 | Storage and spoilage | Economy/Storage | Owns stock location, storage conditions, degradation and reservations |
-| Trade and transport | Economy/Vehicle | Owns agreements, transfer, custody and route delivery |
+| Trade and transport | Economy/Storage and Inventory for stock/custody transactions; Logistics for shipment/journey lifecycle; Vehicle for vehicle state; World/District for route topology | Coordinates delivery without duplicate cargo, shipment, journey or route state |
 | World time | SimulationClock | Owns authoritative time progression |
 | Persistence | Save layer | Serializes each authoritative state once |
 
