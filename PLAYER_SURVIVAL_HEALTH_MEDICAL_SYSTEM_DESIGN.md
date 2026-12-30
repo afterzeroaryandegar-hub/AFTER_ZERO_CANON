@@ -776,6 +776,14 @@ If the world clock advances by a large interval, process all relevant thresholds
 
 The exact event ordering and catch-up algorithm must follow the project's authoritative time/event architecture.
 
+### 12.4 Single-writer health and treatment transaction boundary — PROPOSED
+
+Survival/Health is the sole writer for needs, health, physical injury, general illness, zombie infection, bite-count/stage/deadline and resolved-case truth. Treatment Coordinator owns treatment-job identity, scheduling/progress, facility/staff reservations, completion status and idempotency references; it cannot directly rewrite health/injury/infection truth outside the validated completion transaction. Combat supplies a confirmed causal injury/bite event but does not own or duplicate the resulting medical state. UI and telemetry are read-only projections.
+
+A treatment completion transaction validates the exact case ID/version, eligibility, deadline/stage, required staff/facility and committed resource references before changing the health case. Its transaction/event ID is single-use. Replaying a completed or failed transaction cannot consume resources twice, complete treatment twice, clear a different case, or change the bite count a second time. The physical bite wound and Zombie Infection remain separate cases with their already approved treatment rules.
+
+The world/session clock is authoritative. Survival/Health processes elapsed exposure/depletion/deadline effects once in deterministic chronological order; it does not run an independent clock. Restore validates the health-case schema/version and referenced time basis before resuming. This section clarifies writer boundaries only and does not change any approved numeric value, treatment duration, infection timing or MVP scope.
+
 ## 13. Balance and Validation
 
 ### 13.1 Preserve approved values
