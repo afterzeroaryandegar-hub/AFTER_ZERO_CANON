@@ -229,6 +229,13 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Crop and animal production remain bounded and supplemental; no seed return, breeding or infinite production.
 - W4/W5 remain open for final quantitative contradiction audit and scarcity tuning; overall design remains NOT 100%.
 
+### 3.17 Progress update — 2026-12-30 (quantitative contradiction scan)
+
+- Corrected tomato yield, crafting recipe status, three-community count, travelling-member consumption, economy population references, grocery FDSU double-count risk and GDD's stale item-weight gap.
+- Confirmed the four-area map model, 1 FDSU + 1 WDSU daily demand, four crop types, two animal groups and no breeding/slaughter baseline.
+- No additional direct contradiction found in the targeted W4/W5 scan; this is not yet the final W7 whole-document audit.
+- W3 quantitative integration is the next active work package; full design remains NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
