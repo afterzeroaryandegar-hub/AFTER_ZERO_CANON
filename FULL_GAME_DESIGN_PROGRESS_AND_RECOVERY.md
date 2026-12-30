@@ -3588,3 +3588,31 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 - The audit chronology correction is `65a985e3a7fa1997bfd1968c5616734112c5a894`; it moves numbered Audit entries 3.80/3.81 before §4 and aligns W7 pass references through pass 12. The 79/100 criterion-level score is unchanged.
 - Reconciled Recovery now records the exact commit chain and confirms that BAC is complete as a documentation checkpoint. The branch HEAD will be re-verified after this update.
 - Next work remains W7 field-level persistence registry, transaction/recovery contracts, content-reference compatibility and unresolved cross-workstream dependencies. No MVP change; no runtime or production validation claimed.
+
+
+### Checkpoint BAD — W7 persistence field/transaction/compatibility contract pass (2026-12-30)
+
+**Branch:** `docs/documentation-organization-2026-12-29`
+
+**Starting verified HEAD:** `243047ec5a8c935c4585716fc9da1abfe24cc1d2` (after BAC exact-SHA reconciliation).
+
+**Work completed:**
+- Added CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §5.9: proposed common transaction envelope, bounded state model, idempotent replay, interrupted-transaction recovery and cross-domain commit reconciliation.
+- Added Matrix §8.4: explicit content-reference compatibility tuple and fail-closed rules for required/optional, definition/version, instance/local-child and retired references.
+- Added Matrix §9.1: populated logical persistent field-owner register across the major full-game domains. Entries are proposed logical field families, not frozen serialized keys.
+- Aligned SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§9.4 and 11.1 with those contracts.
+- Added W7 pass 13 and Audit entry 3.82. The 79/100 document-coverage score remains unchanged: exact serialized domain types/schemas, executable compatibility and failure-injection evidence are still open. No points were added.
+- MVP save envelope, payload, synchronous behavior and restore order unchanged. No migrations, universal event bus or distributed transaction framework authorized.
+
+**Files changed and commits:**
+- CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md — `d3d671dddc7cb01887c9429e9855e167bce212fd` (transaction + compatibility contract), then `0146bc2ed6342db86f743b54356907a7316f3b0c` (populated logical field-owner register).
+- SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md — `b5f329840abe9ffc9091b4d9ee7f9a7a7d5b7be9`.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — `b3d9ebf11b85315f9429eeb1e6041a01e4d07dae`.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — `f1bec1a92916cf382c559406aeb2ebef8c901ed1`.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint reconciliation commit follows.
+
+**Validation:** targeted source-document and cross-reference review only. No runtime, automated validator, save/load, replay, migration, failure-injection, playtest, usability or performance test. No MVP scope change.
+
+**Current score/status:** 79/100 documented design-coverage points; W7 IN PROGRESS; full-game design OPEN and NOT 100%. Proposed is not Approved. Production evidence remains a separate gate.
+
+**Exact next step:** perform a full cross-document dependency/reference sweep and compare every specialist persistence claim against Matrix §9.1; identify unresolved owner/version/reference conflicts, update only material gaps, and re-grade only when the evidence threshold changes.
