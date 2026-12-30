@@ -67,13 +67,13 @@ No proposal becomes canon merely by appearing in this document.
 | Vehicle identity and runtime state | Vehicle system | Owns archetype, instance, condition, fuel, seats, cargo limits, operational state |
 | Player input | Player/controller | Supplies driving and interaction requests |
 | World time | SimulationClock | Supplies authoritative elapsed time |
-| Fuel and stock | Inventory/economy | Validates and reconciles fuel transfer/consumption |
-| Cargo | Inventory/logistics | Enforces capacity and unique custody |
+| Fuel and stock | Vehicle owns in-tank fuel quantity/consumption; Inventory owns portable carried fuel; Economy/Storage owns site fuel stock and reservations | Refueling is one source-to-tank transaction; portable and in-tank quantities are not duplicated |
+| Cargo | Inventory owns physical item quantity/custody; Vehicle enforces capacity; Logistics owns shipment/manifest and journey references | Vehicle load is derived from Inventory custody; no second cargo quantity or shipment ledger |
 | Zombie hearing | Zombie AI/perception | Receives engine, impact, horn, and alarm sound events |
 | Weather/surface context | Environment | Supplies surface and visibility context |
 | Collision geometry | Physics/world | Reports bounded contact and impact context |
 | Occupant health | Survival/Health | Resolves occupant injury and health consequences exactly once; Vehicle owns only vehicle damage/condition |
-| Routes and estimates | World/District owns route topology; Navigation/Regional Simulation resolves status | Supplies route status, distance, access, and travel estimates; vehicle journeys reference the owner-scoped route tuple |
+| Routes and estimates | World/District owns route topology; Navigation/Regional Simulation resolves traversability and estimates; Logistics owns persistent journey progress | Supplies read-only route status, distance, access and travel estimates; Vehicle references the exact owner-scoped route tuple and does not advance a parallel journey |
 | Community authority | Community/faction | Validates driver, passenger, ownership, permissions, and assignments |
 | Persistence | Save layer | Serializes authoritative state once |
 
