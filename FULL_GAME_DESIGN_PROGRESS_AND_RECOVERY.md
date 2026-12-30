@@ -5578,3 +5578,21 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Exact next action:** extend the stable-ID scan to the remaining definition families and all Markdown files; audit section references in every owner document, especially references written as Section N or section ranges; then reconcile any actual mismatch in source/roster/identity contract. After the static audit, request/run the full Python checker on a repository checkout and record its exact result; runtime save/restore and failure-injection remain separate. Do not raise the score until W7.1 evidence is complete.
 
 **Status:** active work may continue; this is a checkpoint, not a pause instruction.
+
+
+### Checkpoint CU — W7.1 partial source-to-target authority ledger (2026-12-31)
+
+**Verified branch HEAD immediately before this recovery-log update:** 8105a15653f7ceaf7b7b512c8e48122b59b03bcc.
+
+**Work completed since Checkpoint CT:**
+- Added W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md §118, a partial source-to-target authority ledger. It records 20 specific source families/documents, their exact target sections in the Ownership Matrix, Save/Load registry, Identity Contract and Full Roster, classifications, current disposition, remaining evidence and accountable owners. The ledger explicitly distinguishes document-level alignment from implementation/runtime validation and does not claim exhaustive W7.1 closure. Commits bbb6096150c0153072ff2598196acd88827e7f06 and 8105a15653f7ceaf7b7b512c8e48122b59b03bcc.
+- The ledger identifies that Logistics has no standalone specialist document in the current repository; its lifecycle is specified across Regional Simulation, Vehicle and Economy/Storage. This is recorded as a cross-source ownership arrangement, not as a missing file.
+- Stable-ID checks and the SQ-005 alias correction remain recorded in Checkpoint CT. The checker now validates active/merged SQ/DE identities, owner ID families and room/landmark/POI roster sizes, but the full checker remains unexecuted.
+
+**Validation boundary:** the ledger covers the source families actually reviewed, not every registered GDD document or every paragraph/field. Explicit section-reference scan remains limited to 34 references across 20 documents. No schema implementation, approval, numeric balance, MVP scope or runtime proof changed.
+
+**Score/status:** unchanged at **97/100 documented design coverage**. W7.1 remains 2/3; W7.5 remains 2/3; W4.2 remains 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%.
+
+**Exact next action:** audit remaining specialist documents not yet represented in §118 (notably Dialogue, Narrative Content, Timeline Truth Ledger, Progression, UX/UI, Art, audio legacy overview, technical architecture and QA/production documents). Extract every normative value, ID family, owner and state transition, classify its cross-document references, and add rows or findings to the ledger only with exact source/target sections. Then complete repository-wide reference checks and run the full Python validator on an available repository checkout.
+
+**Status:** active work may continue; this is a checkpoint, not a pause instruction.
