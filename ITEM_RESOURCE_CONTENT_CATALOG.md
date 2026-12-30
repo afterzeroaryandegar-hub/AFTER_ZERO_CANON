@@ -865,58 +865,58 @@ This section assigns deterministic functional tags to all 50 active item definit
 - A tag is not proof of recipe acceptance, weapon compatibility, medical eligibility, water safety, access permission, equipment protection, or animal/crop compatibility. The exact owner record remains authoritative.
 - Adding a new consumer or changing a tag's semantics requires a versioned tag-registry review and a compatibility scan. Removing a tag must not silently invalidate supported saves or authored recipes.
 
-| Item definition ID | Proposed functional_tags array | Authoritative consumer / purpose |
-|---|---|---|
-| item.food.basic.ration | tag.food.consumable; tag.food.shelf_stable; tag.survival.hunger_input | Survival consumes exact approved ration profile; shelf-stable classification only. |
-| item.food.preserved | tag.food.consumable; tag.food.shelf_stable; tag.survival.hunger_input | Survival/Economy; proposed preserved-food use profile remains balance-gated. |
-| item.food.fresh.produce | tag.agriculture.harvest_output; tag.food.perishable; tag.recipe.input.fresh_produce | Agriculture output and Crafting preservation input; freshness remains batch state. |
-| item.food.raw.ingredient | tag.food.recipe_only; tag.recipe.input.raw_ingredient | Crafting input only; not directly consumable. |
-| item.food.prepared.meal | tag.food.consumable; tag.food.perishable; tag.survival.hunger_input | Survival/Economy; freshness and safe provenance remain batch-owned. |
-| item.water.safe.drink | tag.recipe.input.safe_water; tag.survival.thirst_input; tag.water.consumable_safe | Survival drinking and approved food-recipe alternative; exact safe provenance required. |
-| item.water.untreated | tag.recipe.input.untreated_water; tag.water.untreated | Water/Crafting input; direct consumption blocked unless authoritative safety state permits it. |
-| item.water.treated | tag.recipe.input.safe_water; tag.survival.thirst_input; tag.water.consumable_safe | Survival drinking and recipe input after Water safety validation. |
-| item.medical.dressing | tag.medical.wound_care | Survival/Health wound-care action; does not imply treatment success. |
-| item.medical.general | tag.medical.general_illness | Survival/Health general-illness treatment only; never infection cure. |
-| item.medical.special.infection | tag.medical.infection_treatment | Infection state machine only; exact entitlement/primary-fallback rule remains authoritative. |
-| item.tool.medical.kit | tag.medical.caregiver_equipment | Treatment readiness/equipment check; does not certify doctor eligibility. |
-| item.material.wood.raw | tag.material.wood.raw | Crafting/Economy material input; requires processing where recipe demands processed wood. |
-| item.material.wood.processed | tag.material.wood.processed | Crafting/Construction material input. |
-| item.material.metal.scrap | tag.material.metal.salvage | Economy salvage classification; not a direct processed-component substitute. |
-| item.material.metal.component | tag.material.metal.component; tag.repair.material.metal | Crafting/module/device repair inputs where exact profiles list it. |
-| item.material.fastener | tag.material.fastener; tag.repair.material.fastener | Crafting/Construction assembly and repair input. |
-| item.material.textile | tag.material.textile; tag.repair.material.textile | Gear/module repair input only where the exact target profile lists it. |
-| item.material.glass | tag.material.glass; tag.repair.material.glass | Vehicle/device repair only where the owning profile lists it. |
-| item.material.electrical | tag.material.electrical; tag.repair.material.electrical | Device/vehicle repair compatibility; no generic substitution. |
-| item.material.mechanical | tag.material.mechanical; tag.repair.material.mechanical | Tool/device/module/vehicle repair where exact profile lists it. |
-| item.material.fuel | tag.material.fuel; tag.vehicle.fuel_input | Vehicle fuel transfer and recipe fuel input only under exact quantity/source rules. |
-| item.material.lubricant | tag.material.lubricant; tag.repair.maintenance_lubricant | Maintenance/repair input where exact recipe/profile lists it. |
-| item.tool.hand.general | tag.tool.capability.general_hand; tag.tool.repair_eligible | Crafting/Construction hand-work readiness and supported repair target. |
-| item.tool.cutting | tag.tool.capability.cutting; tag.tool.repair_eligible | Cutting actions only where owner action explicitly requires this tool. |
-| item.tool.fastening | tag.tool.capability.fastening; tag.tool.repair_eligible | Fastening/assembly capability where explicitly required. |
-| item.tool.agriculture | tag.tool.capability.agriculture; tag.tool.repair_eligible | Basic agricultural actions; does not bypass plot/input/labor rules. |
-| item.weapon.melee.improvised | tag.combat.weapon.melee; tag.combat.weapon.role.improvised | Combat profile resolution; exact WPN_MELEE_IMPROVISED remains authoritative. |
-| item.weapon.melee.utility | tag.combat.weapon.melee; tag.combat.weapon.role.utility; tag.tool.capability.dual_use | Combat and declared utility-work profile share one physical condition record. |
-| item.weapon.melee.purpose | tag.combat.weapon.melee; tag.combat.weapon.role.purpose_built | Combat profile resolution; exact WPN_MELEE_PURPOSE remains authoritative. |
-| item.weapon.firearm.compact | tag.combat.weapon.firearm; tag.combat.weapon.role.compact | Combat profile resolution; exact WPN_FIREARM_COMPACT remains authoritative. |
-| item.weapon.firearm.long | tag.combat.weapon.firearm; tag.combat.weapon.role.long | Combat profile resolution; exact WPN_FIREARM_LONG remains authoritative. |
-| item.ammo.compact | tag.combat.ammunition; tag.combat.ammunition.family.compact | Combat compatibility lookup; weapon record validates exact accepted family. |
-| item.ammo.long | tag.combat.ammunition; tag.combat.ammunition.family.long | Combat compatibility lookup; weapon record validates exact accepted family. |
-| item.gear.clothing.weather | tag.equipment.clothing; tag.equipment.thermal_layer | Equipment/Survival exposure input; visual appearance alone grants no protection. |
-| item.gear.footwear | tag.equipment.footwear | Equipment/Movement profile where explicitly supported. |
-| item.gear.gloves | tag.equipment.gloves | Equipment/Hazard profile only where explicitly authored. |
-| item.gear.head.protective | tag.combat.protection.head; tag.equipment.protective_gear; tag.repair.target.gear | Combat protection and RCP_GEAR_REPAIR_01 target compatibility. |
-| item.gear.body.protective | tag.combat.protection.body; tag.equipment.protective_gear; tag.repair.target.gear | Combat protection and RCP_GEAR_REPAIR_01 target compatibility. |
-| item.gear.carry.pack | tag.equipment.carry_capacity | Inventory/Character capacity while equipped and usable; own weight still counts. |
-| item.utility.battery | tag.utility.power_cell | Device power/charge input only where an exact device profile consumes it. |
-| item.utility.light.portable | tag.utility.device.light; tag.utility.repair_target.diagnosed_fault | Utility function and RCP_WORKSHOP_REPAIR_01 only for declared compatible faults. |
-| item.utility.communication.local | tag.utility.device.local_communication; tag.utility.repair_target.diagnosed_fault | Local communication function and diagnosed fault repair; no network coverage implied. |
-| item.utility.key.access | tag.access.physical_key | Access system resolves exact target/lock identity; possession does not grant unrelated access. |
-| item.document.field.record | tag.information.physical_record | Quest/Character evidence custody; reading/learning is a separate KnowledgeState action. |
-| item.agriculture.seed.batch | tag.agriculture.planting_input; tag.agriculture.seed_batch | Agriculture validates crop metadata, plot, season and batch provenance before planting. |
-| item.agriculture.compost | tag.agriculture.soil_amendment | RCP_COMPOST_PLOT_01 and Agriculture plot preparation only. |
-| item.animal.feed | tag.husbandry.feed_input | Husbandry validates group compatibility, quantity and care schedule. |
-| item.animal.product.egg | tag.food.consumable; tag.food.perishable; tag.husbandry.production_output; tag.survival.hunger_input | Husbandry output and Survival consumption; batch safety/freshness remain authoritative. |
-| item.animal.product.milk | tag.food.consumable; tag.food.perishable; tag.husbandry.production_output; tag.survival.hunger_input | Husbandry output and Survival consumption; batch safety/freshness remain authoritative. |
+| Item definition ID | Proposed functional_tags array | Category tag | Authoritative consumer / purpose |
+|---|---|---|---|
+| item.food.basic.ration | tag.food.consumable; tag.food.shelf_stable; tag.survival.hunger_input | tag.category.food_drink | Survival consumes exact approved ration profile; shelf-stable classification only. |
+| item.food.preserved | tag.food.consumable; tag.food.shelf_stable; tag.survival.hunger_input | tag.category.food_drink | Survival/Economy; proposed preserved-food use profile remains balance-gated. |
+| item.food.fresh.produce | tag.agriculture.harvest_output; tag.food.perishable; tag.recipe.input.fresh_produce | tag.category.food_drink | Agriculture output and Crafting preservation input; freshness remains batch state. |
+| item.food.raw.ingredient | tag.food.recipe_only; tag.recipe.input.raw_ingredient | tag.category.food_drink | Crafting input only; not directly consumable. |
+| item.food.prepared.meal | tag.food.consumable; tag.food.perishable; tag.survival.hunger_input | tag.category.food_drink | Survival/Economy; freshness and safe provenance remain batch-owned. |
+| item.water.safe.drink | tag.recipe.input.safe_water; tag.survival.thirst_input; tag.water.consumable_safe | tag.category.food_drink | Survival drinking and approved food-recipe alternative; exact safe provenance required. |
+| item.water.untreated | tag.recipe.input.untreated_water; tag.water.untreated | tag.category.food_drink | Water/Crafting input; direct consumption blocked unless authoritative safety state permits it. |
+| item.water.treated | tag.recipe.input.safe_water; tag.survival.thirst_input; tag.water.consumable_safe | tag.category.food_drink | Survival drinking and recipe input after Water safety validation. |
+| item.medical.dressing | tag.medical.wound_care | tag.category.medical_care | Survival/Health wound-care action; does not imply treatment success. |
+| item.medical.general | tag.medical.general_illness | tag.category.medical_care | Survival/Health general-illness treatment only; never infection cure. |
+| item.medical.special.infection | tag.medical.infection_treatment | tag.category.medical_care | Infection state machine only; exact entitlement/primary-fallback rule remains authoritative. |
+| item.tool.medical.kit | tag.medical.caregiver_equipment | tag.category.medical_care | Treatment readiness/equipment check; does not certify doctor eligibility. |
+| item.material.wood.raw | tag.material.wood.raw | tag.category.materials_components | Crafting/Economy material input; requires processing where recipe demands processed wood. |
+| item.material.wood.processed | tag.material.wood.processed | tag.category.materials_components | Crafting/Construction material input. |
+| item.material.metal.scrap | tag.material.metal.salvage | tag.category.materials_components | Economy salvage classification; not a direct processed-component substitute. |
+| item.material.metal.component | tag.material.metal.component; tag.repair.material.metal | tag.category.materials_components | Crafting/module/device repair inputs where exact profiles list it. |
+| item.material.fastener | tag.material.fastener; tag.repair.material.fastener | tag.category.materials_components | Crafting/Construction assembly and repair input. |
+| item.material.textile | tag.material.textile; tag.repair.material.textile | tag.category.materials_components | Gear/module repair input only where the exact target profile lists it. |
+| item.material.glass | tag.material.glass; tag.repair.material.glass | tag.category.materials_components | Vehicle/device repair only where the owning profile lists it. |
+| item.material.electrical | tag.material.electrical; tag.repair.material.electrical | tag.category.materials_components | Device/vehicle repair compatibility; no generic substitution. |
+| item.material.mechanical | tag.material.mechanical; tag.repair.material.mechanical | tag.category.materials_components | Tool/device/module/vehicle repair where exact profile lists it. |
+| item.material.fuel | tag.material.fuel; tag.vehicle.fuel_input | tag.category.materials_components | Vehicle fuel transfer and recipe fuel input only under exact quantity/source rules. |
+| item.material.lubricant | tag.material.lubricant; tag.repair.maintenance_lubricant | tag.category.materials_components | Maintenance/repair input where exact recipe/profile lists it. |
+| item.tool.hand.general | tag.tool.capability.general_hand; tag.tool.repair_eligible | tag.category.tools_field_equipment | Crafting/Construction hand-work readiness and supported repair target. |
+| item.tool.cutting | tag.tool.capability.cutting; tag.tool.repair_eligible | tag.category.tools_field_equipment | Cutting actions only where owner action explicitly requires this tool. |
+| item.tool.fastening | tag.tool.capability.fastening; tag.tool.repair_eligible | tag.category.tools_field_equipment | Fastening/assembly capability where explicitly required. |
+| item.tool.agriculture | tag.tool.capability.agriculture; tag.tool.repair_eligible | tag.category.tools_field_equipment | Basic agricultural actions; does not bypass plot/input/labor rules. |
+| item.weapon.melee.improvised | tag.combat.weapon.melee; tag.combat.weapon.role.improvised | tag.category.weapons_ammunition | Combat profile resolution; exact WPN_MELEE_IMPROVISED remains authoritative. |
+| item.weapon.melee.utility | tag.combat.weapon.melee; tag.combat.weapon.role.utility; tag.tool.capability.dual_use | tag.category.weapons_ammunition | Combat and declared utility-work profile share one physical condition record. |
+| item.weapon.melee.purpose | tag.combat.weapon.melee; tag.combat.weapon.role.purpose_built | tag.category.weapons_ammunition | Combat profile resolution; exact WPN_MELEE_PURPOSE remains authoritative. |
+| item.weapon.firearm.compact | tag.combat.weapon.firearm; tag.combat.weapon.role.compact | tag.category.weapons_ammunition | Combat profile resolution; exact WPN_FIREARM_COMPACT remains authoritative. |
+| item.weapon.firearm.long | tag.combat.weapon.firearm; tag.combat.weapon.role.long | tag.category.weapons_ammunition | Combat profile resolution; exact WPN_FIREARM_LONG remains authoritative. |
+| item.ammo.compact | tag.combat.ammunition; tag.combat.ammunition.family.compact | tag.category.weapons_ammunition | Combat compatibility lookup; weapon record validates exact accepted family. |
+| item.ammo.long | tag.combat.ammunition; tag.combat.ammunition.family.long | tag.category.weapons_ammunition | Combat compatibility lookup; weapon record validates exact accepted family. |
+| item.gear.clothing.weather | tag.equipment.clothing; tag.equipment.thermal_layer | tag.category.clothing_protection | Equipment/Survival exposure input; visual appearance alone grants no protection. |
+| item.gear.footwear | tag.equipment.footwear | tag.category.clothing_protection | Equipment/Movement profile where explicitly supported. |
+| item.gear.gloves | tag.equipment.gloves | tag.category.clothing_protection | Equipment/Hazard profile only where explicitly authored. |
+| item.gear.head.protective | tag.combat.protection.head; tag.equipment.protective_gear; tag.repair.target.gear | tag.category.clothing_protection | Combat protection and RCP_GEAR_REPAIR_01 target compatibility. |
+| item.gear.body.protective | tag.combat.protection.body; tag.equipment.protective_gear; tag.repair.target.gear | tag.category.clothing_protection | Combat protection and RCP_GEAR_REPAIR_01 target compatibility. |
+| item.gear.carry.pack | tag.equipment.carry_capacity | tag.category.clothing_protection | Inventory/Character capacity while equipped and usable; own weight still counts. |
+| item.utility.battery | tag.utility.power_cell | tag.category.utility_access_information | Device power/charge input only where an exact device profile consumes it. |
+| item.utility.light.portable | tag.utility.device.light; tag.utility.repair_target.diagnosed_fault | tag.category.utility_access_information | Utility function and RCP_WORKSHOP_REPAIR_01 only for declared compatible faults. |
+| item.utility.communication.local | tag.utility.device.local_communication; tag.utility.repair_target.diagnosed_fault | tag.category.utility_access_information | Local communication function and diagnosed fault repair; no network coverage implied. |
+| item.utility.key.access | tag.access.physical_key | tag.category.utility_access_information | Access system resolves exact target/lock identity; possession does not grant unrelated access. |
+| item.document.field.record | tag.information.physical_record | tag.category.utility_access_information | Quest/Character evidence custody; reading/learning is a separate KnowledgeState action. |
+| item.agriculture.seed.batch | tag.agriculture.planting_input; tag.agriculture.seed_batch | tag.category.agriculture_animal | Agriculture validates crop metadata, plot, season and batch provenance before planting. |
+| item.agriculture.compost | tag.agriculture.soil_amendment | tag.category.agriculture_animal | RCP_COMPOST_PLOT_01 and Agriculture plot preparation only. |
+| item.animal.feed | tag.husbandry.feed_input | tag.category.agriculture_animal | Husbandry validates group compatibility, quantity and care schedule. |
+| item.animal.product.egg | tag.food.consumable; tag.food.perishable; tag.husbandry.production_output; tag.survival.hunger_input | tag.category.agriculture_animal | Husbandry output and Survival consumption; batch safety/freshness remain authoritative. |
+| item.animal.product.milk | tag.food.consumable; tag.food.perishable; tag.husbandry.production_output; tag.survival.hunger_input | tag.category.agriculture_animal | Husbandry output and Survival consumption; batch safety/freshness remain authoritative. |
 
 #### 6.15.1 Canonical functional-tag vocabulary — PROPOSED
 
