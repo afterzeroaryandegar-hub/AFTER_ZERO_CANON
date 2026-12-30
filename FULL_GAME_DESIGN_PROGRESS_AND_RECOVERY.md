@@ -5173,3 +5173,25 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Status:** active work may continue; this checkpoint is not a pause instruction.
 
+### Checkpoint CD — Module-to-graph binding completed for all twelve modules (2026-12-31)
+
+**Repository:** afterzeroaryandegar-hub/AFTER_ZERO_CANON  
+**Branch:** docs/documentation-organization-2026-12-29  
+**Verified branch HEAD before this recovery-log update:** 09d1553b6e33bafddd58087c544852f62f4480d2.  
+**Recovery-log blob SHA before this update:** 40a295d408d3a998969d49352cf727e71cd17fc6.
+
+**Work completed since Checkpoint CC:**
+- BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md §18.12 maps every one of the twelve canonical module definition IDs to the exact candidate building definition, graph ID/version, semantic room node or existing portal/exterior endpoint, and fixture anchor key. Conditional host candidates and their additional blockout/clearance constraints are explicitly marked. File commits: 50a02ae6849557c543832434baa1ac9ba42e5f82 and canonical-ID correction c19c18d3497cd3f447aafc329475024fa1020b36.
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §11.2.9 now requires the resolver to validate the exact graph ID/version and room/portal/site local key using Building Catalog §§18.9, 18.11 and 18.12; the persisted host tuple includes graph and local-anchor identity. File commit: 84b5aeb066cc106cd34ff26a2a94524b8b945bd0.
+- FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md §7, FULL_GAME_DESIGN_COMPLETION_AUDIT.md W4.2 evidence and W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md §§89, 97–98 now reflect the exact semantic binding crosswalk. Latest commits: 2a2fb191f0e99d525a6fbc3264d2e12b8510f200; e646862a7e42df9e672d28c341e2916e887972e6; 09d1553b6e33bafddd58087c544852f62f4480d2.
+
+**Focused static crosswalk check:** 18 semantic graph templates exist; all 9 graph IDs referenced by the module-binding table resolve; all 12 active module definition IDs appear in the binding table; 20 candidate binding rows are unique. Combined with Checkpoint CC, all 12 modules also have exactly one repair profile, and all 18 building definitions exactly one graph template. This is a focused content consistency check, not a repository-wide validator or runtime test.
+
+**Validation limits:** no placed building/host instances, exact transforms, blockout geometry, collision/navigation/sightline/camera/access/egress, capacity instances, module installation or repair runtime, save/restore or playtest were performed. All mappings remain Proposed. No new building/module/room/item/recipe or MVP feature was added. Approved Canon and MVP 0.1 unchanged.
+
+**Score/status:** unchanged at **97/100 documented design coverage, 3 points withheld**. W4.2 remains 2/3; W7.1 2/3; W7.5 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%.
+
+**Exact next action:** close the remaining W4.2 content-field and evidence gaps: actual placed host/local-anchor/capacity instances and blockout acceptance records; complete functional tag arrays and machine-readable records; resolve item/recipe localization/assets and rights; finish per-entry vehicle collision/controller/acoustic fields, crop stress/labor/perishability, and animal enclosure/transition fields. Keep UNKNOWN explicit where production/implementation evidence does not yet exist. Then run a repository-wide static schema/reference validator before W7.1 exhaustive audit and W7.5 independent closeout.
+
+**Status:** active work may continue; this checkpoint is not a pause instruction.
+
