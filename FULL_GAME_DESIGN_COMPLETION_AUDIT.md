@@ -781,3 +781,29 @@ No arithmetic or ownership contradiction was found in the checked passages. The 
 **File changed:** `FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md`.
 **Commit:** `cf6016605fd0cba5f7e75bfc1e4f74b886984056`.
 **Status:** W5 remains open; no Product Owner approval or scenario/runtime validation is claimed.
+
+
+### 3.55 W5 community-management UI and transition scenario specification (2026-12-30)
+
+**Work completed:**
+- Expanded UX §8.3 with a proposed full-game information hierarchy: urgent needs/coverage first; actionable commitments and blocked work; grouped people/capacity; travel and pending support handoff; and explicit player-authority boundaries.
+- Added presentation safeguards: concise default summary, on-demand detail, qualified coverage estimates, no hidden/private information leakage, coalesced repeated alerts and no permanent community dashboard during exploration.
+- Added five representative UI acceptance scenarios covering stable autonomy, reserve shortage, blocked recruitment/guest admission, pending travel support handoff and delayed/blocked delegated work.
+- Added five Community Simulation scenarios covering recruitment blocked by bed/reserve, guest admission/departure/conversion, rejected/delayed supplier handoff, player-created community transfer accounting, and save/load across a community transition.
+- Linked W5 closeout validation to the UX §8.3 contract.
+
+**Files changed:**
+- UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md — §8.3.
+- FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md — §19.1 and §21.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — this entry.
+
+**Commits:**
+- UX management contract: `10df1ff9aa6db2936a2895bffb2618f69ef5537d`
+- Community transition scenarios: `804ed2e96875c75dab50fa1ae18d18acb3d0dcc3`
+- W5 UI validation linkage: `0b5cd227cf185367b0ce3d16e3020c24221da605`
+
+**Validation:** document-level consistency review only. These are proposed acceptance scenarios, not executed tests or observed usability results. No MVP expansion or Product Owner approval is claimed.
+
+**Status:** W5 UI and scenario requirements are now specified at document level. W5 remains IN PROGRESS pending scenario execution/traceability, UI usability validation, final Product Owner review and W7 integration. W4 and W7 remain open; overall design is NOT 100%.
+
+**Exact next action:** inspect cross-document dependencies and acceptance coverage for the five new scenarios, identify any missing authoritative owners or unresolved assumptions, then prepare W5 closeout evidence.
