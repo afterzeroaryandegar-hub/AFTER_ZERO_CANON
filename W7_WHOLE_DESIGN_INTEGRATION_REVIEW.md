@@ -293,6 +293,20 @@ The first draft of PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md introduced eigh
 **Validation:** targeted static cross-document ownership review only. No executable transaction, save/load, replay, failure-injection, scenario or playtest validation. All full-game contracts remain Proposed where their source documents say Proposed; MVP scope unchanged.
 
 
+### W7 pass 11 — agriculture water-input profile closure at design level (2026-12-30)
+
+**Gap resolved at specification level — values remain PROPOSED:**
+- Agriculture §6.6.1 now defines one shared irrigation profile for all four crop archetypes: 250 L per standard plot per rolling seven in-game days of active growth.
+- Effective rainfall is represented as a bounded plot-level adequacy band. It reduces irrigation demand by 0%, 25% or 50%, capped at 50%; it does not create stock or WDSU. Captured rainwater is a separate explicit Economy source transaction, preventing double credit.
+- Agriculture §8.5.2 defines clean-water demand as 2 L/day for one 4–6-bird poultry group and 8 L/day for one two-goat group. These are group-level values and are not WDSU unless independently validated as human-safe.
+- Economy/Infrastructure owns physical litre stock, quality, reservations and draw ledger. Agriculture/Husbandry requests inputs; a reservation/draw is accounted exactly once. Shortage pauses production through the existing visible sufficiency/care rules; no hidden borrowing from protected drinking reserves.
+
+**Cross-system boundary:** WDSU remains 2.0 L safe human drinking-water equivalent per adult-day. Irrigation and animal care use physical litres as separate production draws. Weather rainfall reduces crop demand only; it does not refill site stock. A future rain-capture structure would require a separate explicit collection transaction and may not double-count the same precipitation as both crop offset and stored water.
+
+**Validation:** document-level arithmetic/ownership review only. No crop/animal simulation, hydrology model, balance test, seed simulation or Product Owner approval. All four crop archetypes currently share the same proposed irrigation profile to avoid unsupported crop-specific precision; this is a simplification for later balance review.
+
+**Finding:** the previously unbounded irrigation and animal clean-water input gap is now bounded in the design draft. W4 can be considered design-specified at roster/input-contract level, with these Proposed quantities awaiting Product Owner review and balance validation. Production evidence gates remain open; W7 remains in progress pending the criterion-level audit and remaining interface review.
+
 ### W7 pass 10 — final workstream cross-reference and evidence-gate reconciliation (2026-12-30)
 
 **Repository and authority check:**
