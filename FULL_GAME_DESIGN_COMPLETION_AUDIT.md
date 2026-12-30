@@ -70,7 +70,7 @@ The initial gap register above is retained for traceability, but the following d
 | Package | Current status |
 |---|---|
 | W1 | Design-specified — scoped authority order, approval/coverage/evidence statuses, full-game vs GDD completion boundary, MVP protection and player-facing system inventory documented; W7 performs final integration |
-| W2 | In progress — three-scenario start-state matrix, seven-character cast, 16 main quests, 5 side-quest templates, 13 event archetypes and four ending families are documented; opening date/season and final truth/continuity review remain |
+| W2 | In progress — three-scenario start-state matrix, shared opening baseline, seven-character cast, 16 main quests, 5 side-quest templates, 13 event archetypes and four ending families documented; final truth/continuity review remains |
 | W3 | Design-specified with Proposed values — survival, injury, infection, zombie behavior, combat, movement, inventory, vehicles and cross-system ownership have baselines; final integration is W7 work |
 | W4 | In progress — building archetypes drafted; item, weapon, equipment, vehicle, crop/animal and other finite catalogs remain |
 | W5 | Pending — community/economy/long-term simulation details |
@@ -410,6 +410,14 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Clarified MQ-15: player-character death requires a real eligible successor for continued play; NPC leader/service succession is a separate institutional process and cannot substitute for a player successor.
 - Confirmed END-A–END-D remain the only ending families; generational succession and open-world play are continuation states, not additional endings.
 - W2 remains in progress pending selection of the opening season/date and final truth/continuity audit. Overall design NOT 100%.
+
+### 3.33 Progress update — 2026-12-30 (shared opening baseline)
+
+- Selected a Proposed shared opening baseline for S01/S02/S03: 12 Mehr 1405 / 4 October 2026, 07:30 local, early autumn, 16°C, overcast, light breeze, dry/no precipitation.
+- The date places the opening approximately four months after the collapse, preserving the approved relative timeline. Exact collapse day/cause and infected origin remain UNKNOWN.
+- All three scenarios share date/time/weather and the same starting home/map; their differences remain in resources, threats, community/service states, routes and information access.
+- The mild opening avoids immediate cold/heat exposure pressure and supports a clear introductory survival/exploration sequence.
+- Opening baseline remains Proposed pending Product Owner review. W2 remains in progress pending final truth/continuity integration. Overall design NOT 100%.
 
 ## 4. Director-led completion method
 
