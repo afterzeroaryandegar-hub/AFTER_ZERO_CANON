@@ -2154,3 +2154,13 @@ The save/load invariants prohibit duplicate transition application, duplicate el
 
 **Validation boundary:** static register coverage review only. Exact platform settings APIs, migration behavior, device-specific binding compatibility and user-profile persistence tests remain open. The 79/100 documented design-coverage score is unchanged; listing an already-defined domain does not independently earn points. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged.
 
+## 61. Persistent district summary and route-graph field coverage audit — Proposed
+
+**Finding:** World/District and Regional Simulation require stable district definition/instance identity, district summary versions, approved aggregate deltas and persistent route-graph identity/access state. These were described in specialist documents and high-level ownership, but the populated logical field register and Persistence §4 lacked a distinct district-summary row.
+
+**Correction applied:** added World/District to Ownership Matrix §9.1 and Persistence §4. The persistent district family includes district instance/definition references, summary version, regional control state, causally supported aggregate deltas and route-graph owner/key/version plus persistent access/closure state. It explicitly excludes local site stock, individual building/generated-entity state, carried inventory, active actors, Logistics journey progress and Environment weather/season state.
+
+**Sources:** WORLD_DISTRICT_BIBLE.md §§10 and 14; WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §§5, 8 and 17; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§4.1 and 9.1; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§4 and 12.
+
+**Validation boundary:** targeted static registry/persistence review only. Aggregate field schema, fidelity thresholds, active/regional reconciliation, generated-entity restore, route-graph compatibility and executable tests remain open. The 79/100 documented design-coverage score is unchanged; adding an existing domain to the register does not independently earn points. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged.
+
