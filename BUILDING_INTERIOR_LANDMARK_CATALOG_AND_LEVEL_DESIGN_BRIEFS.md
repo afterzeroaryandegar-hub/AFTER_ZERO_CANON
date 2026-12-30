@@ -289,7 +289,7 @@ These are abstract briefs for future authoring. They are not approved final loca
 
 ### 10.1 `level_brief.res.starter.home` — Starter home
 
-- Candidate archetype: `building.def.residential.small.home`.
+- Proposed roster archetype: `building.def.residential.starting_home` (Section 18.1); the legacy ambiguous `building.def.residential.small.home` candidate is retired under Section 18.8.
 - Role: opening safehouse and first orientation space.
 - Required experience: understand movement, camera, basic interaction, inventory access and the relationship between shelter and street.
 - Layout: compact entry, one main living space, a service/food space and limited secondary rooms. Avoid a maze.
