@@ -40,7 +40,7 @@ The goal is a coherent, data-driven catalog that supports the full game without 
 - Full-game content should remain practical and readable rather than creating hundreds of redundant items.
 - MVP 0.1 uses only a limited set of items/resources required by MVP.md.
 
-**Roster authority:** ITEM_RESOURCE_CONTENT_CATALOG.md Section 6.6 is the controlling proposed full-game item/resource roster and owns the 51 functional definitions. This framework owns schema, identity, stack/weight/condition/persistence contracts; it must not maintain a competing item list. Combat, agriculture and vehicle documents own their respective domain archetypes and balance profiles while referencing shared item IDs.
+**Roster authority:** ITEM_RESOURCE_CONTENT_CATALOG.md Section 6.6 is the controlling proposed full-game item/resource roster and owns the 50 functional definitions. This framework owns schema, identity, stack/weight/condition/persistence contracts; it must not maintain a competing item list. Combat, agriculture and vehicle documents own their respective domain archetypes and balance profiles while referencing shared item IDs.
 
 ### 2.2 Unknowns not resolved here
 
