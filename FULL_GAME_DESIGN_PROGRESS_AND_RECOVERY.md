@@ -1611,3 +1611,38 @@ Completed the next W3 cross-system review across Environment, Zombie AI, Combat,
 3. Update recovery log and completion audit immediately after each meaningful correction.
 
 **Status:** W3 remains partially audited, not complete. W1, W3, W5, W6 and W7 remain open; W2 requires final story/ending integration. Overall full-game design remains **NOT 100% complete**. No implementation or Godot work is authorized.
+
+
+### Checkpoint AL — Movement and camera numeric reconciliation (2026-12-30)
+
+Resumed from recovery Checkpoint AK-R. The repository search did not surface a separate movement/camera specialist document. The canonical source is GDD.md Sections 4, 6, 19.3.1; no speculative filename or replacement document was created.
+
+**Confirmed approved camera behavior in GDD Section 4:**
+- Elevated Third-Person Oblique / Isometric-readable camera; not first-person or over-the-shoulder.
+- Context-aware smooth follow, not hard-locked to screen center.
+- Free 360-degree rotation around the player.
+- Manual zoom/distance control with contextual automatic adjustment.
+- Indoor occlusion management; player and critical threats remain legible.
+- Combat and fast-movement framing adjusts smoothly without taking camera control away.
+- Exact angle/FOV/distance/follow speed/rotation speed/vertical limits remain intentionally reserved for playable visual validation; do not prematurely canonize prototype tuning.
+
+**Movement proposal values in GDD Section 19.3.1 — Proposed, not Canon:**
+- Normal: 2.3–2.7 m/s.
+- Fast: 3.8–4.4 m/s.
+- Stealth: 1.2–1.6 m/s.
+- Stealth has no independent time limit and adds no fatigue; primary cost is reduced speed. This is consistent with the approved no-extra-stamina-meter rule.
+- Encumbrance: 20 kg base, standard backpack +10 kg (including backpack's own weight); 10% speed reduction above capacity through 125%; above 125%, 25% reduction and fast movement disabled.
+- The movement proposals and camera controls do not conflict. GDD correctly separates approved behavioral rules from Proposed numeric anchors.
+
+**Cross-system note:**
+- Camera angle 45–55° and distance 8–16 m appear in the GDD summary table as initial proposal values; keep them Proposed until visual validation.
+- The current audit does not authorize changing the player camera model or adding a new camera mode.
+
+**Files changed:** none in the design source during this comparison. This is a verified audit result, not a new product decision.
+
+**Latest verified GDD blob:** \`undefined\`
+**Recovery log before this checkpoint:** \`undefined\`
+**Completion audit before this checkpoint:** \`undefined\`
+
+**Exact next action:** continue W3 by reconciling inventory/encumbrance with item weights and the economy's batch abstraction, then review vehicle movement/fuel interactions and combat movement modifiers. Preserve the current 20 kg + 10 kg and encumbrance thresholds as Proposed; identify only actual contradictions. Commit and checkpoint any source correction.
+**Status:** W3 remains partial; overall design remains NOT 100%. No implementation or Godot work is authorized.
