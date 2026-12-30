@@ -697,6 +697,17 @@ The following are the initial full-game balancing values for the 50 active defin
 | item.animal.product.egg | One carton of six eggs | 0.45 kg | 5 |
 | item.animal.product.milk | One 1 L milk container | 1.03 kg | 3 |
 
+**Representative loadout sanity checks (proposed; not mandatory player presets):**
+
+| Test loadout | Composition summary | Carried weight | Effective capacity | Result |
+|---|---|---:|---:|---|
+| Basic survival | 2 rations, 2 safe-water bottles, 2 dressings, 1 general medicine, 1 hand-tool set, 1 improvised melee weapon, weather layer, footwear, gloves, light, battery, key and field record | 9.90 kg | 20 kg | 49.5%; no encumbrance penalty |
+| Field repair | Standard backpack, utility melee tool, general/cutting/fastening tools, mechanical and metal-component packs, lubricant, fasteners, 2 rations, 2 safe-water bottles, medical kit, weather layer, footwear, light and battery | 15.90 kg | 30 kg | 53.0%; no encumbrance penalty |
+| Heavy combat | Standard backpack, long firearm, 2 compatible ammunition boxes, head and body protection, weather layer, footwear, gloves, 2 rations, 2 safe-water bottles, medical kit, light and battery | 17.05 kg | 30 kg | 56.8%; no encumbrance penalty |
+| Loaded repair/scavenging haul | Field-repair loadout plus 2 processed-wood bundles, 2 metal-component packs, 2 mechanical packs, 2 L fuel, 1 extra ration and 1 extra safe-water bottle | 26.40 kg | 30 kg | 88.0%; 10% movement reduction |
+
+The same loaded repair/scavenging haul without the backpack weighs 25.40 kg against the 20 kg base capacity, exceeding 125% and triggering the 25% movement reduction/no-fast-movement rule. These checks confirm that ordinary role kits remain mobile while a meaningful resource haul creates a carrying decision; they are arithmetic sanity checks, not playtest evidence.
+
 **Stack/condition exceptions:**
 - Weapons, tools, gear, keys, physical documents, communication devices, portable lights and reusable medical kits are non-stackable.
 - Ammo stacks are boxes, not loose individual rounds. Exact compatibility remains owned by Combat.
