@@ -10,6 +10,7 @@ or Product Owner approval.
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -20,6 +21,7 @@ FILES = {
     "crafting": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md",
     "items": "ITEM_RESOURCE_CONTENT_CATALOG.md",
 }
+ITEM_EXPORT_FILE = "item_catalog_full_game_v1.proposed.json"
 
 
 def section(text: str, start: str, end: str | None = None) -> str:
@@ -49,6 +51,7 @@ def table_rows(text: str) -> list[list[str]]:
 def main() -> int:
     root = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent
     docs = {key: (root / name).read_text(encoding="utf-8") for key, name in FILES.items()}
+    export_data = json.loads((root / ITEM_EXPORT_FILE).read_text(encoding="utf-8"))
     errors: list[str] = []
 
     building_doc = docs["buildings"]
@@ -155,11 +158,33 @@ def main() -> int:
         errors.append(f"item/tag row mismatch: missing={sorted(item_ids-set(tag_item_ids))}, extra={sorted(set(tag_item_ids)-item_ids)}")
     if assigned_tags != registered_tags or len(registered_tags) != 72:
         errors.append(f"functional tag registry mismatch: assigned={len(assigned_tags)}, registered={len(registered_tags)}, missing={sorted(assigned_tags-registered_tags)}, extra={sorted(registered_tags-assigned_tags)}")
+    expected_item_tags: dict[str, list[str]] = {}
     for row in item_tag_rows:
         if len(row) > 1:
             tags = [tag.strip() for tag in row[1].split(";")]
             if len(tags) != len(set(tags)):
                 errors.append(f"duplicate functional tag in item row: {row[0]}")
+            if tags != sorted(tags):
+                errors.append(f"item functional tags are not lexicographically sorted: {row[0]}")
+            expected_item_tags[row[0]] = tags
+
+    exported_records = export_data.get("records", [])
+    exported_ids = [record.get("item_id") for record in exported_records]
+    if export_data.get("catalog_revision") != "item_catalog.full_game.v1" or len(exported_records) != 50:
+        errors.append("item JSON export must declare item_catalog.full_game.v1 and exactly 50 records")
+    if len(set(exported_ids)) != 50 or set(exported_ids) != item_ids:
+        errors.append("item JSON export IDs do not exactly match the 50-row Markdown item crosswalk")
+    for record in exported_records:
+        item_id = record.get("item_id", "<missing>")
+        if record.get("definition_version") != 1 or record.get("status") != "PROPOSED":
+            errors.append(f"item JSON version/status mismatch: {item_id}")
+        if record.get("functional_tags") != expected_item_tags.get(item_id):
+            errors.append(f"item JSON functional_tags mismatch: {item_id}")
+        if record.get("asset_refs", {}).get("status") != "UNASSIGNED_NOT_SHIP":
+            errors.append(f"item JSON asset status must remain UNASSIGNED_NOT_SHIP: {item_id}")
+        weight = record.get("base_weight", {}).get("value")
+        if not isinstance(weight, (int, float)) or weight <= 0 or not isinstance(record.get("max_stack"), int) or record["max_stack"] < 1:
+            errors.append(f"item JSON weight/stack invalid: {item_id}")
 
     if len(binding_rows) != 20:
         errors.append(f"expected 20 module candidate-binding rows; found {len(binding_rows)}")
@@ -207,7 +232,7 @@ def main() -> int:
     print("AFTER ZERO focused content crosswalk validation")
     print(f"  active buildings: {len(building_ids)}; graph templates/IDs: {len(graph_building_ids)}/{len(graph_id_set)}")
     print(f"  active modules: {len(active_modules)}; repair profiles: {len(repair_module_ids)}; candidate bindings: {len(binding_rows)}")
-    print(f"  room archetypes referenced: {len(used_rooms)}; item definitions: {len(item_ids)}; functional tags: {len(registered_tags)}; recipe rows: {len(recipe_ids)}; recipe tags: {len(recipe_used_tags)}")
+    print(f"  room archetypes referenced: {len(used_rooms)}; item definitions/export: {len(item_ids)}/{len(exported_records)}; functional tags: {len(registered_tags)}; recipe rows: {len(recipe_ids)}; recipe tags: {len(recipe_used_tags)}")
     if errors:
         print("FAIL")
         for error in errors:
