@@ -2353,3 +2353,29 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W4 remains IN PROGRESS. Item identity/weight and building taxonomy/availability crosswalks are reconciled at the document level. Weapon/equipment profiles, vehicle-to-item/repair compatibility, recipe/loot balance and remaining catalog integrity checks remain. W5 and W7 remain open. Overall full-game design is NOT 100%. No implementation is authorized before final Product Owner review.
 
 **Exact next action:** audit the weapon and equipment profiles against the 50-item roster and Combat/Crafting/Survival ownership rules; then reconcile vehicle repair inputs and quantities against shared item IDs and the recipe/condition contracts.
+
+
+### Checkpoint BJ — W4 weapon, equipment and condition crosswalk (2026-12-30)
+
+**Work completed:**
+- Audited the bounded combat roster against the shared item catalog: three melee roles, two firearm roles and two ammunition families; all seven stable domain archetype IDs map one-to-one to shared item IDs.
+- Checked all item references in the nine representative crafting recipes, vehicle repair actions and Survival item bindings. All 15 unique crafting references, seven vehicle-repair references and eight Survival references resolve to the active 50-item roster.
+- Found and corrected a conflicting six-band generic condition scale in Crafting. Portable items use the Item Catalog's four discrete bands (Serviceable, Worn, Damaged, Unusable); vehicles retain their separate 0–100 index with five bands. Crafting does not own a second condition value.
+- Clarified Item Catalog condition scope: vehicles use one vehicle-level condition index, not separate durability bars for components.
+- Added this W4 crosswalk status to the completion audit.
+
+**Files changed:**
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md — aligned condition bands with the shared item/vehicle owners.
+- ITEM_RESOURCE_CONTENT_CATALOG.md — clarified single vehicle-level condition ownership.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — recorded W4 cross-catalog validation and remaining gaps.
+
+**Commits:**
+- Crafting condition alignment: `59a0adc3e65c848f1d361a14f142b586056eee3a`
+- Item/vehicle condition ownership: `608c4e5e37181c05a1bbccd15f6bdb0c42db6cd2`
+- W4 audit update: `313c67c48659035582568e5a6c50714d270520be`
+
+**Validation:** 50 unique item IDs; 50 matching weight/stack rows; seven combat archetype IDs fully mapped; nine recipe rows; all referenced IDs in Crafting, Vehicle and Survival resolve. Static document checks only; balance/runtime validation has not been performed.
+
+**Status:** W4 remains IN PROGRESS. Identity and condition ownership are reconciled, but quantitative item/recipe/vehicle balance, condition-profile validation, deterministic loot fairness and the final content audit remain. W5 and W7 remain open. Overall full-game design is NOT 100%. No implementation is authorized before the final Product Owner review.
+
+**Exact next action:** audit the quantitative content layer: verify recipe input/output units against the 50-item standardized units, vehicle repair quantities against those same units, and the special-infection-medicine access entitlement against all three scenarios and the 18-building distribution matrix. Then record any required corrections and checkpoint.
