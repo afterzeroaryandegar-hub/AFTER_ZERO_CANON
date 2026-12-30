@@ -696,16 +696,16 @@ Any proposed MVP scope change requires a separate review and explicit Product Ow
 
 ## 20. Open Design and Engineering Work
 
-The following work is delegated for future full-game planning:
-1. Define the world climate and regional environmental identity after the setting is approved.
-2. Propose a calendar and season model without assuming the opening season.
+The following work is delegated for future full-game production and evidence gathering:
+1. Validate the Proposed temperate climate and regional environmental identity in Section 7.7 against the compact fictional city and the Agriculture seasonal roster; do not introduce a real-world location.
+2. Preserve the documented calendar/season model and one authoritative world-time sequence; the opening date, season and weather remain narrative choices.
 3. Prototype weather transitions and local/regional state representation.
 4. Validate the environment snapshot contract and ownership boundaries.
-5. Integrate temperature/exposure inputs with the existing player health design.
+5. Validate temperature/exposure integration against the approved player-health thresholds; do not redefine those thresholds in Environment.
 6. Integrate visibility and sound masking with zombie perception.
 7. Define supported surface conditions and test movement/vehicle handling.
-8. Coordinate seasonal agriculture rules with the dedicated agriculture design.
-9. Define environmental UI, forecast policy, and accessibility options.
+8. Coordinate crop-specific seasonal and water requirements with the Agriculture design.
+9. Define environmental UI, forecast policy and accessibility options.
 10. Validate time-sliced regional simulation and persistence.
 11. Benchmark active weather presentation and simulation on target hardware.
 
@@ -717,7 +717,7 @@ The full-game environment design is ready for implementation planning when:
 - Every environmental fact has one authoritative owner.
 - Approved temperature boundaries and exposure thresholds are preserved.
 - Approved zombie responses to wind, fog, rain, heat, cold, toxic gas, and smoke are represented without contradiction.
-- The broad climate profile is Proposed in Section 7.7; opening season, starting date, temperature and initial weather remain narrative decisions.
+- The broad climate profile is Proposed in Section 7.7; opening season, starting date, temperature and initial weather remain narrative choices, not missing climate-design rules.
 - Weather transitions are causal, bounded, and persistent.
 - Player exposure is calculated by the health system, not duplicated by environment.
 - Visibility and sound masking are consumed by the relevant perception systems.
