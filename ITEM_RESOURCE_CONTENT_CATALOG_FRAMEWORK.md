@@ -235,13 +235,9 @@ If both are used, their relationship must be explicit. Avoid two independent bar
 
 ### 7.3 Perishability
 
-Perishable items require one authoritative owner for:
-- freshness or degradation state;
-- storage effects;
-- time basis;
-- contamination/quality where implemented.
+Perishable items require one authoritative owner for freshness/degradation state, storage effects, time basis and contamination/quality where implemented.
 
-Economy/storage owns stock condition and spoilage. Food production and UI consume that state but do not run parallel clocks.
+Inventory owns the authoritative condition/quality state of each physical item instance or stack, whether carried or stored. Economy/Storage owns site-stock accounting, storage location, reservation/transfer records and spoilage scheduling; it may request a condition/freshness transition through the Inventory transaction boundary, but must not maintain a second condition value or parallel clock. Food production and UI consume the authoritative state.
 
 ### 7.4 No hidden degradation
 
