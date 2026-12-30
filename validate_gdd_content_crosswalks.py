@@ -184,6 +184,8 @@ def main() -> int:
     recipe_local_registry = recipe_tags_section.split("Canonical recipe-tag vocabulary", 1)[-1].split("Acceptance and exclusions", 1)[0]
     recipe_declared_tags = set(re.findall(r"tag\.[a-z_.]+", recipe_local_registry))
     recipe_declared_tags = {tag.rstrip(".") for tag in recipe_declared_tags}
+    if len(recipe_declared_tags) != 30:
+        errors.append(f"expected 30 unique recipe-local vocabulary tags; found {len(recipe_declared_tags)}")
     item_declared_tags = set(re.findall(r"tag\.[a-z_.]+", item_tags_section))
     recipe_used_tags: set[str] = set()
     if len(recipe_tag_rows) != 9 or len(set(recipe_tag_ids)) != 9:
