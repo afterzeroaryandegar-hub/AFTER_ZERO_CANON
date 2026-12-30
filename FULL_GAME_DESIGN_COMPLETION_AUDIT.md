@@ -2700,3 +2700,12 @@ The source/owner boundaries were reconciled:
 **Evidence boundary:** these are Proposed blockout/controller/gameplay-stimulus targets, not measured vehicle dimensions or final physics constants. Actual mesh/collision revisions, controller prototype results, surface/load/fault tuning, final acoustic strength and falloff, GDD hearing-distance compatibility, environment attenuation, target-hardware performance and collision/navigation QA remain unvalidated. No automotive simulation, new vehicle archetype, vehicle-combat expansion or MVP feature is added.
 
 W4.2 remains **2/3** and total documented design coverage remains **97/100**. The vehicle field crosswalk is more complete at design level, but production and prototype evidence remains a separate gate. All values remain Proposed pending Vehicle, Physics, AI, Audio and Product Owner review.
+
+## 97. W4.2 recipe functional-tag assignment progress — no score change
+CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §4.2.3 now assigns a functional_tags array to each of the nine representative recipes and declares 30 recipe-local family/capability/target/output tags. The arrays reuse the Item Catalog's canonical material and recipe-input tags where appropriate; exact recipe_id/version, item IDs/quantities, target compatibility, station/capability and owner-domain validation remain authoritative.
+
+**Focused static comparison:** all nine recipe IDs appear exactly once; 43 unique tags are used across the arrays; all used tags resolve to either the 30 recipe-local declarations or the Item Catalog's §6.15 vocabulary; arrays are lexicographically sorted and contain no duplicate tags. The repository checker now includes these validations and checks the 30-tag local vocabulary count. The checker has not yet been executed against a local checkout.
+
+**Remaining:** consumer-owner confirmation of recipe tag semantics, machine-exported typed recipe records, actual localization/assets/rights, exact placed station/capacity instances and target-specific repair fault references. These remain Proposed and require static/runtime compatibility validation.
+
+**Score:** W4.2 remains 2/3; total documented design coverage remains **97/100**. No score is added for tag metadata without typed exports and owner confirmation. No runtime, balance or transaction test is claimed.
