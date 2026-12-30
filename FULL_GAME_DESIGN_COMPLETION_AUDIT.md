@@ -72,10 +72,10 @@ The initial gap register above is retained for traceability, but the following d
 | W1 | Design-specified — authority order, approval/coverage/evidence statuses, GDD/full-game boundary, MVP protection and change control documented; final traceability is checked by W7 |
 | W2 | Design-specified with Proposed content — compact fictional city, three initial communities, scenarios, character/quest/event rosters, ending families, truth provenance and succession continuity documented; pending consolidated Product Owner review |
 | W3 | Design-specified with Proposed baselines — survival, infection, injury, combat, zombie behavior, movement, inventory and vehicle interfaces documented; selected formula/tuning and balance evidence remain Needs Validation |
-| W4 | Design-specified at bounded roster/contract level — 50 items, 18 building archetypes, three vehicles, four crops, two animal groups and nine recipe families; irrigation/animal clean-water quantities remain an open quantitative design gap, with simulation/balance/assets as production gates |
+| W4 | Design-specified at bounded roster/input-contract level — 50 items, 18 building archetypes, three vehicles, four crops, two animal groups and nine recipe families; proposed irrigation and animal clean-water profiles are now explicit, with balance/simulation/assets as production gates |
 | W5 | Design-specified with director recommendations — community, membership, autonomy, economy/reserve, barter and succession proposals documented; Proposed pending Product Owner review and balance validation |
 | W6 | Design-specified with Proposed baselines — calendar/climate, weather, UX/accessibility, audio, visual identity and animation coverage documented; final mappings/usability and production evidence remain |
-| W7 | In progress — passes 1–10 reconcile selected cross-system interfaces; final remaining interface review and weighted closure checklist remain |
+| W7 | In progress — passes 1–11 reconcile selected cross-system interfaces; final remaining interface review and criterion-level weighted closure checklist remain |
 
 This progress update does not change the completion gate: overall design remains **NOT 100%**, and implementation remains unauthorized until the full dossier is reviewed and approved by the Product Owner.
 
@@ -1231,7 +1231,7 @@ This checklist defines the denominator for a future completion score. Weights to
 | W1 — Authority and product scope | 10 | Authority hierarchy, approved/proposed distinction, MVP boundary, change control, full-game vs GDD completion definition and traceable decisions | Design-specified; final traceability audit |
 | W2 — World, narrative and characters | 15 | World constraints/truth provenance, character availability/fates, faction/community roster, quest/event lifecycle, endings and succession/no-successor continuity | Design-specified with Proposed content; consolidated PO review pending |
 | W3 — Player, survival and threat systems | 20 | State machines, numeric units/thresholds/formulas, injury/infection/combat/zombie/movement/inventory/vehicle interfaces, failure/recovery and owner boundaries | Design-specified with Proposed baselines; selected formulas and balance evidence remain |
-| W4 — Content catalogs and production data | 15 | Stable IDs, finite active rosters, complete item/building/weapon/vehicle/crop/animal/recipe fields, source/destination mappings, stock/scarcity and scenario guarantees | Roster cross-checks pass statically; irrigation/animal water quantities remain open; production validation pending |
+| W4 — Content catalogs and production data | 15 | Stable IDs, finite active rosters, complete item/building/weapon/vehicle/crop/animal/recipe fields, source/destination mappings, stock/scarcity and scenario guarantees | Roster and proposed production-water input profiles are specified; production/balance validation pending |
 | W5 — Community, economy and long-term simulation | 15 | Membership/guest/supplier transitions, population/capacity/reserves, governance/autonomy, resource flows, trade, succession and non-duplication invariants | Design-specified with Proposed recommendations; PO review and balance evidence pending |
 | W6 — Environment and player experience | 10 | Time/calendar/weather, UI information architecture and critical flows, accessibility, controls, localization fallback, audio/visual/animation system contracts | Design-specified with Proposed baselines; mapping/usability/production evidence pending |
 | W7 — Whole-design integration | 15 | Cross-document authority and reference audit, single-writer ownership, transaction/persistence lifecycle, no scope contradictions, all gaps classified and traceable to owner/gate | In progress; passes 1–10 complete, final interface audit remains |
@@ -1244,3 +1244,20 @@ This checklist defines the denominator for a future completion score. Weights to
 - Overall design closure requires all 100 design-coverage points, no unresolved material design gaps, and a complete consolidated Product Owner review of Proposed material. Runtime, playtest, performance and release gates remain separate and cannot be claimed from document review.
 
 **Current scoring:** NOT CALCULATED. The checklist is now the controlled denominator; detailed criterion-level grading is the next audit action. Overall design remains NOT 100%.
+
+
+### 3.80 W4/W5 production-water input profiles bounded (2026-12-30)
+
+- Closed the previously unbounded Agriculture/Economy water-input design gap at specification level.
+- Agriculture §6.6.1 proposes 250 L per standard plot per rolling seven in-game days of active growth, shared initially by all four crop archetypes. Effective rainfall reduces demand by 0%, 25% or 50%, capped at 50%; rainfall does not create stock.
+- Agriculture §8.5.2 proposes 2 L/day for one 4–6-bird poultry group and 8 L/day for one two-goat group. Animal-care water is group-level and does not count as human-safe WDSU unless independently validated.
+- Economy §7.1.2 now specifies physical-litre accounting for production water, with source/quality/reservation/draw ownership and explicit anti-double-counting rules. Collected rainwater requires a separate capture/storage transaction.
+- WDSU remains 2.0 L of safe human drinking-water equivalent per supported adult-day. Production water is a separate physical draw; it is not silently folded into daily drinking demand.
+
+**Files changed:** AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md; ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md; W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md.
+
+**Commits:** Agriculture afb3efa9ff7d4fc3734ffc557e61a44460e8c365; Economy (recorded in Recovery checkpoint BAB); W7 621f722a759dbdb2c9bb60f87bd0e17462441d04.
+
+**Validation:** targeted static cross-document units/ownership review only. No water simulation, crop/animal balance, weather/hydrology model, seed-level resource simulation or Product Owner approval. The values and rainfall offsets remain Proposed; no MVP change.
+
+**Status:** W4's roster and production-water input contracts are now design-specified at the documented level. Quantitative balance and production evidence remain open. W7 remains in progress; the 100-point checklist is still unscored pending criterion-level evidence grading. Overall full-game design remains NOT 100%.
