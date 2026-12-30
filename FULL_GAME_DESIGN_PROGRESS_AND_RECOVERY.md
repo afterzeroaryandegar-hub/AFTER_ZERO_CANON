@@ -3740,6 +3740,35 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Exact next action:** continue the remaining specialist identity/version and required/optional reference crosswalk, especially Construction output claims and Narrative reward transaction references against the content identity compatibility tuple. Do not change score without criterion-level evidence. Preserve MVP behavior.
 
 
+### Checkpoint BAJ — W7 Construction instance identity and Narrative applied-effect reference integrity (2026-12-30)
+
+**Branch:** `docs/documentation-organization-2026-12-29`
+
+**Starting verified HEAD:** `c89007caaaf02acdf12b2e428b0115f238c9fbc7`.
+
+**Work completed:**
+- Added a Proposed construction persistence contract for stable world-scoped project IDs, exact project/module definition ID+version references, stable placed-module instance IDs, required site/anchor/material transaction dependencies, optional presentation references, and restore validation that does not replay placement or material consumption.
+- Expanded Matrix §9.1 to distinguish Construction project/module lifecycle and structural state from World/Building authored anchors, Economy/Storage physical stock/reservations, Inventory carried materials, and Crafting/Production work orders/output claims.
+- Added stable applied-effect IDs and owning-domain references to Main Quest and Side Quest/Dynamic Event persistence handoffs. Required outcome/reward/source/destination/transaction references must resolve before commit; optional ancillary dependencies use explicit deterministic skip/fallback.
+- Established the rule that Narrative stores effect provenance/idempotency references rather than owning domain state. Missing optional Narrative dependencies cannot invalidate, revoke, duplicate or roll back an already committed physical reward; the authoritative destination transaction and custody/stock record remain controlling.
+- MVP scope, approved save envelope/payload, synchronous behavior and MVP restore order remain unchanged. No global ID namespace, serialized schema, migration or Canon approval was created; all new full-game contract content remains Proposed.
+
+**Files changed:**
+- `CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md`
+- `CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md`
+- `MAIN_QUEST_CATALOG.md`
+- `SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md`
+- `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md`
+- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md`
+- `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md`
+
+**Validation:** targeted static cross-document contract review only. No automated validator, runtime, save/load, construction replay, reward replay, migration, failure-injection, simulation, playtest, usability or performance test was run.
+
+**Score/status:** 79/100 documented design coverage, unchanged; W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%.
+
+**Exact next action:** continue the remaining specialist field-owner and compatibility sweep, especially stable instance/local-key compatibility and cross-domain reference retirement/fallback cases. Preserve MVP behavior and do not change the score without criterion-level evidence.
+
+
 ### Checkpoint BAI — W7 Construction output claims and Narrative reward identity/version crosswalk (2026-12-30)
 
 **Branch:** `docs/documentation-organization-2026-12-29`
