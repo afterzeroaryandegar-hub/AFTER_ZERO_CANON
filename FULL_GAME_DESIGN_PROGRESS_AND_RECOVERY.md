@@ -9,9 +9,9 @@
 
 **Repository:** `afterzeroaryandegar-hub/AFTER_ZERO_CANON`  
 **Branch:** `docs/documentation-organization-2026-12-29`  
-**Verified source HEAD before this recovery-log update:** `6b10fe69ff7efdbaf3034f8f9cc7cb0ee428e8e8`  
+**Verified source HEAD before this recovery-log update:** `da6a532851c45906ca1d83488a16ccf735d01095`  
 **Starting checkpoint:** AM — `eef678e2404b19330d9c19afe86ec312e1c02782`  
-**Branch comparison:** 75 commits ahead, 0 behind Checkpoint AM.
+**Branch comparison:** 82 commits ahead, 0 behind Checkpoint AM.
 
 **Work completed since AM:**
 - Reconciled the legacy Progression §7 taxonomy so personal learned procedures, institutional source records, personal memory/belief, faction reports and authoritative world truth are separate record classes with one owner each.
@@ -40,7 +40,7 @@
 - Resolved a duplicate structural-delta label between World/Building and Construction/Building: World/Building owns authored-building damage/destruction deltas; Construction/Building owns project/module identity, placement and module-specific work state. Damage/Destruction submits supported persistent changes through Building/World.
 - Updated BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md §3, Ownership Matrix §§4/9.1 and Persistence §4; added W7 §61 and Full-Game Completion Audit §59.
 
-**Changed source design files (12; plus this recovery log):**
+**Changed source design files (13; plus this recovery log):**
 - `PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md`
 - `CHARACTER_BIBLE.md`
 - `CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md`
@@ -53,8 +53,9 @@
 - `FULL_GAME_DESIGN_COMPLETION_AUDIT.md`
 - `WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md`
 - `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md`
+- `FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md`
 
-**Validation:** static document-level review and GitHub compare only. The compare confirms 75 commits ahead / 0 behind AM; the twelve source design files above plus this recovery log are changed. Targeted cross-checks found Crafting and Community teaching/task-readiness contracts aligned with Progression's named-actor gates. No code, automated validator, runtime, save/load, transaction replay, failure-injection, balance simulation, playtest, usability or performance test was run.
+**Validation:** static document-level review and GitHub compare only. The compare confirms 82 commits ahead / 0 behind AM; the thirteen source design files above plus this recovery log are changed. Targeted cross-checks found Crafting and Community teaching/task-readiness contracts aligned with Progression's named-actor gates. No code, automated validator, runtime, save/load, transaction replay, failure-injection, balance simulation, playtest, usability or performance test was run.
 
 **Score/status:** documented design coverage is **80/100** (W5 12/15 per the criterion-level regrade); W7 **IN PROGRESS**; full-game design **OPEN — NOT 100%**. No score change is justified by consistency corrections alone. Approved Canon and MVP 0.1 remain unchanged; all new full-game ownership refinements remain Proposed.
 
