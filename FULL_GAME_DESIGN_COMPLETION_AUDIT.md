@@ -1643,3 +1643,18 @@ The five project-definition families and twelve module-definition families are b
 Agriculture requires enclosure/shelter for both poultry and goat groups, but the current module roster includes a poultry-specific pen only. No goat-compatible enclosure or explicit compatibility rule is documented. This must be resolved without silently assuming cross-compatibility or adding a thirteenth module.
 
 **Status:** construction identity/ownership is documented; numerical module content and one husbandry-host compatibility rule remain OPEN. No build-capacity, material-reservation, labor, time, salvage, placement or runtime test was run. No Canon/MVP change.
+
+---
+
+## 28. Husbandry host compatibility contract — Proposed resolution
+
+The husbandry-host gap recorded in the prior audit is now resolved at the documentation-contract level without expanding the bounded module roster:
+
+- The existing `construction.module.def.husbandry.poultry_pen` remains explicitly poultry-only; no cross-species compatibility is inferred.
+- The initial proposed goat host is an explicitly authored enclosure zone within a placed `building.def.outskirts.small_farmstead`. The farmstead archetype label alone does not guarantee a host zone. Its level-design brief must declare a stable building-local key, containment/shelter/access profile and capacity.
+- World/Building owns the authored host zone, placement, access and capacity. Agriculture owns animal-group identity, host reference, care/feed/water state and production. Construction owns only installed modules such as the poultry pen.
+- Missing, inaccessible, full, damaged or incompatible host zones fail closed; no goat group is assigned and existing production remains paused/constrained until a valid host is restored.
+- No thirteenth module, extra barn archetype, compound or player-built goat enclosure is introduced. A future player-built goat enclosure would require a separate scope proposal.
+- Exact enclosure footprint, geometry and capacity remain open level-design content and must not be invented from the animal group count.
+
+**Validation boundary:** static cross-document contract review only. The building catalog still needs an authored farmstead site brief with an actual local host key and geometry/capacity. No placement, navigation, containment, construction, animal simulation, runtime, save/load or playtest validation was run. This is a Proposed full-game design resolution; approved Canon and MVP 0.1 remain unchanged.
