@@ -319,14 +319,7 @@ Animals are not free food containers. Their ongoing care consumes resources and 
 
 ### 8.2 Proposed husbandry categories
 
-Potential roles, subject to world and content review:
-- egg or small food production;
-- milk or other recurring food output;
-- meat source;
-- work/transport animal only if consistent with world design;
-- companion or utility animal only if it provides a meaningful approved experience.
-
-The current selected animal proposal is the two-group roster in Section 8.2.1. It remains Proposed; avoid introducing many species with near-identical mechanics.
+The previous open-ended list of possible husbandry roles is superseded by the bounded two-group proposal in Section 8.2.1. Do not add work animals, companion animals, pets or further livestock categories to the baseline roster.
 
 ### 8.2.1 Bounded animal roster — PROPOSED
 
