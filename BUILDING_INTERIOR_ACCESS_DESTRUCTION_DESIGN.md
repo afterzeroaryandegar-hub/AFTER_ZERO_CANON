@@ -743,17 +743,17 @@ Cross-system changes require an explicit contract update and regression review. 
 ## 24. Open design and content work
 
 These are production tasks, not immediate Product Owner questions unless a proposal changes approved direction:
-- establish representative building families and a first full-product content roster;
-- define a small modular interior kit and authored floor-plan grammar;
-- select a bounded set of destructible component types;
-- tune door/lock/barricade frequency and resource requirements;
+- implement the finite 18-archetype roster and the room/portal/fixture grammar mapped in BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md §18; do not create a second building roster;
+- build a small modular interior kit and authored floor-plan grammar for the selected level briefs;
+- select and validate a bounded set of destructible component types;
+- tune door/lock/barricade frequency and resource requirements against the existing access and economy contracts;
 - define room-level environmental transfer only if playtests demonstrate value;
 - establish exact per-tier art, physics, navigation and memory budgets;
 - validate multi-floor camera/occlusion behavior on the target hardware;
 - decide which building changes are meaningful enough to persist;
 - create seed fairness tests for progression-critical interior resources.
 
-Exact geography, named buildings, final content counts, durability values, loot tables and structural material strengths remain unknown until authored content and representative playtests exist.
+The active building-archetype count is 18. Exact building-instance count, authored placement, unique landmark assets, final durability values, loot outcomes and structural material strengths remain level-design/production or balance deliverables; they must not be used to expand the archetype roster without a product decision.
 
 ## 25. Change governance
 
