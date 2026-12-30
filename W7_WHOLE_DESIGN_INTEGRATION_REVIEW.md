@@ -1060,3 +1060,18 @@ Community §15 now asks the player to distinguish who personally knows a procedu
 The detailed progression contract has been reconciled to GDD §5: each character has one independent human-readable proficiency band in each of the six broad domains. Internal competencies/tags remain explanatory and task-specific; they do not create separate sub-skill progression tracks by default. SkillState is keyed by stable domain ID. The detailed profile may show the six bands, while the HUD remains contextual and low-noise. Crafting recipes reference a required skill-domain ID and minimum band only when an explicit prerequisite is justified. Agriculture's broad domain retains post-harvest preservation awareness, while recipe execution remains Crafting-owned.
 
 This corrects the earlier finer-grained per-competency interpretation recorded in W7 §45; GDD §5 is the controlling product reference. No GDD change or new skill system was introduced.
+
+---
+
+## 50. All-domain progression, specialization ceiling and survivor profile alignment — Proposed
+
+The GDD growth-premise audit confirms:
+- Every character has a compact six-domain proficiency profile: one independent band per domain. No per-subskill progression vector is required by default.
+- All six domains remain learnable over time. No permanent class lock or irreversible specialization cap is introduced.
+- Reaching the highest band in all six domains remains possible in principle but exceptionally time/opportunity-intensive; exact progression curves remain open for prototype validation.
+- Background survivors retain the six compact domain bands, while detailed learning events/knowledge records are stored only where role, durable history or deterministic progression requires them. Inactive progression remains event-driven and abstract.
+- Specialization creates meaningful differences without making non-specialists useless. Equipment, tools and community capacity remain alternative/complementary progress paths; skills do not become the sole progression route.
+
+This aligns Player Progression with GDD §5's approved growth premise and six-domain/five-band proposal. It does not change the GDD or introduce XP, classes, permanent locks or numeric thresholds.
+
+**Validation boundary:** static premise and persistence-footprint reconciliation only. No growth curve, all-domain mastery, NPC simulation, performance, save/load or playtest test was run.
