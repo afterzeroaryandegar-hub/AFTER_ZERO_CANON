@@ -438,7 +438,9 @@ Vehicle archetypes may declare coarse access tags: standard road, narrow-route, 
 
 Dynamic obstruction may result from abandoned vehicles, debris, barriers/gates, zombie concentrations, supported weather conditions, or deliberate community/player changes. Every route-state change needs a cause, location, and persistence rule.
 
-Local driving uses direct movement and obstacle avoidance. Regional journeys use route-level estimates and outcomes. Both modes must reconcile at transitions. Route planning should respect clearance, explain major detours, allow informed risk where supported, and distinguish last-known information from current authoritative state.
+**Route identity:** Navigation/World-District owns route topology. A vehicle journey references the exact owner-scoped tuple (world_id, route_graph_owner_id, route_key, route_definition_version) and, where independently addressable, the route-segment local key within that owner/version. The vehicle system consumes traversability, clearance, restrictions and last-verified information; it does not create a parallel route.def namespace or duplicate route geometry. A changed route graph cannot silently bind an existing journey to a different path.
+
+Local driving uses direct movement and obstacle avoidance. Regional journeys use route-level estimates and outcomes. Both modes must reconcile at transitions. Route planning should respect clearance, explain major detours, allow informed risk where supported, and distinguish last-known information from current authoritative state. The same journey identity cannot be advanced by both local driving and regional simulation.
 
 ## 14. Community Fleets and Transport Services
 
