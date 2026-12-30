@@ -552,3 +552,28 @@ Completed a detailed availability audit across the main-quest catalog, retained 
 **Current status:** W2's narrative-content availability and fallback design is substantially reconciled. Remaining W2 work includes a scenario-by-scenario occupancy/access matrix for the 18 building archetypes and a final cross-check that all named-character appearances in MQ/SQ/DE cards match the seven-person cast. W1 remains in progress. W3 and substantial portions of W4–W7 remain open. Overall design remains NOT 100%. No implementation is authorized.
 
 **Exact next action:** create a compact scenario building-state matrix for S01/S02/S03 using only the 18 roster archetypes. For each archetype specify present/absent/optional, occupancy, access, and persistent-state assumptions without inventing additional buildings or a larger city. Ensure all quest/event anchors remain valid or correctly unavailable. Then checkpoint and update the completion audit.
+
+
+### Checkpoint R — Scenario-specific building occupancy/access matrix (2026-12-30)
+
+Completed the scenario building-state matrix for all 18 archetypes across the three existing starting scenarios.
+
+**File changed:**
+- WORLD_DISTRICT_BIBLE.md — added Section 13.2, an 18-row matrix across S01 Quiet Neighborhood, S02 Signs of Life and S03 Local Siege.
+
+**What the matrix now specifies:**
+- For each archetype: present/optional/absent status, initial occupancy or use, access condition and scenario-specific state assumptions.
+- Tier A anchors remain the authored city backbone, but their condition, occupancy, discovery and access are not conflated.
+- Tier B and Tier C types may be absent; no active quest/event can assume their existence.
+- The watch post and industrial shell are optional in all relevant scenarios; no security/military district or full factory interior is introduced.
+- Building condition and community operational state are explicitly independent. An Operational community does not imply every related building is intact or accessible.
+- World truth is distinct from player knowledge: a building can exist and have a known simulation state while remaining undiscovered to the player.
+- Seed variation cannot erase the starting home, add a fifth area, force an optional archetype, or silently reverse the authored scenario's main community state.
+- Destroyed/blocked buildings remain in their actual state; content is omitted, invalidated or redirected only to an already-existing valid anchor.
+
+**Content commit:**
+- 2a301b98b8141944784177fd67f74b9c52d97fea
+
+**Current status:** W2's scenario-specific community, cast, building, quest and event availability is now defined at the catalog level. Remaining W2 work is a final named-character crosswalk audit and the last narrative/world integration checks. W5 is in progress with the shared community-state vocabulary; economy, resource, governance and simulation baselines remain open. W1 remains in progress; W3, much of W4, W5, W6 and W7 remain incomplete. Full-game design remains NOT 100%. No implementation is authorized.
+
+**Exact next action:** perform a named-character integrity audit across all MQ/SQ/DE cards and all scenario matrices. Confirm each named character's role, community affiliation, knowledge boundary and availability match CHARACTER_BIBLE.md; remove any stale names/legacy factions or accidental hard prerequisites. Then checkpoint and update the completion audit.
