@@ -315,7 +315,7 @@ Each category needs only the properties that affect gameplay.
 ### 9.2 Equipment definition
 
 Recommended fields:
-- stable `equipment_id`;
+- stable equipment definition identity resolved through the owning item catalog `item_id` for carried/equippable equipment; an optional `equipment_profile_id` identifies behavior metadata only and must not create a second physical item identity. A separate equipment ID is permitted only for a non-inventory world device with an explicitly declared owner and catalog.
 - category, tags, and compatibility;
 - weight;
 - condition/degradation profile as static definition metadata; the live condition of each physical item instance is stored and mutated only by Inventory;
