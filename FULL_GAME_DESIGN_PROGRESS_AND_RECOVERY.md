@@ -2806,3 +2806,30 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** these W5 transition rules are reconciled at specification level; W5 remains open pending owner-document compatibility checks and W7 integration. W4 and W7 remain open; overall design is NOT 100%.
 
 **Exact next action:** audit Persistence/Save, Logistics/Travel, Shelter/Building and UI/Community for stable transition identity, atomic handoff, interruption/replay behavior and duplicate bed/supplier prevention.
+
+
+
+### Checkpoint BZ — W5 persistence and regional-travel ownership alignment (2026-12-30)
+
+**Work completed:**
+- Updated full-game persistence ownership to include primary membership, abstract sleeping-assignment reference, guest-host/support responsibility and travel-supply responsibility.
+- Added community admission, guest, bed assignment, support handoff, travel completion and dissolution to save safe transaction boundaries.
+- Updated regional population/travel accounting so each person has one movement state and one support owner. Travel alone does not transfer the supplier; an accepted handoff is required. Missing status does not silently release the bed or support obligation.
+- Confirmed bedroom/room archetypes remain spatial content; sleeping assignments are abstract capacity references, not individual furniture simulation.
+
+**Files changed:**
+- `SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md`
+- `WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md`
+- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md`
+- `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md`
+
+**Commits:**
+- Persistence ownership/boundaries: `ddc0dc0228038ceccf13e30afb934158d6627de3`
+- Regional population/travel: `318092069dae9b76facd61aa71bf5bc2ad07a71b`
+- Audit: df7b9a9f7ebe8399c7d0de6ca34f5d0f7598b58d
+
+**Validation:** static document-level review only; no runtime save/replay, travel simulation, UI or balance validation. Stable ID schema and exact idempotency-key format remain later technical integration work. No new physical beds, building archetypes or stock were introduced.
+
+**Status:** W5 ownership alignment is consistent at specification level, but W5 remains open pending UI/management readability, scenario validation and Product Owner review. W4/W7 remain open; overall design is NOT 100%.
+
+**Exact next action:** inspect the community-management UI contract and representative scenarios for actionable shortages/commitments without micromanagement; then prepare W5 closeout evidence and its remaining validation gates for W7.
