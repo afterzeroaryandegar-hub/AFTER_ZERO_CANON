@@ -512,6 +512,10 @@ Validate:
 - ID format and uniqueness;
 - reference existence;
 - item custody uniqueness;
+- knowledge holder-scope and holder-ID validity;
+- unique acquisition-event application and provenance-reference integrity;
+- supported knowledge-definition/version compatibility;
+- separation of personal learned knowledge, institutional custody, faction reports/beliefs and world truth;
 - resource quantity non-negativity;
 - transaction state consistency;
 - world/content version compatibility;
@@ -718,6 +722,7 @@ The restore contract must preserve the following distinctions and dependencies i
 - Food freshness: restore Economy/Storage's single food-batch freshness record and elapsed-exposure accumulator before dependent carried-food references; Inventory then restores physical quantity/custody and resolves its batch reference. No transfer or restore step restarts exposure.
 - District and generation: validate world ID, seed, scenario, generator/content versions, district definition/instance and authored/generated placement references before enabling regional activity. A changed generator cannot silently recreate or relocate a persisted instance.
 - Transaction integrity: all required owner, source, destination, definition/version and custody references validate before live mutation. A failed restore preserves the source generation and does not partially apply dependent state. Optional presentation or rumor references may be skipped only under their declared deterministic policy.
+- Knowledge and institutional records: restore character-held learned knowledge under Character/Progression, personal episodic memory/belief under Character/Social, institutional record custody/access under Community/Faction, and world/quest truth under Narrative/World. Validate exact holder IDs, knowledge definition/version, acquisition-event identity, provenance references and any required source record before dependent tasks resume. Do not grant knowledge to all community members during restore, replay teaching/study as new acquisition, or convert faction reports into personal procedural competence. Missing required references fail closed; optional presentation-only history may be skipped only under its declared policy.
 
 These are proposed full-game restore requirements. The approved MVP envelope, payload, synchronous behavior and restore order remain unchanged; this section does not authorize migrations or implementation.
 
