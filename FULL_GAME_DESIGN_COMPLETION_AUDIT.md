@@ -2451,7 +2451,7 @@ W5 receives full design-coverage credit because membership/guest/travel/supplier
 
 This point is earned by the complete explicit input contract, not by implementation or hardware testing.
 
-## 82. Current criterion score reconciliation — 91/100
+## 82. Historical criterion score reconciliation — 91/100 (superseded by §83)
 
 Following the W6.4 regrade in §81, the current authoritative workstream scores are:
 - W1 10/10
@@ -2465,7 +2465,7 @@ Following the W6.4 regrade in §81, the current authoritative workstream scores 
 
 W6.4 receives full credit because the PC-first keyboard/mouse and common-controller input contract now includes gameplay defaults, semantic abstraction, rebinding/conflict/reset, UI focus/navigation and context-safe behavior. Touch-first Android mapping and device/hardware tests remain separate later-platform/validation work.
 
-**Current status:** 91/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100 through 90/100 summaries are historical snapshots superseded by this current criterion table.
+**Historical status at that checkpoint:** 91/100 documented design coverage. This was superseded by the W2.4 regrade in §83; the current score is 92/100 with 8 points withheld.
 
 ## 83. Quest/event lifecycle and concurrency design-coverage regrade — W2.4 full credit
 
@@ -2479,4 +2479,20 @@ W6.4 receives full credit because the PC-first keyboard/mouse and common-control
 **Regrade:** W2.4 changes from 3/4 to **4/4**. W2 subtotal changes from 14/15 to **15/15**. Total documented design coverage changes from 91/100 to **92/100**, with **8 points withheld**. Runtime concurrency, race, save/load, failure-injection and player-comprehension tests remain required future QA; no execution or pass is claimed. All new arbitration rules remain Proposed and do not create a global linear quest chain or change MVP 0.1.
 
 This point is earned by explicit design coverage and acceptance criteria, not by tests that have not been run.
+
+## 84. Current criterion score reconciliation — 92/100
+
+Following the W2.4 regrade in §83, the current authoritative workstream scores are:
+- W1 10/10
+- W2 15/15
+- W3 19/20
+- W4 14/15
+- W5 15/15
+- W6 9/10
+- W7 10/15
+- **Total: 92/100; 8 points withheld.**
+
+W2.4 receives full credit because quest/event lifecycle, scenario adaptation, actor/building availability, required/optional dependency policy, reward ownership, concurrent arbitration, causal deduplication, stale-eligibility revalidation, deterministic ordering, restore behavior and acceptance cases are explicitly defined. Runtime tests remain a separate gate.
+
+**Current status:** 92/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100 through 91/100 summaries are historical snapshots superseded by this current criterion table.
 
