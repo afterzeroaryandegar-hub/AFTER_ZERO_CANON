@@ -1646,3 +1646,40 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Exact next action:** continue W3 by reconciling inventory/encumbrance with item weights and the economy's batch abstraction, then review vehicle movement/fuel interactions and combat movement modifiers. Preserve the current 20 kg + 10 kg and encumbrance thresholds as Proposed; identify only actual contradictions. Commit and checkpoint any source correction.
 **Status:** W3 remains partial; overall design remains NOT 100%. No implementation or Godot work is authorized.
+
+
+### Checkpoint AM — Inventory weight, vehicle cargo and combat movement integration (2026-12-30)
+
+**Work completed:**
+1. Audited ITEM_RESOURCE_CONTENT_CATALOG.md Section 6.12 against GDD carry rules. Confirmed the 20 kg base capacity, one equipped backpack adding +10 kg while its own 1 kg remains counted, one active backpack bonus, 10% speed reduction above capacity through 125%, and 25% reduction plus fast-movement lock above 125%. All 50 item definitions have standardized kg weights and stack limits; no slot/volume inventory exists.
+2. Found and corrected a roster arithmetic/documentation typo: Medical and Care contained four actual item definitions, not five. Its category heading now says 4. Total remains 50 (8+4+11+4+7+6+5+5); no item was added or removed.
+3. Clarified vehicle cargo accounting: fuel already in a vehicle tank is not cargo; portable fuel containers carried in the cabin/cargo area count against cargo capacity using their standard item weight. Refueling is an atomic transfer and cannot duplicate fuel.
+4. Added a small, explicit Proposed aiming movement baseline to Combat: compact firearm aiming -10%; long firearm aiming -15%; no passive penalty while lowered; melee has no continuous ready-state penalty; modifiers do not alter Fatigue and combine multiplicatively with encumbrance. Values remain Proposed, not Canon.
+
+**Why these choices:**
+- The item roster already assigns meaningful physical weight to weapons, gear and the backpack; a second passive movement penalty for a lowered weapon would double-charge weight without a distinct decision.
+- Aiming penalties distinguish the compact and long firearm roles at the moment they provide tactical reach/accuracy. This is more legible than permanent handling penalties.
+- Fuel in tank and portable fuel cargo are distinct custody states; explicit accounting prevents both cargo double-counting and fuel duplication.
+
+**Files changed:**
+- ITEM_RESOURCE_CONTENT_CATALOG.md — corrected medical category count.
+- VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md — clarified tank fuel versus cargo weight.
+- COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md — proposed aiming movement modifiers.
+
+**Content commits:**
+- Item roster count correction: 86711ca10fbedf7e896c889b2689ac04d0065dfe
+- Vehicle fuel/cargo accounting clarification: 621588e77c701f65dda4f35221b10577dd8b63ed
+- Combat aiming movement baseline: 2784ef279534f9e30a1b70987bb1a5c0f4dfbe9c
+
+**Latest source blobs after edits:**
+- Item catalog: b69103e967329242c9a43cd4c10ce8ad9004add3
+- Vehicle design: 3ce25d2c54544855189d65c771b31d34972a1a3c
+- Combat design: d2e2f4599c6c5ccb2972e5e1077defd18f2dfbcc
+- GDD reviewed: c66df3c32bb614a1f1a6a403fed8e7bb9c517b49
+- Recovery log before checkpoint: b8aea1d9e17b8bcfa4d6beccbc4b9ea6429ee0a2
+- Completion audit before checkpoint: 6e50d9dd122f28a756e48e24d44576c62d892147
+
+**Audit result:** no conflict was found between standardized carried-item weights, player encumbrance thresholds, vehicle cargo capacity/fuel rules, or the existing no-extra-stamina design. Vehicle capacity, consumption and cargo modifiers remain Proposed. Combat aiming modifiers are new Proposed values only; final Product Owner approval is still required with the full design review.
+
+**Exact next action:** continue W3 by checking whether protective equipment, injury modifiers, terrain/weather and fatigue apply overlapping movement penalties. Establish a single readable movement-modifier ownership/stacking rule; then audit vehicle condition/repair and fuel range against economy stock units. Do not implement.
+**Status:** W3 remains partial; W4/W5 integration still requires W7 final validation; W1/W2/W6/W7 remain open. Overall design NOT 100% complete. No implementation/Godot work is authorized.
