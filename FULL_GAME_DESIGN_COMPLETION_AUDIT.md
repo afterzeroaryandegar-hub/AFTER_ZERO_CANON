@@ -1535,3 +1535,13 @@ A targeted static cross-document review produced the following findings:
 5. Ownership remains separated: Vehicle owns physical vehicle state; Regional Simulation owns journey progress and outcome provenance; Inventory owns physical cargo quantity/custody; Economy/Storage owns site stock, reservations and transfer accounting. One journey cannot be advanced by both local and abstract simulation.
 
 **Evidence boundary:** targeted static identifier inventory and owner-text reconciliation only. No exhaustive global reference scan, executable resolver, transaction replay, local/abstract travel transition test, save/load, migration, runtime, playtest or performance test was run. All full-game additions remain Proposed and MVP 0.1 remains unchanged.
+
+---
+
+## 19. Active item-definition reference crosswalk — targeted static pass, PROPOSED
+
+The 50 unique active item/resource definitions in ITEM_RESOURCE_CONTENT_CATALOG.md §6.6 were compared with item.* references in five consumer specifications: Crafting/Construction, Vehicle, Economy/Trade, Agriculture/Husbandry and Survival/Health. All references in the checked set resolved to the active owner roster; no unresolved or retired item ID was detected. Consumer reference counts were 16, 7, 10, 5 and 14 respectively (overlapping sets; not additive).
+
+The Main Quest and Side Quest/Dynamic Event catalogs contained no literal item.* tokens in this scan. This is not itself a gap: rewards and consequences must resolve through their declared domain transaction owners rather than creating a second item authority in narrative documents.
+
+**Evidence boundary:** text-token comparison against the active catalog section only. No exhaustive all-file reference scan, typed schema validation, recipe execution, loot-generation check, transaction replay, runtime, save/load, migration, balance test or playtest was run. The result is targeted evidence, not proof of full catalog correctness or production readiness.
