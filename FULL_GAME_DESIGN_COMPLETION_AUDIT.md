@@ -1562,3 +1562,13 @@ A targeted numeric cross-check found the current Agriculture/Economy planning ar
 4. A crop cycle can exceed the 8 FDSU on-site combined stock cap. The design already requires valid partial harvest/transfer or leaves output unharvested; it must not overfill storage or delete output.
 
 **Evidence boundary:** arithmetic and source-text review only. These production quantities remain Proposed and require balance validation. No agronomy/nutrition review, simulation, playtest, runtime or performance test was run.
+
+---
+
+## 23. Community reserve and usable-supply accounting — targeted, PROPOSED
+
+At the 22-person initial planning baseline, Economy's 1 FDSU + 1 WDSU per adult-day implies 22 of each per day and a two-day protected reserve of 44 FDSU + 44 WDSU (88 L safe water). Community site stock at 2–4 of each unit per assigned adult gives 44–88 units at 22 people, matching a two-to-four-day reserve envelope. At the 32-person upper opening envelope (28 community members plus four hosted/transient survivors), the two-day reserve scales to 64 FDSU and 64 WDSU; hosted people must be included in demand.
+
+Economy §7.1.2 now defines usable-supply gating: Fresh/Use Soon perishable food counts; Spoiled/Unsafe food contributes zero; raw ingredients are potential supply only with valid processing; WDSU excludes untreated/animal-care-only water and reserved or in-transit stock. Agricultural and animal-care water remains a separate physical-litre production draw, not a second human WDSU debit.
+
+**Evidence boundary:** arithmetic and document-level ownership/state review only. No scenario stock simulation, spoilage simulation, reserve-coverage playtest, nutrition validation or runtime test was run. FDSU/WDSU and stock bands remain Proposed.
