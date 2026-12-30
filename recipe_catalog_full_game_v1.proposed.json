@@ -58,7 +58,81 @@
         "Crafting §§5.1–6.1",
         "Crafting §19"
       ],
-      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation."
+      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation.",
+      "input_requirements": [
+        {
+          "requirement_id": "ingredient",
+          "mode": "REQUIRED",
+          "items": [
+            {
+              "item_id": "item.food.raw.ingredient",
+              "quantity": {
+                "value": 1,
+                "unit": "batch",
+                "unit_status": "PROPOSED_SOURCE_WORDING"
+              },
+              "condition": null
+            }
+          ]
+        },
+        {
+          "requirement_id": "water_and_fuel",
+          "mode": "ONE_OF_BRANCHES",
+          "branches": [
+            {
+              "branch_id": "treated_water",
+              "requirements": [
+                {
+                  "item_id": "item.water.treated",
+                  "quantity": {
+                    "value": 1,
+                    "unit": "bottle",
+                    "unit_status": "PROPOSED_SOURCE_WORDING"
+                  },
+                  "condition": "Water authority has committed a valid safe-treatment result."
+                }
+              ]
+            },
+            {
+              "branch_id": "packaged_safe_water",
+              "requirements": [
+                {
+                  "item_id": "item.water.safe.drink",
+                  "quantity": {
+                    "value": 1,
+                    "unit": "bottle",
+                    "unit_status": "PROPOSED_SOURCE_WORDING"
+                  },
+                  "condition": null
+                },
+                {
+                  "item_id": "item.material.fuel",
+                  "quantity": {
+                    "value": 0.1,
+                    "unit": "fuel_unit",
+                    "unit_status": "PROPOSED_SOURCE_WORDING"
+                  },
+                  "condition": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "output_spec": {
+        "kind": "ITEM_BATCH",
+        "items": [
+          {
+            "item_id": "item.food.prepared.meal",
+            "quantity": {
+              "value": 1,
+              "unit": "package",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            },
+            "condition": "Ingredient is not Spoiled/Unsafe and selected water has valid safe provenance."
+          }
+        ]
+      }
     },
     {
       "recipe_id": "RCP_WATER_TREAT_01",
@@ -103,7 +177,47 @@
         "Crafting §§5.1–6.1",
         "Crafting §19"
       ],
-      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation."
+      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation.",
+      "input_requirements": [
+        {
+          "requirement_id": "water_and_fuel",
+          "mode": "ALL",
+          "items": [
+            {
+              "item_id": "item.water.untreated",
+              "quantity": {
+                "value": 2,
+                "unit": "unit",
+                "unit_status": "PROPOSED_SOURCE_WORDING"
+              },
+              "condition": null
+            },
+            {
+              "item_id": "item.material.fuel",
+              "quantity": {
+                "value": 0.25,
+                "unit": "fuel_unit",
+                "unit_status": "PROPOSED_SOURCE_WORDING"
+              },
+              "condition": null
+            }
+          ]
+        }
+      ],
+      "output_spec": {
+        "kind": "ITEM_BATCH",
+        "items": [
+          {
+            "item_id": "item.water.treated",
+            "quantity": {
+              "value": 2,
+              "unit": "unit",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            },
+            "condition": "Commit only after authoritative Water treatment/safety validation; retain source and treatment provenance."
+          }
+        ]
+      }
     },
     {
       "recipe_id": "RCP_FOOD_PRESERVE_01",
@@ -148,7 +262,47 @@
         "Crafting §§5.1–6.1",
         "Crafting §19"
       ],
-      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation."
+      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation.",
+      "input_requirements": [
+        {
+          "requirement_id": "produce_and_fuel",
+          "mode": "ALL",
+          "items": [
+            {
+              "item_id": "item.food.fresh.produce",
+              "quantity": {
+                "value": 2,
+                "unit": "batch",
+                "unit_status": "PROPOSED_SOURCE_WORDING"
+              },
+              "condition": "Accept Fresh or Use Soon; reject Spoiled/Unsafe."
+            },
+            {
+              "item_id": "item.material.fuel",
+              "quantity": {
+                "value": 0.25,
+                "unit": "fuel_unit",
+                "unit_status": "PROPOSED_SOURCE_WORDING"
+              },
+              "condition": null
+            }
+          ]
+        }
+      ],
+      "output_spec": {
+        "kind": "ITEM_BATCH",
+        "items": [
+          {
+            "item_id": "item.food.preserved",
+            "quantity": {
+              "value": 2,
+              "unit": "package",
+              "unit_status": "PROPOSED_SOURCE_WORDING"
+            },
+            "condition": "No additional food quantity or nutrition/quality bonus is created."
+          }
+        ]
+      }
     },
     {
       "recipe_id": "RCP_TOOL_REPAIR_01",
@@ -192,7 +346,44 @@
         "Crafting §§5.1–6.1",
         "Crafting §19"
       ],
-      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation."
+      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation.",
+      "input_requirements": [
+        {
+          "requirement_id": "repair_materials",
+          "mode": "ALL",
+          "items": [
+            {
+              "item_id": "item.material.mechanical",
+              "quantity": {
+                "value": 1,
+                "unit": "component_pack",
+                "unit_status": "PROPOSED_SOURCE_WORDING"
+              },
+              "condition": null
+            },
+            {
+              "item_id": "item.material.lubricant",
+              "quantity": {
+                "value": 0.1,
+                "unit": "lubricant_unit",
+                "unit_status": "PROPOSED_SOURCE_WORDING"
+              },
+              "condition": null
+            }
+          ]
+        }
+      ],
+      "output_spec": {
+        "kind": "TARGET_EFFECT",
+        "target": {
+          "target_class": "SUPPORTED_GENERAL_CUTTING_FASTENING_OR_AGRICULTURAL_TOOL",
+          "target_count": 1
+        },
+        "effect": {
+          "effect_id": "RESTORE_CONDITION_BAND",
+          "maximum_bands": 1
+        }
+      }
     },
     {
       "recipe_id": "RCP_WORKSHOP_REPAIR_01",
@@ -241,7 +432,65 @@
         "Crafting §§5.1–6.1",
         "Crafting §19"
       ],
-      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation."
+      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation.",
+      "input_requirements": [
+        {
+          "requirement_id": "metal_component",
+          "mode": "REQUIRED",
+          "items": [
+            {
+              "item_id": "item.material.metal.component",
+              "quantity": {
+                "value": 1,
+                "unit": "component_pack",
+                "unit_status": "PROPOSED_SOURCE_WORDING"
+              },
+              "condition": null
+            }
+          ]
+        },
+        {
+          "requirement_id": "target_subsystem_set",
+          "mode": "TARGET_PROFILE_DECLARED_SET",
+          "selection_rule": "Consume exactly the subsystem pack set declared by the supported target profile: one compatible mechanical OR electrical pack; consume both only when that target profile explicitly requires both.",
+          "items": [
+            {
+              "item_id": "item.material.mechanical",
+              "quantity": {
+                "value": 1,
+                "unit": "subsystem_pack",
+                "unit_status": "PROPOSED_SOURCE_WORDING"
+              },
+              "condition": null
+            },
+            {
+              "item_id": "item.material.electrical",
+              "quantity": {
+                "value": 1,
+                "unit": "subsystem_pack",
+                "unit_status": "PROPOSED_SOURCE_WORDING"
+              },
+              "condition": null
+            }
+          ]
+        }
+      ],
+      "output_spec": {
+        "kind": "TARGET_EFFECT",
+        "target": {
+          "target_items": [
+            "item.utility.light.portable",
+            "item.utility.communication.local"
+          ],
+          "target_count": 1,
+          "requires_declared_subsystem_profile": true
+        },
+        "effect": {
+          "effect_id": "CLEAR_DIAGNOSED_FUNCTIONAL_FAULT",
+          "maximum_faults": 1,
+          "requires_explicitly_repairable_fault": true
+        }
+      }
     },
     {
       "recipe_id": "RCP_WEAPON_MAINT_01",
@@ -285,7 +534,47 @@
         "Crafting §§5.1–6.1",
         "Crafting §19"
       ],
-      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation."
+      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation.",
+      "input_requirements": [
+        {
+          "requirement_id": "maintenance_materials",
+          "mode": "ALL",
+          "items": [
+            {
+              "item_id": "item.material.metal.component",
+              "quantity": {
+                "value": 1,
+                "unit": "component_pack",
+                "unit_status": "PROPOSED_SOURCE_WORDING"
+              },
+              "condition": null
+            },
+            {
+              "item_id": "item.material.lubricant",
+              "quantity": {
+                "value": 0.1,
+                "unit": "lubricant_unit",
+                "unit_status": "PROPOSED_SOURCE_WORDING"
+              },
+              "condition": null
+            }
+          ]
+        }
+      ],
+      "output_spec": {
+        "kind": "TARGET_EFFECT",
+        "target": {
+          "target_class": "SUPPORTED_EXISTING_WEAPON",
+          "target_count": 1
+        },
+        "effect": {
+          "effect_id": "RESTORE_CONDITION_BAND",
+          "maximum_bands": 1
+        },
+        "exclusions": [
+          "No new weapon or ammunition output."
+        ]
+      }
     },
     {
       "recipe_id": "RCP_GEAR_REPAIR_01",
@@ -329,7 +618,45 @@
         "Crafting §§5.1–6.1",
         "Crafting §19"
       ],
-      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation."
+      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation.",
+      "input_requirements": [
+        {
+          "requirement_id": "gear_repair_materials",
+          "mode": "ALL",
+          "items": [
+            {
+              "item_id": "item.material.textile",
+              "quantity": {
+                "value": 1,
+                "unit": "bundle",
+                "unit_status": "PROPOSED_SOURCE_WORDING"
+              },
+              "condition": null
+            },
+            {
+              "item_id": "item.material.fastener",
+              "quantity": {
+                "value": 0.5,
+                "unit": "fastener_unit",
+                "unit_status": "PROPOSED_SOURCE_WORDING"
+              },
+              "condition": null
+            }
+          ]
+        }
+      ],
+      "output_spec": {
+        "kind": "TARGET_EFFECT",
+        "target": {
+          "target_class": "SUPPORTED_HEAD_OR_BODY_PROTECTIVE_GEAR",
+          "target_count": 1,
+          "requires_declared_textile_fastener_compatibility": true
+        },
+        "effect": {
+          "effect_id": "RESTORE_CONDITION_BAND",
+          "maximum_bands": 1
+        }
+      }
     },
     {
       "recipe_id": "RCP_SHELTER_BUILD_01",
@@ -373,7 +700,39 @@
         "Crafting §§5.1–6.1",
         "Crafting §19"
       ],
-      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation."
+      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation.",
+      "input_requirements": [
+        {
+          "requirement_id": "construction_materials",
+          "mode": "ALL",
+          "items": [
+            {
+              "item_id": "item.material.wood.processed",
+              "quantity": {
+                "value": 2,
+                "unit": "bundle",
+                "unit_status": "PROPOSED_SOURCE_WORDING"
+              },
+              "condition": null
+            },
+            {
+              "item_id": "item.material.fastener",
+              "quantity": {
+                "value": 1,
+                "unit": "fastener_unit",
+                "unit_status": "PROPOSED_SOURCE_WORDING"
+              },
+              "condition": null
+            }
+          ]
+        }
+      ],
+      "output_spec": {
+        "kind": "MODULE_INSTANCE",
+        "module_id": "construction.module.def.defense.barrier_segment",
+        "quantity": 1,
+        "condition": "Valid site and all Construction placement checks pass; module definition owns initial integrity/host compatibility."
+      }
     },
     {
       "recipe_id": "RCP_COMPOST_PLOT_01",
@@ -415,7 +774,40 @@
         "Crafting §§5.1–6.1",
         "Crafting §19"
       ],
-      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation."
+      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation.",
+      "input_requirements": [
+        {
+          "requirement_id": "compost_input",
+          "mode": "REQUIRED",
+          "items": [
+            {
+              "item_id": "item.agriculture.compost",
+              "quantity": {
+                "value": 1,
+                "unit": "sack",
+                "unit_status": "PROPOSED_SOURCE_WORDING"
+              },
+              "condition": null
+            }
+          ]
+        }
+      ],
+      "output_spec": {
+        "kind": "TARGET_STATE_TRANSITION",
+        "target": {
+          "target_class": "ELIGIBLE_STANDARD_SMALL_AGRICULTURAL_PLOT",
+          "target_count": 1
+        },
+        "effect": {
+          "effect_id": "SET_PREPARED_FOR_NEXT_ELIGIBLE_PLANTING_CYCLE"
+        },
+        "item_output": false
+      }
     }
-  ]
+  ],
+  "typed_quantity_contract": {
+    "schema_version": 1,
+    "quantity_unit_note": "Units preserve the exact unit wording used by the source crosswalk (batch, bottle, unit, fuel_unit, component_pack, subsystem_pack, package, bundle, lubricant_unit, fastener_unit, sack). They are not converted to SI volume/mass or assumed to be interchangeable item-stack units. Unit conversion/normalization remains UNKNOWN unless an owning catalog defines it.",
+    "alternative_policy": "Only source-authored alternatives are represented. No implicit substitutes are permitted."
+  }
 }
