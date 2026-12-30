@@ -393,7 +393,7 @@ This is the selected compact full-game content roster for design review. It repl
 | item.water.untreated | Untreated water | Requires authoritative safety/contamination state; never silently treated as safe. |
 | item.water.treated | Treated water | Safe only after a valid treatment process and recorded state. |
 
-#### B. Medical and care — 5 definitions
+#### B. Medical and care — 4 definitions
 
 | Proposed ID | Display/function identity | Key rule |
 |---|---|---|
