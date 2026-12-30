@@ -462,7 +462,7 @@ Validates navigation, visibility, interactions, save/restore, fairness, localiza
 - Which existing landmarks are unique authored assets.
 - Modular room kits and which Tier B layouts receive limited floor variants.
 - Which Tier A interiors need unique authored room graphs.
-- Quest/event occupancy and access states for the existing roster.
+- Runtime/seed-specific instance occupancy, access, damage and quest/event bindings within the existing roster. Scenario-level starting rules are specified in `WORLD_DISTRICT_BIBLE.md` §13.2, with content fallbacks in `MAIN_QUEST_CATALOG.md` §5.1 and `SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md` §10.1.
 - Resource distribution by valid world seed.
 - Target density and performance budget by area.
 - Any authored destruction set-piece with a clear gameplay purpose.
