@@ -2728,3 +2728,29 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W5 is substantially integrated but not closed. Remaining W5 work: verify population/needs/autonomy and reserve rules; validate the bounded management/UI model; check trade, agreements and resource transaction constraints; then run W7 whole-design integration. W4 remains open pending review/validation; W7 remains open; overall design is NOT 100%.
 
 **Exact next action:** inspect the remaining Community Simulation and Economy open-work items and ownership contracts, reconcile any contradictions with GDD and the cross-system matrix, and then prepare the W5 closeout evidence list. Keep Proposed values distinct from approved Canon.
+
+
+### Checkpoint BW — W5 economy and service-agreement integration (2026-12-30)
+
+**Work completed:**
+- Rewrote Economy §22 as a recommendation/validation register: barter-first exchange; agreement-specific qualitative value references; service exchange as a bounded work agreement; production release sequencing separated from product design; remaining catalog, stock, freshness and transaction checks classified as validation gates.
+- Corrected the Economy overview to reflect the current barter recommendation rather than listing currency conventions as entirely unresolved.
+- Added Cross-System Ownership Matrix §5.7 for service exchange: Economy owns accepted agreements/obligations/resource reservations; the relevant service domain owns fulfillment; Character owns capability and availability; Time owns duration/deadlines. Explicitly prohibits service agreements from creating stock or promising unavailable capability.
+- Ran targeted stale-wording checks across GDD, Community Simulation, Economy and the W5 packet. No stale three-to-four/four-primary-community language remains in the checked GDD/community/packet files. Player-created community remains a later player-driven state.
+
+**Files changed:**
+- `ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md`
+- `CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md`
+- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md`
+
+**Commits:**
+- Economy open-work and service exchange register: `dad85c5b919c08b8a8d714423df1ac94cd6af385`
+- Economy overview correction: `49b7e1834e0d3e662798823302805d07dbbb17e6`
+- Service exchange ownership contract: `b530878813a0a200052c100ab4ec49ee04db5a7a`
+- Audit update: `b4bb62f896b6377b00aa12b6de50d9ecfeca9a0d`
+
+**Validation:** static document review only. No service simulation, economy balance, UI usability, performance or Product Owner approval is claimed.
+
+**Status:** W5 is substantially integrated at specification level but remains open pending validation of proposed population/needs/autonomy and reserves, management UI/readability, service/trade transaction behavior, and W7 whole-design integration. W4 and W7 remain open; overall design is NOT 100%.
+
+**Exact next action:** perform a W5 cross-reference audit of population, daily needs, reserves, autonomy, recruitment, membership and player-created community state across GDD, Community Simulation and Economy. Resolve only actual contradictions; do not add new systems or expand MVP.
