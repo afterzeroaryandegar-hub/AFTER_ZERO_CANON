@@ -179,6 +179,17 @@ def main() -> int:
     if not used_rooms.issubset(known_rooms):
         errors.append(f"graph templates reference unknown room archetypes: {sorted(used_rooms-known_rooms)}")
 
+    landmark_section = section(building_doc, "### 8.1 Landmark roles", "### 8.2 POI roles")
+    poi_section = section(building_doc, "### 8.2 POI roles — Proposed definition roster", "### 8.2.1 Landmark/POI identity and placement boundary")
+    landmark_ids = id_set(r"landmark\.def\.[a-z.]+", landmark_section)
+    poi_ids = id_set(r"poi\.def\.[a-z.]+", poi_section)
+    if len(known_rooms) != 23:
+        errors.append(f"expected 23 semantic room archetypes; found {len(known_rooms)}")
+    if len(landmark_ids) != 9:
+        errors.append(f"expected 9 landmark definition IDs; found {len(landmark_ids)}")
+    if len(poi_ids) != 10:
+        errors.append(f"expected 10 POI definition IDs; found {len(poi_ids)}")
+
     graph_export_records = building_graph_export_data.get("graphs", [])
     graph_export_building_ids = [record.get("building_definition_id") for record in graph_export_records]
     graph_export_ids = [record.get("graph_id") for record in graph_export_records]
