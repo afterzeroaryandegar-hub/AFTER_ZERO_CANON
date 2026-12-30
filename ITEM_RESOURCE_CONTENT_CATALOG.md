@@ -555,13 +555,40 @@ The earlier candidate rows in Sections 6.1–6.5 are preserved for traceability.
 | item.agriculture.compost | Retain as item.agriculture.compost. |
 | item.food.harvest.produce | Map to item.food.fresh.produce. |
 | item.animal.feed.generic | Map to item.animal.feed. |
-| item.animal.product.raw | Retired as a generic output; use a supported animal-product identity such as egg or milk. |
+| item.animal.product.raw | Retired as a generic output; poultry/goat outputs use egg or milk. Any future meat output would use raw-ingredient provenance only after separate approval. |
 | item.tool.basic.utility | Map to item.tool.hand.general. |
 | item.weapon.mvp.basic | Retired as a generic full-game definition; the MVP may select one concrete approved item independently. |
 | item.material.common.salvage | A loot/container bundle or economy stock abstraction, not an additional item definition. |
 | item.utility.container | A searchable-container/world-object definition, not a carried item. |
 
 A retired candidate may remain in old notes but must not be instantiated as an additional active definition. Once any active ID is used in persistent content, changes follow the versioned identity contract.
+
+### 6.11 Domain archetype and output crosswalk
+
+The following crosswalk prevents the domain systems from creating duplicate item identities:
+
+| Domain archetype / action | Shared item/resource ID(s) | Rule |
+|---|---|---|
+| WPN_MELEE_IMPROVISED | item.weapon.melee.improvised | Combat owns handling/damage; Inventory owns the physical instance. |
+| WPN_MELEE_UTILITY | item.weapon.melee.utility | Same physical tool condition is shared between work and combat. |
+| WPN_MELEE_PURPOSE | item.weapon.melee.purpose | No separate item ID for cosmetic/trim variants. |
+| WPN_FIREARM_COMPACT | item.weapon.firearm.compact | Compact role only; compatibility declared in Combat. |
+| WPN_FIREARM_LONG | item.weapon.firearm.long | Long role only; compatibility declared in Combat. |
+| AMMO_COMPACT / AMMO_LONG | item.ammo.compact / item.ammo.long | Combat validates exact weapon compatibility. |
+| CROP_POTATO / CROP_CABBAGE / CROP_TOMATO | item.food.fresh.produce; item.food.preserved | Crop identity and harvest batch state are metadata, not new item IDs. |
+| CROP_BEAN | item.food.fresh.produce; item.food.preserved | Fresh/dried state is batch metadata and processing state. |
+| ANM_POULTRY | item.animal.product.egg | Eggs only in the baseline husbandry roster; no slaughter/meat output. |
+| ANM_GOAT | item.animal.product.milk | Milk only in the baseline husbandry roster; no slaughter/meat output. |
+| Crop seed batches | item.agriculture.seed.batch | Crop species is a batch metadata field. |
+| Soil amendment | item.agriculture.compost | Agriculture owns production/application state. |
+| Animal feed | item.animal.feed | Compatible with the two selected animal groups; no additional feed item family. |
+| Meal preparation | item.food.prepared.meal | Recipe output; inputs must be reserved and consumed atomically. |
+| Water treatment | item.water.treated | Becomes safe only after the water system validates the treatment result. |
+| Food preservation | item.food.preserved | Changes preservation/quality state; does not create food quantity. |
+| Vehicle repair | item.material.mechanical; item.material.metal.component; item.material.electrical; item.utility.battery; item.material.glass; item.material.lubricant | Reuses shared materials; no vehicle-only parts catalog. |
+| Vehicle fuel | item.material.fuel | Shared common vehicle-fuel family for the three baseline vehicle archetypes. |
+
+No domain system may silently create a new item ID where a shared item and metadata profile already cover the use.
 
 ## 7. Consumable effect profiles
 
