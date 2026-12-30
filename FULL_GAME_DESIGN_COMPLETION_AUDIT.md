@@ -1222,6 +1222,36 @@ Updated Community Simulation §21 to clarify that its bounded W5 recommendations
 **Validation:** targeted static document cross-check only. No executable transaction/replay, save/load, failure-injection, scenario simulation or playtest validation. Full-game contracts remain Proposed where marked; overall GDD remains NOT 100%.
 
 
+### 3.80 W4/W5 production-water input profiles bounded (2026-12-30)
+
+- Closed the previously unbounded Agriculture/Economy water-input design gap at specification level.
+- Agriculture §6.6.1 proposes 250 L per standard plot per rolling seven in-game days of active growth, shared initially by all four crop archetypes. Effective rainfall reduces demand by 0%, 25% or 50%, capped at 50%; rainfall does not create stock.
+- Agriculture §8.5.2 proposes 2 L/day for one 4–6-bird poultry group and 8 L/day for one two-goat group. Animal-care water is group-level and does not count as human-safe WDSU unless independently validated.
+- Economy §7.1.2 now specifies physical-litre accounting for production water, with source/quality/reservation/draw ownership and explicit anti-double-counting rules. Collected rainwater requires a separate capture/storage transaction.
+- WDSU remains 2.0 L of safe human drinking-water equivalent per supported adult-day. Production water is a separate physical draw; it is not silently folded into daily drinking demand.
+
+**Files changed:** AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md; ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md; W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md.
+
+**Commits:** Agriculture afb3efa9ff7d4fc3734ffc557e61a44460e8c365; Economy (recorded in Recovery checkpoint BAB); W7 621f722a759dbdb2c9bb60f87bd0e17462441d04.
+
+**Validation:** targeted static cross-document units/ownership review only. No water simulation, crop/animal balance, weather/hydrology model, seed-level resource simulation or Product Owner approval. The values and rainfall offsets remain Proposed; no MVP change.
+
+**Status:** W4's roster and production-water input contracts are now design-specified at the documented level. Quantitative balance and production evidence remain open. W7 remains in progress; the 100-point checklist is still unscored pending criterion-level evidence grading. Overall full-game design remains NOT 100%.
+
+
+### 3.81 Criterion-level W1–W7 evidence grading (2026-12-30)
+
+- Replaced the unscored 100-point denominator with criterion-level rows that record maximum points, earned points, evidence source sections and withheld-credit rationale.
+- Documented design-coverage score: W1 10/10; W2 12/15; W3 16/20; W4 12/15; W5 11/15; W6 8/10; W7 10/15. Total: **79/100 points**.
+- Proposed content may earn design-coverage points only when its rule/contract is explicit. This score does not represent Product Owner approval, implementation, balance validation, QA, playtest, usability, performance or release readiness.
+- 21 points remain withheld for identified gaps: proposed cast/ending detail; selected numeric/balance/tuning work; incomplete content-field and scenario validation; governance/economy balance; concrete control and asset mapping; and remaining field-level persistence/transaction/interface closure.
+- W7 pass 12 records the grading method and outcome. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%.
+
+**Files changed:** FULL_GAME_DESIGN_COMPLETION_AUDIT.md; W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md.
+
+**Validation:** source-section/document review only. No executable or production evidence was counted. No MVP scope change.
+
+
 ## 4. Evidence-weighted full-game design closure checklist
 
 This checklist defines the denominator for a future completion score. Weights total 100 points. A point is earned only when the stated document evidence is present, internally consistent and traceable; a Proposed value can earn design-coverage credit but never approval or production-evidence credit. No score is reported in this pass because the detailed subcriteria have not all been individually graded.
@@ -1291,7 +1321,7 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 | W7.2 Single-writer ownership and state boundaries | 3 | 3 | Ownership Matrix §§3–5; Persistence §4; Economy §17; W7 passes 6–9. |
 | W7.3 Transaction identity, atomicity, replay and failure semantics | 3 | 2 | Ownership Matrix §5; Persistence §§5, 11; reward/lifecycle contracts exist, but exact field schemas and failure-injection evidence remain open. |
 | W7.4 Persistence, restore ordering and content compatibility | 3 | 2 | Persistence §§5–10; Ownership Matrix §§6–8; conceptual contracts exist, but full field-level registry and executable restore compatibility are not demonstrated. |
-| W7.5 Gap classification, ownership and closure gates | 3 | 1 | W7 dossier passes 1–11; Audit/Recovery track major gaps, but final exhaustive interface/reference sweep and complete criterion closure remain open. |
+| W7.5 Gap classification, ownership and closure gates | 3 | 1 | W7 dossier passes 1–12; Audit/Recovery track major gaps, but final exhaustive interface/reference sweep and complete criterion closure remain open. |
 | **W7 subtotal** | **15** | **10** | |
 | **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **79** | **79 points earned; 21 withheld against the criterion-level evidence above.** |
 
@@ -1303,33 +1333,3 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 - Product Owner approval and production evidence remain separate gates. The 79 points must not be read as overall project completion or as closure of those gates.
 
 **Current scoring:** 79/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
-
-
-### 3.80 W4/W5 production-water input profiles bounded (2026-12-30)
-
-- Closed the previously unbounded Agriculture/Economy water-input design gap at specification level.
-- Agriculture §6.6.1 proposes 250 L per standard plot per rolling seven in-game days of active growth, shared initially by all four crop archetypes. Effective rainfall reduces demand by 0%, 25% or 50%, capped at 50%; rainfall does not create stock.
-- Agriculture §8.5.2 proposes 2 L/day for one 4–6-bird poultry group and 8 L/day for one two-goat group. Animal-care water is group-level and does not count as human-safe WDSU unless independently validated.
-- Economy §7.1.2 now specifies physical-litre accounting for production water, with source/quality/reservation/draw ownership and explicit anti-double-counting rules. Collected rainwater requires a separate capture/storage transaction.
-- WDSU remains 2.0 L of safe human drinking-water equivalent per supported adult-day. Production water is a separate physical draw; it is not silently folded into daily drinking demand.
-
-**Files changed:** AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md; ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md; W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md.
-
-**Commits:** Agriculture afb3efa9ff7d4fc3734ffc557e61a44460e8c365; Economy (recorded in Recovery checkpoint BAB); W7 621f722a759dbdb2c9bb60f87bd0e17462441d04.
-
-**Validation:** targeted static cross-document units/ownership review only. No water simulation, crop/animal balance, weather/hydrology model, seed-level resource simulation or Product Owner approval. The values and rainfall offsets remain Proposed; no MVP change.
-
-**Status:** W4's roster and production-water input contracts are now design-specified at the documented level. Quantitative balance and production evidence remain open. W7 remains in progress; the 100-point checklist is still unscored pending criterion-level evidence grading. Overall full-game design remains NOT 100%.
-
-
-### 3.81 Criterion-level W1–W7 evidence grading (2026-12-30)
-
-- Replaced the unscored 100-point denominator with criterion-level rows that record maximum points, earned points, evidence source sections and withheld-credit rationale.
-- Documented design-coverage score: W1 10/10; W2 12/15; W3 16/20; W4 12/15; W5 11/15; W6 8/10; W7 10/15. Total: **79/100 points**.
-- Proposed content may earn design-coverage points only when its rule/contract is explicit. This score does not represent Product Owner approval, implementation, balance validation, QA, playtest, usability, performance or release readiness.
-- 21 points remain withheld for identified gaps: proposed cast/ending detail; selected numeric/balance/tuning work; incomplete content-field and scenario validation; governance/economy balance; concrete control and asset mapping; and remaining field-level persistence/transaction/interface closure.
-- W7 pass 12 records the grading method and outcome. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%.
-
-**Files changed:** FULL_GAME_DESIGN_COMPLETION_AUDIT.md; W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md.
-
-**Validation:** source-section/document review only. No executable or production evidence was counted. No MVP scope change.
