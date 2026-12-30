@@ -706,11 +706,11 @@ This is a first quantitative content pass for the twelve existing module definit
 
 ### 11.2.9 Module host and local-anchor resolution — PROPOSED
 
-BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md §18.9 is the controlling candidate host/local-anchor registry for all twelve modules. The module definition must reference the exact host building definition/version, placed building instance, local anchor key and module definition/version. The farmstead garden/poultry/goat anchors in Building Catalog §10.8 remain authoritative and are not duplicated or renamed.
+BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md §§18.9 and 18.12 are the controlling candidate host/local-anchor and room/portal graph-binding registries for all twelve modules; §18.11 supplies the referenced semantic graph IDs and local room/portal keys. The module definition must reference the exact host building definition/version, placed building instance, local anchor key and module definition/version. The farmstead garden/poultry/goat anchors in Building Catalog §10.8 remain authoritative and are not duplicated or renamed.
 
 The placement resolver must validate the tuple before material reservation:
 1. Host archetype is in the module's §18.9 candidate set and the exact building instance exists in the current world.
-2. The building definition/version exposes the required local key with the declared anchor kind and room/site context.
+2. The building definition/version exposes the required local key in the exact graph revision; the module-to-room/portal/site binding resolves under Building Catalog §18.12 and the declared anchor kind/room/site context.
 3. The anchor is not occupied by an incompatible module/fixture and has the module's full nominal footprint plus authored clearance.
 4. Collision, navigation, structural support, portal/access and safe egress checks pass.
 5. The owner capability and all operating prerequisites are valid for the proposed installation state.
@@ -718,7 +718,7 @@ The placement resolver must validate the tuple before material reservation:
 
 A candidate host is not automatically eligible. If the key, host version, geometry, capacity or required clearance is absent, placement is blocked before any stock reservation or labor commitment. The resolver must return a stable rejection reason (wrong host, missing key, occupied anchor, insufficient footprint, collision, navigation/egress, structural support, permission, missing capability or unavailable input); it must not silently snap to a nearby anchor or substitute another building.
 
-The host tuple and placement result are persisted by Construction/Building with a stable module_instance_id and transaction reference. World/Building remains authoritative for building identity and structural deltas; Construction/Building owns module placement/operational state; Economy/Storage owns consumed material stock; Inventory owns any physically carried material. A module relocation is an explicit transaction, not a transform edit that loses provenance.
+The host tuple includes the exact building definition/version, building instance, graph ID/version, room/portal/site local key, fixture anchor and module definition/version. The tuple and placement result are persisted by Construction/Building with a stable module_instance_id and transaction reference. World/Building remains authoritative for building identity and structural deltas; Construction/Building owns module placement/operational state; Economy/Storage owns consumed material stock; Inventory owns any physically carried material. A module relocation is an explicit transaction, not a transform edit that loses provenance.
 
 **Boundary:** this closes the semantic host/anchor resolver contract only. The actual anchors and geometry still require per-building level briefs, blockout, collision/navigation and save/restore validation. All values remain Proposed and full-game only.
 
