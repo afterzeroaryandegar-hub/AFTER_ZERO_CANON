@@ -1267,3 +1267,17 @@ Persistence §4 includes a Preferences row for language, input, audio, accessibi
 
 **Validation boundary:** static registry cross-check only. Exact platform settings APIs, migration behavior, device-specific binding compatibility and user-profile persistence tests remain open. No design-coverage points are added for adding an existing domain to the field register.
 
+## 63. Persistent district summary and route-graph field coverage — Proposed
+
+Regional Simulation §17.1 and World/District §§10 and 14 require persistent district summaries, stable district definition/instance identity, aggregate deltas and owner-scoped route-graph identity/access state. The populated logical field register and Persistence §4 did not yet list a distinct World/District summary row.
+
+**Correction applied:**
+- Added a World/District summary field family for district instance/definition identity, summary version, regional control state and causally supported aggregate deltas.
+- Added the matching Persistence §4 row for district summary state and route-graph owner/key/version plus persistent route access/closure state.
+- Kept district summaries separate from local site stock, individual building/generated-entity state, carried inventory, active actors, Logistics journey progress and Environment weather/season state.
+- Unload/reload cannot reset persistent district state; aggregate state cannot duplicate local authoritative stock or actor/journey records.
+
+**Cross-check:** WORLD_DISTRICT_BIBLE.md §§10 and 14; WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §§5, 8 and 17; Ownership Matrix §§4.1 and 9.1; Persistence §§4 and 12.
+
+**Validation boundary:** static field-register/persistence review only. Exact aggregate field schema, fidelity thresholds, active-to-regional reconciliation, generated-entity restore and route-graph compatibility tests remain open. No world generation, regional simulation, route graph, save/load or performance test was run. No design-coverage points are added for register completeness alone.
+
