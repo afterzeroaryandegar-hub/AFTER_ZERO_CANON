@@ -747,13 +747,29 @@ Condition is appropriate for items where degradation changes a decision: weapons
 
 ### 8.2 Condition models
 
-Possible models:
-- no condition;
-- discrete bands (e.g. serviceable, worn, damaged, unusable);
-- per-instance condition;
-- batch-level quality/condition.
+**Chosen baseline models:**
 
-The chosen model must be consistent within an item family and justified by gameplay value.
+| Item family | Condition model | Wear/transition rule | Gameplay effect |
+|---|---|---|---|
+| Melee weapons | Four discrete per-instance bands: Serviceable → Worn → Damaged → Unusable | Improvised melee: one band after 8 valid weapon impacts; utility melee: 12; purpose-built melee: 20. Count actual contact events, not swings/animation frames. | Worn: warning only. Damaged: 15% reduction to the weapon's primary effectiveness value. Unusable: cannot be used until repaired. |
+| Firearms | Same four discrete per-instance bands | One band after each 150 rounds fired by that weapon. Reloading does not create wear; no wear per frame. | Worn: warning only. Damaged: 15% reduction to the weapon's primary accuracy/handling effectiveness. Unusable: cannot fire until repaired. No random jam simulation; a diagnosed blocking fault is a separate explicit flag. |
+| Dual-purpose utility melee tool | One shared condition record across work and combat | Combat contacts use the utility-melee threshold; completed heavy work orders use one wear event per 10 completed tasks. Wear sources share the same band progression. | The same condition affects both work capability and combat; no duplicate tool/weapon durability. |
+| General/cutting/fastening/agricultural tools | Four discrete per-instance bands | One band after 10 completed heavy work orders. Simple interactions and failed/cancelled work do not cause wear. | Worn: warning only. Damaged: supported work takes 25% longer or the tool cannot support a task that explicitly requires Serviceable condition. Unusable: cannot satisfy tool requirements. |
+| Head/body protective gear | Four discrete per-instance bands | One band after 3 significant impacts where the item actually mitigates damage. Ordinary movement/time does not degrade it. | Worn: warning only. Damaged: provides 50% of its authored protection value. Unusable: provides no protection. |
+| Vehicles | Existing numeric 0–100 index with five GDD bands | Vehicle-specific causal events and repairs; see vehicle design. | Vehicle system only; do not convert vehicles to the four item bands. |
+| Perishable food/animal products | Batch quality/safety states, not durability | Fresh / Use Soon / Spoiled-Unsafe through the existing coarse storage/time rules. | Food safety/quality only; never item repair. |
+| Seeds | Batch viability state | Viability changes only through authored storage/handling conditions. No per-seed timer. | A non-viable batch cannot be sown; no separate seed durability bar. |
+| All other item families | No condition | No passive decay or routine wear. | Quantity, compatibility, access, charge, quality or safety is tracked only where the owning system requires it. |
+
+**Global rules:**
+- Worn, Damaged and Unusable are discrete labels, not hidden 0–100 durability meters.
+- One completed wear threshold advances exactly one band. Repair restores at most one band per completed valid work order and resets the current band's wear counter; it cannot restore an item if the relevant repair profile disallows it.
+- Wear is event/count-based, never real-time decay. No wear occurs while an item is stored, carried, equipped but unused, or during an interrupted/cancelled action.
+- A condition change is written once by Inventory for the physical item instance. Combat, Crafting and Character systems send validated use/impact/work events; they do not keep their own duplicate condition values.
+- Consumables, ammo, fuel, water, medical supplies, keys, physical records, bulk materials, batteries and the backpack do not receive routine durability.
+- A portable light/communication device uses battery/functional state only. It may become disabled by a specific authored damage event, but has no routine durability bar.
+- Protective clothing, footwear and gloves have no baseline wear; only head/body protective gear uses the protective condition profile.
+- Condition repair reuses the existing recipes and shared resources. It does not create new item IDs or repair tiers unless the owning system explicitly defines a specialized action.
 
 ### 8.3 Food quality and safety
 
