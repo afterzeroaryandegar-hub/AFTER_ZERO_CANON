@@ -2334,7 +2334,7 @@ W3.6 receives full credit because the inventory, progression and cross-system pl
 
 This point is earned by completing the missing design contract, not by commit count or approval status.
 
-## 74. Current criterion score reconciliation — 85/100
+## 74. Historical criterion score reconciliation — 85/100 (superseded by §75)
 
 Following the W3.3 regrade in §73, the current authoritative workstream scores are:
 - W1 10/10
@@ -2348,7 +2348,7 @@ Following the W3.3 regrade in §73, the current authoritative workstream scores 
 
 W3.3 now receives full credit because the weapon-role damage bands, hit-region/condition/protection pipeline and Health-owned post-mitigation injury thresholds are explicit. Per-item balance and scenario validation remain open and receive no runtime/production credit.
 
-**Current status:** 85/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100 through 84/100 summaries are historical snapshots superseded by this current criterion table.
+**Historical status at that checkpoint:** 85/100 documented design coverage. This was superseded by the W4.3 regrade in §75; the current score is 86/100 with 14 points withheld. Older 79/100 through 84/100 summaries are historical snapshots superseded by this current criterion table.
 
 ## 75. Weapon, vehicle, crop, animal and recipe content-mapping regrade — W4.3 full credit
 
@@ -2365,4 +2365,20 @@ W3.3 now receives full credit because the weapon-role damage bands, hit-region/c
 **Regrade:** W4.3 changes from 2/3 to **3/3**. W4 subtotal changes from 12/15 to **13/15**. Total documented design coverage changes from 85/100 to **86/100**, with **14 points withheld**. Per-entry field completeness remains separately partial under W4.2; scenario/seed validation remains separately partial under W4.5. All mappings remain Proposed pending Product Owner review.
 
 This point is earned by explicit cross-catalog mapping coverage, not by approval, runtime or balance evidence.
+
+## 76. Current criterion score reconciliation — 86/100
+
+Following the W4.3 regrade in §75, the current authoritative workstream scores are:
+- W1 10/10
+- W2 14/15
+- W3 19/20
+- W4 13/15
+- W5 12/15
+- W6 8/10
+- W7 10/15
+- **Total: 86/100; 14 points withheld.**
+
+W4.3 receives full credit because the weapon/ammunition, vehicle/fuel/repair, crop/animal output/feed, recipe input/output and module-host cross-catalog mappings are explicit and traceable. Per-entry field completion remains partial under W4.2; scenario/seed validation remains partial under W4.5. Proposed status is separate from design coverage.
+
+**Current status:** 86/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100 through 85/100 summaries are historical snapshots superseded by this current criterion table.
 
