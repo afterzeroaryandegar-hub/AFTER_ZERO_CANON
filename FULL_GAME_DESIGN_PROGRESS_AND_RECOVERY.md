@@ -5,6 +5,33 @@
 
 ## Current checkpoint
 
+### Checkpoint AQ — Progression open-work and acceptance-test reconciliation (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 7017519e29abc94ea21bde429f54fa53c586ef6b (Checkpoint AP).
+
+**Work completed:**
+- Reworked Player Progression §18 to separate documentation-level baselines now reconciled from remaining prototype/balance/technical validation.
+- Marked as documented baselines: six domain-level tracks/five bands aligned with GDD §5; internal competencies are not separate sub-skill tracks by default; all domains remain learnable; no permanent class lock; highest-band mastery across all six remains possible but exceptionally difficult.
+- Preserved open validation tasks for representative gameplay tasks, band thresholds/diminishing returns, learning-source pace/anti-farming, domain effect anti-stacking, profile usability/accessibility/localization/RTL, CPU/save-data cost, and deterministic learning/teaching/restore tests.
+- Corrected stale GDD §17 cross-references to §5 and added acceptance tests for domain bands and all-domain growth.
+- Added W7 §51 and Full-Game Design Completion Audit §49.
+
+**Files changed and commits:**
+- PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md — 88c7a53b3a11bb85c752bdcd1769878112ccc64a.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 533a76a6ac04ae6b3f5c837b60317fc27d25cbf8.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 5f3646a9c44ddc5000ea9e14fa1aa4e8e65cb598.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
+
+**Validation:** static open-item and acceptance-test reconciliation only. Prototype, balance, usability, performance and runtime validation remain unperformed.
+
+**Score/status:** documented design coverage remains 79/100; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All progression details remain Proposed as indicated by GDD §5; approved Canon and MVP 0.1 unchanged.
+
+**Unresolved / exact next action:** audit the six-domain and five-band model against survivor initial-state generation and character archetypes. Ensure initial proficiency is evidence-backed, varied by authored background/experience, compatible with the GDD's ordinary-survivor premise, and does not create hidden role credentials or duplicate traits/aptitudes.
+
+---
+
 ### Checkpoint AP — All-domain growth, specialization ceiling and survivor profile alignment (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
