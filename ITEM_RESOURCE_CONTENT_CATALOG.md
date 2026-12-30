@@ -741,7 +741,7 @@ This register reconciles all 50 entries in §6.6 with the common ItemDefinition 
 | # | Item definition ID | Base weight / standard unit | Max stack | Stack / condition policy | Required domain profile or explicit disposition |
 |---:|---|---:|---:|---|---|
 | 1 | item.food.basic.ration | 0.50 kg / ration | 10 | Count stack; shelf-stable; no condition | Approved +35 Hunger consumable profile |
-| 2 | item.food.preserved | 0.50 kg / package | 10 | Quality/batch tracked; shelf-stable | Proposed +30 Hunger consumable profile |
+| 2 | item.food.preserved | 0.50 kg / package | 10 | Count stack; shelf-stable; no condition | Proposed +30 Hunger consumable profile |
 | 3 | item.food.fresh.produce | 0.50 kg / batch | 10 | Homogeneous perishable batch: Fresh / Use Soon / Spoiled-Unsafe | Proposed +25 Hunger; freshness/safety profile; crop identity metadata |
 | 4 | item.food.raw.ingredient | 0.50 kg / batch | 10 | Homogeneous perishable batch | Recipe-input-only profile; not directly consumable |
 | 5 | item.food.prepared.meal | 0.50 kg / package | 5 | Homogeneous perishable batch | Proposed +40 Hunger; prepared-food freshness/safety profile |
@@ -763,22 +763,22 @@ This register reconciles all 50 entries in §6.6 with the common ItemDefinition 
 | 21 | item.material.mechanical | 1.00 kg / pack | 5 | Count stack; no condition | Mechanical component compatibility profile |
 | 22 | item.material.fuel | 0.75 kg / litre in valid container | 10 | Count stack by compatible/source-matched batch; no durability | Shared vehicle-fuel transfer profile; source quality/provenance retained |
 | 23 | item.material.lubricant | 0.45 kg / 0.5 L container | 5 | Count stack; no condition | Maintenance/repair recipe profile |
-| 24 | item.tool.hand.general | 2.00 kg / set | 1 | Non-stackable; four discrete per-instance condition bands | General tool capability and shared heavy-work wear profile |
-| 25 | item.tool.cutting | 1.00 kg / tool | 1 | Non-stackable; four discrete per-instance condition bands | Cutting capability and shared heavy-work wear profile |
-| 26 | item.tool.fastening | 0.80 kg / tool | 1 | Non-stackable; four discrete per-instance condition bands | Fastening/assembly capability and shared heavy-work wear profile |
-| 27 | item.tool.agriculture | 1.50 kg / set | 1 | Non-stackable; four discrete per-instance condition bands | Basic agricultural capability and shared heavy-work wear profile |
-| 28 | item.weapon.melee.improvised | 2.00 kg / weapon | 1 | Non-stackable; four discrete per-instance condition bands | Improvised melee profile; wear after 8 valid impacts |
-| 29 | item.weapon.melee.utility | 1.50 kg / tool | 1 | Non-stackable; one shared work/combat condition record | Dual-purpose utility-melee profile; work and combat wear share one record |
-| 30 | item.weapon.melee.purpose | 2.00 kg / weapon | 1 | Non-stackable; four discrete per-instance condition bands | Purpose-built melee profile; wear after 20 valid impacts |
-| 31 | item.weapon.firearm.compact | 2.30 kg / firearm | 1 | Non-stackable; four discrete per-instance condition bands | Compact firearm handling/ammunition compatibility profile |
-| 32 | item.weapon.firearm.long | 3.50 kg / firearm | 1 | Non-stackable; four discrete per-instance condition bands | Long firearm handling/ammunition compatibility profile |
+| 24 | item.tool.hand.general | 2.00 kg / set | 1 | Non-stackable; Serviceable/Worn/Damaged/Unusable; one band after 10 completed heavy work orders | General tool capability and shared heavy-work wear profile |
+| 25 | item.tool.cutting | 1.00 kg / tool | 1 | Non-stackable; Serviceable/Worn/Damaged/Unusable; one band after 10 completed heavy work orders | Cutting capability and shared heavy-work wear profile |
+| 26 | item.tool.fastening | 0.80 kg / tool | 1 | Non-stackable; Serviceable/Worn/Damaged/Unusable; one band after 10 completed heavy work orders | Fastening/assembly capability and shared heavy-work wear profile |
+| 27 | item.tool.agriculture | 1.50 kg / set | 1 | Non-stackable; Serviceable/Worn/Damaged/Unusable; one band after 10 completed heavy work orders | Basic agricultural capability and shared heavy-work wear profile |
+| 28 | item.weapon.melee.improvised | 2.00 kg / weapon | 1 | Non-stackable; four discrete per-instance condition bands; one band after 8 valid impacts | Improvised melee profile |
+| 29 | item.weapon.melee.utility | 1.50 kg / tool | 1 | Non-stackable; one shared work/combat condition record; 12 valid combat impacts or one wear event per 10 completed heavy work orders | Dual-purpose utility-melee profile; work and combat wear share one record |
+| 30 | item.weapon.melee.purpose | 2.00 kg / weapon | 1 | Non-stackable; four discrete per-instance condition bands; one band after 20 valid impacts | Purpose-built melee profile |
+| 31 | item.weapon.firearm.compact | 2.30 kg / firearm | 1 | Non-stackable; four discrete per-instance condition bands; one band after 150 rounds fired by that weapon | Compact firearm handling/ammunition compatibility profile |
+| 32 | item.weapon.firearm.long | 3.50 kg / firearm | 1 | Non-stackable; four discrete per-instance condition bands; one band after 150 rounds fired by that weapon | Long firearm handling/ammunition compatibility profile |
 | 33 | item.ammo.compact | 0.25 kg / box of 20 | 5 | Count stack; no condition | Exact compatibility declared by weapon data; not inferred from family name |
 | 34 | item.ammo.long | 0.40 kg / box of 20 | 5 | Count stack; no condition | Exact compatibility declared by weapon data; not inferred from family name |
 | 35 | item.gear.clothing.weather | 1.00 kg / layer | 1 | Non-stackable; no baseline wear | Clothing/exposure profile; visual appearance alone grants no protection |
 | 36 | item.gear.footwear | 1.50 kg / pair | 1 | Non-stackable; no baseline wear | Footwear/movement profile only where explicitly supported |
 | 37 | item.gear.gloves | 0.30 kg / pair | 1 | Non-stackable; no baseline wear | Explicit hazard-protection profile only |
-| 38 | item.gear.head.protective | 0.80 kg / item | 1 | Non-stackable; four discrete per-instance condition bands | Head protection profile; RCP_GEAR_REPAIR_01 compatibility |
-| 39 | item.gear.body.protective | 4.00 kg / item | 1 | Non-stackable; four discrete per-instance condition bands | Body protection profile; RCP_GEAR_REPAIR_01 compatibility |
+| 38 | item.gear.head.protective | 0.80 kg / item | 1 | Non-stackable; four discrete per-instance condition bands; one band after 3 significant impacts where it mitigates damage | Head protection profile; RCP_GEAR_REPAIR_01 compatibility |
+| 39 | item.gear.body.protective | 4.00 kg / item | 1 | Non-stackable; four discrete per-instance condition bands; one band after 3 significant impacts where it mitigates damage | Body protection profile; RCP_GEAR_REPAIR_01 compatibility |
 | 40 | item.gear.carry.pack | 1.00 kg / backpack | 1 | Non-stackable; no baseline wear | Equipment/carry profile; +10 kg only while equipped/usable |
 | 41 | item.utility.battery | 0.25 kg / cell | 5 | Count stack; no durability; charge only if a supported device consumes it | Charge/compatibility profile; no routine condition |
 | 42 | item.utility.light.portable | 0.40 kg / device | 1 | Non-stackable; functional/battery state only; no routine durability | Light/device compatibility; diagnosed fault repair only where authored |
