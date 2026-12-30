@@ -11,6 +11,8 @@
 
 **Starting verified HEAD:** `56ad4adfb1e61e1fa0809d7342d93b7486cd225d`.
 
+**Final verified checkpoint HEAD:** `475592f8b5b8f2ee489c5c9ebdcbe0783dde93d4` (branch API and `fetch_commit` both confirmed).
+
 **Work completed:**
 - Expanded the shared Proposed identity contract with construction project/module definition and world-scoped instance identity.
 - Defined Active, Deprecated, Retired and Unresolved/Incompatible identity lifecycle states. Deprecated identities remain resolvable for existing saves; retired identities are never reused and require an explicit compatibility disposition.
