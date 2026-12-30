@@ -575,8 +575,6 @@ The following crosswalk prevents the domain systems from creating duplicate item
 | WPN_FIREARM_COMPACT | item.weapon.firearm.compact | Compact role only; compatibility declared in Combat. |
 | WPN_FIREARM_LONG | item.weapon.firearm.long | Long role only; compatibility declared in Combat. |
 | AMMO_COMPACT / AMMO_LONG | item.ammo.compact / item.ammo.long | Combat validates exact weapon compatibility. |
-
-**Baseline compatibility is one-to-one:** `WPN_FIREARM_COMPACT` accepts only `item.ammo.compact`; `WPN_FIREARM_LONG` accepts only `item.ammo.long`. Cross-loading is not supported.
 | CROP_POTATO / CROP_CABBAGE / CROP_TOMATO | item.food.fresh.produce; item.food.preserved | Crop identity and harvest batch state are metadata, not new item IDs. |
 | CROP_BEAN | item.food.fresh.produce; item.food.preserved | Fresh/dried state is batch metadata and processing state. |
 | ANM_POULTRY | item.animal.product.egg | Eggs only in the baseline husbandry roster; no slaughter/meat output. |
@@ -589,6 +587,8 @@ The following crosswalk prevents the domain systems from creating duplicate item
 | Food preservation | item.food.preserved | Changes preservation/quality state; does not create food quantity. |
 | Vehicle repair | item.material.mechanical; item.material.metal.component; item.material.electrical; item.utility.battery; item.material.glass; item.material.lubricant | Reuses shared materials; no vehicle-only parts catalog. |
 | Vehicle fuel | item.material.fuel | Shared common vehicle-fuel family for the three baseline vehicle archetypes. |
+
+**Baseline compatibility is one-to-one:** `WPN_FIREARM_COMPACT` accepts only `item.ammo.compact`; `WPN_FIREARM_LONG` accepts only `item.ammo.long`. Cross-loading is not supported.
 
 No domain system may silently create a new item ID where a shared item and metadata profile already cover the use.
 
