@@ -430,6 +430,18 @@ Damage should affect a compact set of gameplay capabilities:
 
 The implementation should use a small number of authored damage/capability bands rather than simulate every anatomical structure independently.
 
+**Proposed compact zombie damage bands (one Health value; no per-limb health bars):**
+
+| Remaining Health | Capability state | Baseline consequence |
+|---|---|---|
+| 51–100 HP | Functional | Normal authored movement and attack capability; valid impacts may still stagger briefly. |
+| 1–50 HP | Impaired | Movement speed reduced by 20%; attack recovery increased by 20%. Region-specific hit effects may further remove a supported limb capability only when an explicit authored damage event justifies it. |
+| 0 HP | Incapacitated / neutralized | Cannot pursue or attack; remains as a persistent corpse/world object under the corpse rules. |
+
+- A temporary fall or stagger is not the same as 0-HP incapacitation; a zombie may recover if its remaining capability permits.
+- Crawling is allowed only when an explicit leg/mobility impairment state supports it; do not create separate limb Health bars.
+- These bands are Proposed. The one-zombie archetype, 100 HP baseline and hit-region multipliers remain the GDD starting anchors.
+
 ### 10.2 Visible feedback
 
 A damage state should be legible through appropriate combinations of:
