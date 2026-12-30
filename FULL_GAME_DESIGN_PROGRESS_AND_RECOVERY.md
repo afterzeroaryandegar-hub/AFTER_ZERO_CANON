@@ -1517,3 +1517,52 @@ Continued W3 after Checkpoint AK. The repository contains no separate player mov
 **Current status:** Player movement/camera proposal anchors align with visual and UX direction. W3 still requires a final focused review of weather modifiers on zombie/player behavior, exact combat weapon/armor proposals and remaining cross-system numeric ownership. W4/W5 and W6/W7 remain open. Overall full-game design remains **NOT 100% complete**. No implementation or Godot work is authorized.
 
 **Exact next action:** finish W3 by reviewing the environmental modifiers on zombie perception/movement and player exposure, and compare combat's weapon condition/armor/injury effects with Item Catalog and Survival ownership. Do not invent final attack timings or weapon formulas; list only decision-critical unresolved values. Then checkpoint.
+
+
+### Checkpoint AM — Environmental response, condition ownership and injury-severity reconciliation (2026-12-30)
+
+Completed the next W3 cross-system review across Environment, Zombie AI, Combat, Item Catalog and Survival/Medical.
+
+**Environmental response alignment confirmed:**
+- Strong wind attenuates zombie hearing but does not eliminate it.
+- Dense fog reduces zombie sight but does not impair hearing by itself.
+- Heavy rain reduces sight and rain noise may attenuate hearing; neither effect removes the senses.
+- Heat does not meaningfully impair zombie movement/performance.
+- Cold/freezing conditions reduce zombie movement speed only; they do not immobilize zombies.
+- Toxic gases do not damage, slow or incapacitate zombies.
+- Dense smoke may limit/block sight but does not independently block hearing.
+- Player exposure remains owned by Survival/Health; Environment supplies conditions. The strict 5°C/30°C boundaries and exposure-index effects match.
+
+**Condition ownership and numeric profiles confirmed:**
+- Inventory owns the one live per-instance condition record; Combat reads it and does not duplicate durability.
+- Melee wear: improvised 8 valid impacts/band, utility 12, purpose-built 20.
+- Firearms: one condition band per 150 rounds fired; reloads do not create wear.
+- Worn is warning-only. Damaged melee has 15% reduction to primary effectiveness; Damaged firearms have 15% reduction to primary accuracy/handling effectiveness; Unusable cannot be used/fired.
+- Protective gear loses one condition band after 3 significant impacts that it actually mitigates; Damaged gear provides 50% of authored protection; Unusable provides none.
+- The Item Catalog contains these values in Section 6.13; no separate durability meter or duplicate condition owner is introduced.
+
+**Demonstrated contradiction corrected:**
+- Combat Section 10.1 previously defined four injury classes (Minor, Moderate, Severe, Critical), conflicting with Survival/Medical's three approved severities (Minor, Serious, Critical).
+- Combat now uses the exact three Survival severities and effects/treatment anchors: Minor (no performance penalty; 4h), Serious (10% relevant capability reduction; 12h), Critical (20% reduction; 24h, rescue opportunity). Physical bite wound remains a distinct 6h doctor/shelter treatment path and does not cure infection.
+- Item Catalog weapon description previously said "stamina/action cost", implying a separate Stamina resource. It now says action commitment/recovery cost and explicitly excludes a separate Stamina resource.
+
+**Files changed:**
+- COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md — aligned injury severity taxonomy with Survival/Medical.
+- ITEM_RESOURCE_CONTENT_CATALOG.md — removed ambiguous stamina wording from purpose-built melee weapon description.
+
+**Content commits:**
+- Combat injury severity reconciliation: 5ba926856793b1b0880ac21e1b82a2efc392dd64
+- Item Catalog stamina wording correction: 69c955491bdef999d046a828b353cb1cd29270c0
+
+**Latest verified blobs:**
+- Combat: 7a9e71e7e9a9e5d78032c47749471d19786bddf1
+- Item Catalog: c443d35f6c35fe0197af44cfe045fd3eafc2e746
+- Environment: 29c082c94e2f77051d115a54618c91460c8ce855
+- Zombie AI: 9941aa8e2d1dfa397c5e02e5539d42e745ef5bb2
+- Survival/Medical: 0f1e5bafc757eaec9a584f54f0650a66a31d0591
+- Recovery log before checkpoint: 2aad0fd6207fad655e531bcf306566aa961414f0
+- Completion audit before checkpoint: dd78458d70b513ca8fb3bf2328ffd2b42c3223cc
+
+**Current status:** W3's survival, infection, exposure, movement/camera proposals, zombie environmental responses, weapon condition and injury severity are now reconciled at design-document level. Remaining W3 open items include combat formula/attack timing and selected armor/bleeding consequences where current docs intentionally leave them for prototype validation. W3 is not complete until those open items are judged against player decision value and documented as either bounded Proposed baselines or explicitly deferred. W1, W5, W6 and W7 remain open; W2 still needs ending/story integration. Full-game design remains **NOT 100% complete**. No implementation or Godot work is authorized.
+
+**Exact next action:** inspect combat's open numerical parameters (damage formula, weapon-specific damage/reach/attack timing, armor profiles and bleeding inclusion) alongside GDD's Proposed damage table and Item Catalog gear profiles. Resolve only contradictions and decision-critical omissions; do not invent real-world weapon models/calibers or add a separate stamina meter. Then checkpoint.
