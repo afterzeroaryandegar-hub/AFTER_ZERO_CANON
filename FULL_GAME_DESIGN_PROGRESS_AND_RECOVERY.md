@@ -3424,3 +3424,29 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** Inventory/Economy ownership is aligned at document level. Exact runtime transaction IDs, commit protocol and failure recovery remain implementation/QA gates. W4 and W5 remain specification-level closeout candidates; W7 remains IN PROGRESS; overall full-game design is NOT 100%. Proposed design remains Proposed.
 
 **Exact next step:** audit the remaining W7 system interfaces for conflicting transaction owners, lifecycle authority, state duplication and persistence dependencies; then consolidate only genuine unresolved design gaps.
+
+### Checkpoint BAX — W7 persistence ownership registry reconciliation (2026-12-30)
+
+**Branch:** `docs/documentation-organization-2026-12-29`
+
+**Work completed:**
+- Found and corrected four cross-document persistence ownership conflicts in SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §4:
+  1. Inventory's previous stored/site-stock scope overlapped Economy/Storage site-stock quantity.
+  2. Survivor's previous personal-needs scope overlapped Survival/Health.
+  3. Crafting/Construction's previous site/module scope overlapped Construction and World/Buildings.
+  4. Farm output wording assigned every harvest stack to Inventory, even when destination was shared storage.
+- Inventory now owns player-carried and individually tracked in-transit items; Economy/Storage owns site/settlement stock, storage and reservations.
+- Harvest output is created once by the destination owner; Survivor no longer owns needs/health; Crafting work orders, Construction modules and World/Building identity are separated.
+- Added W7 pass 7 and Audit entry 3.77.
+
+**Files changed:**
+- `SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md` — `7f9a1547ff72a0df02d209585d956ccec64eaea1`
+- `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md` — `d89398a11c7eb9b57b1b57320afdce6056401d85`
+- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md` — `454ca35cf01bc438168efdcfab3c4eac7e68e932`
+- `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md` — this checkpoint.
+
+**Validation:** targeted static document ownership reconciliation only. No code, runtime, save/load, transaction replay or failure-injection test. MVP save payload and restore order unchanged. Full-game persistence contracts remain Proposed.
+
+**Status:** four persistence ownership overlaps are resolved at document level. Remaining work includes exact field-level registry coverage, transaction commit/recovery details, cross-system lifecycle transitions, and evidence from executable validation. W4/W5 remain specification-level closeout candidates; W7 IN PROGRESS; full-game design NOT 100%.
+
+**Exact next step:** continue W7 lifecycle audit for character death/absence/succession, community membership/guest/bed/support handoffs, and quest/event reward ownership. Verify that each transition has one lifecycle owner, one transaction boundary, and deterministic restore behavior without changing MVP scope.
