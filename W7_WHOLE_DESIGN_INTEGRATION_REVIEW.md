@@ -1151,3 +1151,21 @@ The corresponding Persistence §4 registry already separates Character/Social an
 
 **Validation boundary:** targeted static registry/persistence cross-check only. Exact types, nullability, bounds, schema versions, event compaction and restore dependency tests remain open. No automated validator, serialization, save/load, replay or runtime test was run. No design-coverage points are added for making the logical register more explicit.
 
+## 55. Regional population, resource, route and information owner crosswalk — Proposed
+
+The Regional Simulation summary table previously used broad labels ("Population / character systems", "Inventory / economy", "Navigation / route" and "Knowledge / narrative") that obscured the single-writer boundaries already defined elsewhere.
+
+The regional state model now explicitly distinguishes:
+- **Population:** Character/Social owns evidence-backed roster availability; Survival/Health validates terminal death; Logistics owns journey/travel state; capability groups are derived from Character/Progression and other current readiness inputs.
+- **Resources:** Economy/Storage owns site stock, reservations and stock ledger; Inventory owns carried/in-transit item quantities and custody.
+- **Routes:** World/District owns route topology and durable access state; Navigation/Regional Simulation resolves traversability from causes and valid observations.
+- **Information:** Community/Faction owns institutional source-record access and faction reports/beliefs; Character/Social owns personal beliefs/episodic interpretation; Character/Progression owns learned procedures; Narrative/World owns authoritative world/quest truth.
+
+Regional §16 now states explicitly that its "knowledge" layer describes information claims/reports/observations, not the character-held procedural KnowledgeState owned by Character/Progression.
+
+The Vehicle responsibility table was also made more explicit: Vehicle owns in-tank fuel state/consumption and vehicle capacity/condition; Inventory owns portable and carried item custody; Economy/Storage owns site stock/reservations; Logistics owns shipment/journey records; World/District owns route topology; Survival/Health owns occupant injury outcomes.
+
+**Cross-check:** Regional Simulation §§5, 8, 16–17; Vehicle §§3.1–3.2, 12–13; Ownership Matrix §§4.1, 5.1, 5.10 and 9.1; Persistence §§4, 11–12; Agriculture §4.
+
+**Validation boundary:** targeted static owner-table and interface review only. No regional simulation, travel execution, custody transaction, route graph, vehicle runtime, save/load or performance test was run. No design-coverage points are added for wording/ownership consistency corrections. All full-game refinements remain Proposed; approved Canon and MVP 0.1 unchanged.
+
