@@ -257,7 +257,7 @@ This revision includes a root inventory check (52 Markdown files: 33 specialist 
 - No separate Stamina pool/bar; combat references existing Fatigue/Health rules only.
 - Three broad proposed vehicle families and abstract daily community consumption baseline aligned across their owning documents.
 
-**Static ID checks completed:** 43 unique item IDs follow the lowercase dotted convention; the framework example references an existing catalog entry. The current building catalog contains 27 unique proposed building definitions, and all current building definition references resolve within that catalog. These are static document checks, not a substitute for an automated validator.
+**Static ID checks completed:** the active full-game roster contains 50 unique item definitions, with 50 matching weight/stack rows and no orphaned item references in the reviewed Economy, Agriculture and Crafting documents. The active city roster contains exactly 18 building archetypes under WORLD_DISTRICT_BIBLE.md §7.4; legacy building candidates are merged, retired or treated as variants under BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md §18 and do not expand that roster. These are static document checks, not a substitute for an automated validator.
 
 This remains a focused cross-document alignment pass, not a paragraph-by-paragraph audit of every line in all 33 specialist documents, a source-code audit or a runtime test. Proposed designs remain distinct from approved Canon and implementation evidence.
 
