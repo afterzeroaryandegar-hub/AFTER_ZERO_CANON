@@ -746,7 +746,7 @@ Before approving any main-story beat, verify:
 
 ---
 
-## 14. Scenario, cast and ending continuity crosswalk — PROPOSED
+## 14.1 Scenario, cast and ending continuity crosswalk — PROPOSED
 
 The narrative spine uses one shared world-state authority across all scenarios. This crosswalk prevents the outline, quest catalog and scenario setup from maintaining competing cast or ending truth.
 
