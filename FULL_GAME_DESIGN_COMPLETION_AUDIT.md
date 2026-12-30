@@ -1413,3 +1413,17 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 - Non-physical knowledge/access rewards reference their owning domain and stable effect reference. No global namespace, migration, MVP field, payload or approved MVP restore-order change was introduced; all full-game additions remain Proposed.
 - W7 pass 19 records this targeted reconciliation. Score remains 79/100; no points added because typed schemas, exhaustive optional/required reference closure, validators and executable replay/recovery evidence remain open.
 - Targeted static document review only. No automated validator, runtime, save/load, reward/output replay, migration, failure-injection, simulation, playtest, usability or performance test was run.
+
+
+### 3.90 W7 Stable identity lifecycle and compatibility resolution (2026-12-30)
+
+- Expanded the Proposed shared identity contract to include construction project/module definition namespaces and world-scoped project/module instance identity, without approving a production namespace.
+- Added explicit Active, Deprecated, Retired and Unresolved/Incompatible identity outcomes. Deprecated IDs remain resolvable for existing saves; retired IDs are never recycled and require a per-version disposition. `replaced_by` metadata is not an alias or migration.
+- Defined compatibility mappings as exact source/target identity-version tuples with owner/local-key scope, deterministic transformation, provenance, loss analysis, recovery and test evidence. Ambiguous or lossy split/merge/many-to-one mappings fail closed.
+- Aligned building local-key persistence with the complete building instance/definition/version/child-kind/local-key tuple. Retired keys cannot be reassigned; semantic split/merge/repurpose needs an explicit mapping or remains unresolved.
+- Removed illustrative regional ID-family patterns as a parallel namespace and reconciled Matrix §8.2. Regional persistent IDs now defer to the shared identity contract and domain owners.
+- Clarified item deprecation and replacement: exact old identity remains available to existing saves; replacement metadata alone never converts saved quantity, condition, provenance or quest-linked identity.
+- Strengthened Matrix §8.4 and Persistence §9.4: required unresolved references block dependent restore before live mutation; source saves remain preserved; optional references skip only their declared behavior under deterministic fallback.
+- No approved ID namespace, serialized schema, migration, MVP field/payload, MVP restore-order change or product-scope change. All new content remains Proposed.
+- W7 pass 21 records the static cross-document reconciliation. Score remains 79/100; no points added because automated validation, exhaustive reference closure, typed schemas and executable compatibility/recovery evidence remain open.
+- Targeted static document review only. No automated validator, implementation, runtime, save/load, migration, failure-injection, simulation, playtest, usability or performance test was run.
