@@ -1312,9 +1312,9 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 | W3.2 Injury, bite and infection state/treatment rules | 4 | 4 | Survival/Health §§8–10; COMBAT §10.5; explicit bite-only infection, thresholds, deadlines and treatment durations. |
 | W3.3 Combat, damage, weapon and defense interfaces | 4 | 3 | COMBAT §§4–16; hit/damage and bite event boundaries are specified; several protection/tuning values remain Proposed. |
 | W3.4 Zombie perception, search, attack and damage behavior | 3 | 3 | ZOMBIE_AI §§4–16; perception, memory, navigation, attacks, damage bands and persistence boundaries are documented. |
-| W3.5 Movement, travel and vehicle behavior | 2 | 1 | VEHICLE §§3–19 and GDD camera/movement direction; broad behavior and three families exist, but per-model parameters and route/handling tuning remain Proposed. |
+| W3.5 Movement, travel and vehicle behavior | 2 | 2 | VEHICLE §§3–8, 10–15 and new §4.0.2; three archetypes now have explicit relative handling profiles, route envelopes, hard exclusions, fault effects and shared speed-band constraints. Numeric controller curves remain prototype tuning, not missing design ownership. |
 | W3.6 Inventory, progression and cross-system player interfaces | 2 | 1 | ITEM CATALOG §§2–4, 6–10; PROGRESSION §§3–15; ownership and competency models exist, but final values and integrated balance remain incomplete. |
-| **W3 subtotal** | **20** | **16** | |
+| **W3 subtotal** | **20** | **17** | |
 | W4.1 Stable IDs and finite active item/building rosters | 3 | 3 | ITEM CATALOG §§3, 6.6, 6.9–6.12; WORLD_DISTRICT_BIBLE §7.4; static 50-item/18-building checks recorded in Audit §3.75. |
 | W4.2 Required definition fields, weights/stacks and variants | 3 | 2 | ITEM CATALOG §§4, 6.12; WORLD_DISTRICT_BIBLE §7.4; BUILDING_INTERIOR catalog §§9.1, 18.1–18.3; VEHICLE §4; AGRICULTURE §§6.4, 8.3; CRAFTING §§4–5, 11.2; FULL_GAME_CONTENT_ROSTER §7. Common templates and bounded rosters exist, but per-entry building/vehicle/animal validation and most construction-module geometry/cost/capacity/labor/durability fields remain open. |
 | W4.3 Weapon, vehicle, crop, animal and recipe content mappings | 3 | 2 | COMBAT §8.6; VEHICLE §4; AGRICULTURE §§6.4, 8.2–8.5; CRAFTING §4; rosters are bounded, but several detailed entries remain Proposed. |
@@ -1340,16 +1340,16 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 | W7.4 Persistence, restore ordering and content compatibility | 3 | 2 | Persistence §§5–10, 9.4; Ownership Matrix §§6–9.1, 8.4; populated logical field-owner register and fail-closed compatibility rules are documented, but exact typed schemas and executable restore compatibility are not demonstrated. |
 | W7.5 Gap classification, ownership and closure gates | 3 | 1 | W7 §§16–28 and Recovery checkpoints I–Q record targeted reconciliations and major gaps; the final exhaustive interface/reference sweep and complete criterion closure remain open. |
 | **W7 subtotal** | **15** | **10** | |
-| **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **82** | **82 points earned; 18 withheld against the criterion-level evidence above.** |
+| **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **83** | **83 points earned; 17 withheld against the criterion-level evidence above.** |
 
 **Interpretation and exclusions:**
-- The 82/100 is a document-coverage score against this audit rubric, not a claim that 80% of the game is built, balanced, tested or production-ready.
+- The 83/100 is a document-coverage score against this audit rubric, not a claim that 80% of the game is built, balanced, tested or production-ready.
 - Proposed content earns design-coverage points only where a sufficiently explicit rule/contract exists. It remains unapproved until the Product Owner reviews it.
 - No implementation, simulation, save/load, replay, failure-injection, playtest, usability or performance evidence is counted.
 - The largest withheld areas are incomplete content-field validation and scenario simulation (W4), open economic/governance balance and transition coverage (W5), final control/asset mappings (W6), and incomplete exhaustive interface/field-schema closure (W7). W2/W3 also retain Proposed cast/ending/tuning values.
 - Product Owner approval and production evidence remain separate gates. The 80 points must not be read as overall project completion or as closure of those gates.
 
-**Current scoring:** 82/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
+**Current scoring:** 83/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
 
 
 ### 3.84 W7 food freshness ownership across custody states (2026-12-30)
@@ -2268,4 +2268,14 @@ Following the W2.5 regrade in §67, the current authoritative workstream scores 
 W2.2 and W2.5 now receive full design-coverage credit because the proposed named cast/relationship/arc material and the four ending families/successor/no-successor contracts are explicit and traceable. Their Proposed status remains a separate Product Owner approval gate. No recent wording or ownership edits earned these points.
 
 **Current status:** 82/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100, 80/100 and 81/100 summaries are historical snapshots superseded by this current criterion table.
+
+## 69. Vehicle movement and route-handling design-coverage regrade — W3.5 full credit
+
+**Finding:** W3.5 previously withheld one point because per-archetype handling and route/handling tuning were described as Proposed. The rubric permits explicit Proposed design to earn coverage credit; the missing element was a per-archetype comparative handling/route envelope, not Product Owner approval or prototype validation.
+
+**Correction applied:** VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §4.0.2 now defines, for each of the three bounded archetypes, relative low-speed maneuverability, acceleration response, braking response, steering response, turning envelope, rough-surface tolerance and supported route envelope. Shared speed bands, hard route exclusions, route-clearance checks, fault-based one-step handling degradation and the prohibition on separate component-durability meters are explicit.
+
+**Regrade:** W3.5 changes from 1/2 to **2/2**. W3 subtotal changes from 16/20 to **17/20**. Total documented design coverage changes from 82/100 to **83/100**, with **17 points withheld**. Numeric controller curves remain prototype-tuning/validation work; they are not claimed as production evidence. The three vehicle archetypes and all handling details remain Proposed pending Product Owner review.
+
+This is a design-coverage regrade supported by an explicit proposed contract, not implementation or test credit.
 
