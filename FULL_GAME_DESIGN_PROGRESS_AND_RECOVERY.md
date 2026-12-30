@@ -3163,3 +3163,27 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W7 integration has begun. W4 remains a specification-level closeout candidate; W5 remains open; overall full-game design is not 100%.
 
 **Exact next step:** scan remaining governance/status documents for stale content counts, old approval workflow language or conflicting workstream status, then continue W7 product/system integration.
+
+
+### Checkpoint BAN — W7 repository guide alignment with autonomous GDD completion (2026-12-30)
+
+**Work completed:**
+- Corrected DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md's stale 43-item and 27-building counts to 50 active item definitions / 50 matching weight-stack rows and 18 active city building archetypes.
+- Reconciled its design workflow with DECISIONS.md G-006: Proposed recommendations can be completed and integrated without item-by-item approval pauses, while remaining Proposed for consolidated Product Owner review.
+- Replaced the obsolete instruction to avoid finalizing full-game catalogs before MVP with the current instruction to complete full-game design now while keeping implementation inside the approved MVP boundary.
+
+**Files changed:**
+- DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md
+
+**Commits:**
+- Documentation guide: a9cf7e479a69db4a8c9fd19f7e474b088d8f6d73
+- Audit: 5534e13a4750cda19a9fb1a5a2a75e28852365df
+- Recovery: recorded below.
+
+**Validation:** static governance/count review only; no implementation or runtime test.
+
+**Status:** W7 integration underway. W4 remains a specification-level closeout candidate; W5 remains open; overall full-game design is not 100%.
+
+**Exact next step:** continue W7 whole-design review of product identity, narrative/character continuity and player-facing system boundaries.
