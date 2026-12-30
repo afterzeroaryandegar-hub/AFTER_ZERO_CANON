@@ -629,3 +629,25 @@ The design may be reported as 100% complete only after W1–W7 are authored and 
 ### 3.44 Correction to early W4 count (2026-12-30)
 
 The 51-definition count recorded in §3.5 was an early candidate/roster count and is superseded. The active full-game item roster is **50 unique definitions**, with 50 unique weight/stack rows and a one-to-one ID match. See the W4 item reconciliation in §§3.36 and 3.39 and Checkpoint BH in the recovery log. No 51st active item is authorized.
+
+
+### 3.45 W4 final content-contract audit — 2026-12-30
+
+**Static integrity results:**
+- 50 active item definitions, 50 unique weight/stack rows and no duplicate active item ID.
+- 18 building archetypes (8 Tier A, 8 Tier B, 2 Tier C), 18 scenario building-state rows and 18 Economy stock-distribution rows.
+- Five weapon roles and two ammunition families, with explicit one-to-one compact/long firearm compatibility.
+- Three vehicle archetypes; four crop archetypes; two animal groups; nine representative recipe families.
+- MVP item subset uses active catalog IDs only: basic ration and safe water are required; searchable container is a world object; physical melee weapon inclusion remains a Product Owner decision.
+- Deterministic building-stock resolution, essential-resource path validation, item identity granularity, recipe substitutions, food profiles, storage/freshness and production/stock custody are specified.
+- The earlier 51-definition item count is superseded; no 51st active item is authorized.
+- Repository-wide item-reference scan across the four core authority documents and 33 specialist documents found no orphaned concrete item IDs. Legacy candidate IDs remain only in the catalog's traceability/disposition sections.
+
+**W4 conclusion:** The content contracts are internally reconciled at specification level, but W4 is **not closed**. Outstanding items are:
+1. Product Owner review/approval of the 50-item full-game roster and the MVP physical-weapon choice.
+2. Balance/playtest validation of proposed food values, freshness durations, weights, wear, repair, vehicle and building-stock ranges.
+3. Deterministic seed/loot simulation proving the S01/S02/S03 resource guarantees in actual generated worlds.
+4. Asset/localization key inventory and save-version compatibility review.
+5. Exact building-instance counts/placement, unique landmark decisions and room-graph prototypes (level-design work, not a reason to expand the 18 archetypes).
+
+No runtime or target-hardware validation is claimed. Overall full-game design remains NOT 100%; W5 and W7 remain open. No implementation is authorized before final Product Owner review.
