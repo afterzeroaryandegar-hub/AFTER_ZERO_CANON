@@ -124,11 +124,11 @@ At the latest review:
 
 - 33 specialist documents are present: 31 full-game specialist documents and 2 MVP support documents.
 - 16 core/operational documents are present, including the Persian GDD reading summary, this guide, the content identity contract, production readiness report and MVP acceptance traceability register.
-- The root inventory contains 52 Markdown files: 33 specialist documents, 16 core/operational documents, 2 full-game design audit/recovery records and 1 legacy audio overview retained for traceability.
-- The 33 specialist files have been checked for presence, title/section structure and common unresolved-marker terms; six focused semantic-audit phases have also reconciled identified cross-document conflicts.
-- Static catalog checks confirm 50 unique active item IDs with 50 matching weight/stack rows, and exactly 18 active city building archetypes. Legacy candidate IDs and room/visual variants are excluded from the active counts; current reviewed cross-domain item references resolve to the active roster.
+- The root inventory contains 56 Markdown files: 33 specialist documents (31 full-game specialist documents and 2 MVP support documents), 16 core/operational documents, 4 full-game audit/roster/recovery/review records, 2 director/Product Owner review packets and 1 legacy audio overview retained for traceability.
+- The 33 specialist files have been checked for presence, title/section structure and common unresolved-marker terms. Multiple focused semantic-audit passes have reconciled identified cross-document conflicts; the latest W7 source-to-target ledger remains explicitly partial.
+- Source-level checks have confirmed the bounded 50-item and 18-building rosters and added checks for other domain-owned ID families. The focused Python validator now covers catalog and stable-ID crosswalks, but it has not yet been executed against a local repository checkout. Legacy candidate IDs and room/visual variants remain excluded from active building counts.
 
-These checks are not a paragraph-by-paragraph proof of every system rule, an executable ID validator, a source-code audit, a runtime test, a balance test, or approval of Proposed content.
+These checks are not yet a paragraph-by-paragraph proof of every system rule, a full executed repository validator result, a source-code audit, a runtime test, a balance test, or approval of Proposed content.
 
 ## 6. Work order after organization
 
