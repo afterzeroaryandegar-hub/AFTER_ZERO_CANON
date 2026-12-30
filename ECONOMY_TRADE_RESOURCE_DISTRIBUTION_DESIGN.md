@@ -861,13 +861,15 @@ When it becomes inactive:
 
 ### 17.1 Authoritative ownership
 
-- Inventory/economy owns physical stock, reservations, item transfers, and consumption.
-- Production owns work orders and output claims until output is committed to inventory.
-- Faction/community simulation owns policy, priorities, and obligations.
-- Regional simulation owns aggregate regional activity and transfer scheduling.
-- World/time systems own time and environmental state.
+- **Inventory** owns player-carried physical item instances: carried quantity, custody, weight and live instance condition.
+- **Economy/Storage** owns site/settlement stock, stock reservations, site custody, transfer/delivery records and aggregate supply projections. It does not maintain a second copy of a player-carried item quantity or condition.
+- A physical item/stack has exactly one authoritative custody location at a time. A site-to-player or site-to-site transfer commits the source debit and destination credit as one atomic logical transaction; Economy/Storage retains the transaction/provenance record without duplicating the physical stock.
+- **Production** owns work orders and output claims until output is committed once to the destination Inventory or Economy/Storage stock.
+- **Faction/community simulation** owns policy, priorities, membership and support obligations; it may reserve/allocate stock only through Economy/Storage transactions.
+- **Regional simulation** owns aggregate regional activity and transfer scheduling, not a second local stock ledger.
+- **World/Time** systems own authoritative time and environmental state.
 
-Other systems request validated transactions; they do not directly edit stock quantities.
+Other systems request validated transactions; they do not directly edit Inventory or Economy/Storage quantities.
 
 ### 17.2 Transaction rules
 
