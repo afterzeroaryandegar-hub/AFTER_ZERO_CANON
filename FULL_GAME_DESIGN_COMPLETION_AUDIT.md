@@ -375,6 +375,13 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Updated interaction accent reference to #F0C878; color remains supplementary to shape, value, icon and placement.
 - W6 remains in progress pending climate/weather and final cross-document consistency. Overall design NOT 100%.
 
+### 3.29 Progress update — 2026-12-30 (fictional climate and weather baseline)
+
+- Added a Proposed temperate four-season climate profile to the fictional city, with broad seasonal temperature bands: spring 8–22°C, summer 18–32°C, autumn 7–20°C, winter -4–8°C.
+- Bounded primary weather to five states: clear, cloudy, rain, storm, snow. Fog and wind are secondary modifiers.
+- Excluded deep persistent snow, blizzards, tropical cyclones, monsoon and desert climate from the baseline. Opening date/season/weather remain narrative choices.
+- Updated GDD and Environment design consistently. W6 remains in progress pending cross-system validation; overall design NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
