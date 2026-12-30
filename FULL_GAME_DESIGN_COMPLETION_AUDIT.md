@@ -69,7 +69,7 @@ The initial gap register above is retained for traceability, but the following d
 
 | Package | Current status |
 |---|---|
-| W1 | In progress — authority and cross-document reconciliation still required |
+| W1 | Design-specified — scoped authority order, approval/coverage/evidence statuses, full-game vs GDD completion boundary, MVP protection and player-facing system inventory documented; W7 performs final integration |
 | W2 | In progress — core cast, communities, quest/event rosters and city archetypes drafted; scenario/ending continuity and remaining world details still required |
 | W3 | Design-specified with Proposed values — survival, injury, infection, zombie behavior, combat, movement, inventory, vehicles and cross-system ownership have baselines; final integration is W7 work |
 | W4 | In progress — building archetypes drafted; item, weapon, equipment, vehicle, crop/animal and other finite catalogs remain |
@@ -419,7 +419,41 @@ Accordingly:
 ## 5. Work packages
 
 ### W1 — Product and design authority reconciliation
+
 Resolve document precedence, definitions, status labels, scope boundaries and the complete list of player-facing systems.
+
+**Player-facing system inventory (full game):**
+1. Player identity, character creation and customization.
+2. Camera, locomotion, navigation, stealth movement and traversal.
+3. Survival needs: Hunger, Thirst, Fatigue and environmental Exposure.
+4. Health, general illness, physical injury, treatment and bite-only infection.
+5. Zombie perception, movement, attacks, damage states and encounter behavior.
+6. Combat, melee/firearms, protective equipment, weapon condition and repair.
+7. Exploration, scavenging, discovery, map, journal and objectives.
+8. Inventory, carrying capacity, item condition and resource handling.
+9. Buildings, interiors, doors/windows, access, interaction and bounded destruction.
+10. Vehicles, driving, fuel, passengers, cargo and survivor transport.
+11. Survivor identity, skills, knowledge, training and personal progression.
+12. Community membership, leadership, roles, work assignment, autonomy and governance.
+13. Relationships, trust, character memory, conflict and survivor continuity.
+14. Economy, storage, barter/trade, scarcity and resource distribution.
+15. Crafting, repair, construction, equipment and settlement upgrades.
+16. Agriculture, animal care, food production, processing and storage.
+17. Main narrative, side quests, dynamic events, dialogue and world knowledge.
+18. Permanent death, successor eligibility, selective legacy transfer, endings and post-story continuation.
+19. Calendar, day/night, climate, weather, seasonal effects and regional simulation.
+20. HUD, interaction feedback, controls, accessibility, localization and player preferences.
+21. Audio/music, subtitles/captions, visual identity, animation and VFX presentation.
+22. Save/load, world continuity and persistence behavior as experienced by the player.
+
+**Authority and status rules:**
+- DECISIONS.md and explicit Product Owner direction govern Approved/Canon decisions.
+- MVP.md governs MVP 0.1 only; GDD.md governs full-game product-level requirements.
+- Specialist documents refine bounded details and remain Proposed unless explicit approval is recorded.
+- Design-specified describes documentation coverage, not Canon approval, implementation or testing.
+- The full-game design gate covers W1–W7 and is distinct from the narrower completion of GDD.md §19.6.
+- The completion audit and recovery log report coverage/status; they do not create product authority.
+
 
 ### W2 — World, narrative, characters and factions
 Complete the fictional city's bounded layout, essential world truth, story structure, named cast, communities, mission chain, dynamic events and ending/continuation conditions.
