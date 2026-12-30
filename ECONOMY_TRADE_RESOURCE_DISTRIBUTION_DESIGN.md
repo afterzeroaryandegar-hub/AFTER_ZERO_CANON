@@ -991,21 +991,24 @@ The following remain outside MVP 0.1:
 
 The MVP may use authored, finite item placement and simple inventory transactions. Any required placeholder must remain narrow and must not be mistaken for the full economy described here.
 
-## 22. Open design questions
+## 22. Open design questions and validation register
 
-These questions remain unresolved:
-- Is any common exchange medium desirable, or should barter remain the default?
-- Validate the Item Catalog §9.1.1 identity-granularity/provenance policy against save, loot and trade integration.
-- Complete Product Owner approval and balance validation of the 50-item catalog and FDSU/WDSU conventions; the proposed baseline is defined.
-- Which production systems belong in the first full release?
-- How much price/value information should the player see?
-- Validate the proposed batch-freshness and powered cold-storage rules in §9.2; do not add further storage classes without playtest evidence.
-- Which services can be traded, and how are they scheduled?
-- What is the intended economic scale and update cadence after profiling?
-- Validate the deterministic stock resolver and essential-resource fairness rules across S01/S02/S03; do not add extra free stock.
-- Which economic systems are essential to first release versus later content?
+The following recommendations now bound the design questions; they remain Proposed pending Product Owner review:
 
-No answer is approved by this document.
+- **Exchange medium:** barter and negotiated service exchange are the default. No universal currency is assumed; see §22.1.
+- **Price/value visibility:** show exact committed quantities, item condition/quality, delivery terms, obligations and known risks. Do not show a universal numeric market price. A negotiated equivalence is specific to that agreement and may be rejected or renegotiated.
+- **Service exchange:** a service trade must resolve to a defined work order with a responsible capable person/team, scope, required inputs, time window, location, completion condition and failure/cancellation terms. A service is not an abstract item and cannot be delivered without actual capability and time.
+- **Production release sequencing:** which already-designed production systems ship first is a production planning decision, not a missing economic rule. It must not be used to silently remove or expand full-game design scope.
+- **Economic scale/update cadence:** use the already-defined fidelity tiers and event-driven updates; final cadence and budgets are profiling/validation outputs, not invented gameplay currencies or extra meters.
+
+The following remain validation gates rather than unresolved design concepts:
+- Validate Item Catalog §9.1.1 identity granularity/provenance against save, loot and trade integration.
+- Complete Product Owner review and balance validation of the 50-item catalog and FDSU/WDSU conventions.
+- Validate proposed batch freshness and powered cold-storage rules in §9.2; do not add storage classes without evidence.
+- Validate deterministic stock resolution and essential-resource fairness across S01/S02/S03; do not add extra free stock.
+- Validate the trade and service transaction paths, including reservation, partial delivery, breach, cancellation, replay and save/load integrity.
+
+No answer in this register is approved Canon. Any material change to trade pillars or introduction of universal currency requires explicit Product Owner approval and a DECISIONS.md entry.
 
 ### 22.1 Director recommendation — barter and local accounting (PROPOSED)
 
