@@ -501,7 +501,7 @@ The field-owner register in §9.1 is extended by the following identity families
 | Animal production | animal_group_id / Husbandry | Group identity is distinct from species definition; count changes only through explicit transactions; named animals use separate individual identity. |
 | Food freshness | food_batch_id / Economy-Storage | One authoritative freshness/exposure record independent of custody; Inventory holds only the reference. |
 | District/world placement | district_instance_id, authored placement key / World-District | Authored definition, world instance and placement identity remain distinct; no ID from display label, array order, transform or runtime node. |
-| Regional activity | regional_activity_id, shipment_id / Regional Simulation-Logistics | Macro outcomes preserve cause/time/provenance and cannot reapply committed transfers or consequences. |
+| Regional activity and shipment | owner-scoped regional_activity_id / the domain that owns the underlying task (e.g. Crafting/Production, Community/Faction or Logistics); shipment_id / Logistics | Regional Simulation schedules/evaluates due work and provides fidelity context but does not own a parallel activity ledger; the domain owner commits its own state/outcome; macro outcomes preserve cause/time/provenance and idempotency. |
 
 All listed IDs remain subject to the shared CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md lifecycle and exact owner/version rules. A reference must carry sufficient world/owner/definition/version context to resolve unambiguously. These rows do not approve namespaces, schema migrations, automatic aliases or MVP fields.
 
