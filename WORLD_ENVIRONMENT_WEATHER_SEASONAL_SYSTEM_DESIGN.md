@@ -74,7 +74,7 @@ These values are product decisions. This document does not change them.
 
 ### 2.5 Canon unknowns that remain unknown
 - The opening date and starting environmental conditions are not established.
-- The city is fictional and compact; no real-world city or country is required. Its exact climate and annual weather profile remain separate from calendar localization.
+- The city is fictional and compact; no real-world city or country is required. A bounded temperate four-season climate is proposed in Section 7.7; no real-world location is implied.
 - The proposed world clock supports two accurate calendar presentations: Gregorian for English UI and Solar Hijri for Persian UI. Both display the same authoritative in-game day and time; language changes presentation only.
 - Solar Hijri month lengths are six 31-day months, five 30-day months, and Esfand at 29/30 days. Leap years must follow a validated implementation of the official astronomical Solar Hijri calendar, not a fixed 33-year approximation.
 - The initial temperature and weather at the opening of the game are not established.
@@ -177,18 +177,16 @@ Exact data structures, units, update cadence, and serialization format are engin
 
 ### 5.3 Environmental categories
 
-The system may use a controlled vocabulary such as:
-- Clear / fair.
+Use five primary weather states, matching the GDD:
+- Clear.
 - Cloudy / overcast.
-- Light rain.
-- Heavy rain.
-- Snowfall.
-- Heavy snowfall or blizzard-like conditions, if later approved for the selected climate.
-- Fog / dense fog.
-- Wind / strong wind.
-- Storm conditions, where supported by the selected world identity.
+- Rain (light, moderate or heavy intensity).
+- Storm (rare combined severe rain/wind/thunder event).
+- Snow (seasonal and temperature-gated).
 
-This list is a proposed content taxonomy, not an approved forecast schedule or a statement that every weather type must ship. The final catalog must fit the approved setting and avoid redundant categories with no gameplay distinction.
+Fog/dense fog and wind/strong wind are secondary environmental modifiers, not additional primary weather states. They may accompany a primary state when plausible. Snowfall occurs only in cold conditions; persistent deep snow and blizzard gameplay are excluded from the baseline. Heavy rain, severe storms and dense fog are uncommon rather than routine.
+
+This is a bounded content taxonomy, not a forecast schedule. Do not add separate weather states unless they create a distinct player decision and are justified by the compact fictional setting.
 
 ### 5.4 Intensity bands
 
@@ -283,6 +281,28 @@ A seasonal transition should update the environment context and notify dependent
 Communities may prepare for environmental transitions through storage, clothing, shelter maintenance, route planning, and agricultural work where those systems exist. These activities depend on actual labor, materials, knowledge, and time.
 
 No community should receive free preparation or output solely because a season changed. Regional activity design owns the eligibility and execution of these tasks.
+
+
+### 7.7 Proposed fictional climate profile — temperate four-season
+
+The city uses a **temperate continental-style four-season climate** as a broad fictional design profile. It is not tied to a real country, latitude, named region or exact real-world weather record.
+
+| Season | Typical ambient temperature band | Broad weather tendency |
+|---|---:|---|
+| Spring | 8–22°C | Variable; moderate rain is common, with occasional fog and cool/windy periods. |
+| Summer | 18–32°C | Generally warmer and drier; occasional short rain/storm events; temperatures above 30°C occur during warm spells. |
+| Autumn | 7–20°C | Cooling and variable; moderate rain and occasional fog/wind are common. |
+| Winter | -4–8°C | Cold; temperatures below 5°C are frequent; precipitation is usually cold rain with occasional snow. |
+
+Rules:
+- These are broad seasonal planning bands, not hard daily minimum/maximum limits. Individual weather periods may sit outside them without creating a new climate zone.
+- Seasonal patterns make both approved temperature danger boundaries meaningful: cold exposure below 5°C occurs mainly in winter and cool transition periods; heat danger above 30°C occurs during summer warm spells.
+- Snow is occasional and limited. Snow cover may persist briefly during sustained freezing conditions but does not become a deep-snow survival subsystem.
+- Fog is occasional, most plausible during cool/moist periods; strong wind and severe storms are uncommon events.
+- The baseline excludes tropical cyclones, monsoon seasons, desert climate, extreme blizzards and persistent catastrophic weather.
+- The opening date, starting season, initial temperature and first weather state remain separate narrative decisions and are not selected by this climate profile.
+- Environment owns the climate/weather context; Health, Zombie AI, Navigation, Agriculture, Economy and Audio own their respective consequences. No consequence is applied twice.
+
 
 ## 8. Temperature and Player Exposure Integration
 
