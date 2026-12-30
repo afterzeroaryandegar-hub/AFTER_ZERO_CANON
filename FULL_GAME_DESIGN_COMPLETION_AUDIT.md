@@ -2825,3 +2825,10 @@ The clauses align with the single-writer matrix and Save/Load registry at the co
 CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §19.1 now separates recipe/work-order and construction/module-repair state from source stock and structural state. AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md §17.1 assigns crop/animal process and output claims separately from physical output/freshness/cargo. VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §15.1 separates vehicle state from cargo, route, journey and occupant owners. WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §17.5 defines aggregate/local fidelity handoff and prevents dual advancement.
 
 This is a focused conceptual reconciliation. Logistics still requires direct source audit, and the full field-by-field comparison against Matrix §9.1 and Save/Load §4 remains open. W7.1 remains **2/3**; total documented design coverage remains **97/100**. No save-schema, approved canon, balance or MVP scope change.
+
+
+## 113. W7.1 matrix and typed zombie restore reconciliation — partial, no score change
+
+Matrix §9.1 and Save/Load §4 now include aligned Combat and Audio boundaries: Combat owns cause resolution, not durable consequences; Audio owns presentation, not persistent source truth or replayable stimulus. Zombie AI's owner record is expanded with authoritative actor/archetype/location/disposition, damage/capability, bounded continuity memory/stimulus and simulation-time/version references. Save/Load §6.6's ZombieEncounterRecordV1 now uses shared TypedRef, WorldTime and Version types for the corresponding fields.
+
+A targeted 16-document read-only verification found no duplicate numbered H2 headings in the checked set. This does not validate all anchors, stable-ID definitions/uses, typed wire-schema implementation or runtime restore. W7.1 remains **2/3**; total documented design coverage remains **97/100**.
