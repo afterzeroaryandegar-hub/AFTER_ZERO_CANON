@@ -2754,3 +2754,24 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W5 is substantially integrated at specification level but remains open pending validation of proposed population/needs/autonomy and reserves, management UI/readability, service/trade transaction behavior, and W7 whole-design integration. W4 and W7 remain open; overall design is NOT 100%.
 
 **Exact next action:** perform a W5 cross-reference audit of population, daily needs, reserves, autonomy, recruitment, membership and player-created community state across GDD, Community Simulation and Economy. Resolve only actual contradictions; do not add new systems or expand MVP.
+
+
+### Checkpoint BX — W5 population, needs and reserve cross-check (2026-12-30)
+
+**Work completed:**
+- Cross-checked the three-community population model, assigned sleeping capacity, transient survivors, daily FDSU/WDSU demand, travel support responsibility, protected reserves, operating target, tradeable surplus and recruitment gate across Community Simulation, Economy and GDD.
+- Confirmed the common proposed baseline: 18–28 organized members (planning value 22), 28 assigned sleeping slots, up to four unaffiliated/transient survivors (not a fourth faction), 1 FDSU + 1 WDSU per supported adult-equivalent per in-game day, two-day protected reserve, three-day operating target and tradeable surplus only above four days.
+- Confirmed 28-member arithmetic: 28 FDSU + 28 WDSU daily; 56 + 56 two-day protected reserve; 84 + 84 three-day operating target.
+- Clarified in the audit that the four transient survivors are not guaranteed accommodation at full 28-slot occupancy; hosting requires an existing available guest/bed slot and adds demand to the responsible community. No extra beds are implied.
+
+**Files changed:**
+- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md`
+
+**Commit:**
+- Audit update: `757408c077fb06597f5add9a0cc8752df83e0788`
+
+**Validation:** static cross-document arithmetic/ownership review only. No runtime simulation or balance validation was performed. Proposed values remain pending Product Owner review.
+
+**Status:** no contradiction found in the checked population/reserve passages. W5 remains open pending state-transition checks for recruitment/guest hosting, support-responsibility transfer and player-created community accounting; W7 remains open; overall design is NOT 100%.
+
+**Exact next action:** inspect and reconcile recruitment/guest hosting, member travel/support transfer, and player-created community accounting across Community Simulation, Economy, GDD and ownership matrix. Do not add capacity or expand the initial three-community roster.
