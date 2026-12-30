@@ -238,10 +238,10 @@ The full-game baseline uses four crop archetypes only. They are broad gameplay r
 
 | Crop ID | Crop | Primary role | Broad seasonal fit | Output |
 |---|---|---|---|---|
-| CROP_POTATO | Potato | Staple/root crop; dependable stored food | Spring planting; warm-season growth; harvest later in the growing cycle | Fresh produce batch |
-| CROP_BEAN | Bean | Food diversity and dry-storage potential | Warm-season planting/growth | Fresh or dried produce batch |
-| CROP_CABBAGE | Cabbage | Cool-season leafy crop | Spring or autumn growing window where climate permits | Fresh produce batch; preservation optional |
-| CROP_TOMATO | Tomato | Warm-season fresh produce | Warm-season planting/growth | Fresh produce batch |
+| CROP_POTATO | Potato | Staple/root crop; dependable stored food | Spring planting; warm-season growth; harvest later in the growing cycle | `item.food.fresh.produce` batch; crop identity is metadata |
+| CROP_BEAN | Bean | Food diversity and dry-storage potential | Warm-season planting/growth | `item.food.fresh.produce` batch; may become `item.food.preserved` through the preservation recipe |
+| CROP_CABBAGE | Cabbage | Cool-season leafy crop | Spring or autumn growing window where climate permits | `item.food.fresh.produce` batch; may become `item.food.preserved` through the preservation recipe |
+| CROP_TOMATO | Tomato | Warm-season fresh produce | Warm-season planting/growth | `item.food.fresh.produce` batch; crop identity is metadata |
 
 - The calendar/season system owns the actual seasonal window and local climate eligibility; this table does not create a second calendar.
 - No daily farming calendar, cultivar tree, greenhouse simulation or per-plant state is required. Use plot-level batches and a few readable growth stages.
@@ -404,8 +404,8 @@ Animal production is a small supplemental source, not a replacement for scavengi
 
 | Group | Standard group abstraction | Feed use | Output per valid 7-day interval |
 |---|---|---|---|
-| ANM_POULTRY | One small group of 4–6 laying birds; group state, not individual simulation | 1 item.animal.feed sack (2 kg) | 3–5 six-egg cartons (1.5–2.5 FDSU) |
-| ANM_GOAT | One small group of 2 goats; group state, not individual simulation | 2 item.animal.feed sacks (4 kg) | 3–5 one-litre milk containers (1.5–2.5 FDSU) |
+| ANM_POULTRY | One small group of 4–6 laying birds; group state, not individual simulation | 1 item.animal.feed sack (2 kg) | 3–5 `item.animal.product.egg` cartons, six eggs each (1.5–2.5 FDSU) |
+| ANM_GOAT | One small group of 2 goats; group state, not individual simulation | 2 item.animal.feed sacks (4 kg) | 3–5 `item.animal.product.milk` containers, 1 L each (1.5–2.5 FDSU) |
 
 - Both groups require reliable clean-water access, shelter/enclosure, basic care and available feed. If any critical requirement fails, output pauses; no free output is generated.
 - Care is represented as one routine group-level task per in-game day, delegated where possible. Do not simulate individual feeding, milking, egg-laying or veterinary schedules.
