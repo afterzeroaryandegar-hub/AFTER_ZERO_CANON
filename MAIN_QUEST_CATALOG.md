@@ -371,7 +371,7 @@ On load, resolve dependencies against current world state. Never resurrect a dea
 - **Trigger / prerequisites:** A major role transition, player-character death, voluntary handover, or a long-term continuity milestone. This is full-game content, not MVP.
 - **Scenario compatibility:** Requires a viable successor or a documented alternate community-continuity path. Do not guarantee a qualified successor in every world state.
 - **Knowledge state:** The successor knows only what was taught, recorded, witnessed, or independently discovered. Inherited stories may be incomplete or contested.
-- **References:** Character Bible succession rules; eligible successor entity; community/institution state; persistent inventory, records, obligations, and relationships.
+- **References:** GDD successor eligibility rules and Character Bible Section 11.3; a real eligible successor entity; community/institution state; persistent inventory, records, obligations, and relationships. Eligibility requires a living adult aged 18+, accepted membership or recognized close-community standing, no active hostility, at least one valid social tie, and current availability.
 - **Approaches:** Accept succession; nominate or support another eligible person; transfer a bounded role; preserve records without appointing a successor; accept the community-ending alternative if no viable successor exists.
 - **Objectives:** Primary: resolve continuity of a responsibility or playable perspective. Optional: decide what knowledge, material, and obligations are deliberately transferred.
 - **Resolution:** Success: qualified successor assumes a defined role. Partial: continuity survives but some knowledge or obligations are lost. Failure: no viable successor or institution remains. Refusal: eligible person declines. Abandonment: handover remains incomplete. Expiry: opportunity closes only through an established character/world condition. Invalidation: candidate dies, leaves, or becomes ineligible.
@@ -379,7 +379,7 @@ On load, resolve dependencies against current world state. Never resurrect a dea
 - **Death / absence:** Death is permanent. A missing character remains unconfirmed until evidence resolves status. A replacement inherits responsibility only, not identity or memories.
 - **Save / persistence:** Character lineage/role history, eligibility facts, transfer manifest, knowledge provenance, relationship ownership, and world timeline event.
 - **Dependencies:** Permanent death, character simulation, successor eligibility, save migration/integrity, post-transition onboarding.
-- **QA acceptance:** No resurrection; successor is mechanically and narratively distinct; no automatic transfer of all skills/relationships; no-successor path is valid.
+- **QA acceptance:** No resurrection or generated successor; player chooses only from actually eligible candidates; successor is mechanically and narratively distinct; personal skills/relationships/assets are not transferred wholesale; if no eligible candidate exists, the playable run ends with a community/legacy summary.
 
 ## MQ-16 — The Unfinished World
 
