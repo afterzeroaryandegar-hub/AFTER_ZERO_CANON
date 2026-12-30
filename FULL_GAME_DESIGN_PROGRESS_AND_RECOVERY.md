@@ -2983,3 +2983,28 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** item-by-item approval is no longer a prerequisite for design work. Proposed design remains Proposed until the later consolidated Product Owner review. No implementation or MVP scope expansion is authorized by this workflow change.
 
 **Exact next step:** continue W5 design closeout and quantitative cross-system validation, then proceed through W4 and W7 integration gaps. Maintain exact audit/recovery checkpoints after each meaningful unit.
+
+
+### Checkpoint BAG — W5 safe-water planning conversion clarified (2026-12-30)
+
+**Work completed:**
+- Found an ambiguity in Economy §7.1.2: the prior 0.5 L bottle conversion implied only 1.0 L per adult-day while WDSU was described as an adequate safe-water adult-day.
+- Set a Proposed planning interpretation of 1 WDSU = 2.0 L safe drinking-water equivalent per supported adult-day; 0.5 L safe/treated bottles contribute 0.25 WDSU, untreated water contributes zero until validated.
+- Explicitly separated the community daily drinking-water ledger from additional cooking, hygiene, cleaning and agricultural water inputs to prevent omission or double-counting.
+- Rechecked arithmetic: 22 adults = 22 WDSU/day (44 L), 44 WDSU protected reserve (88 L), 66 WDSU three-day target (132 L); 28 adults = 28 WDSU/day (56 L), 56 WDSU protected reserve (112 L), 84 WDSU three-day target (168 L).
+
+**Files changed:**
+- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md
+
+**Commits:**
+- Economy conversion: 7d3b51b7ea33eee48b7c9dd26857d5d0f95e78cc
+- Audit: 58702b7e0e15c3a0f71e7b6f60e0421d3b96c924
+- Recovery: recorded below.
+
+**Validation:** static document and arithmetic review only; no simulation, survival playtest, item-balance test or Product Owner approval.
+
+**Status:** W5 remains open; this correction is Proposed pending consolidated review. W4/W7 remain open; overall full-game design is not 100%.
+
+**Exact next step:** reconcile agriculture/animal water inputs and crafting/processing water costs against the drinking-water ledger boundary.
