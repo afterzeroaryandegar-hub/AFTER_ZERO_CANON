@@ -3641,3 +3641,28 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Score/status:** 79/100 documented design-coverage points, unchanged. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. No runtime, implementation, validator, save/load, replay, failure-injection, migration, playtest, usability or performance evidence was produced. MVP save envelope, payload, synchronous behavior and restore order are unchanged.
 
 **Next step:** continue the remaining exhaustive specialist dependency/reference sweep against Matrix §9.1, content identity/version contracts and system-specific persistence sections. Record unresolved owner, ID/version, clock, transaction or restore-order conflicts; change the score only when a rubric criterion is demonstrably closed.
+
+
+### Checkpoint BAE — W7 food freshness ownership across custody states (2026-12-30)
+
+**Branch:** `docs/documentation-organization-2026-12-29`
+
+**Starting verified HEAD for this package:** `d360a20a8aa778b888cb1240445b48459ca1401d`. Each sequential update used a fresh branch read and current file SHA.
+
+**Work completed:**
+- Reconciled the ambiguous boundary between food freshness state and physical item custody.
+- Economy/Storage owns one freshness batch record, freshness state and elapsed-exposure accumulator per food batch, regardless of whether it is in site storage, player-carried inventory or tracked in transit.
+- Inventory owns physical carried quantity/custody and references the Economy-owned freshness record. It does not maintain or advance a second freshness clock. Inventory owns non-food durability/condition.
+- The accumulator advances from the authoritative SimulationClock; it is not a competing clock. Transfers preserve elapsed exposure and never reset freshness.
+- Updated `CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md` §§4 and 9.1; `ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md` §9.2; W7 pass 15; Audit entry 3.84.
+
+**Commits:**
+- Matrix: `f402c8ee7c66f5e64ad3891f33406b44cfaafba0`.
+- Economy: `41531104976d5d80ae6fcc53bc21d7acc47c4c2a`.
+- W7 dossier: `23a06b95ae4922281da01c05bd87c615891f8a96`.
+- Audit: `be5a3bd2b7b34b55e1a4fdc93b8a8784c1e35474`.
+- Recovery: this checkpoint commit follows.
+
+**Score/status:** 79/100 documented design coverage, unchanged; W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. No MVP scope, save envelope, payload, restore order or balance values changed. No runtime, validator, save/load, replay, failure-injection, migration, simulation, playtest, usability or performance test was run.
+
+**Exact next action:** continue the specialist dependency/reference sweep, focusing on definition/version references and system-specific restore dependencies. Compare the content identity contract against specialist definitions and persisted references; record and correct only material mismatches. Do not change score without criterion-level evidence.
