@@ -702,3 +702,18 @@ Completed the next W5 integration pass:
 - Remaining W5 validation is bounded to proposed population/needs/autonomy and reserve assumptions, UI readability/management load, service/trade transaction behavior and W7 integration. No additional currency, diplomacy, faction or micro-management subsystem is proposed.
 
 **W5 status:** substantially integrated at specification level; not closed until W7 cross-domain checks and Product Owner review. Runtime, balance, performance and UI validation remain production evidence, not completed claims.
+
+
+### 3.51 W5 population, needs and reserve cross-check — 2026-12-30
+
+Static reconciliation across Community Simulation §§3.3.1/5.4.1, Economy §§9/12, and GDD §19.3.1 found the following shared baseline:
+- Three initial organized communities; proposed active population 18–28, planning value 22, maximum assigned sleeping capacity 28.
+- Up to four unaffiliated/transient survivors may exist in the city; they are not a fourth faction. A hosted person must use an existing guest/bed slot and is included in the supporting community's demand.
+- Each supported adult-equivalent consumes 1 FDSU and 1 WDSU per in-game day; travelling members are charged to exactly one supplying community.
+- Two-day protected reserve for both food and safe water; three-day operating target; tradeable surplus only above four days after reservations and commitments.
+- Recruitment requires a valid bed slot and projected post-recruit coverage that does not breach the two-day protected reserve, absent a specifically authored emergency override.
+- At 28 organized members, the stated calculations are 28 FDSU + 28 WDSU daily demand, 56 + 56 protected reserve and 84 + 84 operating target. These are planning equivalents derived from physical stock, not duplicate inventory.
+
+No arithmetic or ownership contradiction was found in the checked passages. The 28-bed ceiling means the four unaffiliated/transient survivors are not guaranteed accommodation when all assigned slots are occupied; hosting requires an available existing slot. This is consistent with the documented capacity rule and must not be interpreted as extra beds.
+
+**Remaining W5 work:** verify recruitment/guest transitions and support-responsibility transfer at state-change level; verify player-created community resource/bed accounting; then finish W5 closeout evidence and proceed to W7. Proposed population and reserve values remain subject to Product Owner review and balance validation.
