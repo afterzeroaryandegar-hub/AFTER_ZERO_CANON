@@ -1169,3 +1169,19 @@ The Vehicle responsibility table was also made more explicit: Vehicle owns in-ta
 
 **Validation boundary:** targeted static owner-table and interface review only. No regional simulation, travel execution, custody transaction, route graph, vehicle runtime, save/load or performance test was run. No design-coverage points are added for wording/ownership consistency corrections. All full-game refinements remain Proposed; approved Canon and MVP 0.1 unchanged.
 
+## 56. Physical stock, carried-item custody and character-health owner terminology — Proposed
+
+A targeted terminology scan found remaining combined labels in transaction dependencies and system summaries even though the detailed single-writer contracts already separated the owners.
+
+**Corrections applied:**
+- Cross-System Ownership Matrix now distinguishes Inventory-owned carried/in-transit item quantities and custody from Economy/Storage-owned site stock, reservations, freshness and stock accounting in output, shipment, and agriculture destination contracts.
+- Community task readiness and teaching reservations now identify the source owner: Inventory for carried stacks; Economy/Storage for site stock and its reservations. Community reads both but does not overwrite either.
+- Community subsystem boundaries now distinguish Character/Social identity and roster availability, Survival/Health condition/death, and world/actor location or Logistics travel state.
+- Progression teaching sessions use the same source-owner split for resource reservations and consumption.
+- Vehicle responsibility and Persistence restore wording now distinguish Vehicle-owned in-tank fuel, Inventory-owned portable/cargo custody, Economy/Storage site stock, Logistics shipment/journey lifecycle and Survival/Health occupant injury.
+- Agriculture food consumption and output destination wording now distinguishes Inventory carried quantity from Economy/Storage site stock.
+
+**Validation:** repository-wide targeted terminology scan across the relevant specialist files found no remaining combined `Inventory/Economy`, `Economy/Inventory`, `Character/Health`, or `inventory/economy owns` phrases in the reviewed files. One remaining agriculture output-owner label in the matrix was replaced with an explicit Inventory-or-Economy/Storage destination rule.
+
+**Boundary:** static terminology/ownership review only. No transaction implementation, inventory/economy integration test, save/load, vehicle runtime, regional simulation, or failure-injection test was run. No design-coverage points are added for terminology cleanup. Proposed full-game status and MVP 0.1 remain unchanged.
+
