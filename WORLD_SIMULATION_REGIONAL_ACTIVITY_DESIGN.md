@@ -146,16 +146,16 @@ Each district summary should contain only the state needed to explain and resolv
 | State group | Example fields | Authoritative owner |
 |---|---|---|
 | Identity | District ID, scenario, version, family | World / district registry |
-| Population | Present, travelling, absent, missing, confirmed dead; capability groups | Population / character systems |
+| Population | Present, travelling, absent, missing, confirmed dead; derived capability groups | Character/Social owns evidence-backed roster availability; Survival/Health validates terminal death; Logistics owns journey/travel state; capability groups are derived from Character/Progression and other current readiness inputs |
 | Needs | Food, water, shelter, care, security demand bands | Relevant service / needs systems |
-| Resources | Available, reserved, incoming, outgoing, spoiled, lost | Inventory / economy |
+| Resources | Available, reserved, incoming, outgoing, spoiled, lost | Economy/Storage owns site stock, reservations and stock ledger; Inventory owns carried/in-transit item quantity and custody |
 | Services | Operational state, capacity, dependency, outage | Infrastructure / service |
-| Routes | Open, restricted, hazardous, blocked; confidence and last verification | Navigation / route |
+| Routes | Open, restricted, hazardous, blocked; confidence and last verification | World/District owns route topology and durable access state; Navigation/Regional Simulation derives or updates traversability from valid observations and causes |
 | Threat | Known pressure, observations, active causes, confidence | Zombie / threat |
 | Environment | Weather, temperature, season, local exposure | Environment / time |
 | Activities | Work orders, travel, patrol, trade, care, recovery | Activity / task |
 | Commitments | Agreements, promises, shipments, deadlines/conditions | Obligation / trade |
-| Knowledge | Reports, records, rumors, verified observations | Knowledge / narrative |
+| Knowledge and information | Reports, institutional records, rumors, verified observations | Community/Faction owns institutional source-record access and faction reports/beliefs; Character/Social owns personal beliefs/episodic interpretation; Character/Progression owns learned procedures; Narrative/World owns authoritative world/quest truth |
 | History | Causal records, state deltas, event references | Persistence / world history |
 
 A summary must distinguish:
@@ -614,7 +614,7 @@ The causal ledger should be compact and queryable. It is not intended to store e
 
 The simulation's actual state is not automatically the player's knowledge. Information can travel through observation, records, dialogue, radio/communication if available, maps, travelers, trade, and rumor.
 
-Each knowledge item should retain:
+In this section, “knowledge” means information claims, reports and observations—not the character's learned procedural KnowledgeState, which is owned by Character/Progression. Each information item should retain:
 - Subject and claim.
 - Source and source reliability context.
 - Acquisition channel and time.
