@@ -293,6 +293,23 @@ The first draft of PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md introduced eigh
 **Validation:** targeted static cross-document ownership review only. No executable transaction, save/load, replay, failure-injection, scenario or playtest validation. All full-game contracts remain Proposed where their source documents say Proposed; MVP scope unchanged.
 
 
+### W7 pass 12 — criterion-level W1–W7 evidence grading (2026-12-30)
+
+**Work completed:**
+- Converted the 100-point workstream denominator into explicit criterion-level rows with maximum points, earned points, source-section references and reasons for withheld credit.
+- Graded all seven workstreams using document evidence only; Proposed content receives coverage credit only where a sufficiently explicit rule/contract exists. Approval and production evidence are explicitly excluded.
+- Recorded the current score as 79/100 documented design-coverage points: W1 10/10; W2 12/15; W3 16/20; W4 12/15; W5 11/15; W6 8/10; W7 10/15.
+- Withheld points are concentrated in proposed character/ending content, unresolved balance/tuning, incomplete cross-catalog fields and scenario simulation, governance/economic balance, concrete control/asset mapping, and incomplete field-schema/exhaustive interface closure.
+- Explicitly prohibited interpreting 79/100 as implementation, balance, QA, usability, performance, release or overall project completion.
+
+**Evidence basis:** FULL_GAME_DESIGN_COMPLETION_AUDIT.md §4.1; GDD §§19.6–19.7; MVP; DECISIONS; SPECIALIST_DOCUMENT_REGISTER §§1, 4, 6–9; specialist sections listed in the criterion-level audit table.
+
+**Validation:** document/source-section review only. No code inspection, automated validator, simulation, runtime, save/load, replay, failure injection, playtest, usability study or benchmark. The score is a traceable document-coverage assessment, not Product Owner approval.
+
+**Finding:** 79/100 documented design-coverage points earned; 21 withheld. W7 remains IN PROGRESS. Full-game design remains OPEN and NOT 100%. Proposed content still requires consolidated Product Owner disposition. Production evidence gates remain separate.
+
+**Next:** continue the remaining W7 interface audit focused on field-level persistence registry coverage, transaction schemas/recovery semantics, content reference compatibility and unresolved cross-workstream dependencies. Re-score only when specific source evidence changes; do not inflate the score through file/commit count.
+
 ### W7 pass 11 — agriculture water-input profile closure at design level (2026-12-30)
 
 **Gap resolved at specification level — values remain PROPOSED:**
