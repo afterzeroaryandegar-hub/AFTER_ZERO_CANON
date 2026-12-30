@@ -5325,3 +5325,25 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Status:** active work may continue; this checkpoint is not a pause instruction.
 
+### Checkpoint CH — Proposed 50-item and 9-recipe JSON exports created (2026-12-31)
+
+**Repository:** afterzeroaryandegar-hub/AFTER_ZERO_CANON  
+**Branch:** docs/documentation-organization-2026-12-29  
+**Verified branch HEAD before this recovery-log update:** 6395c45c97717575cba2d1bbcb5a258c065f12de.  
+**Recovery-log blob SHA before this update:** 90fc0f32e57393c8e0a81c82ccb9bb9054b0383e.
+
+**Work completed since Checkpoint CG:**
+- Added item_catalog_full_game_v1.proposed.json with 50 unique Proposed item records, source-linked to Item Catalog §§6.13–6.15. Records include item ID/version, catalog revision, category/tag, localization keys, numeric weight/stack, condition/domain disposition, functional tags, correct Combat equipment/use profile mappings, persistence class, planned asset refs and explicit unassigned status. Initial export commit c59da38d7f1ddaad1a180189b13a1cdc53c9eccc; corrected profile/persistence fields commit 7e4bde173f116c1966f09bde24c8dcfe92d09f2f.
+- Added recipe_catalog_full_game_v1.proposed.json with nine unique Proposed representative recipe records from Crafting §§4.2–4.2.3. Records include recipe ID/version, family tag, localization/icon refs, input/output expressions and extracted item refs, work duration, station/capability, tool/condition, one-worker labor, N/A skill/knowledge prerequisites and functional tags. File commit: 41db27171bf61d6759456005e702e3ac5e7b4243.
+- Extended validate_gdd_content_crosswalks.py to parse both JSON exports and compare IDs, status/version, item tags, weight/stack and recipe tags/item references against the Markdown crosswalks. Latest script commit: 2b51cb57c0bbe3bbe29c68b113062e8087f62bb7.
+- Focused read-only JSON check performed through the connected repository data: both JSON files parsed; 50 unique item IDs and nine unique recipe IDs matched their Markdown sources; eight item category counts were 8/4/11/4/7/6/5/5; 72 item tags and 43 recipe-used tags were preserved; no mismatch was found.
+- FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md §7, Audit §98 and W7 §101 now record export scope and limitations. Latest commits: roster 9724e6d767e122ad8d9191b6f60b9918e28c4e28; Audit 591123716a431e9cb05c9ca4442ece717c17ef06; W7 6395c45c97717575cba2d1bbcb5a258c065f12de.
+
+**Important limitations:** recipe inputs/outputs remain source expressions plus extracted item references, not fully normalized typed quantity/alternative objects. The validator script has not been executed against a local checkout. No domain-owner acceptance, runtime, transaction, persistence, save/restore, localization, asset-rights, balance or playtest validation was performed. All records remain Proposed; asset refs remain UNASSIGNED_NOT_SHIP.
+
+**Score/status:** unchanged at **97/100 documented design coverage, 3 points withheld**. W4.2 remains 2/3; W7.1 2/3; W7.5 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%. Approved Canon and MVP 0.1 unchanged.
+
+**Exact next action:** normalize recipe input/output quantities, alternatives and target references into typed objects; add machine-readable module and building graph/anchor exports; expand the validator to check all exports and cross-family IDs; obtain a local checkout and execute it. Continue resolving consumer-owner tag confirmation, vehicle collision/controller/acoustic values, crop stress/labor/perishability, animal enclosure/transition fields, placed station/host/capacity instances and localization/assets/rights. Then perform W7.1 exhaustive authority/reference reconciliation and W7.5 independent closeout.
+
+**Status:** active work may continue; this checkpoint is not a pause instruction.
+
