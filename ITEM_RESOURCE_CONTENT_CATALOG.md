@@ -500,6 +500,49 @@ Vehicle entities are not ordinary inventory items. The full-game vehicle roster 
 
 Specialist roles are variants of these families where justified. Two-wheelers, heavy trucks and a fourth mandatory family are excluded from the baseline proposal. Vehicle archetype IDs, capacities, fuel compatibility and handling data remain owned by the vehicle system, not duplicated here.
 
+### 6.9 Legacy candidate-ID disposition
+
+The earlier candidate rows in Sections 6.1–6.5 are preserved for traceability. The following mapping prevents them from becoming duplicate active definitions:
+
+| Legacy candidate | Active roster disposition |
+|---|---|
+| item.food.packaged.meal | Merge into item.food.basic.ration or item.food.prepared.meal according to actual use; no separate packaged-food ID. |
+| item.food.preserved | Retain as item.food.preserved. |
+| item.food.fresh.ingredient | Map to item.food.fresh.produce or item.food.raw.ingredient according to preparation state. |
+| item.water.safe.drink | Retain as item.water.safe.drink. |
+| item.water.untreated | Retain as item.water.untreated. |
+| item.water.treated | Retain as item.water.treated. |
+| item.medical.dressing | Retain as item.medical.dressing. |
+| item.medical.general | Retain as item.medical.general. |
+| item.medical.special.infection | Retain as item.medical.special.infection. |
+| item.tool.medical.kit | Retain as item.tool.medical.kit. |
+| item.material.wood.raw / wood.processed | Retain as item.material.wood.raw / item.material.wood.processed. |
+| item.material.metal.scrap / metal.component | Retain as item.material.metal.scrap / item.material.metal.component. |
+| item.material.fastener | Retain as item.material.fastener. |
+| item.material.fabric | Merge into item.material.textile; fabric/leather subtype metadata unless a real recipe requires separate behavior. |
+| item.material.glass / electrical / mechanical / fuel / lubricant | Retain under the same functional names in the active roster. |
+| item.tool.hand.tool.set | Map to item.tool.hand.general. |
+| item.tool.cutting / item.tool.fastening | Retain as item.tool.cutting / item.tool.fastening. |
+| item.tool.lock.access | Retired; does not authorize a lockpicking feature. |
+| item.gear.weather.layer | Map to item.gear.clothing.weather. |
+| item.gear.protective.head | Map to item.gear.head.protective. |
+| item.gear.carry.pack | Retain as item.gear.carry.pack. |
+| item.utility.battery | Retain as item.utility.battery. |
+| item.utility.light.source | Map to item.utility.light.portable. |
+| item.utility.key | Map to item.utility.key.access. |
+| item.document.field.note | Map to item.document.field.record. |
+| item.agriculture.seed.generic | Map to item.agriculture.seed.batch; crop species is batch metadata. |
+| item.agriculture.compost | Retain as item.agriculture.compost. |
+| item.food.harvest.produce | Map to item.food.fresh.produce. |
+| item.animal.feed.generic | Map to item.animal.feed. |
+| item.animal.product.raw | Retired as a generic output; use a supported animal-product identity such as egg or milk. |
+| item.tool.basic.utility | Map to item.tool.hand.general. |
+| item.weapon.mvp.basic | Retired as a generic full-game definition; the MVP may select one concrete approved item independently. |
+| item.material.common.salvage | A loot/container bundle or economy stock abstraction, not an additional item definition. |
+| item.utility.container | A searchable-container/world-object definition, not a carried item. |
+
+A retired candidate may remain in old notes but must not be instantiated as an additional active definition. Once any active ID is used in persistent content, changes follow the versioned identity contract.
+
 ## 7. Consumable effect profiles
 
 A consumable definition references a profile owned by the relevant gameplay system. The item catalog does not directly mutate hunger, thirst, health, infection or fatigue.
@@ -791,8 +834,8 @@ Each sheet must state revision, owner, approval status, source authority and val
 
 ## 19. Open content work
 
-- Confirm which candidate IDs should become approved content.
-- Assign exact weights, stack limits and condition rules only where needed.
+- Review the 51-definition proposed full-game roster and approve/revise it at the final Product Owner review.
+- Assign exact weights, stack limits and condition rules only where they change player decisions; these values remain Proposed/Needs Validation.
 - Author a small MVP-only item roster against actual acceptance scenarios.
 - Validate food and water effects against Survival rules.
 - Author weapon/ammunition compatibility against Combat.
