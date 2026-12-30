@@ -1866,3 +1866,18 @@ Domain reconciliations:
 - The progression QA matrix now includes learning provenance and event idempotency.
 
 **Validation boundary:** static source/evidence and domain-ownership crosswalk only. No learning simulation, progression balance, manual study, observation, experimentation, combat, medical, agriculture, save/load or runtime tests were run. Numeric progress/duration/thresholds remain OPEN; MVP 0.1 unchanged.
+
+---
+
+## 42. Cross-domain skill and knowledge prerequisite audit — Proposed
+
+The cross-domain prerequisite review establishes a strict rule: a skill/knowledge gate exists only when the owning content definition declares it by stable identity and version.
+
+- Crafting recipe definitions now use explicit skill ID + minimum proficiency band and/or exact knowledge ID + definition version when applicable. The named worker's held knowledge is checked through Character/Progression; a manual in inventory or faction report is not enough.
+- Recipe validation delegates skill/knowledge checks to Character/Progression and physical condition, availability, access, tools, materials and time to their authoritative owners.
+- Medical procedures retain the Medical/Treatment Coordinator's doctor/staff eligibility contract. Medical proficiency alone does not certify doctor status or replace required credentials.
+- Agriculture preserves the no-mandatory-skill-gate rule for basic gathering. Any later authored task requirement must be explicit and use the shared readiness gate.
+- Combat progression remains bounded and improves handling/consistency/options without disabling basic controls at low skill. Any future required knowledge/competency must be explicit; no hidden combat prerequisite is inferred.
+- Progression's learning model keeps numeric skill/knowledge thresholds and rates open for validation.
+
+**Validation boundary:** static recipe/procedure prerequisite and ownership review only. No recipe execution, medical treatment, combat action, agricultural task, learning simulation, save/load or runtime test was run. No MVP or approved Canon change.
