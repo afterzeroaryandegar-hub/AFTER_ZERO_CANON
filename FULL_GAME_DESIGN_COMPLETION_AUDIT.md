@@ -1191,3 +1191,17 @@ Updated Community Simulation §21 to clarify that its bounded W5 recommendations
 **Commits:** Persistence `7f9a1547ff72a0df02d209585d956ccec64eaea1`; W7 dossier `d89398a11c7eb9b57b1b57320afdce6056401d85`.
 
 **Validation:** targeted static document reconciliation only. No implementation, runtime, save/load, replay, or failure-injection tests. The full-game persistence registry remains Proposed pending per-domain field contracts and executable evidence.
+
+### 3.78 Character lifecycle and community transition ownership (2026-12-30)
+
+- Reconciled Inventory custody scope in the Ownership Matrix: Inventory owns player-carried and individually tracked in-transit items; Economy/Storage owns site/settlement stock. This aligns with Economy §17.1 and Persistence §4.
+- Defined Building/World as owner of authored sleeping-slot capacity and stable slot identity; Community/Faction owns character-to-slot assignments, membership, guest-host state, accepted supplier responsibility and logical transition records.
+- Defined Survival/Health as the sole validator of terminal medical death; Character/Social owns evidence-backed roster availability/absence status and references the validated death outcome rather than independently deciding it.
+- Defined Economy/Storage as owner of physical stock/reservations/support-demand ledger, settled from the committed Community transition. Failed transitions preserve the previous committed state; replay of a stable transition ID cannot double-assign a slot or double-charge support.
+- Added Ownership Matrix §5.8 and Community Management §4.8.1; aligned Persistence §4 and W7 pass 8. No bed furniture simulation, additional capacity, MVP save field or scope change was introduced.
+
+**Files changed:** CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md; FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md; W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md.
+
+**Commits:** Ownership Matrix `0dbf4708705fa6c74ca558c89cc7f7d341d947c0`; Persistence `9038da3553075eab220b0322d28c57d1b2bea3fe`; Community Management `ded574705151fbe85b4c9790bd4e53cdff720ec8`; W7 dossier `2423d03a78acaf9fb1a6424d20f402bd62aa88c1`.
+
+**Validation:** targeted static document review only. No scenario simulation, implementation, save/load, replay or failure-injection tests. Proposed full-game contracts remain Proposed; MVP boundaries unchanged.
