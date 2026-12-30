@@ -406,8 +406,8 @@ Animal production is a small supplemental source, not a replacement for scavengi
 
 | Group | Standard group abstraction | Feed use | Output per valid 7-day interval |
 |---|---|---|---|
-| ANM_POULTRY | One small group of 4–6 laying birds; group state, not individual simulation | 1 item.animal.feed sack (2 kg) | 1–2 six-egg cartons (0.5–1 FDSU) |
-| ANM_GOAT | One small group of 2 goats; group state, not individual simulation | 2 item.animal.feed sacks (4 kg) | 1–2 one-litre milk containers (0.5–1 FDSU) |
+| ANM_POULTRY | One small group of 4–6 laying birds; group state, not individual simulation | 1 item.animal.feed sack (2 kg) | 3–5 six-egg cartons (1.5–2.5 FDSU) |
+| ANM_GOAT | One small group of 2 goats; group state, not individual simulation | 2 item.animal.feed sacks (4 kg) | 3–5 one-litre milk containers (1.5–2.5 FDSU) |
 
 - Both groups require reliable clean-water access, shelter/enclosure, basic care and available feed. If any critical requirement fails, output pauses; no free output is generated.
 - Care is represented as one routine group-level task per in-game day, delegated where possible. Do not simulate individual feeding, milking, egg-laying or veterinary schedules.
