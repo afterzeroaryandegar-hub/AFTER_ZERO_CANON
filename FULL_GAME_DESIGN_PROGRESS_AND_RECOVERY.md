@@ -133,6 +133,18 @@ The user clarified a global design preference: examples such as individual food 
 
 **Next exact action:** continue W2 by reducing the six faction-role templates into a small, coherent set of 3 primary communities (merging overlapping medical, security, production and food roles rather than making each a separate faction), then reconcile narrative and character documents against that bounded roster. Keep unknown collapse cause and zombie origin unknown unless a story-critical reason requires otherwise.
 
+
+### Checkpoint D — Consolidated human communities (2026-12-30)
+
+- Reduced the proposed city population structure to **three primary communities**: Common Ground (shelter/care), Relay Network (routes/logistics/trade), and The Works (repair/production/infrastructure).
+- Reclassified Lifeline as a medical service unit within Common Ground, Watchline as a security/watch function within communities, and Greenbelt as a food-production unit associated with The Works. Their legacy IDs remain for cross-document traceability but they are not counted as independent factions.
+- Updated the character leadership document so only the three primary communities receive faction-leader archetypes; integrated functions receive service/role leads, not separate faction leaders.
+- This is a bounded director-selected proposal pending final Product Owner review. It avoids inflating a compact fictional city with six separate factions.
+- Changed files: `FACTION_DOSSIERS.md`, `CHARACTER_BIBLE.md`.
+- Commits: `a185e7bf0a3151cbca8167abd908f6b149412e2c`, `ecbac1521edf18701d1b5baa42656b85f67bd9bb`.
+
+**Next exact action:** reconcile the main narrative outline and quest/event catalogs against the four-area city and three-community model. Then select a small named recurring cast and ensure each mission/event uses only those established people, places and communities. Avoid inventing a definitive collapse cause or zombie origin.
+
 ## Recovery instructions for a new chat
 
 1. Open this file first: `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md`.
