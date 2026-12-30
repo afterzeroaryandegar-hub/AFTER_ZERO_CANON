@@ -505,7 +505,7 @@ The approved legacy direction allows continued play through an eligible successo
 On character death:
 - the deceased's personal skills and traits remain part of the historical record;
 - physical items and equipment follow world/inventory custody rules;
-- community knowledge remains only if it was recorded, taught or otherwise shared;
+- institutional source records remain only while their owning custody/access records and physical items (where applicable) remain valid; a character retains only their own recipient-specific learned KnowledgeState, and other survivors retain only procedures they independently acquired through valid teaching/study events;
 - the successor retains their own existing capabilities;
 - the successor may learn from surviving people, records and facilities;
 - no skill level is copied merely because the previous character was the leader.
