@@ -1281,3 +1281,13 @@ Regional Simulation §17.1 and World/District §§10 and 14 require persistent d
 
 **Validation boundary:** static field-register/persistence review only. Exact aggregate field schema, fidelity thresholds, active-to-regional reconciliation, generated-entity restore and route-graph compatibility tests remain open. No world generation, regional simulation, route graph, save/load or performance test was run. No design-coverage points are added for register completeness alone.
 
+## 64. Regional activity identity and domain-owner persistence boundary — Proposed
+
+Ownership Matrix §9.2 described `regional_activity_id` as owned by "Regional Simulation-Logistics", which could imply a central regional activity ledger. WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §12 instead requires persistent activities to retain their underlying domain owner and states that regional summaries/scheduling must not duplicate authoritative domain records.
+
+**Correction applied:** the identity crosswalk now defines `regional_activity_id` as owner-scoped to the domain that owns the underlying task (for example Crafting/Production, Community/Faction or Logistics). Shipment identity remains Logistics-owned. Regional Simulation schedules/evaluates due work and provides fidelity context; it does not own a parallel activity ledger or write another domain's state/outcome.
+
+**Cross-check:** WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §§5, 8, 12, 13 and 17; Ownership Matrix §§4.1, 5.4–5.10 and 9.2; Persistence §4.
+
+**Validation boundary:** static identity/ownership review only. Exact activity schemas, scheduler cursor/recovery, cross-fidelity due-work replay, activity cancellation and executable idempotency tests remain open. No regional simulation or runtime test was run. No design-coverage points are added for this wording correction.
+
