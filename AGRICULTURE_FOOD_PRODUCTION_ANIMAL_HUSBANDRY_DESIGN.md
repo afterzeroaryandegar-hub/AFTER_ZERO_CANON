@@ -327,14 +327,15 @@ The full-game baseline supports two optional animal group archetypes only:
 
 | Animal ID | Group archetype | Primary output | Care burden / constraints |
 |---|---|---|---|
-| ANM_POULTRY | Poultry group | Eggs; occasional meat only where the food model supports it | Small-group housing, feed, water, protection and periodic care |
-| ANM_GOAT | Goat group | Milk; occasional meat only where the food model supports it | Greater feed/water/space and handling burden than poultry; production is conditional |
+| ANM_POULTRY | Poultry group | Eggs only | Small-group housing, feed, water, protection and periodic care |
+| ANM_GOAT | Goat group | Milk only | Greater feed/water/space and handling burden than poultry; production is conditional |
 
 - Animals are optional and never required for minimum food viability; scavenging, trade, gathering and crop production remain alternatives.
 - No cattle, pigs, sheep, horses, work animals, pets, breeding sub-species or separate veterinary disease simulator are in the baseline roster.
 - Production is group/batch-based. Individual animals are simulated only when a specific narrative/gameplay reason exists.
 - No guaranteed reproduction or endless output: group size, feed, water, health, care, shelter and time constrain production.
 - Animal-derived food enters the existing food safety/storage system; it does not create a separate nutrition model.
+- The baseline husbandry loop does not include slaughter/meat production. Poultry and goats are kept for eggs/milk; adding slaughter would require a separate animal-welfare, population and food-processing review.
 - If care capacity is lost, production falls or stops; the system must not silently generate replacement animals.
 
 ### 8.3 Animal group model
