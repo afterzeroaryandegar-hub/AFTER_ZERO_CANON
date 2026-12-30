@@ -51,6 +51,18 @@ A local key uses the same token grammar but is validated only within its declare
 
 The existing item catalog contains candidate item IDs; their presence does not approve them for a shipped build or save.
 
+### 3.1 Domain-owned identifiers versus global definition IDs — PROPOSED
+
+Some existing specialist catalogs use compact domain-owned identifiers such as FAC_COMM_001, CHR_NPC_001, VEH_PASS_01, CROP_POTATO, ANM_POULTRY, MQ-01, SQ-002 and DE-001. These are retained as owner-scoped domain identifiers in their current design documents; they are not all global definition namespaces and must not be reinterpreted as such.
+
+- Faction/community IDs identify community records; Character IDs identify people; vehicle IDs identify vehicle archetypes; crop and animal IDs identify domain definitions; MQ/SQ/DE IDs identify narrative content records.
+- The owning specialist document remains responsible for the exact meaning, lifecycle, definition/version and reference contract of each family. A persisted reference must include sufficient owner and version context to resolve exactly.
+- These compact IDs must not be used as physical instance IDs, record-schema versions, catalog revisions, game-build identifiers or presentation labels.
+- Global reusable content definitions use the lowercase dotted namespaces in §3. A domain may adopt a new global namespace only through an explicit cross-document proposal and governance review; do not create a parallel prefix family locally.
+- Existing uppercase/compact identifiers are not silently renamed or converted. Any future normalization requires a complete reference inventory, compatibility disposition and separate approval; no migration is implied.
+
+This distinction preserves current domain vocabulary while keeping the global identity contract unambiguous. It does not approve new namespaces or change MVP identifiers.
+
 ## 4. World-scoped instance identity
 
 A placed instance must resolve independently of runtime scene composition.
