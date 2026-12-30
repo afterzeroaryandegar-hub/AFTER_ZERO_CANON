@@ -687,7 +687,7 @@ The production-water and recipe pass resolves several cross-system ambiguity poi
 
 ---
 
-## 26. Starting-home physical food/water stock and scenario fairness — targeted, PROPOSED
+## 27. Starting-home physical food/water stock and scenario fairness — targeted, PROPOSED
 
 World/District §13.1–13.2 establishes the same starting home and opening state for S01/S02/S03. Economy §7.1.3 previously specified exactly 2 FDSU + 2 WDSU but did not identify a single physical composition. This was underdetermined because multiple item combinations could satisfy the same abstract ledger values.
 
