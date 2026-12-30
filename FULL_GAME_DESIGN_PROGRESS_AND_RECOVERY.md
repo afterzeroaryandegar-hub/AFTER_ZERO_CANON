@@ -2258,3 +2258,26 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W2 remains in progress pending final narrative/truth/continuity review. W1/W3/W6 design-specified with Proposed values; W4 in progress; W5/W7 open. Overall full-game design NOT 100%. No implementation authorized.
 
 **Exact next action:** audit all world timeline facts, opening narrative, scenario start states, quest/event references and intentional unknowns for any remaining contradiction; then reconcile W2 with the city/character/community canon. After W2, proceed to W4 finite content catalogs.
+
+
+### Checkpoint BF — Narrative ending labels and three-community authority cleanup (2026-12-30)
+
+**Work completed:**
+- Removed the misleading END-E/END-F labels from MAIN_NARRATIVE_OUTLINE. Exactly four ending families remain END-A–END-D; generational succession and open-world play are continuation states, not extra endings.
+- Corrected MAIN_QUEST_CATALOG's stale warning that referred to six faction dossiers and 3–4 major groups.
+- Clarified exactly three primary communities: Common Ground, Relay Network and The Works. Legacy medical/watch/security/food-production dossier IDs are trace references to integrated service/work roles, not additional factions or territories.
+- Reconfirmed no main quest requires a named character as a hard prerequisite; absence uses a real capable actor or a documented unavailable/partial path, never a spawned replacement.
+
+**Files changed:**
+- MAIN_NARRATIVE_OUTLINE.md — four-ending/continuation-state labels.
+- MAIN_QUEST_CATALOG.md — three-community authority and legacy dossier scope.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — W2 cross-document cleanup result.
+
+**Content commits:**
+- Narrative Outline: 2a7241cf9dabb204c4f8eaefb66a08bde8959f30
+- Main Quest Catalog: b1f9d678abfa1568412b3d1c681ef34d860c5b3c
+- W2 audit: 9faef608143beb18192d82dd432291581b78fd61
+
+**Status:** W2 remains in progress pending final Truth Ledger and narrative/quest/ending continuity scan. W1/W3/W6 design-specified with Proposed values; W4 in progress; W5/W7 open. Overall full-game design NOT 100%. No implementation authorized.
+
+**Exact next action:** finish W2 truth/continuity scan, confirm all intentional unknowns remain protected and no stale faction/ending/date claims remain. Then mark W2 design-specified and move to W4 finite content catalogs.
