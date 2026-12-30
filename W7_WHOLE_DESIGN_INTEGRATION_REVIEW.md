@@ -612,3 +612,18 @@ A targeted static review fetched the current owner documents and checked identit
 - No concrete world-scoped landmark/POI/building placement roster was present in the reviewed source set. This is an intentional production-content gap, not evidence of zero required placements or proof of placement uniqueness. Exact placement keys and coordinates remain a later authored level-design deliverable.
 
 **Validation boundary:** static token inventory and owner-example reconciliation only. No automated repository-wide resolver, exhaustive scan of every Markdown file, geometry/placement validation, generated-world determinism test, runtime, save/load, migration, playtest or performance test was run. All additions remain Proposed; approved Canon and MVP 0.1 remain unchanged.
+
+---
+
+## 20. Recipe, equipment, vehicle and logistics identity crosswalk — partial, PROPOSED
+
+A targeted static review covered the Crafting/Construction design, item catalog and framework, Vehicle design, Regional Simulation, shared identity contract, ownership matrix and persistence design.
+
+- Crafting owns nine representative recipe definitions, identified by nine unique RCP_* IDs. Each recipe definition has a positive definition_version; work_order_id and work-order schema are separate runtime-record identities. The item catalog contains a cross-reference to RCP_GEAR_REPAIR_01, not a duplicate recipe definition.
+- The three vehicle archetypes remain VEH_PASS_01, VEH_UTIL_01 and VEH_CARGO_01. These are Vehicle-owned archetype IDs, not physical vehicle identities. Each physical vehicle retains its own world-scoped identity across driver, region, cargo and ownership changes.
+- Carried/equippable equipment is reconciled to the item catalog item_id; equipment_profile_id describes behavior metadata. Crafting's generic equipment_id field is now explicitly tied to the owning item identity unless a separately catalogued non-inventory world device is introduced. No second equipment.def namespace is created.
+- Journey, shipment/transfer, cargo-manifest, occupant-assignment, reservation and work-order records use owner-scoped persistent record identity, distinct from reusable definition IDs and record-schema versions. Regional Simulation owns journey progress/outcome provenance; Vehicle owns physical vehicle state; Inventory owns physical cargo custody; Economy/Storage owns site stock/reservations/transfer accounting.
+- Route topology remains World/District-owned. Regional journey references use the exact route graph tuple and do not duplicate route geometry. Local driving and abstract regional travel remain mutually exclusive modes for one journey identity.
+- No finite named roster of all journeys, shipments, cargo manifests or equipment profiles is implied. These are runtime records or item-owned profiles; their schemas and runtime validation remain open.
+
+**Validation boundary:** static ID inventory across seven documents found nine distinct recipe IDs and three vehicle archetype IDs, with no duplicate recipe/vehicle identity in the checked owners. This is not an exhaustive all-file reference scan or executable resolver; no runtime cargo transfer, journey transition, save/load, migration, playtest or performance test was run. Proposed status and MVP scope are unchanged.
