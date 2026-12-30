@@ -1669,3 +1669,12 @@ Authority is explicit: Vehicle owns archetype-specific source-side event bands a
 The braking estimates are internally consistent with (d=v^2/(2a)) at 30 and 50 km/h, excluding reaction delay and environmental modifiers. This is a calculation check, not a physical prototype test.
 
 All three per-archetype field sets are now specified as Proposed design targets. Final mesh dimensions, collision/nav blockout, controller tuning, measured stopping behavior, acoustic distance/falloff, environment attenuation and target-hardware profiling remain unvalidated. W4.2 remains **2/3**; total documented design coverage remains **97/100**. W7 remains IN PROGRESS; Full Game Design remains OPEN and NOT 100%. No new vehicle, gameplay feature or MVP scope is added.
+
+## 100. W4.2 nine-recipe functional-tag progress — no score change
+Crafting §4.2.3 assigns functional tag arrays to all nine representative recipes and declares 30 recipe-local family/capability/target/output tags. The arrays reuse Item Catalog tags for exact material/input families. A focused read-only comparison confirmed nine unique recipe rows, 43 unique used tags, no undeclared tags, no duplicate tags per row and lexicographic ordering.
+
+The focused repository checker has been extended to verify recipe/tag row identity, declared vocabulary, array uniqueness and ordering. It has not been run against a local checkout.
+
+W4.2 remains **2/3**. Consumer-owner confirmation, machine-exported typed records, placed station/capacity instances, localization/assets/rights and remaining cross-family content evidence remain open.
+
+**Score:** unchanged at **97/100**; W7 IN PROGRESS; Full Game Design OPEN and NOT 100%.
