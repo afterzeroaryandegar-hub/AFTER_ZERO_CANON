@@ -506,8 +506,8 @@ The item roster does not itself select crop species or animals. To close the con
 Crop species are not separate item definitions for every stage; harvested output maps to food categories with crop identity as metadata.
 
 **Two optional animal group archetypes:**
-1. Poultry group — eggs and occasional meat; small group-based care.
-2. Goat group — milk and occasional meat; requires suitable feed/water/space and more care than poultry.
+1. Poultry group — eggs only; small group-based care. No slaughter or meat-production loop.
+2. Goat group — milk only; requires suitable feed/water/space and more care than poultry. No slaughter or meat-production loop.
 
 Animal husbandry remains optional and never a mandatory path to adequate food. No cattle, pigs, sheep, horses, pets, breeding sub-species or complex veterinary system are included in the baseline roster. Individual animal identity is reserved for rare narrative cases.
 
@@ -1014,7 +1014,7 @@ Each sheet must state revision, owner, approval status, source authority and val
 
 ## 19. Open content work
 
-- Review the 51-definition proposed full-game roster and approve/revise it at the final Product Owner review.
+- Review the 50-definition proposed full-game roster and approve/revise it at the final Product Owner review.
 - Validate the Section 6.12 weight/stack and Section 8.2 wear thresholds against representative loadouts/combat/repair loops; retain condition only on the selected item families.
 - Author a small MVP-only item roster against actual acceptance scenarios.
 - Validate food and water effects against Survival rules.
