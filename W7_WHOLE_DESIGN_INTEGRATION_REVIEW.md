@@ -1018,3 +1018,19 @@ Progression §5.4 now maps bounded candidate effects to the six competency domai
 Every concrete effect must define one owner, affected action/state, preconditions, visible consequence, cap, interactions with equipment/traits/condition/facilities and a validation case. The same advantage cannot be double-stacked across systems; numerical caps remain OPEN.
 
 **Validation boundary:** static effect/owner crosswalk only. No skill balance, combat, medical, crafting, agriculture, social simulation, runtime or playtest test was run. All effects remain Proposed; MVP 0.1 unchanged.
+
+---
+
+## 47. Progression persistence, knowledge record separation and bounded history — Proposed
+
+The progression persistence review resolves the remaining overlap between learned knowledge, institutional records, reports/beliefs and teaching-session state.
+
+- Character-held procedural KnowledgeState is owned by Character/Progression and stores only the named character's learned knowledge identity/version, acquisition event, source/provenance and acquired world time. Confidence/reliability is not a default field for procedural knowledge.
+- Institutional source-record custody/access is owned by Community/Faction; physical manual/item custody is Inventory-owned. Personal episodic memory/belief is Character/Social-owned; faction reports/beliefs are Community/Faction-owned; world/quest truth is Narrative/World-owned. These are not serialized as one generic KnowledgeState.
+- The formal teaching-session assignment/schedule/lifecycle belongs to the initiating task owner (normally Community/Faction); Character/Progression stores per-learner eligibility, progress and committed outcomes.
+- SkillState now carries an owner-scoped applied-learning-event cursor reference. Character/Progression applies each stable learning event once; bounded history may be compacted only while preserving replay rejection.
+- Learning progress is not duplicated as both an authoritative accumulator and a competing event-derived value. Detailed learning history is retained only for deterministic progression, provenance, feedback or narrative.
+- Inactive survivors use bounded role-relevant progression and deterministic abstract updates; no full six-domain skill vector or unbounded per-action learning history is required for every background character.
+- The UI distinguishes personally learned procedures from accessible-but-unstudied records and from reports/rumors/beliefs.
+
+**Validation boundary:** static persistence, ownership, UI and performance-contract review only. No save/load, event replay, compaction, background simulation, UI, runtime or performance test was run. Exact serialization and compaction remain technical validation; no schema change authorized.
