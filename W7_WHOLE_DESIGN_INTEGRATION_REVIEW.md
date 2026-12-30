@@ -1363,3 +1363,11 @@ W3.6 is regraded from 1/2 to **2/2**. W3 subtotal becomes 18/20 and total docume
 
 **Boundary:** rubric-scope correction based on existing design evidence, not a point earned by recent commits. All progression and catalog proposals remain Proposed.
 
+## 72. Current documented design-coverage score — 84/100
+
+The current criterion-level score is W1 10/10, W2 14/15, W3 18/20, W4 12/15, W5 12/15, W6 8/10 and W7 10/15: **84/100, with 16 points withheld**. This follows the W2.2, W2.5, W3.5 and W3.6 evidence/rubric regrades recorded in Audit §§65, 67, 69 and 71.
+
+The score measures documented design coverage only. Proposed material can earn coverage credit when explicit and traceable, but remains unapproved pending Product Owner review. Numeric balance, runtime, QA, playtest, usability, performance and release readiness are separate evidence gates.
+
+W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. Further work must close actual missing contracts and cross-reference/content-field gaps, not add points for commit volume or wording cleanup.
+
