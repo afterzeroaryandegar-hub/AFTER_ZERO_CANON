@@ -723,3 +723,47 @@ Completed the next W4 integration unit by reconciling the proposed content roste
 **Current status:** W4 has a bounded 50-definition item/resource roster, four crops, two optional animal groups, three vehicle families, a compact weapon/ammunition roster, nine recipe families and three crafting workstation classes. W4 remains in progress because individual item data (weights/stack/condition), recipe input/output quantities and durations, loot/distribution matrices, exact vehicle archetype details and production/animal balance still require completion. W3 and W5–W7 remain incomplete; W1 remains in progress. Full-game design remains NOT 100%. No implementation is authorized.
 
 **Exact next action:** define the bounded full-game loot/resource distribution model using the four city areas and 18 building archetypes. Map only plausible item/resource categories to each building/area; define finite versus renewable sources, scarcity and fair access to essential survival/infection resources. No exact per-container random percentages or hundreds of tables; use a compact deterministic distribution matrix with scenario/seed fairness rules. Then checkpoint.
+
+
+### Checkpoint W — Four-area resource distribution and finite/renewable source model (2026-12-30)
+
+Completed the first bounded loot/resource distribution model and reconciled it with the compact city.
+
+**Resource distribution now uses only the four map areas:**
+- Residential — household food/water, clothing, ordinary tools, small personal supplies and limited first aid.
+- Central/Commercial — packaged goods, general retail, records, local trade, pharmacy and the single small medical center.
+- Industrial/Services — materials, components, repair tools, limited fuel and utility equipment.
+- Outskirts — crop/animal inputs and outputs, gathered resources, farm tools, limited materials and roadside transport supplies.
+
+Medical, security, agriculture and logistics remain building/service functions, not additional districts. WORLD_DISTRICT_BIBLE.md was corrected where old resource-family text still implied six separate geographic families. Landmark guidance was also tightened to one principal landmark per each of the four areas; no default tower, stadium, transit hub or large commercial center.
+
+**Economy distribution matrix:**
+- Added an 18-row building-archetype distribution matrix to ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md.
+- Each of the 18 approved building archetypes now has plausible resource categories and stock/access character.
+- No retired building type (hospital wing, lab, security compound, standalone depot, mid-rise block) appears as a loot anchor.
+- Tier C watch post and industrial shell remain optional; neither guarantees weapons, rare components or quest-critical resources.
+- Special infection medicine remains one logical deterministic access entitlement per valid seed, using an eligible existing medical/community/warehouse stock point and a fallback reservation without duplicate doses.
+- Starting food/water balance remains authored separately; later supply can come from scavenging, trade, gathering, production or community support.
+- Scenario variation may change access and scarcity but cannot reduce all valid food/water paths or special-medicine access to zero.
+
+**Finite/renewable source classes added:**
+- Finite authored/site stock.
+- Conditional renewable production (four crops, poultry eggs, goat milk).
+- Processed/produced stock.
+- Recovered/recycled stock.
+- Service capacity (not inventory).
+- Knowledge/access (not inventory).
+- Explicitly clarified that farm presence does not guarantee harvest, water containers are finite, preservation does not create food, and dismantling yields only bounded material from a real object.
+
+**Files changed:**
+- ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md — replaced six-district resource context with four-area context; added the 18-building distribution matrix and source-class model.
+- WORLD_DISTRICT_BIBLE.md — corrected stale area-family references and tightened landmark/building-use descriptions to match the four-area map and finite roster.
+
+**Content commits:**
+- Economy distribution matrix and four-area resource model: f69b288ee9ee591e586a7d892d972bfd8b8bbdad
+- Finite/renewable/service source classes: 0139c06dfa49f9eda4ed1ba055a332e8ad9b2e2f
+- World four-area resource and landmark correction: 36cfea874f26d824cd8644e6569c4fa627e7f2cf
+
+**Current status:** W4 has the functional item roster, category/building distribution, source classes and scenario fairness rules drafted. Remaining W4 work includes exact item weights/stack/condition data, recipe inputs/outputs/durations, loot placement balancing, and vehicle archetype data. W3 and W5–W7 remain incomplete; W1 remains in progress. Overall design remains NOT 100%. No implementation is authorized.
+
+**Exact next action:** audit the vehicle system against the three-family roster, the compact city road topology and resource distribution. Define only the minimum vehicle archetype variants, fuel/condition/cargo/repair categories, and availability states; ensure vehicles do not create a fourth family, an oversized transport network or a mandatory travel requirement. Then checkpoint.
