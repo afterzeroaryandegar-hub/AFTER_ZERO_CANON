@@ -3624,3 +3624,20 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 - The correction replaced an older, conflicting transaction-state vocabulary in SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §11.1–11.2 with the shared Matrix §5.9 vocabulary (`requested`, `validated`, `recovery_pending`, `committed`, `aborted`). It also removed the duplicate transaction subsection and retained the rule that multi-owner commits require operation-specific recoverable coordination where one logical commit boundary cannot be guaranteed.
 - This is a terminology/contract reconciliation only. It does not add a new schema, implementation, migration, event bus, distributed framework or MVP change. The 79/100 design-coverage score remains unchanged.
 - Exact branch HEAD verified for this reconciliation: `7a477de66cd202ccc781a4bc1b8a61f144a15039` (`docs: reconcile persistence transaction states with matrix`). Recovery file update below records this additional commit.
+
+
+### BAD exact-SHA reconciliation and consistency addendum (2026-12-30)
+
+**Latest verified starting HEAD:** 27192a62fb1e6aaee6402b74e134ce2f838231be.
+
+**Additional verified work after the initial BAD checkpoint:**
+- CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md — transaction/compatibility contract d3d671dddc7cb01887c9429e9855e167bce212fd; populated logical field-owner register 0146bc2ed6342db86f743b54356907a7316f3b0c; removed duplicate transaction heading 8ede4f882bdf54baf62eea306b86753f5a6430e4.
+- SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md — reference-resolution and transaction alignment b5f329840abe9ffc9091b4d9ee7f9a7a7d5b7be9; reconciled transaction-state vocabulary with Matrix §5.9 7a477de66cd202ccc781a4bc1b8a61f144a15039.
+- ITEM_RESOURCE_CONTENT_CATALOG.md — corrected site/settlement stock owner to Economy/Storage while preserving Inventory ownership of carried/in-transit custody: f7d32d0c5abe314fca5542170b6e14c3ef0d3b32.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — pass 13 b3d9ebf11b85315f9429eeb1e6041a01e4d07dae; pass 14 consistency correction ee1e8a849925ab704986327a292fcb495c7699e2.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — BAD audit entry 3.82 f1bec1a92916cf382c559406aeb2ebef8c901ed1; entry 3.83 and correction of stale §4 scoring/status text 27192a62fb1e6aaee6402b74e134ce2f838231be.
+- Persistence transaction states now use one vocabulary across Matrix §5.9 and Persistence §§11.1–11.2: requested, validated, recovery_pending, committed, aborted. Matrix contains one §5.9 contract; reference-resolution §8.4 and logical field-owner register §9.1 remain Proposed.
+
+**Score/status:** 79/100 documented design-coverage points, unchanged. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. No runtime, implementation, validator, save/load, replay, failure-injection, migration, playtest, usability or performance evidence was produced. MVP save envelope, payload, synchronous behavior and restore order are unchanged.
+
+**Next step:** continue the remaining exhaustive specialist dependency/reference sweep against Matrix §9.1, content identity/version contracts and system-specific persistence sections. Record unresolved owner, ID/version, clock, transaction or restore-order conflicts; change the score only when a rubric criterion is demonstrably closed.
