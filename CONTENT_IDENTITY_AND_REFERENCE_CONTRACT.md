@@ -50,6 +50,7 @@ A local key uses the same token grammar but is validated only within its declare
 | Construction project | `construction.project.def.<family>.<purpose>` | `construction.project.def.module.installation` | Authored project definition; project runtime identity is world-scoped |
 | Construction module | `construction.module.def.<family>.<purpose>` | `construction.module.def.utility.water_storage` | Authored module definition; placed module runtime identity is world-scoped |
 | Module repair profile | `construction.module.repair.def.<family>.<purpose>` | `construction.module.repair.def.utility.water_storage.v1` | Reusable module-specific diagnosed repair profile; distinct from a fault ID, repair work order or module instance |
+| Station/capability class | `station.class.<domain>.<capability>.v1` | `station.class.food_water_processing_surface.v1` | Reusable worksite/capability class; not a placed station, construction module, job slot or guarantee of capacity |
 
 The existing item catalog contains candidate item IDs; their presence does not approve them for a shipped build or save.
 
@@ -66,6 +67,8 @@ Some existing specialist catalogs use compact domain-owned identifiers such as F
 Additional owner-specific rules:
 - Vehicle archetype IDs (VEH_*) are owned by the Vehicle system and identify reusable vehicle roles only; each physical vehicle is a separate world-scoped instance. Do not create a second global vehicle-definition namespace.
 - Recipe IDs (RCP_*) are owned by Crafting and identify reusable recipe definitions. Their positive recipe definition version is scoped to the exact recipe ID and is distinct from work-order record schema, catalog revision and game build.
+- Module fault IDs (`fault.module.*`) are owner-scoped diagnostic vocabulary for Construction/Building repair profiles; they are not item IDs, reusable module definitions, repair work orders or global physical instances. A fault ID is valid only when declared by the exact module repair-profile definition/version.
+- Station class IDs (`station.class.*`) identify reusable Crafting worksite/capability classes; a placed facility, module instance, concurrent job slot and access state remain separate owner-scoped records.
 - A carried/equippable equipment item resolves through its ITEM_RESOURCE_CONTENT_CATALOG item_id and applicable equipment_profile_id. The profile is behavior metadata, not a second physical item identity. Do not create an equipment.def namespace for an item already represented by item_id.
 - Journey, shipment/transfer, cargo-manifest, occupant-assignment, reservation and work-order records are persistent owner-scoped records, not reusable content definitions. Their reference shape is (world_id, record_owner_domain, record_key, record_schema_version). The owner assigns a stable record_key and lifecycle; schema version is not a content-definition version. Exact field names remain implementation-neutral and Proposed.
 
