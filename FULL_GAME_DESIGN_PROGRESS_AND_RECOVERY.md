@@ -5,6 +5,34 @@
 
 ## Current checkpoint
 
+### Checkpoint AJ — Explicit skill/knowledge prerequisite declarations across domains (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 778bec53f685250c8684c9a95a71a0ed374f2f96 (Checkpoint AI).
+
+**Work completed:**
+- Audited the task/recipe/procedure prerequisite contracts across Crafting, Medical, Combat and Agriculture.
+- Crafting recipe definitions now declare stable skill ID + minimum proficiency band and/or exact knowledge ID + definition version only when genuinely required. Recipe validation routes skill/knowledge checks to Character/Progression and other readiness checks to their authoritative owners.
+- Medical retains Treatment Coordinator doctor/staff eligibility; medical proficiency alone cannot certify doctor status or replace required credentials.
+- Agriculture retains no mandatory skill gate for basic gathering; any later explicit prerequisite must use the shared readiness contract.
+- Combat retains bounded progression that improves handling/consistency/options without disabling basic controls; no hidden prerequisite is inferred.
+- Added W7 §44 and Full-Game Design Completion Audit §42.
+
+**Files changed and commits:**
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md — 3efc410a4776f453d8ca4759a68c39e7e32b35d2.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — d4d4f72b954aa68456dd4a2a60d3c9b3cf0009dc.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — 730c6d84e1b3bbc0ddc7a46ce48ed0c244fff273.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
+
+**Validation:** static recipe/procedure prerequisite and ownership review only. No recipe execution, medical treatment, combat action, agricultural task, learning simulation, save/load or runtime test was run.
+
+**Score/status:** documented design coverage remains 79/100; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All cross-domain gates remain Proposed; approved Canon and MVP 0.1 unchanged.
+
+**Unresolved / exact next action:** audit the remaining progression design for duplicate or ambiguous concepts in the six-domain taxonomy and five proficiency bands. Confirm each domain has a meaningful player-facing purpose, does not overlap with physical condition/traits/knowledge, and has clear boundaries before any numeric balance work.
+
+---
+
 ### Checkpoint AI — Evidence-based learning events and domain prerequisite alignment (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
