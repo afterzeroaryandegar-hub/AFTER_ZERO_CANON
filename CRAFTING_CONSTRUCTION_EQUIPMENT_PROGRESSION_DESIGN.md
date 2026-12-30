@@ -154,11 +154,24 @@ This crosswalk checks all nine representative recipe definitions in §4.2 agains
 
 **Shared schema resolution**
 - Stable recipe ID and definition_version 1 are present for all nine entries. Status remains PROPOSED.
-- Inputs, quantities/alternatives, output/effect, base duration, station/work-location and primary capability are explicit in §4.2. Exact canonical input/output profile IDs and tag arrays still require static reference resolution against the item/module rosters.
+- Inputs, quantities/alternatives, output/effect, base duration, station/work-location and primary capability are explicit in §4.2. The nine-record Proposed JSON export now represents each input as typed requirement groups and each output as an item batch, target effect, module instance or target-state transition. Exact source quantity units are retained without unsupported SI conversion; canonical item/module/station/target references still require static validation against their owning rosters.
 - No recipe currently declares a mandatory skill or knowledge prerequisite. This is intentional N/A under the §5 schema; no hidden skill gate may be inferred. Any future prerequisite must declare an exact domain/knowledge ID and version.
 - Labor count/effort, minimum tool-condition requirements, localized name/description keys, icon/audio references, environmental/risk tags and detailed quality/condition outcome are not fully authored for every recipe. Mark them UNKNOWN where a domain owner must decide; do not infer zero labor or a default quality grade.
 - Work-order lifecycle, input reservation/consumption, cancellation, interruption, destination-capacity validation, exactly-once output/effect and persistence references are shared contracts in §§5.1–6.1 and 19. They are not duplicated as recipe-specific state.
 - Vehicle repair is explicitly outside these nine generic recipes and remains owned by the Vehicle system. No tenth recipe is implied.
+
+### 4.2.4 Proposed typed input/output export contract
+
+The companion `recipe_catalog_full_game_v1.proposed.json` export now represents all nine representative recipes with:
+- `input_requirements[]` groups using explicit `REQUIRED`, `ALL`, `ONE_OF_BRANCHES` or `TARGET_PROFILE_DECLARED_SET` modes;
+- per-item positive numeric quantities and an explicit unit string preserved from the source wording (batch, bottle, unit, fuel_unit, component_pack, subsystem_pack, package, bundle, lubricant_unit, fastener_unit or sack);
+- source-authored branch conditions and target-profile-driven subsystem selection only; no implicit substitutes;
+- `output_spec` discriminated as `ITEM_BATCH`, `TARGET_EFFECT`, `MODULE_INSTANCE` or `TARGET_STATE_TRANSITION`, separating item output from a repair target or plot/module state change;
+- unchanged source expressions and item-reference arrays for traceability.
+
+**Unit boundary:** these strings are typed source units, not a conversion to kilograms, litres, stack counts or SI quantities. Where the source uses a coarse unit such as `fuel_unit`, its physical conversion remains UNKNOWN until the owning item/economy contract defines it. The export must not imply that a component pack, bundle, bottle or unit is interchangeable with another.
+
+**Validation boundary:** the focused checker now verifies typed input/output structure, positive quantities, unit presence, exact input/output item-reference parity, target-item references and the barrier module reference. Read-only structural validation has passed against the current JSON. The Python checker has not been run against a local checkout; transaction, reservation, save/restore, balance, station-instance and runtime behavior remain unvalidated.
 
 **Acceptance rule:** a recipe row is content-complete only when every required §5 field is populated or explicitly N/A with rationale, all item/module/tool/station/capability references resolve to stable IDs and versions, all quantities use the standardized units, and its output/target transaction passes static and runtime idempotency tests. This crosswalk exposes the current nine-row field gaps; it does not close W4.2 by itself.
 
