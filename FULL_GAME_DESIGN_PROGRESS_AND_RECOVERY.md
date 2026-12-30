@@ -2184,7 +2184,7 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 - FULL_GAME_DESIGN_COMPLETION_AUDIT.md — W1 status and 22-domain player-facing system inventory.
 
 **Content commits:**
-- Authority/status guide: (recorded in branch history)
+- Authority/status guide: 8871440a2eb0e8b596199d69e4147ab8aa27ad5c
 - GDD completion boundary: 19b91ab3c8df8b0970be249c8093207da4e5623c
 - Specialist Register: e7ed99082dd6f50f0b5c5410372b705212c261a5
 - W1 audit inventory: 9d6a656db44a3f10e20798cdbb7c7c5155a2f433
