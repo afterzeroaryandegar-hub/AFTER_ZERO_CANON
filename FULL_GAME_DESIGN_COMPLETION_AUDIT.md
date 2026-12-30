@@ -895,3 +895,21 @@ No arithmetic or ownership contradiction was found in the checked passages. The 
 **Validation:** textual governance and cross-reference review only. No runtime tests, simulations or implementation were performed.
 
 **Next action:** continue W5 closeout using the director's proposed baseline, then resume the remaining quantitative and whole-design integration gaps without requesting routine item-by-item approval.
+
+
+### 3.60 W5 water-unit semantic and quantitative consistency pass (2026-12-30)
+
+**Finding:** the previous Economy §7.1.2 mapping assigned 0.5 WDSU to each 0.5 L bottle, making one adult-day equal to 1.0 L while describing WDSU as an adequate safe-water adult-day. The physical quantity and the stated planning meaning were under-specified and could lead to inconsistent balancing between community ledgers and item stock.
+
+**Director correction — PROPOSED:** define 1 WDSU as 2.0 L of safe drinking-water equivalent per supported adult-day. A 0.5 L safe or validly treated bottle therefore contributes 0.25 WDSU; untreated water contributes zero until treatment validates safety. This keeps WDSU a derived planning value rather than a second inventory and explicitly separates the daily drinking-water ledger from additional water consumed by cooking, hygiene, cleaning or agriculture, which remains governed by its owning activity/production rules.
+
+**File changed:** ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md.
+**Commit:** 7d3b51b7ea33eee48b7c9dd26857d5d0f95e78cc.
+
+**Cross-check:** community demand, protected reserve and operating-target arithmetic remain internally consistent because they are expressed in WDSU, not liters. At 22 supported adults, the daily planning demand remains 22 WDSU; the proposed physical equivalent is 44 L/day. The protected two-day reserve is 44 WDSU (88 L), and the three-day operating target is 66 WDSU (132 L). At 28 adults, daily demand is 28 WDSU (56 L), protected two-day reserve is 56 WDSU (112 L), and three-day target is 84 WDSU (168 L). These are derived proposed equivalents, not additional stock.
+
+**Validation:** static document and arithmetic review only. No simulation, survival playtest, item-balance test or Product Owner approval is claimed. Proposed conversion remains pending consolidated Product Owner review and later balance validation.
+
+**Status:** one ambiguity corrected at specification level. W5 remains open pending remaining cross-system checks and W7 integration. W4/W7 remain open; overall full-game design is not 100%.
+
+**Exact next action:** reconcile agriculture/animal water inputs and crafting/processing water costs against this separation so production demand cannot be omitted or double-counted in the community drinking-water ledger.
