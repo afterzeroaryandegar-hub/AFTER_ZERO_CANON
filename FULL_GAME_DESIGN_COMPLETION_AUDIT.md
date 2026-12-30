@@ -1093,3 +1093,17 @@ Updated three specialist references that still described completed content work 
 **Validation:** static document/status review. No automated validator, runtime identity assignment, save/load test or level prototype was run.
 
 **W7 finding:** obsolete checklist items are now separated from genuine production gates; no new item or building archetype was introduced.
+
+
+### 3.71 W7 environment and narrative catalog alignment (2026-12-30)
+
+- Updated WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md so its open worklist reflects the already documented Proposed climate/calendar model. Remaining items are validation/prototyping and integration; opening date/season/weather remain narrative choices.
+- Updated MAIN_QUEST_CATALOG.md with a bounded director recommendation to retain the 16 current main-quest functions unless W7 identifies a genuine duplicate decision/outcome, continuity contradiction or non-distinct function. This is Proposed pending consolidated Product Owner review.
+- Updated the W7 dossier with both findings.
+
+**Files changed:** WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md; MAIN_QUEST_CATALOG.md; W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md.
+**Commits:** Environment 86684d71d2404ac5bec85293773e20b604eb5f96; Main Quest Catalog 3e741eb94acf8a1cf768bebbf22704312aefd42c; W7 dossier 07ae5b7e53a1cd44c9cbfdffd6d2a1eaee3922b7.
+
+**Validation:** static cross-document review only. No weather simulation, quest playtest, runtime test or Product Owner approval.
+
+**W7 finding:** obsolete environment-design tasks were reclassified as validation; main-quest count now has a bounded working recommendation. Continue the remaining W2/W6/W3 open-section review.
