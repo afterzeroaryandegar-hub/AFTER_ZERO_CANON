@@ -677,3 +677,17 @@ Integrated the first W5 director recommendations into their owning documents, re
 - Cross-System Ownership Matrix now distinguishes Community-owned membership/governance/obligations from Character-owned private memory/relationships and Economy-owned physical stock/reservations; institutional continuity does not transfer personal memory or skills.
 
 **Validation:** static document integration only. The new rules preserve the three-community structure, existing economy transaction ownership and MVP boundary. W5 remains IN PROGRESS pending GDD-level synthesis and remaining cross-document checks; W7 remains open. No Product Owner approval or runtime validation is claimed.
+
+
+### 3.49 W5 knowledge continuity and GDD synthesis — 2026-12-30
+
+Completed the next W5 integration pass:
+- Character Bible now distinguishes personal knowledge, taught/shared knowledge, durable institutional records and collective rumor/belief. Death or absence removes only the unavailable person's active capability and unshared knowledge; durable records remain subject to access and reliability.
+- Progression/Skills now specifies provenance, scope and access for knowledge records; community capability requires an actual present competent actor, tools, materials and time. Institutional continuity cannot recreate tacit judgment or transfer private memory, personal skills, traits or relationships to a successor.
+- Community Simulation resolves its previous open design questions at recommendation level: governance mapping, NPC membership, player membership exception, player-visible relationship information, diplomacy gates, barter-first exchange and low-micromanagement management.
+- GDD section 11 now reflects exactly three initial communities (Common Ground, Relay Network, The Works), integrated medical/watch/food-production roles, the player’s existing ability to join/leave or establish an independent community, and the bounded knowledge/governance/economy model. The stale three-to-four/four-role group proposal was removed.
+- W5 recommendation packet now explicitly preserves the player-community exception.
+
+**Conflict check:** the three-community starting roster is preserved; player-created community is treated as a later player-driven world state, not a fourth starting faction. Barter remains compatible with dynamic negotiated trade values and no universal currency. Institutional knowledge remains separate from personal skill and memory. MVP 0.1 remains unchanged.
+
+**Status:** W5 is substantially integrated at document level but remains open pending final review of population/needs/autonomy, community UI and management, economy/trade constraints, and W7 whole-design integration. All new details remain Proposed pending Product Owner review. Overall design remains NOT 100%.
