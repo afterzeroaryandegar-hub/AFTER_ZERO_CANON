@@ -737,3 +737,13 @@ A targeted arithmetic reconciliation compared the four crop cycle/yield profiles
 - Feed is consistently one active item definition, item.animal.feed, standardized as one 2 kg sack. The Agriculture prose's “sack” wording is a unit description, not a separate item ID.
 
 **Validation boundary:** arithmetic and static document crosswalk only. No agronomy/husbandry review, source-capacity simulation, food spoilage, production scheduling, transfer execution, runtime, save/load, playtest or balance test was run. Proposed values and MVP scope are unchanged.
+
+---
+
+## 25. Construction module content-readiness and husbandry-host gap — OPEN, PROPOSED
+
+The five construction project-definition families and twelve module-definition IDs are present, but they are not a complete costed/placed module catalog. RCP_SHELTER_BUILD_01 is the only reviewed recipe with an explicit module output and baseline cost/time: one barrier segment costs 2 processed-wood bundles plus 1 fastener pack and takes 120 in-game minutes. The other eleven modules have no module-specific material cost, labor effort, build time, footprint, capacity/effect, durability or salvage profile in the reviewed design. The construction document already labels these as later content/balance deliverables; they must not be inferred from the IDs or copied from the barrier recipe.
+
+A second cross-system gap exists: Agriculture defines poultry and goat groups that both require enclosure/shelter, but the bounded module roster contains only a poultry-specific pen and no goat-compatible enclosure or explicit host-compatibility rule. Do not assume poultry pen supports goats. The minimum resolution is to specify an explicit enclosure compatibility profile or bring a generic husbandry-enclosure proposal for review; preserve the 12-module limit unless a deliberate Product Owner decision changes it.
+
+**Readiness boundary:** the roster and identity contracts are documented; construction content is not fully costed or implementation-ready. No construction capacity, placement, material reservation, labor scheduler, build-time, salvage or runtime validation was run. All values remain Proposed; MVP unchanged.
