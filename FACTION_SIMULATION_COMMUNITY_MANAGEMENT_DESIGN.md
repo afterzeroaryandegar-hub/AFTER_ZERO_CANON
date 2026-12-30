@@ -112,6 +112,26 @@ A community's practical capability is not a simple function of headcount. Track 
 
 Population size alone must not guarantee military strength, productivity, or political influence.
 
+### 3.3.1 Local population, membership and housing capacity — PROPOSED
+
+The compact city uses three organized communities only. Their baseline population is deliberately small; named recurring characters are a limited subset, while other residents may be represented as aggregate/background population groups.
+
+| Community | Proposed active members | Initial planning value | Maximum assigned members | Assigned sleeping capacity |
+|---|---:|---:|---:|---|
+| Common Ground | 8–12 | 10 | 12 | One shared shelter, up to 12 bed slots |
+| Relay Network | 5–8 | 6 | 8 | 4 hub beds + up to 4 reserved slots in existing residential buildings |
+| The Works | 5–8 | 6 | 8 | 6 worksite rest slots + up to 2 reserved slots in existing residential buildings |
+| **Total** | **18–28** | **22** | **28** | **28 assigned slots** |
+
+- The city may also contain up to four unaffiliated/transient survivors at a time. They are individuals, not a fourth faction, and any hosted person occupies an existing guest/bed slot and is included in food/water demand while supported.
+- One universal shelter-capacity model applies to all existing buildings. A bed slot is an abstract assigned sleeping place; do not simulate furniture, room dimensions or per-bed comfort scores.
+- Every resident has at most one assigned sleeping place. A travelling member retains that assignment unless a valid transfer changes it; if another community supplies the traveller, the supply obligation transfers and is not counted twice.
+- Relay Network's distributed rest slots are agreements/assignments in existing residential buildings, not new districts or new building archetypes. The Works uses existing workshop/residential space; no industrial dormitory building is added.
+- Recruitment requires a valid invitation/acceptance, a vacant assigned bed slot, an available role or support capacity, and sufficient projected food/water reserve. Membership never grows automatically with elapsed time.
+- A new member is deferred if adding their daily demand would reduce either food or safe-water coverage below the two-day protected reserve, unless a specifically authored rescue/emergency event overrides the rule with visible consequences.
+- Population changes only through recorded arrival, recruitment, departure, relocation, death or a specific authored life event. No hidden population growth curve.
+- The 18–28 member range is the full-game city baseline, not a military strength formula. Headcount alone never determines combat power, productivity, influence or story success.
+
 ### 3.4 وضعیت عملیاتی اجتماع — واژگان مشترک
 
 برای استفاده یکسان در مدیریت اجتماع، رویدادها و ارزیابی پایان‌ها، وضعیت عملیاتی هر یک از سه اجتماع اصلی باید یکی از حالت‌های زیر باشد. این وضعیت، سلامت تک‌تک افراد یا وضعیت یک ساختمان را جایگزین نمی‌کند؛ خلاصه‌ای از توان سازمان‌یافته اجتماع است.
@@ -282,7 +302,31 @@ Production requires:
 - a valid production task;
 - exposure to interruption, damage, or failure where appropriate.
 
-Do not simulate every work motion. Resolve production in meaningful batches or scheduled work periods. Output is bounded by capacity and inputs. Consumption should be based on actual population present, activity, and the needs model. GDD 1.1 proposes an abstract starting baseline of 1 food unit and 1 clean-water unit per adult per in-game day; this remains Proposed and is a settlement-level planning unit, not a calorie/volume simulation. Avoid precise per-person simulation at distant scales if it provides no gameplay value.
+Do not simulate every work motion. Resolve production in meaningful batches or scheduled work periods. Output is bounded by capacity and inputs. Consumption should be based on actual population present, activity, and the needs model. GDD 1.1 proposes 1 FDSU and 1 WDSU per adult per in-game day; these remain Proposed settlement-level planning units, not a calorie/volume simulation. Avoid precise per-person simulation at distant scales if it provides no gameplay value.
+
+### 5.4.1 Daily supply, coverage and protected reserves — PROPOSED
+
+Use the Economy system's FDSU/WDSU ledger units. Each supported adult requires 1 FDSU and 1 WDSU per in-game day.
+
+- Daily demand = number of supported adult-equivalents × 1 FDSU and × 1 WDSU.
+- Supported population includes residents present and members travelling under that community's supply responsibility. Departed, deceased or formally transferred people are excluded from that ledger.
+- Coverage days = accessible, unreserved FDSU or WDSU divided by the corresponding daily demand. Food and water coverage are calculated separately; the weaker value governs the overall supply warning.
+- Physical stock, reservations, inaccessible/damaged quantities and provenance remain owned by Economy/Storage. Faction simulation reads the aggregate and never duplicates it.
+
+**Reserve policy:**
+- **Protected emergency reserve:** 2 days of FDSU and 2 days of WDSU per supported adult. It is not tradeable and may be consumed only for essential survival or an explicitly authorized emergency.
+- **Operating target:** 3 days of food and safe water coverage. Falling below the target creates a visible constrained-supply warning and prioritization.
+- **Tradeable surplus:** only stock above 4 days of coverage, after reservations, planned commitments and the protected reserve are excluded.
+- **Critical:** below 1 day of either food or safe water coverage.
+- **Strained:** 1 to less than 2 days of either resource.
+- **Stable:** at least 2 days of both resources; 3 days or more is the operating target.
+- The same stock cannot be counted as both a community reserve and a site/container reserve. A transfer changes custody once.
+
+**Recruitment and rationing:**
+- Recruitment is allowed only when a valid bed slot exists and the post-recruit projected reserve remains at least 2 days for both food and safe water.
+- Below the 2-day protected reserve, trade and discretionary projects pause before routine rationing begins.
+- Rationing is a community decision with a recorded reason, duration and review point; it cannot be a frictionless global slider or silently change item nutrition.
+- Production, trade, gathering and scavenging can restore coverage only through actual output/delivery/transfer. No system may create stock merely to return a community to its target reserve.
 
 ### 5.5 Reserves and rationing
 
@@ -828,7 +872,7 @@ These questions are intentionally not resolved here:
 - The initial full-game major-group roster is three primary communities (Common Ground, Relay Network, The Works); additional independent factions are not part of the base-city roster. Any later expansion beyond these three requires a separate scope decision.
 - Which governance models belong to which specific communities?
 - How much membership overlap is allowed in the final rules?
-- What is the intended simulation cadence and population scale after profiling?
+- Validate the proposed 18–28 organized member baseline and 0–4 unaffiliated/transient range against final content and simulation profiling; the initial planning values are Common Ground 10, Relay Network 6 and The Works 6.
 - Which relationship dimensions should be visible to the player, and at what precision?
 - What are the final diplomacy and conflict thresholds?
 - How are currencies, barter conventions, and long-term credit represented?
