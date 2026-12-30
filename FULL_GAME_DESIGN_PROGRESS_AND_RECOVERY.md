@@ -3321,3 +3321,33 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W5 specification-level closeout candidate; W4 specification-level closeout candidate; W7 IN PROGRESS; overall full-game design is not 100%.
 
 **Exact next step:** continue W7 review of character/legacy, world layout, regional simulation, zombie behavior, audio/art and persistence interfaces.
+
+
+### Checkpoint BAT — W7 opening population baseline scope reconciliation (2026-12-30)
+
+**Work completed:**
+- Found an ambiguity where the 18–28 organized-member baseline, 28 sleeping slots and 0–4 unaffiliated/transient range could be interpreted as a global/lifetime cap, conflicting with GDD's dynamic population and later group/player-community formation.
+- Scoped these values to the opening scenario roster of the three initial primary communities.
+- Clarified 28 as initial assigned sleeping capacity; later capacity requires valid shelter/bed acquisition or construction and support.
+- Clarified 0–4 unaffiliated/transient survivors as an opening-content range, not a lifetime city-wide cap.
+- Required later arrivals/independent/player-created groups to use recorded causal population transitions and valid route, shelter, resource and support constraints. The city still begins with exactly three primary communities.
+
+**Files changed:**
+- FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md
+- WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md
+- W5_DIRECTOR_RECOMMENDATION_PACKET.md
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md
+
+**Commits:**
+- Community: 42a2995e65274888b9d6c8c34d6ca39f4040a1fa
+- Regional Simulation: 0cdcce1d541aa940e0274e25e3959b935e3776c8
+- W5 packet: fc013b9deefbb3bd1160cd687074429e5ba50a3d
+- Audit: 506f52021338e32278a51a7ae709d0064ebe33a6
+- Recovery: recorded below.
+
+**Validation:** static document cross-check only; no population simulation or runtime test.
+
+**Status:** W7 IN PROGRESS; W5 specification-level closeout candidate; W4 specification-level closeout candidate; overall full-game design is not 100%.
+
+**Exact next step:** continue W7 integration on regional population transitions, character succession, faction dissolution and world-state persistence to ensure later population growth never duplicates people, beds or support obligations.
