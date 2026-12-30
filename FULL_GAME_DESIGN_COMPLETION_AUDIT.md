@@ -2366,7 +2366,7 @@ W3.3 now receives full credit because the weapon-role damage bands, hit-region/c
 
 This point is earned by explicit cross-catalog mapping coverage, not by approval, runtime or balance evidence.
 
-## 76. Current criterion score reconciliation — 86/100
+## 76. Historical criterion score reconciliation — 86/100 (superseded by §77)
 
 Following the W4.3 regrade in §75, the current authoritative workstream scores are:
 - W1 10/10
@@ -2380,7 +2380,7 @@ Following the W4.3 regrade in §75, the current authoritative workstream scores 
 
 W4.3 receives full credit because the weapon/ammunition, vehicle/fuel/repair, crop/animal output/feed, recipe input/output and module-host cross-catalog mappings are explicit and traceable. Per-entry field completion remains partial under W4.2; scenario/seed validation remains partial under W4.5. Proposed status is separate from design coverage.
 
-**Current status:** 86/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100 through 85/100 summaries are historical snapshots superseded by this current criterion table.
+**Historical status at that checkpoint:** 86/100 documented design coverage. This was superseded by the W4.5 regrade in §77; the current score is 87/100 with 13 points withheld. Older 79/100 through 85/100 summaries are historical snapshots superseded by this current criterion table.
 
 ## 77. Scenario fairness, scarcity and deterministic-supply design-coverage regrade — W4.5 full credit
 
@@ -2395,4 +2395,20 @@ W4.3 receives full credit because the weapon/ammunition, vehicle/fuel/repair, cr
 **Regrade:** W4.5 changes from 2/3 to **3/3**. W4 subtotal changes from 13/15 to **14/15**. Total documented design coverage changes from 86/100 to **87/100**, with **13 points withheld**. Seed/scenario simulation and cross-catalog execution remain open QA/validation tasks; no run or pass is claimed.
 
 This point is earned by the explicit guarantee and deterministic resolver contract, not by the absence of testing or by approval status. All scenario/stock details remain Proposed.
+
+## 78. Current criterion score reconciliation — 87/100
+
+Following the W4.5 regrade in §77, the current authoritative workstream scores are:
+- W1 10/10
+- W2 14/15
+- W3 19/20
+- W4 14/15
+- W5 12/15
+- W6 8/10
+- W7 10/15
+- **Total: 87/100; 13 points withheld.**
+
+W4.5 receives full credit because the scenario-specific supply guarantees, finite scarcity, special-medicine primary/fallback, deterministic seed resolution and invalid-seed rejection contracts are explicit. Executing seed/scenario simulation remains a separate validation gate.
+
+**Current status:** 87/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100 through 86/100 summaries are historical snapshots superseded by this current criterion table.
 
