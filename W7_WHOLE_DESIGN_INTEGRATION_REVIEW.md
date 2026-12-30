@@ -696,3 +696,15 @@ Economy §7.1.3 and §7.1.5 now define one fixed physical composition: 2 item.fo
 This makes the opening balance reproducible and directly playable while preserving the scenario fairness rule: S01/S02/S03 retain the same home stock, and their differences come from external routes, services, threat and information. The home balance is a Proposed full-game opening loadout, not an MVP expansion or Canon approval.
 
 **Validation boundary:** static crosswalk against the 50-item roster and scenario-start authority. No actual seed generation, inventory load, gameplay balance or playtest was run.
+
+---
+
+## 28. Scenario essential-resource path sufficiency and opening reachability — Proposed
+
+Economy §7.1.4 now strengthens the seed-level fairness gate. A source no longer counts merely because its stock is non-zero: it must expose at least 1 FDSU of usable food or 1 WDSU of human-safe water after reservations, have a valid route/access state and any required actor/service, and be reachable. At least one non-home source for each essential resource must be reachable from the shared starting home within two in-game days in every scenario. S03 retains a second distinct path for each resource over intended progression.
+
+A production chain counts only when its first usable output can be committed before the protected reserve is exhausted; long crop cycles cannot be treated as immediate opening supply. Untreated water counts only when a valid treatment path and all inputs are reachable. Failed seeds are rejected/regenerated; no supplies are spawned or teleported to patch them.
+
+This is a director-selected Proposed fairness/sufficiency rule. It makes 'reachable path' quantitatively testable while preserving the same fixed starting-home stock and the approved compact-city/scenario structure.
+
+**Validation boundary:** static contract review only. No authored seed, route graph or source placement set is yet complete, so the new threshold has not been run against real seeds. No runtime or playtest was performed.
