@@ -362,6 +362,24 @@ These are abstract briefs for future authoring. They are not approved final loca
 - Resource context: transport/maintenance goods only where the authored history supports them.
 - Tier: B or C.
 
+### 10.8 `level_brief.out.small_farmstead` — Small farmstead/garden
+
+- **Status / authority:** Proposed full-game level-design brief for the existing `building.def.outskirts.small_farmstead` archetype in Section 18.1. It does not create another building, barn, compound or district.
+- **Role:** one compact farm residence with a modest garden and limited service/storage context. It is a supplementary food-production site, not a self-sufficient settlement or large agricultural complex.
+- **Exterior:** one readable residence and a small attached yard/service area with a clear local-road approach. Avoid a large barn complex, fortified perimeter, multiple outbuildings or sprawling fields.
+- **Interior graph:** one main floor; use existing room archetypes only: `room.entry.vestibule`, `room.living`, `room.kitchen`, `room.bedroom`, `room.storage`, and only where needed `room.laundry.utility`. Keep one clear primary circulation route. Exact room count and geometry remain blockout work.
+- **Proposed stable child keys:** `floor.main`; `room.entry.main`, `room.living.main`, `room.kitchen.main`, `room.bedroom.primary`, `room.storage.utility`; `portal.main_entry`, `portal.yard_service_access`. These are semantic local keys within the farmstead definition/version, not new global IDs; final authored graph validation must confirm uniqueness and endpoints.
+- **Garden anchors:** `fixture.garden_plot.primary` and, only for a larger authored variant, `fixture.garden_plot.secondary`. The site supports one or two standard plot-equivalents, consistent with Agriculture §6.4.2. Each plot is a separate Agriculture-owned persistent plot instance; the construction.module.def.agriculture.garden_plot definition adds the capability at a valid anchor. Do not exceed two plots in this compact archetype.
+- **Goat host anchor:** `fixture.husbandry.goat_enclosure` is a Proposed authored site fixture/host anchor, not a construction module. If present, it is contained, sheltered and accessible and has capacity for exactly one standard goat group (two goats). If the anchor is absent or invalid, this farmstead cannot host a goat group. No goat group is implied merely by the building archetype.
+- **Poultry option:** `fixture.husbandry.poultry_pen_anchor` is a candidate placement anchor for the optional `construction.module.def.husbandry.poultry_pen`. The module remains poultry-only and supports one standard poultry group (4–6 laying birds); the module is not pre-installed or guaranteed. No goat compatibility is inferred.
+- **Water and production:** no well, river, utility supply, rain-capture tank or potable source is guaranteed. A water-storage module adds capacity only. Crop irrigation follows Agriculture's 250 L per active plot per seven in-game days, with its defined maximum rainfall offset; animal-care water and human drinking reserves remain separate. Production pauses when valid inputs or care are unavailable.
+- **Storage/resource context:** on-site food stock remains subject to the 8 FDSU local cap and valid harvest/transfer rules. Seed, compost and feed stock follow Economy's bounded site-stock table and are not guaranteed. A harvest exceeding local capacity remains pending or moves through an explicit capacity-checked transfer; it is never deleted or duplicated.
+- **Threat and access:** the yard is exposed space, not a safe zone. Any fence/gate is only an authored physical boundary; it does not grant invulnerability or security/patrol services. Keep entry, yard access and retreat routes legible for the elevated camera and permitted actor navigation.
+- **Persistence:** building/child identity follows the shared identity contract. Garden plots, animal groups, host references, crop cycles and output claims remain separately owned by Agriculture; Economy/Storage owns physical stock and freshness; the building owns only authored anchors and physical site state.
+- **Performance:** crop state is plot-level and animals remain group-level. No per-plant simulation, individual feeding/egg/milking schedules, breeding, slaughter or veterinary simulator is added.
+- **QA acceptance:** validate the room/portal graph, both exterior access paths, fixture-key uniqueness, plot anchor count, goat-host containment/capacity if present, poultry module anchor if selected, navigation/egress, storage-cap behavior, water-reservation boundaries and save identity. Exact dimensions, collision, visual kit and performance remain unvalidated until blockout.
+- **MVP boundary:** full-game proposal only. This brief does not add agriculture, husbandry or construction to MVP 0.1.
+
 ## 11. Resource, encounter and narrative placement matrix
 
 A level brief should identify candidate anchors, not hardcode inventory contents.
@@ -509,7 +527,7 @@ These are not all immediate Product Owner questions. The team should develop rep
 | Main workshop | building.def.industrial.main_workshop | industrial.workshop; level_brief.ind.workshop | Main repair/production interior for The Works. |
 | Warehouse/cargo storage | building.def.industrial.warehouse_storage | industrial.warehouse | Retail storage and transport-depot storage merge into context variants. |
 | Small municipal utility facility | building.def.industrial.municipal_utility | industrial.utility | One limited service site; no city-scale utility campus. |
-| Small farmstead/garden | building.def.outskirts.small_farmstead | outskirts.farm.home | Farm residence, garden and small service/storage combine into one compact site, not a compound. |
+| Small farmstead/garden | building.def.outskirts.small_farmstead | outskirts.farm.home | Farm residence, garden and small service/storage combine into one compact site, not a compound; see proposed level brief §10.8. |
 
 **Proposed husbandry host constraint:** `building.def.outskirts.small_farmstead` is the only currently named candidate host for a goat-compatible enclosure zone. If a placed farmstead is authored to host a goat group, its site brief must explicitly include a contained, sheltered and accessible enclosure zone with a stable building-local key and a declared capacity. The building archetype name alone does not imply that the zone exists. This is an optional site feature within the existing farmstead, not a new building archetype, barn or compound. If no compatible zone is authored, no goat group may be assigned there. Exact footprint, capacity and geometry remain open level-design data.
 
