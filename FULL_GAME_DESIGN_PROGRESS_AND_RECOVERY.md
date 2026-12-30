@@ -1863,3 +1863,35 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Remaining W3 review:** ensure all hit-region and injury thresholds are internally coherent; inspect weapon roster/condition/repair crosswalk and zombie death/corpse persistence. Numeric bands remain Proposed pending final Product Owner review; no new zombie archetype, per-limb HP, or separate stamina system is introduced.
 
 **Status:** W3 is close to design-complete but not yet closed. W1/W2/W6/W7 remain open; W4/W5 require final integration. Overall design remains NOT 100%. No implementation/Godot work is authorized.
+
+
+### Checkpoint AS — W3 combat crosswalk contradiction cleanup (2026-12-30)
+
+**Work completed:**
+- Cross-checked the new combat damage pipeline against Item Catalog Section 8.2, Crafting repair recipe RCP_WEAPON_MAINT_01, Zombie AI attack/contact, and GDD bite/health anchors.
+- Found two stale Combat statements after the new proposals:
+  1. A sentence still said the exact damage formula was wholly open, despite the proposed calculation order now being defined.
+  2. A general armor paragraph still suggested protection might reduce bite risk, conflicting with the new explicit rule that baseline gear has no bite/infection protection.
+- Corrected both:
+  - Proposed calculation order is defined; only final per-item tuning, injury thresholds and resistance values beyond the proposed localized protection remain open.
+  - Protection applies only to selected non-bite damage; no baseline bite-prevention or infection-prevention value.
+- Confirmed weapon condition and repair crosswalk:
+  - Melee: one band after 8/12/20 valid impacts by role; Damaged reduces primary effectiveness 15%; Unusable cannot be used.
+  - Firearms: one band per 150 rounds; Damaged reduces accuracy/handling effectiveness 15%; no random jams.
+  - RCP_WEAPON_MAINT_01 restores one condition band; firearm repair requires workshop/relevant capability; melee may use hand/general work.
+  - Crafting permits fractional bulk consumables, so 0.10 lubricant input is valid against the standardized 0.5 L carried container.
+- Confirmed bite event is single-resolved: 15 HP total and exactly one infection increment per validated bite.
+- Confirmed zombie damage bands (51–100 / 1–50 / 0 HP) are Proposed, and 0 HP neutralization is distinct from temporary stagger/fall.
+
+**Files changed:**
+- COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md — corrected stale damage-formula and bite-protection wording.
+
+**Content commit:** 02d9adf7b48aec7ecd901de54fa14f1b8e67eb3c
+**Latest Combat blob:** 42e7ec312040775657a677fa4910836aebf9e0ca
+**Recovery log before checkpoint:** a4387e291f8bec65ad41933d3387f8e515e2ff93
+**Completion audit before checkpoint:** f6660ed48a68c9bb3cb5256f3254179d0892c136
+
+**W3 closeout assessment:** the cross-document rules for survival penalties, injury capability mapping, movement, inventory encumbrance, vehicle cargo/fuel, weapon roles/condition/repair, damage calculation, zombie attack timing, bite damage/infection and zombie damage bands now have explicit owners and proposed starting values. Remaining uncertainty is intentionally playtest-dependent tuning (individual weapon values, resistance/injury thresholds, animation timings, environment surface effects), not missing system ownership. W3 can be treated as **design-specified with Proposed balance values**, pending final W7 contradiction audit and Product Owner review.
+
+**Exact next action:** mark W3 as design-specified in the audit matrix (not Canon-approved), then continue W6 UX/accessibility/controls/audio/visual/animation review. Preserve proposed status and do not implement.
+**Overall status:** full-game design NOT 100% complete. No implementation/Godot work is authorized.
