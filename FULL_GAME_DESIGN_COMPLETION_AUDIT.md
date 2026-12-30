@@ -309,6 +309,13 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Ordinary attack 10 HP and bite 15 HP total remain distinct; infection is incremented exactly once by the validated bite event.
 - W3 remains partial pending melee action timing, armor formula and stagger/interrupt reconciliation. Overall design remains NOT 100%.
 
+### 3.26 Progress update — 2026-12-30 (melee timing and protection baselines)
+
+- Added Proposed quick-strike, committed-strike and push timing windows; one action resolves at most one hit per target.
+- Added Proposed localized protection: headgear 15% head protection and body gear 15% torso protection against impact/cut/projectile; no bite/infection prevention; no stacking; damaged gear halves protection and unusable gear provides none.
+- GDD summary updated. Final balance and animation validation remain open; no new gear types or simulation meters introduced.
+- W3 remains partial pending zombie damage capability and final damage/injury integration. Overall design remains NOT 100%.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
