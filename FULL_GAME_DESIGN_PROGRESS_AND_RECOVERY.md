@@ -2904,3 +2904,31 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Validation:** document-level traceability only; no tests executed. W5 remains open pending final ownership/terminology/authority audit, future scenario/usability evidence and Product Owner review. W4/W7 remain open; overall design is not 100%.
 
 **Exact next action:** complete the final W5 cross-document audit and prepare a closeout candidate that clearly separates specified design, Proposed recommendations, future runtime evidence and Product Owner decisions.
+
+
+### Checkpoint BAD — W5 final ownership consistency pass (2026-12-30)
+
+**Work completed:**
+- Completed a cross-document pass across Community Simulation, Economy, Cross-System Ownership, Persistence, Regional Simulation, UX, QA and GDD.
+- Found and resolved one guest-host/support-owner ambiguity: the host community is now explicitly the sole support-responsibility owner while hosting, aligned across Community Simulation, Economy and Ownership Matrix.
+- Reconfirmed three initial communities, population/bed capacity, guest demand counting, recruitment checks, travel handoff, player-created community stock/membership transfers and MVP boundary.
+- Recorded W5 closeout candidate status without falsely closing Proposed design or claiming runtime validation.
+
+**Files changed:**
+- `FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md`
+- `ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md`
+- `CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md`
+- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md`
+- `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md`
+
+**Commits:**
+- Community host/support owner: `1f7864ba79afd48bdc04865e4a497ea87fb2043c`
+- Ownership matrix: `d8a66b5cc068a9ef1e321538e7e2ec955cb9f26a`
+- Economy guest supplier: `366f799ec8e8d78f5e5c1bb99b137a6144154e83`
+- Audit: `0c24e67b8eb8ef34f4ee96a297c8c66037067f5a`
+
+**Validation:** static document consistency only; no scenario/runtime/save-load/usability test and no Product Owner approval.
+
+**Status:** W5 is a closeout candidate at specification level, not closed. W4 and W7 remain open; overall design is not 100%.
+
+**Exact next action:** prepare the W5 Product Owner review packet with only material approval decisions, preserving Proposed labels and separating later implementation validation.
