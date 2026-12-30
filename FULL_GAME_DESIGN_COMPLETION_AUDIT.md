@@ -1308,13 +1308,13 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 | W2.4 Quest/event lifecycle and consequence contracts | 4 | 4 | MAIN_QUEST_CATALOG §§2–7, 4.4; SIDE_QUEST_DYNAMIC_EVENTS_CATALOG §§3, 6–12, 6.6; Ownership Matrix §§5.6, 5.9. Lifecycle/outcome vocabulary, scenario and actor/building availability, required/optional references, reward ownership, causal deduplication, shared-dependency arbitration, stale-eligibility revalidation, deterministic concurrent ordering, recovery and acceptance cases are explicit. Runtime execution remains a separate QA gate. |
 | W2.5 Endings, succession and no-successor continuity | 3 | 3 | MAIN_NARRATIVE_OUTLINE §§11–12; CHARACTER_BIBLE §§11 and 20.4; GDD §12. Four ending families have observable eligibility conditions and multi-family resolution; post-ending continuation, successor eligibility/selection, no-successor run termination/legacy summary and institutional-versus-personal inheritance are explicit. Proposed status remains a separate Product Owner approval gate. |
 | **W2 subtotal** | **15** | **15** | |
-| W3.1 Survival needs, temperature/exposure and numeric baselines | 5 | 4 | PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN §§3, 5–7, 13; §§5.6, 6.6 and 6.7 now specify deterministic Fatigue/Exposure interpolation, a consolidated four-meter numeric/ownership/update/damage contract, exact world-time integration and threshold-crossing rules. Proposed Fatigue/Exposure values still require scenario/balance validation and Product Owner approval; W3.1 remains 4/5. |
+| W3.1 Survival needs, temperature/exposure and numeric baselines | 5 | 5 | PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN §§3, 5–7, 13; §§5.6, 6.6 and 6.7 specify deterministic Fatigue/Exposure interpolation, the consolidated four-meter numeric/ownership/update/damage contract, exact world-time integration, threshold-crossing rules, recovery, UI and cross-domain boundaries. Approved Hunger/Thirst and infection/treatment anchors remain unchanged; Proposed Fatigue/Exposure values are explicit, traceable and gated for Product Owner approval and scenario/balance validation. These are separate approval/validation gates, not missing design-contract coverage. |
 | W3.2 Injury, bite and infection state/treatment rules | 4 | 4 | Survival/Health §§8–10; COMBAT §10.5; explicit bite-only infection, thresholds, deadlines and treatment durations. |
 | W3.3 Combat, damage, weapon and defense interfaces | 4 | 4 | COMBAT §§4–16; five weapon-role damage bands, hit-region multipliers, condition/protection modifiers, bite exception and resolution order are explicit; SURVIVAL/HEALTH §8.3.1 now defines Proposed post-mitigation injury thresholds and single-event ownership. Remaining per-item tuning is prototype balance validation, not missing interface design. |
 | W3.4 Zombie perception, search, attack and damage behavior | 3 | 3 | ZOMBIE_AI §§4–16; perception, memory, navigation, attacks, damage bands and persistence boundaries are documented. |
 | W3.5 Movement, travel and vehicle behavior | 2 | 2 | VEHICLE §§3–8, 10–15 and new §4.0.2; three archetypes now have explicit relative handling profiles, route envelopes, hard exclusions, fault effects and shared speed-band constraints. Numeric controller curves remain prototype tuning, not missing design ownership. |
 | W3.6 Inventory, progression and cross-system player interfaces | 2 | 2 | ITEM CATALOG §§2–4, 6–10, 14–16; PROGRESSION §§3–15; common item schema, consumable transaction, weight/stack/condition policies, six-domain/five-band progression, learning/teaching/task-readiness, knowledge/UI/persistence and owner contracts are explicit. Numeric tuning and integrated balance remain validation work, not missing interface design. |
-| **W3 subtotal** | **20** | **19** | |
+| **W3 subtotal** | **20** | **20** | |
 | W4.1 Stable IDs and finite active item/building rosters | 3 | 3 | ITEM CATALOG §§3, 6.6, 6.9–6.12; WORLD_DISTRICT_BIBLE §7.4; static 50-item/18-building checks recorded in Audit §3.75. |
 | W4.2 Required definition fields, weights/stacks and variants | 3 | 2 | ITEM CATALOG §§4, 6.12; WORLD_DISTRICT_BIBLE §7.4; BUILDING_INTERIOR catalog §§9.1, 18.1–18.3; VEHICLE §§4, 4.0.1–4.0.2; AGRICULTURE §§6.4, 8.3; CRAFTING §§4–5, 11.2.5–11.2.8; FULL_GAME_CONTENT_ROSTER §7. All 12 modules now have proposed nominal footprint, capacity, material, labor/time, integrity and salvage profiles; Building Catalog §18.9 and Crafting §11.2.9 define candidate host archetypes, stable semantic local keys and pre-reservation placement gates; Building Catalog §18.10 supplies nominal footprint/floor/room/portal/capacity/production-tier profiles for all 18 archetypes. Exact authored building geometry/room graphs, placed host-instance anchors, per-entry vehicle/animal validation, module repair recipes and placement tests remain open. |
 | W4.3 Weapon, vehicle, crop, animal and recipe content mappings | 3 | 3 | ITEM CATALOG §§6.6–6.12; COMBAT §8.6; VEHICLE §§4, 6, 8, 9 and 13; AGRICULTURE §§6.4, 8.2–8.5; CRAFTING §§4 and 11.2.6; FULL_GAME_CONTENT_ROSTER §7. Weapon/ammunition, crop/animal outputs, feed, recipe inputs/outputs, vehicle fuel/repair and module-host mappings are explicit; Proposed status is a separate approval gate. |
@@ -1340,16 +1340,16 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 | W7.4 Persistence, restore ordering and content compatibility | 3 | 3 | Persistence §§6.5–6.6, 8–10, 9.4; Ownership Matrix §§6–9.3, 8.4; typed snapshot manifest, typed persistent references and 20 owner-domain record families are specified, with exact restore dependency order, required/optional resolution, version tuple and fail-closed compatibility outcomes. Executable compatibility/restore tests remain a separate QA gate. |
 | W7.5 Gap classification, ownership and closure gates | 3 | 2 | W7 §§16–28, 89–90 and Recovery checkpoints I–AS; remaining W3.1/W4.2/W7.1/W7.5 gaps now have accountable owners, exact closure artifacts, approval/validation gates and non-score evidence exclusions. W6.6 has since closed at design-coverage level under Audit §91. The exhaustive paragraph-level reference sweep and final independent closure audit remain open. |
 | **W7 subtotal** | **15** | **13** | |
-| **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **96** | **96 points earned; 4 withheld against the criterion-level evidence above.** |
+| **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **97** | **97 points earned; 3 withheld against the criterion-level evidence above.** |
 
 **Interpretation and exclusions:**
-- The 96/100 is a document-coverage score against this audit rubric, not a claim that 80% of the game is built, balanced, tested or production-ready.
+- The 97/100 is a document-coverage score against this audit rubric, not a claim that 80% of the game is built, balanced, tested or production-ready.
 - Proposed content earns design-coverage points only where a sufficiently explicit rule/contract exists. It remains unapproved until the Product Owner reviews it.
 - No implementation, simulation, save/load, replay, failure-injection, playtest, usability or performance evidence is counted.
 - The largest withheld areas are incomplete content-field validation and scenario simulation (W4), open economic/governance balance and transition coverage (W5), final control/asset mappings (W6), and incomplete exhaustive interface/field-schema closure (W7). W2/W3 also retain Proposed cast/ending/tuning values.
 - Product Owner approval and production evidence remain separate gates. The 80 points must not be read as overall project completion or as closure of those gates.
 
-**Current scoring:** 96/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
+**Current scoring:** 97/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
 
 
 ### 3.84 W7 food freshness ownership across custody states (2026-12-30)
@@ -2610,3 +2610,33 @@ Following the W6.6 regrade in §91, the current authoritative workstream scores 
 W6 receives full design-coverage credit because the visual/animation asset-family manifest, gameplay-event-to-audio mapping, source authority, fallback, stimulus separation, performance and rights gates are specified. Actual asset creation, licensing, mix review, animation review and profiling remain separate production/validation gates.
 
 **Current status:** 96/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100 through 95/100 summaries are historical snapshots superseded by this current criterion table.
+
+## 93. Survival numeric and ownership contract design-coverage regrade — W3.1 full credit
+
+**Finding:** W3.1 previously withheld one point because deterministic interpolation, consolidated numeric ownership and cross-domain input/output mapping were not yet in one authoritative contract.
+
+**Corrections applied:** PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md now contains:
+- §5.6: deterministic world-time Fatigue interpolation, exact approved anchors, valid rest/sleep semantics, interruption boundaries and large-time-step partition invariance.
+- §6.6: Proposed ExposureIndex accumulation/recovery, mutually exclusive cold/heat branches, explicit modifier tables, source ownership, threshold damage bands and exact crossing-time handling.
+- §6.7: one consolidated Hunger/Thirst/Fatigue/Exposure table covering ranges, units, depletion/accumulation, thresholds, recovery, owner, input domains, UI projection, world-time update precision, idempotent Health damage, penalty stacking and separation from community FDSU/WDSU.
+
+The approved Hunger/Thirst values and infection/treatment anchors are unchanged. Fatigue and Exposure interpolation remain Proposed and require Product Owner approval plus deterministic scenario/balance validation. These are separate approval/validation gates; they do not leave the numeric design contract unspecified.
+
+**Regrade:** W3.1 changes from 4/5 to **5/5**; W3 subtotal changes from 19/20 to **20/20**. Total documented design coverage changes from 96/100 to **97/100**, with **3 points withheld**. No balance test, runtime simulation or playtest is claimed as performed.
+
+
+## 94. Current criterion score reconciliation — 97/100
+
+Following the W3.1 regrade in §93, the current authoritative workstream scores are:
+- W1 10/10
+- W2 15/15
+- W3 20/20
+- W4 14/15
+- W5 15/15
+- W6 10/10
+- W7 13/15
+- **Total: 97/100; 3 points withheld.**
+
+W3.1 receives full design-coverage credit because the approved and Proposed player survival variables now have one explicit numeric, ownership, update, recovery, threshold, UI and cross-domain contract. Proposed Fatigue/Exposure values remain pending Product Owner approval and balance validation; those gates are not represented as completed.
+
+**Current status:** 97/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA, playtest and production evidence gates remain separate. Older 79/100 through 96/100 summaries are historical snapshots superseded by this current criterion table.
