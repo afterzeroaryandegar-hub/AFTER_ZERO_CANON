@@ -3738,3 +3738,32 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** 79/100 documented design coverage unchanged; W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. Targeted static document review only. No executable validator, runtime, save/load, replay, migration, failure-injection, simulation, playtest, usability or performance test was run.
 
 **Exact next action:** continue the remaining specialist identity/version and required/optional reference crosswalk, especially Construction output claims and Narrative reward transaction references against the content identity compatibility tuple. Do not change score without criterion-level evidence. Preserve MVP behavior.
+
+
+### Checkpoint BAI — W7 Construction output claims and Narrative reward identity/version crosswalk (2026-12-30)
+
+**Branch:** `docs/documentation-organization-2026-12-29`
+
+**Starting verified HEAD:** `098ec69e335d97e0269887d65f27aa0f58f30852`.
+
+**Finding and correction:**
+- Recipe/quest “version” wording did not consistently distinguish authored definition version from domain record-schema version and catalog/manifest revision. Crafting, Main Quest and Side Quest/Dynamic Event contracts now separate those dimensions.
+- Work orders identify their stable work-order ID and exact recipe ID/definition version. Construction/crafting outputs use stable output claims scoped to the owning work order/project and output entry/stage; a claim references a committed result and provenance, not a duplicate quantity ledger.
+- Narrative reward idempotency keys now include world scope, quest/event instance, exact definition ID/version, outcome ID and stable reward-entry ID. Physical reward sources must be one real lot/stock record or one valid unconsumed production/recovery output claim; one claim cannot be consumed twice.
+- Matrix compatibility dimensions now include quest/side-quest/dynamic-event definition versions. No parallel namespace was created.
+- MVP scope, save payload and approved MVP restore order remain unchanged. No migration or Canon approval was implied; full-game additions remain Proposed.
+
+**Files changed:**
+- `CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md`
+- `MAIN_QUEST_CATALOG.md`
+- `SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md`
+- `CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md`
+- `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md`
+- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md`
+- `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md`
+
+**Earlier commits in this package:** Crafting `e9e15d17c91deba187acbcbaf3a1bb7e67976b78`; Main Quest `761e8ddcf4439614c3fbac34203c6559d8b04a79`; Side Quest/Event `c591f836796fd53aa49278c7179cc0872061f534`; Matrix `6c552ff89bd95c6d74e8183127cb4d2c7e8191fb`. W7 and Audit commits are recorded immediately before this checkpoint in branch history.
+
+**Status:** 79/100 documented design coverage unchanged; W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. Targeted static document review only. No automated validator, runtime, save/load, reward/output replay, migration, failure-injection, simulation, playtest, usability or performance test was run.
+
+**Exact next action:** continue the field-owner register crosswalk for Construction project/module instances and quest/event applied-effect records, especially required/optional references and the rule that optional narrative dependencies cannot silently invalidate a committed physical reward. Do not change score without criterion-level evidence. Preserve MVP behavior.
