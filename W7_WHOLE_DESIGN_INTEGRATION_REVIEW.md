@@ -1705,3 +1705,12 @@ The 50-record Proposed item JSON now carries `tags[]` as the normalized sorted u
 The content roster now reflects the Proposed vehicle field profiles in §4.0.4 and the nine-record recipe export/tag assignments, while explicitly retaining typed recipe quantity/alternative normalization and physical/runtime evidence as open. The Python checker remains unexecuted on a local checkout; no CI run, runtime or domain-owner acceptance is claimed.
 
 W4.2 remains **2/3** and documented design coverage remains **97/100**. W7 remains IN PROGRESS; Full Game Design remains OPEN and NOT 100%. No Canon or MVP 0.1 scope change.
+
+
+## 104. Typed recipe input/output data contract — no score change
+
+All nine Proposed recipe records now carry typed input requirement groups with explicit required/all/alternative/target-profile-declared selection modes, positive quantities and source-wording unit strings. Their outputs distinguish item batches from target condition/fault effects, module installation and plot-state transitions. Existing source expressions and item references are retained for traceability; only source-authored alternatives are encoded.
+
+The checker now validates typed input/output shapes, positive quantities, unit presence, exact input/output reference parity, target item references and the module output reference. Read-only structural validation found no mismatches across nine records. RCP_WORKSHOP_REPAIR_01 correctly treats its supported devices as targets, not newly produced item outputs.
+
+No unit conversion is inferred: fuel_unit, component_pack, subsystem_pack, bottle, batch, bundle and similar terms retain source wording pending owner definitions. Local Python execution, runtime transactions, reservation/cancellation, persistence, station instances, balancing and owner acceptance remain open. W4.2 remains **2/3**, total design coverage **97/100**; W7 IN PROGRESS; Full Game Design OPEN and NOT 100%. No new recipe or MVP feature is added.
