@@ -247,6 +247,19 @@ Some knowledge is personal (a remembered route or observed event); some may beco
 
 A manual may remain a physical inventory item while its contents, once studied, become a persistent knowledge record. Losing the manual does not automatically erase learned knowledge unless an authored narrative rule explicitly says otherwise.
 
+### 7.1.1 Community knowledge and institutional continuity
+
+Community knowledge is a governed collection of specific records, not a shared mind or an automatic bonus applied to every member. Each record has one of these states:
+
+- **Personal:** held by a named character through experience, observation or learning.
+- **Shared/learned:** taught or communicated to identified characters; transfer does not imply that every community member learns it.
+- **Institutional record:** stored in an accessible manual, procedure, map, log or other durable record. A qualified survivor must still study and understand it before using it as personal knowledge.
+- **Collective belief/rumor:** a shared claim whose truth and reliability remain separate from the fact that members repeat it.
+
+The record must retain provenance, version or age, holder scope, access conditions and reliability where relevant. Access to a community record depends on actual custody, location, permission and communication; it is not globally available.
+
+When a specialist dies, leaves or becomes unavailable, their active personal skill and unshared knowledge are no longer available to the workforce. Institutional records and previously taught procedures may remain. A work order can continue only if another present survivor independently meets its knowledge/competency requirements and has the required tools, materials and time. No aggregate community score may substitute for a capable actor.
+
 ### 7.2 Knowledge reliability
 
 Information may be incomplete, outdated or mistaken. Narrative truth, rumors and character belief remain governed by the World Timeline Truth Ledger and Narrative systems. A skill does not make false information true.
@@ -361,6 +374,10 @@ A teaching contract should define:
 - interruption/failure behavior.
 
 No instant duplication of specialized expertise. Teaching cannot transfer personal memories, traits, physical ability or unverified beliefs as objective truth.
+
+### 11.4 Community capability and role continuity
+
+Community capability is a current, evidence-based assessment of available people, their relevant competencies, accessible knowledge, tools, facilities, supplies and time. It is recalculated from those inputs; it is not a permanent faction stat. A community may retain the procedure for a task while losing the only person currently capable of performing it. This distinction must be visible in work-order availability and failure reasons.
 
 ## 13. Legacy, death and succession
 
@@ -483,15 +500,23 @@ MVP uses only the direct player controls, movement, interactions, survival needs
 
 If a test requires a deterministic player action, use a fixed baseline rather than an unapproved skill progression layer.
 
+### 13.1 Knowledge continuity after death or succession
+
+- The deceased character's personal skill, traits, memories and private relationships remain part of that character's historical record; they are not copied to the successor.
+- The successor retains their own capabilities and may learn from surviving instructors, accessible records, facilities and later experience.
+- A community retains only knowledge that was recorded, taught or otherwise shared through a valid path.
+- A record can preserve a procedure, but cannot preserve the deceased person's tacit judgment, reflexes, experience or personal memory.
+- Institutional records and shared procedures remain subject to loss, damage, access restrictions, obsolescence and contradictory updates.
+- NPC leadership succession transfers defined responsibilities and authority only; it does not transfer the former leader's personal skill, memory, relationships or beliefs.
+
 ## 18. Open design work
 
 - Determine the smallest useful skill taxonomy after representative gameplay prototypes.
 - Decide which skills are truly player-facing and which should remain internal competencies.
 - Define proficiency band names and tested thresholds.
 - Determine how practice, instruction and knowledge discovery should be paced.
-- Establish how much capability can be shared across a community.
-- Define a small number of meaningful specialist roles without fixed classes.
-- Reconcile personal skill loss, shared knowledge and succession with legacy narrative.
+- Prototype and validate the smallest useful skill taxonomy, proficiency bands and learning pace; these are balance/production validation tasks, not permission to add an RPG level system.
+- Validate the performance cost of the bounded knowledge and competency records for the intended survivor population.
 - Validate UI readability and avoid unnecessary progression notifications.
 - Measure CPU and save-data costs for large survivor populations.
 
