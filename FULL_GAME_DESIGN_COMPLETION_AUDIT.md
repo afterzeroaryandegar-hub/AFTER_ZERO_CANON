@@ -1996,3 +1996,22 @@ Remaining work is explicitly validation-only:
 No numeric values or new progression systems were introduced. These open items do not authorize XP, classes, permanent locks, additional sub-skill tracks or MVP progression.
 
 **Validation boundary:** static open-item and acceptance-test reconciliation only. Prototype, balance, usability, performance and runtime validation remain unperformed.
+
+---
+
+## 50. Initial domain proficiency and character-template audit — Proposed
+
+The initial-state audit defines a common evidence-backed six-domain starting profile for player and NPC characters.
+
+- Every character begins with one initial band per GDD domain; internal competencies are not separately leveled by default.
+- Player character remains an ordinary survivor with no mandatory class, profession or heroic background; no Specialized band or professional credential is inferred from appearance/customization.
+- Named NPC bands require authored history, demonstrated experience and explicit limitations; role titles alone do not prove mastery or credentials.
+- Background/generated survivors use compact deterministic profiles based on bounded experience records; no profession class grants a fixed universal package.
+- Traits/aptitude remain separate from current proficiency; no unexplained hidden aptitude multiplier.
+- Professional credentials/role eligibility (including medical doctor/staff status) remain governed by the owning system, not domain band alone.
+- Community labor capability is derived from actual member domain bands plus knowledge, condition, availability, tools, facilities, supplies and time; it is not a second stored community skill score.
+- Exact starting distributions remain scenario/content authoring and balance work; no arbitrary numeric allocation table was invented.
+
+Character Bible's standard profile template now includes an evidence-backed six-domain starting profile and separate learned knowledge/credential fields. Community capability now derives labor from member profiles and current readiness.
+
+**Validation boundary:** static initial-profile and ownership crosswalk only. No named NPC numerical profile assignment, procedural generation, balance, runtime or performance test was run. All additions remain Proposed; MVP 0.1 unchanged.
