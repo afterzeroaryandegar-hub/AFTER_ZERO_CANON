@@ -1629,3 +1629,14 @@ A focused static crosswalk check confirmed: 18/18 active building IDs have exact
 W4.2 remains **2/3**. Exact authored building dimensions/transforms, placed host instances, room/portal graph realization, local anchor/capacity instances, collision/navigation/sightline/access/egress validation, machine-exported records and repository-wide schema/reference validation remain open. No geometry or production assets are claimed; all new profiles remain Proposed.
 
 **Score:** unchanged at **97/100**; W7 remains IN PROGRESS; Full Game Design remains OPEN and NOT 100%. No new building, module, room archetype, item or generic recipe was added.
+
+
+## 99. W4.2 placed-anchor geometry evidence contract — no score change
+
+Building Catalog §18.13 now defines the authoring contract for converting the existing 18 semantic building graphs and 12-module binding registry into placed, testable blockout anchors. It separates definition-level local keys from world-scoped placed-anchor instances; requires an explicit coordinate frame and metre-based local geometry; records footprint, vertical/clearance envelope, structural support, collision/navigation, access/egress, sightline/camera, module compatibility and evidence references; and keeps capacity instances under their owning service domains.
+
+The 18-row evidence ledger maps one graph ID/version to each active building definition. All 18 rows remain `EVIDENCE_NOT_LINKED` for placed graph instances, exact anchor transforms/footprints, capacity instances and geometry/traversal evidence. This is a documentation evidence state, not a claim about uninspected external blockout files. UNKNOWN values must name an owner and acceptance case; nominal envelopes are not physical placement evidence; missing capacity resolves to zero.
+
+A focused static check found 18 unique graph/building IDs, 18 unique evidence-ledger rows, and 20 candidate module-binding rows covering all 12 module definitions. The check is not a repository-wide validator and does not establish production geometry, runtime placement, save/restore, or QA pass.
+
+W4.2 remains **2/3** and total documented design coverage remains **97/100**. W7 remains IN PROGRESS; Full Game Design remains OPEN and NOT 100%. Remaining work includes actual placed-host/anchor/capacity evidence, item/recipe/module/building typed exports and automated reference validation, functional tags, localization/assets/rights, vehicle/crop/animal field closure, then W7.1 exhaustive authority/reference audit and W7.5 independent closeout. Approved Canon and MVP 0.1 remain unchanged.
