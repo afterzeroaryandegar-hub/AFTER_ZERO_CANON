@@ -51,12 +51,12 @@ The World District Bible establishes distinct resource opportunities by district
 This document proposes:
 - a layered resource taxonomy and ledger model;
 - supply, demand, scarcity, and exchange evaluation;
-- local price/value bands and trade negotiation rules;
+- local qualitative value references and agreement-specific trade negotiation rules;
 - production, repair, replenishment, spoilage, and logistics constraints;
 - economic event records and anti-exploit controls;
 - player-facing trade and community economy interfaces.
 
-The bounded item catalog, proposed item values and production-yield baselines are now specified; final approval/balance validation remains. Currency conventions, faction specializations and market rules remain open.
+The bounded item catalog, proposed item values and production-yield baselines are specified; final approval/balance validation remains. Barter-first exchange and local accounting are the current director recommendation; no universal currency is assumed. Community specializations and market behavior remain Proposed pending final review.
 
 ### 2.3 Explicit unknowns
 
