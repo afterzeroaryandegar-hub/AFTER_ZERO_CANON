@@ -123,13 +123,13 @@ The nine families in Section 4.1 receive one representative baseline recipe each
 
 | Recipe ID | Inputs (reserved before work) | Output / effect | Work time | Station / capability |
 |---|---|---|---:|---|
-| RCP_FOOD_MEAL_01 | 1 item.food.raw.ingredient + 1 item.water.treated + 0.10 unit item.material.fuel | 1 item.food.prepared.meal | 20 min | Food/water processing surface; basic food preparation |
+| RCP_FOOD_MEAL_01 | 1 item.food.raw.ingredient + 1 item.water.treated OR 1 item.water.safe.drink + 0.10 unit item.material.fuel | 1 item.food.prepared.meal | 20 min | Food/water processing surface; basic food preparation |
 | RCP_WATER_TREAT_01 | 2 item.water.untreated + 0.25 unit item.material.fuel | 2 item.water.treated | 20 min | Food/water processing surface; safe heat/treatment capability |
 | RCP_FOOD_PRESERVE_01 | 2 item.food.fresh.produce + 0.25 unit item.material.fuel | 2 item.food.preserved | 45 min | Food/water processing surface; preservation capability |
 | RCP_TOOL_REPAIR_01 | 1 item.material.mechanical + 0.10 unit item.material.lubricant | Restore one condition band on one supported general/cutting/fastening/agricultural tool | 30 min | Hand work or general work surface; repair capability |
-| RCP_WORKSHOP_REPAIR_01 | 1 item.material.mechanical + 1 item.material.electrical + 1 item.material.metal.component | Restore one condition band on one compatible portable utility device or supported mechanical/electrical component | 60 min | Workshop repair bench; mechanical/electrical capability |
+| RCP_WORKSHOP_REPAIR_01 | 1 item.material.metal.component + 1 compatible subsystem pack (item.material.mechanical OR item.material.electrical; both only when the target profile requires both) | Restore one condition band on a supported mechanical/electrical component, or clear one explicitly repairable functional fault on a compatible portable utility device; no generic durability is added | 60 min | Workshop repair bench; mechanical/electrical capability |
 | RCP_WEAPON_MAINT_01 | 1 item.material.metal.component + 0.10 unit item.material.lubricant | Restore one condition band on one supported existing weapon; does not create ammunition or a new weapon | 45 min | Melee: hand/general work; firearm: workshop bench and relevant capability |
-| RCP_GEAR_REPAIR_01 | 1 item.material.textile + 0.50 unit item.material.fastener | Restore one condition band on one supported soft clothing or protective-gear item whose profile declares textile/fastener repair compatibility | 30 min | Hand work or general work surface; textile repair capability |
+| RCP_GEAR_REPAIR_01 | 1 item.material.textile + 0.50 unit item.material.fastener | Restore one condition band on one supported head/body protective-gear item whose profile declares textile/fastener repair compatibility | 30 min | Hand work or general work surface; textile repair capability |
 | RCP_SHELTER_BUILD_01 | 2 item.material.wood.processed + 1 item.material.fastener | Construct one small barrier/door/storage-fixture build segment at a valid site | 120 min | General work surface or valid construction site; general hand-tool capability |
 | RCP_COMPOST_PLOT_01 | 1 item.agriculture.compost | Prepare one standard small plot for the next eligible planting cycle; no item output | 30 min | Eligible agricultural plot; agriculture system owns soil/plot state |
 
@@ -155,7 +155,7 @@ The nine families in Section 4.1 receive one representative baseline recipe each
 
 - General/cutting/fastening/agricultural tools use RCP_TOOL_REPAIR_01; one completed order restores one condition band.
 - Existing weapons use RCP_WEAPON_MAINT_01; firearm repair requires the workshop bench and relevant capability, melee repair may use hand/general work.
-- Clothing/protective gear uses RCP_GEAR_REPAIR_01 only when its item profile declares textile/fastener compatibility. A gear item without a valid repair profile does not silently consume generic materials; it remains non-repairable in the baseline until an explicit supported profile exists.
+- Head/body protective gear uses RCP_GEAR_REPAIR_01 only when its item profile declares textile/fastener compatibility. Ordinary clothing, footwear and gloves have no baseline wear and are not repair targets in this recipe. A gear item without a valid repair profile does not silently consume generic materials; it remains non-repairable in the baseline until an explicit supported profile exists.
 - Vehicle repair is excluded from all generic recipes and follows its own system-specific repair actions.
 - Repair restores one band at most and resets that item's current-band wear counter. It cannot repair an item marked Unusable unless the item profile explicitly allows the selected repair method.
 
