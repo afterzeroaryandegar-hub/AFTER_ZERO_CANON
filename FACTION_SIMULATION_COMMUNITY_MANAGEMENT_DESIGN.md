@@ -104,7 +104,7 @@ Membership changes require a recorded cause: voluntary choice, invitation, expul
 ### 3.3 Community scale and capability
 
 A community's practical capability is not a simple function of headcount. Track at least:
-- available labor by relevant skill/capability band;
+- available labor by the six-domain proficiency bands of actual members, filtered by current knowledge, condition, availability and task eligibility; aggregate capability is derived, not a separately stored community skill score;
 - health and injury burden;
 - food and water security;
 - shelter capacity and condition;
