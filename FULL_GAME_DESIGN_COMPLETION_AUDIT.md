@@ -1371,3 +1371,13 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 - No namespace, catalog revision, serialized schema, migration, MVP field, save payload or restore-order change was introduced. Version dimensions remain separate.
 - W7 pass 16 records the targeted crosswalk. Score remains 79/100; no points added because the exhaustive specialist sweep, typed schemas, executable reference validation and restore/recovery evidence remain open.
 - Targeted static document comparison only. No executable validator, implementation, runtime, save/load, migration, failure-injection, simulation, playtest, usability or performance test was run.
+
+
+### 3.86 W7 restore ordering and provisional identity namespace boundary (2026-12-30)
+
+- Found that the proposed full-game restore graph grouped Inventory and Economy/Storage together without explicitly ordering the Economy-owned food-freshness batch record before Inventory's reference to it.
+- Refined the proposed full-game dependency: restore authoritative time/environment; restore Economy/Storage stock, reservations, transfer ledger and food-freshness batch records; restore player identity and Inventory carried/cargo custody; resolve food-batch references and reconcile one-location custody/transaction invariants before dependent community, work-order and logistics activation.
+- Matrix §8.2 now clarifies that WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §3.5 ID-family prefixes are illustrative recommendations, not approved namespaces. They must not supersede the shared identity contract.
+- MVP restore order, save envelope/payload, content IDs, namespace, schema version, migration policy and product scope remain unchanged.
+- W7 pass 17 records this targeted reconciliation. Score remains 79/100; no points added because typed schemas, exhaustive domain crosswalk and executable restore evidence remain open.
+- Targeted static document review only. No executable validator, implementation, runtime, save/load, replay, migration, failure-injection, simulation, playtest, usability or performance test was run.
