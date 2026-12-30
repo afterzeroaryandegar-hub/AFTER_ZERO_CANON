@@ -5347,3 +5347,28 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Status:** active work may continue; this checkpoint is not a pause instruction.
 
+
+### Checkpoint CI — Item normalized tags and roster truth reconciliation (2026-12-31)
+
+**Repository:** afterzeroaryandegar-hub/AFTER_ZERO_CANON  
+**Branch:** docs/documentation-organization-2026-12-29  
+**Verified branch HEAD immediately before this recovery-log update:** a4599604ecc6bca2fc0e8244488e2e77f42353cc.
+
+**Work completed since Checkpoint CH:**
+- Corrected the item export contract: all 50 Proposed item records now expose `tags[]` as the sorted unique union of the single `category_tag` and all `functional_tags`. The optional `recipe_tags[]`, `trade_tags[]`, `loot_tags[]` and `storage_tags[]` projections are present but intentionally empty in this release. JSON export commit: 50dcdc72e9ed856d79289d52d3f81a8d9920255d.
+- Reconciled Item Catalog §6.15: removed an obsolete duplicate §6.15 block, corrected the prior claim that functional arrays were empty, documented normalized tag ownership and added category tags to the full 50-entry crosswalk. Latest Item Catalog commit: 6cb497450590dead0cc3c0507b561704a35f01a9.
+- Extended validate_gdd_content_crosswalks.py to parse actual functional tags from the per-entry table, compare category tags and normalized `tags[]`, enforce the eight category counts (8/4/11/4/7/6/5/5), and require optional specialized projections to remain empty. Latest script commit: 0da750ded07fd19fe6f8208e9403fb199ca478f6.
+- Targeted read-only inspection of the current JSON confirmed 50 unique item records, 72 unique functional tags, exact category counts and zero normalized-tag mismatches. The nine-recipe export remains present with nine records.
+- Reconciled FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md: item export/tag status, vehicle §4.0.4 Proposed field coverage, and nine-recipe tag/export coverage now reflect the current files. Latest roster commit: 3a21f1048c89cd4f6f9b7dfb46b190b927a1715d.
+- Added Audit §100 and W7 §103 for the normalized tag/export contract and evidence boundary. Latest commits: Audit aa39d8ac366bdfe55cec547bbd9cc2491f330bc5; W7 a4599604ecc6bca2fc0e8244488e2e77f42353cc.
+
+**Validation and limitations:**
+- Read-only checks verified JSON parsing, item count/identity, functional tag count, category distribution and normalized tag arrays. No normalized tag mismatch was found.
+- Inspected the complete Python checker logic. Its new checks align with the current JSON and Markdown structures, but the script itself has **not** been executed against a local checkout. No GitHub Actions run was available for this commit; no CI execution is claimed. Do not add a workflow merely to force a run because the project has previously had GitHub Actions quota/account constraints.
+- Recipe input/output values remain source expressions plus extracted item references, not normalized typed quantity/alternative objects. Owner-consumer confirmation, runtime, transaction, persistence, localization, asset-rights, balance and target-hardware evidence remain open.
+
+**Score/status:** unchanged at **97/100 documented design coverage, 3 points withheld**. W4.2 remains 2/3; W7.1 2/3; W7.5 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%. Approved Canon and MVP 0.1 unchanged. All exports remain Proposed; asset refs remain UNASSIGNED_NOT_SHIP.
+
+**Exact next action:** continue machine-readable content completion without adding new scope. Normalize the nine recipe input/output expressions into typed quantity/alternative/reference objects, then add bounded machine-readable module and building graph/anchor exports and extend the checker to validate them. Preserve source expressions and explicit UNKNOWN where normalization would require an unapproved gameplay decision. Then resume W4.2 placed-instance/geometry and owner-consumer evidence, followed by W7.1 exhaustive authority/reference audit and W7.5 independent closeout.
+
+**Status:** active work may continue; this is a checkpoint, not a pause instruction.
