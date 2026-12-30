@@ -24,7 +24,7 @@ The catalog is a content planning reference, not a procedural-generation mandate
 
 ## 2. Content authority and invariants
 
-1. Residential, Commercial, Industrial/Service, Medical and Outskirts are functional area families; they may be combined within a compact city. Military/Security is an optional site function, not a mandatory full district.
+1. The only map areas are Residential, Central/Commercial, Industrial/Services and Outskirts. Medical, security, agricultural and logistics are building/service-use functions inside those four areas, not extra districts. Military/Security is an optional small site function, never a separate district.
 2. Buildings are selected according to district logic, local history, access and gameplay purpose.
 3. Most important buildings should be enterable; not every exterior needs a full interior.
 4. The city should feel continuous and learnable, with readable streets and meaningful routes.
@@ -85,7 +85,7 @@ IDs use lowercase ASCII dotted tokens, are language-independent and do not encod
 
 ## 5. District family reference
 
-These are functional families already established by the World & District Bible. The candidate building types below are illustrative content pools, not guarantees.
+These functional uses must be mapped to the four approved map areas in WORLD_DISTRICT_BIBLE.md. The old district-family table below is retained only as historical candidate taxonomy; it does not authorize extra districts or additional building archetypes. The finite 18-archetype roster in WORLD_DISTRICT_BIBLE.md Section 7.4 is the current controlling content boundary.
 
 | District family | Candidate building functions | Spatial identity questions |
 |---|---|---|
@@ -99,6 +99,8 @@ These are functional families already established by the World & District Bible.
 Do not place a function merely because its district label suggests it. Every instance needs local plausibility and a route/resource/narrative rationale.
 
 ## 6. Candidate building archetype catalog
+
+> **Superseded taxonomy notice (2026-12-30):** The candidate rows in Sections 6.1–6.6 predate the four-area city and finite 18-archetype roster. They are not additional building types. Section 18 is the controlling crosswalk: retain, merge, downgrade to a modular variant, or retire every candidate below. No candidate in Sections 6.1–6.6 is independently authorized unless it maps to one of the 18 roster entries.
 
 ### 6.1 Residential
 
@@ -455,17 +457,15 @@ Validates navigation, visibility, interactions, save/restore, fairness, localiza
 
 ## 16. Open content decisions and unknowns
 
-- Final city geography and architectural reference.
-- Exact district layout, count, names and boundaries.
-- Final roster and counts of signature/important/common buildings.
-- Which landmarks are essential to navigation and story.
-- Exact building and interior modular kits.
-- Which building types support multiple floors.
-- Which interiors deserve unique authored layouts.
-- Which locations are tied to main/side quests and faction histories.
+- Final relative placement of the four defined map areas and their few main streets/short secondary routes.
+- Exact instance count and placement of the 18 building archetypes; 18 is a type count, not a building count.
+- Which existing landmarks are unique authored assets.
+- Modular room kits and which Tier B layouts receive limited floor variants.
+- Which Tier A interiors need unique authored room graphs.
+- Quest/event occupancy and access states for the existing roster.
 - Resource distribution by valid world seed.
-- Target density and performance budget by neighborhood.
-- Final list of authored destruction set-pieces.
+- Target density and performance budget by area.
+- Any authored destruction set-piece with a clear gameplay purpose.
 
 These are not all immediate Product Owner questions. The team should develop representative prototypes and present only consequential alternatives that affect approved product identity or scope.
 
@@ -479,5 +479,85 @@ These are not all immediate Product Owner questions. The team should develop rep
 - Exact city, building counts, content placement and balancing remain open until grounded by level prototypes and performance evidence.
 
 ---
+
+## 18. Controlling crosswalk to the finite 18-archetype city roster
+
+**Authority:** WORLD_DISTRICT_BIBLE.md Section 7.4 owns the finite roster and four-area placement rules. This section maps legacy candidate IDs and reusable briefs to that roster. Anything not mapped to one of the 18 entries is retired or reduced to a room/prop/visual variant; it cannot become an additional building type without a Product Owner scope decision.
+
+### 18.1 Eight Tier A authored interior anchors
+
+| Roster archetype | Legacy candidate IDs / briefs retained | Consolidation rule |
+|---|---|---|
+| Starting home | residential.small.home; level_brief.res.starter.home | One authored starting-home definition. Common-home brief is a room-dressing variant, not another archetype. |
+| Small shared community hall/shelter | residential.communal | One compact common-room/shelter building; no separate communal residence and faction headquarters. |
+| Small medical center | medical.clinic; level_brief.med.clinic | The only signature medical interior; treatment, consultation and limited storage share one small clinic grammar. |
+| General grocery | commercial.grocery | Compact local store; no separate market or supermarket archetype. |
+| Main workshop | industrial.workshop; level_brief.ind.workshop | Main repair/production interior for The Works. |
+| Warehouse/cargo storage | industrial.warehouse | Retail storage and transport-depot storage merge into context variants. |
+| Small municipal utility facility | industrial.utility | One limited service site; no city-scale utility campus. |
+| Small farmstead/garden | outskirts.farm.home | Farm residence, garden and small service/storage combine into one compact site, not a compound. |
+
+### 18.2 Eight Tier B modular archetypes
+
+| Roster archetype | Legacy candidate IDs / briefs retained | Consolidation rule |
+|---|---|---|
+| Detached/row houses | residential.small.home; residential.row.home | Detached and row forms are exterior/room-graph variants in one modular family. |
+| Small apartment block | residential.apartment.low | Low-rise only; mid-rise candidate retired. |
+| Local pharmacy | commercial.pharmacy | Small pharmacy only; may share frontage or be combined with a shop. |
+| Hardware/general-goods shop | commercial.corner.shop; level_brief.com.corner.shop | Hardware/general goods are stock/theme variants, not separate buildings. |
+| Small civic/service office | commercial.office.small | One small office; no administrative complex. |
+| Garage/vehicle repair | industrial.depot (service-bay subset) | Reuse service-bay grammar and workshop kit; no separate transport depot. |
+| Agricultural shed/tool store | outskirts.barn | Small shed/tool-store variant, not a large barn complex. |
+| Small roadside service stop | outskirts.roadside.service; level_brief.out.roadside.service | Compact roadside building; no fuel or vehicle service guaranteed. |
+
+### 18.3 Two Tier C exterior/limited-access archetypes
+
+| Roster archetype | Legacy candidate IDs / briefs retained | Consolidation rule |
+|---|---|---|
+| Optional small watch post | security.checkpoint; level_brief.sec.checkpoint | Merge checkpoint/watch-post into at most one small post. Not a security district, base or guaranteed location. |
+| Large industrial shell | industrial.factory.small (exterior shell only) | Downgrade factory to exterior/limited-access shell; no full factory interior or industrial campus. |
+
+### 18.4 Retired candidates — not separate building archetypes
+
+The following candidates are removed from the active city archetype roster. Useful functions may appear only as rooms, props or contextual variants inside one of the 18 retained archetypes:
+
+- residential.apartment.mid — retired; no mid-rise/high-rise block.
+- commercial.warehouse.retail — merged into warehouse/cargo storage.
+- industrial.depot — no separate transport depot; only service-bay grammar reused by garage/workshop.
+- medical.care.home — no separate care facility; a care room may fit the medical center or community hall if justified.
+- medical.hospital.wing — retired; no hospital wing/campus.
+- medical.lab.small — retired; no standalone research/diagnostic lab.
+- security.station — retired; a small desk/room may fit the optional watch post or civic office.
+- security.depot — retired; storage may be a locked room in an existing building, not a weapons depot.
+- security.compound — retired; no compound or military/security perimeter site.
+- outskirts.small.compound — retired; no multi-building defensive compound.
+- commercial.corner.shop is not a second entry when used as a hardware/general-goods shop; it is the same small-shop archetype.
+- residential.small.home is not an extra entry when used for common residential variants; the Tier A starting home remains its single authored instance and common houses use the Tier B modular family.
+
+### 18.5 Room grammar and level briefs do not expand the roster
+
+Room functions in Sections 7.1–7.4 are reusable rooms, not building archetypes. Reception, treatment, storage, office, loading bay, security desk or care room may exist only where they fit an approved building above.
+
+The seven level-design briefs in Section 10 map as follows:
+- Starter home — Tier A starting home.
+- Common residential interior — Tier B detached/row-house room variant.
+- Corner shop — Tier B hardware/general-goods shop.
+- Repair workshop — Tier A main workshop.
+- Local clinic — Tier A small medical center.
+- Security checkpoint — Tier C optional small watch post.
+- Roadside service — Tier B small roadside service stop.
+
+### 18.6 Landmark and POI boundary
+
+Landmarks and POIs are navigation/content anchors, not additional buildings or map districts. Use only a few recognizable landmarks, normally one principal landmark per map area. A landmark may be a silhouette, street feature or one of the 18 buildings; it does not require a new building archetype. Do not add a second layer of district/neighborhood landmarks that overbuilds the map.
+
+### 18.7 Authority and change control
+
+1. WORLD_DISTRICT_BIBLE.md Section 7.4 controls the 18 archetypes and their four-area placement.
+2. This Section 18 controls legacy candidate disposition and level-brief mapping.
+3. BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md controls door, wall, window, room, destruction and access behavior.
+4. GDD.md controls product-level world/building constraints.
+5. Any 19th archetype, separate medical/security district, hospital campus, military compound, high-rise block or large logistics hub is out of scope unless the Product Owner explicitly approves a scope change.
+6. This crosswalk does not authorize MVP expansion or claim that any building is implemented.
 
 **End of document.**
