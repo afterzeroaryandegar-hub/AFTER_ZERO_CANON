@@ -152,7 +152,7 @@ def main() -> int:
     tag_assignments, _, tag_registry = item_tags_section.partition("#### 6.15.1 Canonical functional-tag vocabulary")
     item_tag_rows = [row for row in table_rows(tag_assignments) if row and row[0].startswith("item.")]
     tag_item_ids = [row[0] for row in item_tag_rows]
-    assigned_tags = set(re.findall(r"tag\.[a-z_.]+", tag_assignments))
+    assigned_tags = {tag.strip() for row in item_tag_rows if len(row) > 1 for tag in row[1].split(";")}
     registered_tags = set(re.findall(r"tag\.[a-z_.]+", tag_registry))
     if len(item_tag_rows) != 50 or len(set(tag_item_ids)) != 50:
         errors.append(f"expected 50 unique per-item functional-tag rows; found {len(item_tag_rows)}")
@@ -161,6 +161,7 @@ def main() -> int:
     if assigned_tags != registered_tags or len(registered_tags) != 72:
         errors.append(f"functional tag registry mismatch: assigned={len(assigned_tags)}, registered={len(registered_tags)}, missing={sorted(assigned_tags-registered_tags)}, extra={sorted(registered_tags-assigned_tags)}")
     expected_item_tags: dict[str, list[str]] = {}
+    expected_item_category_tags: dict[str, str] = {}
     for row in item_tag_rows:
         if len(row) > 1:
             tags = [tag.strip() for tag in row[1].split(";")]
@@ -169,6 +170,25 @@ def main() -> int:
             if tags != sorted(tags):
                 errors.append(f"item functional tags are not lexicographically sorted: {row[0]}")
             expected_item_tags[row[0]] = tags
+        if len(row) > 2:
+            expected_item_category_tags[row[0]] = row[2]
+
+    expected_category_counts = {
+        "tag.category.food_drink": 8,
+        "tag.category.medical_care": 4,
+        "tag.category.materials_components": 11,
+        "tag.category.tools_field_equipment": 4,
+        "tag.category.weapons_ammunition": 7,
+        "tag.category.clothing_protection": 6,
+        "tag.category.glothing_protection": 0,
+        "tag.category.utility_access_information": 5,
+        "tag.category.agriculture_animal": 5,
+    }
+    actual_category_counts: dict[str, int] = {}
+    for category_tag in expected_item_category_tags.values():
+        actual_category_counts[category_tag] = actual_category_counts.get(category_tag, 0) + 1
+    if actual_category_counts != expected_category_counts:
+        errors.append(f"item category-tag distribution mismatch: {actual_category_counts}")
 
     exported_records = export_data.get("records", [])
     exported_ids = [record.get("item_id") for record in exported_records]
@@ -182,6 +202,15 @@ def main() -> int:
             errors.append(f"item JSON version/status mismatch: {item_id}")
         if record.get("functional_tags") != expected_item_tags.get(item_id):
             errors.append(f"item JSON functional_tags mismatch: {item_id}")
+        category_tag = expected_item_category_tags.get(item_id)
+        if record.get("category_tag") != category_tag:
+            errors.append(f"item JSON category_tag mismatch: {item_id}")
+        normalized_tags = sorted(set(([category_tag] if category_tag else []) + expected_item_tags.get(item_id, [])))
+        if record.get("tags") != normalized_tags:
+            errors.append(f"item JSON normalized tags[] mismatch: {item_id}")
+        for field in ("recipe_tags", "trade_tags", "loot_tags", "storage_tags"):
+            if not isinstance(record.get(field), list) or record[field]:
+                errors.append(f"item JSON {field} must be an empty optional projection for this release: {item_id}")
         if record.get("asset_refs", {}).get("status") != "UNASSIGNED_NOT_SHIP":
             errors.append(f"item JSON asset status must remain UNASSIGNED_NOT_SHIP: {item_id}")
         weight = record.get("base_weight", {}).get("value")
