@@ -3546,7 +3546,7 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 - W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 621f722a759dbdb2c9bb60f87bd0e17462441d04
 - ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md — d5ed441c74fcb4dbe8a5e9425fda334176edcbbf
 - FULL_GAME_DESIGN_COMPLETION_AUDIT.md — c38e8b2f1d830b876feb2e19f8b2ee11ac847fbd
-- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint; exact recovery-log commit will be reconciled immediately after this update.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — initial BAB checkpoint record commit d10145494363736cfd941a34303e7bbbaad93041; this follow-up commit reconciles that exact reference.
 
 **Validation:** targeted static document and unit/ownership review only. No hydrology, crop or animal simulation; no balance or seed-level resource simulation; no runtime, playtest or Product Owner approval. Proposed values remain subject to consolidated review. MVP scope unchanged.
 
