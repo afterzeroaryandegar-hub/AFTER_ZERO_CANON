@@ -1474,3 +1474,46 @@ Resumed from Checkpoint AJ after the connection recovered. Completed the first f
 **Current status:** W3 is partially audited, not complete. W1, W3, W5, W6 and W7 remain open; W2 still requires final story/ending integration. Overall full-game design remains **NOT 100% complete**. No implementation or Godot work is authorized.
 
 **Exact next action:** identify and fetch the player movement/camera design source; compare its speed, camera angle/distance, rotation and encumbrance rules with GDD 19.3.1. Then continue the W3 numeric integration audit and checkpoint each meaningful correction.
+
+
+### Checkpoint AL — Player movement, camera and encumbrance source audit (2026-12-30)
+
+Continued W3 after Checkpoint AK. The repository contains no separate player movement/camera specialist document; GDD Section 19.3.1 is the quantitative proposal owner. ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md defines camera readability and obstruction presentation; UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md covers sensitivity/smoothing comfort options.
+
+**Confirmed GDD Proposed movement baselines:**
+- Normal player movement: 2.3–2.7 m/s.
+- Fast movement: 3.8–4.4 m/s; no separate Stamina meter.
+- Stealth movement: 1.2–1.6 m/s; reduced speed trades for reduced detection.
+- Zombie normal movement: 0.55–0.75 m/s; never running.
+- Stimulated zombie movement: 0.75–0.95 m/s; still not running.
+- Damage-impaired zombie movement: 0.30–0.50 m/s.
+- All values remain Proposed starting ranges, not locked Canon.
+
+**Confirmed camera baselines:**
+- Elevated Third-Person Oblique / Isometric-readable, not first-person or over-the-shoulder.
+- Camera angle: 45–55°, default 50°.
+- Default distance: 12 m; adjustable 8–16 m.
+- Horizontal rotation: free 360°, proposed starting rotation speed 120°/s.
+- Art Bible agrees with free rotation, adjustable distance, smart obstruction and camera-first readability; it does not introduce conflicting numeric values.
+- UX spec permits configurable sensitivity/smoothing and sensory-comfort options; it does not alter camera perspective or the numeric proposal anchors.
+
+**Encumbrance proposal:**
+- Base carry capacity 20 kg; standard backpack adds +10 kg, while its own physical weight counts against carried load.
+- Above capacity to 125%: 10% movement-speed reduction.
+- Above 125%: 25% movement-speed reduction and fast movement disabled.
+- No conflict found in the reviewed GDD/Art/UX sources; exact item-level balance remains a W4/W7 validation item.
+
+**No separate movement/camera file was found** in the current repository document index. The GDD remains the source for numerical movement/camera proposals; Art Bible owns visual readability/occlusion constraints; UX owns configurable input comfort.
+
+**Files changed:** none in this checkpoint. This is a verified source audit; no new numeric values were introduced.
+
+**Latest verified source blobs:**
+- GDD: c66df3c32bb614a1f1a6a403fed8e7bb9c517b49
+- Art Bible: 8fcff4f5c3795f90d1276fbc81a33d241d164c55
+- UX/UI: c68fecf35d21c518dcd0ae41f67417bbf8f120e3
+- Recovery log before checkpoint: e58bdf22b982cdc24b7411b1daf6016bcd736769
+- Completion audit before checkpoint: b24c0ab720d8a6707d2ddebedd0d225e959e988f
+
+**Current status:** Player movement/camera proposal anchors align with visual and UX direction. W3 still requires a final focused review of weather modifiers on zombie/player behavior, exact combat weapon/armor proposals and remaining cross-system numeric ownership. W4/W5 and W6/W7 remain open. Overall full-game design remains **NOT 100% complete**. No implementation or Godot work is authorized.
+
+**Exact next action:** finish W3 by reviewing the environmental modifiers on zombie perception/movement and player exposure, and compare combat's weapon condition/armor/injury effects with Item Catalog and Survival ownership. Do not invent final attack timings or weapon formulas; list only decision-critical unresolved values. Then checkpoint.
