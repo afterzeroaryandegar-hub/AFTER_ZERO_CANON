@@ -182,6 +182,14 @@ The four map areas are:
 - Outskirts.
 
 Medical, security/watch, agriculture and logistics are building/service-use categories inside these areas, not separate map districts. Each area should have a concise visual profile:
+
+- Residential: weathered plaster/brick, timber, domestic traces and restrained warm accents; keep streets and homes readable rather than uniformly distressed.
+- Central/Commercial: concrete, glass, aged signage and faded civic/retail color; preserve clear shopfront and landmark silhouettes.
+- Industrial/Services: steel, oxidized metal, concrete and practical work markings; avoid turning the area into a military compound.
+- Outskirts: soil, vegetation, weathered wood and more open sky; agricultural and service buildings remain compact and grounded.
+- Use one recognizable landmark per area as the primary navigation signature. Do not create additional map districts or elaborate regional sub-zones.
+- Area palettes support atmosphere and recognition but are never the sole means of identifying navigation, threat, faction or interaction state.
+
 - building massing and height range;
 - street width and block rhythm;
 - dominant materials and construction age;
