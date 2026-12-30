@@ -382,7 +382,7 @@ def main() -> int:
 
     print("AFTER ZERO focused content crosswalk validation")
     print(f"  active buildings: {len(building_ids)}; graph templates/IDs: {len(graph_building_ids)}/{len(graph_id_set)}")
-    print(f"  active modules: {len(active_modules)}; repair profiles: {len(repair_module_ids)}; candidate bindings: {len(binding_rows)}")
+    print(f"  active modules/export: {len(active_modules)}/{len(module_export_records)}; repair profiles: {len(repair_module_ids)}; candidate bindings: {len(binding_rows)}")
     print(f"  room archetypes referenced: {len(used_rooms)}; item definitions/export: {len(item_ids)}/{len(exported_records)}; functional tags: {len(registered_tags)}; recipe rows/export: {len(recipe_ids)}/{len(recipe_export_records)}; recipe tags: {len(recipe_used_tags)}")
     if errors:
         print("FAIL")
