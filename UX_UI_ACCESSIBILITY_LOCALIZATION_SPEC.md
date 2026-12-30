@@ -157,6 +157,14 @@ Potential future indicators include:
 
 Each candidate must pass a necessity test: does it change an immediate decision, and can it be communicated more effectively in a contextual panel? If not, keep it out of the persistent HUD.
 
+
+**Proposed full-product HUD baseline:**
+- A compact four-state group for Health, Hunger, Thirst and Fatigue; values are readable at a glance, with detailed values available on inspection rather than permanent numeric labels.
+- Exposure has no permanent bar; show a contextual warning at its approved warning threshold and stronger feedback when consequences begin.
+- Zombie Infection status/timer appears only after a validated bite opens a case and only to the extent the player has reliable information; stage/deadline warnings follow the Survival state machine.
+- Weapon/action state, ammo and condition appear contextually while equipped/aiming/reloading; do not keep a permanent combat dashboard.
+- No permanent community stock, relationship or world-simulation dashboard during exploration.
+
 ### 5.4 Alerts and notifications
 
 Alerts are classified by urgency:
@@ -338,6 +346,35 @@ The product direction requires keyboard/mouse and common controllers. MVP archit
 - Avoid rapid glyph flicker when devices send background noise.
 - Provide an option to prefer a device if automatic switching proves disruptive.
 
+
+### 9.6 Proposed default bindings — full product
+
+Bindings are defaults, not hard locks. Every gameplay and UI action must be rebindable, with conflict detection and a safe reset.
+
+| Action | Keyboard / mouse default | Controller default |
+|---|---|---|
+| Move | WASD | Left stick |
+| Aim / direct target | Mouse movement | Right stick |
+| Rotate camera | Middle-mouse drag | Right-stick horizontal input when not targeting |
+| Zoom camera | Mouse wheel | Right-stick vertical input / configurable zoom modifier |
+| Primary attack / fire | Left mouse | RT |
+| Aim / guard | Right mouse | LT |
+| Interact / confirm | E | A |
+| Evade / cancel | Space | B |
+| Fast movement | Left Shift (hold/toggle option) | Left-stick click (hold/toggle option) |
+| Stealth movement | Left Ctrl (hold/toggle option) | D-pad Down (toggle) |
+| Reload / contextual weapon action | R | X |
+| Weapon cycle | Mouse wheel while weapon-focused / configurable key | Y or bumpers |
+| Inventory | Tab | Menu panel / View |
+| Map | M | View |
+| Journal / objectives | J | Menu panel |
+| Pause / settings | Esc | Menu / Start |
+
+- The same physical input may have a context action only when the prompt clearly shows the active command; no essential action depends on an undiscoverable chord.
+- Controller aim assistance has Off / Low / Standard presets and never overrides deliberate direction.
+- Automatic input-device switching updates glyphs only; it must not move focus, change selected inventory, or execute an action.
+- Camera rotation and aiming remain distinct semantic actions even when a controller shares the right stick by context.
+
 ## 10. Accessibility and comfort
 
 Accessibility options are a product requirement at the category level. The exact inventory of settings is proposed and should be prioritized through usability testing.
@@ -389,6 +426,20 @@ Evaluate:
 
 Do not promise a comfort setting until it is implemented and tested. The default presentation must remain consistent with the approved art and camera direction.
 
+
+**Selected Proposed launch settings:**
+- UI scale: 80–140% in 10% steps; default 100%.
+- Subtitle size: 90–150% in 10% steps; default 100%; background opacity 0–80%, default 60%.
+- HUD opacity: 50–100% for non-critical elements; critical warnings remain fully legible.
+- Camera shake: Off / Reduced / Standard; default Reduced.
+- Motion blur: Off / On; default Off.
+- Depth of field: Off / On; default Off during active gameplay.
+- Flashing/lightning intensity: Standard / Reduced / Off; default Reduced.
+- Controller vibration: Off / 25 / 50 / 75 / 100%; default 50%.
+- Mouse sensitivity and camera sensitivity: independent sliders with a neutral default; camera smoothing can be reduced or disabled.
+- Audio sliders: Master, Music, Ambience, World Effects, Dialogue/Voices and UI; default 100% Master with category levels at 100%.
+- These settings change presentation/input comfort only. They do not alter zombie detection, stealth, damage, infection or survival rules.
+
 ### 10.5 Difficulty and gameplay integrity
 
 Accessibility settings must not silently rewrite survival rules, zombie perception, damage, or simulation difficulty. If an option changes gameplay challenge rather than presentation or input accessibility, it must be identified as a separate gameplay setting and assessed against product design.
@@ -434,6 +485,14 @@ Requirements:
 - subtitles, dialogue panels, inventory labels, settings and tooltips are all included in RTL QA.
 
 The exact Persian font, numeral convention and initial release language order remain production decisions and are not fixed here.
+
+
+**Proposed initial language and calendar presentation:**
+- Initial language set: English and Persian; English is the first-run default, and the player may switch at any time.
+- English UI uses Gregorian dates and Western Arabic digits. Persian UI uses Solar Hijri dates and Persian digits.
+- Both calendars are presentations of the same authoritative in-game time sequence. Changing language/calendar presentation must never change elapsed time, season, weather, events, simulation or save data.
+- Persian layouts use full RTL shaping and bidi validation; maps, world directions and control glyphs retain their semantic orientation.
+- Final font files remain a production/licensing selection; the Persian typeface must provide complete glyph shaping, and the Latin typeface must remain visually compatible.
 
 ### 12.3 Text expansion and layout
 
