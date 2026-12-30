@@ -344,7 +344,7 @@ The following ranges are starting content bands for one building instance. They 
 
 | Building archetype | Food / water | Other plausible stock | Guardrail |
 |---|---|---|---|
-| Starting home | Exactly 2 FDSU + 2 WDSU | 0–1 basic hand-tool set; 0–1 dressing packet | Authored opening balance; not rerolled on reload. |
+| Starting home | Exactly 2 FDSU + 2 WDSU, materialized as 2 `item.food.basic.ration` packages and 8 `item.water.safe.drink` bottles (0.5 L each) | 0–1 `item.tool.hand.general`; 0–1 `item.medical.dressing` | Same fixed food/water composition in S01/S02/S03; optional extras resolve deterministically once and are not rerolled on reload. |
 | Shared community hall/shelter | 2–4 FDSU + 2–4 WDSU per assigned adult | 1–3 general tool sets; 1–3 dressings; 0–2 general medicine doses per site; one special infection medicine dose only if selected as the entitlement source | Community-owned protected reserve; assigned population determines total, not arbitrary container loot. Special medicine is controlled stock, not general loot. |
 | Small medical center | 0–2 FDSU + 1–3 WDSU | 3–6 dressings; 2–4 general medicine doses; 1 reusable medical kit | Controlled finite stock. Special infection medicine only if this is the selected entitlement source. |
 | General grocery | 8–20 FDSU + 4–12 WDSU | 0–4 FDSU of fresh produce included in the food total, subject to batch state | Food/water retail is finite; no automatic restock. |
@@ -386,6 +386,8 @@ The following ranges are starting content bands for one building instance. They 
 ### 7.1.5 Deterministic building stock and loot resolution — PROPOSED
 
 The 18-archetype distribution matrix in §7.1.3 is the authoritative stock table. Do not create a second per-container loot catalogue.
+
+The starting-home conversion is fixed rather than selected from alternative food/water categories: 2 ration packages = 2 FDSU; 8 safe-water bottles × 0.25 WDSU = 2 WDSU. This preserves the same physical opening stock across all three scenarios. It is a Proposed authored opening loadout, not a new MVP requirement.
 
 1. At world generation, resolve each building instance once from its archetype row, scenario state, occupancy/history, damage/access state and prior-looting state.
 2. Use a stable, domain-separated key containing `world_seed`, `scenario_id`, `building_instance_id` and `stock_category`. The same inputs must always produce the same stock result.
