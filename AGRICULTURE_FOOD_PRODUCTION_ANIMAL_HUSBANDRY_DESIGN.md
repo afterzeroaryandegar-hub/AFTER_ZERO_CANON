@@ -238,10 +238,10 @@ The full-game baseline uses four crop archetypes only. They are broad gameplay r
 
 | Crop ID | Crop | Primary role | Broad seasonal fit | Output |
 |---|---|---|---|---|
-| CROP_POTATO | Potato | Staple/root crop; dependable stored food | Spring planting; warm-season growth; harvest later in the growing cycle | `item.food.fresh.produce` batch; crop identity is metadata |
+| CROP_POTATO | Potato | Staple/root crop; dependable stored food | Spring planting; warm-season growth; harvest later in the growing cycle | `item.food.fresh.produce` batch; may become `item.food.preserved` through the preservation recipe; crop identity is metadata |
 | CROP_BEAN | Bean | Food diversity and dry-storage potential | Warm-season planting/growth | `item.food.fresh.produce` batch; may become `item.food.preserved` through the preservation recipe |
 | CROP_CABBAGE | Cabbage | Cool-season leafy crop | Spring or autumn growing window where climate permits | `item.food.fresh.produce` batch; may become `item.food.preserved` through the preservation recipe |
-| CROP_TOMATO | Tomato | Warm-season fresh produce | Warm-season planting/growth | `item.food.fresh.produce` batch; crop identity is metadata |
+| CROP_TOMATO | Tomato | Warm-season fresh produce | Warm-season planting/growth | `item.food.fresh.produce` batch; may become `item.food.preserved` through the preservation recipe; crop identity is metadata |
 
 - The calendar/season system owns the actual seasonal window and local climate eligibility; this table does not create a second calendar.
 - No daily farming calendar, cultivar tree, greenhouse simulation or per-plant state is required. Use plot-level batches and a few readable growth stages.
