@@ -189,6 +189,20 @@ Possible effect categories:
 
 A skill should not grant all of these effects by default. Each skill needs a specific effect contract.
 
+### 5.4 Domain effect ownership and anti-overlap crosswalk — PROPOSED
+
+| Competency domain | Bounded candidate effects | Hard boundary / owning system |
+|---|---|---|
+| Survival & Fieldcraft | Better preparation, safer handling, more useful field-assessment options | Survival/World owns actual needs, exposure and world state. Do not reveal hidden contamination/weather/threat data or gate essential basic survival actions. |
+| Medical Care | Better first-aid execution, wound assessment, treatment preparation or recognition of a supported complication | Medical/Health/Treatment Coordinator owns eligibility, case truth and outcomes. Skill alone cannot confer doctor status, shorten approved infection deadlines or cure infection. |
+| Combat & Defense | More consistent handling, practiced recovery/reload execution and bounded defensive options | Combat owns action resolution; Health owns injury. No automatic hit, aim, damage, immunity or removal of stealth/escape alternatives. Equipment condition and physical condition are separate inputs. |
+| Crafting, Construction & Repair | Explicit advanced procedure access, diagnosis, bounded quality/time/waste effects where a recipe defines them | Crafting/Construction owns recipe, work order and output. No bypass of tools, inputs, station, labor, time, compatibility or atomic transactions; no free material creation. |
+| Agriculture & Animal Care | Better crop/animal issue recognition, planning and execution of explicitly authored specialist tasks | Agriculture owns crop/animal process and bounded output formulas. No implied yield multiplier or skill gate for basic gathering; no bypass of seed, water, feed, care or time. |
+| Social & Organization | Additional negotiation/mediation options, better planning, teaching or coordination where a contract defines the interaction | Community owns governance, membership and obligations; Character/Social owns relationships/beliefs; Vehicle/Logistics owns cargo/journey. Skill cannot mind-control, guarantee agreement or directly mutate another system's state. |
+
+Each concrete effect must specify one authoritative owner, the affected action/state, preconditions, player/NPC-visible consequence, cap, interaction with equipment/traits/condition/facilities, and a validation case. If no meaningful player decision or observable outcome exists, keep the competency internal or remove the effect.
+
+Do not stack the same underlying advantage twice. For example, a facility upgrade, equipment quality, skill proficiency and physical condition may each be relevant, but the owning domain must define whether they are alternatives, sequential gates or bounded modifiers. No hidden additive multiplier is assumed. Numeric caps and curves remain OPEN.
 ## 6. Learning and improvement
 
 ### 6.1 Learning sources
