@@ -125,6 +125,15 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Survival item bindings preserve the approved +35 basic food, +40 safe water, General Illness medicine and bite-only infection treatment rules.
 - W4 remains in progress: exact item data, recipe inputs/outputs/durations, loot distribution and vehicle/production balance remain open.
 
+### 3.7 Progress update — 2026-12-30 (loot/resource distribution)
+
+- Resource distribution now uses the four approved city areas, not six geographic families.
+- An 18-row building-archetype distribution matrix maps plausible resource categories and access/stock character to the finite building roster.
+- Finite, conditional renewable, produced, recovered, service-capacity and knowledge/access source classes are distinguished.
+- Food/water and special-infection-medicine access fairness are protected across valid scenarios/seeds without fixed guaranteed loot drops or duplicate medicine.
+- Landmark guidance is bounded to one principal landmark per map area; old references to large markets, towers, transit hubs and dense districts have been removed as default assumptions.
+- W4 remains in progress; vehicle archetype detail, item values, recipe data and loot balancing remain open.
+
 ## 4. Director-led completion method
 
 The Product Owner has delegated the selection and completion of remaining design details to the project director, with the explicit condition that the complete result is presented for review before implementation begins.
