@@ -3937,3 +3937,27 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Score/status:** 79/100 documented design coverage, unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All new IDs and crosswalks remain Proposed. Approved Canon and MVP scope remain unchanged.
 
 **Unresolved / next action:** continue the full orphan/duplicate/retired-reference sweep for building, landmark, POI, room, construction, route, world-placement, quest-definition and save-reference families. Then reconcile numerical baselines and remaining system behavior gaps.
+
+---
+
+### Checkpoint G — Building definition candidate disposition (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 2b8bda662fdffaeb4cbd8b81ae4b4eaece8c4367 (Checkpoint F current Recovery pointer).
+
+**Work completed:** explicitly dispositioned all 27 historical building.def candidate IDs against the 18 Proposed roster definitions; marked one-to-one merges, ambiguous one-to-many IDs and semantically downgraded candidates; aligned the starter-home brief and shared identity-contract example with the new stable ID; linked the district roster and updated W7/Audit.
+
+**Files changed in this checkpoint:**
+- BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md — d36b17e4829aec860798ef8a94bdb7b2107456ba.
+- BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md (starter-home brief alignment) — b6ae45e221062c192767f5df9a6ea014420c15ea.
+- CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md — d2ce258f5fbebddea6d4fca47dc76925a450ae34.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — recorded in this checkpoint's commit history.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — recorded in this checkpoint's commit history.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update follows the verified content HEAD above.
+
+**Validation:** targeted static count/disposition review of 27 legacy candidates and 18 current definitions; grammar/uniqueness check; 12-document scan for old building.def references. No exhaustive repository-wide reference scan, executable resolver, migration, save/load, runtime or playtest was run.
+
+**Score/status:** 79/100 documented design coverage, unchanged; W7 IN PROGRESS; full-game design OPEN and NOT 100%. No building identity or mapping is approved Canon; MVP remains unchanged.
+
+**Unresolved / next action:** audit landmark, POI, room, construction, route, world-placement and quest/event definition references; then continue remaining cross-system numeric baselines and explicit abstraction boundaries.
