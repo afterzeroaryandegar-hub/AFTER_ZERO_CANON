@@ -1457,3 +1457,11 @@ W6.4 is regraded from 1/2 to **2/2**. W6 subtotal becomes 9/10 and total documen
 
 **Boundary:** documentation only; no keyboard/controller hardware test, input implementation, glyph production or Android touch prototype was performed.
 
+## 82. Current documented design-coverage score — 91/100
+
+The current criterion-level score is W1 10/10, W2 14/15, W3 19/20, W4 14/15, W5 15/15, W6 9/10 and W7 10/15: **91/100, with 9 points withheld**. This follows the W2.2, W2.5, W3.5, W3.6, W3.3, W4.3, W4.5, W5.1–W5.3 and W6.4 evidence/rubric regrades recorded in Audit §§65, 67, 69, 71, 73, 75, 77, 79 and 81.
+
+The score measures documented design coverage only. Proposed material can earn coverage credit when explicit and traceable, but remains unapproved pending Product Owner review. Per-entry field completion, seed/scenario simulation, numeric balance, runtime, QA, playtest, usability, performance and release readiness remain separate evidence gates.
+
+W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. Further work must close actual missing contracts and validation/reference gaps, not add points for commit volume or wording cleanup.
+
