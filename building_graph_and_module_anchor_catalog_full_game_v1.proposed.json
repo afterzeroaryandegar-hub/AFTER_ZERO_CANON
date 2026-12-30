@@ -20,6 +20,7 @@
       "nodes": [
         {
           "local_key": "entry",
+          "qualified_local_key_expression": "entry",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.entry.vestibule",
           "optional": false,
@@ -28,6 +29,7 @@
         },
         {
           "local_key": "living",
+          "qualified_local_key_expression": "living",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.living",
           "optional": false,
@@ -36,6 +38,7 @@
         },
         {
           "local_key": "kitchen",
+          "qualified_local_key_expression": "kitchen",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.kitchen",
           "optional": false,
@@ -44,6 +47,7 @@
         },
         {
           "local_key": "bedroom",
+          "qualified_local_key_expression": "bedroom",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.bedroom",
           "optional": false,
@@ -52,6 +56,7 @@
         },
         {
           "local_key": "storage",
+          "qualified_local_key_expression": "storage",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.storage",
           "optional": false,
@@ -62,8 +67,11 @@
       "portal_edges": [
         {
           "local_portal_key": "entry.main",
+          "qualified_local_portal_key_expression": "entry.main",
           "from_endpoint": "exterior",
+          "from_endpoint_expression": "exterior",
           "to_endpoint": "entry",
+          "to_endpoint_expression": "entry",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -71,8 +79,11 @@
         },
         {
           "local_portal_key": "entry.living",
+          "qualified_local_portal_key_expression": "entry.living",
           "from_endpoint": "entry",
+          "from_endpoint_expression": "entry",
           "to_endpoint": "living",
+          "to_endpoint_expression": "living",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -80,8 +91,11 @@
         },
         {
           "local_portal_key": "living.kitchen",
+          "qualified_local_portal_key_expression": "living.kitchen",
           "from_endpoint": "living",
+          "from_endpoint_expression": "living",
           "to_endpoint": "kitchen",
+          "to_endpoint_expression": "kitchen",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -89,8 +103,11 @@
         },
         {
           "local_portal_key": "living.bedroom",
+          "qualified_local_portal_key_expression": "living.bedroom",
           "from_endpoint": "living",
+          "from_endpoint_expression": "living",
           "to_endpoint": "bedroom",
+          "to_endpoint_expression": "bedroom",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -98,8 +115,11 @@
         },
         {
           "local_portal_key": "bedroom.storage",
+          "qualified_local_portal_key_expression": "bedroom.storage",
           "from_endpoint": "bedroom",
+          "from_endpoint_expression": "bedroom",
           "to_endpoint": "storage",
+          "to_endpoint_expression": "storage",
           "optional": true,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -120,6 +140,7 @@
       "nodes": [
         {
           "local_key": "entry",
+          "qualified_local_key_expression": "entry",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.entry.vestibule",
           "optional": false,
@@ -128,6 +149,7 @@
         },
         {
           "local_key": "shared",
+          "qualified_local_key_expression": "shared",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.lobby.shared",
           "optional": false,
@@ -136,6 +158,7 @@
         },
         {
           "local_key": "living",
+          "qualified_local_key_expression": "living",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.living",
           "optional": false,
@@ -144,6 +167,7 @@
         },
         {
           "local_key": "kitchen",
+          "qualified_local_key_expression": "kitchen",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.kitchen",
           "optional": false,
@@ -152,6 +176,7 @@
         },
         {
           "local_key": "sleep.a",
+          "qualified_local_key_expression": "sleep.a",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.bedroom",
           "optional": false,
@@ -160,6 +185,7 @@
         },
         {
           "local_key": "sleep.b",
+          "qualified_local_key_expression": "sleep.b",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.bedroom",
           "optional": false,
@@ -168,6 +194,7 @@
         },
         {
           "local_key": "storage",
+          "qualified_local_key_expression": "storage",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.storage",
           "optional": false,
@@ -178,8 +205,11 @@
       "portal_edges": [
         {
           "local_portal_key": "entry.main",
+          "qualified_local_portal_key_expression": "entry.main",
           "from_endpoint": "exterior",
+          "from_endpoint_expression": "exterior",
           "to_endpoint": "entry",
+          "to_endpoint_expression": "entry",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -187,8 +217,11 @@
         },
         {
           "local_portal_key": "entry.shared",
+          "qualified_local_portal_key_expression": "entry.shared",
           "from_endpoint": "entry",
+          "from_endpoint_expression": "entry",
           "to_endpoint": "shared",
+          "to_endpoint_expression": "shared",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -196,8 +229,11 @@
         },
         {
           "local_portal_key": "shared.living",
+          "qualified_local_portal_key_expression": "shared.living",
           "from_endpoint": "shared",
+          "from_endpoint_expression": "shared",
           "to_endpoint": "living",
+          "to_endpoint_expression": "living",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -205,8 +241,11 @@
         },
         {
           "local_portal_key": "shared.kitchen",
+          "qualified_local_portal_key_expression": "shared.kitchen",
           "from_endpoint": "shared",
+          "from_endpoint_expression": "shared",
           "to_endpoint": "kitchen",
+          "to_endpoint_expression": "kitchen",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -214,8 +253,11 @@
         },
         {
           "local_portal_key": "shared.sleep.a",
+          "qualified_local_portal_key_expression": "shared.sleep.a",
           "from_endpoint": "shared",
+          "from_endpoint_expression": "shared",
           "to_endpoint": "sleep.a",
+          "to_endpoint_expression": "sleep.a",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -223,8 +265,11 @@
         },
         {
           "local_portal_key": "shared.sleep.b",
+          "qualified_local_portal_key_expression": "shared.sleep.b",
           "from_endpoint": "shared",
+          "from_endpoint_expression": "shared",
           "to_endpoint": "sleep.b",
+          "to_endpoint_expression": "sleep.b",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -232,8 +277,11 @@
         },
         {
           "local_portal_key": "shared.storage",
+          "qualified_local_portal_key_expression": "shared.storage",
           "from_endpoint": "shared",
+          "from_endpoint_expression": "shared",
           "to_endpoint": "storage",
+          "to_endpoint_expression": "storage",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -254,6 +302,7 @@
       "nodes": [
         {
           "local_key": "entry",
+          "qualified_local_key_expression": "entry",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.entry.vestibule",
           "optional": false,
@@ -262,6 +311,7 @@
         },
         {
           "local_key": "reception",
+          "qualified_local_key_expression": "reception",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.reception",
           "optional": false,
@@ -270,6 +320,7 @@
         },
         {
           "local_key": "consult",
+          "qualified_local_key_expression": "consult",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.consultation",
           "optional": false,
@@ -278,6 +329,7 @@
         },
         {
           "local_key": "treatment.a",
+          "qualified_local_key_expression": "treatment.a",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.treatment",
           "optional": false,
@@ -286,6 +338,7 @@
         },
         {
           "local_key": "treatment.b",
+          "qualified_local_key_expression": "treatment.b",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.treatment",
           "optional": true,
@@ -294,6 +347,7 @@
         },
         {
           "local_key": "med.store",
+          "qualified_local_key_expression": "med.store",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.medical.storage",
           "optional": false,
@@ -302,6 +356,7 @@
         },
         {
           "local_key": "service",
+          "qualified_local_key_expression": "service",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.service.passage",
           "optional": false,
@@ -312,8 +367,11 @@
       "portal_edges": [
         {
           "local_portal_key": "entry.main",
+          "qualified_local_portal_key_expression": "entry.main",
           "from_endpoint": "exterior",
+          "from_endpoint_expression": "exterior",
           "to_endpoint": "entry",
+          "to_endpoint_expression": "entry",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -321,8 +379,11 @@
         },
         {
           "local_portal_key": "entry.reception",
+          "qualified_local_portal_key_expression": "entry.reception",
           "from_endpoint": "entry",
+          "from_endpoint_expression": "entry",
           "to_endpoint": "reception",
+          "to_endpoint_expression": "reception",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -330,8 +391,11 @@
         },
         {
           "local_portal_key": "reception.consult",
+          "qualified_local_portal_key_expression": "reception.consult",
           "from_endpoint": "reception",
+          "from_endpoint_expression": "reception",
           "to_endpoint": "consult",
+          "to_endpoint_expression": "consult",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -339,8 +403,11 @@
         },
         {
           "local_portal_key": "reception.treatment.a",
+          "qualified_local_portal_key_expression": "reception.treatment.a",
           "from_endpoint": "reception",
+          "from_endpoint_expression": "reception",
           "to_endpoint": "treatment.a",
+          "to_endpoint_expression": "treatment.a",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -348,8 +415,11 @@
         },
         {
           "local_portal_key": "treatment.a.treatment.b",
+          "qualified_local_portal_key_expression": "treatment.a.treatment.b",
           "from_endpoint": "treatment.a",
+          "from_endpoint_expression": "treatment.a",
           "to_endpoint": "treatment.b",
+          "to_endpoint_expression": "treatment.b",
           "optional": true,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -357,8 +427,11 @@
         },
         {
           "local_portal_key": "reception.med.store",
+          "qualified_local_portal_key_expression": "reception.med.store",
           "from_endpoint": "reception",
+          "from_endpoint_expression": "reception",
           "to_endpoint": "med.store",
+          "to_endpoint_expression": "med.store",
           "optional": false,
           "access_condition": "RESTRICTED",
           "multiplicity_scope": "SINGLE",
@@ -366,8 +439,11 @@
         },
         {
           "local_portal_key": "reception.service",
+          "qualified_local_portal_key_expression": "reception.service",
           "from_endpoint": "reception",
+          "from_endpoint_expression": "reception",
           "to_endpoint": "service",
+          "to_endpoint_expression": "service",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -388,6 +464,7 @@
       "nodes": [
         {
           "local_key": "entry",
+          "qualified_local_key_expression": "entry",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.entry.vestibule",
           "optional": false,
@@ -396,6 +473,7 @@
         },
         {
           "local_key": "sales",
+          "qualified_local_key_expression": "sales",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.sales.floor",
           "optional": false,
@@ -404,6 +482,7 @@
         },
         {
           "local_key": "counter",
+          "qualified_local_key_expression": "counter",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.counter.service",
           "optional": false,
@@ -412,6 +491,7 @@
         },
         {
           "local_key": "stock",
+          "qualified_local_key_expression": "stock",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.stockroom",
           "optional": false,
@@ -420,6 +500,7 @@
         },
         {
           "local_key": "office",
+          "qualified_local_key_expression": "office",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.back.office",
           "optional": true,
@@ -430,8 +511,11 @@
       "portal_edges": [
         {
           "local_portal_key": "entry.main",
+          "qualified_local_portal_key_expression": "entry.main",
           "from_endpoint": "exterior",
+          "from_endpoint_expression": "exterior",
           "to_endpoint": "entry",
+          "to_endpoint_expression": "entry",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -439,8 +523,11 @@
         },
         {
           "local_portal_key": "entry.sales",
+          "qualified_local_portal_key_expression": "entry.sales",
           "from_endpoint": "entry",
+          "from_endpoint_expression": "entry",
           "to_endpoint": "sales",
+          "to_endpoint_expression": "sales",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -448,8 +535,11 @@
         },
         {
           "local_portal_key": "sales.counter",
+          "qualified_local_portal_key_expression": "sales.counter",
           "from_endpoint": "sales",
+          "from_endpoint_expression": "sales",
           "to_endpoint": "counter",
+          "to_endpoint_expression": "counter",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -457,8 +547,11 @@
         },
         {
           "local_portal_key": "counter.stock",
+          "qualified_local_portal_key_expression": "counter.stock",
           "from_endpoint": "counter",
+          "from_endpoint_expression": "counter",
           "to_endpoint": "stock",
+          "to_endpoint_expression": "stock",
           "optional": false,
           "access_condition": "RESTRICTED",
           "multiplicity_scope": "SINGLE",
@@ -466,8 +559,11 @@
         },
         {
           "local_portal_key": "stock.office",
+          "qualified_local_portal_key_expression": "stock.office",
           "from_endpoint": "stock",
+          "from_endpoint_expression": "stock",
           "to_endpoint": "office",
+          "to_endpoint_expression": "office",
           "optional": true,
           "access_condition": "RESTRICTED",
           "multiplicity_scope": "SINGLE",
@@ -488,6 +584,7 @@
       "nodes": [
         {
           "local_key": "entry",
+          "qualified_local_key_expression": "entry",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.entry.vestibule",
           "optional": false,
@@ -496,6 +593,7 @@
         },
         {
           "local_key": "bay",
+          "qualified_local_key_expression": "bay",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.workshop.bay",
           "optional": false,
@@ -504,6 +602,7 @@
         },
         {
           "local_key": "tools",
+          "qualified_local_key_expression": "tools",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.storage",
           "optional": false,
@@ -512,6 +611,7 @@
         },
         {
           "local_key": "materials",
+          "qualified_local_key_expression": "materials",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.stockroom",
           "optional": false,
@@ -520,6 +620,7 @@
         },
         {
           "local_key": "office",
+          "qualified_local_key_expression": "office",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.back.office",
           "optional": false,
@@ -528,6 +629,7 @@
         },
         {
           "local_key": "service",
+          "qualified_local_key_expression": "service",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.service.passage",
           "optional": false,
@@ -538,8 +640,11 @@
       "portal_edges": [
         {
           "local_portal_key": "entry.main",
+          "qualified_local_portal_key_expression": "entry.main",
           "from_endpoint": "exterior",
+          "from_endpoint_expression": "exterior",
           "to_endpoint": "entry",
+          "to_endpoint_expression": "entry",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -547,8 +652,11 @@
         },
         {
           "local_portal_key": "entry.bay",
+          "qualified_local_portal_key_expression": "entry.bay",
           "from_endpoint": "entry",
+          "from_endpoint_expression": "entry",
           "to_endpoint": "bay",
+          "to_endpoint_expression": "bay",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -556,8 +664,11 @@
         },
         {
           "local_portal_key": "bay.tools",
+          "qualified_local_portal_key_expression": "bay.tools",
           "from_endpoint": "bay",
+          "from_endpoint_expression": "bay",
           "to_endpoint": "tools",
+          "to_endpoint_expression": "tools",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -565,8 +676,11 @@
         },
         {
           "local_portal_key": "bay.materials",
+          "qualified_local_portal_key_expression": "bay.materials",
           "from_endpoint": "bay",
+          "from_endpoint_expression": "bay",
           "to_endpoint": "materials",
+          "to_endpoint_expression": "materials",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -574,8 +688,11 @@
         },
         {
           "local_portal_key": "entry.office",
+          "qualified_local_portal_key_expression": "entry.office",
           "from_endpoint": "entry",
+          "from_endpoint_expression": "entry",
           "to_endpoint": "office",
+          "to_endpoint_expression": "office",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -583,8 +700,11 @@
         },
         {
           "local_portal_key": "bay.service",
+          "qualified_local_portal_key_expression": "bay.service",
           "from_endpoint": "bay",
+          "from_endpoint_expression": "bay",
           "to_endpoint": "service",
+          "to_endpoint_expression": "service",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -605,6 +725,7 @@
       "nodes": [
         {
           "local_key": "loading",
+          "qualified_local_key_expression": "loading",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.loading.bay",
           "optional": false,
@@ -613,6 +734,7 @@
         },
         {
           "local_key": "main",
+          "qualified_local_key_expression": "main",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.storage",
           "optional": false,
@@ -621,6 +743,7 @@
         },
         {
           "local_key": "secondary",
+          "qualified_local_key_expression": "secondary",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.stockroom",
           "optional": false,
@@ -629,6 +752,7 @@
         },
         {
           "local_key": "office",
+          "qualified_local_key_expression": "office",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.back.office",
           "optional": false,
@@ -637,6 +761,7 @@
         },
         {
           "local_key": "service",
+          "qualified_local_key_expression": "service",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.service.passage",
           "optional": false,
@@ -647,8 +772,11 @@
       "portal_edges": [
         {
           "local_portal_key": "loading.main",
+          "qualified_local_portal_key_expression": "loading.main",
           "from_endpoint": "exterior",
+          "from_endpoint_expression": "exterior",
           "to_endpoint": "loading",
+          "to_endpoint_expression": "loading",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -656,8 +784,11 @@
         },
         {
           "local_portal_key": "loading.storage",
+          "qualified_local_portal_key_expression": "loading.storage",
           "from_endpoint": "loading",
+          "from_endpoint_expression": "loading",
           "to_endpoint": "main",
+          "to_endpoint_expression": "main",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -665,8 +796,11 @@
         },
         {
           "local_portal_key": "main.secondary",
+          "qualified_local_portal_key_expression": "main.secondary",
           "from_endpoint": "main",
+          "from_endpoint_expression": "main",
           "to_endpoint": "secondary",
+          "to_endpoint_expression": "secondary",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -674,8 +808,11 @@
         },
         {
           "local_portal_key": "main.office",
+          "qualified_local_portal_key_expression": "main.office",
           "from_endpoint": "main",
+          "from_endpoint_expression": "main",
           "to_endpoint": "office",
+          "to_endpoint_expression": "office",
           "optional": false,
           "access_condition": "RESTRICTED",
           "multiplicity_scope": "SINGLE",
@@ -683,8 +820,11 @@
         },
         {
           "local_portal_key": "loading.service",
+          "qualified_local_portal_key_expression": "loading.service",
           "from_endpoint": "loading",
+          "from_endpoint_expression": "loading",
           "to_endpoint": "service",
+          "to_endpoint_expression": "service",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -705,6 +845,7 @@
       "nodes": [
         {
           "local_key": "entry",
+          "qualified_local_key_expression": "entry",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.entry.vestibule",
           "optional": false,
@@ -713,6 +854,7 @@
         },
         {
           "local_key": "control",
+          "qualified_local_key_expression": "control",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.control.room",
           "optional": false,
@@ -721,6 +863,7 @@
         },
         {
           "local_key": "utility",
+          "qualified_local_key_expression": "utility",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.service.passage",
           "optional": false,
@@ -729,6 +872,7 @@
         },
         {
           "local_key": "storage",
+          "qualified_local_key_expression": "storage",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.storage",
           "optional": false,
@@ -737,6 +881,7 @@
         },
         {
           "local_key": "staff",
+          "qualified_local_key_expression": "staff",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.back.office",
           "optional": true,
@@ -747,8 +892,11 @@
       "portal_edges": [
         {
           "local_portal_key": "entry.main",
+          "qualified_local_portal_key_expression": "entry.main",
           "from_endpoint": "exterior",
+          "from_endpoint_expression": "exterior",
           "to_endpoint": "entry",
+          "to_endpoint_expression": "entry",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -756,8 +904,11 @@
         },
         {
           "local_portal_key": "entry.control",
+          "qualified_local_portal_key_expression": "entry.control",
           "from_endpoint": "entry",
+          "from_endpoint_expression": "entry",
           "to_endpoint": "control",
+          "to_endpoint_expression": "control",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -765,8 +916,11 @@
         },
         {
           "local_portal_key": "control.utility",
+          "qualified_local_portal_key_expression": "control.utility",
           "from_endpoint": "control",
+          "from_endpoint_expression": "control",
           "to_endpoint": "utility",
+          "to_endpoint_expression": "utility",
           "optional": false,
           "access_condition": "RESTRICTED",
           "multiplicity_scope": "SINGLE",
@@ -774,8 +928,11 @@
         },
         {
           "local_portal_key": "utility.storage",
+          "qualified_local_portal_key_expression": "utility.storage",
           "from_endpoint": "utility",
+          "from_endpoint_expression": "utility",
           "to_endpoint": "storage",
+          "to_endpoint_expression": "storage",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -783,8 +940,11 @@
         },
         {
           "local_portal_key": "control.staff",
+          "qualified_local_portal_key_expression": "control.staff",
           "from_endpoint": "control",
+          "from_endpoint_expression": "control",
           "to_endpoint": "staff",
+          "to_endpoint_expression": "staff",
           "optional": true,
           "access_condition": "RESTRICTED",
           "multiplicity_scope": "SINGLE",
@@ -805,6 +965,7 @@
       "nodes": [
         {
           "local_key": "entry",
+          "qualified_local_key_expression": "entry",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.entry.vestibule",
           "optional": false,
@@ -813,6 +974,7 @@
         },
         {
           "local_key": "living",
+          "qualified_local_key_expression": "living",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.living",
           "optional": false,
@@ -821,6 +983,7 @@
         },
         {
           "local_key": "kitchen",
+          "qualified_local_key_expression": "kitchen",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.kitchen",
           "optional": false,
@@ -829,6 +992,7 @@
         },
         {
           "local_key": "bedroom",
+          "qualified_local_key_expression": "bedroom",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.bedroom",
           "optional": false,
@@ -837,6 +1001,7 @@
         },
         {
           "local_key": "storage",
+          "qualified_local_key_expression": "storage",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.storage",
           "optional": false,
@@ -845,6 +1010,7 @@
         },
         {
           "local_key": "utility",
+          "qualified_local_key_expression": "utility",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.laundry.utility",
           "optional": true,
@@ -853,6 +1019,7 @@
         },
         {
           "local_key": "yard",
+          "qualified_local_key_expression": "yard",
           "node_kind": "EXTERIOR_ENDPOINT",
           "room_archetype": null,
           "optional": false,
@@ -863,8 +1030,11 @@
       "portal_edges": [
         {
           "local_portal_key": "entry.main",
+          "qualified_local_portal_key_expression": "entry.main",
           "from_endpoint": "exterior",
+          "from_endpoint_expression": "exterior",
           "to_endpoint": "entry",
+          "to_endpoint_expression": "entry",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -872,8 +1042,11 @@
         },
         {
           "local_portal_key": "entry.living",
+          "qualified_local_portal_key_expression": "entry.living",
           "from_endpoint": "entry",
+          "from_endpoint_expression": "entry",
           "to_endpoint": "living",
+          "to_endpoint_expression": "living",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -881,8 +1054,11 @@
         },
         {
           "local_portal_key": "living.kitchen",
+          "qualified_local_portal_key_expression": "living.kitchen",
           "from_endpoint": "living",
+          "from_endpoint_expression": "living",
           "to_endpoint": "kitchen",
+          "to_endpoint_expression": "kitchen",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -890,8 +1066,11 @@
         },
         {
           "local_portal_key": "living.bedroom",
+          "qualified_local_portal_key_expression": "living.bedroom",
           "from_endpoint": "living",
+          "from_endpoint_expression": "living",
           "to_endpoint": "bedroom",
+          "to_endpoint_expression": "bedroom",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -899,8 +1078,11 @@
         },
         {
           "local_portal_key": "entry.storage",
+          "qualified_local_portal_key_expression": "entry.storage",
           "from_endpoint": "entry",
+          "from_endpoint_expression": "entry",
           "to_endpoint": "storage",
+          "to_endpoint_expression": "storage",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -908,8 +1090,11 @@
         },
         {
           "local_portal_key": "kitchen.yard",
+          "qualified_local_portal_key_expression": "kitchen.yard",
           "from_endpoint": "kitchen",
+          "from_endpoint_expression": "kitchen",
           "to_endpoint": "yard",
+          "to_endpoint_expression": "yard",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -917,8 +1102,11 @@
         },
         {
           "local_portal_key": "storage.yard",
+          "qualified_local_portal_key_expression": "storage.yard",
           "from_endpoint": "storage",
+          "from_endpoint_expression": "storage",
           "to_endpoint": "yard",
+          "to_endpoint_expression": "yard",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -939,6 +1127,7 @@
       "nodes": [
         {
           "local_key": "entry",
+          "qualified_local_key_expression": "unit.<stable_unit_key>.entry",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.entry.vestibule",
           "optional": false,
@@ -947,50 +1136,58 @@
         },
         {
           "local_key": "living",
+          "qualified_local_key_expression": "unit.<stable_unit_key>.living",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.living",
           "optional": false,
-          "multiplicity_scope": "SINGLE",
+          "multiplicity_scope": "PER_UNIT",
           "source_expression": "room.living"
         },
         {
           "local_key": "kitchen",
+          "qualified_local_key_expression": "unit.<stable_unit_key>.kitchen",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.kitchen",
           "optional": false,
-          "multiplicity_scope": "SINGLE",
+          "multiplicity_scope": "PER_UNIT",
           "source_expression": "room.kitchen"
         },
         {
           "local_key": "bedroom",
+          "qualified_local_key_expression": "unit.<stable_unit_key>.bedroom",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.bedroom",
           "optional": false,
-          "multiplicity_scope": "SINGLE",
+          "multiplicity_scope": "PER_UNIT",
           "source_expression": "room.bedroom"
         },
         {
           "local_key": "storage",
+          "qualified_local_key_expression": "unit.<stable_unit_key>.storage",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.storage",
           "optional": true,
-          "multiplicity_scope": "SINGLE",
+          "multiplicity_scope": "PER_UNIT",
           "source_expression": "room.storage (optional)"
         },
         {
           "local_key": "stair",
+          "qualified_local_key_expression": "unit.<stable_unit_key>.stair",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.stair.core",
           "optional": false,
-          "multiplicity_scope": "SINGLE",
+          "multiplicity_scope": "PER_UNIT",
           "source_expression": "room.stair.core (upper-floor variant only)"
         }
       ],
       "portal_edges": [
         {
           "local_portal_key": "entry.main",
+          "qualified_local_portal_key_expression": "unit.<stable_unit_key>.entry.main",
           "from_endpoint": "exterior",
+          "from_endpoint_expression": "exterior",
           "to_endpoint": "entry",
+          "to_endpoint_expression": "unit.<stable_unit_key>.entry",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "PER_UNIT",
@@ -998,47 +1195,62 @@
         },
         {
           "local_portal_key": "entry.living",
+          "qualified_local_portal_key_expression": "unit.<stable_unit_key>.entry.living",
           "from_endpoint": "entry",
+          "from_endpoint_expression": "unit.<stable_unit_key>.entry",
           "to_endpoint": "living",
+          "to_endpoint_expression": "unit.<stable_unit_key>.living",
           "optional": false,
           "access_condition": null,
-          "multiplicity_scope": "SINGLE",
+          "multiplicity_scope": "PER_UNIT",
           "source_expression": "entry.living: entry → living"
         },
         {
           "local_portal_key": "living.kitchen",
+          "qualified_local_portal_key_expression": "unit.<stable_unit_key>.living.kitchen",
           "from_endpoint": "living",
+          "from_endpoint_expression": "unit.<stable_unit_key>.living",
           "to_endpoint": "kitchen",
+          "to_endpoint_expression": "unit.<stable_unit_key>.kitchen",
           "optional": false,
           "access_condition": null,
-          "multiplicity_scope": "SINGLE",
+          "multiplicity_scope": "PER_UNIT",
           "source_expression": "living.kitchen: living → kitchen"
         },
         {
           "local_portal_key": "living.bedroom",
+          "qualified_local_portal_key_expression": "unit.<stable_unit_key>.living.bedroom",
           "from_endpoint": "living",
+          "from_endpoint_expression": "unit.<stable_unit_key>.living",
           "to_endpoint": "bedroom",
+          "to_endpoint_expression": "unit.<stable_unit_key>.bedroom",
           "optional": false,
           "access_condition": null,
-          "multiplicity_scope": "SINGLE",
+          "multiplicity_scope": "PER_UNIT",
           "source_expression": "living.bedroom: living → bedroom"
         },
         {
           "local_portal_key": "living.storage",
+          "qualified_local_portal_key_expression": "unit.<stable_unit_key>.living.storage",
           "from_endpoint": "living",
+          "from_endpoint_expression": "unit.<stable_unit_key>.living",
           "to_endpoint": "storage",
+          "to_endpoint_expression": "unit.<stable_unit_key>.storage",
           "optional": true,
           "access_condition": null,
-          "multiplicity_scope": "SINGLE",
+          "multiplicity_scope": "PER_UNIT",
           "source_expression": "living.storage: living → storage (optional)"
         },
         {
           "local_portal_key": "entry.stair",
+          "qualified_local_portal_key_expression": "unit.<stable_unit_key>.entry.stair",
           "from_endpoint": "entry",
+          "from_endpoint_expression": "unit.<stable_unit_key>.entry",
           "to_endpoint": "stair",
+          "to_endpoint_expression": "unit.<stable_unit_key>.stair",
           "optional": false,
           "access_condition": null,
-          "multiplicity_scope": "SINGLE",
+          "multiplicity_scope": "PER_UNIT",
           "source_expression": "entry.stair: entry → stair (upper-floor variant)"
         }
       ],
@@ -1056,6 +1268,7 @@
       "nodes": [
         {
           "local_key": "lobby",
+          "qualified_local_key_expression": "lobby",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.lobby.shared",
           "optional": false,
@@ -1064,22 +1277,25 @@
         },
         {
           "local_key": "corridor",
+          "qualified_local_key_expression": "corridor",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.corridor.short",
           "optional": false,
-          "multiplicity_scope": "SINGLE",
+          "multiplicity_scope": "SHARED",
           "source_expression": "room.corridor.short"
         },
         {
           "local_key": "stair",
+          "qualified_local_key_expression": "stair",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.stair.core",
           "optional": false,
-          "multiplicity_scope": "SINGLE",
+          "multiplicity_scope": "SHARED",
           "source_expression": "room.stair.core"
         },
         {
           "local_key": "entry",
+          "qualified_local_key_expression": "unit.<stable_unit_key>.entry",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.entry.vestibule",
           "optional": false,
@@ -1088,42 +1304,49 @@
         },
         {
           "local_key": "living",
+          "qualified_local_key_expression": "unit.<stable_unit_key>.living",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.living",
           "optional": false,
-          "multiplicity_scope": "SINGLE",
+          "multiplicity_scope": "PER_AUTHORED_UNIT",
           "source_expression": "room.living"
         },
         {
           "local_key": "kitchen",
+          "qualified_local_key_expression": "unit.<stable_unit_key>.kitchen",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.kitchen",
           "optional": false,
-          "multiplicity_scope": "SINGLE",
+          "multiplicity_scope": "PER_AUTHORED_UNIT",
           "source_expression": "room.kitchen"
         },
         {
           "local_key": "bedroom",
+          "qualified_local_key_expression": "unit.<stable_unit_key>.bedroom",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.bedroom",
           "optional": false,
-          "multiplicity_scope": "SINGLE",
+          "multiplicity_scope": "PER_AUTHORED_UNIT",
           "source_expression": "room.bedroom"
         },
         {
           "local_key": "storage",
+          "qualified_local_key_expression": "unit.<stable_unit_key>.storage",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.storage",
           "optional": true,
-          "multiplicity_scope": "SINGLE",
+          "multiplicity_scope": "PER_AUTHORED_UNIT",
           "source_expression": "room.storage (optional)"
         }
       ],
       "portal_edges": [
         {
           "local_portal_key": "exterior.main",
+          "qualified_local_portal_key_expression": "exterior.main",
           "from_endpoint": "exterior",
+          "from_endpoint_expression": "exterior",
           "to_endpoint": "lobby",
+          "to_endpoint_expression": "lobby",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1131,8 +1354,11 @@
         },
         {
           "local_portal_key": "lobby.corridor",
+          "qualified_local_portal_key_expression": "lobby.corridor",
           "from_endpoint": "lobby",
+          "from_endpoint_expression": "lobby",
           "to_endpoint": "corridor",
+          "to_endpoint_expression": "corridor",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1140,8 +1366,11 @@
         },
         {
           "local_portal_key": "corridor.stair",
+          "qualified_local_portal_key_expression": "corridor.stair",
           "from_endpoint": "corridor",
+          "from_endpoint_expression": "corridor",
           "to_endpoint": "stair",
+          "to_endpoint_expression": "stair",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1149,8 +1378,11 @@
         },
         {
           "local_portal_key": "corridor.unit.entry",
+          "qualified_local_portal_key_expression": "unit.<stable_unit_key>.corridor.unit.entry",
           "from_endpoint": "corridor",
+          "from_endpoint_expression": "unit.<stable_unit_key>.corridor",
           "to_endpoint": "unit.entry",
+          "to_endpoint_expression": "unit.<stable_unit_key>.entry",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "PER_UNIT",
@@ -1158,38 +1390,50 @@
         },
         {
           "local_portal_key": "unit.entry.living",
+          "qualified_local_portal_key_expression": "unit.<stable_unit_key>.unit.entry.living",
           "from_endpoint": "unit.entry",
+          "from_endpoint_expression": "unit.<stable_unit_key>.entry",
           "to_endpoint": "unit.living",
+          "to_endpoint_expression": "unit.<stable_unit_key>.living",
           "optional": false,
           "access_condition": null,
-          "multiplicity_scope": "SINGLE",
+          "multiplicity_scope": "PER_UNIT",
           "source_expression": "unit.entry.living: unit.entry → unit.living"
         },
         {
           "local_portal_key": "unit.living.kitchen",
+          "qualified_local_portal_key_expression": "unit.<stable_unit_key>.unit.living.kitchen",
           "from_endpoint": "unit.living",
+          "from_endpoint_expression": "unit.<stable_unit_key>.living",
           "to_endpoint": "unit.kitchen",
+          "to_endpoint_expression": "unit.<stable_unit_key>.kitchen",
           "optional": false,
           "access_condition": null,
-          "multiplicity_scope": "SINGLE",
+          "multiplicity_scope": "PER_UNIT",
           "source_expression": "unit.living.kitchen: unit.living → unit.kitchen"
         },
         {
           "local_portal_key": "unit.living.bedroom",
+          "qualified_local_portal_key_expression": "unit.<stable_unit_key>.unit.living.bedroom",
           "from_endpoint": "unit.living",
+          "from_endpoint_expression": "unit.<stable_unit_key>.living",
           "to_endpoint": "unit.bedroom",
+          "to_endpoint_expression": "unit.<stable_unit_key>.bedroom",
           "optional": false,
           "access_condition": null,
-          "multiplicity_scope": "SINGLE",
+          "multiplicity_scope": "PER_UNIT",
           "source_expression": "unit.living.bedroom: unit.living → unit.bedroom"
         },
         {
           "local_portal_key": "unit.entry.storage",
+          "qualified_local_portal_key_expression": "unit.<stable_unit_key>.unit.entry.storage",
           "from_endpoint": "unit.entry",
+          "from_endpoint_expression": "unit.<stable_unit_key>.entry",
           "to_endpoint": "unit.storage",
+          "to_endpoint_expression": "unit.<stable_unit_key>.storage",
           "optional": true,
           "access_condition": null,
-          "multiplicity_scope": "SINGLE",
+          "multiplicity_scope": "PER_UNIT",
           "source_expression": "unit.entry.storage: unit.entry → unit.storage (optional)"
         }
       ],
@@ -1207,6 +1451,7 @@
       "nodes": [
         {
           "local_key": "entry",
+          "qualified_local_key_expression": "entry",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.entry.vestibule",
           "optional": false,
@@ -1215,6 +1460,7 @@
         },
         {
           "local_key": "sales",
+          "qualified_local_key_expression": "sales",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.sales.floor",
           "optional": false,
@@ -1223,6 +1469,7 @@
         },
         {
           "local_key": "counter",
+          "qualified_local_key_expression": "counter",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.counter.service",
           "optional": false,
@@ -1231,6 +1478,7 @@
         },
         {
           "local_key": "med.store",
+          "qualified_local_key_expression": "med.store",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.medical.storage",
           "optional": false,
@@ -1239,6 +1487,7 @@
         },
         {
           "local_key": "back",
+          "qualified_local_key_expression": "back",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.back.office",
           "optional": true,
@@ -1249,8 +1498,11 @@
       "portal_edges": [
         {
           "local_portal_key": "entry.main",
+          "qualified_local_portal_key_expression": "entry.main",
           "from_endpoint": "exterior",
+          "from_endpoint_expression": "exterior",
           "to_endpoint": "entry",
+          "to_endpoint_expression": "entry",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1258,8 +1510,11 @@
         },
         {
           "local_portal_key": "entry.sales",
+          "qualified_local_portal_key_expression": "entry.sales",
           "from_endpoint": "entry",
+          "from_endpoint_expression": "entry",
           "to_endpoint": "sales",
+          "to_endpoint_expression": "sales",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1267,8 +1522,11 @@
         },
         {
           "local_portal_key": "sales.counter",
+          "qualified_local_portal_key_expression": "sales.counter",
           "from_endpoint": "sales",
+          "from_endpoint_expression": "sales",
           "to_endpoint": "counter",
+          "to_endpoint_expression": "counter",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1276,8 +1534,11 @@
         },
         {
           "local_portal_key": "counter.med.store",
+          "qualified_local_portal_key_expression": "counter.med.store",
           "from_endpoint": "counter",
+          "from_endpoint_expression": "counter",
           "to_endpoint": "med.store",
+          "to_endpoint_expression": "med.store",
           "optional": false,
           "access_condition": "RESTRICTED",
           "multiplicity_scope": "SINGLE",
@@ -1285,8 +1546,11 @@
         },
         {
           "local_portal_key": "med.store.back",
+          "qualified_local_portal_key_expression": "med.store.back",
           "from_endpoint": "med.store",
+          "from_endpoint_expression": "med.store",
           "to_endpoint": "back",
+          "to_endpoint_expression": "back",
           "optional": true,
           "access_condition": "RESTRICTED",
           "multiplicity_scope": "SINGLE",
@@ -1307,6 +1571,7 @@
       "nodes": [
         {
           "local_key": "entry",
+          "qualified_local_key_expression": "entry",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.entry.vestibule",
           "optional": false,
@@ -1315,6 +1580,7 @@
         },
         {
           "local_key": "sales",
+          "qualified_local_key_expression": "sales",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.sales.floor",
           "optional": false,
@@ -1323,6 +1589,7 @@
         },
         {
           "local_key": "counter",
+          "qualified_local_key_expression": "counter",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.counter.service",
           "optional": false,
@@ -1331,6 +1598,7 @@
         },
         {
           "local_key": "stock",
+          "qualified_local_key_expression": "stock",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.stockroom",
           "optional": false,
@@ -1339,6 +1607,7 @@
         },
         {
           "local_key": "service",
+          "qualified_local_key_expression": "service",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.service.passage",
           "optional": true,
@@ -1349,8 +1618,11 @@
       "portal_edges": [
         {
           "local_portal_key": "entry.main",
+          "qualified_local_portal_key_expression": "entry.main",
           "from_endpoint": "exterior",
+          "from_endpoint_expression": "exterior",
           "to_endpoint": "entry",
+          "to_endpoint_expression": "entry",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1358,8 +1630,11 @@
         },
         {
           "local_portal_key": "entry.sales",
+          "qualified_local_portal_key_expression": "entry.sales",
           "from_endpoint": "entry",
+          "from_endpoint_expression": "entry",
           "to_endpoint": "sales",
+          "to_endpoint_expression": "sales",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1367,8 +1642,11 @@
         },
         {
           "local_portal_key": "sales.counter",
+          "qualified_local_portal_key_expression": "sales.counter",
           "from_endpoint": "sales",
+          "from_endpoint_expression": "sales",
           "to_endpoint": "counter",
+          "to_endpoint_expression": "counter",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1376,8 +1654,11 @@
         },
         {
           "local_portal_key": "counter.stock",
+          "qualified_local_portal_key_expression": "counter.stock",
           "from_endpoint": "counter",
+          "from_endpoint_expression": "counter",
           "to_endpoint": "stock",
+          "to_endpoint_expression": "stock",
           "optional": false,
           "access_condition": "RESTRICTED",
           "multiplicity_scope": "SINGLE",
@@ -1385,8 +1666,11 @@
         },
         {
           "local_portal_key": "stock.service",
+          "qualified_local_portal_key_expression": "stock.service",
           "from_endpoint": "stock",
+          "from_endpoint_expression": "stock",
           "to_endpoint": "service",
+          "to_endpoint_expression": "service",
           "optional": true,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1407,6 +1691,7 @@
       "nodes": [
         {
           "local_key": "entry",
+          "qualified_local_key_expression": "entry",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.entry.vestibule",
           "optional": false,
@@ -1415,6 +1700,7 @@
         },
         {
           "local_key": "reception",
+          "qualified_local_key_expression": "reception",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.reception",
           "optional": false,
@@ -1423,6 +1709,7 @@
         },
         {
           "local_key": "office.a",
+          "qualified_local_key_expression": "office.a",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.back.office",
           "optional": false,
@@ -1431,6 +1718,7 @@
         },
         {
           "local_key": "records",
+          "qualified_local_key_expression": "records",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.storage",
           "optional": false,
@@ -1439,6 +1727,7 @@
         },
         {
           "local_key": "office.b",
+          "qualified_local_key_expression": "office.b",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.back.office",
           "optional": true,
@@ -1447,6 +1736,7 @@
         },
         {
           "local_key": "corridor",
+          "qualified_local_key_expression": "corridor",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.corridor.short",
           "optional": true,
@@ -1457,8 +1747,11 @@
       "portal_edges": [
         {
           "local_portal_key": "entry.main",
+          "qualified_local_portal_key_expression": "entry.main",
           "from_endpoint": "exterior",
+          "from_endpoint_expression": "exterior",
           "to_endpoint": "entry",
+          "to_endpoint_expression": "entry",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1466,8 +1759,11 @@
         },
         {
           "local_portal_key": "entry.reception",
+          "qualified_local_portal_key_expression": "entry.reception",
           "from_endpoint": "entry",
+          "from_endpoint_expression": "entry",
           "to_endpoint": "reception",
+          "to_endpoint_expression": "reception",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1475,8 +1771,11 @@
         },
         {
           "local_portal_key": "reception.office.a",
+          "qualified_local_portal_key_expression": "reception.office.a",
           "from_endpoint": "reception",
+          "from_endpoint_expression": "reception",
           "to_endpoint": "office.a",
+          "to_endpoint_expression": "office.a",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1484,8 +1783,11 @@
         },
         {
           "local_portal_key": "office.a.records",
+          "qualified_local_portal_key_expression": "office.a.records",
           "from_endpoint": "office.a",
+          "from_endpoint_expression": "office.a",
           "to_endpoint": "records",
+          "to_endpoint_expression": "records",
           "optional": false,
           "access_condition": "RESTRICTED",
           "multiplicity_scope": "SINGLE",
@@ -1493,8 +1795,11 @@
         },
         {
           "local_portal_key": "office.a.corridor",
+          "qualified_local_portal_key_expression": "office.a.corridor",
           "from_endpoint": "office.a",
+          "from_endpoint_expression": "office.a",
           "to_endpoint": "corridor",
+          "to_endpoint_expression": "corridor",
           "optional": true,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1502,8 +1807,11 @@
         },
         {
           "local_portal_key": "corridor.office.b",
+          "qualified_local_portal_key_expression": "corridor.office.b",
           "from_endpoint": "corridor",
+          "from_endpoint_expression": "corridor",
           "to_endpoint": "office.b",
+          "to_endpoint_expression": "office.b",
           "optional": true,
           "access_condition": "RESTRICTED",
           "multiplicity_scope": "SINGLE",
@@ -1524,6 +1832,7 @@
       "nodes": [
         {
           "local_key": "entry",
+          "qualified_local_key_expression": "entry",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.entry.vestibule",
           "optional": false,
@@ -1532,6 +1841,7 @@
         },
         {
           "local_key": "bay",
+          "qualified_local_key_expression": "bay",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.workshop.bay",
           "optional": false,
@@ -1540,6 +1850,7 @@
         },
         {
           "local_key": "tools",
+          "qualified_local_key_expression": "tools",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.storage",
           "optional": false,
@@ -1548,6 +1859,7 @@
         },
         {
           "local_key": "parts",
+          "qualified_local_key_expression": "parts",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.stockroom",
           "optional": false,
@@ -1556,6 +1868,7 @@
         },
         {
           "local_key": "office",
+          "qualified_local_key_expression": "office",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.back.office",
           "optional": true,
@@ -1564,6 +1877,7 @@
         },
         {
           "local_key": "yard",
+          "qualified_local_key_expression": "yard",
           "node_kind": "EXTERIOR_ENDPOINT",
           "room_archetype": null,
           "optional": false,
@@ -1574,8 +1888,11 @@
       "portal_edges": [
         {
           "local_portal_key": "entry.main",
+          "qualified_local_portal_key_expression": "entry.main",
           "from_endpoint": "exterior",
+          "from_endpoint_expression": "exterior",
           "to_endpoint": "entry",
+          "to_endpoint_expression": "entry",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1583,8 +1900,11 @@
         },
         {
           "local_portal_key": "entry.bay",
+          "qualified_local_portal_key_expression": "entry.bay",
           "from_endpoint": "entry",
+          "from_endpoint_expression": "entry",
           "to_endpoint": "bay",
+          "to_endpoint_expression": "bay",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1592,8 +1912,11 @@
         },
         {
           "local_portal_key": "bay.tools",
+          "qualified_local_portal_key_expression": "bay.tools",
           "from_endpoint": "bay",
+          "from_endpoint_expression": "bay",
           "to_endpoint": "tools",
+          "to_endpoint_expression": "tools",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1601,8 +1924,11 @@
         },
         {
           "local_portal_key": "bay.parts",
+          "qualified_local_portal_key_expression": "bay.parts",
           "from_endpoint": "bay",
+          "from_endpoint_expression": "bay",
           "to_endpoint": "parts",
+          "to_endpoint_expression": "parts",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1610,8 +1936,11 @@
         },
         {
           "local_portal_key": "entry.office",
+          "qualified_local_portal_key_expression": "entry.office",
           "from_endpoint": "entry",
+          "from_endpoint_expression": "entry",
           "to_endpoint": "office",
+          "to_endpoint_expression": "office",
           "optional": true,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1619,8 +1948,11 @@
         },
         {
           "local_portal_key": "bay.yard",
+          "qualified_local_portal_key_expression": "bay.yard",
           "from_endpoint": "bay",
+          "from_endpoint_expression": "bay",
           "to_endpoint": "yard",
+          "to_endpoint_expression": "yard",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1641,6 +1973,7 @@
       "nodes": [
         {
           "local_key": "entry",
+          "qualified_local_key_expression": "entry",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.entry.vestibule",
           "optional": false,
@@ -1649,6 +1982,7 @@
         },
         {
           "local_key": "bay",
+          "qualified_local_key_expression": "bay",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.loading.bay",
           "optional": false,
@@ -1657,6 +1991,7 @@
         },
         {
           "local_key": "storage",
+          "qualified_local_key_expression": "storage",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.storage",
           "optional": false,
@@ -1665,6 +2000,7 @@
         },
         {
           "local_key": "work",
+          "qualified_local_key_expression": "work",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.service.passage",
           "optional": false,
@@ -1673,6 +2009,7 @@
         },
         {
           "local_key": "office",
+          "qualified_local_key_expression": "office",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.back.office",
           "optional": true,
@@ -1683,8 +2020,11 @@
       "portal_edges": [
         {
           "local_portal_key": "entry.main",
+          "qualified_local_portal_key_expression": "entry.main",
           "from_endpoint": "exterior",
+          "from_endpoint_expression": "exterior",
           "to_endpoint": "entry",
+          "to_endpoint_expression": "entry",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1692,8 +2032,11 @@
         },
         {
           "local_portal_key": "entry.bay",
+          "qualified_local_portal_key_expression": "entry.bay",
           "from_endpoint": "entry",
+          "from_endpoint_expression": "entry",
           "to_endpoint": "bay",
+          "to_endpoint_expression": "bay",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1701,8 +2044,11 @@
         },
         {
           "local_portal_key": "bay.storage",
+          "qualified_local_portal_key_expression": "bay.storage",
           "from_endpoint": "bay",
+          "from_endpoint_expression": "bay",
           "to_endpoint": "storage",
+          "to_endpoint_expression": "storage",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1710,8 +2056,11 @@
         },
         {
           "local_portal_key": "bay.work",
+          "qualified_local_portal_key_expression": "bay.work",
           "from_endpoint": "bay",
+          "from_endpoint_expression": "bay",
           "to_endpoint": "work",
+          "to_endpoint_expression": "work",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1719,8 +2068,11 @@
         },
         {
           "local_portal_key": "work.office",
+          "qualified_local_portal_key_expression": "work.office",
           "from_endpoint": "work",
+          "from_endpoint_expression": "work",
           "to_endpoint": "office",
+          "to_endpoint_expression": "office",
           "optional": true,
           "access_condition": "RESTRICTED",
           "multiplicity_scope": "SINGLE",
@@ -1741,6 +2093,7 @@
       "nodes": [
         {
           "local_key": "entry",
+          "qualified_local_key_expression": "entry",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.entry.vestibule",
           "optional": false,
@@ -1749,6 +2102,7 @@
         },
         {
           "local_key": "public",
+          "qualified_local_key_expression": "public",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.living",
           "optional": false,
@@ -1757,6 +2111,7 @@
         },
         {
           "local_key": "service",
+          "qualified_local_key_expression": "service",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.service.passage",
           "optional": false,
@@ -1765,6 +2120,7 @@
         },
         {
           "local_key": "stock",
+          "qualified_local_key_expression": "stock",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.storage",
           "optional": false,
@@ -1773,6 +2129,7 @@
         },
         {
           "local_key": "bay",
+          "qualified_local_key_expression": "bay",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.loading.bay",
           "optional": true,
@@ -1783,8 +2140,11 @@
       "portal_edges": [
         {
           "local_portal_key": "entry.main",
+          "qualified_local_portal_key_expression": "entry.main",
           "from_endpoint": "exterior",
+          "from_endpoint_expression": "exterior",
           "to_endpoint": "entry",
+          "to_endpoint_expression": "entry",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1792,8 +2152,11 @@
         },
         {
           "local_portal_key": "entry.public",
+          "qualified_local_portal_key_expression": "entry.public",
           "from_endpoint": "entry",
+          "from_endpoint_expression": "entry",
           "to_endpoint": "public",
+          "to_endpoint_expression": "public",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1801,8 +2164,11 @@
         },
         {
           "local_portal_key": "public.service",
+          "qualified_local_portal_key_expression": "public.service",
           "from_endpoint": "public",
+          "from_endpoint_expression": "public",
           "to_endpoint": "service",
+          "to_endpoint_expression": "service",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1810,8 +2176,11 @@
         },
         {
           "local_portal_key": "service.stock",
+          "qualified_local_portal_key_expression": "service.stock",
           "from_endpoint": "service",
+          "from_endpoint_expression": "service",
           "to_endpoint": "stock",
+          "to_endpoint_expression": "stock",
           "optional": false,
           "access_condition": "RESTRICTED",
           "multiplicity_scope": "SINGLE",
@@ -1819,8 +2188,11 @@
         },
         {
           "local_portal_key": "service.bay",
+          "qualified_local_portal_key_expression": "service.bay",
           "from_endpoint": "service",
+          "from_endpoint_expression": "service",
           "to_endpoint": "bay",
+          "to_endpoint_expression": "bay",
           "optional": true,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1841,6 +2213,7 @@
       "nodes": [
         {
           "local_key": "shelter",
+          "qualified_local_key_expression": "shelter",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.entry.vestibule",
           "optional": false,
@@ -1849,6 +2222,7 @@
         },
         {
           "local_key": "post",
+          "qualified_local_key_expression": "post",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.control.room",
           "optional": false,
@@ -1857,6 +2231,7 @@
         },
         {
           "local_key": "store",
+          "qualified_local_key_expression": "store",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.storage",
           "optional": true,
@@ -1867,8 +2242,11 @@
       "portal_edges": [
         {
           "local_portal_key": "exterior.access",
+          "qualified_local_portal_key_expression": "exterior.access",
           "from_endpoint": "exterior",
+          "from_endpoint_expression": "exterior",
           "to_endpoint": "shelter",
+          "to_endpoint_expression": "shelter",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1876,8 +2254,11 @@
         },
         {
           "local_portal_key": "shelter.post",
+          "qualified_local_portal_key_expression": "shelter.post",
           "from_endpoint": "shelter",
+          "from_endpoint_expression": "shelter",
           "to_endpoint": "post",
+          "to_endpoint_expression": "post",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1885,8 +2266,11 @@
         },
         {
           "local_portal_key": "post.store",
+          "qualified_local_portal_key_expression": "post.store",
           "from_endpoint": "post",
+          "from_endpoint_expression": "post",
           "to_endpoint": "store",
+          "to_endpoint_expression": "store",
           "optional": true,
           "access_condition": "RESTRICTED",
           "multiplicity_scope": "SINGLE",
@@ -1907,6 +2291,7 @@
       "nodes": [
         {
           "local_key": "shell",
+          "qualified_local_key_expression": "shell",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.loading.bay",
           "optional": false,
@@ -1915,6 +2300,7 @@
         },
         {
           "local_key": "service",
+          "qualified_local_key_expression": "service",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.service.passage",
           "optional": true,
@@ -1925,8 +2311,11 @@
       "portal_edges": [
         {
           "local_portal_key": "exterior.main",
+          "qualified_local_portal_key_expression": "exterior.main",
           "from_endpoint": "exterior",
+          "from_endpoint_expression": "exterior",
           "to_endpoint": "shell",
+          "to_endpoint_expression": "shell",
           "optional": false,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
@@ -1934,8 +2323,11 @@
         },
         {
           "local_portal_key": "shell.service",
+          "qualified_local_portal_key_expression": "shell.service",
           "from_endpoint": "shell",
+          "from_endpoint_expression": "shell",
           "to_endpoint": "service",
+          "to_endpoint_expression": "service",
           "optional": true,
           "access_condition": null,
           "multiplicity_scope": "SINGLE",
