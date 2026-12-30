@@ -559,3 +559,15 @@ A new FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md consolidates the curren
 The register explicitly identifies merged SQ and DE aliases, retired building candidates, ownership boundaries, scenario source-of-truth and the requirement to recompute counts from the owning catalog. It is an index, not a new global ID namespace, runtime schema or Canon approval.
 
 **Review limit:** counts were checked against the currently fetched specialist roster sections and the stated tier/category subtotals. This is not yet an exhaustive automated ID/reference validator or full repository-wide orphan-reference scan. All content remains Proposed where its source says Proposed; MVP 0.1 remains unchanged.
+
+---
+
+## 17. Domain ID and building-definition crosswalk — partial, PROPOSED
+
+The targeted orphan/duplicate scan found and corrected one ambiguity: FACTION_DOSSIERS §14 had suggested FAC-prefixed relationship, event, rumor and asset IDs. Those are not faction identities and would create a parallel FAC namespace. The dossier now keeps FAC_COMM_001 / FAC_LOG_002 / FAC_WORK_004 as the three primary community IDs, retains FAC_MED_003 / FAC_SEC_005 / FAC_FIELD_006 only as integrated service/work trace IDs, and assigns relationship/event/rumor/asset records to their actual domain owners without inventing FAC_REL/FAC_EVT/FAC_RUMOR/FAC_ASSET families.
+
+The finite 18-building roster now has 18 unique Proposed lowercase dotted definition IDs in BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md §18.1–18.3. A targeted static check confirmed 18 mentions, 18 unique values, no duplicates and no grammar violations against the shared identity contract. WORLD_DISTRICT_BIBLE §7.4 now points to that owner-controlled crosswalk.
+
+A targeted item-reference scan extracted the 50 active item IDs from ITEM_RESOURCE_CONTENT_CATALOG §6.6 and compared references in 11 consumer documents (Combat, Crafting/Construction, Survival/Medical, Building access, Technical Architecture, MVP, Main Quest, Side Quest/Event, Economy, Agriculture and Vehicle). No unresolved item IDs or references to retired legacy item IDs were found in those consumers. A targeted FAC/CHR/VEH/CROP/ANM scan across 14 narrative, faction, world, matrix, persistence and register documents found no unexpected IDs beyond the declared three communities, three integrated role IDs, seven named character IDs, three vehicle archetypes, four crop archetypes and two animal groups.
+
+**Review limit:** this is a targeted static scan of named documents and token families, not an exhaustive scan of all 56 repository files or an executable validator. Other content families (landmarks/POIs, construction definitions, route keys, authored placements and all cross-document references) remain to be audited. No runtime, save/load, migration or production test was run. All new IDs remain Proposed; MVP and approved Canon remain unchanged.
