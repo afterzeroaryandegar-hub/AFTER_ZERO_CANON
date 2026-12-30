@@ -3187,3 +3187,28 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W7 integration underway. W4 remains a specification-level closeout candidate; W5 remains open; overall full-game design is not 100%.
 
 **Exact next step:** continue W7 whole-design review of product identity, narrative/character continuity and player-facing system boundaries.
+
+
+### Checkpoint BAO — W7 whole-design integration dossier, first pass (2026-12-30)
+
+**Work completed:**
+- Created W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md as the dedicated whole-design integration dossier.
+- Checked product identity/authority, compact fictional world and three-community structure, narrative/character/legacy continuity, survival/infection/combat, content/economy/community, environment/UX/art/audio and persistence ownership.
+- Confirmed the reviewed baselines remain aligned: four functional map areas; 18 active building archetypes; four narrative stages with five sub-movements; four ending families; bite-only infection with 24-hour pre-critical and 48-hour Critical windows; 50 active item IDs/50 weight-stack rows; three vehicle archetypes; four crop archetypes/two animal groups; five weapon roles/two ammo families; nine recipe families.
+- Recorded open findings for consolidated PO review, agriculture/animal water quantities, WDSU balance validation, seed-level fairness simulation, balance playtests, asset/localization, save compatibility and automated ID validation.
+
+**Files changed:**
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md
+
+**Commits:**
+- W7 dossier: 5b41cc454f33a22777942096dcd90d572b710e69
+- Audit: 71f0e5e24bbcf08c43969b72931c44aabd806b0d
+- Recovery: recorded below.
+
+**Validation:** targeted document cross-check only; not an exhaustive paragraph-by-paragraph audit and no runtime, simulation, playtest or Canon approval.
+
+**Status:** W7 IN PROGRESS. W4 is a specification-level closeout candidate; W5 remains open; overall full-game design is not 100%.
+
+**Exact next step:** inspect the remaining specialist-document open sections and cross-system interfaces for unassigned ownership, conflicting terms, incomplete state transitions and unbounded core mechanics.
