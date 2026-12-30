@@ -2833,3 +2833,24 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W5 ownership alignment is consistent at specification level, but W5 remains open pending UI/management readability, scenario validation and Product Owner review. W4/W7 remain open; overall design is NOT 100%.
 
 **Exact next action:** inspect the community-management UI contract and representative scenarios for actionable shortages/commitments without micromanagement; then prepare W5 closeout evidence and its remaining validation gates for W7.
+
+
+
+### Checkpoint BAA — W5 validation scope clarified (2026-12-30)
+
+- Updated Community Simulation §21 to include §4.8 transition rules and the persistence/regional-travel ownership alignment.
+- Explicitly retained scenario checks for recruitment, guest hosting, support handoff, return/cancellation and player-created community as outstanding validation gates.
+- UI readability review remains open; no scenario simulation, runtime validation or Product Owner approval is claimed.
+
+**Files changed:**
+- `FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md`
+- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md`
+- `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md`
+
+**Commits:**
+- Community validation scope: `cf6016605fd0cba5f7e75bfc1e4f74b886984056`
+- Audit: `ca202992471753f9d8bccd49dd6fc0b21f3a886c`
+
+**Status:** W5 remains open pending UI/management review, representative scenario validation and Product Owner review. W4/W7 remain open; overall design is not 100%.
+
+**Exact next action:** inspect the authoritative community UI specification and representative authored scenarios, then prepare W5 closeout evidence without expanding system scope.
