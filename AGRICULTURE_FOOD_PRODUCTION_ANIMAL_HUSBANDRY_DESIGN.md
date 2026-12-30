@@ -291,9 +291,9 @@ This crosswalk consolidates the four crop archetypes against the definition temp
 | Seed input / return | One seed batch per cycle; no guaranteed seed return | Same | Same | Same |
 | Irrigation profile | Shared 250 L per active-growth 7-day interval; effective rainfall offset 0/25/50% | Same | Same | Same |
 | Plot scale / simultaneous crops | One crop archetype per standard plot; farmstead garden supports one or two plots | Same | Same | Same |
-| Labor / care | Plot-level scheduled care tasks; crop-specific stage labor quantities UNKNOWN | Same shared task model; exact labor quantity UNKNOWN | Same; exact labor quantity UNKNOWN | Same; exact labor quantity UNKNOWN |
-| Growth inputs | Seasonal/climate suitability, water sufficiency, sunlight/exposure band, plot condition and severe disturbance | Same shared growth model | Same shared growth model | Same shared growth model |
-| Storage / perishability | Existing fresh-produce batch quality and perishability rules; no crop-specific shelf-life value authored | Same | Same | Same |
+| Labor / care | One planting task, one group-level care/irrigation-review task per active 7-day interval, and one harvest task; no crop-specific labor modifier | Same shared task contract | Same shared task contract | Same shared task contract |
+| Growth inputs | Shared seasonal/climate suitability, water sufficiency, sunlight/exposure band, plot condition and severe-disturbance model; no species-specific numeric stress threshold | Same shared model | Same shared model | Same shared model |
+| Storage / perishability | Shared item.food.fresh.produce batch policy: 72 h Fresh + 48 h Use Soon, then Spoiled/Unsafe; no crop-specific shelf-life modifier | Same shared policy | Same shared policy | Same shared policy |
 | Failure / recovery | Visible wrong-season/climate, prolonged water failure, severe plot damage or required-labor loss; no hidden modifier chain | Same shared failure model | Same | Same |
 | Authoritative state | Agriculture owns plot/crop cycle and harvest readiness; Environment supplies season/weather; Economy/Infrastructure owns water stock/reservation; Storage owns output after committed transfer | Same | Same | Same |
 
@@ -305,6 +305,49 @@ This crosswalk consolidates the four crop archetypes against the definition temp
 - Seed-return probability is not an unknown tuning parameter: the baseline explicitly provides no guaranteed seed return.
 
 **Acceptance rule:** each crop definition must resolve to exactly one plot cycle and one versioned crop definition. A cycle can commit output only after season, plot, water reservation, care, harvest readiness and destination capacity validate. Crop identity persists as batch metadata; it does not create separate item IDs for every species or growth stage. All roster, cycle, yield, water and storage values remain Proposed pending Product Owner review and scenario/balance validation.
+
+### 6.4.4 Shared crop stress, labor and post-harvest contract — PROPOSED
+
+This section closes the common per-entry stress/labor/perishability fields for CROP_POTATO, CROP_BEAN, CROP_CABBAGE and CROP_TOMATO without adding crop-specific micro-simulation or changing the four-crop roster.
+
+**Shared water and stress resolution**
+
+| State | Entry condition | Production consequence |
+|---|---|---|
+| ADEQUATE | Valid seasonal window; plot suitable; full scheduled irrigation allocation is available after the defined rainfall offset; required care task is completed; no severe disturbance | Cycle proceeds under normal conditions. Favorable environment/care may resolve to the Strong yield band, never above the §6.4.2 maximum. |
+| CONSTRAINED | A recoverable shortfall occurs, such as one underfilled irrigation interval, delayed care task or temporary non-severe plot stress | Cycle continues with the Poor yield band/lower part of its existing output range; the visible cause and recovery action are shown. |
+| FAILED | Invalid season/climate window, prolonged water failure, severe plot damage or loss of required labor makes the cycle non-viable | Zero harvest output. No partial output is created from a failed cycle. |
+
+- Every active plot uses the existing 250 L per active-growth seven-day interval, reduced only by the existing effective-rainfall offset of 0/25/50%. No crop-specific water-demand multiplier is added.
+- A single recoverable shortfall does not automatically kill a crop. Prolonged water failure or a separate major invalidating cause is required for FAILED.
+- No species-specific frost, heat, soil, photoperiod or drought threshold is defined in this baseline. Environment/Calendar owns local seasonal/climate eligibility; all four crops consume the same broad suitability and water-sufficiency contract. Separate crop-specific thresholds are intentionally N/A until a real gameplay distinction and validated local climate data justify them.
+- Yield remains within each crop's §6.4.2 range. Poor/Normal/Strong select lower/middle/upper outcome bands; exact distribution weights remain a balance task. Once selected, the outcome is deterministic for the exact world/plot/cycle identity and cannot be rerolled by save/load, harvest retry or region transition.
+
+**Shared labor contract**
+- One standard plot requires one planting task at cycle start, one group-level care/irrigation-review task per active seven-day interval, and one harvest task when ready.
+- The care task checks water reservation, rainfall offset, plot condition and visible stress; it does not require daily player interaction or per-plant work.
+- The task is assigned to one eligible worker under the shared task-readiness contract. No hidden crop-specific skill, knowledge or worker-count multiplier applies.
+- Missed/delayed care is a visible constraint and may move the cycle to POOR. Prolonged loss of required labor can make the cycle FAILED under the existing §6.4.2 rule.
+- Water stock is reserved/debited once by Economy/Infrastructure; Agriculture owns the plot/cycle state and the task result. No second WDSU debit is created.
+
+**Shared post-harvest quality**
+- All four crop archetypes output the existing `item.food.fresh.produce`; crop_definition_id remains batch metadata, not a new item identity.
+- All four therefore use the existing Economy/Storage fresh-produce policy: 72 hours Fresh + 48 hours Use Soon, then Spoiled/Unsafe, under the coarse batch-time model. No crop-specific shelf-life modifier is authored.
+- Preservation uses the existing RCP_FOOD_PRESERVE_01 and emits `item.food.preserved`; it does not add a crop-specific recipe or a yield multiplier.
+- Economy/Storage starts and owns the freshness/exposure record at output commit. Agriculture retains crop-cycle/output-claim provenance; Inventory references the same batch record after physical transfer and does not restart freshness.
+
+**Per-crop resolved baseline**
+
+| Crop ID | Water per active 7-day interval | Labor tasks | Stress model | Output perishability |
+|---|---:|---|---|---|
+| CROP_POTATO | 250 L less 0/25/50% effective rainfall offset | Plant + one care task/7 days + harvest | Shared ADEQUATE / CONSTRAINED / FAILED | 72 h Fresh + 48 h Use Soon |
+| CROP_BEAN | Same | Same | Same | Same |
+| CROP_CABBAGE | Same | Same | Same | Same |
+| CROP_TOMATO | Same | Same | Same | Same |
+
+**Remaining UNKNOWN / validation-only fields:** exact local temperature/frost/heat limits, measured soil/exposure suitability, exact stage timing under local weather, final output distribution weights, and blockout-specific water-source/plot-anchor geometry. These require Environment, Level Design, Economy and balance evidence; they must not be filled with arbitrary species-specific multipliers.
+
+**Status:** common crop stress, labor and perishability fields are now resolved at the Proposed design-contract level. Actual climate suitability, water-source availability, placed plot geometry, output-balance simulation and save/restore tests remain separate gates. No new crop, item, recipe or MVP feature is introduced.
 
 ### 6.5 Growth model
 
@@ -469,13 +512,76 @@ This crosswalk consolidates the two approved-for-review group archetypes. It doe
 | Player communication | Group readiness, missing input/host, next output window and collected output | Same |
 
 **Fields intentionally not specified (UNKNOWN / later validation):**
-- Exact enclosure dimensions, containment collision/navigation geometry, shelter rating and local host capacity beyond the explicitly stated group size.
+- Exact placed enclosure transforms, containment collision/navigation results, measured shelter performance and host-instance evidence remain UNKNOWN. Nominal poultry/goat footprint and one-group capacity targets are now defined in §8.3.3; they are not proof of a placed enclosure.
 - Detailed health-condition bands, veterinary treatment, mortality probabilities and disease simulation; these are not invented for the baseline.
 - Individual animal identity, age distribution, sex, breeding/reproduction and slaughter/meat yield; these are excluded from the baseline.
 - Exact output distribution within the 3–5 range, quality variance and environmental stress modifiers; requires balance/scenario validation.
 - Production-water source placement and physical storage capacity are world/economy authoring data, not properties duplicated in the animal definition.
 
 **Acceptance rule:** an animal group is not content-complete until its exact compatible host instance/local key, input reservations, daily care task, seven-day output transaction, storage-capacity check and save/restore identity are all validated. A nominal host key alone does not prove that the enclosure exists in a placed level. All values remain Proposed.
+
+### 8.3.3 Enclosure geometry, capacity and lifecycle/output contract — PROPOSED
+
+This section resolves the physical-host requirements and group-level lifecycle for the two existing animal archetypes. It does not add animal species, individual simulation, breeding, slaughter or a veterinary disease system.
+
+**Enclosure and host profile**
+
+| Field | ANM_POULTRY — Laying poultry group | ANM_GOAT — Dairy goat group |
+|---|---|---|
+| Exact host authority | construction.module.def.husbandry.poultry_pen on a valid farmstead poultry anchor | building.def.outskirts.small_farmstead / fixture.husbandry.goat_enclosure |
+| Nominal clear footprint | 3.0 × 2.0 m, from Crafting §11.2.8 module profile | 4.0 × 3.0 m Proposed clear host-zone target |
+| Standard group capacity | Exactly one group of 4–6 laying birds per placed poultry-pen module instance | Exactly one group of 2 goats per placed goat-enclosure host instance |
+| Containment requirement | Continuous perimeter enclosure; no gap/edge that permits group escape; one controlled service gate | Continuous, robust perimeter enclosure; no gap/edge that permits group escape; one controlled service gate |
+| Shelter requirement | Weather-protected resting/nesting area within the module footprint; feed/water access does not obstruct the gate | Weather-protected resting area within the host zone; feed/water access does not obstruct the gate |
+| Access/clearance | One accessible service side for care, feed/water delivery and collection; preserve farmstead circulation/egress | One accessible service side for care, feed/water delivery and collection; preserve farmstead circulation/egress |
+| Compatibility | Poultry only; never goat-compatible | Goat only; never poultry-compatible |
+| Capacity overflow | A second group requires a separately authored valid host/module instance; no stacking | A second group requires a separately authored goat host instance; current farmstead baseline permits one only |
+
+- The poultry footprint is the existing module's nominal installation footprint, not an expansion of its capacity. Construction/Building must validate exact placed transform, anchor, containment, collision/navigation, shelter and clearance.
+- The 4.0 × 3.0 m goat footprint is a Proposed level-design target for the existing farmstead host zone, not a new module or building. Building §10.8 retains the stable `fixture.husbandry.goat_enclosure` key; Level Design must replace the nominal envelope with exact geometry and evidence before assignment.
+- The two enclosures are separate, non-overlapping host/capacity records. One physical host cannot be double-counted for both groups. No animal group is implied by a building or module definition alone.
+- Exact local transforms, boundary height/material, gate dimensions, collision/navigation geometry, actor traversal, shelter/weather performance and target-hardware evidence remain UNKNOWN until the farmstead blockout is authored and validated. The nominal footprints do not grant placement permission.
+
+**Group lifecycle and readiness**
+
+| Group state | Entry condition | Allowed transition / consequence |
+|---|---|---|
+| UNASSIGNED | Group exists but has no committed compatible host/capacity reservation | → READY only after exact host, local key and one-group capacity validate and assignment commits; otherwise remains non-producing |
+| READY | Valid host; feed/water available; daily care current; health/condition permits production; output destination capacity can be reserved | Advances one valid seven-day production window; no extra output outside the group profile |
+| CONSTRAINED | Any critical prerequisite is unavailable or invalid: host/access/containment, feed, clean water, overdue care, health restriction or destination capacity | Production pauses; one stable block reason is surfaced; no partial/free output |
+| TRANSFER_PENDING | An explicit group transfer has reserved a compatible destination and is awaiting one atomic commit | On success, old host capacity is released and new host committed once; on failure, the original host/group state remains authoritative |
+| LOST | Explicit loss/death transaction closes the group | Terminal for this group identity; history remains, no hidden replacement or breeding |
+
+- Readiness is derived from existing group/host/input/care/health/capacity records; it is not a new animal health meter. The baseline does not add disease probabilities, veterinary treatment, age/sex distribution or individual animal records.
+- Each group has one routine care task per in-game day. Feed is consumed/reserved once per seven-day production interval (1 × 2 kg sack for poultry; 2 × 2 kg sacks for goats); clean water is accounted once per day (2 L poultry; 8 L goats). Missing an input or care task constrains production; no input is silently substituted from the protected human drinking reserve.
+- Host damage or invalidation moves a group to CONSTRAINED before output. Restoring the host does not automatically create missing inputs or retroactively generate output; readiness must be revalidated.
+
+**Seven-day output transaction**
+
+| Output field | Required contract |
+|---|---|
+| Production interval | One seven-in-game-day window with explicit start/end basis; no fractional output for partial windows |
+| Output eligibility | Group remained READY for the complete valid interval and all feed/water/care/health conditions passed |
+| Quantity | Poultry 3–5 six-egg cartons; goat 3–5 one-litre milk containers, within §8.5.1 bounds |
+| Output identity | Existing item.animal.product.egg or item.animal.product.milk; group/archetype and source interval remain provenance metadata |
+| Quality | Existing batch Fresh / Use Soon / Spoiled-Unsafe model; no independent animal-product quality grade |
+| Freshness | Economy/Storage's shared 72 h Fresh + 48 h Use Soon policy for eggs/milk; begins once at output commit |
+| Destination | Reserve valid Economy/Storage capacity before commit; farmstead shared 8 FDSU cap applies |
+| Commit/replay | One owner-scoped output claim and one destination transaction; replay returns the committed result and cannot create a second batch |
+| No capacity | Output is not committed; group becomes CONSTRAINED and production pauses until a valid destination is available; no output is deleted or silently stored elsewhere |
+
+The output quantity within the existing 3–5 range remains a Proposed balance variable; it must be selected deterministically for the exact group/output window and cannot be rerolled on save/load or retry. A committed batch never restarts freshness after transfer, collection, re-storage or region transition.
+
+**Acceptance cases**
+1. Validate one poultry module instance and one goat host instance separately against their exact farmstead local keys and nominal clear footprints.
+2. Reject assignment when the host is missing, occupied, inaccessible, incompatible, damaged beyond containment or lacks required service clearance.
+3. Verify one-group capacity; reject duplicate assignment and cross-group host sharing.
+4. Test every READY→CONSTRAINED cause and recovery; ensure no output accrues during blocked intervals.
+5. Test feed, daily clean-water draw and daily care exactly once; verify protected human drinking reserve is not consumed.
+6. Test seven-day output claim, destination-capacity failure, retry, transfer and save/restore; no duplicate or lost batch and no freshness-clock reset.
+7. Verify loss/death closes the group identity and does not create replacement animals.
+
+**Status:** this closes the Proposed host geometry *target*, one-group capacity and lifecycle/output authoring contracts. Exact placed enclosure geometry, transforms, collision/navigation/shelter evidence and production/balance validation remain open. No new animal group, module, item, recipe or MVP feature is introduced.
 
 ### 8.4 Care loop
 
