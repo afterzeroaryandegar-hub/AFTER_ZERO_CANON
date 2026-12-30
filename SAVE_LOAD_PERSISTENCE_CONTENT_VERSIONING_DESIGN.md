@@ -333,6 +333,22 @@ A future content removal policy may:
 
 Never silently replace a missing weapon, survivor, building or quest with an unrelated object.
 
+
+
+### 9.4 Required-reference resolution and compatibility outcomes — PROPOSED
+
+Before any full-game restore mutates live state, resolve each required reference using the complete compatibility tuple defined by the ownership/compatibility matrix: save schema, game build compatibility, world identity/content version, generator version when applicable, domain-record schema, content manifest/catalog revision, and exact definition ID/version. These are separate dimensions.
+
+- Accept an exact supported identity/version match.
+- Accept a different version only through an explicit, deterministic, version-specific compatibility declaration that preserves the same persistent meaning and local identity.
+- Reject missing, duplicate, ambiguous, retired-and-reused, or incompatible required references before live mutation.
+- Skip an optional reference only if its owning domain explicitly declares it optional and defines a safe fallback; otherwise fail closed.
+- Resolve instance/child references using their full owner tuple, not a local key or display name in isolation.
+- Never substitute by display name, category, proximity, array position, “latest” version or coordinate alone.
+- Do not automatically migrate a save simply because newer content is installed.
+
+A compatibility outcome must retain the source/target version tuple, affected reference, mapping or rejection reason, owner and test evidence. Any actual migration remains a separate, version-specific, non-destructive operation under the existing approval and recovery requirements. This section does not authorize migration or change the MVP schema.
+
 ## 10. Migration and compatibility policy
 
 ### 10.1 No speculative migration
@@ -433,6 +449,23 @@ On restore, a transaction without CommitDecided is safely aborted or resumes pre
 
 This contract is Proposed and must be validated with crash/failure-injection tests before implementation claims. It does not alter the approved synchronous MVP save architecture or its payload.
 
+
+
+
+### 11.1 Common transaction record contract — Proposed cross-reference
+
+The Cross-System State Ownership & Compatibility Matrix §5.9 defines the proposed common transaction envelope and bounded recovery states. This persistence design adopts that contract as the design reference, not as a frozen serialization schema.
+
+For every persistent operation with duplication or partial-commit risk:
+- persist a stable transaction identity and owning domain; retries and restore replay must reuse that identity;
+- persist the operation kind, contract version, idempotency scope, bounded state and authoritative world-time basis;
+- retain typed source/destination and input/output references where applicable, plus the owning domain's recovery policy and result reference;
+- keep domain-specific payload and mutable state with the domain that owns them; references do not create duplicate copies;
+- resolve a nonterminal interrupted record through its declared recovery policy before dependent simulation resumes;
+- treat committed and aborted records as immutable terminal outcomes; a replay returns the prior result;
+- reconcile source debit, destination credit, reservations, custody and consequence references against the same transaction identity.
+
+The common envelope does not require every operation to have physical source/destination fields, does not introduce a universal event bus, and does not prescribe a distributed transaction framework. The implementation must prove the chosen logical commit/recovery behavior through failure-injection and replay tests. MVP persistence remains unchanged.
 
 ## 12. Scheduled events and background progress
 
