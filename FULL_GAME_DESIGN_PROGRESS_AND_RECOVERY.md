@@ -3862,3 +3862,31 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** 79/100 documented design coverage unchanged; W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%. Targeted static document review only. No automated validator, runtime, save/load, reward/output replay, migration, failure-injection, simulation, playtest, usability or performance test was run.
 
 **Exact next action:** continue the field-owner register crosswalk for Construction project/module instances and quest/event applied-effect records, especially required/optional references and the rule that optional narrative dependencies cannot silently invalidate a committed physical reward. Do not change score without criterion-level evidence. Preserve MVP behavior.
+
+---
+
+### Checkpoint D — Narrative roster and scenario continuity sweep (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** d3d7006d0d2412335028f1f29487975db59b66ca (Checkpoint C cross-domain identity/custody sweep; branch API and commit verified).
+
+**Final verified content HEAD before this Recovery update:** 0be35f7826ebfcd1a57376e6b74cec8d77910d98.
+
+**Work completed:** added a per-card S01/S02/S03 availability matrix for all 16 main quests; added scenario availability for five retained side-quest templates and thirteen active event archetypes; documented merged alias exclusions; added the narrative source-of-truth crosswalk; clarified the three-community roster and service-role identities; reinforced historical evidence/UNKNOWN continuity; updated W7 and the completion audit.
+
+**Files changed and content commits:**
+- MAIN_QUEST_CATALOG.md — 7989fa6083f9f3645d30d2152e06f1ab27b320d1
+- SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md — 0cd6853aed852a799bbd814330382af4f1df4ddc
+- MAIN_NARRATIVE_OUTLINE.md — 093c67d7a9162e0161d58c510797e6f47f11bc16
+- FACTION_DOSSIERS.md — cc107b9e5905ec0ca773fcc424c652724784fac0
+- WORLD_TIMELINE_TRUTH_LEDGER.md — 0be35f7826ebfcd1a57376e6b74cec8d77910d98
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — recorded in this checkpoint's commit history.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — recorded in this checkpoint's commit history.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update follows the verified content HEAD above.
+
+**Validation:** targeted static roster, scenario, ending, faction and historical-truth cross-document review. No automated content validator, runtime quest/event execution, save/load test, migration, simulation, playtest, usability or localization test was run.
+
+**Score/status:** remains 79/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%. No score increase is claimed because complete per-card beat sheets/dialogue, exhaustive content-reference closure, typed schemas, executable validation and later production evidence remain open. All new material remains Proposed; approved MVP scope is unchanged.
+
+**Unresolved / next action:** continue with a full content-catalog crosswalk: reconcile every named character, faction/service role, building archetype, landmark, item/resource, crop/animal, vehicle archetype, quest/event reference and world-history key to one canonical definition/owner and scenario availability. Identify orphan IDs, duplicate content roles, missing source entries and references to merged/retired content. Then update the register, W7, Audit and Recovery.
