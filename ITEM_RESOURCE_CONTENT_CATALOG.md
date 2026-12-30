@@ -801,7 +801,7 @@ Quality, freshness and safety are different concepts. An item can be old but saf
 - When the game is closed, food state follows the existing authoritative world-time/offline progression policy; never surprise the player with arbitrary spoilage unrelated to elapsed in-game time.
 - Spoiled/unsafe food is clearly marked and cannot be consumed as ordinary safe food. Contamination remains a separate state only where it creates a meaningful decision.
 
-The exact duration of each state is a balance value to be set consistently for broad food families, not an individual date printed on each item. This policy is a director-selected proposal pending final Product Owner review.
+Economy §9.2 owns the current Proposed durations: 72 hours Fresh + 48 hours Use Soon for fresh produce, raw ingredients, eggs and milk; 24 hours Fresh + 24 hours Use Soon for prepared meals; powered cold storage halves state-time progression. These broad durations remain Proposed and require balance validation; no individual expiry date is displayed. This policy is pending final Product Owner review.
 
 ## 9. Resource provenance and lifecycle
 
