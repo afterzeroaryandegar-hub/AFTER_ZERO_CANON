@@ -122,6 +122,8 @@ def main() -> int:
         source_row = source_graph_rows.get(building_id, [])
         if record.get("graph_version") != 1 or record.get("status") != "PROPOSED":
             errors.append(f"building graph JSON version/status mismatch: {building_id}")
+        if not record.get("graph_id", "").endswith(f".v{record.get('graph_version')}"):
+            errors.append(f"building graph JSON ID/version suffix mismatch: {building_id}")
         if len(source_row) < 5 or record.get("graph_id") != source_row[1]:
             errors.append(f"building graph JSON source identity mismatch: {building_id}")
         source_expressions = record.get("source_expressions", {})
@@ -239,6 +241,8 @@ def main() -> int:
         source_faults = set(re.findall(r"fault\.module\.[a-z_.]+", source_repair[2])) if len(source_repair) > 2 else set()
         if not source_profile_id or repair.get("repair_profile_id") != source_profile_id.group(0):
             errors.append(f"module JSON repair profile mismatch: {module_id}")
+        if repair.get("definition_version") != 1:
+            errors.append(f"module JSON repair profile version mismatch: {module_id}")
         if set(repair.get("fault_ids", [])) != source_faults or len(repair.get("fault_ids", [])) != len(source_faults):
             errors.append(f"module JSON repair fault IDs mismatch: {module_id}")
         if not isinstance(repair.get("work_duration_minutes"), int) or repair.get("work_duration_minutes", 0) <= 0:
