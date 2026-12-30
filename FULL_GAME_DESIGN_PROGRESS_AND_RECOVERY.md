@@ -3212,3 +3212,31 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W7 IN PROGRESS. W4 is a specification-level closeout candidate; W5 remains open; overall full-game design is not 100%.
 
 **Exact next step:** inspect the remaining specialist-document open sections and cross-system interfaces for unassigned ownership, conflicting terms, incomplete state transitions and unbounded core mechanics.
+
+
+### Checkpoint BAP — W7 skill-domain taxonomy alignment (2026-12-30)
+
+**Work completed:**
+- W7 review found a mismatch: the first progression refinement introduced eight domains while GDD §17 specified six.
+- Corrected PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md to the six GDD domains: Survival & Fieldcraft; Medical Care; Combat & Defense; Crafting, Construction & Repair; Agriculture & Animal Care; Social & Organization.
+- Consolidated logistics/transport/coordination under Social & Organization and construction/shelter under Crafting, Construction & Repair.
+- Kept five descriptive proficiency bands Proposed; no XP, global level, skill tree or new domain was introduced.
+- Updated the W7 integration dossier with the correction.
+
+**Files changed:**
+- PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md
+
+**Commits:**
+- Progression: 6a70671f36dbc14fa83b6540749d9969d14a8ae8
+- W7 dossier: d8d4410824c9be04c553d496a7bfa9e2eaa2bc42
+- Audit: c1defe51fa13a66adccac74f656e2a5665b36bc8
+- Recovery: recorded below.
+
+**Validation:** static cross-document review only; no balance/prototype test or Product Owner approval.
+
+**Status:** W7 IN PROGRESS; W4 remains a specification-level closeout candidate; W5 remains open; overall full-game design is not 100%.
+
+**Exact next step:** continue W7 pass over specialist open sections and stale integration checklists, especially item/building identity, persistence and delegated design tasks.
