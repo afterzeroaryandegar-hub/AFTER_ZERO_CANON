@@ -7,7 +7,7 @@
 - MVP authority: MVP.md and D-012 in DECISIONS.md.
 - Related production references: TECHNICAL_ARCHITECTURE.md, WORLD_DISTRICT_BIBLE.md, WORLD_TIMELINE_TRUTH_LEDGER.md, FACTION_DOSSIERS.md, CHARACTER_BIBLE.md, NARRATIVE_CONTENT_BIBLE.md, MAIN_NARRATIVE_OUTLINE.md, MAIN_QUEST_CATALOG.md, DIALOGUE_CONVERSATION_BIBLE.md, SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md.
 
-> **Status and authority warning:** This document translates approved high-level product intent into a proposed production architecture. It does not approve new Canon, exact simulation rates, regional counts, population sizes, faction rosters, map geography, historical facts, or implementation details. All proposed policies and examples remain subject to technical validation and the relevant authority.
+> **Status and authority warning:** This document translates approved high-level product intent into a proposed production architecture. It does not approve new Canon, exact simulation rates, regional counts, faction rosters, map geography, historical facts, or implementation details. Community population is PROPOSED at 18–28 organized members across the three primary communities (initial planning value 22), as defined in FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md 3.3.1; it remains subject to final review and validation.
 
 > **MVP 0.1 exclusion:** This document does not expand MVP 0.1. Full regional simulation, off-screen population activity, distant zombie ecology, faction simulation, migration, regional economy, macro event processing, and Chunk Streaming remain outside MVP 0.1. The approved MVP remains the authored small connected vertical slice in MVP.md.
 
@@ -57,7 +57,7 @@ World-level state should be limited to facts that genuinely apply across regions
 
 A district is a meaningful geographic and gameplay region described by WORLD_DISTRICT_BIBLE.md. It has an identity, district family, connected routes, buildings, landmarks, local services, resource opportunities, human presence, threat observations, and environmental context.
 
-District family categories already established by the district bible are Residential, Commercial, Industrial, Medical, Military, and Outskirts. Their exact placement, number, borders, and real-world geography are not established by this specification.
+The city has exactly four connected map areas: Residential, Central/Commercial, Industrial/Services and Outskirts. Medical, security, agriculture and logistics are building/service-use categories inside those areas, not separate geographic districts. Their placement and exact street geometry remain authored at compact city scale.
 
 ### 3.3 Local simulation area
 
