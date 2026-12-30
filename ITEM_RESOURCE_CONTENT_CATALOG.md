@@ -98,7 +98,9 @@ A released definition version is immutable. Correcting a typo in localized text 
 
 - Never recycle a retired ID.
 - Deprecation prevents new drops/recipes but does not erase saved instances.
-- A replacement must declare whether old instances remain usable, convert deterministically, or require a compatibility handler.
+- A replacement declaration (`replaced_by_item_id`) is planning metadata only; it is not an automatic alias, redirect or permission to convert saved instances.
+- If a released/saved item definition is deprecated, the exact old ID/version remains resolvable for existing instances while new authoring/drop/recipe policy may disallow new references.
+- Retirement requires an explicit compatibility disposition under `CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md`: retain old definition for restore, apply a separately approved exact deterministic mapping, or preserve the affected record unresolved. Never silently convert quantity, condition, provenance or quest-linked identity.
 - Missing IDs must be surfaced as content compatibility errors, not silently replaced with a random item.
 - Save compatibility must be tested against catalog revision and definition version.
 
