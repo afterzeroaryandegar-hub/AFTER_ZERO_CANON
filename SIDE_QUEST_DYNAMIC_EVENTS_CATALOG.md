@@ -69,12 +69,14 @@ Every SQ and DE record must include the fields below. Use `null` or an explicit 
 - **Objectives / Lifecycle:** Explicit state transitions, optional steps, interruption, expiry, and completion rules.
 - **Outcomes:** Success, partial success, failure, refusal, withdrawal, expiry, and unavailable/invalidated states where relevant.
 - **Consequences:** Immediate and delayed effects with bounded scope, owner system, and cause.
-- **Persistence:** State saved, version, applied-effect ledger, idempotency key, resume behavior, and migration policy.
+- **Persistence:** State saved, definition ID/version, separate record-schema version, applied-effect ledger with stable effect IDs and owning-domain references, reward-entry/transaction references, idempotency key, resume behavior, and migration policy. Classify references as required for the selected outcome/physical transaction or optional ancillary dependencies with an explicit deterministic skip/fallback.
 - **Scenario compatibility:** Required and excluded scenario tags; substitutions must remain plausible.
 - **Anti-repeat:** One-time flag, cooldown, recurrence cap, suppression conditions, and variation strategy.
 - **Dependencies / Scope impact:** Required systems and explicit MVP impact.
 - **QA acceptance:** State, scenario, actor, save/load, exploit, and player-comprehension tests.
 - **Approval:** Named approving authority and decision reference for any Canon or scope change.
+
+**Applied-effect and reference integrity:** The Narrative record is an idempotency/provenance index, not the owner of physical stock, character knowledge, relationships, access or world-state consequences. Each consequence is committed by its owning domain under a stable effect ID and is referenced by the quest/event record. Required references must resolve before a pending outcome or physical reward commits. Optional dialogue, knowledge enrichment, relationship follow-up, presentation or later-content references may be skipped only under their explicit deterministic fallback. If an optional reference becomes unavailable after a physical reward has committed, restore the reward from its authoritative Inventory/Economy transaction and skip only that optional consequence; do not invalidate, revoke, duplicate or roll back the physical reward. A source lot/stock or production/recovery output claim, destination, reward entry and committed transaction remain required integrity references.
 
 ### 3.1 Outcome vocabulary
 
