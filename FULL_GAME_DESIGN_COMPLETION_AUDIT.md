@@ -2253,7 +2253,7 @@ A scoring audit found that W2.5 withheld one point because the four ending famil
 
 This regrade is based on existing explicit design evidence, not recent documentation commits. It does not claim final dialogue/epilogue production, implementation, playtest or approval.
 
-## 68. Current criterion score reconciliation — 82/100
+## 68. Historical criterion score reconciliation — 82/100 (superseded by §69)
 
 Following the W2.5 regrade in §67, the current authoritative workstream scores are:
 - W1 10/10
@@ -2267,7 +2267,7 @@ Following the W2.5 regrade in §67, the current authoritative workstream scores 
 
 W2.2 and W2.5 now receive full design-coverage credit because the proposed named cast/relationship/arc material and the four ending families/successor/no-successor contracts are explicit and traceable. Their Proposed status remains a separate Product Owner approval gate. No recent wording or ownership edits earned these points.
 
-**Current status:** 82/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100, 80/100 and 81/100 summaries are historical snapshots superseded by this current criterion table.
+**Historical status at that checkpoint:** 82/100 documented design coverage. This was superseded by the W3.5 regrade in §69; the current score is 83/100 with 17 points withheld. Older 79/100, 80/100 and 81/100 summaries are historical snapshots superseded by this current criterion table.
 
 ## 69. Vehicle movement and route-handling design-coverage regrade — W3.5 full credit
 
@@ -2278,4 +2278,20 @@ W2.2 and W2.5 now receive full design-coverage credit because the proposed named
 **Regrade:** W3.5 changes from 1/2 to **2/2**. W3 subtotal changes from 16/20 to **17/20**. Total documented design coverage changes from 82/100 to **83/100**, with **17 points withheld**. Numeric controller curves remain prototype-tuning/validation work; they are not claimed as production evidence. The three vehicle archetypes and all handling details remain Proposed pending Product Owner review.
 
 This is a design-coverage regrade supported by an explicit proposed contract, not implementation or test credit.
+
+## 70. Current criterion score reconciliation — 83/100
+
+Following the W3.5 regrade in §69, the current authoritative workstream scores are:
+- W1 10/10
+- W2 14/15
+- W3 17/20
+- W4 12/15
+- W5 12/15
+- W6 8/10
+- W7 10/15
+- **Total: 83/100; 17 points withheld.**
+
+The W3.5 point is supported by the explicit per-archetype handling and route envelope in VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §4.0.2. Numeric controller curves remain prototype tuning; no runtime/validation credit is claimed. All vehicle details remain Proposed.
+
+**Current status:** 83/100 documented design coverage; W7 IN PROGRESS; full-game design OPEN and NOT 100%; Proposed content remains pending Product Owner review; implementation, balance, QA and production evidence gates remain separate. Older 79/100, 80/100, 81/100 and 82/100 summaries are historical snapshots superseded by this current criterion table.
 
