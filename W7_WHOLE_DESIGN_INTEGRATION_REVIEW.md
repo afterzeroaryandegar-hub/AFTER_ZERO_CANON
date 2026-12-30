@@ -1138,3 +1138,16 @@ The targeted ownership pass reconciled the remaining legacy descriptions that co
 
 **Validation boundary:** static documentation and GitHub commit comparison only. No automated ownership/reference validator, implementation, runtime, save/load, learning/teaching replay, transaction, failure-injection, balance, scenario, usability or performance validation was run. No design-coverage points are added for consistency corrections alone. All full-game refinements remain Proposed; approved Canon and MVP 0.1 unchanged.
 
+## 54. Character progression and institutional-knowledge persistence register — Proposed
+
+The field-level owner register in CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §9.1 now explicitly represents the two knowledge-related owner families that were previously described in prose but not listed as separate persistent rows.
+
+- **Character/Progression:** `character_id`, `skill_state[]`, `knowledge_state[]`, owner-scoped `learning_event_cursor_ref`, and recipient-specific `training_outcome_ref[]`. Holder records resolve to one exact character and knowledge definition/version; acquisition/learning event identities are idempotent.
+- **Community/Faction:** `institutional_source_record[]`, `institutional_access_policy`, `faction_report_record[]` and `faction_belief_record[]`, alongside membership, leadership, policy and obligations. Institutional custody/access and reports preserve provenance.
+- **Character/Social:** personal relationship, episodic-memory, belief and evidence-backed roster-availability records only; it does not persist proficiency or procedural KnowledgeState.
+- **Physical custody:** Inventory owns a physical manual/document item when it exists as an item; the institutional record and access policy remain Community/Faction-owned.
+
+The corresponding Persistence §4 registry already separates Character/Social and Character/Progression. The matrix's populated logical register now matches that split and adds explicit institutional/report field families. These are logical Proposed field families, not frozen serialized keys or authorization for new MVP fields.
+
+**Validation boundary:** targeted static registry/persistence cross-check only. Exact types, nullability, bounds, schema versions, event compaction and restore dependency tests remain open. No automated validator, serialization, save/load, replay or runtime test was run. No design-coverage points are added for making the logical register more explicit.
+
