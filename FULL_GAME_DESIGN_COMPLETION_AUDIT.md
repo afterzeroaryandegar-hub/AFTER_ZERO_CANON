@@ -587,3 +587,15 @@ The design may be reported as 100% complete only after W1–W7 are authored and 
 - All figures remain Proposed where marked; no playtest or target-hardware validation is claimed.
 
 **W4 status:** IN PROGRESS. The bounded weapon, ammunition, equipment-condition and vehicle archetype baselines are specified and cross-referenced. Representative loadout validation, deterministic stock tuning, runtime integration and final Product Owner review remain.
+
+
+### 3.41 Progress update — 2026-12-30 (W4 food profiles, repair targets and loadout sanity)
+
+- Added a compact food restoration profile: basic ration +35 Hunger (approved); preserved food +30, fresh produce +25, prepared meal +40, six-egg carton +25 and 1 L milk +30 (Proposed). Raw ingredients are recipe inputs, not directly consumable. No separate nutrition/satiety meter or generic food-poisoning system is added.
+- Clarified safe-water item identity: factory-sealed safe drinking water and field-treated water have the same +40 Thirst effect but distinct packaged/production provenance. The meal recipe accepts either safe-water item.
+- Defined baseline perishable categories as fresh produce, raw ingredients, prepared meals, eggs and milk; basic ration and preserved food are shelf-stable. Fresh/Use Soon retain the listed effect; Spoiled/Unsafe cannot be consumed as ordinary food.
+- Reconciled recipe targets with condition ownership: gear repair targets only supported head/body protective gear; workshop repair assembles a catalogued utility device or clears an explicitly repairable functional fault, without adding routine durability to utility devices. Workshop subsystem inputs are conditional on the target profile.
+- Added arithmetic loadout sanity checks: basic survival kit 9.90 kg / 20 kg; field-repair kit 15.90 kg / 30 kg; heavy-combat kit 17.05 kg / 30 kg; loaded repair/scavenging haul 26.40 kg / 30 kg (88%, triggers 10% movement reduction). The equivalent 25.40 kg load without a backpack exceeds 125% of the 20 kg base capacity and triggers the 25% movement penalty/no-fast-movement rule.
+- These are proposed values and static arithmetic checks; food/recipe balance, spoilage timing and actual playtest behavior remain unvalidated.
+
+**W4 status:** IN PROGRESS. Food effects, loadout arithmetic and recipe-condition compatibility now have explicit baselines. Final Product Owner review, playtest validation, deterministic loot tuning and full catalog sign-off remain.
