@@ -87,6 +87,8 @@ Every persistent vehicle field has one authoritative writer. Consumers may recei
 - Regional travel completion cannot also move the same group through local simulation.
 - Save/load cannot replay fuel consumption, cargo transfer, breakdown, or journey completion.
 
+**Ownership boundary:** Vehicle owns the physical vehicle instance, local vehicle state (including fuel, condition, position and cargo-capacity limits), and vehicle access. It does not own cargo item quantities, shipment lifecycle or the persistent journey record. Inventory owns physical item/stack quantity and custody while player- or vehicle-carried; Economy/Storage owns site stock, reservations and source/destination accounting; Logistics (the journey/shipment record owner within Regional Simulation) owns manifest references, journey/shipment lifecycle and custody-transition provenance. The vehicle record stores only the manifest reference and derived load/capacity summary, never a second cargo quantity ledger. World/District owns route topology.
+
 ## 4. Vehicle Role Taxonomy
 
 The full-game baseline contains **exactly three vehicle archetypes**, one per role family. All remain PROPOSED until final Product Owner review. Variations in color, body damage, trim and condition are not separate archetypes.
@@ -470,7 +472,7 @@ Persistent state may include:
 - Fuel type and quantity.
 - Mechanical condition domains.
 - Damage and accessory state.
-- Cargo custody and contents.
+- Cargo-manifest reference and derived load/capacity summary only; physical cargo contents and quantities resolve through Inventory/Economy custody records.
 - Occupants and reservations.
 - Ownership/access state.
 - Last meaningful state-change event and version.
