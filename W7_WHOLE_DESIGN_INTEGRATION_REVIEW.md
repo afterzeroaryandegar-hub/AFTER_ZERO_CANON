@@ -1866,3 +1866,12 @@ The Content Identity Contract §3.2 now indexes Dialogue's CONV/NODE/LINE/CHOICE
 The scan confirms 7 timeline anchors, 15 truth records, 20 proposed art assets, 10 technical trace IDs, 10 MVP acceptance test IDs and 10 future QA test IDs. Dialogue schema tokens remain illustrative; no active dialogue roster is claimed. Technical Architecture §§8–9 continues to control MVP save behavior; future full-product Persistence proposals remain outside MVP.
 
 An 11-document H2 collision recheck found no duplicate numbered H2 headings. W7.1 remains **2/3**; W7 IN PROGRESS; Full Game Design OPEN and NOT 100%; coverage remains **97/100**.
+
+
+## 121. W7.1 top-level authority and repository status reconciliation — partial
+
+The top-level documents now state the same boundary: GDD 1.1 is a completed product-level draft, but the integrated full-game design audit remains 97/100 and W7 is IN PROGRESS. DECISIONS remains the approval/governance source; MVP.md remains the exclusive MVP 0.1 scope authority; Technical Architecture §§8–9 remains the MVP save contract. Full-product Proposed designs do not expand MVP.
+
+Corrected the stale 52-file inventory to 56 and reconciled the category split between specialist/core documents, audit/roster/recovery records, W4/W5 review packets and the legacy audio overview. Updated the Production Readiness and Open Questions status language to reflect the authored-but-not-executed validator and the already-existing Narrative & Content Bible.
+
+These corrections do not close the exhaustive W7.1 paragraph-level sweep. W7.1 remains **2/3**; W7 IN PROGRESS; Full Game Design OPEN and NOT 100%; coverage remains **97/100**.
