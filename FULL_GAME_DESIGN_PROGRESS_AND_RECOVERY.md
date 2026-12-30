@@ -5216,3 +5216,24 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Exact next action:** continue W4.2 with machine-readable typed exports and a deterministic static validator, starting from the existing owner schemas and crosswalks rather than duplicating source data. Resolve item/recipe functional tag arrays and remaining localization/assets/rights references; close per-entry vehicle collision/controller/acoustic, crop stress/labor/perishability, and animal enclosure/transition fields. Then validate all IDs, versions, profile/tag/asset references, weights/stacks/conditions/persistence and placed-anchor evidence states. After W4.2 evidence is complete, perform W7.1 exhaustive authority/reference audit and W7.5 independent closeout.
 
 **Status:** active work may continue; this checkpoint is not a pause instruction.
+
+### Checkpoint CE — Focused content-crosswalk validator added (2026-12-31)
+
+**Repository:** afterzeroaryandegar-hub/AFTER_ZERO_CANON  
+**Branch:** docs/documentation-organization-2026-12-29  
+**Verified branch HEAD before this recovery-log update:** e8406e94e6581c7486e44c8e397f1f6e20dad973.  
+**Recovery-log blob SHA before this update:** f7d6d4ba2eb2163847d10b76571d0e3764a4ccbe.
+
+**Work completed since Checkpoint CD:**
+- Added root-level validate_gdd_content_crosswalks.py, a focused Python standard-library checker for: 18 active building/profile rows versus 18 graph templates and graph IDs; module-to-repair-profile and module-to-host-binding coverage for all 12 modules; graph-reference and room-archetype resolution; all 50 Item Catalog IDs used by module repair; uniqueness of repair-profile/fault IDs; 20 module candidate-binding rows; and nine representative recipe rows. File commit: 835c6517e5f5f66d35ba71447deb6d964b33dc56.
+- Python syntax check passed using Python's compile() function. The script itself has not been executed against a local repository checkout; therefore no PASS result is claimed.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md §95, W7 §98 and FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md §7 now record the tool's scope and its unexecuted status. Latest documentation commits: Audit 6072a0de94fbe4745e7b4ddeb2c06e6bb6932488; W7 8e2bb6620b3d6aea0d3f0815a05e2626770f244c; roster e503473fac9b35d1f593d33ee897d89b7522624a.
+
+**Validation:** Python syntax only; no local checkout execution, no repository-wide static scan, no Godot/runtime, geometry, balance, save/load, localization, asset-rights or playtest validation.
+
+**Score/status:** unchanged at **97/100 documented design coverage, 3 points withheld**. W4.2 remains 2/3; W7.1 2/3; W7.5 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%. Approved Canon and MVP 0.1 unchanged.
+
+**Exact next action:** obtain a local checkout of the current branch (or otherwise provide the validator with the three required Markdown source files), run python validate_gdd_content_crosswalks.py, fix any real mismatches, then expand the validator to cover all remaining W4.2 families and typed machine exports. Continue with the outstanding item/recipe tag arrays, localization/assets/rights, placed building/module anchors and capacities, vehicle collision/controller/acoustic fields, crop stress/labor/perishability, and animal enclosure/transition fields. After W4.2 evidence is complete, execute W7.1 exhaustive authority/reference reconciliation and W7.5 independent closeout.
+
+**Status:** active work may continue; this checkpoint is not a pause instruction.
+
