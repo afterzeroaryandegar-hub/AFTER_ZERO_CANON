@@ -266,3 +266,27 @@ The cast design records each character's identity, motive, competence, limitatio
 - All named characters and content mappings remain PROPOSED pending the user's final full-design review. No implementation is authorized.
 
 **Exact next action:** reconcile the full quest/event catalogs against the newly named cast and verify no old placeholder role or merged faction is accidentally treated as an additional character/faction. Then complete the compact building/interior roster in WORLD_DISTRICT_BIBLE.md and checkpoint the result. Continue W2 with ending/continuation and scenario-presence consistency before moving into W3. On a new chat, fetch this log and verify the latest branch head before any edit.
+
+
+### Checkpoint I — Character and quest-reference consistency pass (2026-12-30)
+
+A follow-up consistency audit found three stale references left behind by the new named cast. These were corrected immediately so the Character Bible and main-quest handoff do not contradict the selected seven-person roster.
+
+**Corrections:**
+- Character Bible Section 7 now points to Section 20 for the named proposed identities instead of saying that all names remain undetermined.
+- Character Bible MVP exclusions now refer to the three primary community leaders and integrated service leads, not “six group leaders.”
+- Character Bible Section 18 marks the Named Character Proposals deliverable complete as a proposed roster of seven, pending final Product Owner review.
+- Main Quest Catalog MQ-12 now maps its optional leadership function to the three actual proposed community leaders (CHR_NPC_001–003), without presuming player leadership.
+- Main Quest Catalog character-reference policy now points to Character Bible Sections 7, 8 and 20 and clarifies that the seven named people are not guaranteed scenario participants.
+
+**Files changed:**
+- CHARACTER_BIBLE.md
+- MAIN_QUEST_CATALOG.md
+
+**Content commits:**
+- Character Bible consistency correction: 04f61ffb22d1f5af67574e4ab7c77e79c699a392
+- Main Quest Catalog reference correction: e99cc2349fbb3613dff15bb22587c710cf663de0
+
+**Current status:** the named-cast design and the identified stale references are reconciled. W2 remains in progress: complete the building/interior roster, scenario-by-scenario presence/absence checks, and ending/continuation integration. W1 remains in progress; W3–W7 remain pending. Full-game design remains **NOT 100%**. No implementation is authorized.
+
+**Exact next action:** inspect the current WORLD_DISTRICT_BIBLE.md topology, building-use families, access and MVP boundary. Replace the still-open broad building concepts with a compact, finite full-game building/interior roster mapped only to the four approved city areas. Keep medical in Central/Commercial, security as a distributed role rather than a military district, and avoid inventing additional map districts or elaborate city geography. Then reconcile the roster with MQ/SQ/DE and checkpoint.
