@@ -5021,3 +5021,25 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Status:** active work may continue; this is a checkpoint, not a pause instruction.
 
+### Checkpoint AX — Vehicle, crop and animal per-entry definition crosswalks (2026-12-31)
+
+**Repository:** afterzeroaryandegar-hub/AFTER_ZERO_CANON  
+**Branch:** docs/documentation-organization-2026-12-29  
+**Verified content HEAD before this recovery-log update:** 9739c2fa925e9fecdd3aba99d99bff0ffbacfa96.
+
+**Work completed since Checkpoint AW:**
+- VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §4.0.3 now crosswalks all three vehicle archetypes against identity/revision, role, seat/cargo capacity, fuel/tank/consumption, speed/handling, route exclusions, occupant/cargo protection, condition/faults, repair, ownership, persistence and UI. Exact collision envelopes, numeric controller curves, fault-to-handling mapping, acoustic strengths, spawn distribution and production/performance evidence are explicitly UNKNOWN or prototype gates. File commit: 746c25411a1ace85aa98d865658a3f2c4b9c08d8.
+- AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md §8.3.2 now crosswalks both animal groups against group size, compatible host, feed/water, output cadence, care, failure/pause, lifecycle, storage, ownership, persistence and UI. Enclosure geometry, health/production transitions and output distribution remain open. File commit: 24c4bf25ae7e4494242be21929192d8f97e97c10.
+- Agriculture §6.4.3 now crosswalks all four crop definitions against seasonal windows, cycle/yield, output, seed, shared irrigation, labor, growth inputs, storage, failure, ownership and acceptance. Crop-specific stress, labor quantities, shelf-life/quality decay and exact output distributions remain open. File commit: d62e427bd23a7d0b2b8454ae9db5c1d06e9018fc.
+- FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md §7 now references the vehicle/crop/animal crosswalks and states remaining unknown fields. File commit: 5234a9e323d9c93b2fb5831c6ced58147658f311.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md W4.2 evidence now records all three crosswalks and the remaining family-specific gaps; W4.2 remains 2/3. File commit: 0d1f574397e80573e45a8b3dbf97e70fb50e5ce4.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md §89 W4.2 closure row now lists the crosswalks and remaining exact fields; §97 records this progress and explicitly makes no score change. File commit: 9739c2fa925e9fecdd3aba99d99bff0ffbacfa96.
+
+**Validation:** documentation-level field crosswalk only. No vehicle collision/controller tests, crop simulation, animal-care/production simulation, placement/blockout, balance, runtime, schema validator or playtest was run. All proposed profiles remain Proposed; UNKNOWN fields remain open.
+
+**Score/status:** unchanged at **97/100 documented design coverage, 3 points withheld**. W1 10/10; W2 15/15; W3 20/20; W4 14/15; W5 15/15; W6 10/10; W7 13/15. Remaining design gaps: W4.2 per-entry field completion, W7.1 exhaustive authority/reference consistency, W7.5 independent final closure audit. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%. Approved Canon and MVP 0.1 unchanged.
+
+**Exact next action:** row-by-row validation of the 50 item definitions and 9 representative recipes against their typed schemas. Inspect all item IDs and their common/optional profiles; ensure weight, stack, condition, use/equipment profile, persistence and provenance fields are either populated or explicitly N/A/UNKNOWN. Then reconcile module repair profiles and exact building host/room/portal anchors. Do not award W4.2 credit until the per-entry field set is complete and statically validated.
+
+**Status:** active work may continue; this is a checkpoint, not a pause instruction.
+
