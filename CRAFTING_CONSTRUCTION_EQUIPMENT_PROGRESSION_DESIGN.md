@@ -469,6 +469,27 @@ The twelve module IDs are a bounded functional roster, not a construction-ready 
 
 These are content-completion gates, not permission to expand the roster or alter MVP 0.1. Exact module cost/capacity profiles remain open until supported by the authored site, capacity and resource model.
 
+### 11.2.5 Module-by-module content-readiness register — PROPOSED
+
+This register turns the generic readiness gate into a bounded worklist. "Candidate host" is not an approved placement: exact building/site IDs, local anchor keys and dimensions must be authored before implementation. The twelve-module roster is unchanged.
+
+| Module definition | Candidate host / anchor boundary | Owner capability | Content readiness |
+|---|---|---|---|
+| `construction.module.def.shelter.sleeping_area` | Existing interior/building room; eligible building IDs and room-local anchor OPEN | Building/World defines sleeping slots; Community assigns people | Slot capacity, room footprint, access, materials, labor, time, durability and salvage OPEN |
+| `construction.module.def.storage.shelving` | Existing storage room/site; exact host and anchor OPEN | Economy/Storage defines usable capacity, access and stock protection | Capacity units, category limits, materials, labor, time, maintenance and salvage OPEN |
+| `construction.module.def.utility.water_storage` | Existing valid site/utility anchor; source and access compatibility required | Economy/Storage owns added capacity and physical litres; water authority owns quality | Litres of capacity, host, material cost, work time, maintenance, integrity and salvage OPEN; module adds capacity only, never water |
+| `construction.module.def.utility.water_treatment` | Valid water source and supported processing worksite; exact host/anchor OPEN | Water-safety authority validates treatment; Economy/Storage owns volume and stock; Crafting owns any treatment work order | RCP_WATER_TREAT_01 defines a processing recipe, not the construction module's install cost; treatment throughput, host, capacity, materials, labor, time and maintenance OPEN |
+| `construction.module.def.medical.treatment_station` | Existing medical/treatment room; exact eligible building ID and anchor OPEN | Treatment Coordinator/Survival-Health enforces qualified caregiver, supplies and treatment rules | Service slots/throughput, host, materials, labor, time, upkeep, durability and salvage OPEN; station does not create staff or treatment outcomes |
+| `construction.module.def.workshop.workbench` | Existing workshop/valid worksite; exact host and anchor OPEN | Crafting owns compatible recipes, work orders and output claims | Work capability tags, concurrent capacity, host, materials, labor, time, maintenance and salvage OPEN |
+| `construction.module.def.food.processing_station` | Existing food/water processing surface; exact eligible host/anchor OPEN | Agriculture owns process state; Economy/Storage owns inputs, output stock and freshness | Supported process set, throughput, capacity, materials, labor, time, power/water requirements and salvage OPEN |
+| `construction.module.def.agriculture.garden_plot` | Suitable outdoor site/plot anchor; farmstead is a candidate host, not an automatic guarantee | Agriculture owns plot, crop cycle and harvest | Plot footprint, soil/site eligibility, anchor, materials, labor, install time, durability and salvage OPEN; operating irrigation/yield profiles are separate from install cost |
+| `construction.module.def.husbandry.poultry_pen` | Explicit poultry-compatible farmstead/site enclosure; exact anchor and capacity OPEN | Agriculture owns poultry group, care and egg output | Containment profile, group capacity, footprint, materials, labor, time, maintenance and salvage OPEN; poultry-only |
+| `construction.module.def.defense.barrier_segment` | Valid structural/perimeter anchor | World/Building owns structural state and access consequences | Only defined install baseline: 2 processed-wood bundles + 1 fastener pack, 120 in-game minutes; exact geometry, labor effort, durability, repair and salvage still OPEN |
+| `construction.module.def.defense.reinforced_gate` | Existing compatible portal; portal identity/anchor must resolve | Building/Access owns portal and gate state | Gate compatibility, clearance, access behavior, materials, labor, time, durability and salvage OPEN |
+| `construction.module.def.defense.observation_point` | Authored site with validated sightline and safe access; exact anchor OPEN | World/Building owns structure/sightline; information authority owns what is actually observed | Sightline envelope, access/egress, capacity, materials, labor, time, durability and salvage OPEN; no automatic patrol/security faction |
+
+**Cross-module invariants:** no module creates a new building archetype, community, staff member, resource stock or unsupported service. A module is not implementation-ready until its exact host/anchor, capacity/effect, materials, labor/time, operation/maintenance, durability and decommission/salvage records are complete. The generic barrier recipe is not a universal installation recipe. Existing production inputs (crop irrigation, animal feed/water, food processing) remain operating costs owned by their domains, not module-installation costs.
+
 ### 11.3 Site suitability
 
 Before construction, validate:
