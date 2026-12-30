@@ -852,7 +852,7 @@ Do not infer substitution from similar names or visual appearance.
 
 ## 11. Loot and district integration
 
-Loot tables reference catalog IDs and remain owned by the Loot/World system. The item catalog does not assign a guaranteed location or drop rate.
+Economy owns building-level stock categories, quantity bands and deterministic stock resolution (§7.1.3–7.1.5). World/Loot owns container placement, search presentation and depletion interactions against that Economy ledger; it must not create a second per-container stock catalogue. The Item Catalog defines item IDs/metadata only and does not assign guaranteed locations or drop rates.
 
 District tendencies from `WORLD_DISTRICT_BIBLE.md` and the Economy specification may guide candidate pools:
 - residential: household supplies, food, clothing, tools and personal goods;
