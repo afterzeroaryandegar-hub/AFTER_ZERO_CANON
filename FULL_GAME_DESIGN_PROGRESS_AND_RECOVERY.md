@@ -4924,3 +4924,21 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Unresolved / next action:** the five remaining points are W3.1 survival/exposure numeric mapping; W4.2 per-entry definition fields; W6.6 visual/audio/animation asset mapping; W7.1 exhaustive authority/reference sweep; and the final W7.5 independent closure audit. Begin with W4.2 row-by-row content schema completion, then map W6.6 assets and complete W3.1 numeric ownership reconciliation.
 
+### Checkpoint AS — Twelve construction-module installation profiles (2026-12-31)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Verified content HEAD before this recovery-log update:** 936a9031e9c69c62df12960322f6a4809448ed2b.
+
+**Work completed:**
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §11.2.8 now defines Proposed nominal footprints, capacity/effects, material inputs using existing Item Catalog IDs, one-worker install durations, initial integrity, shared integrity bands, repair triggers, decommission/salvage rules and cross-domain constraints for all twelve existing construction modules. File commit: 295f8f3d7cdbcdd63c8252a9d0992f841266c24d.
+- FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md §7 construction row now reflects that module profile coverage exists while exact host anchors, blockout geometry, repair recipes and placement validation remain open. File commit: 9961f28017e1c4b966eceea7b417dbb2bac810bc.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md W4.2 evidence row now references §11.2.8 and distinguishes completed proposed profiles from remaining per-entry and blockout gaps. File commit: 25c59a3100db959c17e9398c2f125a6b3210fc8f.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md §89 W4.2 gap row and new §92 record the partial module-profile progress. File commit: 936a9031e9c69c62df12960322f6a4809448ed2b.
+
+**Validation:** document-level crosswalk only. No level blockout, placement/collision, economy balance, construction runtime, salvage, repair or production test was run. All twelve module profiles remain Proposed and require domain-owner and Product Owner review.
+
+**Score/status:** unchanged at **95/100 documented design coverage, 5 points withheld**. W4.2 remains 2/3; the new profiles do not close exact host/local anchors, blockout geometry, module-specific repair recipes or row-by-row validation across all other active content families. W7 remains IN PROGRESS; full-game design OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged.
+
+**Unresolved / next action:** continue W4.2 with exact host/local anchor and blockout geometry for the 12 modules and per-entry validation of buildings, vehicles and animal groups; then W6.6 event-to-asset production mapping and W3.1 survival/exposure numeric ownership reconciliation.
+
