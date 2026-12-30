@@ -277,6 +277,18 @@ These are Proposed starting models, not immutable identities. A community may ch
 
 This is a bounded design recommendation intended to prevent duplicate population, bed and reserve accounting while preserving cross-community relationships.
 
+### 4.8 Admission, hosting, travel and community-creation transitions — PROPOSED
+
+All changes to membership, sleeping assignment and food/water support are one logical state transition. The transition must validate every destination constraint before committing; a failed transition leaves the previous state intact.
+
+- **Recruitment:** invitation and acceptance are recorded first; the receiving community must have one vacant assigned bed slot, a valid role/support capacity, and projected food and safe-water coverage of at least two days after admission. On commit, the character's primary membership, sleeping assignment and single supplying-community ledger move together. If any check fails, admission remains pending and no population, bed or demand count changes.
+- **Guest hosting:** a guest is not a full member. Before arrival is accepted, record exactly one host community, one existing vacant guest/bed slot and one support-responsibility owner. While hosted, the guest contributes one adult-equivalent to that host's daily FDSU/WDSU demand. A guest cannot occupy a second slot or be charged to a second supplier. Departure, expiry or conversion to membership closes the guest state in the same transition that releases or reassigns the slot and support obligation.
+- **Travel and temporary absence:** travel alone does not create a second residence or supplier. The current supplying community remains responsible until a recorded handoff commits. A handoff requires the receiving supplier's acceptance and sufficient available stock/coverage; it atomically removes the traveller from the former supplier's supported-population ledger and adds them to the new one. If no handoff is accepted, the original supplier remains responsible. Arrival/return closes the travel record and does not recreate a duplicate bed or population entry.
+- **Departure, death and dissolution:** departure or death closes the active support obligation once; historical membership and transaction records remain. Community dissolution does not delete people or physical stock; each survivor and each stock lot must receive a separately recorded destination/custody outcome.
+- **Player-created community:** this is a later player-driven community identity, not a fourth initial community and not an automatic capacity grant. It starts with only the people who explicitly accept membership, sleeping slots that already exist and are assigned to it, and physical stock actually transferred into its custody. Its members must be removed from their previous community/support ledgers in the same committed transition. It uses the same one-membership, one-bed, one-supplier, reserve and transaction rules; it cannot duplicate the initial communities' population, beds, reserves, buildings or services. If no valid shelter/bed and support stock are available, the proposed community may be socially recognized as a plan but cannot be treated as an operational, supplied settlement.
+
+These transitions are Proposed rules. They do not add new beds, stock, NPCs, buildings or an additional initial faction.
+
 ## 5. Resource economy and community stewardship
 
 ### 5.1 Resource categories
