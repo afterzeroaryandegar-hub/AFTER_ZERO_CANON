@@ -315,6 +315,17 @@ Weapon report is a gameplay stimulus whose strength depends on the approved weap
 
 ### 10.1 City ambience
 
+Use a small number of layered ambient beds and localized sources. The four existing map areas have distinct but restrained sound profiles:
+
+| Map area | Ambient identity |
+|---|---|
+| Residential | Wind through streets, loose household objects, distant domestic traces and occasional structural creaks. |
+| Central / Commercial | Open urban air, signage/shutters, distant hollow street reflections and sparse civic/commercial remnants. |
+| Industrial / Services | Metal resonance, loose sheet material and distant mechanical hum only where a real source remains active. |
+| Outskirts | Wind, vegetation, soil/road movement and ordinary wildlife only where the local environment supports it. |
+
+These are sound profiles within the four existing areas, not new districts or additional geography. Weather and time-of-day alter ambience through a few coherent layers; do not create a unique ambient simulation for every building.
+
 The world should be built from layered, context-sensitive ambience rather than a single continuous city loop.
 
 Potential layers:
@@ -429,6 +440,7 @@ These are candidate states, not a final track list or required state machine.
 - Avoid restarting the same cue on every small state change.
 - The score should not reveal unseen threats or hidden narrative facts.
 - The player should retain a meaningful music volume control, including mute.
+- Proposed default transition crossfade: approximately 2–4 seconds; shorten only for a major authored event where a rapid transition is narratively necessary.
 - Silence is a valid state, not an error fallback.
 
 ### 12.4 Musical language
@@ -455,6 +467,8 @@ Proposed top-level buses:
 - Infected;
 - Dialogue/VO;
 - UI.
+
+For player-facing controls, Combat and Infected are subgroups of the Effects/World SFX control, not additional required sliders. The player-facing settings remain Master, Music, Ambience, Effects, Dialogue and UI; the internal mix may retain Combat and Infected sub-buses.
 
 The final bus structure may be simplified if the chosen engine workflow benefits from fewer categories. Every player-facing volume control must map clearly to the intended bus.
 
@@ -490,7 +504,7 @@ Ducking priorities and values remain tuning decisions. Avoid audible pumping and
 The UX/UI specification owns the overall accessibility interface. Audio-specific proposals:
 - master volume;
 - independent music, ambience, effects, dialogue and UI volume where feasible;
-- subtitles on/off;
+- subtitles enabled by default, with an on/off preference;
 - subtitle size and background opacity;
 - speaker labels;
 - optional visual indicators for selected critical sound events, where they do not reveal unfair information;
