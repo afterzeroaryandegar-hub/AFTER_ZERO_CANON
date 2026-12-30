@@ -971,3 +971,21 @@ No arithmetic or ownership contradiction was found in the checked passages. The 
 **Status:** FDSU transformations are internally consistent at specification level; agricultural production scale is now explicitly bounded as supplemental at small-farmstead scale. W5 remains open for water/feed numeric profiles and remaining system integration. W4/W7 remain open; overall full-game design is not 100%.
 
 **Exact next action:** inspect the W4 catalog deliverables and content acceptance matrix for incomplete content definitions, missing ownership, and unassigned final balance-data deliverables.
+
+
+### 3.64 W4 autonomous working recommendations recorded (2026-12-30)
+
+- Updated W4_PRODUCT_OWNER_REVIEW_PACKET.md §5 with bounded director working recommendations for the 50-item roster, MVP physical melee weapon, proposed food/freshness baselines and deterministic building-stock model.
+- Recommendations are used to continue documentation integration without item-by-item approval pauses, but remain Proposed pending consolidated Product Owner review.
+- The MVP recommendation is to retain the existing basic defensive shove/escape interaction without requiring a physical melee weapon; if a physical weapon is later approved, reuse the existing improvised melee definition rather than creating an MVP-only ID.
+- The 50-item roster, 18-building archetype stock model and deterministic ledger remain unchanged. No new IDs, archetypes, loot guarantees or MVP features were added.
+- Seed simulation, survival/loadout/condition/vehicle balance playtests, asset/localization mapping, save compatibility and authored placement/room-graph prototypes remain production validation/deliverables, not completed evidence.
+
+**File changed:** W4_PRODUCT_OWNER_REVIEW_PACKET.md.
+**Commit:** b982436e56856b4f65c3c1fb600c8ed0c31196f8.
+
+**Validation:** textual review against GDD, MVP, Item Catalog, Economy and existing W4 audit; no Product Owner approval, seed simulation, playtest, runtime test or asset-production evidence is claimed.
+
+**Status:** W4 working recommendations are selected for integration but W4 is not yet closed; final cross-document/W7 integration remains. W5 remains open; overall full-game design is not 100%.
+
+**Exact next action:** map each W4 content deliverable to its owning document and acceptance criterion, then run the final content-contract consistency pass before W7 integration.
