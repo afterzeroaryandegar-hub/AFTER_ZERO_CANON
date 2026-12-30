@@ -151,6 +151,23 @@ The following values and rules are taken from the approved GDD and are reproduce
 - Each warning is shown only once.
 - Special medicine is rare, but every valid World Seed must provide at least one genuine, discoverable access path. The proposed deterministic placement and fallback rule is specified in section 9.6; it is not a fixed guaranteed loot drop at the player's starting location.
 
+### 3.8 Item catalog bindings — PROPOSED roster references
+
+The item identity source is ITEM_RESOURCE_CONTENT_CATALOG.md Section 6.6. Survival/Medical owns effect eligibility and timing; the item catalog does not implement health effects.
+
+| Item ID | Survival/medical binding |
+|---|---|
+| item.food.basic.ration | Applies the approved basic-food restoration of +35 Hunger. |
+| item.water.safe.drink | Applies the approved safe-water restoration of +40 Thirst. |
+| item.water.treated | Applies +40 Thirst only after the authoritative water state confirms it is safe. |
+| item.water.untreated | No safe-water restoration assumption; contamination/general-illness rules apply only when supported by its actual state. |
+| item.medical.general | General Illness recovery support; doubles recovery speed under the approved rule; never treats Zombie Infection. |
+| item.medical.special.infection | Only the Zombie Infection state machine may consume it; Active and Critical treatment follow the exact approved rules. |
+| item.medical.dressing | No independent Health restoration; may be consumed only if a specific injury-treatment profile requires it. |
+| item.tool.medical.kit | Reusable tool/capability; not consumed as a medicine. Treatment supplies remain separate. |
+
+No antiseptic item or independent antiseptic effect is included in the current bounded roster. No crafting recipe may create general medicine or special infection medicine.
+
 ## 4. System Architecture and Ownership
 
 The survival system should be divided into clear authoritative domains while retaining a single authoritative Health state.
