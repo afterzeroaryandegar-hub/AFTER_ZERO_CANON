@@ -722,3 +722,18 @@ Trade evaluation first applies hard constraints (authority, unreserved stock, co
 Negotiation is limited to one initial offer and at most one counteroffer. Player-facing output remains qualitative with exact quantities/condition and no universal monetary price. This closes the documentation-level barter evaluation rule; it does not prove economic balance.
 
 **Validation boundary:** design-contract review only. No economy simulation, trade exploit test, balance test, scenario playtest or runtime validation was run. Barter/local-accounting direction remains Proposed pending Product Owner review.
+
+---
+
+## 24. Crop, animal output and production-water scale cross-check — targeted, PROPOSED
+
+A targeted arithmetic reconciliation compared the four crop cycle/yield profiles, standard-plot irrigation, poultry/goat group feed/output/water profiles, Economy's 22-member planning population, FDSU/WDSU conversions, protected reserve and farmstead storage cap.
+
+- Crop yields imply approximately 0.19–0.45 FDSU per plot per in-game day across the listed crop/cycle bounds. One poultry group yields 1.5–2.5 FDSU/7 days; one goat group yields the same. Together, the animal groups supply 0.43–0.71 FDSU/day on a seven-day average, only about 1.9–3.2% of 22 FDSU/day community demand.
+- One crop plot plus both animal groups averages approximately 0.62–1.16 FDSU/day before loss. Two plots plus both groups remain supplemental; no self-sufficiency claim is supported.
+- Crop irrigation is 125–250 L per active plot per seven days after the stated rainfall offset. Poultry/goat clean-water demand is 2/8 L per group per day. For two plots plus both groups, dedicated production-water demand is about 45.7–81.4 L/day averaged over the week, separate from 44 L/day human drinking demand for 22 people.
+- The 22-person two-day protected human reserve is 88 L; the three-day operating target is 132 L. Production reservations may use dedicated stock or stock above the protected reserve only.
+- Farmstead storage is capped at 8 FDSU, while one crop harvest can be 15–30 FDSU. The cap is local, not a total-yield cap: excess must remain in plot state or transfer to valid alternate storage without loss or double-counting.
+- Feed is consistently one active item definition, item.animal.feed, standardized as one 2 kg sack. The Agriculture prose's “sack” wording is a unit description, not a separate item ID.
+
+**Validation boundary:** arithmetic and static document crosswalk only. No agronomy/husbandry review, source-capacity simulation, food spoilage, production scheduling, transfer execution, runtime, save/load, playtest or balance test was run. Proposed values and MVP scope are unchanged.
