@@ -2247,7 +2247,7 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 - FULL_GAME_DESIGN_COMPLETION_AUDIT.md — W2 status and rationale.
 
 **Content commits:**
-- GDD: 50e097944b2e1ac0f15e573a0134a73d4891d2ad
+- GDD: f6e44cb1700b00a847183b9989cd722c07a8efbc
 - Truth Ledger: 334cb46b9d087cbfc63a2b11fad033b45a0c0623
 - Environment: a54144205464d523f65e6e4db33c132bd084ee61
 - World District: 4daafdb2f62dd7fa245471e7f4e3d69c0a7ac0be
