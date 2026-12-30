@@ -220,10 +220,19 @@ The firearm model should represent:
 - Aiming and firing.
 - Reloading and ammunition management.
 - Recoil and recovery.
-- Weapon condition and malfunction risk only if later justified by playtesting.
+- Four discrete weapon condition bands and deterministic use-count wear, as defined in ITEM_RESOURCE_CONTENT_CATALOG.md Section 8.2; no random jam simulation. A diagnosed blocking fault is an explicit separate state.
 - Movement penalties while aiming or handling larger weapons.
 
 Avoid realistic complexity that adds busywork without a meaningful decision.
+
+### 7.1.1 Weapon condition integration
+
+- Combat reads the single per-instance condition record owned by Inventory; it does not store a second weapon durability value.
+- Melee wear thresholds are role-based: improvised 8 valid impacts per band, utility melee 12, purpose-built melee 20. Count actual contact events, not swings or animation frames.
+- Firearms advance one condition band per 150 rounds fired. Reloading does not cause wear.
+- Serviceable and Worn weapons retain their normal authored performance; Worn is a maintenance warning. Damaged weapons apply the 15% primary-effectiveness reduction from the shared item profile. Unusable weapons cannot be used.
+- Condition does not create random firearm jams. A specific blocking fault must have a causal event/diagnosis and be represented as an explicit fault flag.
+- RCP_WEAPON_MAINT_01 restores one condition band through the crafting transaction model. It never creates ammunition or a new weapon.
 
 ### 7.2 Accuracy
 
