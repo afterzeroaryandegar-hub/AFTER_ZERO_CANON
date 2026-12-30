@@ -776,4 +776,87 @@ This binding makes the §18.9 candidate host registry resolvable against the §1
 - If a graph node or portal is optional and absent from the placed instance, its dependent module is unavailable. The resolver must fail closed before material reservation.
 - All bindings remain Proposed. The table resolves semantic IDs and owner boundaries only; no placed anchor, exact transform, footprint mesh, collision/navigation result or runtime placement permission is claimed.
 
+
+
+### 18.13 Placed-anchor geometry and instance evidence contract — PROPOSED
+
+Sections 18.9–18.12 establish semantic host, local-key, graph and module-binding identity. This section defines the minimum authored data required before those semantic bindings can become placed, implementation-ready anchors. It deliberately does **not** invent coordinates, transforms, collision dimensions, capacity counts or geometry that are not present in an approved level blockout.
+
+**Identity and coordinate-frame rules**
+- A semantic `fixture_anchor_key` is a definition-level local key. A placed anchor is a distinct world-scoped instance bound to the exact `building_definition_id`, `building_definition_version`, `building_instance_id`, `graph_id`, `graph_version`, `room_or_portal_local_key`, and anchor key. The same text key in another building instance is not the same placed anchor.
+- Every level brief must declare a stable `coordinate_frame_id`, its origin semantics, axis mapping, handedness, unit, rotation representation/order and parent-frame reference. The frame convention must be explicit and consistent within the building instance; it must not be inferred from the engine, scene hierarchy, asset pivot or world orientation.
+- Geometry dimensions use metres, consistent with §18.10. Exact local position, rotation, footprint vertices/dimensions, vertical envelope and clearance envelope are authored from the approved blockout. Nominal §18.10 envelopes are upper-bound planning references, not substitutes for these values.
+- Stable identity must never be derived from coordinates, transforms, array order, scene-node names, generated indices or placement order. A geometry-only move may retain identity only when semantic meaning and compatibility are unchanged; changing anchor meaning, room/portal association or compatibility requires a new local key or definition revision and an explicit compatibility disposition.
+- A reinforced gate references an existing portal identity and access-state owner; it has no independent portal transform or module-owned portal key. Exterior modules reference an authored site/perimeter endpoint. Neither may synthesize a new graph edge.
+
+**Minimum placed-anchor record**
+Each placed fixture/site anchor record must contain the following fields, with unresolved values represented explicitly rather than guessed:
+
+| Field | Required content | Owner / authority |
+|---|---|---|
+| `anchor_instance_id` | Stable world-scoped placed-anchor identity; never coordinate-derived | World/Building |
+| `building_definition_id`, `building_definition_version`, `building_instance_id` | Exact host definition and placed instance | World/Building |
+| `graph_id`, `graph_version`, `room_or_portal_local_key` | Exact §18.11 graph revision and existing local node/portal/site endpoint | World/Building |
+| `fixture_anchor_key`, `anchor_kind` | Exact §18.9/§18.12 semantic key and room-fixture, portal-reference, exterior-site or perimeter kind | World/Building |
+| `coordinate_frame_id`, `origin_semantics`, `axis_mapping`, `handedness`, `unit` | Declared building-local frame; unit is metres | Level Design / World |
+| `local_transform.position_m`, `local_transform.rotation` | Authored local position and orientation; scale is explicit when not identity | Level Design |
+| `footprint.shape`, `footprint.geometry`, `vertical_envelope_m` | Authored footprint shape/vertices or dimensions and occupied vertical envelope | Level Design / Technical Art |
+| `clearance_envelope` | Required service, interaction, maintenance and actor clearance around the full footprint | Level Design |
+| `support_surface_ref`, `structural_load_limit` | Exact supporting surface and verified load limit where relevant; otherwise reasoned N/A | World/Building / Level Design |
+| `collision_profile_ref`, `navigation_profile_ref` | Resolved collision and traversability profiles, including no-blocking/clearance behavior | Physics / Navigation |
+| `access_egress_test_ref`, `sightline_camera_review_ref` | Evidence for access, safe egress, actor traversal, sightline and camera readability | Level Design / QA |
+| `compatible_module_definition_ids` | Explicit allowlist; empty means no module can be installed | Construction / Building |
+| `capacity_instance_refs` | References to separately authored capacity/slot records; never a bare inferred number | Owning service domain |
+| `evidence_refs`, `status`, `unknown_owner`, `acceptance_case_ids` | Source blockout/asset revision, validation state, owner for every UNKNOWN and required QA cases | Level Design / QA |
+
+**State vocabulary**
+- `EVIDENCE_NOT_LINKED`: the GDD registry has no inspectable blockout/placed-instance artifact reference. This does not assert that no external work exists.
+- `AUTHORED_UNVALIDATED`: a versioned artifact and exact values exist, but one or more required geometry or traversal checks have not passed.
+- `VALIDATED_BLOCKOUT`: all required geometry, collision, navigation, support, access/egress and camera checks pass for the cited artifact revision.
+- `BLOCKED`: a named acceptance check fails; the stable rejection reason and responsible owner are recorded.
+- `NOT_APPLICABLE`: a field is genuinely inapplicable and includes a reason; it must not be used to conceal missing evidence.
+
+`UNKNOWN` is a field value, not a passing state. Every UNKNOWN must name its owner, the evidence required to resolve it and the acceptance case that will verify it. Zero, empty string, identity transform and nominal §18.10 dimensions must not be used as silent stand-ins for unknown geometry.
+
+**Per-archetype evidence ledger**
+
+The following ledger binds every active building definition to its graph template and records the current GDD evidence state. `EVIDENCE_NOT_LINKED` means no verifiable placed-geometry/anchor evidence reference is registered in this catalog as of this revision; semantic graph and module-key definitions in §§18.9–18.12 remain Proposed.
+
+| Building definition ID | Graph ID / version | Placed graph instance | Exact transforms / anchor footprints | Capacity instances | Geometry and traversal evidence |
+|---|---|---|---|---|---|
+| building.def.residential.starting_home | building.graph.residential.starting_home.v1 | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED |
+| building.def.residential.community_shelter | building.graph.residential.community_shelter.v1 | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED |
+| building.def.medical.small_center | building.graph.medical.small_center.v1 | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED |
+| building.def.commercial.general_grocery | building.graph.commercial.general_grocery.v1 | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED |
+| building.def.industrial.main_workshop | building.graph.industrial.main_workshop.v1 | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED |
+| building.def.industrial.warehouse_storage | building.graph.industrial.warehouse_storage.v1 | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED |
+| building.def.industrial.municipal_utility | building.graph.industrial.municipal_utility.v1 | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED |
+| building.def.outskirts.small_farmstead | building.graph.outskirts.small_farmstead.v1 | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED |
+| building.def.residential.detached_row_houses | building.graph.residential.detached_row_houses.v1 | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED |
+| building.def.residential.small_apartment_block | building.graph.residential.small_apartment_block.v1 | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED |
+| building.def.commercial.local_pharmacy | building.graph.commercial.local_pharmacy.v1 | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED |
+| building.def.commercial.hardware_general_goods | building.graph.commercial.hardware_general_goods.v1 | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED |
+| building.def.commercial.small_service_office | building.graph.commercial.small_service_office.v1 | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED |
+| building.def.industrial.garage_vehicle_repair | building.graph.industrial.garage_vehicle_repair.v1 | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED |
+| building.def.outskirts.agricultural_shed | building.graph.outskirts.agricultural_shed.v1 | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED |
+| building.def.outskirts.roadside_service_stop | building.graph.outskirts.roadside_service_stop.v1 | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED |
+| building.def.security.small_watch_post | building.graph.security.small_watch_post.v1 | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED |
+| building.def.industrial.large_shell | building.graph.industrial.large_shell.v1 | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED | EVIDENCE_NOT_LINKED |
+
+**Capacity and module-instance separation**
+- A module anchor grants eligibility only. A placed module requires a separate stable `module_instance_id`, exact definition/version, validated anchor reference, accepted construction transaction and owner-domain operational state.
+- Sleeping slots, treatment positions, work-order positions, storage limits, vehicle bays, crop plots, animal enclosures and utility throughput are separate capacity instances with stable IDs, units, limits, access rules and owner references. The number of rooms, anchors or modules does not itself create capacity.
+- A capacity record must identify its owning domain and the exact physical anchor/module instance that hosts it. Duplicate capacity references, duplicate stock ledgers and inferred slots are rejected. Absence of a valid capacity record means zero available capacity.
+- Building/World owns building identity, graph placement, authored anchors and structural support; Construction owns placed-module lifecycle and installation state; each service domain owns its operational capacity and output; QA owns acceptance evidence. The ownership matrix remains controlling if a conflict is found.
+
+**Acceptance gate for each archetype**
+1. The placed building instance resolves to one active definition/version and one graph revision.
+2. Every required room and portal key is instantiated exactly once; optional/repeated nodes have explicit instance keys and counts.
+3. Every module-compatible anchor resolves to a unique local key, exact transform, footprint and clearance in the declared coordinate frame.
+4. Collision, navigation, structural support, actor traversal, portal access, camera/sightline and safe egress checks pass; no anchor blocks a required route.
+5. Every non-zero capacity is backed by an owner-scoped capacity instance; all absent/unsupported capacities resolve to zero.
+6. The artifact revision, evidence links, test IDs, unresolved UNKNOWNs and owner dispositions are recorded. A changed blockout revision invalidates prior evidence until rechecked.
+
+**Current disposition:** this section closes the missing *authoring and evidence contract* for placed anchors; it does not close the production geometry/evidence gap. All eighteen rows remain `EVIDENCE_NOT_LINKED` until actual artifact references and acceptance results are added. No coordinates, module placements, capacity quantities, new building types, new modules or MVP features are introduced. All proposed fields remain subject to domain-owner and Product Owner review.
+
 **End of document.**
