@@ -350,3 +350,20 @@ The first draft of PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md introduced eigh
 **Finding:** the seven workstreams have been status-reconciled against the latest source documents and prior W7 findings. W1, W2, W3, W5 and W6 are design-specified at the current proposal level, not Approved Canon; W4 is design-specified at roster/contract level but retains the named water-input gap; W7 remains in progress until the remaining interface audit and weighted checklist are completed. Overall full-game design remains NOT 100%.
 
 **Validation:** targeted static document cross-reference and repository-tree inventory only. No exhaustive paragraph-by-paragraph audit, executable catalog validator, simulation, implementation, runtime, save/load, replay, playtest, usability or performance benchmark was run. MVP scope unchanged.
+
+### W7 pass 13 — persistence field register, transaction recovery and content compatibility contracts (2026-12-30)
+
+**Work completed:**
+- Expanded CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md with a populated logical field-owner register covering time/world identity, world/building, player, health/infection, treatment, inventory, economy/storage, character/social, community, crafting/construction, agriculture, vehicle/logistics, narrative and zombie state.
+- Added a common transaction envelope with stable transaction identity, operation kind, contract version, owner, idempotency scope, typed source/destination and input/output references, bounded lifecycle states, authoritative world-time basis, result reference and recovery policy.
+- Defined interruption/replay behavior: nonterminal interrupted transactions require deterministic recovery before dependent simulation; committed/aborted results are immutable; retries return the recorded result; no partial effect is accepted as a completed logical transaction.
+- Added explicit compatibility-resolution rules for save/build/world/generator/domain-schema/content-manifest/definition-version dimensions, required versus optional references, local-child owner tuples, retired IDs and fail-closed restore.
+- Aligned SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§9.4 and 11.1 with the matrix. MVP save payload, save behavior and restore order remain unchanged.
+
+**Evidence:** CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§5.9, 8.4, 9.1; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§9.4, 11.1; CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md §§4–9.
+
+**Remaining limitations:** field names are logical contract labels, not frozen serialized keys. Exact types, nullability, bounds and per-domain schema versions still require owner-level design review before implementation. No executable validator, failure-injection, save/load, replay, migration or compatibility test was run. This pass does not authorize a universal event bus, distributed transaction framework, migration, new save schema or MVP expansion.
+
+**Finding:** the design handoff is materially more actionable, but W7 remains IN PROGRESS. The 79/100 documented design-coverage score is unchanged pending a separate re-grade against the existing rubric. Product Owner approval and production evidence remain separate gates.
+
+**Next:** perform the remaining cross-document dependency/reference sweep, verify the field register against every specialist domain's persistence claims, and identify any owner or version conflict not resolved by the new contract. Do not add points solely for this pass; update the rubric only if a criterion's evidence threshold is demonstrably met.
