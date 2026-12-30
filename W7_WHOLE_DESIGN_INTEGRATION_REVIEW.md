@@ -708,3 +708,15 @@ A production chain counts only when its first usable output can be committed bef
 This is a director-selected Proposed fairness/sufficiency rule. It makes 'reachable path' quantitatively testable while preserving the same fixed starting-home stock and the approved compact-city/scenario structure.
 
 **Validation boundary:** static contract review only. No authored seed, route graph or source placement set is yet complete, so the new threshold has not been run against real seeds. No runtime or playtest was performed.
+
+---
+
+## 29. Local barter valuation and negotiation closure — Proposed
+
+Economy §11.2.1 now supplies a bounded qualitative exchange-evaluation contract without creating a currency or a global numeric price. Essential-consumable availability is derived from forecast coverage and the existing reserve thresholds: Critical below the 2-day protected reserve; Scarce from 2 to less than the 3-day operating target; Limited from 3 to less than 5 days; Common at 5 days or more. Non-consumable capability items use active service dependency and the count of accessible usable alternatives.
+
+Trade evaluation first applies hard constraints (authority, unreserved stock, condition, compatibility, route/custody and protected reserve). It then assesses each party's local need and surplus. Fair/Favorable/Unfavorable outcomes have explicit meanings; an unfavorable exchange requires a recorded emergency, political or relationship rationale. Trust affects credit/delivery confidence, route risk affects delivery terms, and neither creates stock or silently changes item quantities.
+
+Negotiation is limited to one initial offer and at most one counteroffer. Player-facing output remains qualitative with exact quantities/condition and no universal monetary price. This closes the documentation-level barter evaluation rule; it does not prove economic balance.
+
+**Validation boundary:** design-contract review only. No economy simulation, trade exploit test, balance test, scenario playtest or runtime validation was run. Barter/local-accounting direction remains Proposed pending Product Owner review.
