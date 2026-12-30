@@ -5,6 +5,37 @@
 
 ## Current checkpoint
 
+### Checkpoint AA — Small farmstead level brief and husbandry host anchors (2026-12-30)
+
+**Branch:** docs/documentation-organization-2026-12-29
+
+**Starting verified HEAD:** 24bacd7291a57f07b8a36f789199c1973aa7d51c (Checkpoint Z).
+
+**Work completed:**
+- Added Proposed full-game level brief `level_brief.out.small_farmstead` for the existing `building.def.outskirts.small_farmstead` archetype; no extra building, barn, compound or district.
+- Defined a compact one-floor room/portal graph using existing room archetypes and semantic building-local keys.
+- Proposed one or two garden plot fixture anchors, each backed by a separate Agriculture-owned plot instance and existing garden-plot module definition.
+- Proposed `fixture.husbandry.goat_enclosure` as a base farmstead host fixture for exactly one standard goat group (two goats), subject to actual blockout validation; it is not a construction module.
+- Proposed `fixture.husbandry.poultry_pen_anchor` for the optional poultry-only module, with one standard group (4–6 birds); no module is pre-installed or guaranteed.
+- Reconciled Agriculture and Construction references and updated the module readiness matrix with the garden-plot and poultry-group capacities.
+- Preserved the 18-building and 12-module rosters, 8 FDSU farmstead stock cap, water-source uncertainty, production-water reserves and MVP 0.1 boundary.
+
+**Files changed and commits:**
+- BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md — 5fe34e63bda893b49fc89ef8472f9c883d666f62.
+- AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md — 5f72410141fd3b2853d06d71e49a897344f34c58.
+- CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md — 74107e1c1e395647ca13774180aed65c6213ef15.
+- W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md — 1563a4ae6834a1d3f79d4fb8c7147dbcf279ea67.
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md — dad720692b23dcc9ea80d69cf8d95d63db5ee4f0.
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md — this checkpoint update.
+
+**Validation:** static identity/ownership/scale crosswalk only. Proposed child keys have not been tested against an authored scene, room/portal graph, collision, navigation, containment, save/load or runtime implementation. Exact geometry and physical blockout remain open.
+
+**Score/status:** documented design coverage remains 79/100; W7 IN PROGRESS; full-game design OPEN and NOT 100%. All additions remain Proposed; approved Canon and MVP 0.1 unchanged.
+
+**Unresolved / exact next action:** map the 12 modules against the 18-building archetypes and existing level briefs to distinguish valid candidate hosts from unsupported assumptions. Mark all unbriefed host combinations as unavailable pending authored anchors; do not invent additional building/room types.
+
+---
+
 ### Checkpoint Z — Twelve-module construction content-readiness register (2026-12-30)
 
 **Branch:** docs/documentation-organization-2026-12-29
