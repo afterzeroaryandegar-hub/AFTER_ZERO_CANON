@@ -453,3 +453,22 @@ The first draft of PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md introduced eigh
 **Finding:** treatment-job restoration is now explicitly dependency-ordered and cannot silently reapply an already committed medical outcome. No score increase: exact typed schemas, exhaustive field/reference closure and executable restore/recovery evidence remain open. W7 remains IN PROGRESS; documented design coverage remains 79/100.
 
 **Next:** continue the remaining domain-by-domain identity/version and required/optional reference crosswalk; verify construction output claims and narrative reward transaction references against the final content identity compatibility tuple. Preserve Proposed status and do not change score without criterion-level evidence.
+
+
+### W7 pass 19 — Construction output claims and Narrative reward identity/version crosswalk (2026-12-30)
+
+**Work completed:**
+- Compared the Construction/Crafting work-order contract, Main Quest and Side Quest/Dynamic Event production contracts, Matrix transaction ownership and Persistence compatibility dimensions.
+- Found that “recipe/quest version” wording could conflate an authored definition version with the serialized domain-record schema version and catalog/manifest revision. Clarified the distinction for recipe definitions, main-quest definitions and side-quest/dynamic-event definitions. The exact definition ID/version is now a compatibility reference; record-schema and catalog/manifest versions remain separate dimensions.
+- Clarified that a work order references a stable work-order ID and exact recipe ID/definition version. A construction/crafting output is represented by a stable output claim scoped to its owning work order/project and output entry/stage; it identifies the committed output and provenance, not a second quantity ledger.
+- Tightened the Narrative reward transaction key to include world scope, quest/event instance, exact definition ID/version, outcome ID and stable reward-entry ID. Physical rewards must resolve to one real source lot/stock or one valid unconsumed production/recovery output claim; the same claim cannot be consumed by multiple reward transactions. Non-physical effects reference their owning domain and stable effect reference.
+- Added quest/side-quest/dynamic-event definition version to the Matrix's distinct version dimensions. No new global ID namespace was invented; IDs remain subject to the shared identity contract and domain ownership.
+- MVP scope, save payload and approved MVP restore order remain unchanged. No migration or Canon approval was implied; all full-game contracts remain Proposed.
+
+**Evidence:** CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§5–6, 11–12, 17, 19; MAIN_QUEST_CATALOG.md §§2–2.3; SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md §§3–3.1; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§5.4, 5.6, 5.9, 8.1–8.4; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§8–10; CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md §§6–7.
+
+**Validation:** targeted static cross-document contract review and reference-shape comparison only. No automated validator, runtime, save/load, reward replay, output-claim replay, migration, failure-injection, simulation, playtest, usability or performance test was run. Exact typed schemas and executable invariants remain open.
+
+**Finding:** definition-version/schema-version ambiguity and the missing stable output-claim/reward-entry binding are resolved at documentation-contract level. No score increase: the exact schemas, content validator and executable idempotency/recovery evidence remain incomplete. W7 remains IN PROGRESS; documented design coverage remains 79/100.
+
+**Next:** continue the remaining field-owner register crosswalk for Construction project/module instances, quest/event applied-effect records and their optional/required references. Verify that no optional narrative dependency can silently invalidate a committed physical reward. Preserve Proposed status and MVP behavior.
