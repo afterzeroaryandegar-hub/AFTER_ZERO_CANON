@@ -550,7 +550,7 @@ MVP 0.1 یک Vertical Slice محدود برای حلقه بقاست. طبق MVP.
 
 ---
 
-## 11. Roster authority and scenario continuity crosswalk — PROPOSED
+## 11.1 Roster authority and scenario continuity crosswalk — PROPOSED
 
 The proposed city roster is fixed at three primary communities for the current full-game design baseline:
 
