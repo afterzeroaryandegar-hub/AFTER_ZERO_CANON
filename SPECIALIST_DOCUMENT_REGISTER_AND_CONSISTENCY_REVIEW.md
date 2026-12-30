@@ -4,7 +4,7 @@
 - Review date: 2026-12-29
 - Repository: `afterzeroaryandegar-hub/AFTER_ZERO_CANON`
 - Branch: `gdd/complete-canon-2026-12-29`
-- Root inventory at review: 46 files (33 specialist documents and 13 core/operational documents), including the Persian GDD reading summary and the documentation review/order guide.
+- Root inventory at latest review: 48 Markdown files (33 specialist documents and 15 core/operational documents), including the Persian GDD reading summary, documentation review/order guide, content identity contract and production readiness report.
 - Purpose: maintain the authoritative document map, identify coverage and duplication, record cross-system invariants and separate design readiness from implementation evidence.
 - This register does not approve Proposed documents, change product decisions or expand MVP 0.1.
 
@@ -93,6 +93,8 @@ All documents in Section 2 are **WORKING DRAFT — PROPOSED; NOT CANON**, unless
 | `SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md` | This index and cross-system review | Governance/reference only |
 | `GDD_READING_SUMMARY_FA.md` | Persian reading guide to GDD 1.1; non-authoritative summary | Navigation only; GDD.md remains authoritative |
 | `DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md` | Recommended document reading/review sequence and overlap boundaries | Navigation/workflow guide only; no approval authority |
+| `CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md` | Definition, instance and building-local persistent identity/reference rules | Proposed technical integration contract; no schema or MVP expansion |
+| `PRODUCTION_READINESS_AND_REMAINING_WORK_REPORT.md` | Evidence-based phase status, remaining work, dependencies and completion gates | Status/planning report; not product approval or implementation evidence |
 
 ## 4. Cross-system consistency review
 
@@ -226,7 +228,7 @@ Remaining work is primarily:
 4. reconcile detailed system schemas with the approved technical architecture before implementation;
 5. build executable requirement-to-test traceability and gather target-machine evidence;
 6. define Demo/EA/1.0 milestone content only after playable builds and production capacity are known;
-7. complete the deeper numeric/event/persistence audit and add automated content-ID validation before production data is locked; the first-pass static item/building ID checks are recorded in section 8.
+7. complete the remaining numeric/event/persistence review; the documentation-level ID contract is now recorded, while automated content-ID validation and runtime compatibility evidence remain outstanding.
 
 No new Product Owner question is raised by this register. Existing unresolved items remain in OPEN_QUESTIONS.md.
 
@@ -242,7 +244,7 @@ No new Product Owner question is raised by this register. Existing unresolved it
 
 ## 8. Review limitations and evidence
 
-This revision includes a root inventory check (46 files: 33 specialist documents and 13 core/operational documents), a focused consistency scan across all 33 specialist documents, and targeted reads of the GDD and high-risk cross-document authorities. Corrections were applied where older documents contradicted GDD 1.1.
+This revision includes a root inventory check (48 Markdown files: 33 specialist documents and 15 core/operational documents), six focused semantic-audit phases, a focused consistency scan across all 33 specialist documents, and targeted reads of the GDD and high-risk cross-document authorities. Corrections were applied where older documents contradicted GDD 1.1.
 
 **Cross-document invariants reconciled in this pass:**
 - Fictional, compact city identity; no real-world city/country or elaborate geography required.
@@ -258,7 +260,7 @@ This revision includes a root inventory check (46 files: 33 specialist documents
 
 This remains a focused cross-document alignment pass, not a paragraph-by-paragraph audit of every line in all 33 specialist documents, a source-code audit or a runtime test. Proposed designs remain distinct from approved Canon and implementation evidence.
 
-Remaining review before production lock must verify all numeric rules, stable IDs, content references, persistent fields, transaction contracts and event ownership in greater depth.
+Remaining review before production lock must validate all numeric rules, catalog references, persistent fields, transaction behavior and event ownership with automated checks and runtime evidence. Stable identity/reference shapes are documented in CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md; they are not yet implemented or runtime-validated.
 
 ## 9. Completion statement
 
