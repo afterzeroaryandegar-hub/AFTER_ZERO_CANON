@@ -3136,3 +3136,30 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W4 is a specification-level closeout candidate pending W7 integration; W5 remains open; W7 remains open; overall full-game design is not 100%.
 
 **Exact next step:** begin W7 whole-design integration across product identity, player loop, system ownership, numeric baselines, narrative continuity, world scale, persistence and UX.
+
+
+### Checkpoint BAM — W7 stale catalog count reconciliation (2026-12-30)
+
+**Work completed:**
+- Found stale status statements in the Specialist Document Register and Production Readiness Report claiming 43 item IDs and 27 building definitions.
+- Corrected both to the current active baselines: 50 unique active item definitions with 50 matching weight/stack rows, and 18 active city building archetypes.
+- Clarified that legacy candidate IDs and building room/visual variants do not expand active content rosters.
+- Preserved the authoritative catalogs; only stale summary/status statements were corrected.
+
+**Files changed:**
+- SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md
+- PRODUCTION_READINESS_AND_REMAINING_WORK_REPORT.md
+- FULL_GAME_DESIGN_COMPLETION_AUDIT.md
+- FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md
+
+**Commits:**
+- Register: 4efc34a28480b8156c7ca5710cd814395bb8f2d2
+- Production Readiness Report: f446e74197c9879ebad4dd91e743253da1907e5d
+- Audit: 7f7e6b23949684b280ce5d0c5efb2f1bd5337dc7
+- Recovery: recorded below.
+
+**Validation:** static count reconciliation only; no automated validator or runtime content load.
+
+**Status:** W7 integration has begun. W4 remains a specification-level closeout candidate; W5 remains open; overall full-game design is not 100%.
+
+**Exact next step:** scan remaining governance/status documents for stale content counts, old approval workflow language or conflicting workstream status, then continue W7 product/system integration.
