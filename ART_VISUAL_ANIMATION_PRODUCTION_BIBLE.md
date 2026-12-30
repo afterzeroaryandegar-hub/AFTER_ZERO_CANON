@@ -572,6 +572,43 @@ P0 and early prototypes may use primitive geometry and temporary assets. Placeho
 
 Do not spend time polishing a technical placeholder before the gameplay requirement is validated.
 
+### 16.2 Minimum visual/animation asset manifest — PROPOSED
+
+This is a bounded production mapping for the core gameplay-readable visual set. IDs identify reusable assets, not actors, world instances or persistent gameplay records. Each asset must still receive a production revision, source file, owner, import profile, measured tier, provenance and approval record under §16. The manifest does not imply that any asset file has been created.
+
+| Proposed asset ID | Asset family / required coverage | Gameplay authority and trigger | Required variants / readability | Fallback and production gate |
+|---|---|---|---|---|
+| art.anim.player.locomotion.core.v1 | Player idle, start/stop/turn, walk, fast walk/run if enabled, stealth locomotion | Player/Movement state changes; animation does not own movement | Directional transitions readable from elevated camera; shared base set | Neutral locomotion placeholder; validate root-motion-off movement and collision |
+| art.anim.player.combat.melee.core.v1 | Quick strike, committed strike, shove; anticipation/contact/recovery presentation | Combat action state and hit-window timing | Distinct commitment silhouettes; contact aligns with validated Combat timing | Safe non-damaging placeholder; Combat remains sole hit/damage authority |
+| art.anim.player.combat.firearm.core.v1 | Aim/ready, fire, reload, lower/holster | Weapon/Combat action state | Weapon-family compatible; no model-specific animation proliferation | Static ready pose; weapon event still resolves through Combat |
+| art.anim.player.interaction.core.v1 | Pickup, inspect, open/close, search, use | Interaction owner confirms accepted action | Reach/hand pose variants only where object class requires them | Generic interaction pose; no item transfer from animation event |
+| art.anim.player.injury.core.v1 | Hit reaction, stumble, fall, downed and recovery | Health/Combat result and actor capability state | Broad severity/posture variants; no hidden injury tier | Brief neutral reaction; durable injury remains Health-owned |
+| art.anim.player.terminal.core.v1 | Death/session-end presentation | Survival/Health commits terminal outcome | One readable terminal transition; no alternate gameplay state | Fade/pose fallback; no death inferred from animation |
+| art.anim.survivor.shared.core.v1 | Shared NPC idle, locomotion, work, interact, dialogue/listen, alert/evade | Character task/AI/Dialogue state | Reuse shared skeleton and role-compatible props; identity gesture optional | Shared idle/work fallback; no bespoke animation per NPC |
+| art.anim.survivor.injury.core.v1 | Broad NPC hit, fall, recovery and death presentation | Health/Combat lifecycle result | Shared reusable variants; named characters inherit baseline | Generic reaction; no character death or role transfer inferred |
+| art.anim.zombie.shared.core.v1 | Idle, shuffle, detection/turn, approach, slow pursuit, attack anticipation/contact/recovery, hit, fall/downed/recovery, neutralized | Zombie AI state; attack timing remains AI/Combat-owned | Readable posture/capability silhouettes; zombies never run | Shuffle/idle fallback; never show a successful hit before validation |
+| art.anim.world.door.interaction.v1 | Door/portal open, close, blocked, damaged and broken presentation | Building/Access authoritative portal state | Reuse by portal family; clear open/closed/blocked silhouette | Static state swap; no duplicate access state |
+| art.anim.vehicle.motion.presentation.v1 | Wheel/door/occupant motion cues for three baseline archetypes | Vehicle movement/operational state | Reuse shared rig logic; no new vehicle archetype | Static vehicle body with movement/audio cues; Vehicle owns transform/fuel/condition |
+| art.vfx.combat.hit.feedback.v1 | Hit-confirm, armor/contact and broad impact feedback | Combat validated hit result only | Small effect families by material/damage class; restrained screen clutter | Non-blood impact cue; no VFX-driven damage |
+| art.vfx.world.breakage.core.v1 | Glass/selected fixture/structure break and debris | World/Building commits break state | Bounded debris and persistent broken-state visual | Static broken mesh/state swap; no repeated break event |
+| art.vfx.environment.weather.core.v1 | Rain, storm, snow, fog and wind presentation | Environment weather state | Distance/quality tiers; weather intensity follows authoritative state | Low-cost particles/material state; no gameplay exposure modifier from VFX |
+| art.vfx.interaction.feedback.core.v1 | Contextual highlight, selection and blocked-placement preview | UI/Interaction/Construction state | Shape/value/icon cue in addition to color; accessible contrast | Text/icon state; never color-only |
+| art.env.area-kit.residential.v1 | Residential shell/material/prop family | Authored building and four-area placement | Warm stone, weathered brick, timber; shared modular kit | Neutral material kit; no fifth map area |
+| art.env.area-kit.central-commercial.v1 | Central/Commercial shell/material/prop family | Authored building and four-area placement | Neutral concrete, glass, muted blue-grey signage | Shared neutral kit; no extra commercial district |
+| art.env.area-kit.industrial-services.v1 | Industrial/Services shell/material/prop family | Authored building and four-area placement | Muted steel, charcoal, concrete, localized rust | Shared industrial kit; no factory campus |
+| art.env.area-kit.outskirts.v1 | Outskirts shell/material/prop/vegetation family | Authored building and four-area placement | Dry earth, muted olive vegetation, timber and open-sky blue-grey | Shared outskirts kit; no sprawling compound |
+| art.prop.interactable.common.v1 | Doors, containers, work surfaces, switches and authored access fixtures | Owning World/Inventory/Construction interaction state | Distinct silhouettes and state changes; shared materials/LODs | Static prop plus UI state; no prop-owned gameplay facts |
+
+**Manifest rules**
+- Asset IDs are stable, lowercase, language-independent and versioned independently from gameplay definition IDs and save-record schema versions.
+- An asset may be shared by multiple actors/instances; each placed or spawned instance references the asset ID but does not become the asset's identity.
+- Gameplay authority emits a state/result; the asset presents it. Animation/VFX cannot commit damage, inventory, access, health, construction or vehicle state.
+- The same asset must not be assigned to materially different actions if that causes player misrecognition. Variants are added only for a readable gameplay or production need.
+- Color is never the only signal for threat, damage, selection, access or interaction. Use silhouette, pose, value, shape, iconography and text as applicable.
+- Every asset row remains UNASSIGNED_NOT_SHIP until a source/creator, rights/provenance, production file, import profile, performance measurement, review and approval record exists.
+
+**Production boundary:** the manifest completes the proposed asset-family mapping, not actual modeling, rigging, animation, VFX, licensing, import or performance. No art file or production asset is claimed as delivered.
+
 ## 17. Production workflow and gates
 
 Proposed asset workflow:
