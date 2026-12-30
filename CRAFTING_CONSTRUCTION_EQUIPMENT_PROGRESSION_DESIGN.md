@@ -115,7 +115,7 @@ The full-game baseline uses nine recipe/work-order families. This is a functiona
 - No complex industrial production chains, chemical processing or electronics fabrication.
 - No separate station for each recipe.
 - No recipe that creates infinite fuel, food, medicine, metal or other finite resources.
-- Recipe quantities, work durations and exact input substitutes remain Proposed/Needs Validation and are not invented in this roster.
+- Representative recipe quantities and work durations are proposed in Section 4.2. Exact substitutes and balance validation remain Proposed/Needs Validation; do not add unlisted recipes or item IDs.
 
 ### 4.2 Representative recipe baseline — PROPOSED
 
