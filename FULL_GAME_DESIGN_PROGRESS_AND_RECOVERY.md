@@ -9,9 +9,9 @@
 
 **Repository:** `afterzeroaryandegar-hub/AFTER_ZERO_CANON`  
 **Branch:** `docs/documentation-organization-2026-12-29`  
-**Verified HEAD:** `e5ccf498af3b2fac1293f823cb7b07f29e243f5d`  
+**Verified HEAD after checkpoint-log commit:** `b9ed12c7926b80a1bfa9a0dbbbf60f2184c26c04`  
 **Starting checkpoint:** AM — `eef678e2404b19330d9c19afe86ec312e1c02782`  
-**Branch comparison:** 12 commits ahead, 0 behind Checkpoint AM.
+**Branch comparison:** 13 commits ahead, 0 behind Checkpoint AM.
 
 **Work completed since AM:**
 - Reconciled the legacy Progression §7 taxonomy so personal learned procedures, institutional source records, personal memory/belief, faction reports and authoritative world truth are separate record classes with one owner each.
@@ -22,7 +22,7 @@
 - Corrected Vehicle occupant injury ownership to Survival/Health.
 - Aligned Community's succession/institutional-continuity summary with the distinction between institutional records and each individual's learned KnowledgeState.
 
-**Changed files (8):**
+**Changed source design files (8; plus this recovery log):**
 - `PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md`
 - `CHARACTER_BIBLE.md`
 - `CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md`
@@ -32,7 +32,7 @@
 - `AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md`
 - `VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md`
 
-**Validation:** static document-level review and GitHub compare only. The compare confirms 12 commits ahead / 0 behind AM and the eight files above. Targeted cross-checks found Crafting and Community teaching/task-readiness contracts aligned with Progression's named-actor gates. No code, automated validator, runtime, save/load, transaction replay, failure-injection, balance simulation, playtest, usability or performance test was run.
+**Validation:** static document-level review and GitHub compare only. The compare confirms 13 commits ahead / 0 behind AM; the eight source design files above plus this recovery log are changed. Targeted cross-checks found Crafting and Community teaching/task-readiness contracts aligned with Progression's named-actor gates. No code, automated validator, runtime, save/load, transaction replay, failure-injection, balance simulation, playtest, usability or performance test was run.
 
 **Score/status:** documented design coverage remains **79/100**; W7 **IN PROGRESS**; full-game design **OPEN — NOT 100%**. No score change is justified by consistency corrections alone. Approved Canon and MVP 0.1 remain unchanged; all new full-game ownership refinements remain Proposed.
 
