@@ -1017,23 +1017,26 @@ The catalog does not add:
 
 If an item is not needed for an MVP acceptance criterion, defer it. A candidate catalog row is not implementation authorization.
 
-## 18. Required follow-up data deliverables
+## 18. Versioned data deliverables and owners
 
-This specification establishes schema and candidate vocabulary. Separate versioned data sheets should be produced for:
-1. MVP-only item roster and exact approved effect references;
-2. full food/drink roster and safety/quality profiles;
-3. medical and treatment catalog;
-4. weapon and ammunition catalog;
-5. material/component catalog;
-6. tool/equipment/gear catalog;
-7. recipe input/output catalog;
-8. loot table and district eligibility matrix;
-9. agriculture/animal product catalog;
-10. localization key inventory and asset mapping.
+The existing specialist documents are the authoritative versioned data sheets for their domains. Do not create duplicate data files. A separate machine-readable export is required only when the implementation pipeline needs it, and it must be generated from the owning source.
 
-Each sheet must state revision, owner, approval status, source authority and validation results. Do not combine all balance numbers into this system specification.
+| Data deliverable | Authoritative source | Current status |
+|---|---|---|
+| MVP item subset and approved effect references | This catalog §6.1; Survival §3.8; MVP.md | Minimal subset proposed; Product Owner confirmation remains for physical melee weapon inclusion. |
+| Full food/drink roster and safety/quality | This catalog §§6.6, 8.3–8.4; Survival §3.8; Economy §9.2 | Definitions and proposed profiles exist; balance validation remains. |
+| Medical and treatment catalog | This catalog §6.6; Survival §§3.8, 9.6 | Item identities and ownership rules defined; final review/validation remains. |
+| Weapon and ammunition catalog | Combat §8.6.1; this catalog §6.11 | Five weapon roles, two ammunition families and one-to-one compatibility defined. |
+| Materials and components | This catalog §§6.6, 6.12; Economy §7.1.2 | Shared IDs, units and supply conversions defined. |
+| Tools, equipment and gear | This catalog §§6.6, 8.2; Crafting §4.2 | Roles, condition ownership and repair compatibility defined. |
+| Recipe inputs and outputs | Crafting §4.2 | Nine bounded recipe families and explicit alternatives defined. |
+| Loot table and district eligibility | Economy §§7.1.3–7.1.5; World District §§7.4, 13.2 | Eighteen-archetype stock matrix, deterministic resolver and scenario fairness rules defined; seed simulation remains. |
+| Agriculture and animal products | Agriculture §§6.4, 8.5; this catalog §6.11 | Four crop outputs and two animal-group outputs map to shared IDs. |
+| Localization keys and asset mapping | UX/UI and Art/Visual production documents | Not yet established; remains a production deliverable. |
 
-## 19. Open content work
+Each owning source must retain revision, owner, approval status, authority and validation status. Proposed data remains Proposed until approved through project governance. Do not combine all balance numbers into this catalog or silently fork a second source of truth.
+
+
 
 - Review the 50-definition proposed full-game roster and approve/revise it at the final Product Owner review.
 - Run prototype/loadout tests against the proposed Section 6.12 weights/stacks and Section 8.2 wear thresholds; static sanity checks are recorded in §6.12. Retain condition only on the selected item families.
