@@ -372,6 +372,10 @@ When a specialist dies or is absent:
 - work orders may pause, reassign or fail according to capability requirements;
 - the loss should be meaningful but not arbitrarily catastrophic.
 
+### 11.4 Community capability and role continuity
+
+Community capability is a current, evidence-based assessment of available people, their relevant competencies, accessible knowledge, tools, facilities, supplies and time. It is recalculated from those inputs; it is not a permanent faction stat. A community may retain the procedure for a task while losing the only person currently capable of performing it. This distinction must be visible in work-order availability and failure reasons.
+
 ## 12. Teaching and knowledge transfer
 
 Teaching requires a capable instructor and a learner with time and access to the relevant materials. Teaching can transfer foundational knowledge and improve a skill gradually.
@@ -388,10 +392,6 @@ A teaching contract should define:
 
 No instant duplication of specialized expertise. Teaching cannot transfer personal memories, traits, physical ability or unverified beliefs as objective truth.
 
-### 11.4 Community capability and role continuity
-
-Community capability is a current, evidence-based assessment of available people, their relevant competencies, accessible knowledge, tools, facilities, supplies and time. It is recalculated from those inputs; it is not a permanent faction stat. A community may retain the procedure for a task while losing the only person currently capable of performing it. This distinction must be visible in work-order availability and failure reasons.
-
 ## 13. Legacy, death and succession
 
 The approved legacy direction allows continued play through an eligible successor and preserves community history. This progression proposal must support that without creating an automatic transfer of the deceased character's abilities.
@@ -405,6 +405,15 @@ On character death:
 - no skill level is copied merely because the previous character was the leader.
 
 The succession system owns eligibility and character control. This document only defines competency continuity.
+
+### 13.1 Knowledge continuity after death or succession
+
+- The deceased character's personal skill, traits, memories and private relationships remain part of that character's historical record; they are not copied to the successor.
+- The successor retains their own capabilities and may learn from surviving instructors, accessible records, facilities and later experience.
+- A community retains only knowledge that was recorded, taught or otherwise shared through a valid path.
+- A record can preserve a procedure, but cannot preserve the deceased person's tacit judgment, reflexes, experience or personal memory.
+- Institutional records and shared procedures remain subject to loss, damage, access restrictions, obsolescence and contradictory updates.
+- NPC leadership succession transfers defined responsibilities and authority only; it does not transfer the former leader's personal skill, memory, relationships or beliefs.
 
 ## 14. UI and player communication
 
@@ -512,15 +521,6 @@ No skill progression, XP, training, specialization, player class, skill tree, kn
 MVP uses only the direct player controls, movement, interactions, survival needs, basic threat responses and inventory behavior specified in `MVP.md`. Do not add skill modifiers to the MVP merely because this document defines a full-game framework.
 
 If a test requires a deterministic player action, use a fixed baseline rather than an unapproved skill progression layer.
-
-### 13.1 Knowledge continuity after death or succession
-
-- The deceased character's personal skill, traits, memories and private relationships remain part of that character's historical record; they are not copied to the successor.
-- The successor retains their own capabilities and may learn from surviving instructors, accessible records, facilities and later experience.
-- A community retains only knowledge that was recorded, taught or otherwise shared through a valid path.
-- A record can preserve a procedure, but cannot preserve the deceased person's tacit judgment, reflexes, experience or personal memory.
-- Institutional records and shared procedures remain subject to loss, damage, access restrictions, obsolescence and contradictory updates.
-- NPC leadership succession transfers defined responsibilities and authority only; it does not transfer the former leader's personal skill, memory, relationships or beliefs.
 
 ## 18. Open design work
 
