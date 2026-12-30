@@ -302,7 +302,7 @@ Production requires:
 - a valid production task;
 - exposure to interruption, damage, or failure where appropriate.
 
-Do not simulate every work motion. Resolve production in meaningful batches or scheduled work periods. Output is bounded by capacity and inputs. Consumption should be based on actual population present, activity, and the needs model. GDD 1.1 proposes 1 FDSU and 1 WDSU per adult per in-game day; these remain Proposed settlement-level planning units, not a calorie/volume simulation. Avoid precise per-person simulation at distant scales if it provides no gameplay value.
+Do not simulate every work motion. Resolve production in meaningful batches or scheduled work periods. Output is bounded by capacity and inputs. Consumption should be based on actual supported population (present or travelling under the community's supply responsibility), activity, and the needs model. GDD 1.1 proposes 1 FDSU and 1 WDSU per adult per in-game day; these remain Proposed settlement-level planning units, not a calorie/volume simulation. Avoid precise per-person simulation at distant scales if it provides no gameplay value.
 
 ### 5.4.1 Daily supply, coverage and protected reserves — PROPOSED
 
