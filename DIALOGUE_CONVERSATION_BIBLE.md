@@ -729,6 +729,17 @@ Use stable IDs such as:
 
 IDs must not contain translated display text. Retired IDs should not be reused.
 
+### 12.5 Knowledge-effect binding requirements — PROPOSED
+
+The production dialogue schema and validator must distinguish a dialogue information effect from a Character/Progression knowledge acquisition. A line's `knowledge class` and `source` are authoring metadata; they do not by themselves create a holder record or authorize a broadcast.
+
+Every production `InformationGrant` and `InformationCheck` must resolve an explicit typed target and recipient scope:
+- **Claim/report/belief:** identify the information/claim definition ID and version, source/provenance reference, knowledge/claim class, intended recipient character or named institution/faction, and the owner-routed write (Character/Social for personal memory/belief; Community/Faction for institutional report/belief). It must not be converted into authoritative world truth or procedural competence.
+- **Procedural knowledge:** identify the exact knowledge definition ID and version, named recipient character ID, acquisition event ID, valid acquisition method, source/evidence references and world-time/precondition context required by Character/Progression §6.6–§7. A faction/community recipient is not a substitute for one or more named learner records.
+- **Check:** identify the exact target definition/version and the holder/claim scope being queried. A check must not infer possession from proximity, membership, speaker identity, inventory custody or another character's knowledge.
+
+The dialogue/Narrative layer may request an effect and retain its stable effect/provenance reference; only the owning domain commits its record. The same acquisition/effect event may be applied once only. Re-entry, retry, replay and save restore must resolve to the existing committed outcome rather than minting a new acquisition. Missing or incompatible required identity/version/recipient references fail closed without substituting another holder; explicitly optional effects follow their authored fallback. The YAML below remains illustrative, not a frozen wire schema.
+
 ### 12.5 Example neutral schema (illustrative only)
 
 ```yaml
