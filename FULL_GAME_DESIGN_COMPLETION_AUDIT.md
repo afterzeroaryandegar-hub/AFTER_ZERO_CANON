@@ -3253,3 +3253,35 @@ A read-only structural review examined all 18 exported semantic building graphs 
 **Acceptance evidence for closure:** updated Proposed source table and JSON export with matching graph/version references; floor-to-room and vertical-edge parity checks; connected-graph validation for each authored floor instance; explicit optional-node disposition; later placed-instance transforms, collision/navigation, stair clearance, access/egress and camera validation against the actual blockout.
 
 **Score and authority:** this identifies additional semantic-topology work inside the existing W4.2 gap; it does not create new buildings, rooms, floors, MVP scope or approved requirements. No source graph was silently edited. W4.2 remains 2/3; W7.5 remains 2/3; W7.1 remains 3/3; total remains **98/100 documented design coverage**. All affected specifications and exports remain Proposed.
+
+
+## 135. Room-grammar, optional-node and profile-to-graph parity audit (2026-12-31)
+
+A second independent pass compared the 23-room grammar in Building Catalog §7, all 18 §18.11 graph templates, their JSON export, and the §18.10 room/portal planning envelopes. This remains a source-level semantic audit; it does not claim placed geometry or runtime validation.
+
+### Verified coverage
+- The source grammar contains exactly 23 unique room archetype IDs.
+- The 18 graph templates use 21 distinct room archetypes; every used archetype resolves to §7 (0 unknown references). room.bathroom and room.restricted.lab are currently unused, which is not itself a defect.
+- The export contains 98 nodes and 98 portal edges across 18 graphs: 18 exterior-entry edges and 80 internal/site edges.
+- All portal endpoint expressions resolve against the corresponding node qualified-local-key expressions or the explicit exterior endpoint.
+- When connectivity is evaluated using qualified endpoint expressions (rather than the unqualified display keys), 17/18 templates are connected from their exterior entry. The apartment and per-unit row-house expressions resolve; the small-farmstead optional utility node is the sole disconnected node.
+
+### Concrete parity defect
+- **Starting home optional storage:** §18.11 explicitly marks bedroom.storage as an “optional node/edge” and states “storage is optional.” The JSON edge is optional=true, but the JSON storage node is optional=false. This is a direct source/export semantic mismatch. The intended node optionality must be reconciled in the Proposed source table and JSON together; no assumption is made here about whether the room should be mandatory.
+
+### Additional contract ambiguities requiring Proposed reconciliation
+1. **Farmstead utility access:** utility is an optional ROOM_NODE, but no portal edge references it. If instantiated, it is disconnected from the exterior-connected graph. Either define an explicit authored access edge in a new graph revision, or explicitly define the optional node as non-instantiated/non-traversable in this graph version. Do not invent its parent room or connection.
+2. **Room-count envelope semantics:** §18.10 defines room counts as semantic room instances/areas, while §18.11 counts circulation nodes (entry, corridor, stair), service areas and optional nodes in the graph templates. Several profiles cannot be compared unambiguously until the contract states whether circulation nodes, exterior/site endpoints, and instantiated optional nodes count toward the cap. Examples needing reconciliation include the municipal utility (4 mandatory room nodes plus optional staff against a 3–4 room envelope), the agricultural shed and roadside stop (four mandatory room nodes against 2–3 area envelopes), and the small service office (four mandatory plus two optional nodes against a 3–5 room envelope). These are potential profile/template mismatches, not yet grounds to delete rooms.
+3. **Community-shelter room intent:** the profile describes entry, shared living, kitchen, two sleeping rooms and storage, plus an optional treatment/service room. The graph separately defines both shared (room.lobby.shared) and living (room.living), yielding seven mandatory nodes and no optional treatment/service node. Confirm whether both shared spaces are intentional and whether the profile's optional treatment/service area is deliberately omitted.
+4. **Portal-envelope meaning:** §18.10 gives a 1–3 portal envelope, while §18.11 graph edge totals include internal room connections (80 internal edges across the roster). The profile does not define whether its portal envelope counts only exterior access points, all graph edges, or another portal subset. Until defined, comparing the profile number directly to total graph edges would be invalid.
+
+### Proposed remediation order
+- Correct the starting-home storage optionality consistently in §18.11 and the JSON export, with a source/export parity assertion.
+- Decide the farmstead utility node's explicit disposition and graph access semantics.
+- Define room-count inclusion rules and portal-envelope counting rules before changing any archetype's room or edge roster.
+- Reconcile the shelter's two shared-space nodes and optional service-room intent.
+- Add automated checks for room-archetype resolution, optional-node/edge consistency, qualified endpoint resolution, graph connectivity, per-unit namespace expansion, and §18.10 cap interpretation.
+
+**Evidence boundary:** these checks use the current Proposed source table and JSON export only. They do not prove a blockout, floor layout, portal opening, transform, footprint, collision/navigation, capacity or QA acceptance. No source graph, profile, room archetype, MVP scope or Canon decision was changed in this checkpoint.
+
+**Score and authority:** W4.2 remains 2/3; W7.5 remains 2/3; W7.1 remains 3/3; total remains **98/100 documented design coverage**. All findings above remain Proposed/open pending source reconciliation and later placed-instance evidence.
