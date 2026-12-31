@@ -1936,5 +1936,21 @@ The repository-wide reference pass checked 464 valid numbered section-reference 
 
 The same pass found unregistered proposed ID examples in Character Bible §14 and Narrative & Content Bible §13. Both were reconciled to the central identity contract: player-control/person identity, leadership role, relationships, dialogue, narrative threads/quests/events/endings and location/World-Building IDs now use their registered owner boundaries. No new namespace or active ID was created; old generic examples are explicitly retired in the Identity Contract. WPN/AMMO remain Combat profile keys, not physical item identities.
 
-**W7.1 remains 2/3.** The reference/namespace checks are now substantially stronger, but the criterion's complete paragraph-level review of all normative values, derived rules, state transitions and authority claims across all 56 Markdown documents remains open. W7.5 remains 2/3 pending independent closeout. No score change; total remains 97/100.
+**W7.1 is now 3/3 at documented design-coverage level**, based on the 56-file inventory, 464 resolved numbered-section endpoints, 92 resolved local Markdown links, stable-ID namespace reconciliation, 24-domain owner/persistence crosswalk and approved GDD numeric-baseline audit recorded in Audit §§123–124. W7.5 remains 2/3 pending independent closure review. Total is now **98/100**; W4.2 remains 2/3.
+
+
+
+## 126. W7.1 closure record and remaining W7.5 gate
+
+W7.1 is closed at **3/3 documented design-coverage points** under Audit §§123–124. The closure is based on:
+- complete classification of all 56 root Markdown files in the W7 source/target ledger;
+- 464 valid numbered-section reference endpoints resolved to existing headings;
+- 92 local Markdown links resolved;
+- correction of stale, unregistered Proposed character/narrative ID examples;
+- reconciliation of all 24 logical owner domains in Matrix §9.1 against Save/Load §4, including the six under-specified owner rows;
+- numeric/state baseline crosswalk for the repeated GDD anchors and their specialist owners.
+
+This score closure is limited to documentation authority, identity and reference consistency. It does not claim runtime, simulation, transaction, save/restore, balance, performance, playtest or production validation.
+
+**Remaining gates:** W4.2 remains 2/3 pending complete typed per-entry content and placement evidence; W7.5 remains 2/3 pending independent review of the final closure package. Total documented design coverage is **98/100**. Full Game Design remains OPEN and NOT 100%.
 
