@@ -3502,3 +3502,32 @@ Re-read the current version-1 JSON and resolved per-unit symbolic endpoint expre
 - The farmstead isolated optional node is an actionable graph issue, not a runtime failure; a later controlled graph revision is required before blockout acceptance of that optional room.
 - Static endpoint/connectivity inspection only. No Python, Godot, navigation bake, camera test, geometry test or runtime performance validation was executed.
 - W4.2 remains 2/3; W7.5 remains 2/3; W7.1 remains 3/3; total remains **98/100 documented design coverage**.
+
+
+## 143. Farmstead optional utility disposition and dimensional authoring contract (2026-12-31)
+
+### Farmstead utility candidate disposition
+The isolated optional node in `building.def.outskirts.small_farmstead` is now explicitly treated as a deferred, non-instantiated candidate for the current proposed v1 placed instance:
+- The graph template still contains the optional `utility` ROOM_NODE referencing `room.laundry.utility`, but it has no incident portal and is not part of the stable child-key list in level brief §10.8.
+- The v1 placed farmstead must omit this room node entirely. No room instance, door, portal, fixture anchor, traversal path or utility-service capability may be inferred from the candidate.
+- Reconsideration requires a separately versioned graph revision that defines its function, stable child key, portal endpoints, ownership and QA route.
+- The level-brief acceptance text and §10.25 risk matrix now state this disposition. The graph JSON was intentionally not changed; the isolated optional template node remains visible for traceability and is not accepted as a placed room.
+- This resolves the current blockout instruction without inventing an edge or silently changing graph topology. It does not claim that the candidate node has been removed from the proposed template.
+
+### Dimensional authoring contract
+Added §10.26 to the building/level-brief source. It defines the required measurement basis and clearance derivations for:
+- actor collision envelopes and safety margins;
+- door clear width/height and corridor pinch points;
+- single-actor and two-actor passing;
+- turning/junction envelopes and door-to-corner/door-to-door spacing;
+- interaction approach and usable room area;
+- ceiling/headroom, floor elevations, stairs, ramps and thresholds;
+- exterior approach/retreat and the evidence package for each blockout variant.
+
+The formulas are relational (for example, doorway clear width derives from the largest applicable actor collision diameter plus margins), not fabricated metre values. Existing authoritative sources require widths and turning clearances to support the actual collision capsule, and require floor transitions/navigation links to be explicit. They do not establish a numeric player capsule, zombie capsule, door width, corridor width, stair rise/run, floor height or approved camera zoom range. Zombie navigation guidance also requires physically valid paths and explicitly prohibits window entry; no universal barrier-pressure threshold is approved. Therefore numeric geometry remains Proposed until the owning movement/collision specifications and a versioned blockout provide measured values.
+
+### Validation and authority boundary
+- Static source review only; no graph JSON or room-archetype grammar changed.
+- No numeric metre values, dimensions, collision profiles, movement capabilities, camera limits, room count, MVP scope or runtime behavior were invented or approved.
+- No Python/Godot, collision, navigation-bake, camera, blockout or performance validation was executed.
+- Coverage remains **98/100**; W4.2 remains 2/3, W7.5 remains 2/3, W7.1 remains 3/3.
