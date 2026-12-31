@@ -2238,3 +2238,8 @@ Compared `DECISIONS.md` current Approved/Open entries and governance rules with 
 ## 147. P0 execution-plan status chronology clarification (2026-12-31)
 
 The §12 interim “NEEDS WORK” status in `P0_EXECUTION_PLAN.md` was clarified as historical and superseded by the subsequent lifecycle/source-review/final-integration evidence in §§13–15. Current P0 Foundation status remains COMPLETE; MVP 0.1 remains separate and incomplete. No benchmark result or acceptance evidence was modified. This is a bounded document-status reconciliation, not a new runtime test or full semantic audit. W7.5 remains 2/3; documented design coverage remains 99/100.
+
+
+## 148. P0 plan temporal-status reconciliation (2026-12-31)
+
+The opening of `P0_EXECUTION_PLAN.md` was clarified: its no-completion statement described the document at creation, while later §§3–15 record the completed P0 Foundation evidence. Current P0 status is COMPLETE for its defined scope; MVP 0.1 remains separate and incomplete. No test was run and no evidence was changed. This is a bounded status chronology correction. W7.5 remains 2/3; documented design coverage remains 99/100.
