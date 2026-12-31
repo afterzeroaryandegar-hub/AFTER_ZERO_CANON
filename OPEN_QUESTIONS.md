@@ -88,3 +88,15 @@
 2. هر تعارض باقی‌مانده میان GDD، اسناد تخصصی، ثبت کاتالوگ و گزارش‌های وضعیت را با کوچک‌ترین اصلاح مستند برطرف کن؛ تصمیم‌های Proposed را بدون تأیید مالک محصول به Canon تبدیل نکن.
 3. موارد باقی‌مانده مربوط به ترجمه، دارایی‌ها، هندسه واقعی، نمونه‌سازی، تست و عملکرد را فقط به‌عنوان دروازه‌های تولید/اعتبارسنجی جداگانه نگه دار؛ در مرحله فعلی آن‌ها را اجرا نکن.
 4. پس از رسیدن به 100/100 طراحی مستند، بسته نهایی GDD و فهرست تصمیم‌های Proposed برای بازبینی مالک محصول آماده شود.
+
+
+## 6. W7.5 final closeout requirements (2027-01-01)
+
+Current documented coverage is 99/100: W7.1 = 3/3, W4.2 = 3/3, W7.5 = 2/3. W7 §190 and FULL_GAME_DESIGN_COMPLETION_AUDIT.md §186 now assemble the immutable evidence index and the accepted/proposed/open/deferred disposition matrix.
+
+Two requirements remain before 100/100 can be claimed:
+
+1. **Focused documentation validator execution:** run `validate_gdd_content_crosswalks.py` against a complete checkout of the current branch. The script is a read-only static checker over 18 Markdown inputs and four Proposed JSON exports; it does not run Godot, gameplay, simulation, balance, geometry, save/load or performance tests. Preserve the exact command, stdout, stderr and exit code. The script has been inspected but has not been executed. Execution requires a complete checkout in an authorized Python environment.
+2. **Independent reviewer conclusion:** a reviewer separate from the author must evaluate the W7 §190 evidence index and disposition matrix against the explicit W7.5 criteria and record PASS/FAIL/deferred findings with immutable source refs. The authoring assistant cannot self-certify independence.
+
+These are documentation closeout gates, not a request to run Godot or gameplay tests. P0 historical evidence remains separate from MVP 0.1 acceptance; all MVP-AT cases remain Planned/Not Run. Proposed content and production evidence remain unapproved until their stated owners complete review.
