@@ -2184,3 +2184,14 @@ The current 62-file reference review has begun against actual target-document he
 Two invalid formal references were corrected in the Audit: the nonexistent `MVP_VERTICAL_SLICE_LEVEL_DESIGN_BRIEF.md §0` is now identified as the opening preamble plus §1; the nonexistent `DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md §4.2` is corrected to §2, Stage G. The Audit's merged historical progress headings contained duplicate sibling numbers 3.10, 3.11, 3.20, 3.21, 3.24–3.29 and a nested duplicate 4.1. Later duplicate prefixes were removed while preserving the text and chronological order; the soundscape authority citation now names its distinct entry rather than using an ambiguous duplicated section range.
 
 This is a targeted verified subset, not a claim that every explicit section reference across all 62 files is complete. The remaining task is to finish source/target validation for all current citations and reconcile any further real defects. No Canon, MVP, owner, gameplay numeric, content ID or save schema changed; no runtime or production test was executed.
+
+
+## 141. W7.5 current 62-file numbered-heading identity cleanup (2026-12-31)
+
+A same-level numbered-heading collision scan across the current 62 root Markdown files found four further collisions in three source documents, in addition to the earlier Audit progress-log duplicates. All were corrected without changing body content:
+- Faction Simulation: the later proposed player-facing relationship visibility/escalation heading no longer repeats §6.3; §6.3 remains Diplomacy and interaction.
+- QA Plan: the later Future content compatibility heading no longer repeats §8.3; §8.3 remains Full-product community transition persistence cases.
+- Save/Load: the later Deleted or retired content heading no longer repeats §9.4; §9.4 remains Required-reference resolution and compatibility outcomes, which is the intended W7 citation.
+- Save/Load: the later Shipment and manifest restore reconciliation heading no longer repeats §11.3; §11.3 remains the typed transaction record/operation-payload contract cited by W7 and Audit.
+
+These are heading-identity corrections only. They preserve all text and proposed status; no schema, persistence behavior, Canon or MVP rule changed. The scan is a structural duplicate-heading check, not proof that every section citation and paragraph use-site is semantically correct. W7.5 remains 2/3 and total documented design coverage remains 99/100.
