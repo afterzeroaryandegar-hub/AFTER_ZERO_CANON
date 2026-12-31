@@ -2888,3 +2888,20 @@ A targeted read-only comparison fetched the current Narrative & Content Bible, C
 
 **Exact next action:** continue the exhaustive registered-source sweep beyond the targeted narrative/identity set; enumerate all global IDs and references across the 56 Markdown files, validate section anchors and Proposed/Approved/Unknown status ownership, then run the full focused validator on an actual repository checkout. Keep W4.2's per-entry typed-field and placement-evidence gap separate from W7.1/W7.5 closure.
 
+
+
+## 119. W7.1 explicit section-reference validation in the integration ledger — partial, no score change
+
+A targeted section-reference pass checked the explicit numbered references recorded in W7 §118 against the actual heading structure of their target documents. The pass evaluated 166 extracted reference occurrences. Three apparent `BIBLE.md` matches were parser fragments of the mixed-case filename `AUDIO_MUSIC_SOUNDscape_BIBLE.md`, not missing repository files. The remaining 163 references targeted 43 real Markdown files.
+
+- 156 numbered-section reference occurrences resolved to an existing numbered heading at the cited start/end section.
+- Seven occurrences were not valid numbered section anchors: they referred to DECISIONS.md, MVP.md, README.md and ROADMAP.md, whose headings are unnumbered. These are whole-document authority references, not missing content.
+- W7 §118 was corrected to cite DECISIONS.md, MVP.md, README.md and ROADMAP.md as whole documents instead of inventing numbered sections.
+- No unresolved numbered section anchor remained in the checked W7 §118 reference set after that correction.
+
+A separate targeted sweep across 16 specialist/owner sources checked 41 additional explicit section-reference occurrences against their target headings; no unresolved section was found in that subset.
+
+**Limit:** this is a W7-ledger and selected owner-source section-reference check. It is not yet a repository-wide scan of every explicit section mention, plain-text anchor, Markdown link anchor or paragraph-level authority claim across all 56 Markdown files. It does not prove that every normative value or stable-ID use is correctly owned.
+
+**Score/status:** unchanged at **97/100**. W7.1 remains 2/3 pending exhaustive paragraph-level authority/reference and ID-use closure; W7.5 remains 2/3 pending independent closeout; W4.2 remains 2/3 pending per-entry content-field and placement evidence. No Canon or MVP change.
+
