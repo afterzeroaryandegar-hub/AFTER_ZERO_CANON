@@ -2935,3 +2935,21 @@ This aligns the summary persistence registry with the existing Matrix owner regi
 
 **Verification boundary:** exact wording of the six edited Save/Load owner rows was re-read against Matrix §9.1. This is a targeted owner-field reconciliation only. The complete 56-file paragraph-level authority/value/ID/state-transition sweep and W7.5 independent closeout remain open. W7.1 remains 2/3; W4.2 remains 2/3; W7.5 remains 2/3. Total remains **97/100**.
 
+
+
+## 121. W7.1 Matrix-to-persistence field-family reconciliation — partial, no score change
+
+A direct field-family comparison of CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §9.1 against SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §4 found under-specified persistence owner rows for World/Building, Community/Faction, Crafting/Production, Construction/Building, Agriculture/Husbandry and Narrative. The Matrix already declared these as Proposed logical fields, but the Save/Load owner summary did not expose several of the same references and lifecycle records.
+
+**Correction:** Save/Load §4 now explicitly carries the matching logical field families:
+- World/Building: placed graph ID/version, room/portal/fixture local-key references, placed-anchor identity/frame/transform, mutable portal/fixture state, capacity-instance refs and structural deltas; immutable graph definitions remain content-owned.
+- Community/Faction: institutional source/access records and provenance-bearing faction report/belief records.
+- Crafting/Production: exact recipe ID/version/catalog tuple, typed input requirement refs, output claim and target-effect ref.
+- Construction/Building: exact project/module/repair-profile references, host-anchor and placed-module refs, diagnosis/fault records and repair transaction.
+- Agriculture/Husbandry: plot and crop/animal definition refs, growth/care state, production-job and single-use output claims.
+- Narrative: quest/event instance and definition/version refs, objective/resolution, reward-entry/transaction refs and applied-effect/provenance index.
+
+This aligns the summary persistence registry with the existing Matrix owner register without promoting Proposed contracts to Canon or expanding the approved MVP save envelope. Immutable content definitions remain outside mutable save state; domain owners retain their single-writer boundaries.
+
+**Verification boundary:** exact wording of the six edited Save/Load owner rows was re-read against Matrix §9.1. This is a targeted owner-field reconciliation only. The complete 56-file paragraph-level authority/value/ID/state-transition sweep and W7.5 independent closeout remain open. W7.1 remains 2/3; W4.2 remains 2/3; W7.5 remains 2/3. Total remains **97/100**.
+
