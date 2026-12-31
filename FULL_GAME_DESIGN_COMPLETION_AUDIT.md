@@ -3674,6 +3674,7 @@ Completed a cross-document review of all 18 proposed version-1 building graph de
 - Every graph has exactly one explicit world-exterior ingress edge.
 - Farmstead and garage additionally represent a yard/site endpoint; these endpoints are not room nodes and must not be counted as interior rooms.
 - Symbolic per-unit references in row-house and apartment graphs must be expanded through stable unit keys; literal placeholder strings are not treated as missing endpoints.
+- Optional-node integrity: 17 optional room nodes were found; 16 have matching optional portal edges, while the farmstead utility candidate is the sole isolated optional node. The small service-office corridor/office.b pair must remain a paired variant.
 - Prior symbolic connectivity inspection remains applicable: 17/18 templates have their intended traversable component connected. The farmstead's optional `utility` room remains isolated and is excluded from the v1 placed instance.
 - The audit identifies semantic or representation decisions before blockout: municipal utility `utility` room role; agricultural shed `work` role and bay/storage split; roadside service `service` role and stock relationship; hardware optional service-node role; large-shell exterior-envelope vs traversable-room representation; watch-post combined/separate shelter/post variant; apartment two-room lower-profile variant mismatch.
 
