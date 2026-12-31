@@ -238,8 +238,8 @@ These ranges are for sensitivity testing, not a guarantee that every combination
 | Parameter | Initial candidate | Exploration range | Status |
 |---|---:|---:|---|
 | Perspective vertical FOV | 50° | 45–55° | Proposed; technical architecture currently identifies perspective Camera3D as the first comparison baseline |
-| Follow distance | 9.0 m | 7.0–12.0 m | Proposed |
-| Camera elevation above horizontal | 42° | 35–50° | Proposed |
+| Follow distance | 12.0 m | 8.0–16.0 m | Proposed; aligned with GDD §19.3.1 starting value/range |
+| Camera elevation above horizontal | 50° | 45–55° | Proposed; aligned with GDD §19.3.1 camera-angle baseline; FOV remains a separate parameter |
 | Follow smoothing time constant | 0.18 s | 0.12–0.30 s | Proposed; avoid input-lag sensation |
 | Rotation | Full 360° | Fixed by current design direction | Existing direction; numeric speed/sensitivity still tunable |
 
