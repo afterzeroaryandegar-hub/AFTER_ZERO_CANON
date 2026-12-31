@@ -2131,3 +2131,22 @@ Findings:
 
 ### Disposition
 This fifth post-baseline source-owner review is complete. No placed fixture, module, collision/navigation, reachability, interaction arbitration, container transaction, save/restore, performance test or blockout was executed. No MVP scope or approved product decision changed. W7.5 remains 2/3 and total documented design coverage remains 99/100. One of six post-historical-baseline documents remains: `BUILDING_PORTAL_ACCESS_EGRESS_PERSISTENCE_AUDIT.md`.
+
+
+## 137. W7.5 bounded source-owner review — Building Portal, Access-State, Egress & Persistence Audit (2026-12-31)
+
+### Review scope and authority cross-check
+The complete BUILDING_PORTAL_ACCESS_EGRESS_PERSISTENCE_AUDIT.md was reviewed against the proposed graph JSON, level-brief catalog §§10.24–10.29/18.11, Building Access/Destruction §§5, 7–8, 10, 17 and 21–25, Actor Movement/Collision/Camera Profile §§5–7, the blockout-readiness audit, Save/Load §§3–5, MVP and QA §13.3.
+
+Findings:
+- Independently recomputed topology using qualified endpoint expressions and one representative stable unit key. Results match the audit: 18 graphs, 98 total edges, 82 mandatory edges, 18 exterior ingress edges, 77 mandatory bridges, 14 RESTRICTED annotations, 84 null access-condition values and one mandatory cycle in the small farmstead. All 18 exterior ingress edges are bridges.
+- Confirmed the graph's qualified apartment-unit expressions are required for correct analysis. The graph is undirected only for abstract topology; it does not encode traversal direction, a placed door, collision, actor permission or safe physical egress.
+- Catalog §18.11 explicitly distinguishes a semantic graph edge from a placed portal whose access state, collision/navigation and egress have been validated. Building §§8 and 10 maintain canonical access state separately from animation, and require explicit traversal links and bounded navigation reconciliation.
+- Confirmed that null access condition is unspecified, not Open/public; RESTRICTED is an annotation, not a lock/key/tool profile. No invented access requirement or initial state was introduced.
+- Actor Profile and level-brief dimensional contracts support the audit's requirement for measured actor envelopes, door/corridor clearance, approach, turning, stairs and return routes. All proposed margins/dimensions remain unapproved until profile-owner review and versioned blockout testing.
+- Save/Load and Building §17 ownership align on exact building/definition identity, authoritative portal/damage deltas, owner-separated loot references, restore ordering and idempotency. Transient animation, camera fade and derived navigation caches remain excluded from durable state.
+- QA §13.3 already provides 18 BLD-ACCESS archetype tests and eight BLD-PERSIST global tests. These are Proposed full-product cases, not executed evidence. MVP scope remains unchanged.
+- Expanded the audit source list and added explicit source-owner reconciliation plus independent recomputation results. No graph, portal, access state, lock rule, alternate exit, dimension, save schema, MVP or Canon decision changed.
+
+### Disposition
+This sixth and final post-baseline source-owner review is complete. No physical blockout, collision/navigation, AI traversal, door interaction, save/load, Godot/Python execution or performance benchmark was performed. All six post-historical-baseline documents have now been reviewed at source-content level. W7.5 remains 2/3 and total documented design coverage remains 99/100; this review does not itself satisfy the remaining W7.5 evidence gate.
