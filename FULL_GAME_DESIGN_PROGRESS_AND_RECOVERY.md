@@ -6851,3 +6851,18 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Validation boundary:** reconciled the formal W7.5 acceptance checklist against W7 §§118, 131, 138–144 and DG-52. No gameplay/design decision, Canon, MVP, Proposed value, save schema, migration or implementation authorization changed. No Python, Godot, runtime, simulation, playtest or production test was run.
 
 **Next action:** continue the bounded W7.5 use-site closure, starting with TR-* truth-record references and narrative-content ID families; then complete the current-package citation-endpoint sweep. Do not change the 99/100 score until every W7.5 criterion has explicit, verified evidence.
+
+
+### Checkpoint DG-54 — TR truth-record identity/use-site audit (2026-12-31)
+
+**Result:** the exact `TR-###` identity/use-site audit is complete for the current root package. W7.5 overall remains OPEN at 2/3; documented design coverage remains 99/100.
+
+**Inventory and scan:** verified the current root contains 62 Markdown files and five non-Markdown artifacts. Scanned all 67 root files for literal `TR-###` identifiers. The Truth Ledger owns exactly 15 IDs (`TR-001`–`TR-015`); the only external exact-ID occurrence is `TR-015` in this Progress/Recovery log as a historical status note. No concrete TR ID is consumed by other authored content. The Identity Contract §3.2 and Narrative Bible §13 declare the generic family/provenance contract but do not instantiate individual TR IDs. No unowned, ambiguous, alias, retired or dangling exact-ID use-site was found.
+
+**Source corrections:** `WORLD_TIMELINE_TRUTH_LEDGER.md` now points TR-008 to the approved zombie-species diversity decision in GDD §9. TR-014 now accurately records the already-approved compact fictional-city direction under DECISIONS D-014, replacing its stale UNKNOWN wording. The ledger rows are ordered TR-001 through TR-015. TR-012/013 remain UNKNOWN and TR-015 remains PROPOSED.
+
+**Files updated:** `WORLD_TIMELINE_TRUTH_LEDGER.md`; `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md` (§118 status row and new §173); and this Progress/Recovery log.
+
+**Validation boundary:** static source/consumer scan only. No new Canon/product decision was made; TR-014 reflects existing D-014. No gameplay, MVP, save-schema, migration or implementation authorization changed. No Python validator, Godot/runtime test, simulation, playtest or production validation was run.
+
+**Remaining W7.5 work:** complete the broader narrative content-level ID consumer/use-site classification (beyond TR records), then finish exhaustive current-package citation/section-endpoint reconciliation. Do not update the 99/100 score until all remaining W7.5 criteria have explicit verified evidence.
