@@ -6446,3 +6446,20 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Scope/verification:** Documentation/interface and Proposed full-product QA definitions only. No Canon, MVP, crop roster, yield, irrigation quantity, rainfall offset, save schema or gameplay value changed. No Python, Godot, runtime or production test was executed. This bounded review does not satisfy the full 62-file paragraph-level assurance. W7.1 remains closed 3/3; W7.5 remains 2/3; total design coverage remains 99/100.
 
 **Next bounded unit:** review the weather-to-storage/spoilage and environment-to-navigation/travel consumer chains, ensuring environment conditions remain inputs and dependent systems own their respective outcomes without duplicate freshness clocks, route penalties or regional effects.
+
+
+### Checkpoint DG-31 — storage freshness and weather-route journey ownership review (2026-12-31)
+
+**Reviewed:** ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md §§9.1–9.4/16.4/17.1–17.6; ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md §§7.2–7.4/9/14–15; ITEM_RESOURCE_CONTENT_CATALOG.md §§8.3–8.4/9.1.1/9.3/14; VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §§3/9/13/15.1; WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §§8.1/10/14–17; WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md §§4.1–4.3/16.4.
+
+**Finding and correction:** Catalog Framework §7.3 conflicted with Economy §9.2/§17.6 and Catalog §8.4/§14 by assigning authoritative perishable freshness to Inventory. Corrected the framework: Economy/Storage owns one perishable food-batch freshness/safety state, exposure accumulator and spoilage transition, advanced from authoritative SimulationClock across all custody locations. Inventory owns physical quantity/custody and non-food item condition; carried food holds only a reference to the Economy-owned batch state. This resolves the duplicate-clock/authority conflict without changing existing values.
+
+**Other owner-chain result:** Environment supplies weather/surface conditions; World/District owns route topology/version; Navigation/Regional Simulation resolves traversability/estimates; Logistics commits persistent journey progress; Vehicle owns vehicle state and reports local movement. The same journey cannot advance in local and abstract regional modes during one interval.
+
+**QA:** QA §6.5 adds Proposed full-product tests LOG-ENV-001..003 for freshness across custody/storage/power/save transitions, spoilage and partial-shipment reconciliation, and weather-sensitive route/journey handoff idempotency.
+
+**Commits:** Catalog Framework `b5bf3aa051e4ba662992085b7de685558753dbc6`; QA `4f2c6491f129d521ae8b88a94136bcf94e44a26a`; W7 `5a2b74978bb4ecec425147cc46278aacb364f2db`; Audit `9c536829d3990b93ea54cbb448de79cb3bac45da`.
+
+**Scope/verification:** Documentation ownership reconciliation and Proposed full-product QA definitions only. No Canon, MVP, freshness durations/rates, vehicle balance, route topology, save schema or gameplay values changed. No Python, Godot, runtime or production test was executed. This bounded review does not satisfy the full 62-file paragraph-level assurance. W7.1 remains closed 3/3; W7.5 remains 2/3; total design coverage remains 99/100.
+
+**Next bounded unit:** review water/food stock lifecycle and logistics manifest/custody crosswalk, specifically ensure Agriculture production claims, Economy stock, Inventory custody and Logistics shipment quantities remain a single physical quantity through split batches, partial delivery, return and restore.
