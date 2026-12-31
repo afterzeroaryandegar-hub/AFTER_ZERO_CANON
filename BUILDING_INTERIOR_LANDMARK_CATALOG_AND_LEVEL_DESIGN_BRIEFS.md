@@ -615,7 +615,7 @@ This table is a risk-based test focus, not a statement that any route, camera re
 ### 10.26 Dimensional authoring and clearance contract — Proposed
 
 **Numeric proposal boundary:** the initial values in §11 of the actor-profile contract are prototype hypotheses only. They do not authorize final door, corridor, room, stair, ceiling or exterior dimensions. Apply the §10.26 derivation only after the actor profile and traversal tests pass.
-**Actor-profile authority:** derive all actor dimensions and movement limits from `ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md` and the versioned profiles owned by Player/Movement, Zombie AI, NPC/Movement and Camera/Presentation. The contract currently defines ownership, evidence-backed capabilities, formulas and validation gates; it intentionally supplies no numeric actor or camera values.
+**Actor-profile authority:** derive actor dimensions and movement limits from `ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md` and the versioned profiles owned by Player/Movement, Zombie AI, NPC/Movement and Camera/Presentation. That contract now contains an initial numeric tuning hypothesis in §11, but every such value is explicitly **PROPOSED / NOT CANON**; no approved actor or camera profile exists yet.
 
 This section defines how building dimensions are to be derived and measured. It deliberately does not assign unsupported metre values: the authoritative player, zombie and survivor collision envelopes, movement capabilities and approved camera limits must be available before numeric dimensions can be frozen. All formulas below are design constraints for blockout, not measured or runtime-validated values.
 
@@ -685,6 +685,62 @@ Every building variant submitted for acceptance must include:
 
 
 
+### 10.27 Provisional dimensional envelope schedule — PROPOSED / NOT CANON
+
+**Purpose and boundary:** translate the actor contract's initial §11 collision-radius hypotheses into a reproducible first blockout sensitivity schedule. This is a calculation aid, not a building standard, approved actor profile, final door/corridor dimension, or runtime result. It does not supersede §10.26's profile ownership, evidence package or numeric-freeze gate.
+
+#### A. Inputs and calculation rules
+
+The schedule uses only the §11.1 candidate standing horizontal radii:
+- Player: 0.34 m radius, therefore 0.68 m candidate diameter.
+- Functional zombie: 0.36 m radius, therefore 0.72 m candidate diameter.
+- Survivor NPC: 0.34 m radius, therefore 0.68 m candidate diameter.
+
+For sensitivity planning only, evaluate a per-side clearance margin **M** at 0.05 m, 0.075 m and 0.10 m. For two-actor side-by-side passing, use a provisional separation variable **S = 0.10 m** as one test point; it is not an approved avoidance distance. The formulas are:
+- Single actor: **W = D + 2M**.
+- Two actors passing: **W = D1 + D2 + S + 2M**.
+
+The margins and S are deliberately introduced as test variables because neither is approved by the actor contract. Re-run the schedule if the profile owner changes any radius, posture, tolerance or separation assumption. These calculations assume horizontal circular envelopes in a straight, level passage; they do not prove turning, diagonal entry, door-leaf clearance, avoidance, slope, stair or interaction feasibility.
+
+#### B. Calculated straight-passage sensitivity schedule
+
+| Test envelope | M = 0.05 m | M = 0.075 m | M = 0.10 m | Interpretation |
+|---|---:|---:|---:|---|
+| Player alone (D = 0.68 m) | 0.78 m | 0.83 m | 0.88 m | Candidate straight clear width only |
+| Functional zombie alone (D = 0.72 m) | 0.82 m | 0.87 m | 0.92 m | Largest current candidate single-actor envelope |
+| Survivor alone (D = 0.68 m) | 0.78 m | 0.83 m | 0.88 m | Candidate straight clear width only |
+| Player + zombie passing (D1 + D2 = 1.40 m; S = 0.10 m) | 1.60 m | 1.65 m | 1.70 m | Opposing traffic test fixture |
+| Player + survivor passing (D1 + D2 = 1.36 m; S = 0.10 m) | 1.56 m | 1.61 m | 1.66 m | Shared-route test fixture |
+| Zombie + survivor passing (D1 + D2 = 1.40 m; S = 0.10 m) | 1.60 m | 1.65 m | 1.70 m | Shared-route test fixture |
+
+Values are rounded to the nearest 0.01 m and are direct arithmetic from the stated candidate inputs. They are not recommended final widths. A nominal opening must be wider whenever the door frame/leaf, handle, wall returns, approach angle, collision implementation, local avoidance or required interaction envelope reduces usable clearance. A passing-width calculation must not be used to imply that the MVP requires simultaneous NPC traffic.
+
+#### C. Blockout test classes and required evidence
+
+| Test ID | Route / spatial class | Minimum setup | Acceptance evidence (not presumed passed) |
+|---|---|---|---|
+| BLD-CLR-001 | Single-actor doorway and corridor | Largest applicable profile; narrowest portal and pinch point | Measured effective clear width/height, collision overlay, traversal both directions |
+| BLD-CLR-002 | Player–zombie opposing passage | Both candidate profiles; straight and offset approach | Repeated opposing trials, contact/deadlock count, minimum separation and route trace |
+| BLD-CLR-003 | Player–survivor shared passage | Only where survivor traffic is authored | Same evidence as BLD-CLR-002; record whether passing is actually required by the design |
+| BLD-CLR-004 | Tight turn / door-to-corner | Largest applicable profile; 90-degree turn and door approach | Swept-envelope overlay, approach/stop/turn trace, no trapping or wall penetration |
+| BLD-CLR-005 | Door leaf and adjacent portal interaction | Two nearby doors in restrictive/open states | Door-leaf collision sweeps, interaction reach, no overlapping access states |
+| BLD-CLR-006 | Fixture interaction and mandatory egress | Room's functional fixtures and interaction anchors | Fixture/access overlay plus continuous egress trace; no fixture blocks required exit |
+| BLD-CLR-007 | Threshold / ramp / stair landing | Profile-specific step and slope limits | Measured rise/run/grade, landing and headroom sections, ascent/descent/turn evidence |
+| BLD-CLR-008 | Exterior approach and retreat | Interior threshold, exterior approach, yard props and relevant door states | Continuous route trace with no prop-created pinch point or one-way trap |
+| BLD-CLR-009 | Camera readability in constrained interior | Supported camera rotation/distance range once owned | Recorded view sweep showing player, threat, portal and interaction remain locatable; no collision inference |
+
+For every applicable test, record: building graph ID and placed-variant ID; stable room/portal IDs; actor profile ID/version and posture; door state; blockout revision; measured clear dimensions; margin and separation inputs; route direction; camera configuration where relevant; engine/build hash; test date; pass/fail/not-run; evidence link; defect ID and owner. Mark a test **NOT APPLICABLE** only with a reason tied to the actual authored route/traffic model.
+
+#### D. Interpretation and freeze gates
+
+1. Use the table to select a small, representative blockout test set; do not multiply every actor, margin and geometry endpoint into an unbounded test matrix.
+2. Test the largest applicable actor first for single-file routes, then test only the opposing traffic pairs that the building's authored use actually requires.
+3. A straight-passage pass does not establish a turn, door approach, interaction, stair, camera or retreat pass. Those remain separate tests.
+4. If a route fails, first identify which assumption failed (actor radius, margin, separation, door leaf, turning envelope, approach length, fixture access or navigation). Do not silently shrink collision profiles or enlarge every room to mask the cause.
+5. Keep each candidate dimension Proposed until the owner approves the profile and the versioned blockout passes the applicable §10.26 and §10.27 evidence gates. Product Owner approval remains necessary for any change to product scope or established Canon.
+
+**Status:** all figures in this section are calculated prototype test envelopes only. No building dimensions, actor profiles, route requirements, simultaneous traffic requirement, graph topology, MVP inclusion, collision validity, navigation result, camera result or performance result is approved or claimed.
+ 
 ### 10.23 Building-graph to level-brief coverage index
 
 The following index establishes one primary candidate brief for each of the 18 building graph definitions. This is a documentation crosswalk only; it does not approve every candidate location or imply that all archetypes are included in MVP.
