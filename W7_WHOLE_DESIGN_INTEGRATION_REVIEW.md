@@ -2040,3 +2040,19 @@ The delegated design/production tasks in `OPEN_QUESTIONS.md` §§2–3 are there
 ### 5. W7.5 disposition
 
 This pass closes the current status, inventory, authority and open-question reconciliation. It does **not** claim a fresh exhaustive paragraph-by-paragraph source review across all 62 Markdown files. The remaining W7.5 point cannot be awarded solely for a consistent score table or a self-authored checklist. W7.5 remains **2/3**, total documented design coverage remains **99/100**, and Full Game Design remains OPEN pending the genuinely independent assurance evidence identified above. This remaining documentary review is not a request to run Godot, Python, GDScript, runtime, save/load, balance or production tests. No Canon, MVP, save-schema or Proposed numeric value was changed or promoted.
+
+
+## 132. W7.5 bounded source-owner review — Actor Movement/Collision/Camera contract (2026-12-31)
+
+### Review scope and source cross-check
+The complete 280-line `ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md` was reviewed against its declared product/design owners and its referenced implementation/QA sources: `GDD.md`, `ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md`, `ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md`, `CHARACTER_BIBLE.md`, `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md`, `TECHNICAL_ARCHITECTURE.md`, and `QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md`.
+
+Findings:
+- Product direction is consistent: elevated third-person oblique/isometric-readable camera, free 360-degree rotation, adjustable distance, player walk/fast/stealth presentation, zombie slow-walk/no-run identity, and bite/damage state ownership remain aligned with the authoritative sources.
+- Camera and actor numerical values in the profile's §11 remain explicitly Proposed hypotheses. They do not supersede GDD §19.3.1's proposed camera ranges/defaults, freeze building dimensions, or create a new run/sprint/crouch/crawl/vault capability.
+- The collision/navigation/gameplay-truth invariants agree with the building and zombie system contracts. Camera fade remains presentation-only. No geometry, physical clearance, placed transform, runtime behavior or test result is inferred from this document.
+- A real traceability gap was found: the profile's 14 ACT-* acceptance IDs were defined in its own §8 but were not represented in the central QA catalogue. QA §13.6 now mirrors ACT-MOVE-001..007, ACT-CLEAR-001..004, ACT-CAMERA-001..002 and ACT-PERSIST-001, with profile-version/evidence requirements and explicit no-MVP-expansion/no-test-execution rules.
+- The actor contract's authority header now distinguishes product/design owners from the approved technical implementation baseline and central QA evidence owner. The specialist register now includes both the Actor Profile Contract and the previously unlisted Content Identity & Stable Reference Contract, reconciling the 35-document specialist count with 35 explicit register rows.
+
+### Disposition
+This bounded review and its documentation/traceability correction are complete. No source-owner conflict requiring a Canon change was found. All actor numeric hypotheses remain Proposed; no tests were run. This is **one of six** post-56-file documents reviewed at source-content level. The remaining five documents and their use-sites still require review; W7.5 remains 2/3 and total design coverage remains 99/100.
