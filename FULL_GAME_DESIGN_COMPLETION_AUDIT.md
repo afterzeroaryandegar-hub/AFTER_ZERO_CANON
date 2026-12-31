@@ -3889,7 +3889,7 @@ A fresh read-only scan fetched all 62 Markdown blobs from the current branch tre
 - 2,318 Markdown filename-reference occurrences were found across the 62 files.
 - No unresolved in-repository filename reference was found. The apparent out-of-tree tokens are classified: ARCHITECTURE_CONTRACTS.md and P0_CODE_REVIEW.md intentionally refer to documents in the separate AFTER_ZERO_GAME repository; BIBLE.md is a regex fragment of the mixed-case AUDIO_MUSIC_SOUNDscape_BIBLE.md filename; FILE.md is a generic placeholder in prose, not a claimed repository document.
 - 91 relative Markdown links were found across seven link-bearing documents; all 91 resolve to files in the current 62-file root tree.
-- The numbered-H2 scan found one duplicate: the exact same Audit §121 block appeared twice. The redundant duplicate block was removed, preserving the single original §121 and all later section numbers. No other duplicate numbered H2 was found in the scan.
+- At the time of that scan, the numbered-H2 scan found one duplicate: the exact same Audit §121 block appeared twice. Later append-only review headings are reconciled in §185. The redundant duplicate block was removed, preserving the single original §121 and all later section numbers. No other duplicate numbered H2 was found in the scan.
 
 This is a structural filename/link/heading check, not a paragraph-level semantic review and not a numbered section-endpoint validation. The historical 464 section-reference endpoint count remains limited to the earlier 56-file package. A fresh current-package section-reference pass and owner/state-transition review remain open; W7.5 is not closed by this scan. No product rule, Canon, MVP, content ID or save schema changed. No Python, Godot or runtime test was executed.
 
@@ -3971,7 +3971,7 @@ A bounded source-owner review compared the approved GDD/Decision Log boundary wi
 This is a bounded domain review, not an exhaustive paragraph-by-paragraph review of all narrative/faction use-sites or every character/quest record. No named character, faction, historical fact, scenario or ending was promoted to Canon. No MVP scope or gameplay value changed. No runtime or production test was performed.
 
 
-## 172. Decision-log / GDD primary-community authority spot-check (2026-12-31)
+## Authority spot-check — Decision-log / GDD primary-community (2026-12-31)
 
 A focused governance-to-product spot-check compared `DECISIONS.md` (D-001–D-014, G-001–G-006 and open items) with `GDD.md` §11 and the faction source documents. No new conflict was found in the checked scope: D-004 still limits the current production platform to Windows PC while Android remains outside current scope; D-012 approves only MVP product scope; D-013 selects Godot 4.8 Stable/Compatibility/GDScript without claiming runtime proof; G-006 authorizes design execution but does not promote Proposed content to Canon. GDD §11 identifies exactly three starting primary communities and treats service roles as integrated; this aligns with the corrected Faction Dossiers row and the Faction Simulation opening-city baseline. The names/details of proposed leaders and profile histories remain Proposed, not Approved. No additional Approved decision was inferred or added. This is a bounded source-owner consistency spot-check, not a complete review of all decision use-sites.
 ## 173. P0 interim-status supersession clarification (2026-12-31)
@@ -3984,21 +3984,21 @@ A targeted authority/status check found that `P0_EXECUTION_PLAN.md` §12 retaine
 A further status scan found the opening sentence of `P0_EXECUTION_PLAN.md` still said the plan “does not claim implementation or test completion,” despite its later §§3–15 now containing completed P0 implementation and validation evidence. The sentence was clarified as the document-creation boundary and now points to the later evidence and current P0 Foundation COMPLETE verdict. MVP 0.1 remains explicitly separate and incomplete. This changes no evidence or acceptance criteria; it removes a stale temporal statement.
 
 
-## 162. DG-27 dialogue identity/effect-reference assurance — W7.5 contribution and limit (2026-12-31)
+## DG-27 — dialogue identity/effect-reference assurance (2026-12-31)
 
 W7 §149 records a bounded source-content review of the dialogue identity, dialogue authoring/DoD, knowledge progression, save/load and QA contracts. DG-27 added explicit static validation rules for dialogue IDs/effect bindings, a corresponding production DoD requirement and DIA-KNOW-000. The changes strengthen the dialogue slice's traceability but do not constitute an executed validator or independent exhaustive paragraph-level review of all current 62 root documents/use-sites.
 
 **Score disposition:** W7.1 remains closed at 3/3. W7.5 remains 2/3; total documented design coverage remains 99/100. The remaining point still requires the complete current-package source-owner/use-site assurance and recorded independent closure conclusion. No runtime/production evidence, Canon/MVP/schema change or approval promotion is claimed.
 
 
-## 163. Survival/combat/environment ownership and infection QA traceability review (2026-12-31)
+## Source review — survival/combat/environment ownership and infection QA traceability (2026-12-31)
 
 W7 §150 records a bounded source-owner review of GDD, Survival/Medical, Zombie AI, Combat/Weapons/Damage, World Environment/Weather and QA. Ownership boundaries and approved infection thresholds/timing/treatment rules reconcile. A central QA traceability gap was corrected by adding SURV-INF-001..004 to QA §6.3 and linking the detailed Survival infection checklist to those integration cases. This provides named cross-domain coverage for bite-event idempotency, case progression, treatment eligibility and persistence/warning behavior.
 
 These are Proposed full-product test definitions only; no test was executed. No MVP, Canon, gameplay value or save-schema change occurred. The review is one bounded domain cluster and does not satisfy the remaining exhaustive 62-file paragraph-level source-owner/use-site assurance. W7.5 remains 2/3; total design coverage remains 99/100.
 
 
-## 164. Environment/agriculture/regional simulation ownership and rainfall traceability review (2026-12-31)
+## Source review — environment/agriculture/regional simulation ownership and rainfall traceability (2026-12-31)
 
 W7 §151 records the bounded cross-document review. The principal owners reconcile: Environment supplies authoritative weather/season and timestamped precipitation history; World/Building supplies plot-specific exposure/shelter/runoff context; Agriculture derives crop-cycle rainfall adequacy and owns growth/yield/loss; Economy/Infrastructure owns physical water stock; Economy/Storage owns produced food stock/freshness; Regional Simulation schedules bounded summaries without duplicating local crop/weather state.
 
@@ -4007,7 +4007,7 @@ The review corrected an interface ambiguity in Agriculture §6.4.4 by assigning 
 No gameplay values, crop roster, irrigation amount, MVP, Canon or save schema changed. These are Proposed full-product test definitions only; none was executed. This bounded review does not close the exhaustive 62-file paragraph-level assurance gate. W7.5 remains 2/3; design coverage remains 99/100.
 
 
-## 165. Storage freshness and weather-route journey ownership review (2026-12-31)
+## Source review — storage freshness and weather-route journey ownership (2026-12-31)
 
 W7 §152 records a bounded source-owner/use-site review across Economy/Storage, item catalog, Vehicle, Regional Simulation and Environment. A real contradiction in ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md §7.3 was corrected: Economy/Storage is the sole owner of perishable food-batch freshness/safety and elapsed exposure, while Inventory owns physical quantity/custody and non-food item condition. Carried food retains only a reference to the Economy-owned batch state. This now aligns the framework with Economy §§9.2/17.6 and catalog §§8.4/14.
 
@@ -4016,7 +4016,7 @@ Weather/route ownership also reconciles: Environment supplies conditions; World/
 No gameplay values, freshness rates, route topology, MVP, Canon or save schema changed. No tests were executed. This bounded review does not close the exhaustive 62-file paragraph-level assurance. W7.5 remains 2/3; design coverage remains 99/100.
 
 
-## 166. Food/water physical-stock and shipment-manifest reconciliation review (2026-12-31)
+## Source review — food/water physical-stock and shipment-manifest reconciliation (2026-12-31)
 
 W7 §153 records a bounded cross-domain review of Agriculture production claims, Economy/Storage physical stock, Inventory custody, FDSU/WDSU projections and Logistics manifest/partial-settlement records. A stale contradictory row in ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md §9 was corrected to align with §§7.3 and the Economy §17.6 / Item Catalog §14.5 contract: Inventory owns carried quantity/custody and non-food condition; Economy/Storage owns site stock and perishable food-batch freshness/safety/exposure/spoilage across all custody locations.
 
@@ -4025,27 +4025,27 @@ The reviewed shipment contract requires one exact source lot/stack per manifest 
 No Canon, MVP, balance values, save schema or gameplay values changed; no tests were executed. The bounded work does not close the exhaustive 62-file paragraph-level assurance. W7.5 remains 2/3; design coverage remains 99/100.
 
 
-## 167. Crafting/production and consumable transaction integrity review (2026-12-31)
+## Source review — crafting/production and consumable transaction integrity (2026-12-31)
 
 W7 §154 records a bounded review across Crafting/Production, Economy/Storage, Inventory, Item Catalog and Survival/Health. The current source-owner contracts reconcile: source systems retain physical inputs and reservations; Crafting/Production owns recipe-version-bound work-order progress and a single output claim until destination commit; destination owners create output once; Survival/Health owns consumable effect truth; treatment scheduling cannot directly rewrite health-case state. Stable IDs and idempotent replay/restore requirements are specified.
 
 QA §6.7 adds Proposed full-product cases CRAFT-TXN-001 (multi-source staged reservation, interruption and refund), CRAFT-TXN-002 (single output claim across duplicate completion and save/fidelity replay), and CONS-TXN-001 (atomic owner-authoritative effect plus one item debit). No values, recipe balance, treatment duration, Canon, MVP or save schema changed. No tests were executed. The bounded review does not close the exhaustive 62-file paragraph-level assurance; W7.5 remains 2/3 and coverage remains 99/100.
 
 
-## 168. Trade agreement, shipment and credit settlement integrity review (2026-12-31)
+## Source review — trade agreement, shipment and credit settlement integrity (2026-12-31)
 
 W7 §155 records a bounded cross-domain review of Economy/Storage, Inventory, Logistics, Faction/Community and vehicle cargo references. Source ownership is consistent and avoids duplicate stock/cargo ledgers. Economy §10.7 clarifies execution gates: quote acceptance is commercial only; source-owned reservation precedes dispatch; actual accepted delivery controls destination credit; in-transit remainder is explicitly resolved; deferred obligations settle only against evidenced fulfillment; corrections append linked compensating events. QA §6.8 adds Proposed full-product cases TRADE-TXN-001, TRADE-TXN-002 and TRADE-TXN-003.
 
 No currency, price/value rules, Canon, MVP or save schema changed. No tests were executed. This bounded review does not close the exhaustive 62-file assurance; W7.5 remains 2/3 and coverage remains 99/100.
 
 
-## 169. Community reserve, allocation and rationing integrity review (2026-12-31)
+## Source review — community reserve, allocation and rationing integrity (2026-12-31)
 
 W7 §156 records a bounded review across Community/Faction policy, Economy/Storage stock and reservation authority, Survival needs/effects, and Regional Simulation projections. Economy §12.5 clarifies that community policy creates no stock: the community owns authorization and rationale, while Economy/Storage validates and commits one reservation/issue/release transaction. Emergency overrides require scoped authority and recorded reason, beneficiary, limit and review/expiry. Rationing cannot mutate item nutrition, survival needs or physical quantities. QA §6.9 adds Proposed full-product cases RESERVE-TXN-001..003 for concurrent reservation, override/replay/fidelity recovery, and physical stock/consumption reconciliation.
 
 Existing two-day protected reserve, three-day operating target, above-four-day tradeability threshold and coverage bands remain unchanged. No Canon, MVP, FDSU/WDSU coefficient or save schema changed. No tests were executed. W7.5 remains 2/3 and design coverage remains 99/100; the exhaustive 62-file assurance is still open.
 
-## 170. Community demand, membership and supplier-handoff integrity review (2026-12-31)
+## Source review — community demand, membership and supplier-handoff integrity (2026-12-31)
 
 W7 §157 records a bounded cross-document review of community population/demand ownership, guest hosting, travel support responsibility, membership transitions, regional aggregation, persistence boundaries and QA coverage. The source contracts are consistent: Community/Faction owns membership, sleeping assignments, guest-host state and the single support-responsibility transition; Building/World owns authored slot capacity; Character/Social owns roster availability; Survival/Health validates death; Economy/Storage owns physical stock and the support-demand/supply ledger; Regional Simulation holds aggregates and references rather than duplicate population or demand state.
 
@@ -4053,7 +4053,7 @@ Existing rules cover single primary membership, one guest host/slot/supplier, at
 
 No population baseline, bed capacity, FDSU/WDSU coefficient, reserve threshold, physical stock, Canon, MVP or save schema changed. Stable transaction identity format remains a later technical integration deliverable. Static document review only; no executable tests, travel simulation, transaction replay, save/load, runtime or balance validation was run. W7.5 remains 2/3 and coverage remains 99/100 because the exhaustive 62-file paragraph-level source-owner/use-site assurance is still open.
 
-## 171. Agriculture and husbandry source-owner/use-site review (2026-12-31)
+## Source review — agriculture and husbandry source-owner/use-site (2026-12-31)
 
 W7 §158 records a full 1,135-line source-content review of AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md against its declared authorities and dependent use-sites. The ownership chain is coherent: Agriculture/Husbandry owns crop/group process and output claims; World/Building owns authored hosts/plots; Environment supplies conditions; Economy/Infrastructure owns physical production water; Economy/Storage owns site stock, reservations and freshness; Inventory owns carried custody; Crafting owns processing; Survival owns needs/effects; Community owns task policy; SimulationClock owns time; Save serializes each authoritative record once.
 
@@ -4061,19 +4061,19 @@ The review confirmed output claims are not a second stock ledger; physical outpu
 
 No material source-owner or use-site correction was required. The source remains Proposed and outside MVP 0.1; no Canon, MVP, save schema or Proposed value changed. Static review only; no executable, simulation, save/load, runtime or balance test was run. This one-file result does not close the exhaustive 62-file W7.5 gate; W7.5 remains 2/3 and coverage 99/100.
 
-## 172. Actor movement, collision and camera profile source-owner review (2026-12-31)
+## Source review — actor movement, collision and camera profile ownership (2026-12-31)
 
 W7 §159 records a full source-owner/use-site review of ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md against GDD, Zombie AI, Art/Animation, Character Bible, Technical Architecture, Building/Level Design, Combat, Content Identity, Save/Persistence and QA §13.6. Ownership is consistent: gameplay capability/damage state, collision/physics, navigation/building clearance, visual animation, camera presentation, persistent identity and QA traceability remain with their declared owners. Player walk/fast/stealth, no approved run/sprint, zombie slow-shuffle/no-run, 1–50 HP impairment multipliers, window-entry prohibition and camera/gameplay-truth separation reconcile across sources. QA ACT-MOVE, ACT-CLEAR, ACT-CAMERA and ACT-PERSIST IDs map to the contract.
 
 A proposed camera tuning mismatch was corrected in the actor contract to match GDD §19.3.1: follow distance 12 m with 8–16 m range; camera elevation 50° with 45–55° range. FOV remains a separate Proposed parameter. No Canon, MVP, save schema, new movement capability or numeric clearance was approved. All profile values remain Proposed pending owner approval and runtime evidence. Static review only; no executable or runtime test was run. W7.5 remains 2/3 and coverage 99/100; exhaustive independent assurance across all 62 root Markdown files remains open.
 
-## 173. Art, visual identity and animation production source-owner review (2026-12-31)
+## Source review — art, visual identity and animation production ownership (2026-12-31)
 
 W7 §160 records the complete 770-line review of ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md against GDD, DECISIONS, MVP, Actor Contract, Character Bible, Zombie AI, Combat, Technical Architecture, UX/UI, Environment, Content Identity and QA. Art/animation/VFX/camera/lighting remain presentation and production proposal owners; gameplay truth remains with Player/Character, Zombie AI, Combat/Health, Building/Access, Environment and Vehicle. Four-area identity, Stylized Realistic 3D, elevated oblique 360° camera, limited zombie identity, purposeful destruction and MVP visual boundary reconcile. art.* IDs remain production asset identities distinct from gameplay/save identities, and manifest entries are not delivered assets. Performance targets remain unverified until measured on target hardware.
 
 Corrected unqualified player run animation wording in §11.2 and §16.2 to walk/fast/stealth, with Run conditional on separate approval, matching the Actor Contract. No movement capability was approved or removed. No Canon, MVP, save schema, asset completion or runtime acceptance changed. Static review only; no executable or runtime tests. W7.5 remains 2/3; design coverage remains 99/100.
 
-## 174. Legacy audio overview source-owner and supersession review (2026-12-31)
+## Source review — legacy audio overview ownership and supersession (2026-12-31)
 
 W7 §161 records the complete 221-line review of AUDIO_MUSIC_SOUND_DESIGN_BIBLE.md. The file correctly declares itself a legacy proposed overview with no independent authority; AUDIO_MUSIC_SOUNDscape_BIBLE.md is the detailed controlling specification, as QA §12 also states. Its music direction/crossfade, four-area ambience, causal source-positioned sounds, stimulus/presentation separation, weather and vehicle stimulus ownership, dialogue/subtitle and accessibility boundaries, persistence, commercial rights and target-machine performance discipline reconcile with GDD §14, UX, Zombie AI, Environment, Vehicle, Combat, Narrative and QA. MVP remains limited to essential audio only.
 
@@ -4118,3 +4118,12 @@ W7 §170 records the full 875-line review of `COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIG
 ## 184. Content Identity & Stable Reference Contract review (2026-12-31)
 
 W7 §171 records the full 272-line review of `CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md`. Global definition namespaces remain distinct from compact owner-scoped ID families; CHR_NPC_*, FAC_*, VEH_*, RCP_*, CROP_*, ANM_* and narrative/dialogue families retain source ownership. Building child references use the complete owner/instance/definition/version/kind/local-key context; instance IDs, record schemas, catalog/world revisions and build IDs remain distinct. Exact compatibility and fail-closed retirement rules align with Save/Load. MVP identity remains limited to approved interactables. No namespace, migration, save schema or Canon change.
+
+
+## 185. Audit heading identity correction and preservation of reference IDs (2026-12-31)
+
+A current read-only heading scan found that append-only DG source-review notes had reused numeric H2 identifiers 162–174 that were already assigned to earlier audit entries; the Decision-log/GDD spot-check had also reused §172. This occurred after the earlier §163 scan, so that scan's “one duplicate” result was true only at its recorded point in time.
+
+To preserve established numeric citations used by W7 and the progress log, the original numbered audit sections 162–174 and the later numbered source-review sections 175–184 were retained unchanged. The later DG-27 and source-review notes were converted to descriptive, non-numbered H2 headings, and the second §172 spot-check was converted to a descriptive heading. No established numbered section reference was moved or rebound.
+
+A fresh scan of numbered H2 headings now finds no duplicate numeric key in this file. Historical missing numbers 8–11 are left as gaps rather than fabricated. This is a heading/reference-identity correction only: review content, W7 status, design coverage, Canon, MVP, owners, values, content IDs and save schema are unchanged. No executable or runtime test was run.
