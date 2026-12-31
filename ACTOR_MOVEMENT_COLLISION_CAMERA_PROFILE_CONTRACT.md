@@ -171,7 +171,7 @@ A test may be marked NOT APPLICABLE only with a recorded reason. No test is cons
 |---|---|---|
 | Player collision dimensions and supported posture set | Player/Movement | Numeric door/corridor/room clearances cannot be frozen |
 | Player speed, acceleration, braking, turning, step and slope | Player/Movement | Route length, stopping distance and vertical transitions cannot be validated |
-| Reconcile GDD §19.3.1 movement bands with §11.1 candidates, including stimulated/injured zombie bands | Product Owner + Player/Movement + Zombie AI | No movement tuning or blockout geometry may freeze on either conflicting proposal until a disposition is recorded |
+| Validate the GDD-aligned Proposed movement bands and profile-specific NPC values through controlled movement/pursuit tests | Product Owner + Player/Movement + Zombie AI | Point candidates remain Proposed until measured and explicitly reviewed; no physical geometry freeze before collision/traversal evidence |
 | Whether a distinct run mode exists in MVP | Product Owner + Player/Movement | Art bible's conditional fast-walk/run slot cannot be treated as approved run capability |
 | Zombie base shuffle speed and collision dimensions | Zombie AI / Movement | Zombie route clearance and encounter timing cannot be dimensioned |
 | Exact supported zombie impairment profiles and collision changes | Zombie AI + Combat/Health | Damage-state geometry cannot be finalized |
@@ -199,18 +199,20 @@ This section supplies a practical first-prototype starting point so movement, bl
 |---|---:|---:|---:|---|
 | Standing collision height | 1.78 m | 1.78 m | 1.75 m | Initial human-scale capsule hypothesis; validate against final body proportions and headroom |
 | Horizontal collision radius | 0.34 m | 0.36 m | 0.34 m | Allows readable separation without oversized corridor demand; validate at doors and crowd contact |
-| Normal walk / shuffle speed | 1.45 m/s | 0.65 m/s | 1.35 m/s | Zombie remains clearly slower than a walking survivor; no zombie run state |
-| Fast player movement | 2.15 m/s | Not supported | Not specified | Treat as fast walk, not a sprint mechanic; Product Owner decision still required before MVP inclusion |
-| Stealth player movement | 0.90 m/s | Not applicable | Not specified | Slower movement supports the existing stealth/noise trade-off |
+| Normal walk / shuffle speed | 2.50 m/s | 0.60 m/s | 1.35 m/s | Player point candidate is the midpoint of GDD's 2.3–2.7 band; zombie point candidate remains within 0.55–0.75; survivor NPC remains profile-specific Proposed |
+| Fast player movement | 4.10 m/s | Not supported | Not specified | Midpoint of GDD's 3.8–4.4 Proposed band; fast movement is not a separate Run/sprint state; MVP inclusion remains governed by MVP.md |
+| Stealth player movement | 1.40 m/s | Not applicable | Not specified | Midpoint of GDD's 1.2–1.6 Proposed band; preserves the approved stealth/noise trade-off |
+| Zombie stimulated movement | Not supported | 0.85 m/s | Not specified | Midpoint of GDD's 0.75–0.95 Proposed band; limited reaction increase, never a run state |
+| Zombie injured movement (1–50 HP) | Not supported | 0.48 m/s | Not specified | 0.80 × 0.60 m/s; within GDD's 0.30–0.50 Proposed band; arithmetic only, not a new damage rule |
 | Acceleration | 7.0 m/s² | 3.0 m/s² | 6.0 m/s² | Responsive player control; heavier, less reactive zombie onset |
 | Braking deceleration | 9.0 m/s² | 4.0 m/s² | 8.0 m/s² | Test stopping distance near doors, fixtures and attack ranges |
 | Maximum turn rate | 540°/s | 240°/s | 420°/s | Responsive player orientation; slower zombie turn supports readable threat approach |
 | Step-up candidate | 0.22 m | 0.18 m | 0.20 m | Must not imply vaulting or climbing; test only ordinary walkable thresholds |
 | Maximum walkable slope | 30° | 25° | 28° | Conservative initial traversal envelope; validate ascent, descent and lateral stability |
 
-**Cross-source movement-band reconciliation — OPEN; no selection made:** GDD §19.3.1 currently proposes player normal walk at 2.3–2.7 m/s, fast movement at 3.8–4.4 m/s and stealth movement at 1.2–1.6 m/s. This table proposes 1.45 m/s, 2.15 m/s and 0.90 m/s respectively. GDD also proposes stimulated-zombie movement at 0.75–0.95 m/s and injured-zombie movement at 0.30–0.50 m/s; this profile table has no separate stimulated-zombie row, and its 1–50 HP multiplier of 0.80 applied to the 0.65 m/s shuffle hypothesis yields 0.52 m/s. These are competing Proposed tuning baselines, not approved values. Neither set is selected or superseded by this note. Product Owner, Player/Movement and Zombie AI must reconcile the bands before tuning or blockout dimensions are frozen. The generic run wording in GDD footstep prose does not independently approve a distinct Run movement mode; Run remains conditional pending explicit approval.
+**GDD alignment — Proposed, not approved:** the point candidates above are selected within the controlling product-level bands in GDD §19.3.1 for first-prototype planning: player walk 2.50 m/s within 2.3–2.7; fast movement 4.10 m/s within 3.8–4.4; stealth 1.40 m/s within 1.2–1.6; zombie shuffle 0.60 m/s within 0.55–0.75; stimulated zombie 0.85 m/s within 0.75–0.95. The existing 1–50 HP 0.80 multiplier yields 0.48 m/s from the 0.60 m/s zombie candidate, within GDD's 0.30–0.50 injured band. Survivor NPC 1.35 m/s remains a profile-specific Proposed value because GDD does not define a separate survivor speed band. These are unvalidated point candidates, not final physical specifications or Canon values. Confirm through controlled movement/pursuit tests before tuning or blockout dimensions freeze. No distinct Run/sprint mode is added.
 
-The zombie impaired movement rule remains the already-authored multiplier: at 1–50 HP, apply 0.80 to its current valid movement speed. The 0.52 m/s result above is arithmetic on this document's candidate shuffle value only; it does not establish a new damage rule. Further capability loss remains tied to explicit supported damage states.
+The existing zombie impairment rule remains unchanged: at 1–50 HP, apply the 0.80 movement multiplier to the current valid movement speed. At the proposed 0.60 m/s functional candidate, this yields 0.48 m/s. This is a consistency calculation only; it does not establish a new damage rule. Further capability loss remains tied to explicit supported damage states.
 
 ### 11.2 Initial test ranges
 
@@ -222,10 +224,12 @@ Use these bounded ranges for the first controlled tuning pass; do not silently w
 | Player collision radius | 0.30–0.38 m |
 | Zombie standing height | 1.70–1.90 m |
 | Zombie collision radius | 0.32–0.42 m |
-| Player walk speed | 1.30–1.60 m/s |
-| Player fast movement speed | 1.90–2.35 m/s |
-| Player stealth speed | 0.75–1.00 m/s |
-| Zombie shuffle speed | 0.50–0.75 m/s |
+| Player walk speed | 2.3–2.7 m/s |
+| Player fast movement speed | 3.8–4.4 m/s |
+| Player stealth speed | 1.2–1.6 m/s |
+| Zombie shuffle speed | 0.55–0.75 m/s |
+| Zombie stimulated speed | 0.75–0.95 m/s |
+| Zombie injured speed (1–50 HP) | 0.30–0.50 m/s |
 | Survivor walk speed | 1.20–1.50 m/s |
 | Player acceleration | 5.0–8.0 m/s² |
 | Player braking deceleration | 7.0–10.0 m/s² |
@@ -250,13 +254,14 @@ The camera numbers are an initial visual-test setup only. They must be checked i
 
 ### 11.4 Derived movement checks
 
-At the candidate player walk speed (1.45 m/s), fast movement speed (2.15 m/s), stealth speed (0.90 m/s), and zombie shuffle speed (0.65 m/s):
-- Fast movement is approximately 1.48× walk speed.
-- Stealth movement is approximately 0.62× walk speed.
-- Zombie shuffle is approximately 0.45× player walk speed and 0.30× fast movement speed.
-- The zombie remains slower than the player in all currently proposed player movement modes; this is a balance hypothesis and must be tested in pursuit scenarios with obstacles, turns and fatigue/encumbrance modifiers that are actually in scope.
+At the candidate player walk speed (2.50 m/s), fast movement speed (4.10 m/s), stealth speed (1.40 m/s), and zombie shuffle speed (0.60 m/s):
+- Fast movement is approximately 1.64× walk speed.
+- Stealth movement is approximately 0.56× walk speed.
+- Zombie shuffle is approximately 0.24× player walk speed and 0.15× fast movement speed.
+- Stimulated zombie movement at 0.85 m/s remains below player stealth movement; the 0.48 m/s injured candidate follows the existing 0.80 multiplier.
+- The zombie remains slower than the player in all currently proposed player movement modes; this is a balance hypothesis and must be tested in pursuit scenarios with obstacles, turns and only those fatigue/encumbrance modifiers that are actually in scope.
 
-For an idealized constant-speed 10 m unobstructed route, the corresponding travel-time estimates are about 6.9 s (player walk), 4.7 s (fast movement), 11.1 s (stealth), and 15.4 s (zombie shuffle). These are arithmetic planning examples only; they exclude acceleration, braking, turning, path detours, attack wind-up, collision and frame-time effects.
+For an idealized constant-speed 10 m unobstructed route, the corresponding travel-time estimates are 4.0 s (player walk), about 2.4 s (fast movement), about 7.1 s (stealth), 16.7 s (zombie shuffle), 11.8 s (stimulated zombie) and about 20.8 s (injured zombie). These are arithmetic planning examples only; they exclude acceleration, braking, turning, path detours, attack wind-up, collision and frame-time effects.
 
 ### 11.5 Performance-aware first prototype
 
