@@ -187,6 +187,17 @@ Maintain a traceability register with:
 - Any requirement change must update linked tests and expected results.
 - Orphan tests without a requirement or investigation purpose should be reviewed for removal.
 
+### 6.2 Dialogue-to-knowledge effect integration — PROPOSED full-product tests
+
+These tests provide traceability for DIALOGUE_CONVERSATION_BIBLE.md §12.5 and PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md §§6.6–7.4, 12.1. They are exploratory/full-product integration tests, not MVP 0.1 acceptance criteria, not evidence of implementation, and do not approve new gameplay scope.
+
+| Test ID | Scenario | Required result / evidence |
+|---|---|---|
+| DIA-KNOW-001 | Grant targets a valid named recipient and exact knowledge/claim definition version | Correct owner validates and commits only the typed record for the declared recipient; evidence includes definition/version, acquisition/effect event ID, source/provenance and owner transaction. Invalid or unresolved required references fail closed. |
+| DIA-KNOW-002 | Grant is presented in a group/faction conversation with multiple nearby or rostered characters | Only explicitly named eligible recipients acquire personal knowledge; no proximity-, membership-, speaker-, or faction-wide broadcast. Institutional reports remain Community/Faction-owned and do not unlock personal procedures. |
+| DIA-KNOW-003 | Re-enter, retry or replay the same dialogue grant/acquisition event | Existing committed outcome is returned/reused; no duplicate holder record, duplicate progress, or second application under the same event/effect identity. |
+| DIA-KNOW-004 | Save and restore after a committed grant, including optional/missing and required/incompatible references | Exact holder, definition/version, acquisition event and provenance survive restore; required unresolved references preserve recoverable source data and fail closed, while optional effects use only their declared fallback; restore/re-entry does not duplicate the effect. |
+
 ## 7. MVP 0.1 acceptance test suite
 
 The following suite maps directly to MVP.md. The requirement-to-owner/test/evidence mapping is maintained in [MVP_ACCEPTANCE_TEST_TRACEABILITY.md](MVP_ACCEPTANCE_TEST_TRACEABILITY.md). It is the required vertical-slice acceptance baseline; detailed implementation tests may be added without expanding scope.
