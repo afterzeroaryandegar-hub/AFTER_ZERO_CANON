@@ -2200,3 +2200,12 @@ These are heading-identity corrections only. They preserve all text and proposed
 ## 142. W7.5 full 62-file cross-level heading-identity rescan (2026-12-31)
 
 After resolving the same-level and cross-level collisions, all 62 current root Markdown files were fetched again and scanned for repeated numeric heading keys at any Markdown heading level. No duplicate numbered heading remains in any of the 62 files. This includes the prior collisions in the Audit progress log, Faction Simulation, QA, Save/Load, World District, World Simulation, World Timeline, Agriculture, Faction Dossiers and the W7 local checklist. The scan is structural and does not validate all cross-document citations or paragraph-level semantics. W7.5 remains 2/3; total documented design coverage remains 99/100. No product, Canon, MVP, owner, gameplay numeric, ID or save-schema decision changed.
+
+
+## 143. W7.5 control-document explicit-reference endpoint reconciliation (2026-12-31)
+
+The explicit section citations in W7, the Full Game Design Completion Audit and the Progress/Recovery log were enumerated and compared with current target headings across their cited document families. The targeted review covered product/GDD/MVP, Matrix/Save-Load, item/craft/agriculture/vehicle/economy, building/world, character/faction/progression/combat/zombie/dialogue/narrative/audio, QA/technical architecture, production, specialist register and repository guide.
+
+Confirmed reference/heading defects were corrected: MVP vertical-slice preamble was no longer represented as §0; the documentation guide audio listing now points to §2 Stage G, not nonexistent §4.2; the World Timeline continuity gate now has unique §15 and W7 points there; duplicate historical heading numbers were disambiguated across the affected source documents; and Save/Load §9.4/§11.3 now identify the intended contracts uniquely. The current 62-file all-level heading scan reports no duplicate numeric heading keys.
+
+Endpoint caveat: cited range starts/ends were checked against headings; this is not a guarantee that every intermediate subsection exists. This control-document pass also does not close paragraph-level source-owner/use-site review across all 62 documents. W7.5 remains 2/3; total documented design coverage remains 99/100. No product, Canon, MVP, owner, gameplay numeric, content ID or save-schema decision changed.
