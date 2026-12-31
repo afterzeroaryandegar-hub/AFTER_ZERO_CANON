@@ -5884,3 +5884,24 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Next action:** resume W7.5 only. Reconcile all current root Markdown files against the authoritative document register and W7 evidence, classify each as core/specialist/operational/historical/audit/alias, inspect only genuine unresolved design-coverage gaps, correct stale score/status projections, and close the final point only if the independent documentary acceptance criteria are met.
 
+
+
+### Checkpoint DG-1 — W7.5 focused seven-document classification (2026-12-31)
+
+**Scope:** one small GDD-only W7.5 work unit. No implementation, tests or production validation.
+
+**Verified branch HEAD before this checkpoint note:** `e0763ffa545d5c52b90d28e50caaf8e53de8e6e0`.
+
+**Work completed:**
+- Re-fetched the active branch and confirmed the prior DG checkpoint was still the branch HEAD before starting.
+- Re-read the seven files flagged by the previous W7 filename scan: the actor movement/collision/camera contract, current Soundscape Bible, four focused building audits, and the W7 integration dossier itself.
+- Added W7 §130 with a role/authority classification for each file and an explicit explanation of its integration boundary.
+- Reconciled the historical 56-file inventory count in W7 §§118–124 with the current 62-file root inventory: six additional current files are the actor contract, current Soundscape Bible and four building audits; the seventh filename omission was the W7 dossier itself, not a seventh new file.
+- Distinguished the detailed current `AUDIO_MUSIC_SOUNDscape_BIBLE.md` from the retained legacy overview `AUDIO_MUSIC_SOUND_DESIGN_BIBLE.md`.
+- Preserved Proposed status for all specialist contracts and audits; no new feature, Canon rule, MVP scope, save schema or numeric value was approved.
+
+**Commit:** `e0763ffa545d5c52b90d28e50caaf8e53de8e6e0` — `docs: classify remaining W7 specialist and audit sources`.
+
+**W7.5 status:** still **2/3**. This closes the seven-filename classification ambiguity only; it is not the independent whole-package closure review. Total remains **99/100 documented design coverage**.
+
+**Next small unit:** reconcile the W7 document's current-status projections and specialist-document register against the actual current root inventory, then inspect only any remaining unclassified or conflicting entries. Continue to avoid Godot, Python, GDScript, runtime, tests, benchmarking and production setup.
