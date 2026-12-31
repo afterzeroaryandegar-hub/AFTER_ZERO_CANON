@@ -6401,3 +6401,16 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Verification:** GitHub accepted all three document updates. Static content was re-fetched for review; no executable catalog validator, Python, Godot, runtime, save/load or production QA test was run. The completion percentage was not regraded in this checkpoint; consult FULL_GAME_DESIGN_COMPLETION_AUDIT.md as the score authority. W7.1/W7.5 closure and independent evidence remain separate work.
 
 **Next bounded unit:** inspect the current audit authority and W7.1/W7.5 ownership register to determine whether this dialogue slice closes any existing audit gap or is simply supporting evidence; do not increase the score without updating the formal audit rationale and its companion integration review.
+
+
+### Checkpoint DG-28 — DG-27 mapped to W7.5; score correctly withheld (2026-12-31)
+
+**Review result:** DG-27 strengthens the dialogue identity/effect-reference assurance slice across CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md, DIALOGUE_CONVERSATION_BIBLE.md, PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md, SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md and QA. The dialogue IDs, exact definition/version references, typed information class, recipient/holder scope, provenance, owner-routed commit, idempotency and persistence ownership are aligned. DG-27's new validator rules, production DoD requirement and DIA-KNOW-000 close the documented traceability gap for that slice.
+
+**Formal audit reconciliation:** W7.1 was already CLOSED 3/3; DG-27 does not change it. The bounded dialogue review is supplemental W7.5 evidence, not the required exhaustive paragraph-level source-owner/use-site assurance across all 62 current root Markdown files. W7 §149 and Audit §162 now record its scope and limits. W7.5 remains 2/3; documented design coverage remains 99/100. No point was awarded.
+
+**Commits:** W7 review 24a75920406494ccf9b9409870edc5a0126e391f; completion audit 0e646328da4f3974de18db9be949280b1569abca.
+
+**Verification boundary:** GitHub accepted both audit records; no executable validator, Python, Godot, runtime, save/load or production test was run. No Canon, MVP, save schema, gameplay value or approval state changed.
+
+**Next bounded unit:** continue W7.5 current-package source-owner/use-site assurance, choosing one coherent domain cluster at a time and tracing normative claims from authoritative source to all material consumer references. Preserve exact coverage counts and do not declare the final point until the full 62-file scope and independent reviewer conclusion are evidenced.
