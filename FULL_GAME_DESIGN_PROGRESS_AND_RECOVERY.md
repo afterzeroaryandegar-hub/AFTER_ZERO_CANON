@@ -6048,3 +6048,28 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **W7.5 remains 2/3; total remains 99/100.** No camera/projection numeric, floor, graph, room, portal, occlusion algorithm, lighting numeric, accessibility default, Canon or MVP decision changed. No scene, camera rig, light, placed variant, render capture, AI sightline, lighting bake, test, playtest or benchmark occurred.
 
 **Next bounded unit:** review `BUILDING_FIXTURE_INTERACTION_ANCHOR_AUDIT.md` against Building Access/Destruction §11, proposed module/anchor catalogs, item/loot and construction ownership, UX interaction targeting, actor clearance, MVP and QA. Keep semantic anchors separate from placed transforms, physical reachability and runtime interaction evidence.
+
+
+### Checkpoint DG-8 — fifth post-baseline source review (Fixture, Interaction Anchor & Module-Placement Readiness Audit) (2026-12-31)
+
+**Review scope:** complete `BUILDING_FIXTURE_INTERACTION_ANCHOR_AUDIT.md` against Building Access/Destruction §§11, 17, 21 and 23–25; the 18-archetype level-brief catalog and proposed graph/module-anchor export; Construction §§11.2.2, 11.2.8, 11.2.10 and 11.6; Technical Architecture §5; UX/accessibility §§2.2, 3.2, 4 and 9; Save/Load §§3–5; MVP; and QA §13.4.
+
+**Static reconciliation and findings:**
+- Confirmed 18 graph templates, 20 module-anchor bindings and 12 proposed construction-module definitions. All 20 bindings reference an existing module definition and remain `PROPOSED`; 18 explicit-host bindings resolve to their declared graph/local-key expressions, and two defense bindings intentionally defer to a specifically authored perimeter segment or compatible existing portal.
+- Reaffirmed the separation between fixture definition, semantic fixture/module anchor and placed fixture/anchor instance. A room node or module-host binding is not a placed object, transform, physical reachability proof or capacity grant.
+- Reconciled Construction ownership: module definitions, nominal clear-space footprints, exact authored anchors, collision/navigation and egress validation remain separate. Construction project/module lifecycle, Building/World anchor identity, Economy/Storage site stock, Inventory custody and Crafting work orders retain their respective owners.
+- Reconciled proposed Save/Load ownership: World/buildings owns building/graph/room/portal/fixture references and placed-anchor identity/transform data; loot/container contents remain with the inventory/loot owner. No save schema or serialized field was approved.
+- Reconciled interaction ownership: Player/Interaction validates; UX owns prompts/accessibility/localization. Concrete candidate discovery/arbitration ownership and tie-break/hysteresis behavior remain implementation gaps. Camera visibility does not prove physical reachability.
+- Confirmed QA §13.4 already provides 18 `FIXTURE-ARCH-001…018` and 14 `FIXTURE-GLOBAL-001…014` Proposed full-product tests. UX §2.2 keeps MVP interaction scope to doors, loot containers and Safehouse.
+- Expanded the audit source list and cross-source reconciliation, corrected its QA reference, and mapped owner/evidence gaps to the existing QA §13.4 cases. No graph, module, anchor, fixture, transform, capacity, interaction numeric, MVP or Canon decision changed.
+
+**Commits:**
+- `8bbd5561e44a92ed361ddb6b7e62710359d16315` — fixture/interaction-anchor audit source-owner reconciliation.
+- `2af71ec05a9a72348f9a54541a3b2ffd1266af0f` — W7 §136 source-owner review record.
+- `6bb3085b816c16246e7b663e6dcc0e238e36944a` — Audit §160 source-owner review record.
+
+**Review progress:** 5/6 post-historical-56-file documents reviewed at source-content level. One remaining: `BUILDING_PORTAL_ACCESS_EGRESS_PERSISTENCE_AUDIT.md`.
+
+**W7.5 remains 2/3; total remains 99/100.** Static documentation/catalog review only. No placed geometry, collision/navigation, actor reachability, interaction arbitration, container transaction, save/restore, blockout, Godot/Python execution, playtest or benchmark occurred.
+
+**Next bounded unit:** review `BUILDING_PORTAL_ACCESS_EGRESS_PERSISTENCE_AUDIT.md` against the Building graph/portal source, level briefs, actor clearance, access-state ownership, fixture/module anchors, Save/Load and QA §13.3. Preserve the distinction between graph connectivity and physically traversable, authorized, persistent routes.
