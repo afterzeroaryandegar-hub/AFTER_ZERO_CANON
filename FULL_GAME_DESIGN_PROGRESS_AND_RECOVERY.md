@@ -7,16 +7,16 @@
 
 **Repository:** `afterzeroaryandegar-hub/AFTER_ZERO_CANON`  
 **Branch:** `docs/documentation-organization-2026-12-29`  
-**Verified source HEAD before this recovery-log update:** `76650355fb9cce11b55297841e2c19e83999ea8e`  
-**Latest saved five-file checkpoint before this update:** DG-46 — `5a1864b5f33ab5fd7191e157f53c80d199082993`.
+**Verified source HEAD before this recovery-log update:** `09fa98c159ed19235faf6153988787abb1402569`  
+**Latest saved five-file checkpoint before this update:** DG-47 — `ca202476c542eb75454139a65e918530e4a5cbbe`.
 
 **Current user authorization:** continue the independent root-document assurance autonomously until **62/62** is reached. Complete and save one five-file batch at a time; do not skip a checkpoint.
 
-**Current batch:** DG-47 complete (5/5). **Cumulative paragraph-level root-document assurance: 39/62 complete; 23 remain.** This is separate from the historical 56-file W7.1 scan and from the documented design-coverage score.
+**Current batch:** DG-48 complete (5/5). **Cumulative paragraph-level root-document assurance: 44/62 complete; 18 remain.** This is separate from the historical 56-file W7.1 scan and from the documented design-coverage score.
 
 **Current design status:** W7.1 3/3 closed; W7.5 2/3 open; documented design coverage 99/100. W7.5's remaining independent all-document reference/dependency assurance is not closed by this checkpoint. No Canon/MVP promotion or implementation authorization.
 
-**Next five-file batch (DG-48):** `OPEN_QUESTIONS.md`, `P0_EXECUTION_PLAN.md`, `PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md`, `PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md`, `PRODUCTION_READINESS_AND_REMAINING_WORK_REPORT.md`.
+**Next five-file batch (DG-49):** `PRODUCTION_RELEASE_AND_LAUNCH_PLAN.md`, `QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md`, `README.md`, `ROADMAP.md`, `SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md`.
 
 ### Historical checkpoint history (append-only)
 
@@ -6739,3 +6739,25 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Open gates preserved:** MVP remains approved but NOT IMPLEMENTED; MVP-AT-01…10 and related tests remain Planned / Not Run; content-ID validator implementation remains outstanding; physical melee-item inclusion remains conditional and unapproved; target-machine 40 FPS minimum / 50 FPS preferred remains unproven for integrated MVP. W7.1 3/3 closed; W7.5 2/3 open; documented design coverage 99/100. No Canon/MVP expansion, no schema/migration change, no new gameplay approval and no implementation authorization.
 
 **Next action:** DG-48 — audit `OPEN_QUESTIONS.md`, `P0_EXECUTION_PLAN.md`, `PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md`, `PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md` and `PRODUCTION_READINESS_AND_REMAINING_WORK_REPORT.md`; save the next checkpoint after all five are fully reviewed.
+### Checkpoint DG-48 — five-file open-questions, P0, progression, survival and production-readiness assurance (2026-12-31)
+
+**Current root inventory:** 62 root Markdown files. DG-47 closed 39/62; this batch brings independent paragraph-level assurance to **44/62 complete and 18 remaining**. Autonomous five-file continuation to 62/62 remains authorized.
+
+**Five complete files reviewed:**
+1. `OPEN_QUESTIONS.md` — all 91 lines. Reviewed decision escalation, delegated work, proposed content status, W7.5/99-of-100 status, operational blockers, resolved decisions, and next-step rules. Confirmed no immediate Product Owner blocker is currently recorded; O-002 is an operational Agency Agents/orchestration choice, not a product-design blocker. The document correctly separates the documentation-only audit from future prototype, Godot/Python, localization, asset and performance gates. No change required.
+2. `P0_EXECUTION_PLAN.md` — all 405 lines. Reviewed P0-00…P0-09 scope, dependencies, recorded clean-clone/startup/lifecycle/player-isolation/source-audit/benchmark evidence, limitations, and later-stage dependency map. Cross-checked the full-product phase map against `ROADMAP.md` and the MVP-specific P1–P5 decomposition against `MVP_IMPLEMENTATION_EXECUTION_PLAN.md`. Added an explicit phase-label clarification: P0's P4/P5 refer to full-product Survivor Community/Legacy; MVP-plan P4/P5 refer to vertical-slice content and acceptance. P0 remains COMPLETE only for its defined foundation scope; P0 benchmark results are not generalized to MVP.
+3. `PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md` — all 704 lines. Reviewed six candidate competency domains, five Proposed proficiency bands, learning/practice/instruction, personal vs institutional knowledge, report/belief/world-truth separation, task readiness gates, teaching sessions, succession, UI, persistence/idempotency, balance tests and MVP exclusions. Corrected wording that overstated the GDD's Proposed six-domain taxonomy as a required/approved profile; it is now explicitly a Proposed model aligned with GDD §5. Corrected §11 numbering/order: §11.5 is initial domain proficiency assignment and §11.6 is task capability/availability evaluation. Updated the dependent Faction Simulation reference from §11.5 to §11.6. No skill, XP, class, MVP, or save-schema feature was approved.
+4. `PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md` — all 980 lines. Reviewed approved Hunger/Thirst/Health/injury/infection values, Proposed fatigue/exposure interpolation, General Illness, treatment, infection case aggregation, deterministic special-medicine access, warning timing, save/load, QA and MVP boundary. Reconciled contradictions against GDD §8 and QA `SURV-INF-001…004`: the 24-hour pre-critical deadline starts with the first validated bite and is not reset; Suspicious and Active are labels in the same case; doctor treatment takes 12 hours and can resolve either Suspicious or Active only before the shared deadline and before five bites; special medicine immediately treats Suspicious/Active/Critical and is the only Critical treatment; the 48-hour Critical window starts at the Critical transition; Active and Critical warning schedules now match GDD; the item binding now includes Suspicious. No approved numeric value or MVP scope was changed.
+5. `PRODUCTION_READINESS_AND_REMAINING_WORK_REPORT.md` — all 182 lines. Reviewed evidence-based project status, approved product/technical baseline, Proposed content list, documentation corrections, content identity, phase status, remaining work, dependencies, blockers and completion definitions. Confirmed P0 complete / MVP not implemented, P1–P5 MVP packages not started/not verified, catalog validator and stable MVP interactable IDs still outstanding, and target-laptop integrated-MVP performance remains unproven. Added an explicit note that its P1–P5 table is the MVP-specific execution plan and must not be conflated with full-product P1–P8 in ROADMAP.
+
+**Dependent cross-document correction:** `FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md` now points to Progression §11.6 for the shared task-readiness gates after the section-number correction. This is a reference repair, not a sixth audited root file.
+
+**Cross-document verification:** full-product P0–P8 phase labels now remain distinct from MVP-specific P1–P5 packages in P0 Plan and Production Readiness; GDD §5's six domains/five bands remain Proposed and Progression no longer promotes them; GDD §8 infection timing/treatment/warnings now match Survival and QA SURV-INF tests; Faction's task-readiness reference resolves to Progression §11.6. Root Markdown inventory remains 62.
+
+**Files updated:** `P0_EXECUTION_PLAN.md`, `PRODUCTION_READINESS_AND_REMAINING_WORK_REPORT.md`, `PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md`, `PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md`, `FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md` (dependent reference repair), and this Progress/Recovery log. `OPEN_QUESTIONS.md` was reviewed and left unchanged.
+
+**Validation boundary:** full-file static review, cross-document phase/status/ownership/ID/timing/reference reconciliation, heading-order and reference repair, and read-only GitHub branch/commit verification. No Python validator, Godot/runtime test, save/restore test, balance simulation, playtest, performance benchmark or implementation test was run.
+
+**Open gates preserved:** all Proposed progression/fatigue/exposure/injury thresholds remain Proposed; special-medicine seed-access logic still needs implementation/seed validation; the catalog/reference validator and MVP interactable IDs remain outstanding; MVP 0.1 remains NOT IMPLEMENTED; target-machine integrated-MVP performance remains unproven. W7.1 3/3 closed; W7.5 2/3 open; documented design coverage 99/100. No Canon/MVP promotion, new gameplay approval, save-schema/migration change or implementation authorization.
+
+**Next action:** DG-49 — audit `PRODUCTION_RELEASE_AND_LAUNCH_PLAN.md`, `QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md`, `README.md`, `ROADMAP.md` and `SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md`; save the next checkpoint after all five are fully reviewed.
