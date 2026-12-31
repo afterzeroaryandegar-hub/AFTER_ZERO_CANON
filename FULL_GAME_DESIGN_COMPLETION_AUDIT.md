@@ -3819,3 +3819,15 @@ W4.2 changes from **2/3 to 3/3** at design-coverage level. W4 subtotal becomes 1
 - All detailed new profiles remain Proposed; this is not Product Owner approval or a Canon promotion.
 - No actual localized text, art/audio files, placed geometry, runtime implementation, balance, schema execution, Python, Godot, save/load or playtest is claimed.
 - MVP 0.1 and approved product decisions remain unchanged.
+
+
+## 155. W7.5 current-status, authority and open-gate reconciliation (2026-12-31)
+
+W7 §131 performs the current documentary closure-gate reconciliation against the 62-file root inventory, the specialist document register, `OPEN_QUESTIONS.md` and `DECISIONS.md`:
+- The current criterion score remains **99/100**: W4.2 3/3 and W7.1 3/3 are closed; W7.5 remains 2/3.
+- Older W7 interim score/status statements are retained as historical snapshots and are explicitly superseded by current criterion table W7 §89 and later closure records W7 §§126, 129–131.
+- O-002 (Agency Agents/orchestration) and O-003 (target-hardware benchmark) are technical/operational open decisions or validation gates, not missing product-design contracts.
+- Proposed system/content values remain subject to consolidated Product Owner review; no proposal was promoted to Approved/Canon. MVP.md remains the sole MVP 0.1 scope authority.
+- The current 62-file inventory is classified, while historical 56-file scan metrics remain limited to the package that existed when that scan was run.
+
+**W7.5 disposition:** this closes current score, inventory, authority and open-question reconciliation only. A fresh independent paragraph-level source-owner/use-site assurance pass across the current 62-file package is not demonstrated by the existing evidence. W7.5 therefore remains 2/3 and total design coverage remains 99/100. This remaining documentary assurance is distinct from Godot/Python/GDScript/runtime/save-load/balance/production validation. No tests were run and no Canon/MVP/save-schema/numeric proposal was changed.
