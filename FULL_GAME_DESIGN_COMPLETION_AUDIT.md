@@ -3113,3 +3113,48 @@ The focused validator `validate_gdd_content_crosswalks.py` was inspected from it
 7. Submit the frozen evidence package to an independent reviewer; record findings and Product Owner approvals separately.
 
 **Scoring guardrails:** a validator PASS alone does not close W4.2; semantic graphs do not equal placed geometry; nominal values do not equal measured behavior; Proposed JSON does not equal approved content; and an author-generated checklist does not equal independent W7.5 sign-off. No score change is made in this checkpoint. No Canon, MVP, schema, content identity or approval status is changed.
+
+
+## 129. Focused-validator input manifest pinned to branch commit e7eaab6 (2026-12-31)
+
+The exact branch ref was resolved through Git's ref endpoint to commit `e7eaab6637d05555707a0c54cd6238538ab82de4`. Each of the 18 Markdown inputs, four JSON inputs and the validator itself was fetched by that branch ref. The following Git blob object IDs pin the retrieved contents for reproducibility; they are not execution results.
+
+**Validator source:** `validate_gdd_content_crosswalks.py` — blob `1a64308432ccbba4def80dbed02a8d64870028dc`.
+
+### Required Markdown inputs (18/18 fetched)
+
+| # | Exact path | Git blob |
+|---:|---|---|
+| 1 | `BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md` | `5b49315a668e4f4138e2a290c7550aa6ebaadc46` |
+| 2 | `CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md` | `c3568127b28b6105ee9d0089afc248c178c064e1` |
+| 3 | `ITEM_RESOURCE_CONTENT_CATALOG.md` | `cea8619051c198925f18fab61face10abf8fffa2` |
+| 4 | `FACTION_DOSSIERS.md` | `22fa76e05c14008707a8c7be8c9ce10cafc39e57` |
+| 5 | `CHARACTER_BIBLE.md` | `4e58feb54826db447df55b0ad21456f714faa2c3` |
+| 6 | `VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md` | `213147983ce88edf7160788f0ff981a866c27ed4` |
+| 7 | `AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md` | `8b7040352bb001409f16f75c30bcfa0c50aeb86d` |
+| 8 | `MAIN_NARRATIVE_OUTLINE.md` | `e9601e526f4eeb84002c5df174fa02904578c8b8` |
+| 9 | `MAIN_QUEST_CATALOG.md` | `2076a735316bab8ea73f8f678804f68f06f4a9f0` |
+| 10 | `SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md` | `c2d81028d3c3b8918e2bec7f8664e07e7ca98e96` |
+| 11 | `WORLD_DISTRICT_BIBLE.md` | `ff9001ae084a2e8b3b039adbd5a14fb5346e7840` |
+| 12 | `FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md` | `014442fa0634f42c634fe59a848a7b427f8c2e59` |
+| 13 | `CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md` | `9228498a0042938968adcbcaaf873702d0e9dbc5` |
+| 14 | `WORLD_TIMELINE_TRUTH_LEDGER.md` | `584e1f364884509b1f32e40ba79b34f935454acf` |
+| 15 | `ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md` | `eeea2aebeb18a5173a8d9c059e73f16879ef18cf` |
+| 16 | `DIALOGUE_CONVERSATION_BIBLE.md` | `359c1fe8eb4cfd8a1b213fac3ebee8ff86dc5ae4` |
+| 17 | `TECHNICAL_ARCHITECTURE.md` | `6d5796435c7de4aa74b6455d8820601408806519` |
+| 18 | `QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md` | `68bb13e540c37a806ae971ab8aa351969ab86fce` |
+
+### Required JSON inputs (4/4 fetched)
+
+| # | Exact path | Git blob |
+|---:|---|---|
+| 1 | `item_catalog_full_game_v1.proposed.json` | `339ee7608bcfc7c43f7ccddc52a733def56af55f` |
+| 2 | `recipe_catalog_full_game_v1.proposed.json` | `e3e42d1ebef91adf41bb80299decd4ba3c74d40d` |
+| 3 | `construction_module_catalog_full_game_v1.proposed.json` | `b0cc3db23f55810007e86ee892e0a8d64870028dc` |
+| 4 | `building_graph_and_module_anchor_catalog_full_game_v1.proposed.json` | `1dc955a9607cf3df33dce97a9494749739837d82` |
+
+**Completeness result:** all 22 declared input files plus the validator source were individually fetched successfully from the pinned branch ref. This closes the earlier uncertainty about whether the declared paths exist at that ref. It does **not** establish that the files were assembled into a local checkout, that the Python process ran, or that assertions passed. No stdout/stderr/exit code exists yet.
+
+**Reproduction command from repository root:** `python validate_gdd_content_crosswalks.py .`. Run from a complete checkout at commit `e7eaab6637d05555707a0c54cd6238538ab82de4`; preserve the interpreter version, exact command, stdout, stderr and process exit code. If the checkout commit differs, first re-fetch and re-pin the validator and all 22 inputs before comparing results.
+
+**Status:** W4.2 = 2/3; W7.5 = 2/3; W7.1 = 3/3; total = **98/100 documented design coverage**. This manifest is traceability evidence only; no score, Canon, MVP, schema or approval state changes.
