@@ -6998,3 +6998,20 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Validation boundary:** static full-file review, stable-ID count/use-site reconciliation and section-order/reference checks only. No Python validator, Godot/runtime test, simulation, playtest, build, save/load or performance benchmark was run. No Canon, MVP, gameplay value, faction count, save schema, implementation or runtime authorization changed.
 
 **Status:** W7.5 remains OPEN at 2/3; documented design coverage remains 99/100. The package-wide stable-ID occurrence/use-site classification and exhaustive citation/section-endpoint reconciliation remain in progress. Continue the next five-file batch.
+
+
+### Checkpoint DG-63 — progression, survival, ownership matrix, persistence and technical architecture audit (2027-01-01)
+
+**Starting verified checkpoint:** DG-62, commit `c425a8787fd409c8c1f238915be8ee9f471a5345`. Repository/branch unchanged: `afterzeroaryandegar-hub/AFTER_ZERO_CANON`, `docs/documentation-organization-2026-12-29`.
+
+**Five complete files reviewed:** `PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md`, `PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md`, `CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md`, `SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md`, and `TECHNICAL_ARCHITECTURE.md`.
+
+**Result:** Proposed six-domain progression and five-band proficiency model preserves domain ownership and remains outside MVP. Survival's approved temperature/infection rules match GDD; all 14 referenced item IDs resolve and SURV-INF-001–004 are present in QA §6.3 as Proposed/unexecuted. Matrix ownership agrees with specialist and persistence contracts. The approved MVP save envelope/restore order remains under Technical Architecture; full-product persistence contracts remain Proposed. Technical acceptance criteria are not represented as completed runtime evidence. All explicit section references checked resolve; no duplicate numbered headings remain.
+
+**Corrections:** Matrix §5.10 and §§9.2–9.3 were moved into their correct numeric sequence without changing IDs/body text. Matrix roster wording now explicitly labels the 50-item and 18-building rosters Proposed rather than approved/active runtime content.
+
+**Files updated:** `CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md`; `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md` (§182); `FULL_GAME_DESIGN_COMPLETION_AUDIT.md`; and this Progress/Recovery log.
+
+**Validation boundary:** static full-file source-owner, stable-ID use-site, section-reference and heading-identity review only. No Python validator, Godot/runtime test, simulation, playtest, build, save/load or performance benchmark was run. No Canon, MVP scope, gameplay value, save schema, migration, implementation or runtime authorization changed.
+
+**Status:** W7.5 remains OPEN at 2/3; documented design coverage remains 99/100. Package-wide exhaustive stable-ID occurrence/use-site classification and citation/section-endpoint reconciliation remain in progress.
