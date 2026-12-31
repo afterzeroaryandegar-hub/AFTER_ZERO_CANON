@@ -745,6 +745,35 @@ Execution rules:
 - Test a bounded risk-based combination of lighting/weather/camera scenarios; do not require every possible combinatorial combination.
 - No camera, exposure, light, shadow, fade or occlusion numeric becomes Canon through this QA matrix.
 
+
+### 13.6 Actor movement, collision and camera profile QA — Proposed profile-linked catalogue
+
+The companion `ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md` defines the actor-profile fields, physical invariants, camera/presentation boundary and required validation matrix. The following IDs provide central QA traceability for that matrix. They are design-level acceptance definitions, not executed tests or evidence of implementation.
+
+| Test ID | Scenario | Required evidence / pass condition |
+|---|---|---|
+| ACT-MOVE-001 | Player walk / fast / stealth on representative surfaces | Approved/applicable profile version; mode speed, posture, sound and collision agree with their authoritative owners |
+| ACT-MOVE-002 | Player start, stop, reverse and tight turn | Repeatable route/input record; no overshoot, jitter, wall penetration or unintended collision shrink |
+| ACT-MOVE-003 | Zombie shuffle / pursuit | Zombie remains within the approved slow-walk model; no run movement or run animation |
+| ACT-MOVE-004 | Zombie impaired movement at documented HP band | Health/combat state evidence; the documented 1–50 HP movement-speed and attack-recovery modifiers are applied exactly once |
+| ACT-MOVE-005 | Explicit supported limb-damage state | Authored damage event and capability mapping; only justified capability changes, with visual pose and collision synchronized |
+| ACT-MOVE-006 | Zombie reaches closed/locked/blocked portal | Portal/access state, collision and navigation evidence; no wall or window bypass |
+| ACT-MOVE-007 | Survivor traverses a shared building route | Survivor profile/version and route trace; collision/navigation fit the authored profile and unsupported abilities are not assumed |
+| ACT-CLEAR-001 | Largest applicable actor through narrowest doorway | Actor profile/version, door state, measured effective opening and collision/route evidence support traversal |
+| ACT-CLEAR-002 | Opposing actor traffic | Supported actor pair and route; no deadlock, clipping or penetration where passing is intended |
+| ACT-CLEAR-003 | Tightest turn and door-to-corner approach | Measured geometry, swept envelope and interaction evidence; actor can turn and interact without trapping |
+| ACT-CLEAR-004 | Threshold, slope, stair and landing | Profile limits, measured rise/run/grade/headroom and bidirectional route evidence where intended |
+| ACT-CAMERA-001 | Full 360-degree rotation and supported zoom | Versioned camera setup and recorded sweep; player, threat, route and required interactables remain locatable without severe clipping/flicker |
+| ACT-CAMERA-002 | Wall/ceiling occlusion and multi-floor view | Presentation evidence plus independent collision, navigation, AI visibility, sound and interaction assertions; camera fade changes none of them |
+| ACT-PERSIST-001 | Save/load after door/damage/profile state change | Existing persistence test evidence, stable profile/content identity and exact authoritative-state restoration; transient steering/animation is reconstructed |
+
+Execution and scope rules:
+- These cases are Proposed full-product profile-linked tests. They do not add capabilities to MVP 0.1; MVP applicability is limited to behavior already authorized by `MVP.md` and its existing acceptance tests (notably MVP-AT-02 and MVP-AT-05).
+- A missing numeric profile field is UNSPECIFIED, not a pass, zero or permission to invent a threshold. Record the profile owner and dependency until a versioned value is approved.
+- ACT-PERSIST-001 reuses the existing persistence ownership, corruption, idempotency and compatibility evidence rules; it does not create a second save authority or a new save schema.
+- No case passes from a static graph, screenshot, document, or proposed numeric hypothesis alone. Runtime claims require execution in a versioned build with the evidence fields in §19.1.
+- No test was executed by adding this catalogue. No numeric profile, camera parameter, MVP scope or Canon decision is approved here.
+
 ## 14. Offline and platform QA
 
 The product is single-player and fully offline.
