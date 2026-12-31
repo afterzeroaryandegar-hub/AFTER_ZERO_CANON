@@ -2163,3 +2163,15 @@ The six Markdown files added after the historical 56-file W7.1 scan have now eac
 - Building Portal, Access-State, Egress & Persistence Audit — W7 §137 / Audit §161.
 
 This closes the six-file post-baseline source-owner review gap identified by §131 and replaces the earlier role-classification-only evidence for those six files. It does not retroactively expand the 56-file scan metrics or claim a fresh exhaustive paragraph-by-paragraph review of those 56 existing documents. Nor does it claim that every current use-site has been independently classified. The W7.5 checklist row for the entire current package therefore remains NOT YET DEMONSTRATED. W7.5 remains 2/3; total documented design coverage remains 99/100. No Canon, MVP, save-schema or Proposed value changed; no runtime or production tests were performed.
+
+
+## 139. W7.5 current 62-file filename/link/heading structural assurance pass (2026-12-31)
+
+A fresh read-only scan fetched all 62 current root Markdown blobs from the branch tree (truncated=false) and checked Markdown filename references, relative links and numbered H2 uniqueness.
+
+- 2,318 filename-reference occurrences were scanned. No unresolved in-repository target remains. ARCHITECTURE_CONTRACTS.md and P0_CODE_REVIEW.md are intentional references to the separate AFTER_ZERO_GAME repository; BIBLE.md is a parser fragment of AUDIO_MUSIC_SOUNDscape_BIBLE.md; FILE.md is a generic placeholder rather than a missing root document.
+- 91 relative Markdown links across seven link-bearing files all resolve to the current root tree.
+- One real structural defect was found: the Full Game Design Completion Audit contained two identical H2 blocks numbered §121. The redundant duplicate block was removed; the single original §121 and all subsequent numbering were preserved. No other duplicate numbered H2 was found across the 62 files.
+
+This current structural pass supersedes the historical filename/link counts only for the checks it actually performed. It does not validate every numbered section endpoint or every paragraph-level authority/value/state-transition/use-site. The historical 464 section-reference endpoint count remains limited to the original 56-file package. The fresh current-package numbered-reference and substantive owner/state-transition review is still required before W7.5 can close. No product decision, Canon, MVP, ID, save schema or Proposed value changed. No runtime or production tests were performed.
+
