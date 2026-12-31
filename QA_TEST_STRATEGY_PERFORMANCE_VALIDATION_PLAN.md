@@ -187,17 +187,6 @@ Maintain a traceability register with:
 - Any requirement change must update linked tests and expected results.
 - Orphan tests without a requirement or investigation purpose should be reviewed for removal.
 
-### 6.3 Survival bite/infection state-machine integration — PROPOSED full-product tests
-
-These cases provide central traceability to PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md §§3.7, 9.1–9.8, 12.1–12.4 and 14.6–14.7, GDD.md §8, ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md §§4.5, 9.3–9.3.1, and COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md §§9.1–9.4. They are full-product tests, not MVP 0.1 acceptance criteria or evidence of implementation.
-
-| Test ID | Scenario | Required result / evidence |
-|---|---|---|
-| SURV-INF-001 | Validated bite contact, repeated collision callbacks, animation overlap and event replay | One stable bite-contact identity produces exactly one physical bite-damage application and one unresolved-infection count increment; ordinary attacks, scratches, proximity and blood contact do not create infection. |
-| SURV-INF-002 | Bite aggregation across Suspicious/Active thresholds and elapsed-time progression | Counts 1/2–4/5+ map to Suspicious/Active/Critical; the first validated bite starts the single 24-hour pre-critical deadline, later bites do not reset it, and the 48-hour Critical deadline starts at the defined transition. |
-| SURV-INF-003 | Doctor and special-medicine eligibility at each infection stage | Doctor treatment takes 12 hours and completes only while Suspicious/Active and before both disqualifying boundaries; special medicine immediately resolves Suspicious/Active/Critical; doctor cannot treat Critical; physical bite-wound treatment does not resolve infection. |
-| SURV-INF-004 | Save/restore around bite events, warning thresholds, treatment and Critical expiry | Bite count, stage, deadlines, one-shot warnings, treatment and medicine consumption restore deterministically; no event, damage, warning or treatment is duplicated; expired Critical remains irreversible/fatal. |
-
 ### 6.2 Dialogue-to-knowledge effect integration — PROPOSED full-product tests
 
 These tests provide traceability for DIALOGUE_CONVERSATION_BIBLE.md §12.5 and PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md §§6.6–7.4, 12.1. They are exploratory/full-product integration tests, not MVP 0.1 acceptance criteria, not evidence of implementation, and do not approve new gameplay scope.
@@ -209,6 +198,27 @@ These tests provide traceability for DIALOGUE_CONVERSATION_BIBLE.md §12.5 and P
 | DIA-KNOW-002 | Grant is presented in a group/faction conversation with multiple nearby or rostered characters | Only explicitly named eligible recipients acquire personal knowledge; no proximity-, membership-, speaker-, or faction-wide broadcast. Institutional reports remain Community/Faction-owned and do not unlock personal procedures. |
 | DIA-KNOW-003 | Re-enter, retry or replay the same dialogue grant/acquisition event | Existing committed outcome is returned/reused; no duplicate holder record, duplicate progress, or second application under the same event/effect identity. |
 | DIA-KNOW-004 | Save and restore after a committed grant, including optional/missing and required/incompatible references | Exact holder, definition/version, acquisition event and provenance survive restore; required unresolved references preserve recoverable source data and fail closed, while optional effects use only their declared fallback; restore/re-entry does not duplicate the effect. |
+
+### 6.3 Survival bite/infection state-machine integration — PROPOSED full-product tests
+
+These cases provide central traceability to PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md §§3.7, 9.1–9.8, 12.1–12.4 and 14.6–14.7, GDD.md §8, ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md §§4.5, 9.3–9.3.1, and COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md §§9.1–9.4. They are full-product tests, not MVP 0.1 acceptance criteria or evidence of implementation.
+
+| Test ID | Scenario | Required result / evidence |
+|---|---|---|
+| SURV-INF-001 | Validated bite contact, repeated collision callbacks, animation overlap and event replay | One stable bite-contact identity produces exactly one physical bite-damage application and one unresolved-infection count increment; ordinary attacks, scratches, proximity and blood contact do not create infection. |
+| SURV-INF-002 | Bite aggregation across Suspicious/Active thresholds and elapsed-time progression | Counts 1/2–4/5+ map to Suspicious/Active/Critical; the first validated bite starts the single 24-hour pre-critical deadline, later bites do not reset it, and the 48-hour Critical deadline starts at the defined transition. |
+| SURV-INF-003 | Doctor and special-medicine eligibility at each infection stage | Doctor treatment takes 12 hours and completes only while Suspicious/Active and before both disqualifying boundaries; special medicine immediately resolves Suspicious/Active/Critical; doctor cannot treat Critical; physical bite-wound treatment does not resolve infection. |
+| SURV-INF-004 | Save/restore around bite events, warning thresholds, treatment and Critical expiry | Bite count, stage, deadlines, one-shot warnings, treatment and medicine consumption restore deterministically; no event, damage, warning or treatment is duplicated; expired Critical remains irreversible/fatal. |
+
+### 6.4 Environment–Agriculture–Regional Simulation integration — PROPOSED full-product tests
+
+These cases trace WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md §§4.1–4.3, 5.2, 6.4, 7.1–7.5, 13.2 and 16.4; AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md §§4.1, 6.4.3–6.4.4, 6.7, 13.1–13.2 and 17.1; WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §§4–5, 10 and 17.5; and ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md §7.1.2. They are proposed full-product tests, not MVP 0.1 acceptance criteria or evidence of implementation.
+
+| Test ID | Scenario | Required result / evidence |
+|---|---|---|
+| ENV-AGR-001 | Derive the seven-day effective-rainfall band for a crop plot from timestamped Environment precipitation history and authored plot exposure/shelter/runoff context | Environment supplies weather/time observations; World/Building supplies plot context; Agriculture alone derives the plot-cycle none/partial/adequate band and existing 0%/25%/50% offset. No duplicated weather record or global-plus-local double application occurs. |
+| ENV-AGR-002 | Compare irrigation demand offset with captured rainwater and Economy stock accounting | Rainfall offset reduces crop demand only; no physical litres, inventory or WDSU are credited. Captured rain enters Economy stock only through one explicit capture/storage transaction, and the same water volume is not counted in both paths. |
+| ENV-AGR-003 | Advance crop and weather state across active, near-region and inactive simulation, save/restore and fidelity transitions | The authoritative world-time interval is evaluated once; Environment weather history, Agriculture crop-cycle progress and any output claim retain their owners and provenance; active and aggregate representations never advance the same interval twice or produce divergent duplicate output. |
 
 ## 7. MVP 0.1 acceptance test suite
 
