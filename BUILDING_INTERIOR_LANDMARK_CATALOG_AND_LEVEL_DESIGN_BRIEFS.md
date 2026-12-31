@@ -1319,3 +1319,18 @@ Controls established by the audit:
 - Optional node/edge pairs and per-unit stable-key namespaces must remain intact across variant authoring and persistence.
 
 The QA plan registers `BLD-ACCESS-001` through `BLD-ACCESS-018` and global `BLD-PERSIST-001` through `BLD-PERSIST-008` in §13.3. All remain proposed full-product tests; they do not add MVP scope or claim runtime execution.
+
+
+### 10.30 Fixture, interaction-anchor and module-placement readiness audit — Proposed
+
+See `BUILDING_FIXTURE_INTERACTION_ANCHOR_AUDIT.md` for the static review of fixture definitions, all 20 semantic module-anchor bindings and the placed-anchor evidence contract across the 18 active archetypes.
+
+Controls and findings:
+- Keep fixture definitions, semantic anchors, placed fixture/anchor instances, module instances and owner-scoped capacity records distinct.
+- 18 of 20 module bindings identify one explicit host and resolve to declared graph/local-key expressions; two remain intentionally polymorphic (authored perimeter segment and existing compatible portal).
+- All 20 bindings remain Proposed. The 18 placed-anchor ledger rows remain `EVIDENCE_NOT_LINKED`; no transform, footprint, approach vector, clearance, collision/support result or runtime placement is inferred.
+- The 20 module bindings are not a complete ordinary-fixture inventory. Each archetype still needs a fixture/interaction schedule or a reasoned NOT APPLICABLE disposition.
+- Interaction reach, candidate arbitration, approach clearance, container transaction and persistence require explicit owner/evidence mapping. No universal numeric interaction radius or placement clearance is introduced.
+- QA plan §13.4 registers 18 archetype cases and 14 global fixture/interaction/persistence cases; all remain proposed full-product tests.
+
+No graph, anchor key, module compatibility, capacity, transform, MVP boundary or Canon decision is changed.
