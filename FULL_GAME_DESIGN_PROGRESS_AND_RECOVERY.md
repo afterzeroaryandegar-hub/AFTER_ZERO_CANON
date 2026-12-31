@@ -6369,3 +6369,13 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **No change made:** the source contracts already contain the underlying ownership rules; this pass records the cross-document gap without duplicating or redefining those rules. No Canon, MVP scope, ID, save schema, or gameplay value changed. No Python/Godot/validator/runtime tests were run. Documented design coverage remains 99/100; W7.5 remains open.
 
 **Next bounded unit:** add a minimal, Proposed dialogue-to-knowledge binding requirement and QA traceability cases (valid named recipient; no faction-wide broadcast; duplicate/re-entry idempotency; restore preserves exact holder/provenance) only after checking the existing QA register structure and avoiding overlap with approved MVP tests.
+
+### Checkpoint DG-25 — proposed dialogue knowledge binding and QA traceability (2026-12-31)
+
+**Changes:** DIALOGUE_CONVERSATION_BIBLE.md §12.5 now specifies typed InformationGrant/InformationCheck bindings. It separates claims/reports/beliefs from procedural KnowledgeState; requires exact definition/version, explicit recipient/holder scope, source/provenance and owner-routed effects; requires named character plus acquisition event/method/evidence for procedural learning; and defines fail-closed required-reference behavior plus idempotent replay/restore. QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md §6.2 adds four Proposed full-product test cases: DIA-KNOW-001 valid typed recipient binding; DIA-KNOW-002 no faction/proximity broadcast; DIA-KNOW-003 retry/re-entry idempotency; DIA-KNOW-004 restore exact holder/provenance and required-vs-optional reference behavior.
+
+**Authority/scope:** Both additions are explicitly Proposed full-product integration requirements/tests. They do not alter MVP 0.1 acceptance, approve new gameplay, freeze the illustrative YAML as a wire schema, or change existing Canon IDs, save schema or gameplay values. Existing owner authority remains with Character/Progression, Character/Social, Community/Faction and Narrative/World as already defined.
+
+**Verification:** Both document updates were accepted by GitHub. Dialogue commit: b5ba48f2e190470c2d9c30828051aefa14acda47. QA commit: 79153086914511674c37e13eccd8dbed70e0a0c3. No Python, Godot, validator, runtime or production tests were executed. Documented design coverage remains 99/100; W7.5 remains open.
+
+**Next bounded unit:** review the new proposed bindings against save/load compatibility and the dialogue content production workflow for any duplicate field semantics or unresolved owner handoff; then verify the branch HEAD and decide whether the integration contract is sufficiently closed for this audit slice.
