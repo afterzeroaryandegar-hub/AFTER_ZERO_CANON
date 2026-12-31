@@ -16,7 +16,7 @@
 
 **Current design status:** W7.1 3/3 closed; W7.5 2/3 open; documented design coverage 99/100. W7.5's remaining independent all-document reference/dependency assurance is not closed by this checkpoint. No Canon/MVP promotion or implementation authorization.
 
-**Next five-file batch (DG-51):** `WORLD_DISTRICT_BIBLE.md`, `WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md`, `WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md`, `WORLD_TIMELINE_TRUTH_LEDGER.md`, `ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md`. After DG-51, three root Markdown files will remain for DG-52.
+**Next five-file batch (DG-51):** `W4_PRODUCT_OWNER_REVIEW_PACKET.md`, `W5_DIRECTOR_RECOMMENDATION_PACKET.md`, `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md`, `WORLD_DISTRICT_BIBLE.md`, `WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md`. After DG-51, three root Markdown files will remain for DG-52: `WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md`, `WORLD_TIMELINE_TRUTH_LEDGER.md` and `ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md`.
 
 ### Historical checkpoint history (append-only)
 
@@ -6800,4 +6800,4 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 
 **Open gates preserved:** all SQ/DE and vehicle details remain Proposed; event scheduler and vehicle systems are not implemented; MVP 0.1 remains unchanged and not implemented; target-machine MVP performance remains unproven; UI/RTL/calendar presentation needs production and runtime validation; no new item, quest, vehicle archetype, Canon fact, save schema, migration or MVP feature is approved. W7.1 3/3 closed; W7.5 2/3 open; documented design coverage 99/100.
 
-**Next action:** DG-51 — audit `WORLD_DISTRICT_BIBLE.md`, `WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md`, `WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md`, `WORLD_TIMELINE_TRUTH_LEDGER.md` and `ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md`; save the next checkpoint after all five are fully reviewed. DG-52 will then cover the final three root Markdown files.
+**Next action:** DG-51 — audit `W4_PRODUCT_OWNER_REVIEW_PACKET.md`, `W5_DIRECTOR_RECOMMENDATION_PACKET.md`, `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md`, `WORLD_DISTRICT_BIBLE.md` and `WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md`; save the next checkpoint after all five are fully reviewed. DG-52 will then cover `WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md`, `WORLD_TIMELINE_TRUTH_LEDGER.md` and `ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md`.
