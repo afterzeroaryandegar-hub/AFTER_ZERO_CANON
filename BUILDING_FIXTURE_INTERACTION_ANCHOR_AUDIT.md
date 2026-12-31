@@ -3,7 +3,7 @@
 - Status: **PROPOSED DOCUMENTATION AUDIT — NOT CANON**
 - Audit date: 2026-12-31
 - Scope: fixture/interaction contract, all 20 proposed module-to-host/graph/anchor bindings, all 18 building graph templates, placed-anchor evidence contract, interaction selection, access/egress, and persistence ownership.
-- Sources: `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md` §§11, 17, 21, 23–25; `BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md` §§18.9–18.14 and §§10.24–10.29; `building_graph_and_module_anchor_catalog_full_game_v1.proposed.json`; `CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md` §§11.2.2, 11.2.8, 11.2.10 and 11.6; `TECHNICAL_ARCHITECTURE.md` §§5, 8–10; `UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md` §§2.2, 3.2, 4 and 9; `SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md` §§3–5; QA plan §§13.1–13.4.
+- Sources: `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md` §§11, 17, 21, 23–25; `BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md` §§18.9–18.14 and §§10.24–10.30; `building_graph_and_module_anchor_catalog_full_game_v1.proposed.json`; `CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md` §§11.2.2, 11.2.8, 11.2.10 and 11.6; `TECHNICAL_ARCHITECTURE.md` §§5, 8–10; `UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md` §§2.2, 3.2, 4 and 9; `SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md` §§3–5; QA plan §§13.1–13.4.
 - Static document/catalog review only. It does not establish that any fixture or module has been physically placed, can be reached in-game, or has passed runtime interaction/persistence tests.
 
 ## 1. Executive disposition
