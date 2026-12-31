@@ -102,7 +102,7 @@ The phase labels below are an execution decomposition of the approved MVP, not a
 **Gate:** player can enter/exit the required authored space and interact with doors/containers/Safehouse; repeated/invalid calls are safe.
 
 ### P1.2 — Item definitions, inventory and scavenging
-- Implement only the item subset needed by MVP: basic food, water and any minimum defense item already supported by MVP design.
+- Implement only the current MVP item subset in `ITEM_RESOURCE_CONTENT_CATALOG.md` §6.1: basic food (`item.food.basic.ration`) and safe water (`item.water.safe.drink`). A physical weapon item is not required by the approved MVP item loop; `item.weapon.melee.improvised` may be selected only if the accepted basic combat method explicitly requires a physical weapon. A basic defense/shove/escape action does not authorize a new item ID. Do not add other catalog candidates to MVP.
 - Use stable, language-independent item IDs and typed definitions.
 - Implement weight/capacity-based inventory, stack rules and deterministic add/remove transactions.
 - Implement container search and one-time item transfer.
