@@ -147,7 +147,7 @@
       "icon_asset_status": "UNASSIGNED_NOT_SHIP",
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored recipe-specific sound is required",
-      "inputs_expression": "2 item.water.untreated + 0.25 unit item.material.fuel",
+      "inputs_expression": "4 item.water.untreated (each 0.5 L; total 2.0 L) + 0.25 L item.material.fuel",
       "input_item_refs": [
         "item.material.fuel",
         "item.water.untreated"
@@ -177,7 +177,7 @@
         "Crafting §§5.1–6.1",
         "Crafting §19"
       ],
-      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation.",
+      "status_notes": "Proposed design export. Quantities are normalized to ITEM_RESOURCE_CONTENT_CATALOG.md §6.12: four 0.5 L untreated-water units (2.0 L total) plus 0.25 L fuel produce four 0.5 L treated-water bottles (2.0 L total) only after Water safety validation; this matches the treatment module's declared 2.0 L / 20 min capacity. Values remain Proposed.",
       "input_requirements": [
         {
           "requirement_id": "water_and_fuel",
@@ -186,9 +186,9 @@
             {
               "item_id": "item.water.untreated",
               "quantity": {
-                "value": 2,
-                "unit": "unit",
-                "unit_status": "PROPOSED_SOURCE_WORDING"
+                "value": 4,
+                "unit": "0.5_litre_bottle",
+                "unit_status": "NORMALIZED_TO_ITEM_CATALOG"
               },
               "condition": null
             },
@@ -196,8 +196,8 @@
               "item_id": "item.material.fuel",
               "quantity": {
                 "value": 0.25,
-                "unit": "fuel_unit",
-                "unit_status": "PROPOSED_SOURCE_WORDING"
+                "unit": "litre",
+                "unit_status": "NORMALIZED_TO_ITEM_CATALOG"
               },
               "condition": null
             }
@@ -210,9 +210,9 @@
           {
             "item_id": "item.water.treated",
             "quantity": {
-              "value": 2,
-              "unit": "unit",
-              "unit_status": "PROPOSED_SOURCE_WORDING"
+              "value": 4,
+              "unit": "0.5_litre_bottle",
+              "unit_status": "NORMALIZED_TO_ITEM_CATALOG"
             },
             "condition": "Commit only after authoritative Water treatment/safety validation; retain source and treatment provenance."
           }
