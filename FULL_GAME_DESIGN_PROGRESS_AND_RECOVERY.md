@@ -6429,3 +6429,20 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Scope/verification:** Proposed full-product QA definitions only; no MVP, Canon, gameplay values or save schema changed. No Python, Godot, runtime or production test was executed. This is one bounded cluster, not exhaustive 62-file assurance. W7.1 remains closed 3/3; W7.5 remains 2/3; total design coverage remains 99/100.
 
 **Next bounded unit:** review the environment/weather-to-agriculture and environment/weather-to-world-simulation consumer chain, checking that the Environment authority only supplies inputs and that seasonal/weather effects are not duplicated or promoted beyond their owning systems.
+
+
+### Checkpoint DG-30 — environment/agriculture/regional simulation owner-chain review (2026-12-31)
+
+**Reviewed:** WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md §§4.1–4.3/5.2/6.4/7/13.2/16.4; AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md §§4.1/6.4.3–6.4.4/6.7/13/17.1; WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §§4–5/10/17.5; ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md §7.1.2; QA §6.
+
+**Result:** Main ownership boundaries reconcile. Environment owns weather/season and timestamped precipitation history; World/Building supplies plot-specific exposure/shelter/runoff context; Agriculture derives the seven-day effective-rainfall band and owns crop-cycle effects; Economy/Infrastructure owns physical water stock; Economy/Storage owns food stock/freshness; Regional Simulation owns bounded summaries/scheduling and must not duplicate detailed crop/weather state.
+
+**Clarification:** Agriculture §6.4.4 now assigns the plot-specific none/partial/adequate rainfall band to Agriculture's crop-cycle calculation, derived from Environment precipitation history plus World/Building plot context. Environment's timestamped precipitation-history interface was clarified. Existing 0%/25%/50% demand offsets and the rule that rainfall is not stock were preserved.
+
+**QA:** QA §6.4 adds ENV-AGR-001..003 for rainfall-band derivation and ownership, rainfall offset versus captured-water non-duplication, and exactly-once active/near/inactive simulation with save/restore. QA integration subsections are now ordered 6.2 dialogue, 6.3 survival, 6.4 environment/agriculture.
+
+**Commits:** Agriculture `dc2bbee5e5f0ba87c4438515c027951248f1e1b6`; Environment `817b560056d75dd5b7ae6971f680a21923b8deb5`; QA `d444230f702ee353b760a685d589304cbcf08669`; W7 `5de8c1f29b42fc9dc3b9d4446ecbcfeecedc6ec5`; Audit `0469dc1d41455c8f6a7d2174c3424333e87e4303`.
+
+**Scope/verification:** Documentation/interface and Proposed full-product QA definitions only. No Canon, MVP, crop roster, yield, irrigation quantity, rainfall offset, save schema or gameplay value changed. No Python, Godot, runtime or production test was executed. This bounded review does not satisfy the full 62-file paragraph-level assurance. W7.1 remains closed 3/3; W7.5 remains 2/3; total design coverage remains 99/100.
+
+**Next bounded unit:** review the weather-to-storage/spoilage and environment-to-navigation/travel consumer chains, ensuring environment conditions remain inputs and dependent systems own their respective outcomes without duplicate freshness clocks, route penalties or regional effects.
