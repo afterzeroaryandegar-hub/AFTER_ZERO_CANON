@@ -6510,3 +6510,18 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Scope/verification:** Documentation and proposed QA definitions only. No currency, price/value rules, Canon, MVP or save schema changed. No tests executed. W7.1 remains closed 3/3; W7.5 remains 2/3; design coverage remains 99/100.
 
 **Next bounded unit:** review faction/community resource allocation, protected reserves and rationing against Economy/Storage transactions, ensuring policy priorities never create a second stock ledger or allow one reserve to be allocated/consumed twice.
+
+
+### Checkpoint DG-35 — community reserve, allocation and rationing integrity (2026-12-31)
+
+**Reviewed:** FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md §§5.2–5.5/14.1/19; ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md §§12.1–12.5/17.1–17.4; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§4.1/5.9; WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §§7.1–7.3/17.2–17.3.
+
+**Finding/correction:** Ownership was consistent: Community/Faction owns policy, authority, priority and rationale; Economy/Storage owns physical stock, reservation, custody and issue/release transactions; Survival owns needs/effects; Regional Simulation owns aggregates. Clarified Economy §12.5 so policy allocation is never a second stock ledger: owner validates and commits one reservation, fulfilment or release. Emergency overrides require scoped authority and recorded reason, beneficiary, limit and review/expiry. Rationing cannot directly mutate stock, item nutrition or Survival needs.
+
+**QA:** Added Proposed full-product cases RESERVE-TXN-001 (concurrent reservations against protected stock), RESERVE-TXN-002 (authorized override, policy changes, replay and fidelity restore), RESERVE-TXN-003 (partial issue/consumption/transfer/spoilage and safe-water reconciliation).
+
+**Commits:** Economy `2a9c19ef53aeaf1444dc3846b45f60d59c221497`; QA `02599fb86fdda61924fd82681871e2f9eea7d6a6`; W7 `89dc80164ce6204b928097cb8ff4c3cc7325e38a`; Audit `c8d694d8ffe165f2ff9b9be8fcdce2b5b3b5b3b4`.
+
+**Scope/verification:** Documentation and proposed QA definitions only. Existing two-day protected reserve, three-day operating target, above-four-day tradeability threshold, Critical/Strained/Stable bands, physical quantities, FDSU/WDSU coefficients, Canon, MVP and save schema are unchanged. No tests executed. W7.1 remains closed 3/3; W7.5 remains 2/3; design coverage remains 99/100.
+
+**Next bounded unit:** inspect community demand/coverage and supported-population transitions against membership, guest hosting, travel-supply responsibility and Economy projections, ensuring daily FDSU/WDSU demand changes exactly once on admission, departure, death, hosting or supplier handoff.
