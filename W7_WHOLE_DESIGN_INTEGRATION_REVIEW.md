@@ -2243,3 +2243,12 @@ The §12 interim “NEEDS WORK” status in `P0_EXECUTION_PLAN.md` was clarified
 ## 148. P0 plan temporal-status reconciliation (2026-12-31)
 
 The opening of `P0_EXECUTION_PLAN.md` was clarified: its no-completion statement described the document at creation, while later §§3–15 record the completed P0 Foundation evidence. Current P0 status is COMPLETE for its defined scope; MVP 0.1 remains separate and incomplete. No test was run and no evidence was changed. This is a bounded status chronology correction. W7.5 remains 2/3; documented design coverage remains 99/100.
+
+
+## 149. W7.5 bounded dialogue identity/effect-reference assurance — DG-27 (2026-12-31)
+
+Reviewed the current CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md §7, DIALOGUE_CONVERSATION_BIBLE.md §§12.5/17.1/17.3, SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§4/6.6/14, PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md §§6.6–7.3/15.3–15.5 and QA §6.2. The existing contracts consistently separate stable dialogue identity from runtime/save identity; require exact definition/version resolution, explicit typed information class and recipient/holder, provenance and owner-routed commit; distinguish personal procedural knowledge from institutional reports/beliefs; and define idempotent acquisition plus save/restore ownership. No duplicate save field or competing identity family is warranted.
+
+DG-27 corrected the remaining authoring/validation traceability gap: the identity contract now states dialogue-specific static validation rules, dialogue production DoD names those bindings as a readiness requirement, and QA adds DIA-KNOW-000 alongside DIA-KNOW-001..004. These are Proposed full-product criteria, not executable validator results or MVP requirements. No runtime checker, Python, Godot, save/load or production QA test was run.
+
+**W7.5 contribution and limit:** this is a bounded source-content review of three existing source documents and their dialogue/QA/persistence references. It adds traceable assurance for this dialogue slice, but does not establish paragraph-level authority/use-site coverage across all 62 current root documents, nor independently verify every downstream consumer. It is supplemental to—not a replacement for—the six post-baseline source reviews and the outstanding whole-package assurance pass. W7.1 is already CLOSED 3/3; this review does not change that status. W7.5 remains 2/3 and total documented design coverage remains 99/100. No Canon, MVP, save schema, gameplay value or Proposed/Approved status changed.
