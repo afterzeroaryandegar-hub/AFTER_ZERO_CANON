@@ -3989,3 +3989,10 @@ A further status scan found the opening sentence of `P0_EXECUTION_PLAN.md` still
 W7 §149 records a bounded source-content review of the dialogue identity, dialogue authoring/DoD, knowledge progression, save/load and QA contracts. DG-27 added explicit static validation rules for dialogue IDs/effect bindings, a corresponding production DoD requirement and DIA-KNOW-000. The changes strengthen the dialogue slice's traceability but do not constitute an executed validator or independent exhaustive paragraph-level review of all current 62 root documents/use-sites.
 
 **Score disposition:** W7.1 remains closed at 3/3. W7.5 remains 2/3; total documented design coverage remains 99/100. The remaining point still requires the complete current-package source-owner/use-site assurance and recorded independent closure conclusion. No runtime/production evidence, Canon/MVP/schema change or approval promotion is claimed.
+
+
+## 163. Survival/combat/environment ownership and infection QA traceability review (2026-12-31)
+
+W7 §150 records a bounded source-owner review of GDD, Survival/Medical, Zombie AI, Combat/Weapons/Damage, World Environment/Weather and QA. Ownership boundaries and approved infection thresholds/timing/treatment rules reconcile. A central QA traceability gap was corrected by adding SURV-INF-001..004 to QA §6.3 and linking the detailed Survival infection checklist to those integration cases. This provides named cross-domain coverage for bite-event idempotency, case progression, treatment eligibility and persistence/warning behavior.
+
+These are Proposed full-product test definitions only; no test was executed. No MVP, Canon, gameplay value or save-schema change occurred. The review is one bounded domain cluster and does not satisfy the remaining exhaustive 62-file paragraph-level source-owner/use-site assurance. W7.5 remains 2/3; total design coverage remains 99/100.
