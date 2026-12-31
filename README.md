@@ -103,7 +103,7 @@
 - [Production Readiness & Remaining Work Report](PRODUCTION_READINESS_AND_REMAINING_WORK_REPORT.md)
 
 ## وضعیت مرجع و تولید
-- GDD نسخه 1.1: پیش‌نویس سطح طراحی محصول تکمیل شده؛ ممیزی یکپارچگی کل طراحی 98/100 است؛ W7.1 بسته شده و W7.5 در انتظار ممیزی مستقل نهایی است. W4.2 نیز برای تکمیل شواهد محتوایی/جای‌گذاری باز است. پیشنهادهای جدید با برچسب Proposed باقی می‌مانند و به‌صورت خودکار Canon نمی‌شوند.
+- GDD نسخه 1.1: پیش‌نویس سطح طراحی محصول تکمیل شده؛ ممیزی یکپارچگی کل طراحی 99/100 است؛ W4.2 در سطح تعریف محتوای GDD و W7.1 بسته شده‌اند؛ فقط ممیزی مستقل نهایی W7.5 باقی مانده است. شواهد تولیدی مانند هندسه واقعی، دارایی‌ها و تست‌ها خارج از امتیاز پوشش طراحی هستند. پیشنهادهای جدید با برچسب Proposed باقی می‌مانند و به‌صورت خودکار Canon نمی‌شوند.
 - MVP نسخه 0.1: **Approved** در 2026-12-27؛ محدوده و معیارهای پذیرش در MVP.md ثبت شده‌اند.
 - تصمیم D-012: تصویب محدوده MVP؛ این تصمیم موتور یا فناوری اجرایی را انتخاب نمی‌کند.
 - فناوری تولید: **Godot 4.8 Stable + Compatibility Renderer + GDScript**؛ **Approved** در 2026-12-28 طبق D-013، برای Windows PC و محدوده MVP/P0.
@@ -121,3 +121,4 @@
 ## Full-game design references
 
 - [Full-Game Content Roster & Reference Register](FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md) — bounded roster counts, authoritative source documents, merged aliases and identity/reference rules. This is a Proposed crosswalk, not Canon approval.
+- [Full-Game Content Definition Completion Audit](FULL_GAME_CONTENT_DEFINITION_COMPLETION_AUDIT.md) — per-entry GDD definition coverage across items, buildings, modules, vehicles, crops, animal groups and recipes; Proposed content, not Canon approval.
