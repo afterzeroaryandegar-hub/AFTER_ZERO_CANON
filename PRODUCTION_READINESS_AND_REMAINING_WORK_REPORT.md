@@ -17,7 +17,7 @@ AFTER ZERO has an approved product direction, an approved MVP 0.1 boundary, an a
 
 **The game is not yet an implemented MVP.** The current Game repository `main` contains the P0 foundation; the MVP execution plan explicitly records P1–P5 as not started/not verified and MVP 0.1 as not implemented. The next production phase is P1, not release preparation.
 
-The documentation program has completed multiple focused semantic-audit passes and reconciled the identified cross-document contradictions. The latest full-game design audit remains at 97/100, with W7 whole-design integration still in progress. The Proposed content-identity contract now defines the documentation-level relationship between definition IDs, world instances, and building-local floor/room/portal/fixture keys. The focused Python validator is authored but has not been executed against a local checkout; runtime proof remains outstanding.
+The documentation program has completed the cross-document authority/reference audit at 98/100 documented design coverage. W7.1 is closed at design-coverage level; W4.2 remains open for complete typed per-entry content and placement evidence, and W7.5 remains open for independent closure review. The Proposed content-identity contract defines the documentation-level relationship between definition IDs, world instances, and building-local floor/room/portal/fixture keys. The focused Python validator is authored but has not been executed against a local checkout; runtime proof remains outstanding.
 
 No immediate Product Owner decision is currently identified as a blocker. Product-level unknowns remain Proposed/Open and must not be silently decided by the production team.
 
