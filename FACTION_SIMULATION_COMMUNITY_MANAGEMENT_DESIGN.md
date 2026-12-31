@@ -471,7 +471,7 @@ Every agreement must specify:
 
 Do not treat an ambiguous conversation as a binding treaty. Informal promises may be recorded as lower-confidence commitments but should still influence expectations if witnessed or repeated.
 
-### 6.3 Player-facing relationship visibility and escalation — PROPOSED
+### Player-facing relationship visibility and escalation — PROPOSED
 
 The player should not receive hidden exact relationship scores or private beliefs. Present:
 - observable access/service states and outstanding commitments directly;
