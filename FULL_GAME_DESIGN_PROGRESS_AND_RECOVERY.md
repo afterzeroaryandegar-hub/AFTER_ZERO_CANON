@@ -5970,3 +5970,29 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Review progress:** 1/6 post-historical-56-file documents reviewed at source-content level. Remaining five: current Audio Soundscape Bible and four building audits. W7.5 remains 2/3; total remains 99/100. No tests were run.
 
 **Next bounded unit:** review `AUDIO_MUSIC_SOUNDscape_BIBLE.md` against GDD, Zombie AI/audio stimulus ownership, Art Bible, UX/accessibility, QA and MVP boundary; reconcile any genuine conflict without promoting Proposed audio values or expanding MVP.
+
+
+### Checkpoint DG-5 — second post-baseline specialist source review (Audio Bible) (2026-12-31)
+
+**Review scope:** complete 800-line `AUDIO_MUSIC_SOUNDscape_BIBLE.md`, compared with GDD sound/perception rules, Zombie AI, Art/Animation, UX/accessibility, QA, MVP and Specialist Register.
+
+**Findings/corrections:**
+- Confirmed stimulus vs audio presentation vs optional UI/accessibility cue separation; audio mute/mix/asset failure/playback/restore cannot change gameplay hearing or create duplicate stimuli.
+- Confirmed weather masking and footsteps, vehicle engine/alarm, glass breakage and gunshot rules remain consistent with GDD/Zombie AI. Fog changes sight, not hearing; thunder is ambience, not a targeted lure.
+- Confirmed Audio §18 MVP boundary aligns with MVP.md; no adaptive score/full VO/vehicle alarm/full weather soundscape/acoustic-zone system is added to MVP or P0.
+- Corrected Audio §8.3: infected movement sound is slow shuffle/walk and urgent-but-still-slow pursuit; explicitly no zombie run/sprint/fast-pursuit cue, aligning with GDD and Art Bible.
+- Corrected stale legacy audio specification references in UX §11 and QA §12. Both now point to current `AUDIO_MUSIC_SOUNDscape_BIBLE.md`; legacy `AUDIO_MUSIC_SOUND_DESIGN_BIBLE.md` remains historical overview only.
+- Proposed sound event IDs, asset IDs, loudness/mix, music transitions, sample formats, budgets and visual/subtitle cue details remain Proposed.
+
+**Commits:**
+- `4aaba65c0ae9b32ab8e3f8312cfe9c5ee32f632d` — infected sound cue wording aligned to slow-walk identity.
+- `aa0bb43026baac5f490d3413f16e7dff63f7b9fc` — UX audio authority pointer corrected.
+- `a22b7d6180b54bfe011494b259fee54bea0007eb` — QA current audio specification pointer corrected.
+- `2a46c0dca6979665efb352514c756d111eb86cde` — W7 §133 source-owner review.
+- `0673f94670b70a543f64bb949bf38b1062868962` — Audit §157 source-owner review.
+
+**Review progress:** 2/6 post-historical-56-file documents reviewed at source-content level. Four remaining: `BUILDING_ARCHETYPE_BLOCKOUT_READINESS_AUDIT.md`, `BUILDING_CAMERA_LIGHTING_VISIBILITY_AUDIT.md`, `BUILDING_FIXTURE_INTERACTION_ANCHOR_AUDIT.md`, `BUILDING_PORTAL_ACCESS_EGRESS_PERSISTENCE_AUDIT.md`.
+
+**W7.5 remains 2/3; total remains 99/100.** No Canon/MVP/save-schema change, numeric proposal promotion, audio implementation or tests occurred.
+
+**Next bounded unit:** review `BUILDING_ARCHETYPE_BLOCKOUT_READINESS_AUDIT.md` against the building graph/content authority, level-design briefs, portal/access/fixture/camera audits, MVP and QA. Check that its static graph findings do not overclaim physical traversal, placed geometry, runtime or validation.
