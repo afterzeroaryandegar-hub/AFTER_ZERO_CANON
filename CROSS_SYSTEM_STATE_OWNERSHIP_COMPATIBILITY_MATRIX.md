@@ -235,6 +235,23 @@ Allowed transitions: `requested → validated → committed`; `requested → abo
 
 **MVP exclusion:** this proposed envelope does not alter the approved MVP save payload, synchronous save behavior, or restore order. It is a full-game design handoff only.
 
+
+### 5.10 Shipment manifest-line and participant commit contract — PROPOSED
+
+A shipment header is Logistics-owned and identifies world/shipment identity, record-schema version, one source, one destination, one carrier, an optional trade-agreement reference, and an optional active journey/route reference. Each manifest line has a stable key scoped to the shipment, exact item definition/version, positive declared quantity/unit, one exact source lot/stack reference, required condition/batch provenance, and references to reservation, release, delivery, return or loss transactions as they commit.
+
+The manifest's declared quantity is an obligation/reference value, not physical stock. Delivered/returned/lost/remaining quantities are derived from committed Inventory and/or Economy/Storage participant transaction results, according to the exact source and destination custody; do not maintain duplicate mutable quantity counters. Multiple source lots require multiple lines. One shipment has one destination and one active carrier/journey at a time; multi-leg transshipment is outside the bounded baseline.
+
+**Participant sequence:**
+1. Logistics prepares the shipment and validates all required references/capacities; no stock changes.
+2. Economy/Storage or Inventory reserves the exact source quantity under the shared transaction identity.
+3. At dispatch, the source owner commits release/debit and Inventory commits in-transit custody; Logistics records In Transit only after all required participant results reconcile.
+4. Each partial/full delivery, return or loss is a distinct idempotent transaction for an exact portion. Inventory commits carried/in-transit custody and quantity; Economy/Storage commits site-stock/reservation changes; Logistics records the resulting shipment portion/outcome only after the required participant results reconcile.
+5. Before source release, cancellation aborts and releases reservations. After source release, cargo must receive an explicit delivery, return or causal loss disposition.
+
+The owner of each participant writes only its own domain state. Logistics owns the operation lifecycle/result reference, not physical quantity. Recovery follows §5.9; terminal results are immutable and replay returns the stored result. Exact serialized fields remain implementation-neutral until technical review.
+
+
 ## 6. Persistence contract by phase
 
 ### 6.1 MVP 0.1 — controlling boundary
@@ -421,6 +438,51 @@ The following register makes the existing ownership table actionable at field-fa
 
 **Register acceptance gate:** every persisted field in an implemented domain must map to exactly one row/owner or receive a reviewed new row. The owning domain must publish a versioned record schema and capture/validate/restore contract; all cross-domain references must be validated before live mutation. A table entry is not proof that the field is implemented or tested.
 
+
+### 9.2 Persistent identity coverage for character, logistics, production and world generation — PROPOSED
+
+The field-owner register in §9.1 is extended by the following identity families. These are logical owner-scoped references, not approved global ID namespaces or frozen serialized field names.
+
+| Persistent record family | Identity / owner | Required relationship and invariant |
+|---|---|---|
+| Character lifecycle | character_id / Character-Social; terminal death event / Survival-Health | One person per world-scoped identity; availability references evidence; missing is not dead; successor is a different character identity. |
+| Community transition | membership_transition_id / Community-Faction | Admission, guest-hosting, slot assignment, support handoff and departure commit atomically; retries return the same result. |
+| Vehicle and journey | vehicle_instance_id, journey_id / Vehicle and Logistics | Vehicle identity survives movement/ownership changes; one journey mode at a time; carried cargo quantity/custody is Inventory-owned and site stock is Economy/Storage-owned. |
+| Cargo and shipment | cargo_manifest_id, shipment_id / Logistics; physical carried/in-transit quantity and custody / Inventory; site stock and reservations / Economy/Storage | One source debit, one in-transit custody and one terminal destination outcome; no parallel stock ledger. |
+| Crop production | plot_instance_id, crop_cycle_id / Agriculture | Plot, crop definition and planting cycle are distinct; harvest/output claim commits once. |
+| Animal production | animal_group_id / Husbandry | Group identity is distinct from species definition; count changes only through explicit transactions; named animals use separate individual identity. |
+| Food freshness | food_batch_id / Economy-Storage | One authoritative freshness/exposure record independent of custody; Inventory holds only the reference. |
+| District/world placement | district_instance_id, authored placement key / World-District | Authored definition, world instance and placement identity remain distinct; no ID from display label, array order, transform or runtime node. |
+| Regional activity and shipment | owner-scoped regional_activity_id / the domain that owns the underlying task (e.g. Crafting/Production, Community/Faction or Logistics); shipment_id / Logistics | Regional Simulation schedules/evaluates due work and provides fidelity context but does not own a parallel activity ledger; the domain owner commits its own state/outcome; macro outcomes preserve cause/time/provenance and idempotency. |
+
+All listed IDs remain subject to the shared CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md lifecycle and exact owner/version rules. A reference must carry sufficient world/owner/definition/version context to resolve unambiguously. These rows do not approve namespaces, schema migrations, automatic aliases or MVP fields.
+
+
+### 9.3 Typed persistent reference and transaction schema crosswalk — PROPOSED
+
+SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§6.5 and 11.3 define the typed full-product snapshot manifest, TypedContentRefV1, TypedPersistentRefV1, TransactionRecordV1 and ParticipantResultV1. Those types refine, but do not replace, the owner and field families in §§4 and 9.1.
+
+| Record / field family | Schema authority | Sole writer | Cross-domain validation |
+|---|---|---|---|
+| Snapshot manifest and domain-section header | Persistence §6.5 | Save coordinator captures; domain owners attest their own section | One snapshot/world identity and logical capture time; unique owner section; count/digest/reference checks; required section failure rejects complete restore |
+| Content definition reference | Content Identity Contract + Persistence §6.5 TypedContentRefV1 | Referenced content owner publishes definition/version | Exact definition ID/version and catalog/manifest compatibility; no label/array-position fallback |
+| Persistent record reference | Persistence §11.3 TypedPersistentRefV1 | Referenced record's domain owner | Exact owner_domain + world_id + record_kind + record_id + record_schema_version; definition tuple required when definition-backed |
+| Parent transaction | Persistence §11.3 TransactionRecordV1 | Named transaction owner domain | Unique idempotency scope, allowed state transition, owner-only terminal result and complete participant reconciliation |
+| Participant transaction result | Persistence §11.3 ParticipantResultV1 | Each participant writes its own result | Parent transaction cannot commit until every required participant is durably committed and its result reference/digest reconciles |
+| Operation-specific payload | Persistence §11.3 minimum payload contract plus owning specialist design | Transaction owner for operation payload; each participant still owns its own domain state | Exact operation identity, definitions, inputs, reservations, output claim and destination; no duplicated mutable state from another domain |
+
+**Required operation payload ownership:**
+- Inventory/Economy pickup, transfer and consumption payloads reference exact source lots/stacks and destination custody; Inventory and Economy/Storage remain sole writers for their respective physical quantities.
+- Agriculture/Husbandry output claims identify the exact plot/crop cycle or animal group and output claim; Inventory or Economy/Storage creates the physical output at its actual destination.
+- Crafting/Production and Construction/Building payloads identify exact recipe/project/module definition versions, work order/project, reservations and one-time output claim; source stock and authored building structure remain owned by their existing domains.
+- Logistics shipment payloads identify shipment, manifest line, source lot, carrier, journey, route and destination; Logistics owns journey/manifest lifecycle, while Inventory/Economy own physical cargo and site stock.
+- Narrative reward payloads identify exact quest/event outcome and reward entry; Narrative owns entitlement/provenance, destination owner creates physical quantity once.
+- Community transition payloads identify character/community, transition authority, slot/support references and Economy participant result; Community owns membership/assignment and Economy owns stock/support accounting.
+
+The type tables are logical contract definitions. SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §6.6 now defines typed persistent record families for all listed owner domains, while §§6.5 and 11.3 define snapshot and transaction/reference envelopes. The serialization implementation, canonical byte representation, generated schema validators, crash injection and restore tests remain mandatory before production use. No typed proposal changes the approved MVP save envelope, payload, or restore sequence.
+
+
+
 ### 9.4 Static content-definition, graph and module-repair ownership crosswalk — PROPOSED
 
 The four machine-readable content exports are Proposed authoring artifacts. They do not change runtime field ownership. This crosswalk binds their definition fields to the specialist source and the mutable instance owner so a catalog record is not mistaken for a save-state writer.
@@ -501,65 +563,9 @@ Before implementation of any full-game domain:
 8. benchmark representative save/restore data on the target hardware;
 9. update the register with evidence, not inferred completion.
 
-The documentation-level item/building identity and cross-reference pass is complete for the current proposed rosters: 50 active item IDs / 50 weight-stack rows and 18 active building archetypes. Automated validation and runtime compatibility remain production gates.
+The documentation-level item/building identity and cross-reference pass is complete for the current proposed rosters: 50 proposed active-roster item IDs / 50 proposed weight-stack rows and 18 proposed building archetypes. Automated validation and runtime compatibility remain production gates.
 
 **Final status:** Proposed integration matrix. It identifies ownership and compatibility requirements but does not change the approved MVP save architecture, authorize migrations, or approve full-game system implementation.
 
 ---
-
-### 9.2 Persistent identity coverage for character, logistics, production and world generation — PROPOSED
-
-The field-owner register in §9.1 is extended by the following identity families. These are logical owner-scoped references, not approved global ID namespaces or frozen serialized field names.
-
-| Persistent record family | Identity / owner | Required relationship and invariant |
-|---|---|---|
-| Character lifecycle | character_id / Character-Social; terminal death event / Survival-Health | One person per world-scoped identity; availability references evidence; missing is not dead; successor is a different character identity. |
-| Community transition | membership_transition_id / Community-Faction | Admission, guest-hosting, slot assignment, support handoff and departure commit atomically; retries return the same result. |
-| Vehicle and journey | vehicle_instance_id, journey_id / Vehicle and Logistics | Vehicle identity survives movement/ownership changes; one journey mode at a time; carried cargo quantity/custody is Inventory-owned and site stock is Economy/Storage-owned. |
-| Cargo and shipment | cargo_manifest_id, shipment_id / Logistics; physical carried/in-transit quantity and custody / Inventory; site stock and reservations / Economy/Storage | One source debit, one in-transit custody and one terminal destination outcome; no parallel stock ledger. |
-| Crop production | plot_instance_id, crop_cycle_id / Agriculture | Plot, crop definition and planting cycle are distinct; harvest/output claim commits once. |
-| Animal production | animal_group_id / Husbandry | Group identity is distinct from species definition; count changes only through explicit transactions; named animals use separate individual identity. |
-| Food freshness | food_batch_id / Economy-Storage | One authoritative freshness/exposure record independent of custody; Inventory holds only the reference. |
-| District/world placement | district_instance_id, authored placement key / World-District | Authored definition, world instance and placement identity remain distinct; no ID from display label, array order, transform or runtime node. |
-| Regional activity and shipment | owner-scoped regional_activity_id / the domain that owns the underlying task (e.g. Crafting/Production, Community/Faction or Logistics); shipment_id / Logistics | Regional Simulation schedules/evaluates due work and provides fidelity context but does not own a parallel activity ledger; the domain owner commits its own state/outcome; macro outcomes preserve cause/time/provenance and idempotency. |
-
-All listed IDs remain subject to the shared CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md lifecycle and exact owner/version rules. A reference must carry sufficient world/owner/definition/version context to resolve unambiguously. These rows do not approve namespaces, schema migrations, automatic aliases or MVP fields.
-
-### 5.10 Shipment manifest-line and participant commit contract — PROPOSED
-
-A shipment header is Logistics-owned and identifies world/shipment identity, record-schema version, one source, one destination, one carrier, an optional trade-agreement reference, and an optional active journey/route reference. Each manifest line has a stable key scoped to the shipment, exact item definition/version, positive declared quantity/unit, one exact source lot/stack reference, required condition/batch provenance, and references to reservation, release, delivery, return or loss transactions as they commit.
-
-The manifest's declared quantity is an obligation/reference value, not physical stock. Delivered/returned/lost/remaining quantities are derived from committed Inventory and/or Economy/Storage participant transaction results, according to the exact source and destination custody; do not maintain duplicate mutable quantity counters. Multiple source lots require multiple lines. One shipment has one destination and one active carrier/journey at a time; multi-leg transshipment is outside the bounded baseline.
-
-**Participant sequence:**
-1. Logistics prepares the shipment and validates all required references/capacities; no stock changes.
-2. Economy/Storage or Inventory reserves the exact source quantity under the shared transaction identity.
-3. At dispatch, the source owner commits release/debit and Inventory commits in-transit custody; Logistics records In Transit only after all required participant results reconcile.
-4. Each partial/full delivery, return or loss is a distinct idempotent transaction for an exact portion. Inventory commits carried/in-transit custody and quantity; Economy/Storage commits site-stock/reservation changes; Logistics records the resulting shipment portion/outcome only after the required participant results reconcile.
-5. Before source release, cancellation aborts and releases reservations. After source release, cargo must receive an explicit delivery, return or causal loss disposition.
-
-The owner of each participant writes only its own domain state. Logistics owns the operation lifecycle/result reference, not physical quantity. Recovery follows §5.9; terminal results are immutable and replay returns the stored result. Exact serialized fields remain implementation-neutral until technical review.
-
-### 9.3 Typed persistent reference and transaction schema crosswalk — PROPOSED
-
-SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§6.5 and 11.3 define the typed full-product snapshot manifest, TypedContentRefV1, TypedPersistentRefV1, TransactionRecordV1 and ParticipantResultV1. Those types refine, but do not replace, the owner and field families in §§4 and 9.1.
-
-| Record / field family | Schema authority | Sole writer | Cross-domain validation |
-|---|---|---|---|
-| Snapshot manifest and domain-section header | Persistence §6.5 | Save coordinator captures; domain owners attest their own section | One snapshot/world identity and logical capture time; unique owner section; count/digest/reference checks; required section failure rejects complete restore |
-| Content definition reference | Content Identity Contract + Persistence §6.5 TypedContentRefV1 | Referenced content owner publishes definition/version | Exact definition ID/version and catalog/manifest compatibility; no label/array-position fallback |
-| Persistent record reference | Persistence §11.3 TypedPersistentRefV1 | Referenced record's domain owner | Exact owner_domain + world_id + record_kind + record_id + record_schema_version; definition tuple required when definition-backed |
-| Parent transaction | Persistence §11.3 TransactionRecordV1 | Named transaction owner domain | Unique idempotency scope, allowed state transition, owner-only terminal result and complete participant reconciliation |
-| Participant transaction result | Persistence §11.3 ParticipantResultV1 | Each participant writes its own result | Parent transaction cannot commit until every required participant is durably committed and its result reference/digest reconciles |
-| Operation-specific payload | Persistence §11.3 minimum payload contract plus owning specialist design | Transaction owner for operation payload; each participant still owns its own domain state | Exact operation identity, definitions, inputs, reservations, output claim and destination; no duplicated mutable state from another domain |
-
-**Required operation payload ownership:**
-- Inventory/Economy pickup, transfer and consumption payloads reference exact source lots/stacks and destination custody; Inventory and Economy/Storage remain sole writers for their respective physical quantities.
-- Agriculture/Husbandry output claims identify the exact plot/crop cycle or animal group and output claim; Inventory or Economy/Storage creates the physical output at its actual destination.
-- Crafting/Production and Construction/Building payloads identify exact recipe/project/module definition versions, work order/project, reservations and one-time output claim; source stock and authored building structure remain owned by their existing domains.
-- Logistics shipment payloads identify shipment, manifest line, source lot, carrier, journey, route and destination; Logistics owns journey/manifest lifecycle, while Inventory/Economy own physical cargo and site stock.
-- Narrative reward payloads identify exact quest/event outcome and reward entry; Narrative owns entitlement/provenance, destination owner creates physical quantity once.
-- Community transition payloads identify character/community, transition authority, slot/support references and Economy participant result; Community owns membership/assignment and Economy owns stock/support accounting.
-
-The type tables are logical contract definitions. SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §6.6 now defines typed persistent record families for all listed owner domains, while §§6.5 and 11.3 define snapshot and transaction/reference envelopes. The serialization implementation, canonical byte representation, generated schema validators, crash injection and restore tests remain mandatory before production use. No typed proposal changes the approved MVP save envelope, payload, or restore sequence.
 
