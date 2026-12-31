@@ -788,6 +788,19 @@ Shortage response may include:
 
 The system should provide warning and response windows where plausible. It must not guarantee recovery if the community lacks viable options.
 
+### 12.5 Community allocation, reserve and rationing transaction boundary — PROPOSED
+
+Community/Faction owns the policy decision: priority, eligibility, protected-reserve purpose, allocation limit, authority, reason and review condition. Economy/Storage owns the physical stock, authoritative reservation, release/consumption, custody and resulting ledger. A policy allocation is not a second stock quantity and does not itself consume or transfer goods.
+
+1. **Evaluate:** calculate food and safe-water coverage from Economy/Storage's accessible stock projection, excluding valid reservations, inaccessible/damaged quantities and stock outside the community's custody/control. Use the existing FDSU/WDSU planning rules; do not convert bulk production water into safe WDSU without the existing quality validation.
+2. **Authorize:** validate the decision-maker's scoped authority and the current policy/version. Any emergency override of a protected reserve records its reason, beneficiary/purpose, quantity/limit, authorizer and review/expiry condition. Priority changes cannot silently rewrite the reserve thresholds or create stock.
+3. **Reserve:** submit a uniquely identified allocation request to Economy/Storage. The owner validates physical quantity, custody, quality, competing reservations, protected-reserve eligibility and destination/service capacity, then creates one reservation. The community stores the allocation/reservation reference and policy rationale, not a duplicate quantity or mutable reserved-stock ledger.
+4. **Fulfil or release:** actual issue/consumption or transfer commits through the Economy/Storage transaction contract (and Inventory destination owner where applicable). A reservation alone does not count as consumption, delivery or fulfilled need. Unused/expired/cancelled allocation releases only its own unconsumed reservation. Reassignment requires release/revalidation or an explicit atomic owner transaction; two policies cannot spend the same reservation.
+5. **Rationing:** rationing changes the authorized allocation policy/limits and records affected group, amount/basis, duration, reason and review point. It cannot directly edit item nutrition, Survival needs, population demand, or physical stock. Resulting consumption and survival effects are committed by their respective owners exactly once.
+6. **Replay and restore:** allocation, override, issue, consumption and release events have stable identities. Duplicate policy evaluation or regional scheduling cannot create a second reservation or consumption. Restore reconciles each community reference to the one Economy/Storage reservation/transaction and resolves pending operations before new allocation.
+
+The existing two-day protected reserve, three-day operating target, tradeability only above four days, and Critical/Strained/Stable bands in the Community design remain unchanged. They are policy/coverage thresholds, not extra physical stock. No reserve can be counted simultaneously as community protection, site stock surplus and a separate regional aggregate.
+
 ## 13. Regional resource networks
 
 ### 13.1 Network model
