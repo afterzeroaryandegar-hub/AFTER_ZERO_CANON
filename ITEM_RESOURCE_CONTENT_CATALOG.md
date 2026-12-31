@@ -607,7 +607,7 @@ No domain system may silently create a new item ID where a shared item and metad
 
 ### 6.12 Initial weight and stack baselines — PROPOSED
 
-The following are the initial full-game balancing values for the 50 active definitions. They use kilograms and standardized carried units. These are Proposed values for review/testing, not immutable Canon.
+The following are the initial full-game balancing values for the 50 proposed active-roster definitions. They use kilograms and standardized carried units. These are Proposed values for review/testing, not immutable Canon.
 
 **Global inventory rules:**
 - Base carrying capacity: **20 kg**.
