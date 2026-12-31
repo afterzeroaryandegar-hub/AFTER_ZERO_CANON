@@ -997,8 +997,8 @@ Faction dialogue may reflect distinct institutional priorities and agreements. I
 3. Confirm the scene's world-state and scenario availability.
 4. Define conversation entry, exit, and interruption behavior.
 5. Build the conversation graph and choice intent labels.
-6. Tag all information with source and knowledge class.
-7. Record state changes and persistence requirements.
+6. Tag all information with source and knowledge class; for every InformationGrant/InformationCheck, bind the exact target definition ID/version, typed claim-or-procedure class, explicit recipient/holder scope, provenance/evidence reference and owner-routed effect as required by §12.5.
+7. Record state changes and persistence requirements, including the stable effect/acquisition event identity, owner commit boundary, idempotent retry/re-entry behavior and save/restore references.
 8. Draft source-language dialogue.
 9. Conduct narrative and character-voice review.
 10. Conduct gameplay readability and choice-fairness review.
