@@ -25,14 +25,14 @@
       "icon_asset_status": "UNASSIGNED_NOT_SHIP",
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored recipe-specific sound is required",
-      "inputs_expression": "1 item.food.raw.ingredient + 1 item.water.treated (only after the water system has committed a valid safe-treatment result) OR 1 item.water.safe.drink + 0.10 unit item.material.fuel",
+      "inputs_expression": "1 × 0.5 kg raw-ingredient batch + either 1 × 0.5 L treated-water bottle after safety commit OR 1 × 0.5 L safe-water bottle + 0.10 L fuel",
       "input_item_refs": [
         "item.food.raw.ingredient",
         "item.material.fuel",
         "item.water.safe.drink",
         "item.water.treated"
       ],
-      "output_effect_expression": "1 item.food.prepared.meal",
+      "output_effect_expression": "1 × 0.5 kg prepared-meal package",
       "output_item_refs": [
         "item.food.prepared.meal"
       ],
@@ -58,7 +58,7 @@
         "Crafting §§5.1–6.1",
         "Crafting §19"
       ],
-      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation.",
+      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation. All physical input/output quantities are normalized to ITEM_RESOURCE_CONTENT_CATALOG.md §6.12 standard units; fractions are permitted only under Crafting §4.2.4. Values remain Proposed.",
       "input_requirements": [
         {
           "requirement_id": "ingredient",
@@ -68,8 +68,8 @@
               "item_id": "item.food.raw.ingredient",
               "quantity": {
                 "value": 1,
-                "unit": "batch",
-                "unit_status": "PROPOSED_SOURCE_WORDING"
+                "unit": "0.5_kg_batch",
+                "unit_status": "NORMALIZED_TO_ITEM_CATALOG"
               },
               "condition": null
             }
@@ -86,8 +86,8 @@
                   "item_id": "item.water.treated",
                   "quantity": {
                     "value": 1,
-                    "unit": "bottle",
-                    "unit_status": "PROPOSED_SOURCE_WORDING"
+                    "unit": "0.5_litre_bottle",
+                    "unit_status": "NORMALIZED_TO_ITEM_CATALOG"
                   },
                   "condition": "Water authority has committed a valid safe-treatment result."
                 }
@@ -100,8 +100,8 @@
                   "item_id": "item.water.safe.drink",
                   "quantity": {
                     "value": 1,
-                    "unit": "bottle",
-                    "unit_status": "PROPOSED_SOURCE_WORDING"
+                    "unit": "0.5_litre_bottle",
+                    "unit_status": "NORMALIZED_TO_ITEM_CATALOG"
                   },
                   "condition": null
                 },
@@ -109,8 +109,8 @@
                   "item_id": "item.material.fuel",
                   "quantity": {
                     "value": 0.1,
-                    "unit": "fuel_unit",
-                    "unit_status": "PROPOSED_SOURCE_WORDING"
+                    "unit": "litre",
+                    "unit_status": "NORMALIZED_TO_ITEM_CATALOG"
                   },
                   "condition": null
                 }
@@ -126,8 +126,8 @@
             "item_id": "item.food.prepared.meal",
             "quantity": {
               "value": 1,
-              "unit": "package",
-              "unit_status": "PROPOSED_SOURCE_WORDING"
+              "unit": "0.5_kg_package",
+              "unit_status": "NORMALIZED_TO_ITEM_CATALOG"
             },
             "condition": "Ingredient is not Spoiled/Unsafe and selected water has valid safe provenance."
           }
@@ -147,12 +147,12 @@
       "icon_asset_status": "UNASSIGNED_NOT_SHIP",
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored recipe-specific sound is required",
-      "inputs_expression": "4 item.water.untreated (each 0.5 L; total 2.0 L) + 0.25 L item.material.fuel",
+      "inputs_expression": "4 × 0.5 L untreated-water units (2.0 L total) + 0.25 L fuel",
       "input_item_refs": [
         "item.material.fuel",
         "item.water.untreated"
       ],
-      "output_effect_expression": "4 item.water.treated bottles (each 0.5 L; total 2.0 L), committed only after authoritative treatment/safety validation",
+      "output_effect_expression": "4 × 0.5 L treated-water bottles (2.0 L total), only after authoritative safety validation",
       "output_item_refs": [
         "item.water.treated"
       ],
@@ -177,7 +177,7 @@
         "Crafting §§5.1–6.1",
         "Crafting §19"
       ],
-      "status_notes": "Proposed design export. Quantities are normalized to ITEM_RESOURCE_CONTENT_CATALOG.md §6.12: four 0.5 L untreated-water units (2.0 L total) plus 0.25 L fuel produce four 0.5 L treated-water bottles (2.0 L total) only after Water safety validation; this matches the treatment module's declared 2.0 L / 20 min capacity. Values remain Proposed.",
+      "status_notes": "Proposed design export. Quantities are normalized to ITEM_RESOURCE_CONTENT_CATALOG.md §6.12: four 0.5 L untreated-water units (2.0 L total) plus 0.25 L fuel produce four 0.5 L treated-water bottles (2.0 L total) only after Water safety validation; this matches the treatment module's declared 2.0 L / 20 min capacity. Values remain Proposed. All physical input/output quantities are normalized to ITEM_RESOURCE_CONTENT_CATALOG.md §6.12 standard units; fractions are permitted only under Crafting §4.2.4. Values remain Proposed.",
       "input_requirements": [
         {
           "requirement_id": "water_and_fuel",
@@ -187,7 +187,7 @@
               "item_id": "item.water.untreated",
               "quantity": {
                 "value": 4,
-                "unit": "0.5_litre_bottle",
+                "unit": "0.5_litre_batch",
                 "unit_status": "NORMALIZED_TO_ITEM_CATALOG"
               },
               "condition": null
@@ -232,12 +232,12 @@
       "icon_asset_status": "UNASSIGNED_NOT_SHIP",
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored recipe-specific sound is required",
-      "inputs_expression": "2 item.food.fresh.produce + 0.25 unit item.material.fuel",
+      "inputs_expression": "2 × 0.5 kg fresh-produce batches + 0.25 L fuel",
       "input_item_refs": [
         "item.food.fresh.produce",
         "item.material.fuel"
       ],
-      "output_effect_expression": "2 item.food.preserved",
+      "output_effect_expression": "2 × 0.5 kg preserved-food packages",
       "output_item_refs": [
         "item.food.preserved"
       ],
@@ -262,7 +262,7 @@
         "Crafting §§5.1–6.1",
         "Crafting §19"
       ],
-      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation.",
+      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation. All physical input/output quantities are normalized to ITEM_RESOURCE_CONTENT_CATALOG.md §6.12 standard units; fractions are permitted only under Crafting §4.2.4. Values remain Proposed.",
       "input_requirements": [
         {
           "requirement_id": "produce_and_fuel",
@@ -272,8 +272,8 @@
               "item_id": "item.food.fresh.produce",
               "quantity": {
                 "value": 2,
-                "unit": "batch",
-                "unit_status": "PROPOSED_SOURCE_WORDING"
+                "unit": "0.5_kg_batch",
+                "unit_status": "NORMALIZED_TO_ITEM_CATALOG"
               },
               "condition": "Accept Fresh or Use Soon; reject Spoiled/Unsafe."
             },
@@ -281,8 +281,8 @@
               "item_id": "item.material.fuel",
               "quantity": {
                 "value": 0.25,
-                "unit": "fuel_unit",
-                "unit_status": "PROPOSED_SOURCE_WORDING"
+                "unit": "litre",
+                "unit_status": "NORMALIZED_TO_ITEM_CATALOG"
               },
               "condition": null
             }
@@ -296,8 +296,8 @@
             "item_id": "item.food.preserved",
             "quantity": {
               "value": 2,
-              "unit": "package",
-              "unit_status": "PROPOSED_SOURCE_WORDING"
+              "unit": "0.5_kg_package",
+              "unit_status": "NORMALIZED_TO_ITEM_CATALOG"
             },
             "condition": "No additional food quantity or nutrition/quality bonus is created."
           }
@@ -317,12 +317,12 @@
       "icon_asset_status": "UNASSIGNED_NOT_SHIP",
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored recipe-specific sound is required",
-      "inputs_expression": "1 item.material.mechanical + 0.10 unit item.material.lubricant",
+      "inputs_expression": "1 × 1.0 kg mechanical-component pack + 0.05 L lubricant",
       "input_item_refs": [
         "item.material.lubricant",
         "item.material.mechanical"
       ],
-      "output_effect_expression": "Restore one condition band on one supported general/cutting/fastening/agricultural tool",
+      "output_effect_expression": "Restore at most one condition band on one supported general/cutting/fastening/agricultural tool",
       "output_item_refs": [],
       "work_duration_minutes": 30,
       "station_capability_expression": "work_context.hand_work.v1 OR station.class.general_work_surface.v1; repair capability",
@@ -346,7 +346,7 @@
         "Crafting §§5.1–6.1",
         "Crafting §19"
       ],
-      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation.",
+      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation. All physical input/output quantities are normalized to ITEM_RESOURCE_CONTENT_CATALOG.md §6.12 standard units; fractions are permitted only under Crafting §4.2.4. Values remain Proposed.",
       "input_requirements": [
         {
           "requirement_id": "repair_materials",
@@ -356,8 +356,8 @@
               "item_id": "item.material.mechanical",
               "quantity": {
                 "value": 1,
-                "unit": "component_pack",
-                "unit_status": "PROPOSED_SOURCE_WORDING"
+                "unit": "1_kg_pack",
+                "unit_status": "NORMALIZED_TO_ITEM_CATALOG"
               },
               "condition": null
             },
@@ -365,8 +365,8 @@
               "item_id": "item.material.lubricant",
               "quantity": {
                 "value": 0.1,
-                "unit": "lubricant_unit",
-                "unit_status": "PROPOSED_SOURCE_WORDING"
+                "unit": "0.5_litre_container",
+                "unit_status": "NORMALIZED_TO_ITEM_CATALOG"
               },
               "condition": null
             }
@@ -398,13 +398,13 @@
       "icon_asset_status": "UNASSIGNED_NOT_SHIP",
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored recipe-specific sound is required",
-      "inputs_expression": "1 item.material.metal.component + 1 compatible subsystem pack (item.material.mechanical OR item.material.electrical; both only when the target profile requires both)",
+      "inputs_expression": "1 × 1.0 kg metal-component pack + 1 compatible subsystem pack (mechanical: 1.0 kg OR electrical: 0.5 kg; both only when target profile requires both)",
       "input_item_refs": [
         "item.material.electrical",
         "item.material.mechanical",
         "item.material.metal.component"
       ],
-      "output_effect_expression": "Clear one explicitly repairable functional fault on an existing item.utility.light.portable or item.utility.communication.local whose profile declares the required subsystem; no new device is assembled and no routine durability is added",
+      "output_effect_expression": "Clear one explicitly repairable diagnosed fault on an existing compatible device",
       "output_item_refs": [],
       "work_duration_minutes": 60,
       "station_capability_expression": "station.class.workshop_repair_bench.v1; mechanical/electrical capability",
@@ -429,7 +429,7 @@
         "Crafting §§5.1–6.1",
         "Crafting §19"
       ],
-      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation.",
+      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation. All physical input/output quantities are normalized to ITEM_RESOURCE_CONTENT_CATALOG.md §6.12 standard units; fractions are permitted only under Crafting §4.2.4. Values remain Proposed.",
       "input_requirements": [
         {
           "requirement_id": "metal_component",
@@ -439,8 +439,8 @@
               "item_id": "item.material.metal.component",
               "quantity": {
                 "value": 1,
-                "unit": "component_pack",
-                "unit_status": "PROPOSED_SOURCE_WORDING"
+                "unit": "1_kg_pack",
+                "unit_status": "NORMALIZED_TO_ITEM_CATALOG"
               },
               "condition": null
             }
@@ -455,8 +455,8 @@
               "item_id": "item.material.mechanical",
               "quantity": {
                 "value": 1,
-                "unit": "subsystem_pack",
-                "unit_status": "PROPOSED_SOURCE_WORDING"
+                "unit": "1_kg_pack",
+                "unit_status": "NORMALIZED_TO_ITEM_CATALOG"
               },
               "condition": null
             },
@@ -464,8 +464,8 @@
               "item_id": "item.material.electrical",
               "quantity": {
                 "value": 1,
-                "unit": "subsystem_pack",
-                "unit_status": "PROPOSED_SOURCE_WORDING"
+                "unit": "0.5_kg_pack",
+                "unit_status": "NORMALIZED_TO_ITEM_CATALOG"
               },
               "condition": null
             }
@@ -502,12 +502,12 @@
       "icon_asset_status": "UNASSIGNED_NOT_SHIP",
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored recipe-specific sound is required",
-      "inputs_expression": "1 item.material.metal.component + 0.10 unit item.material.lubricant",
+      "inputs_expression": "1 × 1.0 kg metal-component pack + 0.05 L lubricant",
       "input_item_refs": [
         "item.material.lubricant",
         "item.material.metal.component"
       ],
-      "output_effect_expression": "Restore one condition band on one supported existing weapon; does not create ammunition or a new weapon",
+      "output_effect_expression": "Restore at most one condition band on one supported existing weapon; no new weapon/ammunition",
       "output_item_refs": [],
       "work_duration_minutes": 45,
       "station_capability_expression": "Melee: work_context.hand_work.v1 OR station.class.general_work_surface.v1; firearm: station.class.workshop_repair_bench.v1 and relevant capability",
@@ -531,7 +531,7 @@
         "Crafting §§5.1–6.1",
         "Crafting §19"
       ],
-      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation.",
+      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation. All physical input/output quantities are normalized to ITEM_RESOURCE_CONTENT_CATALOG.md §6.12 standard units; fractions are permitted only under Crafting §4.2.4. Values remain Proposed.",
       "input_requirements": [
         {
           "requirement_id": "maintenance_materials",
@@ -541,8 +541,8 @@
               "item_id": "item.material.metal.component",
               "quantity": {
                 "value": 1,
-                "unit": "component_pack",
-                "unit_status": "PROPOSED_SOURCE_WORDING"
+                "unit": "1_kg_pack",
+                "unit_status": "NORMALIZED_TO_ITEM_CATALOG"
               },
               "condition": null
             },
@@ -550,8 +550,8 @@
               "item_id": "item.material.lubricant",
               "quantity": {
                 "value": 0.1,
-                "unit": "lubricant_unit",
-                "unit_status": "PROPOSED_SOURCE_WORDING"
+                "unit": "0.5_litre_container",
+                "unit_status": "NORMALIZED_TO_ITEM_CATALOG"
               },
               "condition": null
             }
@@ -586,12 +586,12 @@
       "icon_asset_status": "UNASSIGNED_NOT_SHIP",
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored recipe-specific sound is required",
-      "inputs_expression": "1 item.material.textile + 0.50 unit item.material.fastener",
+      "inputs_expression": "1 × 1.0 kg textile bundle + 0.25 kg fasteners",
       "input_item_refs": [
         "item.material.fastener",
         "item.material.textile"
       ],
-      "output_effect_expression": "Restore one condition band on one supported head/body protective-gear item whose profile declares textile/fastener repair compatibility",
+      "output_effect_expression": "Restore at most one condition band on one compatible protective-gear item",
       "output_item_refs": [],
       "work_duration_minutes": 30,
       "station_capability_expression": "work_context.hand_work.v1 OR station.class.general_work_surface.v1; textile repair capability",
@@ -615,7 +615,7 @@
         "Crafting §§5.1–6.1",
         "Crafting §19"
       ],
-      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation.",
+      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation. All physical input/output quantities are normalized to ITEM_RESOURCE_CONTENT_CATALOG.md §6.12 standard units; fractions are permitted only under Crafting §4.2.4. Values remain Proposed.",
       "input_requirements": [
         {
           "requirement_id": "gear_repair_materials",
@@ -625,8 +625,8 @@
               "item_id": "item.material.textile",
               "quantity": {
                 "value": 1,
-                "unit": "bundle",
-                "unit_status": "PROPOSED_SOURCE_WORDING"
+                "unit": "1_kg_bundle",
+                "unit_status": "NORMALIZED_TO_ITEM_CATALOG"
               },
               "condition": null
             },
@@ -634,8 +634,8 @@
               "item_id": "item.material.fastener",
               "quantity": {
                 "value": 0.5,
-                "unit": "fastener_unit",
-                "unit_status": "PROPOSED_SOURCE_WORDING"
+                "unit": "0.5_kg_pack",
+                "unit_status": "NORMALIZED_TO_ITEM_CATALOG"
               },
               "condition": null
             }
@@ -668,12 +668,12 @@
       "icon_asset_status": "UNASSIGNED_NOT_SHIP",
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored recipe-specific sound is required",
-      "inputs_expression": "2 item.material.wood.processed + 1 item.material.fastener",
+      "inputs_expression": "2 × 2.0 kg processed-wood bundles + 1 × 0.5 kg fastener pack",
       "input_item_refs": [
         "item.material.fastener",
         "item.material.wood.processed"
       ],
-      "output_effect_expression": "Construct one construction.module.def.defense.barrier_segment at a valid site; doors/gates and storage modules use their own module definitions and the module-installation project, not this recipe",
+      "output_effect_expression": "Install one construction.module.def.defense.barrier_segment at a valid site",
       "output_item_refs": [],
       "work_duration_minutes": 120,
       "station_capability_expression": "station.class.general_work_surface.v1 OR work_context.valid_construction_site.v1; general hand-tool capability",
@@ -697,7 +697,7 @@
         "Crafting §§5.1–6.1",
         "Crafting §19"
       ],
-      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation.",
+      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation. All physical input/output quantities are normalized to ITEM_RESOURCE_CONTENT_CATALOG.md §6.12 standard units; fractions are permitted only under Crafting §4.2.4. Values remain Proposed.",
       "input_requirements": [
         {
           "requirement_id": "construction_materials",
@@ -707,8 +707,8 @@
               "item_id": "item.material.wood.processed",
               "quantity": {
                 "value": 2,
-                "unit": "bundle",
-                "unit_status": "PROPOSED_SOURCE_WORDING"
+                "unit": "2_kg_bundle",
+                "unit_status": "NORMALIZED_TO_ITEM_CATALOG"
               },
               "condition": null
             },
@@ -716,8 +716,8 @@
               "item_id": "item.material.fastener",
               "quantity": {
                 "value": 1,
-                "unit": "fastener_unit",
-                "unit_status": "PROPOSED_SOURCE_WORDING"
+                "unit": "0.5_kg_pack",
+                "unit_status": "NORMALIZED_TO_ITEM_CATALOG"
               },
               "condition": null
             }
@@ -744,7 +744,7 @@
       "icon_asset_status": "UNASSIGNED_NOT_SHIP",
       "audio_profile_id": null,
       "audio_profile_disposition": "N/A unless an owner-authored recipe-specific sound is required",
-      "inputs_expression": "1 item.agriculture.compost",
+      "inputs_expression": "1 × 2.0 kg compost sack",
       "input_item_refs": [
         "item.agriculture.compost"
       ],
@@ -771,7 +771,7 @@
         "Crafting §§5.1–6.1",
         "Crafting §19"
       ],
-      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation.",
+      "status_notes": "Proposed design export; input alternatives/quantities and target compatibility remain governed by the source expression and exact owner validation. All physical input/output quantities are normalized to ITEM_RESOURCE_CONTENT_CATALOG.md §6.12 standard units; fractions are permitted only under Crafting §4.2.4. Values remain Proposed.",
       "input_requirements": [
         {
           "requirement_id": "compost_input",
@@ -781,8 +781,8 @@
               "item_id": "item.agriculture.compost",
               "quantity": {
                 "value": 1,
-                "unit": "sack",
-                "unit_status": "PROPOSED_SOURCE_WORDING"
+                "unit": "2_kg_sack",
+                "unit_status": "NORMALIZED_TO_ITEM_CATALOG"
               },
               "condition": null
             }
