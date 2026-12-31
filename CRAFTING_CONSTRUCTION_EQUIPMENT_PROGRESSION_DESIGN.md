@@ -160,34 +160,6 @@ This crosswalk checks all nine representative recipe definitions in §4.2 agains
 - Work-order lifecycle, input reservation/consumption, cancellation, interruption, destination-capacity validation, exactly-once output/effect and persistence references are shared contracts in §§5.1–6.1 and 19. They are not duplicated as recipe-specific state.
 - Vehicle repair is explicitly outside these nine generic recipes and remains owned by the Vehicle system. No tenth recipe is implied.
 
-## 5. Recipe data contract
-
-Every recipe should use a stable identifier and explicit, testable inputs.
-
-Recommended fields:
-- `recipe_id` — stable unique identifier;
-- `definition_version` — positive integer scoped to `recipe_id`; immutable once referenced by a supported save. This is distinct from the recipe-record schema version, catalog/manifest revision, save-schema version and game build;
-- display name and localization key;
-- category and tags;
-- output item/module and quantity;
-- input resources, quantities, and accepted substitutes;
-- required tool tags and minimum tool condition;
-- required station or valid work location;
-- required skill-domain ID and minimum proficiency band, if applicable; the domain ID and band are validated by Character/Progression. Internal competencies do not create separate sub-skill gates by default;
-- required knowledge ID plus exact definition version, if applicable; knowledge prerequisites are recipient-held records, not merely a community report or physical manual;
-- explicit unlock condition referencing the required knowledge definition/version, if any;
-- base work duration;
-- labor count or labor effort;
-- environmental/site requirements;
-- quality/condition outcome rules;
-- interruption and cancellation policy;
-- unlock/knowledge condition, if any;
-- noise, heat, exposure, or other risk tags;
-- version and compatibility metadata.
-
-Do not require a station for trivial hand-crafted actions unless it improves clarity or balance. Do not require a skill gate where tool and material constraints already create sufficient choice.
-
-
 ### 4.2.2 Recipe metadata defaults and unresolved-field policy — PROPOSED
 
 The following common defaults complete the design-level fields for the nine §4.2 recipe definitions without adding recipes, item IDs or mandatory specialist progression gates.
@@ -333,6 +305,35 @@ Vehicle repair is a specialized action owned by VEHICLE_DRIVING_TRANSPORTATION_S
 - Head/body protective gear uses RCP_GEAR_REPAIR_01 only when its item profile declares textile/fastener compatibility. Ordinary clothing, footwear and gloves have no baseline wear and are not repair targets in this recipe. A gear item without a valid repair profile does not silently consume generic materials; it remains non-repairable in the baseline until an explicit supported profile exists.
 - Vehicle repair is excluded from all generic recipes and follows its own system-specific repair actions.
 - Repair restores one band at most and resets that item's current-band wear counter. It cannot repair an item marked Unusable unless the item profile explicitly allows the selected repair method.
+
+
+
+## 5. Recipe data contract
+
+Every recipe should use a stable identifier and explicit, testable inputs.
+
+Recommended fields:
+- `recipe_id` — stable unique identifier;
+- `definition_version` — positive integer scoped to `recipe_id`; immutable once referenced by a supported save. This is distinct from the recipe-record schema version, catalog/manifest revision, save-schema version and game build;
+- display name and localization key;
+- category and tags;
+- output item/module and quantity;
+- input resources, quantities, and accepted substitutes;
+- required tool tags and minimum tool condition;
+- required station or valid work location;
+- required skill-domain ID and minimum proficiency band, if applicable; the domain ID and band are validated by Character/Progression. Internal competencies do not create separate sub-skill gates by default;
+- required knowledge ID plus exact definition version, if applicable; knowledge prerequisites are recipient-held records, not merely a community report or physical manual;
+- explicit unlock condition referencing the required knowledge definition/version, if any;
+- base work duration;
+- labor count or labor effort;
+- environmental/site requirements;
+- quality/condition outcome rules;
+- interruption and cancellation policy;
+- unlock/knowledge condition, if any;
+- noise, heat, exposure, or other risk tags;
+- version and compatibility metadata.
+
+Do not require a station for trivial hand-crafted actions unless it improves clarity or balance. Do not require a skill gate where tool and material constraints already create sufficient choice.
 
 
 ### 5.1 Recipe validation
