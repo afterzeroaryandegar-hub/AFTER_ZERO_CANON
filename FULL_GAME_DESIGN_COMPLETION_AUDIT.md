@@ -3072,3 +3072,44 @@ The focused validator `validate_gdd_content_crosswalks.py` was inspected from it
 **Disposition:** retain W7.5 = 2/3, W4.2 = 2/3, W7.1 = 3/3 and total = **98/100 documented design coverage**. Do not relabel the design as complete. No Canon, MVP, content identity, schema, Proposed/Approved status or product decision is changed.
 
 **Next closure action:** assemble the immutable evidence index and explicit acceptance matrix for all withheld criteria; obtain a complete branch checkout to run the focused validator and preserve stdout/stderr/exit code; then request an independent reviewer to assess the complete package and record each pass/fail/deferred decision with source refs. Only after those gates are met should W7.5 be reconsidered.
+
+
+## 128. Immutable evidence index and acceptance matrix for remaining W4.2/W7.5 points (2026-12-31)
+
+**Purpose and baseline:** this index consolidates the currently known evidence locations and the exact remaining acceptance tests. It is a navigation/triage artifact, not evidence that an unexecuted validator, uninspected production asset, owner acceptance or independent sign-off has occurred. Current score remains **98/100**: W4.2 = 2/3; W7.5 = 2/3; W7.1 = 3/3.
+
+### W4.2 — content completeness, typed records and placed production evidence
+
+| Evidence domain | Current source of record / immutable locator | What is evidenced now | Remaining acceptance test / disposition |
+|---|---|---|---|
+| Item definitions and functional tags | `ITEM_RESOURCE_CONTENT_CATALOG.md` §§6.14–6.15; `item_catalog_full_game_v1.proposed.json`; W7 review §§100–101, 105–106 | 50 item IDs, category/tag registries and a 50-record Proposed export were structurally compared against the Markdown source. | Run the current focused validator on a complete checkout; inspect every typed field against the owning consumer contract; obtain domain-owner acceptance. Export presence alone is not approval or production readiness. |
+| Recipe definitions and typed inputs/outputs | `CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md` §§4.2.3, 4.2.4 and 11.2; `recipe_catalog_full_game_v1.proposed.json`; W7 review §§103, 105, 107 | Nine Proposed recipe records, functional-tag arrays and typed input/output shape checks were structurally reviewed. | Verify quantities, units, alternatives, target-vs-output semantics and consumer behavior; preserve unresolved unit meanings; run validator and obtain Crafting/Economy/Item owner acceptance. No inferred unit conversions. |
+| Construction modules and repair profiles | Crafting §11.2.10–11.2.11; `construction_module_catalog_full_game_v1.proposed.json`; W7 review §108 | Twelve module IDs, repair profiles/fault sets and selected material/footprint/capacity/duration fields were cross-checked. | Validate every field against installed-host, repair transaction, inventory, capacity and persistence consumers; attach exact placed-anchor instances and obtain Construction/Crafting owner acceptance. |
+| Building graph and module-anchor definitions | `BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md` §§18.9–18.13; `building_graph_and_module_anchor_catalog_full_game_v1.proposed.json`; W7 review §§98–99, 109–110 | Eighteen semantic building graphs, 23-room grammar, portal endpoints and 20 candidate binding rows were structurally cross-checked. | Supply authored placed-host geometry and world-scoped anchor instances with coordinate frame, transforms, dimensions, collision/navigation, access/egress, sightline/camera and capacity evidence; validate each of the 18 ledger rows and each used binding in the target scene/blockout. |
+| Placed graph/anchor/capacity evidence | Building Catalog §18.13, especially its 18-row evidence ledger; W7 review §99 | All 18 graph/building rows were recorded as `EVIDENCE_NOT_LINKED` for placed graph instances, transforms/footprints, capacity instances and geometry/traversal evidence. | Replace each status only with a stable link to an inspectable placed instance plus reviewer-usable evidence; no nominal envelope or semantic key can substitute for a world placement. Missing capacity remains zero until proven. |
+| Crop and animal production profiles | `AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md` §§6.4.3–6.4.4 and 8.3.2–8.3.3; W7 review §104 | Shared crop stress/irrigation/labor and animal lifecycle/host contracts exist as Proposed design. | Complete exact per-archetype fields and host placement evidence; verify capacity, containment, collision/navigation, shelter, water, local suitability, save/restore and output-claim behavior with Agriculture/World owners. |
+| Vehicle physical/controller/acoustic profiles | `VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md` §4.0.4; W7 review §102 | Three archetypes have Proposed geometry/controller/stimulus target fields and bounded owner responsibilities. | Validate actual mesh/blockout dimensions, collision/nav, controller behavior, stopping, acoustic falloff/attenuation and target-hardware profile. Calculations and nominal envelopes are not prototype evidence. |
+| Localization, art, audio and rights | `ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md`; `AUDIO_MUSIC_SOUNDscape_BIBLE.md`; item/recipe export asset and localization fields; W7 review §§101, 105–110 | Production principles and Proposed metadata/status fields are documented. | Attach actual localized strings, asset files/previews, source/provenance, license/rights evidence and acceptance by production owners. A placeholder, empty path or unassigned asset does not pass. |
+| Automated static crosswalk | `validate_gdd_content_crosswalks.py`; Audit §126 | Script and its declared input/check scope were inspected; standard-library-only. | Run against a complete checkout of this exact branch; preserve full stdout, stderr and exit code; fix genuine mismatches without weakening assertions. PASS only certifies the implemented static checks. |
+
+### W7.5 — independent closeout evidence
+
+| Required artifact | Current evidence location | Acceptance test |
+|---|---|---|
+| Criterion-to-evidence index | This Audit §128; W7 review §118 and §126 | Every remaining criterion maps to exact source file/section, version/ref, evidence artifact, accountable owner, reviewer and acceptance status. |
+| Reproducible validator record | `validate_gdd_content_crosswalks.py`; Audit §126 | Full checkout identity and commit SHA, exact command, Python version, stdout/stderr and exit code are preserved. No paraphrased PASS claim. |
+| Open/accepted/deferred disposition register | W7 review §§16–28 and §126; `OPEN_QUESTIONS.md` §§1–5 | Every item has one explicit disposition, owner, dependency, due/trigger condition, approving authority and evidence link; UNKNOWN remains explicit. |
+| Independent reviewer record | To be created after evidence package assembly | Reviewer independent of the authoring pass checks each acceptance row, records PASS/FAIL/DEFERRED with immutable refs and signs/records the conclusion. The author’s self-review is not independent sign-off. |
+| Product Owner authority | `DECISIONS.md` D-001–D-014 and G-001–G-006; `MVP.md`; applicable specialist owner sources | Any approval requiring Product Owner authority is explicitly recorded there; a technical reviewer cannot promote Proposed content or alter MVP/Canon. |
+
+### Controlled closeout sequence
+
+1. Execute the focused validator on the exact branch checkout and preserve raw results.
+2. Resolve static failures and update only the owning source/export; rerun and retain both initial and final logs.
+3. Build placed-host/anchor/capacity evidence for all 18 graph rows and all applicable bindings; link each item to the evidence ledger.
+4. Complete typed per-entry consumer review for item, recipe, module, crop/animal and vehicle fields; obtain named domain-owner dispositions.
+5. Attach actual localized content/assets/rights records where production acceptance requires them.
+6. Reconcile every open item against W7 §§16–28 and OPEN_QUESTIONS; retain unresolved/accepted-risk items with their actual authority.
+7. Submit the frozen evidence package to an independent reviewer; record findings and Product Owner approvals separately.
+
+**Scoring guardrails:** a validator PASS alone does not close W4.2; semantic graphs do not equal placed geometry; nominal values do not equal measured behavior; Proposed JSON does not equal approved content; and an author-generated checklist does not equal independent W7.5 sign-off. No score change is made in this checkpoint. No Canon, MVP, schema, content identity or approval status is changed.
