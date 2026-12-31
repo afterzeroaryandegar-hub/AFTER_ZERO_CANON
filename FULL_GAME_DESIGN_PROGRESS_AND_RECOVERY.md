@@ -5746,3 +5746,33 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Status:** active work may continue; this is a checkpoint, not a pause instruction.
 
+
+
+### Checkpoint DB — reference/anchor and stable-ID namespace reconciliation (2026-12-31)
+
+**Work completed since Checkpoint DA:**
+- Rechecked explicit multi-level numbered section references using a parser that preserves full nested section numbers. Verified 164 W7 endpoints, 113 Audit endpoints, 116 Progress/Recovery endpoints and 71 additional owner/source endpoints: **464 valid endpoints checked, all resolved**.
+- Checked 92 local Markdown links in seven link-bearing documents against the 56-file root tree; no missing target or unresolved anchor.
+- Found stale Proposed ID patterns in Character Bible §14 and Narrative & Content Bible §13. Replaced them with the central owner-registered identity families and explicit owner boundaries.
+- Clarified that player-control identity is not a reusable person ID; leaders are people plus Community/Faction roles; relationships remain Character/Social-owned records; Dialogue uses registered CONV/NODE/LINE/CHOICE/INFO/MEM/RUMOR families; Narrative uses MN/MQ/SQ/DE/END; locations use World/Building-owned IDs/keys.
+- Updated CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md §3.2 to retire the old generic examples and clarify WPN/AMMO profile IDs and unapproved FAC_* pseudo-families.
+- Rechecked Character, Identity Contract, Roster, Dialogue, Main Narrative, Main Quest and Side Quest documents. Old patterns remain only as explicit retired examples in the two source docs and the central retirement note; none remain in active roster/catalog usage.
+- Recorded Audit §123 and W7 §125. No new ID, Canon, MVP or save-schema change.
+
+**Commits:**
+- Character identity correction: ddcaf2baf05bb90df6afa9a3dc0e217e8e2fac07
+- Identity Contract Character-family clarification: 7583780f3480a54d4d9013b5c8f30365b05ecedd
+- Narrative identity correction: ab1d120509661aa4b0b50b0372dcb70b2a3ee1d6
+- Identity Contract legacy/profile clarification: 80f448b37c2a66cfdcc47981488412e2b9ca3885
+- Audit §123: 660d4ba294323f36d867ff593b391654a755a16e
+- W7 §125: 072123845dcd729be182a1db586b72705b472177
+- This checkpoint: pending.
+
+**Validation boundary:** 464 explicit section-reference endpoints and 92 local Markdown links checked; stale Proposed namespace examples reconciled. Full paragraph-by-paragraph numeric/derived-value, state-transition and authority-claim audit across all 56 documents remains open. Python validator has not been run on a local checkout; no runtime or production evidence is claimed.
+
+**Score/status:** unchanged at 97/100. W4.2 2/3; W7.1 2/3; W7.5 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%.
+
+**Exact next action:** continue the normative-value and state-transition source/target audit across all specialist documents, starting with approved GDD/DECISIONS/MVP baselines and checking each repeated numerical rule against its single authoritative owner. Only raise the score when the remaining W7.1 criterion is demonstrably closed.
+
+**Status:** active work may continue; this is a checkpoint, not a pause instruction.
+
