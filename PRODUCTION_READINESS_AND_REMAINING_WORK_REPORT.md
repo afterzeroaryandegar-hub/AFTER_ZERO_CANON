@@ -106,6 +106,8 @@ Still required:
 | P5 — Acceptance and performance | **Not started / not verified** | Ten MVP acceptance cases, target-machine integrated-MVP benchmark, defects triaged, Product Owner review |
 | MVP 0.1 | **Not implemented** | Must pass the approved MVP acceptance criteria; P0 success does not satisfy MVP acceptance |
 
+**Phase-label clarification:** the P1–P5 rows above are the MVP-specific execution packages in `MVP_IMPLEMENTATION_EXECUTION_PLAN.md`; they are not the full-product P1–P8 stages in `ROADMAP.md`. Use `ROADMAP.md` for full-product phase status and the MVP execution plan for the vertical-slice delivery sequence.
+
 ## 7. Remaining work register
 
 ### A. Ready for delegated technical/content execution
