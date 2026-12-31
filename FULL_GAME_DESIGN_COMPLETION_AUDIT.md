@@ -3977,3 +3977,8 @@ A focused governance-to-product spot-check compared `DECISIONS.md` (D-001–D-01
 ## 173. P0 interim-status supersession clarification (2026-12-31)
 
 A targeted authority/status check found that `P0_EXECUTION_PLAN.md` §12 retained an interim “Full P0 remains NEEDS WORK” sentence even though §§13–15 later record lifecycle PASS, source-audit completion, final integration PASS, and the completed eight-item P0 Foundation gate. The §12 wording was minimally clarified as a historical status at the time of that entry and explicitly marked superseded by §§13–15. The underlying benchmark values, limitations, evidence, and final verdict were not changed. This resolves a stale-current-status ambiguity without altering product scope or claiming MVP completion.
+
+
+## 174. P0 plan opening-status reconciliation (2026-12-31)
+
+A further status scan found the opening sentence of `P0_EXECUTION_PLAN.md` still said the plan “does not claim implementation or test completion,” despite its later §§3–15 now containing completed P0 implementation and validation evidence. The sentence was clarified as the document-creation boundary and now points to the later evidence and current P0 Foundation COMPLETE verdict. MVP 0.1 remains explicitly separate and incomplete. This changes no evidence or acceptance criteria; it removes a stale temporal statement.
