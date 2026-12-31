@@ -2686,3 +2686,28 @@ Completed full-file review of five root Markdown artifacts: `GAME_IDENTITY.md`, 
 This five-file batch is **PASS after two source clarifications**: W4 packet roster status and the current-vs-historical progress note in the production-order guide. The other three documents' product identity, W5 recommendation status, W4.2 closure and approval boundaries are consistent with their controlling owners. No Canon, MVP scope, faction count, content roster, product commitment, save schema, implementation or runtime authorization changed.
 
 Static document review only. No Python validator, Godot/runtime test, simulation, playtest, build, save/load or performance benchmark was run. W7.5 remains OPEN at 2/3; documented design coverage remains 99/100. Package-wide stable-ID occurrence/use-site classification and exhaustive citation/section-endpoint reconciliation remain open.
+
+
+## 180. W7.5 world/district, environment, regional simulation, truth-ledger and zombie-AI source-owner audit (2027-01-01)
+
+### Complete files reviewed
+
+- `WORLD_DISTRICT_BIBLE.md`
+- `WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md`
+- `WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md`
+- `WORLD_TIMELINE_TRUTH_LEDGER.md`
+- `ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md`
+
+### Owner, identity and cross-reference reconciliation
+
+- **World/District:** reviewed the complete district framework, proposed 18-archetype building roster, district/placement identity and aggregate-versus-instance ownership. The 8 Tier A, 8 Tier B and 2 Tier C entries are archetypes, not a placed-building count. The source explicitly assigns definition IDs/version mapping to the Building/Level Design catalog (§§18.1–18.3) and separates those from world-scoped placement instances. District quest/event references were checked against their actual owners: all referenced MQ IDs resolve in Main Quest Catalog; all referenced SQ/DE IDs resolve in Side Quest/Dynamic Events Catalog. No orphaned or invented ID was found.
+- **Environment:** approved temperature bands remain below 5°C for cold danger, 5–30°C inclusive as non-critical, and above 30°C for heatstroke danger. These match the controlling GDD and Survival/Medical source. The Environment document consumes SimulationClock rather than creating another clock, and assigns exposure consequences to Survival/Health. Its WORLD_DISTRICT_BIBLE.md §13.1 references resolve to the intended opening-scenario section. Proposed climate/opening-state and shared event-handoff details remain Proposed.
+- **Regional Simulation:** the document expressly declines to create a parallel persistent-ID namespace. Regional summary is a bounded projection; active local and regional aggregate representations may not advance the same authoritative fact concurrently. Its references to Faction Simulation §3.3.1 and Content Identity §4.1 resolve. Shipment, cargo, route and fidelity boundaries were compared with the Cross-System Ownership Matrix, Save/Load design and Vehicle design: Logistics owns journey/shipment lifecycle and manifest references; Inventory/Economy own physical custody/site stock; Vehicle owns physical vehicle state; World/District owns route topology. No duplicate quantity ledger or owner conflict was found. Proposed shipment/activity identities and transitions remain Proposed.
+- **Timeline/Truth Ledger:** TR-001 through TR-015 are defined in the ledger; the 15 IDs are unique within the source. The ledger distinguishes Canon, Unknown and Proposed status, and the proposed TR-015 narrative policy is not represented as approved Canon. Narrative thread references were checked against the eight MN definitions in Main Narrative Outline / Main Quest Catalog. Unknown historical details remain explicitly unknown.
+- **Zombie AI:** reviewed perception, locomotion, combat/bite emission, persistence and regional fidelity ownership. One validated bite emits one stable contact event; the 15 HP wound and infection state are separately owned and processed once. This matches the Survival/Medical bite-only infection and treatment boundaries. Zombie local state is not concurrently advanced by a regional aggregate. The Vehicle §4.0.4 and GDD §19.3.1 references resolve. No new zombie species, infection route, save-schema field or MVP feature is authorized.
+
+### Disposition
+
+This five-file source-owner batch is **PASS with no source correction required**. Section targets, owner boundaries and the sampled exact ID use-sites resolve against their canonical sources. Proposed material remains Proposed; no Canon, MVP scope, content approval, save schema, implementation or runtime authorization changed.
+
+**Validation:** complete static document review and source/reference reconciliation only. No Python validator, Godot/runtime test, simulation, playtest, build, save/load or performance benchmark was run. W7.5 remains OPEN at 2/3 and documented design coverage remains 99/100 because this batch does not by itself complete package-wide occurrence/use-site classification or exhaustive citation/section-endpoint reconciliation.
