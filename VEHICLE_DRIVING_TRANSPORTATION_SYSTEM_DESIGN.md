@@ -602,7 +602,7 @@ Persistent state may include:
 - World position, orientation, and region.
 - Operational/parked/disabled state.
 - Fuel type and quantity.
-- Mechanical condition domains.
+- Overall 0–100 mechanical condition index and bounded diagnosed fault flags.
 - Damage and accessory state.
 - Cargo-manifest reference and derived load/capacity summary only; physical carried/in-transit cargo quantity and custody resolve through Inventory, while site-stock and reservation state resolve through Economy/Storage.
 - Occupants and reservations.
