@@ -2056,3 +2056,20 @@ Findings:
 
 ### Disposition
 This bounded review and its documentation/traceability correction are complete. No source-owner conflict requiring a Canon change was found. All actor numeric hypotheses remain Proposed; no tests were run. This is **one of six** post-56-file documents reviewed at source-content level. The remaining five documents and their use-sites still require review; W7.5 remains 2/3 and total design coverage remains 99/100.
+
+
+## 133. W7.5 bounded source-owner review — Audio, Music & Soundscape Bible (2026-12-31)
+
+### Review scope and authority cross-check
+The complete 800-line `AUDIO_MUSIC_SOUNDscape_BIBLE.md` was reviewed against the approved GDD sound/perception rules, `ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md`, `ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md`, `UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md`, `QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md`, `MVP.md` and the current specialist register.
+
+Findings:
+- The core separation of gameplay stimulus, audio presentation and optional UI/accessibility cue is consistent with Zombie AI and QA ownership. Audio playback, mix, mute, culling, missing assets and restore reconstruction do not become gameplay truth or duplicate stimuli.
+- The weather rules align with GDD: wind and heavy rain mask hearing without eliminating it; fog changes sight rather than hearing; thunder remains ambience rather than a targeted lure. Footstep surface/movement rules, vehicle engine/alarm, glass breakage and firearm report remain subordinate to GDD and Zombie AI stimulus ownership.
+- MVP §18 is consistent with MVP.md: only essential neighborhood footsteps, interactions, doors/containers, one readable zombie sound set, basic attack/contact feedback, limited ambience and implemented defense sounds are in scope. Adaptive score, full VO, vehicle/alarm, full weather soundscape and comprehensive acoustic zones remain out of MVP. No music director is added to P0.
+- A genuine infected-identity ambiguity existed in Audio §8.3: its generic phrase “running where applicable” could be read as permitting zombie running, contradicting GDD's explicit no-run rule and Art Bible's zombie locomotion definition. Audio §8.3 now specifies slow shuffle/walk, urgent-but-still-slow pursuit and explicitly forbids zombie run/sprint/fast-pursuit cues.
+- A stale authority pointer existed in UX §11 and QA §12. Both now identify `AUDIO_MUSIC_SOUNDscape_BIBLE.md` as the current detailed audio specification and the older `AUDIO_MUSIC_SOUND_DESIGN_BIBLE.md` as legacy overview only. UX retains ownership of UI-facing subtitle/accessibility contracts; QA retains central test/evidence ownership.
+- Proposed audio event IDs, asset manifest, loudness/mix values, transition timings, subtitle/visual cue policy, sample formats, voice caps and budgets remain Proposed. No exact hearing threshold, decibel, music cue or asset-rights evidence is promoted to approved.
+
+### Disposition
+This bounded source-owner review and its three documentation corrections are complete. No Canon, MVP, save schema or numeric tuning decision changed; no tests or audio implementation were performed. This is **two of six** post-historical-56-file documents reviewed at source-content level. Four building audit documents remain. W7.5 remains 2/3 and total documented design coverage remains 99/100.
