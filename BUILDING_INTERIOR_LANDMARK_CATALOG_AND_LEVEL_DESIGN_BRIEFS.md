@@ -532,7 +532,7 @@ These are abstract briefs for future authoring. They are not approved final loca
 - **Status / authority:** Proposed full-game level-design brief for the existing `building.def.outskirts.small_farmstead` archetype in Section 18.1. It does not create another building, barn, compound or district.
 - **Role:** one compact farm residence with a modest garden and limited service/storage context. It is a supplementary food-production site, not a self-sufficient settlement or large agricultural complex.
 - **Exterior:** one readable residence and a small attached yard/service area with a clear local-road approach. Avoid a large barn complex, fortified perimeter, multiple outbuildings or sprawling fields.
-- **Interior graph:** one main floor; use existing room archetypes only: `room.entry.vestibule`, `room.living`, `room.kitchen`, `room.bedroom`, `room.storage`, and only where needed `room.laundry.utility`. Keep one clear primary circulation route. Exact room count and geometry remain blockout work.
+- **Interior graph:** one main floor; the instantiated v1 graph uses `room.entry.vestibule`, `room.living`, `room.kitchen`, `room.bedroom` and `room.storage`. The optional `room.laundry.utility` node in the proposed graph template is a deferred, non-instantiated candidate: it has no portal edge and is not included in the proposed stable child-key list. Do not create a utility-room instance, door, portal, fixture anchor or traversable space from this candidate. Reconsider it only in a separately versioned graph revision that defines its intended function, stable child key, portal endpoints and QA route. Keep one clear primary circulation route; exact room count and geometry remain blockout work.
 - **Proposed stable child keys:** `floor.main`; `room.entry.main`, `room.living.main`, `room.kitchen.main`, `room.bedroom.primary`, `room.storage.utility`; `portal.main_entry`, `portal.yard_service_access`. These are semantic local keys within the farmstead definition/version, not new global IDs; final authored graph validation must confirm uniqueness and endpoints.
 - **Garden anchors:** `fixture.garden_plot.primary` and, only for a larger authored variant, `fixture.garden_plot.secondary`. The site supports one or two standard plot-equivalents, consistent with Agriculture §6.4.2. Each plot is a separate Agriculture-owned persistent plot instance; the construction.module.def.agriculture.garden_plot definition adds the capability at a valid anchor. Do not exceed two plots in this compact archetype.
 - **Goat host anchor:** `fixture.husbandry.goat_enclosure` is a Proposed authored site fixture/host anchor, not a construction module. Its nominal clear footprint target is 4.0 × 3.0 m under Agriculture §8.3.3; it is contained, sheltered and accessible and has capacity for exactly one standard goat group (two goats). Exact placed geometry/transform and containment/collision/navigation evidence remain blockout work. If the anchor is absent or invalid, this farmstead cannot host a goat group. No goat group is implied merely by the building archetype.
@@ -542,7 +542,7 @@ These are abstract briefs for future authoring. They are not approved final loca
 - **Threat and access:** the yard is exposed space, not a safe zone. Any fence/gate is only an authored physical boundary; it does not grant invulnerability or security/patrol services. Keep entry, yard access and retreat routes legible for the elevated camera and permitted actor navigation.
 - **Persistence:** building/child identity follows the shared identity contract. Garden plots, animal groups, host references, crop cycles and output claims remain separately owned by Agriculture; Economy/Storage owns physical stock and freshness; the building owns only authored anchors and physical site state.
 - **Performance:** crop state is plot-level and animals remain group-level. No per-plant simulation, individual feeding/egg/milking schedules, breeding, slaughter or veterinary simulator is added.
-- **QA acceptance:** validate the room/portal graph, both exterior access paths, fixture-key uniqueness, plot anchor count, goat-host containment/capacity if present, poultry module anchor if selected, navigation/egress, storage-cap behavior, water-reservation boundaries and save identity. Exact dimensions, collision, visual kit and performance remain unvalidated until blockout.
+- **QA acceptance:** validate the instantiated v1 room/portal graph without the deferred utility candidate, both authored exterior access paths, fixture-key uniqueness, plot anchor count, goat-host containment/capacity if present, poultry module anchor if selected, navigation/egress, storage-cap behavior, water-reservation boundaries and save identity. The utility candidate must be absent from the placed room instance and must not be treated as a failed required route. Exact dimensions, collision, visual kit and performance remain unvalidated until blockout.
 - **MVP boundary:** full-game proposal only. This brief does not add agriculture, husbandry or construction to MVP 0.1.
 
 
@@ -598,7 +598,7 @@ For each accepted building variant, attach: (i) top-down room/portal diagram wit
 | Main workshop | Bay must connect to tools/materials/service/office without blocking exit | Large bay sightlines and restricted service approach | Vehicle/tool prop occlusion around work anchors | Work envelope and pedestrian egress both remain clear |
 | Warehouse storage | Loading-to-storage return route; separate pedestrian path from handling area | Long aisle segmentation and side-branch threat visibility | Rack/stack occlusion and distant threat readability | Aisle navigation, office restriction and handling clearance verified |
 | Municipal utility | Entry-control-utility-storage return path; apparatus cannot block egress | Restricted utility approach and one-way dead-end risk | Control interaction visible without revealing all restricted contents | Resolve utility node's service-passage semantic mismatch before acceptance |
-| Small farmstead | House-to-yard links and optional utility room route | Yard approach and outbuilding exposure; no implied safe zone | Roof/yard transition and interior-to-exterior camera continuity | Optional utility room currently has no incident portal; do not instantiate as traversable until graph/source disposition |
+| Small farmstead | House-to-yard links; utility-room candidate is excluded from the v1 placed instance | Yard approach and outbuilding exposure; no implied safe zone | Roof/yard transition and interior-to-exterior camera continuity | Keep the isolated optional utility candidate uninstantiated; reconsider only through a versioned graph revision with authored portal and stable key |
 | Detached/row unit | Entry retreat; upper-floor stair and optional storage branches | Party walls prevent cross-unit navigation; threats use only authored exterior access | Tight domestic partitions and stair/landing camera | Test detached and row variants, unit identity and floor mapping |
 | Small apartment block | Shared lobby/corridor/stair and every unit entry; floor return route | Shared-core chokepoints and unit-door approaches | Stairwell/floor visibility and unit doorway readability | Resolve symbolic per-unit endpoints for each stable unit key; validate all instantiated units |
 | Local pharmacy | Public route terminates at counter; restricted medical storage remains reachable only by authored access | Counter approach and restricted threshold, without guaranteed special loot | Counter/display occlusion and storage doorway visibility | No accidental treatment interaction; stock access and persistence valid |
@@ -611,6 +611,76 @@ For each accepted building variant, attach: (i) top-down room/portal diagram wit
 | Large industrial shell | Exterior-only variant has no interior route; limited variant has one explicit access/return route | Perimeter approach and limited-access threshold | Large mass occlusion around approach and retreat | Settle shell-envelope vs traversable loading-bay representation before any interior navigation |
 
 This table is a risk-based test focus, not a statement that any route, camera result, collision mesh or blockout has already passed. Each row becomes testable only after the relevant variant is actually authored.
+
+### 10.26 Dimensional authoring and clearance contract — Proposed
+
+This section defines how building dimensions are to be derived and measured. It deliberately does not assign unsupported metre values: the authoritative player, zombie and survivor collision envelopes, movement capabilities and approved camera limits must be available before numeric dimensions can be frozen. All formulas below are design constraints for blockout, not measured or runtime-validated values.
+
+#### A. Measurement basis
+
+Before a building blockout receives numeric dimensions, its authoring package must reference:
+- player standing and crouched collision envelopes, including effective horizontal diameter and vertical height;
+- every zombie movement profile used by the encounter, including any damage-impaired profile that changes traversal;
+- survivor collision envelope where survivors can enter the building;
+- maximum supported step-up, slope/grade, turning/avoidance envelope, movement speed, acceleration and braking capability for each applicable actor;
+- the approved camera rotation and zoom/distance range;
+- the unit and coordinate-frame contract from §18.13.
+
+Use the largest applicable actor envelope for shared traversal unless a narrower profile is explicitly supported and tested. Visual mesh bounds are not a substitute for collision dimensions.
+
+#### B. Required clearances and derived dimensions
+
+Let Dmax be the largest horizontal collision diameter of actors expected to use a route; Hmax their largest required vertical clearance; M the authored per-side safety margin for collision tolerance, animation and local avoidance. These are measured from the owning actor/navigation specifications, not guessed from character artwork.
+
+| Dimension | Derivation / acceptance rule | Measurement method |
+|---|---|---|
+| Single-actor doorway clear width | At least Dmax + 2M; increase if the door leaf, frame, handle, access state or approach angle reduces the effective opening | Narrowest unobstructed width between collision boundaries with door fully open |
+| Door clear height | At least Hmax plus the approved vertical safety margin | Finished floor to lowest frame/beam/fixture obstruction |
+| Single-file corridor width | At least Dmax + 2M at every pinch point; local avoidance must not push actors through walls | Narrowest continuous walkable width, including corners and prop projections |
+| Two-actor passing zone | At least the sum of both actors' effective diameters, side margins and the required separation distance | Validate opposing traversal with the actual player and zombie/survivor profiles |
+| Turning / junction envelope | Must contain the actor's swept collision envelope plus turning and avoidance margin; do not infer feasibility from corridor width alone | Sweep the largest applicable actor through the tightest authored turn at supported movement states |
+| Interaction approach | Preserve the interaction anchor's required approach envelope without overlapping the mandatory egress route | Measure from final collision boundaries, not decorative mesh bounds |
+| Room usable area | Must fit the functional fixture footprints, their access/interaction envelopes and at least one continuous required circulation route | Overlay fixture, interaction and navigation envelopes in the same coordinate frame |
+| Door-to-corner / door-to-door spacing | Must permit approach, stopping, turning and door interaction without collision or overlapping access states | Derive from actor speed, braking/turning capability and door interaction envelope; test the tightest case |
+| Ceiling / vertical clearance | At least Hmax plus vertical safety margin over every walkable route and interaction position | Check beams, lamps, signs, pipes, stairs and roof structure against actor envelope |
+| Floor-to-floor transition | Elevation, stair/ramp geometry and landing dimensions must be within the owning actor traversal limits; every transition has explicit navigation connectivity | Measure rise, run, clear width, landing envelope and elevation continuity; test ascent and descent |
+| Threshold / step | Must not exceed the applicable actor's approved step-up capability; otherwise author a valid ramp or explicit traversal transition | Measure the finished collision step, not visual trim |
+| Exterior approach / retreat | Must preserve the route width and turning envelope through the entry and into the exterior approach; do not let yard props consume the only egress | Sweep actor envelopes from interior to the authored exterior route |
+
+The formulae define minimum design logic, not a universal door standard. M, passing separation, interaction reach and turning envelope remain owner-controlled parameters and must be versioned with the relevant movement/collision profile.
+
+#### C. Door spacing, room proportions and circulation
+
+- Place doors from the actual room graph and functional adjacency, not from a symmetric façade grid. The graph determines which spaces connect; the blockout determines whether the connection is physically usable.
+- Avoid placing two door leaves so their open collision envelopes overlap in a way that blocks either route or interaction.
+- A doorway opening directly onto a corner must provide enough approach distance for the largest intended actor to align, stop and turn without scraping or becoming stuck.
+- Main circulation must remain continuous with required doors in their most restrictive authored state. Optional rooms may be omitted; they must not be required for egress unless the graph explicitly says so.
+- Storage, shelves, workbenches, beds, counters, vehicles and animal enclosures must be placed outside required actor and interaction envelopes. A nominal room footprint is not accepted if fixtures consume its only traversable width.
+- A room may be compact, but its functional fixtures must remain usable without collision overlap, forced clipping or an accidental one-way trap.
+
+#### D. Floor, stair and roof rules
+
+- Floor elevation is explicit per stable floor ID. Do not infer floor count or height from a stair-room archetype alone.
+- Each stair must connect two authored floor/landing endpoints. A stair node without a destination floor is not a valid traversable stair.
+- Landing clear width and depth must contain the actor's swept turning envelope and keep the stair portal unobstructed.
+- Headroom must be checked along the full stair slope and at both landings, including beams and ceiling transitions.
+- A roof/upper-floor camera fade does not remove the floor or alter collision/navigation. Multi-floor geometry remains physically and navigationally explicit.
+- No numerical stair rise/run, floor-to-floor height, ceiling height or ramp slope is canonized here; these depend on the approved actor movement envelope and must be validated together.
+
+#### E. Blockout dimensional evidence
+
+Every building variant submitted for acceptance must include:
+1. A dimensioned plan with room clear dimensions, portal clear widths/heights and the narrowest circulation pinch points.
+2. A section/elevation showing floor elevations, ceiling/headroom, stairs/ramps and vertical obstructions.
+3. A collision-envelope overlay for the largest applicable player, zombie and survivor profiles.
+4. Door leaf/open-state sweeps and door-to-corner/door-to-door approach checks.
+5. Fixture and interaction-envelope overlays proving that props do not consume required egress.
+6. Route traces for direct traversal, retreat and the tightest turn/threshold, including relevant door states.
+7. A version reference to the actor movement/collision profiles and camera limits used to derive the dimensions.
+
+**Numeric-value status:** no metre values, capsule dimensions, door standards, stair rise/run, corridor widths or floor heights are approved by this section. The first dimensional baseline must be authored only after the owning character/movement specifications provide the missing envelopes and capabilities. Record all chosen values as Proposed until tested in a versioned blockout. Do not claim 40–50 FPS, collision validity, navigation success or camera readability from a dimension table alone.
+
+
 
 ### 10.23 Building-graph to level-brief coverage index
 
