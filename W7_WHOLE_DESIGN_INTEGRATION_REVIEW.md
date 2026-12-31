@@ -2313,3 +2313,14 @@ The writer boundaries are mutually consistent: source owners retain physical inp
 No contradictory writer assignment or material source/use-site conflict was found in this bounded chain. The remaining gap is central QA traceability: individual-domain scenarios existed, but the central QA register did not provide named cross-domain cases covering staged multi-source reservation/refund, output-claim replay, and effect-plus-consumption atomicity. QA §6.7 now adds CRAFT-TXN-001, CRAFT-TXN-002 and CONS-TXN-001 as Proposed full-product test definitions.
 
 No recipe inputs/outputs, item quantities, survival effects, treatment durations, save schema, Canon or MVP scope changed. No tests were executed. This bounded review does not satisfy the full 62-file paragraph-level source-owner/use-site assurance. W7.5 remains 2/3; design coverage remains 99/100.
+
+
+## 155. W7.5 bounded trade agreement, shipment and credit settlement review (2026-12-31)
+
+Reviewed ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md §§10.3–10.7/17.1–17.6, FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md §§5.6/6.4/14.1, VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §§9.2/15.1 and ITEM_RESOURCE_CONTENT_CATALOG.md §§12/14.5.
+
+Existing ownership boundaries are consistent: trade agreement owns commercial terms and obligation/dispute state; Economy/Storage and Inventory own their respective stock/custody; Logistics owns shipment/journey, manifest references and delivery outcomes; Faction/Community owns policy and agreement authority. Quote acceptance is not stock transfer, shipment state is a Logistics projection, and cargo quantity is not duplicated in vehicle or faction records.
+
+A bounded specification gap remained in the explicit transaction gates between accepted quote, stale-term revalidation, source reservation, dispatch, partial accepted delivery and credit settlement. Economy §10.7 now defines those gates, including stable obligation/transaction identity, settlement only against evidenced fulfillment, in-transit remainder handling and append-only compensation/dispute events. QA §6.8 adds Proposed full-product tests TRADE-TXN-001..003.
+
+No currency, price, value, barter rule, Canon, MVP or save schema changed. No tests were executed. This bounded review does not complete the exhaustive 62-file paragraph-level source-owner/use-site assurance. W7.5 remains 2/3; coverage remains 99/100.
