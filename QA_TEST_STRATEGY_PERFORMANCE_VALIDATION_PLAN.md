@@ -379,7 +379,7 @@ The following cases are required when the full-product community systems are imp
 
 These cases require stable transition/event identity, deterministic restore ordering and idempotent replay. Exact ID/key schema is a technical integration deliverable; this document does not invent its implementation format.
 
-### 8.3 Future content compatibility
+### Future content compatibility
 
 For full-product content:
 - stable IDs and content versions must be validated;
