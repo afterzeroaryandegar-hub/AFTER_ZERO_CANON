@@ -2113,3 +2113,21 @@ Findings:
 
 ### Disposition
 This source-owner review and two documentation corrections are complete. No camera parameter, projection decision, floor, graph, room, portal, occlusion algorithm, lighting numeric, accessibility default, Canon or MVP decision was approved or changed. No scene, camera rig, light, placed variant, render capture, AI sightline, lighting bake, test, playtest or benchmark was executed. This is **four of six** post-historical-baseline documents reviewed at source-content level; two building audits remain. W7.5 remains 2/3 and total documented design coverage remains 99/100.
+
+
+## 136. W7.5 bounded source-owner review — Fixture, Interaction Anchor & Module-Placement Readiness Audit (2026-12-31)
+
+### Review scope and authority cross-check
+The complete `BUILDING_FIXTURE_INTERACTION_ANCHOR_AUDIT.md` was reviewed against Building Access/Destruction §§11, 17, 21 and 23–25; the 18-archetype level-brief catalog and proposed graph/module-anchor export; Construction §§11.2.2, 11.2.8, 11.2.10 and 11.6; Technical Architecture §5; UX/accessibility §§2.2, 3.2, 4 and 9; Save/Load §§3–5; MVP; and QA §13.4.
+
+Findings:
+- Static structure is internally consistent: 18 graph templates, 20 module-anchor bindings and 12 proposed construction-module definitions. All 20 bindings reference an existing module definition and remain Proposed. The 18 explicit-host bindings resolve to their declared graph/local-key expressions; two defense bindings are intentionally polymorphic and require an authored perimeter segment or reuse of a compatible existing portal.
+- The semantic identity distinction is correct: fixture definition, semantic fixture/module anchor and placed fixture/anchor instance are separate records. A room node or module-host binding is not a placed instance, capacity grant, physical transform or interaction proof.
+- Construction §11.2.2/§11.2.8 supports the audit's distinction between module definitions, candidate hosts and nominal clear-space footprints. Exact placement still requires an authored anchor, measured geometry, collision/navigation and egress validation. §11.6 confirms separate construction project/module identity and ownership boundaries for Building/World, Economy/Storage, Inventory and Crafting.
+- Save/Load's proposed full-product ownership map aligns: World/buildings owns building/graph/room/portal/fixture references and placed-anchor identity/transform data; loot/container state remains with its owning inventory/loot domain. This does not approve save fields or a schema and does not authorize scene-node or presentation-state serialization.
+- Technical Architecture places the interaction controller on the Player; Building §23 assigns interaction validation to Player & Interaction; UX owns prompts, accessible feedback and localization. A concrete candidate-discovery/arbitration owner and stable tie-break/hysteresis algorithm remain unresolved implementation decisions. Camera visibility is not physical reachability.
+- QA §13.4 already supplies 18 per-archetype FIXTURE-ARCH cases and 14 FIXTURE-GLOBAL cases. These remain Proposed full-product tests and are not executed evidence. UX §2.2 keeps MVP interaction scope to doors, loot containers and Safehouse.
+- The audit source list and QA cross-reference were strengthened to include the construction, UX and persistence owner contracts and the exact QA §13.4 case family. No module, anchor, fixture, transform, capacity, interaction numeric or Canon rule was created.
+
+### Disposition
+This fifth post-baseline source-owner review is complete. No placed fixture, module, collision/navigation, reachability, interaction arbitration, container transaction, save/restore, performance test or blockout was executed. No MVP scope or approved product decision changed. W7.5 remains 2/3 and total documented design coverage remains 99/100. One of six post-historical-baseline documents remains: `BUILDING_PORTAL_ACCESS_EGRESS_PERSISTENCE_AUDIT.md`.
