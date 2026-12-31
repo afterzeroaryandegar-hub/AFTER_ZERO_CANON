@@ -3688,3 +3688,27 @@ Completed a cross-document review of all 18 proposed version-1 building graph de
 ### Status
 - This is a documentation and static-structure audit, not a production-readiness approval.
 - Documentation coverage remains **98/100**; W4.2 remains 2/3, W7.5 remains 2/3, W7.1 remains 3/3. No score increase is claimed without the missing execution evidence.
+
+
+## 149. Portal access-state, egress and persistence audit (2026-12-31)
+
+### Scope
+Completed a static review of all 18 proposed building graph templates, all 98 portal edges, the canonical door-state contract, portal authoring requirements, navigation/collision invariants and building persistence/restore rules. Created `BUILDING_PORTAL_ACCESS_EGRESS_PERSISTENCE_AUDIT.md`, cross-referenced it from building brief §10.29, and registered proposed QA coverage in §13.3.
+
+### Topology findings
+- All 18 mandatory graph templates are connected after resolving one representative stable unit key (`UNIT_A`) in row-house/apartment endpoint expressions and omitting optional node/edge pairs.
+- Every graph has exactly one exterior ingress edge; every exterior ingress is a bridge.
+- The mandatory topology has 82 edges, of which 77 are bridges. The small farmstead is the only graph with a mandatory cycle (cycle rank 1); its exterior ingress remains a bridge.
+- The JSON contains 98 total portal edges, 14 `RESTRICTED` access annotations and 84 null access-condition values.
+- Null access condition is explicitly not interpreted as Open, unlocked or public. `RESTRICTED` is not treated as a complete lock/key/tool profile.
+- Portal topology does not prove traversal direction, actual return access, physical clearance, door-state collision, interaction/arrival anchors or persistence.
+
+### Persistence and QA
+- Registered 18 archetype tests `BLD-ACCESS-001` through `BLD-ACCESS-018` and 8 global persistence/recovery tests `BLD-PERSIST-001` through `BLD-PERSIST-008` in QA plan §13.3.
+- Tests cover exterior return, mandatory bridge portals, restricted and optional portal variants, mid-animation saves, committed damage, restricted state restore, optional branch identity, local navigation reconciliation, repeated restore idempotency, missing definition compatibility and invalid placement recovery.
+- No Godot/Python execution, physical traversal, door interaction, collision/navigation test, save/load test or benchmark was performed.
+
+### Governance
+- Graph JSON was read but not modified; its content SHA remains `146e17c3910ab722e91e52d23a888e89a05f5385`.
+- No new exit, portal, room, key/tool requirement, door state, graph edge, stable ID, MVP requirement or Canon decision was introduced.
+- Documentation coverage remains **98/100**; W4.2 remains 2/3, W7.5 remains 2/3, W7.1 remains 3/3. No coverage increase is claimed without the missing runtime evidence.
