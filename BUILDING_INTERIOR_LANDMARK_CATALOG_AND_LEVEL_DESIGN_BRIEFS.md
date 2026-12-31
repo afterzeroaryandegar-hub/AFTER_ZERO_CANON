@@ -1289,3 +1289,17 @@ For every applicable test, record: building graph ID and placed-variant ID; stab
 5. Keep each candidate dimension Proposed until the owner approves the profile and the versioned blockout passes the applicable §10.26 and §10.27 evidence gates. Product Owner approval remains necessary for any change to product scope or established Canon.
 
 **Status:** all figures in this section are calculated prototype test envelopes only. No building dimensions, actor profiles, route requirements, simultaneous traffic requirement, graph topology, MVP inclusion, collision validity, navigation result, camera result or performance result is approved or claimed.
+
+
+### 10.28 Eighteen-archetype graph and blockout readiness audit — Proposed
+
+The detailed per-archetype review is maintained in `BUILDING_ARCHETYPE_BLOCKOUT_READINESS_AUDIT.md`. It audits all 18 proposed version-1 graph definitions against their level briefs, graph topology, optional-node pairing, site endpoints, route/egress, camera risks and cross-system ownership.
+
+Key authoring controls:
+- The proposed catalog has 18 unique graph IDs and one explicit world-exterior ingress edge per graph. Farmstead and garage additionally expose a yard/site endpoint; those endpoints are not interior rooms.
+- The prior static topology finding remains: 17/18 graph templates have their intended traversable component connected after symbolic per-unit resolution. The farmstead's isolated optional `utility` room remains excluded from the v1 placed instance.
+- Municipal utility, agricultural shed and roadside service stop retain unresolved room-role semantics; hardware's optional service node needs a defined role; large industrial shell needs an exterior-envelope versus traversable-room representation decision.
+- Apartment unit multiplicity must be expanded through stable unit keys; its profile's two-functional-room lower variant is not represented by the current 3–4-room unit graph. Watch-post shelter/post composition remains a placed-variant decision.
+- These are pre-blockout decisions and traceability notes, not permission to edit graph JSON, create room archetypes, approve geometry or expand MVP.
+
+QA registers one proposed archetype-specific test per graph as `BLD-GRAPH-001` through `BLD-GRAPH-018` in QA plan §13.2. A static graph review cannot pass collision, navigation, camera, interaction, persistence or performance acceptance. All actor/camera numeric hypotheses remain Proposed / Not Canon.
