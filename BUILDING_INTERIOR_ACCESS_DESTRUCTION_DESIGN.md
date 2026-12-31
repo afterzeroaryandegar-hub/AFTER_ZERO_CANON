@@ -532,30 +532,29 @@ Building category and district influence the probability space for resources, bu
 
 ### 17.1 Persist authoritative deltas
 
-The save system should persist only meaningful changes relative to the immutable building definition, such as:
-- changed door/window access state;
-- changed destructible component state;
-- searched container state or loot-system reference;
-- selected fixture state;
-- authored quest/world state tied to a building;
-- repair or construction result where supported.
+The save system should persist only meaningful changes relative to the immutable building definition, using the controlling `SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md` `BuildingStateRecordV1` contract:
+- changed door/window access is represented through the owning portal-state record;
+- committed destructible-component changes are represented as building structural deltas;
+- fixture interaction/search state and stable container/loot references may be recorded, but physical container contents remain owned by Inventory/Loot;
+- authored quest/world state is referenced where needed, while Narrative retains quest/event truth and its own persistence record;
+- Construction retains project, module-placement, repair-transaction and work state; World/Building records only a committed structural consequence that belongs to the building.
 
-Do not serialize transient camera fades, animation frame, particle lifetime, current LOD, temporary occlusion state or derived navigation cache.
+Do not create a separate room-state ledger or serialize transient camera fades, animation frame, particle lifetime, current LOD, temporary occlusion state or derived navigation cache. Any future durable room-specific state requires an explicit owner, typed schema and compatibility review before it is added.
 
-### 17.2 Proposed BuildingState record
+### 17.2 Proposed BuildingStateRecordV1 alignment
+
+The building persistence projection must match the existing Save/Load typed record; this document does not define a parallel payload:
 
 ```text
-BuildingState
+BuildingStateRecordV1
   building_instance_id
-  building_definition_id
-  definition_version
-  state_revision
-  door_deltas[]
-  window_deltas[]
-  destructible_component_deltas[]
-  fixture_deltas[]
-  room_deltas[]
+  building_definition_ref
+  portal_state[]
+  fixture_state[]
+  building_structural_delta[]
 ```
+
+Child records use stable building-local keys. Structural deltas carry the stable delta identity, cause reference, schema version and authoritative world-time basis required by the Save/Load contract. No independent `room_deltas[]`, duplicate door/window ledger, or construction-project/work-state ledger is introduced.
 
 ### 17.3 Restore order
 
