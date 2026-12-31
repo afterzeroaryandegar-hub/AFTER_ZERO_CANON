@@ -3190,3 +3190,19 @@ A focused follow-up checked the apparent two-file audio naming collision against
 The branch root listing independently returned 61 entries: 56 Markdown documents, four JSON exports and one Python validator. This matches the 56-Markdown inventory convention; the additional five non-Markdown files are not missing documents or unexplained duplicate Markdown sources.
 
 **Disposition:** no file rename, deletion, merge or content edit is warranted. The apparent audio duplication is an intentional legacy-overview / detailed-specification hierarchy with explicit cross-reference. Preserve both files and their current Proposed boundaries. This spot-check does not change W7.1, W4.2, W7.5 or the 98/100 documented design-coverage score.
+
+
+## 132. Separate P0 test-space evidence from W4.2 building-archetype geometry (2026-12-31)
+
+A focused cross-document check compared the 18-archetype evidence ledger with the MVP vertical-slice brief, building-instance contract and W7 integration history.
+
+- `MVP_VERTICAL_SLICE_LEVEL_DESIGN_BRIEF.md` §0/§1 (lines 6–17) defines a later, compact MVP gameplay neighborhood for one bounded vertical slice; it explicitly states that the completed P0 blockout is a separate technical test space and is not retroactively changed by the MVP brief.
+- The same Proposed MVP brief leaves exact street/building footprints, shell and room counts, prop/resource-anchor positions and encounter geometry as open implementation choices (§16); it is not an approved, placed production geometry package.
+- `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md` §§5.1–5.3 defines the distinction between reusable building definitions and world-scoped placed instances, including an explicit world transform and placement revision. A definition/profile alone cannot prove an instantiated building.
+- W7 §99 and Building Catalog §18.13 continue to show all 18 archetype rows as `EVIDENCE_NOT_LINKED` for placed graph instances, exact anchor transforms/footprints, capacity instances and geometry/traversal evidence.
+
+**Evidence classification:** completed P0 blockout evidence may support the P0 technical test-space claims recorded in the P0 execution evidence. It must not be reused as proof that all 18 full-game building archetypes have placed graph instances or accepted anchors. Likewise, the Proposed MVP neighborhood brief is a future bounded level-design plan, not proof that the neighborhood has been built or validated. These deliverables have different scope, authority and acceptance criteria.
+
+**Required W4.2 evidence remains:** for each archetype, an identified placed instance and graph revision; authored room/portal/site local keys; coordinate frame and exact transforms/footprints/clearances; owner-backed capacity records; collision/navigation/support/traversal/access/egress/sightline checks; artifact revision and QA acceptance references. Do not invent geometry or infer a pass from nominal profiles.
+
+**Disposition:** this is a scope/evidence-boundary clarification only. It does not downgrade P0 completion, approve the Proposed MVP brief, create new MVP requirements or change the 18-row evidence ledger. W4.2 remains 2/3; W7.5 remains 2/3; W7.1 remains 3/3; total remains **98/100 documented design coverage**.
