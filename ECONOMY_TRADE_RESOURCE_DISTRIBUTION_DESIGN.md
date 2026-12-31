@@ -517,10 +517,6 @@ Renewable does not mean unlimited. Soil, water, growing time, environmental cond
 - Dismantling converts an existing object into bounded recoverable materials; it does not create unlimited raw materials.
 - Special infection medicine remains a rare finite item with the Survival system's one logical guaranteed-access entitlement per valid world seed; this entitlement must never duplicate a dose.
 
-### 8.5 Service capacity
-
-Medical care, repair, transport, and security are capacity-limited services rather than item stacks. They require staff, skills, equipment, time slots, and operating conditions. A community cannot promise more service than it can deliver.
-
 ### 8.4.2 Closed-loop and non-infinite resource invariants — PROPOSED
 
 The following invariants govern the combined economy, survival, crafting, agriculture and community loops:
@@ -542,6 +538,11 @@ The following invariants govern the combined economy, survival, crafting, agricu
 12. **Essential-resource fairness:** every valid scenario/seed preserves the authored food/water acquisition routes and the single special-infection-medicine entitlement/fallback. This guarantees opportunity, not effortless access.
 
 No balancing adjustment may violate these invariants to make a scenario easier. Adjust authored quantities, access, risk, labor, time or capacity within their bounded profiles instead.
+
+
+### 8.5 Service capacity
+
+Medical care, repair, transport, and security are capacity-limited services rather than item stacks. They require staff, skills, equipment, time slots, and operating conditions. A community cannot promise more service than it can deliver.
 
 ## 9. Storage, preservation, and logistics
 
@@ -673,6 +674,11 @@ State transitions require valid authority and conditions. A completed agreement 
 
 **Shipment-state ownership boundary — PROPOSED:** the trade agreement owns commercial terms, parties, reserved obligations and settlement/dispute state. Logistics owns each physical shipment's manifest references, route/journey progress, custody transitions and delivery outcomes. Agreement UI may display In Transit, Partially Delivered or Completed as a projection of linked Logistics shipment outcomes, but it must not maintain a second authoritative movement/delivery state machine. A quote or accepted agreement does not itself move stock; source release, in-transit custody and destination credit are committed through the shared transaction contract. A multi-shipment agreement aggregates its linked shipment outcomes without copying cargo quantities.
 
+### 10.6 Credit and obligations
+
+Deferred exchange creates an obligation, not free stock. Record debtor, creditor, scope, due condition, evidence, permitted transfer, dispute state, and settlement. Avoid complex interest/debt instruments unless later approved. A promise to deliver is not equivalent to goods already delivered.
+
+
 ### 10.7 Trade execution, obligation and settlement transaction boundary — PROPOSED
 
 The following execution gates make the existing quote, agreement, stock-transfer and credit rules auditable; they do not introduce a currency or change barter/value rules.
@@ -685,10 +691,6 @@ The following execution gates make the existing quote, agreement, stock-transfer
 6. **Correction and dispute:** committed history is not rewritten. Disputes, reversals, returns, shortages and compensations append linked events with their own stable IDs and references to the original agreement, shipment, manifest line and transaction. Save/restore recovers either the pending transaction under its original identity or its committed result.
 
 The agreement owns commercial terms and obligation/dispute state; Economy/Storage and Inventory own their respective stock quantities/custody; Logistics owns shipment/journey and delivery evidence; Faction/Community owns its policy and agreement authority. These are ownership clarifications only and do not authorize a save-schema change or MVP scope expansion.
-
-### 10.6 Credit and obligations
-
-Deferred exchange creates an obligation, not free stock. Record debtor, creditor, scope, due condition, evidence, permitted transfer, dispute state, and settlement. Avoid complex interest/debt instruments unless later approved. A promise to deliver is not equivalent to goods already delivered.
 
 ## 11. Dynamic local price and availability model
 
