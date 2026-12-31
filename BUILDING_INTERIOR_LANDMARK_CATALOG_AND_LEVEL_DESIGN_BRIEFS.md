@@ -1303,3 +1303,19 @@ Key authoring controls:
 - These are pre-blockout decisions and traceability notes, not permission to edit graph JSON, create room archetypes, approve geometry or expand MVP.
 
 QA registers one proposed archetype-specific test per graph as `BLD-GRAPH-001` through `BLD-GRAPH-018` in QA plan §13.2. A static graph review cannot pass collision, navigation, camera, interaction, persistence or performance acceptance. All actor/camera numeric hypotheses remain Proposed / Not Canon.
+
+
+### 10.29 Portal access-state, egress and persistence audit — Proposed
+
+See `BUILDING_PORTAL_ACCESS_EGRESS_PERSISTENCE_AUDIT.md` for the static audit of all 18 graph templates and 98 portal edges.
+
+Controls established by the audit:
+- After resolving one representative stable unit key and omitting optional branches, all 18 mandatory graph templates are topologically connected to the abstract exterior endpoint.
+- Every graph has exactly one exterior ingress edge and that edge is a graph bridge. This creates a single topological exterior cut; it does not by itself make the layout invalid.
+- The mandatory topology contains 82 edges; 77 are bridges. The small farmstead is the only mandatory graph with a cycle, but its exterior ingress remains a bridge.
+- The catalog contains 14 `RESTRICTED` annotations and 84 null access-condition values. Null means no explicit graph condition, not Open, unlocked or public; `RESTRICTED` is not a complete key/lock profile.
+- A graph edge does not provide traversal direction, canonical door state, interaction/arrival anchors, collision behavior, access owner or persistence policy. These are required placed-portal authoring data under the access/destruction contract.
+- Every placed single-ingress building requires a proven return route and safe handling for locked/blocked/damaged states; no alternate exit is to be invented by this audit.
+- Optional node/edge pairs and per-unit stable-key namespaces must remain intact across variant authoring and persistence.
+
+The QA plan registers `BLD-ACCESS-001` through `BLD-ACCESS-018` and global `BLD-PERSIST-001` through `BLD-PERSIST-008` in §13.3. All remain proposed full-product tests; they do not add MVP scope or claim runtime execution.
