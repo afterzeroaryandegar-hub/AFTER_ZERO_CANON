@@ -1955,6 +1955,8 @@ This score closure is limited to documentation authority, identity and reference
 **Remaining gates:** W4.2 remains 2/3 pending complete typed per-entry content and placement evidence; W7.5 remains 2/3 pending independent review of the final closure package. Total documented design coverage is **98/100**. Full Game Design remains OPEN and NOT 100%.
 
 ## 127. W4.2 content-definition reconciliation — water-treatment quantity (2026-12-31)
+**Follow-up source reconciliation:** Crafting §§11.2.4–11.2.7 were also corrected so their earlier module-readiness snapshot no longer contradicts the later twelve-module Proposed installation profiles (§11.2.8), per-module repair profiles (§11.2.10) and host/local-anchor registry (§11.2.9). The revised register separates authored module-definition data from exact placed geometry/transform/clearance evidence, which remains a level-production artifact. Stale water-treatment quantity and repair/observation "OPEN" statements were corrected. No additional score change; all remaining W4.2 per-entry catalog work remains open.
+
 
 The nine-recipe content crosswalk exposed one concrete mismatch: RCP_WATER_TREAT_01's former two 0.5 L input/output units represented 1.0 L, while the existing water-treatment module declared 2.0 L per 20-minute batch. Crafting §4.2 and §4.2.1 and the Proposed recipe export now consistently define four 0.5 L untreated-water units (2.0 L) plus 0.25 L fuel producing four 0.5 L treated-water bottles (2.0 L) after authoritative safety validation. The 20-minute duration and module throughput are unchanged.
 
