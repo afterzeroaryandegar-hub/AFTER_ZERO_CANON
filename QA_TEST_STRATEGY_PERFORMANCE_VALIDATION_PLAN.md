@@ -506,7 +506,7 @@ These cases validate the proposed full-game UX §8.3 contract and are not MVP ac
 
 ## 12. Audio QA
 
-Use the Audio Bible for detailed audio event requirements.
+Use `AUDIO_MUSIC_SOUNDscape_BIBLE.md` for current detailed audio event, stimulus/presentation separation, accessibility, asset-rights and mix requirements. `AUDIO_MUSIC_SOUND_DESIGN_BIBLE.md` is a legacy overview and is not the controlling detailed specification.
 
 Test:
 - gameplay stimulus independent of audio volume;
