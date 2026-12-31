@@ -6579,3 +6579,17 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Validation boundary:** static document review only. No Godot import/rendering, animation, accessibility, performance, save/load, Python or runtime test was run.
 
 **Status:** W7.1 3/3 closed; W7.5 2/3 open; design coverage 99/100. This is the third complete file in the new 62-file paragraph-level assurance effort; 59 root Markdown files remain. No Canon, MVP or save-schema change.
+
+### Checkpoint DG-40 — legacy audio overview source-owner review (2026-12-31)
+
+**Reviewed:** all 221 lines of AUDIO_MUSIC_SOUND_DESIGN_BIBLE.md against AUDIO_MUSIC_SOUNDscape_BIBLE.md, GDD §14, DECISIONS, MVP, UX/UI §10.3, Zombie AI §5.5, Environment §2.3, Vehicle, Combat, Narrative and QA §12.
+
+**Finding:** file status is correctly LEGACY OVERVIEW — PROPOSED; NOT AN INDEPENDENT AUTHORITY. Detailed Soundscape Bible controls and QA §12 confirms that hierarchy. Music direction/crossfade, four-area ambience, causal source-positioned events, stimulus/presentation separation, environmental masking, vehicle alarms/engines, accessibility, persistence, licensing and performance boundaries reconcile. MVP remains essential audio only. No material source-owner conflict or missing QA trace.
+
+**Correction:** legacy §6 World Effects label aligned to the detailed Bible/UX player-facing Effects category; clarified Combat/Infected are optional internal sub-buses, not additional required sliders. Run-related footstep content does not authorize Run; movement capability remains conditional on separate approval.
+
+**Files updated:** Legacy Audio Bible §6; W7 §161; Completion Audit §174; this checkpoint.
+
+**Validation boundary:** static document review only. No audio playback, Godot import, mixing, perception, licensing, Python, performance or runtime test was run.
+
+**Status:** W7.1 3/3 closed; W7.5 2/3 open; design coverage 99/100. This is the fourth complete file in the new 62-file paragraph-level assurance effort; 58 root Markdown files remain. No Canon, MVP or save-schema change.
