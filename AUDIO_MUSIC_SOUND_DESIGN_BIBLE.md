@@ -135,7 +135,7 @@ Proposed independent mix groups:
 1. Master
 2. Music
 3. Ambience
-4. World Effects (movement, weapons, doors, vehicles, weather and zombies)
+4. Effects (movement, weapons, doors, vehicles, weather and infected; internal Combat/Infected sub-buses may be used but are not separate required player sliders)
 5. Dialogue / Voices
 6. UI
 
