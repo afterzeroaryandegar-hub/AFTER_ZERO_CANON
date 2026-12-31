@@ -3382,3 +3382,38 @@ The counts above are raw semantic graph inventory only. They are not yet the fin
 - §18.10 now requires a per-archetype node crosswalk before blockout acceptance. The seven potential conflicts above remain Proposed/open for level-brief resolution.
 - No geometry, exact room dimensions, exterior door locations, placed transforms, collision/navigation or runtime evidence is claimed.
 - W4.2 remains 2/3; W7.5 remains 2/3; W7.1 remains 3/3; total remains **98/100 documented design coverage**.
+
+
+## 139. Proposed node-count crosswalk for flagged building profiles (2026-12-31)
+
+### Crosswalk authored
+Added a candidate per-node classification to §18.10 for the seven flagged archetypes. It separates functional rooms/areas from circulation and shell scope, and states the optional-node count effect without changing any graph node, profile range or room archetype.
+
+| Building | Counted functional nodes | Excluded circulation/shell | Conditional count | Candidate functional count |
+|---|---|---|---|---:|
+| Municipal utility | control, utility/service, storage | entry | staff +1 | 3–4 |
+| Detached/row unit | living, kitchen, bedroom, storage | entry, stair | storage +1; stair +0 | 3–4 |
+| Apartment unit | living, kitchen, bedroom, storage | unit entry; shared lobby/corridor/stair | storage +1 | 3–4 per unit |
+| Agricultural shed | loading/work bay, storage | entry, service passage | office +1 | 2–3 |
+| Roadside service stop | public room, storage | entry, service passage | loading bay +1 | 2–3 |
+| Small watch post | control/post | shelter/entry | store +1 | 1–2 |
+| Large shell | none by default | shell envelope until traversable interior is authored | service area +1 | 0–1 interior rooms |
+
+### Results and remaining constraints
+- Municipal utility reconciles with 3–4 only when entry is classified as circulation and optional staff is counted.
+- Detached/row units reconcile at 3–4 under the proposed rule that stair is circulation, not a functional room. The profile's fifth slot is not represented by the current graph and remains unused capacity, not an implied room.
+- Apartment units reconcile at 3–4 per unit when unit entry and shared core are excluded. The profile's 2-room lower variant is not represented by the current mandatory per-unit graph (living, kitchen, bedroom); no room is removed to force that variant.
+- Agricultural shed and roadside service stop reconcile at 2–3 only if service passage is circulation and the listed functional areas remain distinct. Their final geometry may still combine zones, but that must be explicit in the authored brief.
+- Small watch post reconciles at 1–2 only if shelter is an access threshold and post/control is the functional area.
+- Large shell is not treated as an interior room by default. The existing shell ROOM_NODE is a semantic shell placeholder; it cannot establish traversable interior geometry. Only an explicitly authored and accessible limited area is counted as an interior room.
+
+### Separate coverage gaps retained
+- Community shelter still lacks the profile's optional treatment/service node. Its existing shared lobby and living room are not reclassified as treatment. If added later, the candidate functional count remains within the 5–7 profile only when entry and shared lobby are treated as circulation and the other functional spaces are counted.
+- Grocery's optional back-office node does not establish cold-storage. Cold-storage requires an explicit functional anchor/room or module and its owning storage/temperature rules.
+- Neither gap was silently implemented in the graph JSON.
+
+### Authority and validation
+- The crosswalk is Proposed and must be confirmed against authored level briefs. Circulation exclusions apply only to the §18.10 count metric, never to traversal, geometry, collision, navigation, egress or production workload.
+- No assumed unit count, building-total count, geometry, floor assignment, exterior door or functional service was added.
+- All 18 graph exports remain unchanged in this pass. Static arithmetic and source inspection only; no Python/Godot runtime validator was executed.
+- W4.2 remains 2/3; W7.5 remains 2/3; W7.1 remains 3/3; total remains **98/100 documented design coverage**.
