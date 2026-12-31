@@ -7,7 +7,7 @@
 - Technology baseline: D-013 — Godot 4.8 Stable, Compatibility Renderer, GDScript
 - Architecture baseline: TECHNICAL_ARCHITECTURE.md
 - Target machine: Windows 10 Pro, Intel Core i3-1005G1, 4 GB RAM, Intel UHD Graphics, 1366×768
-- This plan does not claim implementation or test completion.
+- **Document-creation boundary:** this plan did not claim implementation or test completion when first authored. Its later sections (§§3–15) now record the completed P0 implementation and validation evidence; the current P0 Foundation verdict is COMPLETE for the defined scope. This does not claim MVP 0.1 completion.
 
 ## 1. Purpose and boundary
 
