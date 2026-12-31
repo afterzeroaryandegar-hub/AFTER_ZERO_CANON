@@ -2446,3 +2446,47 @@ Reviewed all 773 lines of `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md` again
 **Correction:** §17.1–§17.2 previously proposed an independent `room_deltas[]` and separate door/window/destruction arrays, while Save/Load `BuildingStateRecordV1` defines only `building_instance_id`, `building_definition_ref`, `portal_state[]`, `fixture_state[]` and `building_structural_delta[]`. Aligned the building proposal to that typed owner schema, removed the unowned room ledger, and clarified that quest truth and Construction work-state are not duplicated in BuildingState. This is a documentation reconciliation; no Save/Load schema or implementation was changed.
 
 MVP remains limited to the small neighborhood, home/safehouse, a few buildings, basic doors/containers and necessary session persistence. No general destruction, systemic multi-floor simulation or broad building catalog was added. No Canon, MVP or implementation change. Static review only; no Godot, Python, save/restore, collision/navigation, destruction or performance test.
+
+## 167. Building, Interior & Landmark Catalog / Level Design Briefs source-owner/use-site review (2026-12-31)
+
+Reviewed all 1,351 lines of `BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md` against GDD/DECISIONS/MVP, World District's four-area city and 18-archetype authority, Building Access/Destruction, the graph/blockout, portal, fixture and camera audits, Content Identity, Construction, Economy/Storage, Agriculture/Husbandry, Narrative/Quest, Actor Movement, Technical Architecture and QA §§13.2–13.5.
+
+**Disposition:** the finite 18-building roster remains the sole active proposed archetype boundary; legacy candidates, room grammar, level briefs, nine landmark roles and ten POI roles do not create new buildings or districts. Proposed 18.9–18.13 module/graph/anchor bindings remain semantic authoring contracts, not placed geometry or runtime proof. All 18 placed-anchor evidence rows remain EVIDENCE_NOT_LINKED. §18.10 dimensions/floor/room/portal/capacity profiles remain Proposed; room-count and node-role mismatches are explicitly gated (municipal utility, agricultural shed, roadside service stop, large shell, community-shelter treatment node, grocery cold-storage, apartment lower variant, watch-post composition). The single-ingress topology and egress risks are correctly deferred to placed portal evidence. The MVP lock remains one starter home and a few limited structures; no procedural generation, broad POIs, full city roster or advanced destruction is added.
+
+No source correction required. No building/room/landmark/POI ID, graph, capacity, geometry, dimensions, district, MVP scope or Canon changed. Static document review only; no blockout, collision, navigation, placement, save/restore or performance tests.
+
+## 168. Building Portal, Access-State, Egress & Persistence Audit source-owner/use-site review (2026-12-31)
+
+Reviewed all 232 lines of `BUILDING_PORTAL_ACCESS_EGRESS_PERSISTENCE_AUDIT.md` against the 18 graph templates/98-edge catalog, Building Access/Destruction, Content Identity, Save/Load, Actor Movement, MVP and QA §13.3.
+
+**Disposition:** 18/18 mandatory graph templates are connected to the abstract exterior endpoint after representative stable-unit-key resolution; each has one exterior ingress bridge; 77/82 mandatory edges are bridges; the farmstead is the only mandatory graph with a cycle; 14 RESTRICTED annotations and 84 null access conditions remain correctly non-authoritative for actual lock/open state. The document clearly distinguishes topology from physical traversal, portal direction, access permission, egress, collision/navigation and runtime save evidence. QA §13.3's 18 archetype and eight global persistence cases remain Proposed/unexecuted.
+
+**Correction:** aligned §9's persistence description and restore step 4 with Save/Load `BuildingStateRecordV1`: door/window access is in `portal_state[]`, fixture interaction state in `fixture_state[]`, and committed structural changes in `building_structural_delta[]`. Physical container contents remain Inventory/Loot-owned. No new schema, door behavior, alternate exit or MVP scope.
+
+Static topology/source review only; no Godot/Python, physical traversal, door, collision/navigation or save/restore test.
+
+## 169. Character Bible source-owner/use-site review (2026-12-31)
+
+Reviewed all 751 lines of `CHARACTER_BIBLE.md` against GDD, Narrative Content Bible, Truth Ledger, World District scenario matrix, Faction Dossiers/Simulation, Main Narrative/Quest, Side Quest/Event, Progression/Knowledge, Survival/Health, Content Identity, Save/Load, Audio, UX and QA.
+
+**Disposition:** the ordinary-survivor player identity and approved appearance customization remain intact. The seven named recurring characters and three leader/service role assignments remain Proposed; scenario presence is owned by World District §13.1, while quest requirements remain replaceable/optional and no named person is a hard key to a critical quest or ending. Personal memory/belief/relationships remain Character/Social; procedural knowledge and skill remain Progression; health/death remain Survival/Health; community membership/leadership remain Community/Faction; quest/event truth remains Narrative. Succession transfers only a bounded responsibility or control to a distinct eligible person; it does not copy person identity, private memory, relationships or skills. The CHR_NPC_* family is correctly owner-scoped and registered in Content Identity; legacy player/leader/relationship/dialogue/arc prefixes are explicitly retired. MVP scope remains minimal.
+
+No correction required. No character identity, named cast, age/gender/history, faction, scenario availability, ending, succession rule, save schema or MVP content changed. Static review only; no dialogue, localization, character simulation or persistence runtime test.
+
+## 170. Combat, Weapons & Damage System Design source-owner/use-site review (2026-12-31)
+
+Reviewed all 875 lines of `COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md` against GDD §§19/23, Actor Movement/Camera, Zombie AI, Survival/Health/Medical, Item Catalog, Inventory/Condition, Crafting repair, Building/Destruction, Audio, Progression, Save/Load, Technical Architecture, MVP and QA.
+
+**Disposition:** direct targeting/optional lock, elevated-oblique camera, stealth/escape viability, no stamina pool, one classic zombie identity, five weapon roles/two ammunition families, shared Inventory condition ownership, GDD damage/hit-region/bite baselines, Health-owned injury classification/treatment, once-only bite infection, and owner-committed causal consequences reconcile. Combat resolves attack/hit cause; Health, Inventory, Zombie/AI, World/Building and Audio own their respective durable consequences. The one-writer/idempotency rule and narrow MVP boundary are preserved.
+
+**Correction:** §14.3's blanket phrase “Do not lock numerical damage…” could be read to contradict the earlier explicitly Proposed damage/attack baselines cross-referenced to GDD. Clarified that those values remain reviewable Proposed starting points and must not be treated as final locked balance until controlled playtesting/performance validation. No number or balance value changed.
+
+No Canon, weapon roster, infection, injury rule, MVP or Save schema changed. Static review only; no combat, animation, damage, audio, save/load, Godot or performance test.
+
+## 171. Content Identity & Stable Reference Contract source-owner/use-site review (2026-12-31)
+
+Reviewed all 272 lines of `CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md` against Character/Faction, Building/Level Catalog and all building audits, Item Catalog, Crafting, Vehicle, Agriculture/Husbandry, Narrative/Dialogue, Art, World/District, Save/Load, Cross-System Ownership and MVP/Technical Architecture.
+
+**Disposition:** global dotted definition namespaces are distinct from owner-scoped compact IDs; `CHR_NPC_*`, `FAC_*`, `VEH_*`, `RCP_*`, `CROP_*`, `ANM_*`, quest/event IDs and dialogue families remain with their registered source owners. Building child identity uses the exact instance/definition/version/kind/local-key tuple; world placements and construction modules are separate instances; route references are owner-scoped; item definitions are not mutable inventory instances. Deprecation/retirement/unresolved-reference handling is explicit and fail-closed. The validator rules distinguish definition identity, record schema, catalog revision, world-generation revision and build. MVP only retains the narrow stable identities for authored containers, saved portals and Safehouse state; no migration, content-pack system or broad full-game identity feature is promoted.
+
+No correction required. No namespace, ID, alias, migration, Save schema, catalog entry, MVP or Canon change. Static contract review only; no validator implementation or persistence test.
