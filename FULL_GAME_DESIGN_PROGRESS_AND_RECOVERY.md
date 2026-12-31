@@ -6316,3 +6316,12 @@ This is a bounded domain review, not exhaustive paragraph-by-paragraph review of
 This is a bounded spot-check, not complete decision use-site or semantic source-owner assurance. W7.5 remains 2/3; total documented design coverage remains 99/100. No Python/Godot/runtime/production test was run.
 
 **Next bounded unit:** continue the same paragraph-level authority check with the next small group of source-owner documents; stop after the next short work window for user direction.
+
+
+### Checkpoint DG-20 — P0 interim-status chronology reconciliation (2026-12-31)
+
+A stale interim status in `P0_EXECUTION_PLAN.md` §12 said the full P0 remained NEEDS WORK, while later §§13–15 recorded lifecycle PASS, source audit completion, final integration PASS, and P0 Foundation COMPLETE. The §12 statement was retained as history but explicitly labeled interim and superseded by §§13–15. Benchmark metrics, evidence limitations, and final verdict were not changed.
+
+**Commit:** `8fbf275fbcf25402532ccda647167185e6e05847` — P0 status chronology clarification.
+
+No runtime test was run. P0 Foundation remains COMPLETE; MVP 0.1 and P1–P8 remain separate. W7.5 remains 2/3; documented design coverage remains 99/100.
