@@ -3298,3 +3298,30 @@ Closed the direct source/export mismatch identified in §135 without changing th
 **Verification:** re-fetched the source Markdown and JSON from the active branch after both commits. The table row, JSON node flag, node source expression, edge optional flag and graph source-expression summary all agree (5/5 targeted parity assertions). This is a narrow source/export consistency correction, not placed geometry, blockout or runtime evidence.
 
 **Remaining open work:** the farmstead utility node has no access edge; floor identity/vertical topology is not represented; room-count and portal-envelope inclusion rules still require explicit reconciliation; the community-shelter shared-space/profile intent remains open. W4.2 remains 2/3; W7.5 remains 2/3; W7.1 remains 3/3; total remains **98/100 documented design coverage**.
+
+
+## 137. Upper-floor variant semantics and placement-time floor contract (2026-12-31)
+
+A targeted follow-up examined the two multi-floor-capable residential archetypes against the §6.2 floor definition and §18.10–§18.11 graph/profile contracts.
+
+### Source/export correction: detached and row-house stair
+- §18.10 allows 1–2 floors per detached/row unit; §18.11 calls the stair node an “upper-floor variant only”.
+- The v1 JSON had incorrectly marked both the per-unit stair node and its entry.stair edge as mandatory.
+- Corrected the §18.11 source row and JSON export together: stair node optional=true; entry.stair edge optional=true; source-expression summaries now explicitly say “optional; upper-floor variant”.
+- Re-fetched both files from the active branch and confirmed source row, node flag, edge flag and source-expression summaries agree. This preserves valid single-floor units and does not imply that every unit has a second floor.
+
+### Placement-time multi-floor contract
+- §6.2 already requires each floor to have a stable ID/version, elevation band, walkable height, connected rooms, traversal portals, visibility/occlusion grouping, navigation connectivity and lighting/environment profile.
+- The v1 graph JSON has no floor membership or vertical-transition fields. Apartment and row-house graphs therefore remain floor-agnostic semantic templates; their floor caps and stair nodes do not establish an upper-floor layout.
+- Added a bounded rule to §18.11: any authored multi-floor placed instance must map each instantiated room to a stable floor ID and explicitly record lower/upper floor IDs, stair/ramp/lift identity, landing/portal keys, walkable elevations and navigation connection. Shared apartment circulation and per-unit namespaces must be mapped explicitly. No upper floor or unit count may be inferred.
+- Single-floor variants remain valid without an upper floor. This contract requires evidence at level-brief/placed-instance stage; it does not add new room archetypes or invent geometry.
+
+### Optional-node integrity scan
+- 17 optional room nodes were found across the 18 JSON graphs.
+- 16 have at least one incident portal edge; the farmstead utility node is the only optional node without any incident edge.
+- This confirms the previously logged farmstead utility disposition remains the only optional-node connectivity exception. It is intentionally left unresolved rather than attaching it to an assumed room.
+
+### Evidence and authority boundary
+- The row-house stair correction is a source/export consistency fix to match already-authored “upper-floor variant only” intent.
+- The new floor rule is a Proposed documentation constraint. No floor assignments, vertical portal IDs, geometry, transforms, footprints, collision/navigation data or QA evidence were fabricated.
+- W4.2 remains 2/3; W7.5 remains 2/3; W7.1 remains 3/3; total remains **98/100 documented design coverage**. Multi-floor placed evidence remains open.
