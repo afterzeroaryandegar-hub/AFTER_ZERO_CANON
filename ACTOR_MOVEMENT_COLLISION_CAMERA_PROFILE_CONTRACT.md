@@ -279,7 +279,7 @@ For the first movement/camera prototype:
 
 ### 11.6 Decision gates and unresolved approvals
 
-1. **Movement prototype gate:** compare the candidate player walk/fast/stealth speeds and zombie shuffle speed over a measured route with repeatable start/stop/turn trials.
+1. **Movement prototype gate:** compare the candidate player walk/fast/stealth speeds, zombie shuffle/stimulated/injured bands and survivor-NPC profile over measured routes with repeatable start/stop/turn trials.
 2. **Threat fairness gate:** verify that the slow zombie remains threatening through positioning, sound, numbers and environmental pressure without needing to run. If the player can trivially disengage in every representative encounter, tune encounter composition and route constraints before changing zombie identity.
 3. **Traversal gate:** test the candidate collision capsules through the narrowest authored doorway, corridor, corner, threshold and interaction approach. Only after this may the building team derive provisional clearances.
 4. **Camera gate:** evaluate the proposed FOV/distance/elevation across the full 360-degree rotation, indoors/outdoors, and at the intended display resolution.
