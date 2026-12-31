@@ -59,9 +59,9 @@
           "qualified_local_key_expression": "storage",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.storage",
-          "optional": false,
+          "optional": true,
           "multiplicity_scope": "SINGLE",
-          "source_expression": "room.storage"
+          "source_expression": "room.storage (optional)"
         }
       ],
       "portal_edges": [
@@ -128,7 +128,7 @@
       ],
       "graph_constraint": "Single-floor compact graph; storage is optional; no additional sleeping slot without an authored slot record.",
       "source_expressions": {
-        "nodes": "entry: room.entry.vestibule; living: room.living; kitchen: room.kitchen; bedroom: room.bedroom; storage: room.storage",
+        "nodes": "entry: room.entry.vestibule; living: room.living; kitchen: room.kitchen; bedroom: room.bedroom; storage: room.storage (optional)",
         "portal_edges": "entry.main: exterior → entry; entry.living: entry → living; living.kitchen: living → kitchen; living.bedroom: living → bedroom; bedroom.storage: bedroom → storage (optional node/edge)"
       }
     },
