@@ -7032,3 +7032,20 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Validation boundary:** static full-file source-owner, ID/use-site, citation and heading-identity review only. No Python validator, Godot/runtime test, simulation, playtest, build, save/load or performance benchmark was run. No Canon, faction count, character identity, narrative outcome, MVP scope, save schema or runtime authorization changed.
 
 **Status:** W7.5 remains OPEN at 2/3; documented design coverage remains 99/100. Package-wide exhaustive stable-ID occurrence/use-site classification and citation/section-endpoint reconciliation remain in progress.
+
+
+### Checkpoint DG-65 — agriculture, combat, identity registry, faction dossiers and vehicle source-owner audit (2027-01-01)
+
+**Starting verified checkpoint:** DG-64, commit `2253c46f8d32b76ce4780b3ebcb43ea323c7d886`; branch head before this batch also included the UX authority-status correction at `5e2a68b046893ff6c0d7744085a443fa0953794f`. Repository/branch unchanged: `afterzeroaryandegar-hub/AFTER_ZERO_CANON`, `docs/documentation-organization-2026-12-29`.
+
+**Five complete files reviewed:** `AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md`, `COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md`, `CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md`, `FACTION_DOSSIERS.md`, and `VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md`.
+
+**Result:** four crop and two animal-group definitions; three vehicle archetypes; five weapon behavior profiles and two ammunition compatibility profiles; three primary communities and three integrated service/work-role trace IDs all resolve to their canonical owners. Agriculture's item outputs, FDSU/WDSU, crop/animal yield and water calculations reconcile with Economy and the 22-member community baseline. All Agriculture, Combat and Vehicle physical item references resolve to the 50-entry Proposed Item Catalog. Combat's 10 HP ordinary attack and 15 HP total bite match GDD; infection remains a separate once-only effect. Identity §3.2's family-owner index and definition/instance boundaries resolve; WPN/AMMO remain profile keys. Faction role traces do not create a fourth community. Vehicle cargo/shipment/route ownership matches the Matrix and Regional Simulation. No owner conflict or orphaned checked ID was found.
+
+**Corrections:** (1) moved Combat §8.6.1 under §8.6 and §10.5.1 under §10.5; (2) joined the Content Identity §3.2 authority index into one continuous Markdown table; (3) labelled the Agriculture persistent identity contract Appendix A; (4) labelled the Faction roster/scenario crosswalk Appendix C; (5) post-check correction to DG-62: moved Crafting §§4.2.2–4.4 before §5, immediately after §4.2.1, where the heading hierarchy now resolves correctly. No section IDs or gameplay body values were changed.
+
+**Files updated in this batch:** `COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md`; `CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md`; `AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md`; `FACTION_DOSSIERS.md`; `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md`; `FULL_GAME_DESIGN_COMPLETION_AUDIT.md`; and this Progress/Recovery log. The Crafting correction was made as a carry-forward repair to DG-62.
+
+**Validation boundary:** full-file static review, heading hierarchy/duplicate-key checks, exact ID-to-owner resolution, section-reference checks, arithmetic consistency and cross-system ownership reconciliation only. No Python validator, Godot/runtime test, simulation, playtest, build, save/load or performance benchmark was run. No Canon, MVP scope, content approval, save schema, implementation or runtime authorization changed.
+
+**Status:** W7.5 remains OPEN at 2/3; documented design coverage remains 99/100. Package-wide exhaustive stable-ID occurrence/use-site classification and citation/section-endpoint reconciliation remain incomplete. Stop after this five-file batch and wait for the next explicit user instruction.
