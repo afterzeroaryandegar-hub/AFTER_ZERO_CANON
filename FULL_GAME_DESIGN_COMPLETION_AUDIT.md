@@ -167,7 +167,7 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Medicine/special infection medicine crafting, ammunition/firearm manufacture, attachment trees and infinite resource loops remain excluded.
 - W4 remains in progress pending balance validation and vehicle quantitative data.
 
-### 3.10 Progress update — 2026-12-30 (consolidated W4 status)
+### Progress update — 2026-12-30 (consolidated W4 status)
 
 - Active item/resource catalog: 50 unique definitions; each has one proposed weight/stack row.
 - Economy resource distribution: 18 building archetypes mapped across the four city areas; finite/renewable/processed/recovered/service/knowledge source classes distinguished.
@@ -177,7 +177,7 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Quantitative values are proposed and require validation; vehicle capacity/fuel/repair and loot balance remain open.
 - W4 remains in progress; W1, W3, W5–W7 also remain open. Overall design remains NOT 100%.
 
-### 3.11 Progress update — 2026-12-30 (vehicle quantitative baseline)
+### Progress update — 2026-12-30 (vehicle quantitative baseline)
 
 - Three vehicle archetypes now have proposed seat, cargo, tank and consumption values: passenger car 4 seats/120 kg/20 L/8 L per 100 km; pickup 4/350 kg/30 L/12 L per 100 km; cargo van 3/450 kg/25 L/10 L per 100 km.
 - Each has an approximate 250 km standard-road full-tank range; actual range is modified by surface, cargo, driving and diagnosed condition.
@@ -266,13 +266,13 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Removed wording implying a separate stamina resource from the Item Catalog.
 - Combat damage formula/attack timings and selected armor/bleeding parameters remain open for a decision-value review. W3 remains partial; full design remains NOT 100%.
 
-### 3.20 Progress update — 2026-12-30 (W3 network recovery)
+### Progress update — 2026-12-30 (W3 network recovery)
 
 - Saved staged W3 survival, exposure, injury, infection, zombie and combat findings after the second connection interruption.
 - Confirmed GDD/source document blob SHAs and recorded the exact next audit action: locate movement/camera source and reconcile its numeric rules.
 - No new W3 design source edits in this recovery step. W3 remains partial; overall design remains NOT 100%.
 
-### 3.21 Progress update — 2026-12-30 (movement and camera audit)
+### Progress update — 2026-12-30 (movement and camera audit)
 
 - Identified GDD Sections 4, 6 and 19.3.1 as the canonical movement/camera source; no separate specialist document was found by repository search.
 - Confirmed approved elevated oblique/isometric-readable camera, 360° rotation, contextual follow/zoom, indoor occlusion management and combat/fast-movement framing.
@@ -337,14 +337,14 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Preserved the approved rules: minimal contextual HUD, input remapping, accessibility without gameplay-rule changes, Persian RTL, Gregorian English display, Solar Hijri Persian display and shared authoritative world time.
 - Two audio documents were found and reconciled: AUDIO_MUSIC_SOUNDscape_BIBLE.md is the controlling detailed specification; AUDIO_MUSIC_SOUND_DESIGN_BIBLE.md is retained as a subordinate legacy overview. W6 remains in progress pending visual/animation, climate/weather and whole-design integration; overall design NOT 100%.
 
-### 3.24 Progress update — 2026-12-30 (connection recovery; fuel and repair unit crosswalk)
+### Progress update — 2026-12-30 (connection recovery; fuel and repair unit crosswalk)
 
 - Re-fetched the current branch and source docs after a connection interruption.
 - Verified standardized fuel/lubricant carried units, fractional bulk-consumable recipe support, vehicle fuel litres, partial refueling, and economy stock units are compatible in principle.
 - Vehicle baseline consumption proposals: passenger car 8 L/100 km, pickup 12 L/100 km, van 10 L/100 km; stated standard-road full-tank range is approximately 250 km. Tank-capacity arithmetic still requires direct verification against the archetype table.
 - No design source was changed in this recovery pass. W3 remains design-specified with Proposed values; W6 in progress; W1/W2/W4/W5/W7 open. Overall design NOT 100%.
 
-### 3.25 Progress update — 2026-12-30 (vehicle fuel arithmetic and modifier ownership)
+### Progress update — 2026-12-30 (vehicle fuel arithmetic and modifier ownership)
 
 - Verified the three tank/consumption pairs all yield the same 250 km standard-road planning baseline: 20/8, 30/12, and 25/10.
 - Confirmed a single vehicle-owned additive fuel modifier stack: rough surface +20%, cargo above 75% +10%, sustained aggressive driving +10%, diagnosed fault below condition 50 +10%, capped at +40%.
@@ -352,7 +352,7 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Fuel use is distance/authoritative-time based; no per-frame consumption and no baseline idling cost.
 - No source changes required. W3 design-specified with Proposed values; W6 in progress; overall design NOT 100%.
 
-### 3.26 Progress update — 2026-12-30 (audio authority and soundscape consolidation)
+### Progress update — 2026-12-30 (audio authority and soundscape consolidation)
 
 - Found both audio documents already present; corrected the stale audit claim that the Audio Bible was missing.
 - Designated AUDIO_MUSIC_SOUNDscape_BIBLE.md as the controlling detailed specification and AUDIO_MUSIC_SOUND_DESIGN_BIBLE.md as a subordinate legacy overview.
@@ -360,14 +360,14 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Preserved independent gameplay sound stimuli and audio presentation; volume/mute/accessibility cannot alter zombie hearing or disclose unseen threats.
 - Audio is design-specified with Proposed production choices. W6 remains in progress; overall design NOT 100%.
 
-### 3.27 Progress update — 2026-12-30 (proposed art palette and animation coverage)
+### Progress update — 2026-12-30 (proposed art palette and animation coverage)
 
 - Added a compact 12-swatch proposed visual palette and material-led identities for the four existing map areas.
 - Required silhouette/value/shape/posture/icon support; color alone cannot communicate threat, interaction, navigation or status.
 - Added reusable full-game animation coverage tiers for Player, Zombie and Survivor NPCs; animation remains presentation-only and cannot resolve gameplay damage.
 - W6 remains in progress pending cross-document visual/animation and climate/weather integration. Overall design NOT 100%.
 
-### 3.28 Progress update — 2026-12-30 (art/combat/zombie animation crosswalk)
+### Progress update — 2026-12-30 (art/combat/zombie animation crosswalk)
 
 - Verified animation coverage against Combat and Zombie AI state/timing ownership.
 - Added explicit no-running rule for zombies; pursuit remains a more urgent slow-walk presentation.
@@ -375,7 +375,7 @@ W4 remains in progress: recipe/workstation roster, loot distribution, resource s
 - Updated interaction accent reference to #F0C878; color remains supplementary to shape, value, icon and placement.
 - W6 remains in progress pending climate/weather and final cross-document consistency. Overall design NOT 100%.
 
-### 3.29 Progress update — 2026-12-30 (fictional climate and weather baseline)
+### Progress update — 2026-12-30 (fictional climate and weather baseline)
 
 - Added a Proposed temperate four-season climate profile to the fictional city, with broad seasonal temperature bands: spring 8–22°C, summer 18–32°C, autumn 7–20°C, winter -4–8°C.
 - Bounded primary weather to five states: clear, cloudy, rain, storm, snow. Fog and wind are secondary modifiers.
@@ -1290,7 +1290,7 @@ This checklist defines the denominator for a future completion score. Weights to
 - Any open material design gap, unresolved contradiction, unowned persistent state or undefined consequential transition prevents the affected criterion from earning full points.
 - Overall design closure requires all 100 design-coverage points, no unresolved material design gaps, and a complete consolidated Product Owner review of Proposed material. Runtime, playtest, performance and release gates remain separate and cannot be claimed from document review.
 
-### 4.1 Criterion-level evidence grading — checkpoint Q (2026-12-30)
+### Criterion-level evidence grading — checkpoint Q (2026-12-30)
 
 Scoring rule for this pass: points measure **documented design coverage only**. A criterion receives full credit when a traceable rule/contract and its material boundaries are present; partial credit means a material part remains underspecified or only broadly proposed. Proposed content may earn coverage credit, but this table does not approve it. Runtime, balance, playtest, asset-production and usability evidence are not included in these points.
 
@@ -3167,7 +3167,7 @@ A focused follow-up checked the apparent two-file audio naming collision against
 - `AUDIO_MUSIC_SOUNDscape_BIBLE.md` is the registered specialist design document; it remains Proposed / not Canon.
 - `SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md` §2 lists only the Soundscape Bible as the specialist audio specification; its root inventory count includes one legacy audio overview for traceability.
 - `DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md` §4.2 and `README.md` link to the Soundscape Bible as the active detailed source.
-- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md` §§3.25–3.26 already record the reconciliation and explicitly designate the same authority relationship.
+- The audit's audio-authority and soundscape-consolidation progress entry already records the reconciliation and explicitly designates the same authority relationship; its duplicated historical numeric prefix has been removed in this pass.
 
 The branch root listing independently returned 61 entries: 56 Markdown documents, four JSON exports and one Python validator. This matches the 56-Markdown inventory convention; the additional five non-Markdown files are not missing documents or unexplained duplicate Markdown sources.
 
@@ -3178,7 +3178,7 @@ The branch root listing independently returned 61 entries: 56 Markdown documents
 
 A focused cross-document check compared the 18-archetype evidence ledger with the MVP vertical-slice brief, building-instance contract and W7 integration history.
 
-- `MVP_VERTICAL_SLICE_LEVEL_DESIGN_BRIEF.md` §0/§1 (lines 6–17) defines a later, compact MVP gameplay neighborhood for one bounded vertical slice; it explicitly states that the completed P0 blockout is a separate technical test space and is not retroactively changed by the MVP brief.
+- The opening preamble and §1 of `MVP_VERTICAL_SLICE_LEVEL_DESIGN_BRIEF.md` (lines 6–17) define a later, compact MVP gameplay neighborhood for one bounded vertical slice; it explicitly states that the completed P0 blockout is a separate technical test space and is not retroactively changed by the MVP brief.
 - The same Proposed MVP brief leaves exact street/building footprints, shell and room counts, prop/resource-anchor positions and encounter geometry as open implementation choices (§16); it is not an approved, placed production geometry package.
 - `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md` §§5.1–5.3 defines the distinction between reusable building definitions and world-scoped placed instances, including an explicit world transform and placement revision. A definition/profile alone cannot prove an instantiated building.
 - W7 §99 and Building Catalog §18.13 continue to show all 18 archetype rows as `EVIDENCE_NOT_LINKED` for placed graph instances, exact anchor transforms/footprints, capacity instances and geometry/traversal evidence.
@@ -3892,3 +3892,15 @@ A fresh read-only scan fetched all 62 Markdown blobs from the current branch tre
 - The numbered-H2 scan found one duplicate: the exact same Audit §121 block appeared twice. The redundant duplicate block was removed, preserving the single original §121 and all later section numbers. No other duplicate numbered H2 was found in the scan.
 
 This is a structural filename/link/heading check, not a paragraph-level semantic review and not a numbered section-endpoint validation. The historical 464 section-reference endpoint count remains limited to the earlier 56-file package. A fresh current-package section-reference pass and owner/state-transition review remain open; W7.5 is not closed by this scan. No product rule, Canon, MVP, content ID or save schema changed. No Python, Godot or runtime test was executed.
+
+
+## 164. Current numbered-reference and heading-identity correction (2026-12-31)
+
+A focused reference-integrity pass inspected current cross-document section citations and all numbered headings in the audit's historical progress-update area.
+
+- Corrected the formal citation to `MVP_VERTICAL_SLICE_LEVEL_DESIGN_BRIEF.md`: the cited lines 6–17 are its opening preamble plus §1; there is no numbered §0. The text now names the preamble and §1 explicitly rather than inventing a §0.
+- Found repeated sibling heading numbers in the audit's historical progress-update sequence: 3.10, 3.11, 3.20, 3.21, 3.24, 3.25, 3.26, 3.27, 3.28 and 3.29. These arose from merged chronological update streams. Kept the first canonical numbered heading for each and removed the duplicate numeric prefix from the later historical entry, preserving its descriptive title and body. The nested checkpoint heading also repeated 4.1; its duplicate prefix was removed while retaining the checkpoint title.
+- Updated the audio-authority cross-reference so it points by the distinctive progress-entry title, not the ambiguous duplicate §3.25–§3.26 range. The soundscape authority hierarchy itself is unchanged.
+- The matrix target §5.9, QA §13.6, Environment §7.7, Building Catalog §10.1/§10.28 and the six post-baseline source citations checked in this pass resolve to existing target headings. This is a targeted validation sample, not yet a claim that every explicit section reference in all 62 documents has been verified.
+
+No Canon, MVP, system owner, numeric gameplay value, content ID or save schema changed. No runtime or production tests were executed.
