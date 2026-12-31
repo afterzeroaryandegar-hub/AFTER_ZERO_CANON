@@ -6187,3 +6187,31 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W7.5 remains 2/3; total documented design coverage remains 99/100. No Canon, MVP, owner, gameplay value, ID or persistence schema changed. No Python, Godot, runtime or production test was run.
 
 **Next bounded unit:** rerun the complete same-level heading scan against the latest branch and continue the current 62-file reference-target validation, especially the remaining explicit citations in W7, Audit, Progress and the specialist register.
+
+
+### Checkpoint DG-14 — current 62-file all-level numbered-heading identity rescan (2026-12-31)
+
+**Scope:** rerun numeric heading identity validation over every current root Markdown document, including all heading levels (H1–H6), after the collision corrections.
+
+**Result:** all 62 current root Markdown files were scanned. No document contains a duplicate numeric heading key at the same or a different heading level. This closes the structural heading-identity defect list found in the current scan. Corrected local/late headings preserve their prose and body content; canonical section numbers remain attached to the intended formal sections.
+
+**Corrections in this pass:**
+- World District: removed duplicate local MVP subheading prefixes 14.1/14.2, preserving top-level persistent identity §14.1/aggregate ownership §14.2.
+- World Simulation: removed duplicate nested 12.1 prefix, preserving top-level persistent regional activity/shipment identity §12.1.
+- World Timeline: removed duplicate later 9.1 prefix, preserving the original date-record template §9.1.
+- Agriculture: removed duplicate late 19.1 prefix, preserving QA functional tests §19.1.
+- Faction Dossiers: removed duplicate late 11.1 prefix, preserving the original group-behavior subsection §11.1.
+- W7: removed local 1–5 prefixes from the nested §131 checklist headings, avoiding collision with W7's formal top-level sections 1–5.
+
+**Commits:**
+- `620b8dbe050ea87121754b21242ec722e86bb8c6` and `9420e0e01fc19c0c06e00477c609bf4c77518dee` — World District local heading disambiguation.
+- `e8a0286576faff79fadb2331d844d58516aa3e08` — World Simulation heading.
+- `141fe603fe9b1855eaaf5fea84540655b4047535` — World Timeline heading.
+- `59c269640b2fd11d66b818f14eb42e0501b60138` — Agriculture heading.
+- `1ff6d08d7663408c35afb560832584c31f4d4427` — Faction Dossiers heading.
+- `ba940afa33a1eab07675ee96d9cc8377d524fe28` — W7 local checklist headings.
+- Audit §167 and W7 §142 record the full rescan.
+
+**Status:** W7.5 remains 2/3; total documented design coverage remains 99/100. This closes the numbered-heading collision check only. Full explicit cross-document reference endpoint and paragraph-level source-owner/use-site assurance remain in progress. No Canon, MVP, owner, gameplay value, content ID or save schema changed. No Python, Godot or runtime test was run.
+
+**Next bounded unit:** continue the full explicit cross-document citation audit. Verify every target filename and both endpoints of every cited range against current headings, beginning with W7, Audit, Progress, Specialist Register and all specialist source documents. Record intentional references to preambles, tables or line ranges separately from formal section citations.
