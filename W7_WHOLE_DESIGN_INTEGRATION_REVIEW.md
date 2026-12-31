@@ -2490,3 +2490,30 @@ Reviewed all 272 lines of `CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md` against C
 **Disposition:** global dotted definition namespaces are distinct from owner-scoped compact IDs; `CHR_NPC_*`, `FAC_*`, `VEH_*`, `RCP_*`, `CROP_*`, `ANM_*`, quest/event IDs and dialogue families remain with their registered source owners. Building child identity uses the exact instance/definition/version/kind/local-key tuple; world placements and construction modules are separate instances; route references are owner-scoped; item definitions are not mutable inventory instances. Deprecation/retirement/unresolved-reference handling is explicit and fail-closed. The validator rules distinguish definition identity, record schema, catalog revision, world-generation revision and build. MVP only retains the narrow stable identities for authored containers, saved portals and Safehouse state; no migration, content-pack system or broad full-game identity feature is promoted.
 
 No correction required. No namespace, ID, alias, migration, Save schema, catalog entry, MVP or Canon change. Static contract review only; no validator implementation or persistence test.
+
+
+## 172. W7.5 closeout assessment after DG-52 — source coverage passes; exhaustive use-site closure not yet demonstrated (2026-12-31)
+
+### Evidence reconciled
+
+- DG-52 and the current Progress/Recovery log confirm **62/62 root Markdown documents** received complete paragraph-level source-owner assurance. This supersedes the earlier §138 limitation that the historical 56-file set had not yet been freshly re-reviewed at paragraph level. It does not alter the historical scope of the earlier 56-file filename/reference scan.
+- W7 §139 records a current 62-file structural scan: 2,318 filename-reference occurrences, no unresolved in-repository filename target, and 91/91 relative Markdown links resolved. The intentional separate-repository targets, parser fragment and generic placeholder are classified.
+- W7 §§140, 143 and 144 record targeted numbered-section endpoint checks and corrections. These passes explicitly do not establish exhaustive validation of every current citation, every intermediate subsection in cited ranges, or every semantic use-site.
+- W7 §118 still records unresolved family-level use-site work: complete Content Identity family/retirement/alias inventory; every TR-* truth-record reference/use; and full narrative-content ID use-site classification. The 62/62 paragraph review and the targeted DG-52 dependent-reference checks do not, by themselves, provide a complete consumer-by-consumer closure ledger for these families.
+- W7 §131's authority/open-question checklist is otherwise reconciled; Proposed content, Product Owner approval, MVP boundary and production evidence remain correctly separated.
+
+### Acceptance result
+
+| W7.5 condition | Result | Evidence / limitation |
+|---|---|---|
+| Current 62-file inventory and authority classification | PASS | Specialist Register §§8/10; W7 §§130–131; DG-52 inventory confirmation |
+| Paragraph-level source-owner review across current root documents | PASS | DG-43–DG-52 cumulative assurance; DG-52 confirms 62/62 |
+| Historical 56-file scan distinguished from current 62-file work | PASS | W7 §§130, 138–139; Specialist Register §§8/10 |
+| Filename references, relative links and heading identity | PASS, within stated scan scope | W7 §§139, 141–142; section-anchor semantics remain a separate check |
+| Current numbered-section citations and dependency endpoints | PARTIAL | W7 §§140, 143–144 are targeted/endpoint checks, not exhaustive current-package closure |
+| Complete stable-ID family, alias/retirement and actual consumer/use-site mapping | NOT YET DEMONSTRATED | W7 §118 explicitly leaves Content Identity family sweep, TR-* use-sites and narrative-content ID use-sites open |
+| Approval authority, Proposed status, MVP and production-evidence boundary | PASS | W7 §131; DECISIONS.md; MVP.md; DG-52 source reviews |
+
+### Disposition
+
+**W7.5 remains OPEN at 2/3; documented design coverage remains 99/100.** The 62/62 paragraph-level assurance is accepted as complete evidence for source-document review, but the remaining use-site and citation-endpoint ledger is not yet exhaustive enough to award the final point. Do not infer 100/100 from the file count. Next bounded work: close the remaining stable-ID family and consumer/use-site mappings, beginning with the TR-* truth records and narrative-content IDs, then complete a current-package citation-endpoint reconciliation. This is documentation-only work. No Canon, MVP, gameplay, numeric balance, save schema, migration or implementation authorization changes. No Python, Godot, runtime, simulation, playtest or production validation was run.
