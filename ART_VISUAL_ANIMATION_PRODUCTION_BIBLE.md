@@ -388,7 +388,7 @@ Animation should feel weighted and grounded, with readable anticipation and foll
 
 Proposed core set:
 - idle and locomotion;
-- walk/run/stealth locomotion;
+- walk/fast/stealth locomotion; run remains conditional and must not be authored as an enabled player capability unless separately approved;
 - start/stop and turn transitions;
 - interaction and pickup;
 - door/container actions;
@@ -403,7 +403,7 @@ Only the animations required by the current production stage should be created. 
 
 | Actor | Required gameplay-readable coverage |
 |---|---|
-| Player | Idle; start/stop/turn; walk, fast and stealth locomotion; aim/ready; quick melee, committed melee and shove; firearm fire/reload; interact/pickup/open; evade; hit reaction, fall and recovery; rest/sleep; death/session end. |
+| Player | Idle; start/stop/turn; walk, fast and stealth locomotion (run only if separately approved); aim/ready; quick melee, committed melee and shove; firearm fire/reload; interact/pickup/open; evade; hit reaction, fall and recovery; rest/sleep; death/session end. |
 | Zombie | Idle variation; slow shuffle; detection/turn; approach/pursuit; attack anticipation/contact/recovery; broad hit reactions; impaired locomotion; fall/downed/recovery; neutralized/death. |
 | Survivor NPC | Idle and locomotion; work; interact/use; dialogue/listen; alert/evade; broad injury/fall/recovery; death where the gameplay state requires it. |
 
@@ -590,7 +590,7 @@ This is a bounded production mapping for the core gameplay-readable visual set. 
 
 | Proposed asset ID | Asset family / required coverage | Gameplay authority and trigger | Required variants / readability | Fallback and production gate |
 |---|---|---|---|---|
-| art.anim.player.locomotion.core.v1 | Player idle, start/stop/turn, walk, fast walk/run if enabled, stealth locomotion | Player/Movement state changes; animation does not own movement | Directional transitions readable from elevated camera; shared base set | Neutral locomotion placeholder; validate root-motion-off movement and collision |
+| art.anim.player.locomotion.core.v1 | Player idle, start/stop/turn, walk, fast and stealth locomotion (run only if separately approved) | Player/Movement state changes; animation does not own movement | Directional transitions readable from elevated camera; shared base set | Neutral locomotion placeholder; validate root-motion-off movement and collision |
 | art.anim.player.combat.melee.core.v1 | Quick strike, committed strike, shove; anticipation/contact/recovery presentation | Combat action state and hit-window timing | Distinct commitment silhouettes; contact aligns with validated Combat timing | Safe non-damaging placeholder; Combat remains sole hit/damage authority |
 | art.anim.player.combat.firearm.core.v1 | Aim/ready, fire, reload, lower/holster | Weapon/Combat action state | Weapon-family compatible; no model-specific animation proliferation | Static ready pose; weapon event still resolves through Combat |
 | art.anim.player.interaction.core.v1 | Pickup, inspect, open/close, search, use | Interaction owner confirms accepted action | Reach/hand pose variants only where object class requires them | Generic interaction pose; no item transfer from animation event |
