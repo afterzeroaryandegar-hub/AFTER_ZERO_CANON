@@ -3054,3 +3054,21 @@ The focused validator `validate_gdd_content_crosswalks.py` was inspected from it
 **Important scope limitation:** even a PASS would cover only the assertions implemented in this focused checker. Its own header and terminal note explicitly exclude runtime behavior, balance, geometry, asset/licensing, localization completeness, save compatibility and Product Owner approval. W4.2 therefore remains 2/3 until the remaining typed per-entry and placed-production evidence gates are independently satisfied; W7.5 remains 2/3 pending independent closeout. Overall documented design coverage remains **98/100**.
 
 **Next action:** obtain a complete checkout of this exact branch, run `python validate_gdd_content_crosswalks.py <checkout-root>`, preserve the complete stdout/stderr and exit code, then triage any failures without weakening checks or changing Proposed/Approved status.
+
+
+## 127. Independent W7.5 closeout review — not yet eligible for final point (2026-12-31)
+
+**Review basis:** independently compared the current criterion table, Audit §§123–126, the focused-validator scope and the latest W7 whole-design integration review §126. This is a document-evidence review only; it is not a claim of external human sign-off.
+
+**W7.5 rubric test:** the criterion requires gap classification, accountable ownership and closure gates, plus an independent review of the final closure package. The current package demonstrates:
+- W4.2 and W7.5 remain explicitly open, with score exclusions and evidence boundaries stated;
+- W4.2's missing evidence is separated from static export presence: complete typed per-entry/placement evidence, owner-consumer acceptance and relevant production mappings are not established by the current exports;
+- the focused Python validator's 18 Markdown inputs, four JSON exports, implemented checks and explicit exclusions are identified;
+- W7.1's document-level evidence is bounded to the 56-file inventory, 464 section-reference endpoints, 92 local links, 24 owner-domain crosswalk and repeated approved-baseline comparison;
+- no implementation, runtime, geometry, balance, save compatibility, performance, localization or Product Owner approval credit is inferred.
+
+**Independent-review findings:** the evidence is sufficiently classified to retain W7.5 at 2/3, but the final point is not earned. The current review record is a status/criteria comparison, not an exhaustive independent closure package containing (1) a criterion-by-criterion evidence index with immutable source refs, (2) reproducible execution logs for required validators, (3) a complete disposition of every open/accepted/deferred item and its approving authority, and (4) a signed/recorded independent reviewer conclusion against explicit acceptance tests. The focused validator has not been run against a complete checkout, and its own declared scope cannot satisfy the non-static evidence gates.
+
+**Disposition:** retain W7.5 = 2/3, W4.2 = 2/3, W7.1 = 3/3 and total = **98/100 documented design coverage**. Do not relabel the design as complete. No Canon, MVP, content identity, schema, Proposed/Approved status or product decision is changed.
+
+**Next closure action:** assemble the immutable evidence index and explicit acceptance matrix for all withheld criteria; obtain a complete branch checkout to run the focused validator and preserve stdout/stderr/exit code; then request an independent reviewer to assess the complete package and record each pass/fail/deferred decision with source refs. Only after those gates are met should W7.5 be reconsidered.
