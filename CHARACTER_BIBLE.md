@@ -536,25 +536,6 @@ MVP طبق `MVP.md` یک Vertical Slice کوچک از حلقه بقاست و ش�
 
 ---
 
-## پیوست A — چک‌لیست سریع شخصیت
-
-- [ ] هویت مستقل از نقش دارد.
-- [ ] نیاز فوری، هدف و ارزش مشخص دارد.
-- [ ] نقطه ضعف و محدودیت باورپذیر دارد.
-- [ ] دانش او با زمان، مکان و منبع اطلاعات سازگار است.
-- [ ] رابطه‌هایش از رخدادهای قابل‌ردیابی ناشی می‌شوند.
-- [ ] مرگ، غیبت و جانشینی او تعیین تکلیف شده‌اند.
-- [ ] دیالوگ با شخصیت و موقعیت سازگار است.
-- [ ] وابستگی به MVP روشن است.
-- [ ] وضعیت Canon و موارد Unknown ثبت شده‌اند.
-
-## پیوست B — اصل بنیادین
-
-**شخصیت‌ها باید در جهانی زندگی کنند که بدون بازیکن نیز ادامه دارد؛ اما انتخاب بازیکن می‌تواند مسیر زندگی، رابطه‌ها و آینده آن‌ها را به‌شکلی معنادار تغییر دهد.**
-
-
----
-
 ## 20. فهرست نام‌دار شخصیت‌های تکرارشونده — PROPOSED
 
 این فهرست، انتخاب طراحی برای تبدیل الگوهای پراکنده به یک گروه کوچک و قابل‌ردیابی است. **هفت شخصیت تکرارشونده** برای حمل روایت اصلی و محتوای فرعی کافی‌اند. این تعداد سقف تولیدی پیشنهادی است، نه سهمیه‌ای که باید با NPCهای بیشتر پر شود. شخصیت‌های جمعیتی و بازماندگان گذری همچنان می‌توانند به‌صورت سبک و بدون پرونده کامل ساخته شوند.
@@ -748,3 +729,24 @@ MVP طبق `MVP.md` یک Vertical Slice کوچک از حلقه بقاست و ش�
 Character/Social is the sole writer of persistent person identity, appearance/profile state where authored, personal relationships, episodic/private memory and subjective beliefs. Character/Progression owns individual skill/proficiency and learned procedural KnowledgeState. Survival/Health owns needs, health, injury, infection and terminal death validation. Community/Faction owns primary membership, leadership, role, bed/support responsibility and community obligations. Inventory owns carried item quantity/custody/condition; Economy/Storage owns site stock and food-freshness batch truth. Narrative owns quest/event truth and evidence provenance.
 
 A character record may hold exact references and read-only projections for these external facts, but cannot duplicate their authoritative values. A death/lifecycle event is emitted by Survival/Health once and consumed by Character/Social to update evidence-backed availability; a missing character or stale roster entry is not proof of death. A succession transition transfers only an eligible responsibility under its owning domain and never clones identity, private memory, relationships or skills. Cross-domain effects use stable event/transaction IDs and idempotent replay.
+
+
+## پیوست A — چک‌لیست سریع شخصیت
+
+- [ ] هویت مستقل از نقش دارد.
+- [ ] نیاز فوری، هدف و ارزش مشخص دارد.
+- [ ] نقطه ضعف و محدودیت باورپذیر دارد.
+- [ ] دانش او با زمان، مکان و منبع اطلاعات سازگار است.
+- [ ] رابطه‌هایش از رخدادهای قابل‌ردیابی ناشی می‌شوند.
+- [ ] مرگ، غیبت و جانشینی او تعیین تکلیف شده‌اند.
+- [ ] دیالوگ با شخصیت و موقعیت سازگار است.
+- [ ] وابستگی به MVP روشن است.
+- [ ] وضعیت Canon و موارد Unknown ثبت شده‌اند.
+
+
+## پیوست B — اصل بنیادین
+
+**شخصیت‌ها باید در جهانی زندگی کنند که بدون بازیکن نیز ادامه دارد؛ اما انتخاب بازیکن می‌تواند مسیر زندگی، رابطه‌ها و آینده آن‌ها را به‌شکلی معنادار تغییر دهد.**
+
+
+---
