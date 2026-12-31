@@ -6334,3 +6334,14 @@ The opening sentence of `P0_EXECUTION_PLAN.md` was stale: it stated the plan did
 **Commit:** `cc575205d7e85582a7fa85f73631309292145505` — P0 plan opening-status reconciliation.
 
 No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99/100.
+
+
+### Checkpoint DG-22 — character/quest/dialogue identity and knowledge-ownership spot-check (2026-12-31)
+
+**Scope:** bounded cross-document review of `CHARACTER_BIBLE.md`, `MAIN_QUEST_CATALOG.md`, `SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md`, `DIALOGUE_CONVERSATION_BIBLE.md`, `CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md`, `CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md` and `SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md`.
+
+**Result:** no material contradiction found in the checked scope. The seven `CHR_NPC_001..007` profiles and their MQ/SQ/DE role references align with the active quest/event roster and merged-alias dispositions; notably SQ-005 remains a legacy alias folded into MQ-07/DE-008, not a separately active quest. Dialogue information classes and provenance fields align with the Truth Ledger and the owner split: Character/Social owns personal memory/belief/relationships; Character/Progression owns individual learned procedural knowledge; Community/Faction owns institutional records and collective reports; Narrative/World owns quest and authoritative world truth. Save/Load records preserve these as separate typed owner records and require provenance/recipient validation.
+
+**Limitations:** this was a targeted ownership/identity spot-check, not exhaustive review of every character profile, quest card, dialogue node, save field or runtime consumer. No Python, Godot, runtime or production test was run. No Canon, MVP scope, character identity, quest/event ID, save schema or gameplay value changed. W7.5 remains open; current documented design coverage remains 99/100.
+
+**Next bounded unit:** inspect the quest/event-to-dialogue handoff and recipient-specific knowledge effects for any remaining mismatch between authored information provenance, persistent owner records and restore requirements.
