@@ -6881,3 +6881,21 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Validation boundary:** static text/roster/reference review only. No Python validator, Godot/runtime test, dialogue implementation, simulation, playtest or production validation was run. No Canon, MVP, content, character, faction, quest, event, ending, save-schema, migration or implementation authorization changed.
 
 **Status:** W7.5 remains OPEN at 2/3; documented design coverage remains 99/100. Next bounded work: continue package-wide exact occurrence/consumer classification for the remaining narrative families and other registered stable-ID families, then complete exhaustive current-package citation/section-endpoint reconciliation. Stop after this checkpoint and wait for the next explicit user instruction.
+
+
+
+### Checkpoint DG-56 — bounded stable-ID family occurrence and scope classification (2027-01-01)
+
+**Starting verified checkpoint:** DG-55, commit 49d0574b4dd74b3ec105ceb290a99e8e8516522c. Active repository/branch unchanged: afterzeroaryandegar-hub/AFTER_ZERO_CANON, docs/documentation-organization-2026-12-29.
+
+**Work completed:** a bounded exact-token scan and source-context review across 36 unique artifacts selected from the verified 67-file root inventory. Coverage included the central Content Identity Contract and Full Content Roster, narrative/character/faction/dialogue owners and consumers, item/recipe/agriculture/vehicle catalogs, building graph/anchor catalogs and audits, regional simulation, progression, persistence, QA, technical architecture, Truth Ledger, four Proposed JSON exports and the Python crosswalk validator. W7 §175 records the owner-scoped families, non-families, local labels, aliases and remaining work.
+
+**Key classifications:** lowercase dotted item.* IDs are physical item definitions; WPN_*/AMMO_* are profile keys. RCP_*, CROP_*, ANM_*, VEH_*, FAC_*, CHR_NPC_* and narrative families remain owner-scoped. Building/graph/room/anchor IDs and GRAPH-*/ARCH-*/CLR-* labels are catalog/local scopes, not placed instances. RA-001–RA-018 are descriptive regional activity labels, not a new persistent global namespace. TA-* are technical decision labels. DE-000 is sample-only. SQ-005 is a merged alias explicitly annotated in Character Bible and checked by the Python crosswalk source; no independent quest use is implied. FAC service trace IDs and legacy namespace examples remain non-families as documented.
+
+**Open classification issue:** QA test strategy uses local test-group labels (KNOW-*, INF-*, AGR-*, ENV-*, STK-*, TXN-*, AT-*, COM-*, MOVE-*, CLEAR-*). Their exact relationship to the centrally registered MVP-AT/QA-FT trace families requires a dedicated QA-owner reconciliation. This bounded scan is not a complete 67-file package-wide occurrence/use-site ledger; unreviewed artifacts and additional owner-specific patterns remain.
+
+**Files updated:** W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md (§175) and this Progress/Recovery log.
+
+**Validation boundary:** static scan and source-context inspection only. The Python validator was read but not run. No Godot/runtime, simulation, playtest or production validation was performed. No ID namespace, content, Canon, MVP, save schema, migration or implementation authorization changed.
+
+**Status:** W7.5 remains OPEN at 2/3; documented design coverage remains 99/100. Next bounded work: reconcile QA-local test-group IDs with the QA/acceptance owner documents, scan the remaining root artifacts with owner-specific patterns, then complete the exhaustive current-package citation/section-endpoint audit. Stop here and wait for the next explicit user instruction.
