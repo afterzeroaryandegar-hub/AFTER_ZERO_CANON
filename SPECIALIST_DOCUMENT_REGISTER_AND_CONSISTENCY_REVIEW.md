@@ -197,7 +197,7 @@ This is a document-level review of authority boundaries and major system interfa
 - Final named character roster and narrative canon remain Proposed.
 
 ### Systems/content/balance
-- Final tested balance values for survival, injury, treatment, combat and zombie behavior; initial proposal ranges now exist in GDD 1.1.
+- Final tested movement/collision/camera, survival, injury, treatment, combat and zombie behavior values; GDD-aligned point candidates now exist, but remain Proposed pending prototypes and evidence.
 - Final item roster, item weights, stack limits, loot tables and scarcity values; the weight-based inventory model is fixed, but catalog values remain Proposed.
 - Food/crop/animal species, yields and production schedules.
 - Trade valuation coefficients; direct barter without a mandatory universal currency is the current Proposed direction.
@@ -278,3 +278,12 @@ No new product decision is approved by this register. **MVP 0.1 remains unchange
 ## 10. Current 62-file inventory reconciliation — W7.5 support (2026-12-31)
 
 The current Git tree was independently queried by branch and returned 62 Markdown blobs with `truncated=false`. The inventory split is 35 specialist, 16 core/operational, 8 full-game audit/roster/recovery/review, 2 director/Product Owner review packets and 1 legacy audio overview. The six additions relative to the historical 56-file baseline are explicitly identified in §8 and W7 §130. The W7.1 filename/heading scan remains valid for the 56 files that existed at its dated execution; it is not silently extended to the six later files. W7.5 must assess the new documents' authority and current relevance separately, which is recorded in W7 §130. This reconciliation updates inventory metadata only and does not claim a new repository-wide prose scan, new reference-resolution count or W7.5 closure.
+
+
+## 11. W7.5 current source-owner review progress snapshot (2027-01-01)
+
+W7 §§184–189 now record five full-file review batches (25 documents) plus the movement-band follow-up in §188. The reviewed source-owner groups cover agriculture/combat/identity/factions/vehicles; building catalog/access/blockout/camera/fixtures; actor/art/audio/portal; character/decisions/full-content roster/MVP acceptance traceability; and GDD/UX/QA/P0/governance register. The six specialist additions relative to the historical 56-file baseline (Actor Movement, Audio Soundscape and four focused Building audits) have now received full source-owner review. Their identity, QA and authority boundaries are recorded in W7 §§185–186.
+
+The current root inventory remains 62 Markdown files. The historical W7.1 filename/heading scan still applies only to the original 56-file snapshot; it is not a completed global scan of the current 62-file tree. W7.5 remains OPEN at 2/3 and documented design coverage remains 99/100. The remaining closure work is the package-wide stable-ID occurrence/use-site classification, exhaustive citation/section-endpoint reconciliation across the current inventory, review of the remaining specialist/governance documents and disposition of any consequential owner decisions. Proposed content, untested numeric candidates and production evidence remain distinct from approval.
+
+This status snapshot records documentation review only. It does not claim source-code review, local validator execution, runtime compatibility, balance validation, test execution or release readiness. The P0 Foundation result remains separate from MVP 0.1 completion.
