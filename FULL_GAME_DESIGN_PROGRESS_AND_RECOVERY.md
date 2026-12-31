@@ -6593,3 +6593,20 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Validation boundary:** static document review only. No audio playback, Godot import, mixing, perception, licensing, Python, performance or runtime test was run.
 
 **Status:** W7.1 3/3 closed; W7.5 2/3 open; design coverage 99/100. This is the fourth complete file in the new 62-file paragraph-level assurance effort; 58 root Markdown files remain. No Canon, MVP or save-schema change.
+
+### Checkpoint DG-41 — five-file audio/building source-owner assurance batch (2026-12-31)
+
+**Current root inventory:** refreshed from the active branch; 62 root Markdown files. Four prior complete reviews (DG-37…DG-40) plus this batch give **9/62 complete and 53 remaining** in the new paragraph-level assurance effort. This count is separate from the historical 56-file W7.1 scan and from the overall design coverage score.
+
+**Five complete files reviewed:**
+1. `AUDIO_MUSIC_SOUNDscape_BIBLE.md` — 800 lines. Cross-checked with GDD, Actor Contract, Zombie AI, Vehicle, Environment, UX, Save/Preferences, Art and QA §12. Corrected §2.1 and §7.2 so player movement sound uses walk/fast/stealth; Run-specific audio remains conditional on separate approval. Audio presentation remains independent of gameplay stimulus.
+2. `BUILDING_ARCHETYPE_BLOCKOUT_READINESS_AUDIT.md` — 177 lines. Verified 18 unique graph definitions, 18/18 mandatory topology connectivity, 17/18 full candidate-node connectivity because the farmstead optional utility node remains isolated and excluded, and the semantic/variant pre-blockout gates. QA §13.2 traceability confirmed.
+3. `BUILDING_CAMERA_LIGHTING_VISIBILITY_AUDIT.md` — 217 lines. Verified separation of presentation, AI sight, interaction, collision/navigation, audio and discovery; floor caps do not imply authored floor data. QA §13.5 traceability confirmed.
+4. `BUILDING_FIXTURE_INTERACTION_ANCHOR_AUDIT.md` — 222 lines. Verified 20 proposed bindings (18 fixed-host, 2 polymorphic), no placed-anchor evidence yet, capacity/stock/work/contents ownership boundaries, and the still-open interaction arbitration implementation/tie-break gap. QA §13.4 traceability confirmed.
+5. `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md` — 773 lines. Reconciled its §17.1–§17.2 persistence proposal with Save/Load `BuildingStateRecordV1`: portal state, fixture state and committed structural deltas only. Removed unsupported `room_deltas[]` and parallel door/window/destruction arrays; clarified Narrative, Inventory/Loot and Construction ownership. No save schema change.
+
+**Files updated:** Soundscape Bible; Building Access/Destruction Design; W7 §§162–166; Completion Audit §§175–179; this checkpoint.
+
+**Validation boundary:** static document/catalog and cross-source review only. No Godot, Python, runtime, audio playback/mixing, rendering/camera, collision/navigation, physical placement, interaction, save/restore, destruction or performance tests were run.
+
+**Status unchanged:** W7.1 3/3 closed; W7.5 2/3 open; documented design coverage 99/100. The exhaustive independent paragraph-level assurance gate across all current root Markdown files remains open. No Canon or MVP promotion/expansion; no Save/Load schema or gameplay numeric changes.
