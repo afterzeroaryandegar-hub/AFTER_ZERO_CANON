@@ -589,6 +589,15 @@ MVP نسخه 0.1 یک Vertical Slice محدود و تألیفی است. طبق M
 7. محیط با معیارهای بصری و عملکردی MVP ارزیابی شود؛ هدف FPS تا زمان benchmark واقعی تضمین‌شده نیست.
 
 
+## 14.1 Persistent district, placement and generated-entity identity — PROPOSED
+
+- district_definition_id and its version identify the authored district definition; district_instance_id identifies the district instance in one world. Authored landmark/building placement keys identify authored placements within their declared owner and definition version. A generated building/entity receives a separate world-scoped instance identity.
+- Persistent IDs must not be derived from translated/display names, array order, current coordinates alone, timestamps, scene paths, runtime node IDs or spawn order. Coordinates and transforms are mutable location/state, not identity.
+- For deterministic generation, use world identity plus generator/content compatibility tuple and a stable domain-separated authored generation key to resolve a generated instance. The key must remain stable across iteration-order and presentation changes; a changed generator must not silently reinterpret an existing saved instance.
+- Authored anchors and generated variations remain distinct. A seeded variation may choose among approved content definitions, but cannot mint a new namespace, alter an authored anchor's identity, remove a required anchor or reset player-modified persistent state.
+- District, placement and generated-entity lifecycle follows the shared identity contract: deprecated references remain resolvable for supported saves; retired IDs are never reused; missing required definitions/instances preserve the source save and block dependent activation unless an exact approved compatibility disposition exists.
+- World ID, seed, generator version, world-content version, scenario ID, district definition/version, district instance ID and generated-instance identity are separate compatibility fields. This is a proposed design contract, not authorization for procedural generation or expansion of MVP 0.1.
+
 ## 14.2 District aggregate versus placed world-instance ownership — PROPOSED
 
 World/District owns stable district definition/instance identity, authored district-level route topology and the approved district summary/aggregate state and deltas. World/Building owns placed building identity, authored/generated placement instances, local door/fixture/interactable state and structural damage/destruction. Individual generated actors and people retain their respective Zombie/AI or Character/Social identities; site stock and freshness remain Economy/Storage-owned; carried inventory remains Inventory-owned; regional transfer schedules remain Regional Simulation/Logistics-owned.
@@ -676,11 +685,3 @@ A district aggregate is a projection or explicitly bounded coarse simulation sta
 
 ---
 
-## 14.1 Persistent district, placement and generated-entity identity — PROPOSED
-
-- district_definition_id and its version identify the authored district definition; district_instance_id identifies the district instance in one world. Authored landmark/building placement keys identify authored placements within their declared owner and definition version. A generated building/entity receives a separate world-scoped instance identity.
-- Persistent IDs must not be derived from translated/display names, array order, current coordinates alone, timestamps, scene paths, runtime node IDs or spawn order. Coordinates and transforms are mutable location/state, not identity.
-- For deterministic generation, use world identity plus generator/content compatibility tuple and a stable domain-separated authored generation key to resolve a generated instance. The key must remain stable across iteration-order and presentation changes; a changed generator must not silently reinterpret an existing saved instance.
-- Authored anchors and generated variations remain distinct. A seeded variation may choose among approved content definitions, but cannot mint a new namespace, alter an authored anchor's identity, remove a required anchor or reset player-modified persistent state.
-- District, placement and generated-entity lifecycle follows the shared identity contract: deprecated references remain resolvable for supported saves; retired IDs are never reused; missing required definitions/instances preserve the source save and block dependent activation unless an exact approved compatibility disposition exists.
-- World ID, seed, generator version, world-content version, scenario ID, district definition/version, district instance ID and generated-instance identity are separate compatibility fields. This is a proposed design contract, not authorization for procedural generation or expansion of MVP 0.1.
