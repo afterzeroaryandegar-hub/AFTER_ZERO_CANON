@@ -88,7 +88,7 @@ Each definition should record:
 - content ID;
 - definition version;
 - schema version;
-- status (Draft/Proposed/Approved/Retired);
+- status (`Draft` / `Proposed` / `Approved` / `Deprecated` / `Retired);
 - owner;
 - source document;
 - compatibility notes;
