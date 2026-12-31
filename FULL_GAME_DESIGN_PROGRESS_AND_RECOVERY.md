@@ -6837,3 +6837,17 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Status after DG-52:** independent root-document paragraph-level assurance is **62/62 complete**. W7.1 remains 3/3 closed. W7.5 remains 2/3 open until its separately specified closure criterion is evaluated against the full 62-file inventory and its evidence is recorded. Documented design coverage remains **99/100**; do not change it based only on file count. Proposed world simulation, timeline details and zombie AI implementation remain subject to their stated approval and production gates. No Canon/MVP promotion, gameplay decision, save schema, migration or implementation authorization was made.
 
 **Next action:** perform the separately bounded W7.5 closeout assessment: verify the 62-file inventory, each source document's declared owner and actual consumer/use-site mapping, all relevant cross-document references and dependency endpoints, stale/missing/ambiguous links, and evidence traceability. Only if every W7.5 criterion is demonstrably satisfied may the W7.5 status and 99/100 design coverage be updated. Stop for user direction after this requested save; do not begin the closeout assessment without the next explicit instruction.
+
+### Checkpoint DG-53 — W7.5 closeout assessment (2026-12-31)
+
+**Assessment result:** W7.5 remains OPEN at 2/3; documented design coverage remains 99/100. This is an evidence-based non-closure, not a failure of the completed document audit.
+
+**Evidence accepted:** DG-52 confirms 62/62 current root Markdown documents received paragraph-level source-owner assurance. W7 §§139 and 141–142 record current 62-file filename/link/heading structural checks (2,318 filename-reference occurrences; 91/91 relative links; no unresolved in-repository filename targets and no duplicate numeric headings). W7 §§140, 143 and 144 provide targeted section-endpoint checks and corrections.
+
+**Remaining blockers to W7.5 closure:** W7 §118 still identifies incomplete family-by-family Content Identity use-site/retirement/alias inventory, full TR-* truth-record reference/use cross-check, and narrative-content ID consumer/use-site sweep. Current numbered-reference endpoint work is targeted rather than exhaustive; W7 §140 and §§143–144 explicitly do not prove all citations/intermediate range headings across the current package. DG-52's paragraph review is not misrepresented as an exhaustive consumer ledger.
+
+**Files updated:** W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md (new §172) and this Progress/Recovery log.
+
+**Validation boundary:** reconciled the formal W7.5 acceptance checklist against W7 §§118, 131, 138–144 and DG-52. No gameplay/design decision, Canon, MVP, Proposed value, save schema, migration or implementation authorization changed. No Python, Godot, runtime, simulation, playtest or production test was run.
+
+**Next action:** continue the bounded W7.5 use-site closure, starting with TR-* truth-record references and narrative-content ID families; then complete the current-package citation-endpoint sweep. Do not change the 99/100 score until every W7.5 criterion has explicit, verified evidence.
