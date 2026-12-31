@@ -5719,3 +5719,30 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Status:** active work may continue; this is a checkpoint, not a pause instruction.
 
+
+
+### Checkpoint DA — full inventory classification and persistence owner-field reconciliation (2026-12-31)
+
+**Verified prior branch HEAD:** ffa54d172cc2d16877f06f8bce732425f1adb2c8.
+
+**Work completed:**
+- Re-read the current Git tree and confirmed exactly 56 root Markdown documents.
+- Compared the filenames explicitly referenced in W7 §118 against the full root inventory. Twelve filenames were absent from the case-sensitive matcher; each is now explicitly classified in the W7 source/target ledger, including the mixed-case Soundscape Bible and the non-authority reader aid, machine note, execution plans, review packets and progress log.
+- Compared all 24 logical field-owner families in Matrix §9.1 against the 23 system rows in Save/Load §4. World/District summary and route graph share one Save/Load row by design; no owner domain is missing.
+- Identified six Save/Load owner summaries whose natural-language description was too abbreviated relative to Matrix §9.1. Expanded World/Building, Community/Faction, Crafting/Production, Construction/Building, Agriculture/Husbandry and Narrative rows with their required logical field families and references.
+- Recorded the inventory and reconciliation in Audit §122 and W7 §124. No approved Canon, MVP scope or save-schema envelope was changed.
+
+**Commits:**
+- Save/Load field reconciliation: 3318b1880947d973df15fbb59a0966038bd549a9
+- Audit §122: f8663aa917622c4d05586afd5622901ecf38b99a
+- W7 §124: 6bae23564a2253c36d7dcc2f3d2c7c022106306d
+- This checkpoint: pending.
+
+**Validation boundary:** every root Markdown filename is now classified in the W7 ledger; six Matrix-to-Save/Load field-family gaps are corrected. The exhaustive paragraph-level authority/value/state-transition and stable-ID use-site audit is still open, as are full anchor/link validation and W7.5 independent closure. The Python validator remains authored but not executed on a local checkout. No runtime evidence is claimed.
+
+**Score/status:** 97/100 unchanged. W4.2 2/3; W7.1 2/3; W7.5 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%.
+
+**Exact next action:** perform the remaining full source-to-target field and state-transition review across registered specialist docs; then validate every explicit section reference/anchor and stable-ID definition/use, resolve any concrete mismatch, and run the validator on a real checkout. Do not award a point from inventory classification or documentation edits alone.
+
+**Status:** active work may continue; this is a checkpoint, not a pause instruction.
+
