@@ -167,7 +167,7 @@ The item identity source is ITEM_RESOURCE_CONTENT_CATALOG.md Section 6.6. Surviv
 | item.water.treated | +40 Thirst per 0.5 L bottle only after a valid treatment process; same hydration effect as packaged safe water, with distinct production provenance. |
 | item.water.untreated | No safe-water restoration assumption; contamination/general-illness rules apply only when supported by its actual state. |
 | item.medical.general | General Illness recovery support; doubles recovery speed under the approved rule; never treats Zombie Infection. |
-| item.medical.special.infection | Only the Zombie Infection state machine may consume it; Active and Critical treatment follow the exact approved rules. |
+| item.medical.special.infection | Only the Zombie Infection state machine may consume it; Suspicious, Active and Critical treatment follow the exact approved rules. |
 | item.medical.dressing | No independent Health restoration; may be consumed only if a specific injury-treatment profile requires it. |
 | item.tool.medical.kit | Reusable tool/capability; not consumed as a medicine. Treatment supplies remain separate. |
 
