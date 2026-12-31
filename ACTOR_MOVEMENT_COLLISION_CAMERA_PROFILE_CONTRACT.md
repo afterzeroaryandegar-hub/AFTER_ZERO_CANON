@@ -3,7 +3,7 @@
 - Version: 0.1
 - Document status: **PROPOSED SYSTEM CONTRACT — NOT IMPLEMENTED**
 - Scope: Player, zombie and survivor movement-profile ownership; collision-envelope authoring; traversal constraints; animation/collision synchronization; elevated oblique camera constraints; blockout measurement and validation.
-- Authority: GDD.md, ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md, ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md, CHARACTER_BIBLE.md, and the building/level-brief source.
+- Product/design authority: GDD.md, ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md, ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md, CHARACTER_BIBLE.md, and the building/level-brief source. Implementation baseline: TECHNICAL_ARCHITECTURE.md (within its approved P0/MVP scope). Test ownership and evidence: QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md §13.6. Neither technical architecture nor QA may expand or override approved product behavior.
 - This document does not approve new movement mechanics, numerical actor dimensions, final speeds, camera distances, or MVP expansion.
 
 ## 1. Purpose and authority
@@ -143,6 +143,8 @@ Numeric building dimensions must not be frozen until this sequence is complete:
 8. Only then may values be proposed for approval; a successful prototype does not automatically change Canon or MVP.
 
 ## 8. Required validation matrix
+
+The central QA register mirrors these test IDs in `QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md` §13.6. This contract defines profile-specific pass conditions; the QA plan owns central traceability, evidence recording and execution status. Adding or maintaining a case does not mean it has been run.
 
 | Test ID | Scenario | Pass condition |
 |---|---|---|
