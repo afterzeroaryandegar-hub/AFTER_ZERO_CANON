@@ -3920,3 +3920,10 @@ The current 62-file heading-identity scan found additional duplicate same-level 
 - `SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md`: retained §11.3 Typed transaction record and operation-payload contract because W7/Audit cite it for TransactionRecordV1; removed the duplicate prefix from Shipment and manifest restore reconciliation.
 
 The corrections preserve all section content and chronology while making formal numeric citations resolve to one intended heading. The separate section-number validation remains bounded: all 62 files have been scanned for same-level numbered-heading collisions, but a complete paragraph-level authority/use-site review and full reference-endpoint verification are still in progress. No Canon, MVP, owner, gameplay value, ID or save-schema decision changed. No runtime or production test was run.
+
+
+## 167. Current 62-file cross-level numbered-heading identity verification (2026-12-31)
+
+A second complete heading-identity scan checked every numbered Markdown heading at all heading levels, not only same-level collisions. It found cross-level numeric collisions in the World District, World Simulation, World Timeline, Agriculture, Faction Dossiers and W7 checklist documents. The later/local duplicate prefixes were removed while preserving their descriptive text and bodies; canonical numbered sections remain available for formal citations.
+
+The full 62-file rescan on the latest branch now reports no duplicate numeric heading key within any document, whether the collision would have occurred at the same heading level or across different levels. This is a structural heading-identity result only. It does not establish that all explicit cross-document section references or every paragraph-level source-owner/use-site is valid. W7.5 remains open pending full current-package reference and semantic assurance. No Canon, MVP, owner, numeric gameplay value, content ID or save schema changed. No runtime or production test was run.
