@@ -2302,3 +2302,14 @@ Found and corrected a remaining stale ownership statement in ITEM_RESOURCE_CONTE
 QA §6.6 adds LOG-STK-001..003 for production output claims, physical water/food versus FDSU/WDSU projections and reservation accounting, and split-source manifest-line partial delivery/return/loss/replay reconciliation. These are Proposed full-product definitions only.
 
 No Canon, MVP, food/water quantities, crop/animal output rates, FDSU/WDSU coefficients, storage rates, save schema or gameplay values changed. No tests were executed. This bounded review does not satisfy the full 62-file paragraph-level source-owner/use-site assurance. W7.5 remains 2/3; design coverage remains 99/100.
+
+
+## 154. W7.5 bounded crafting/production and consumable transaction review (2026-12-31)
+
+Reviewed CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§6.1–6.2/19.1/21.1, ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md §§8.1/17.1–17.6, ITEM_RESOURCE_CONTENT_CATALOG.md §§7.4/9.3/13/14.5/16.2 and PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md §§12.4/14.7.
+
+The writer boundaries are mutually consistent: source owners retain physical input quantities/custody and issue reservations; Crafting/Production owns recipe-version-bound work-order progress, stage policy and one output claim until commit; the validated destination owner creates output once. Economy/Storage and Inventory do not delegate their stock ledgers to Production. Survival/Health owns consumable effect truth; the item catalog requests an owner-calculated effect and requires consumption/effect atomicity. Treatment Coordinator owns treatment scheduling/identity but not health-case truth. Stable transaction/event IDs and restore semantics are specified across the relevant documents.
+
+No contradictory writer assignment or material source/use-site conflict was found in this bounded chain. The remaining gap is central QA traceability: individual-domain scenarios existed, but the central QA register did not provide named cross-domain cases covering staged multi-source reservation/refund, output-claim replay, and effect-plus-consumption atomicity. QA §6.7 now adds CRAFT-TXN-001, CRAFT-TXN-002 and CONS-TXN-001 as Proposed full-product test definitions.
+
+No recipe inputs/outputs, item quantities, survival effects, treatment durations, save schema, Canon or MVP scope changed. No tests were executed. This bounded review does not satisfy the full 62-file paragraph-level source-owner/use-site assurance. W7.5 remains 2/3; design coverage remains 99/100.
