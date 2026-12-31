@@ -497,7 +497,7 @@ Accessibility settings must not silently rewrite survival rules, zombie percepti
 
 ## 11. Audio, subtitles and feedback interface
 
-AUDIO_MUSIC_SOUND_DESIGN_BIBLE.md owns detailed sound content, asset specifications and mixing strategy. This document defines UI-facing contracts only.
+AUDIO_MUSIC_SOUNDscape_BIBLE.md is the current detailed authority for proposed sound content, event/asset specifications and mixing strategy. AUDIO_MUSIC_SOUND_DESIGN_BIBLE.md is retained as a legacy overview/reference only. This document defines UX/UI-facing audio, subtitle and accessibility contracts; it does not own gameplay sound stimuli or sound-content production.
 
 - UI sounds must be distinguishable from world threat sounds.
 - Repeated UI sounds should not become a constant alert stream.
