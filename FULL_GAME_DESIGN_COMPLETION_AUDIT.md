@@ -3206,3 +3206,23 @@ A focused cross-document check compared the 18-archetype evidence ledger with th
 **Required W4.2 evidence remains:** for each archetype, an identified placed instance and graph revision; authored room/portal/site local keys; coordinate frame and exact transforms/footprints/clearances; owner-backed capacity records; collision/navigation/support/traversal/access/egress/sightline checks; artifact revision and QA acceptance references. Do not invent geometry or infer a pass from nominal profiles.
 
 **Disposition:** this is a scope/evidence-boundary clarification only. It does not downgrade P0 completion, approve the Proposed MVP brief, create new MVP requirements or change the 18-row evidence ledger. W4.2 remains 2/3; W7.5 remains 2/3; W7.1 remains 3/3; total remains **98/100 documented design coverage**.
+
+
+## 133. Independent 20-row module-binding source parity check (2026-12-31)
+
+A separate read-only comparison was run directly against the current branch's Building Catalog §18.12 source table and the companion JSON export:
+
+- Extracted 20 source rows whose first cell is an active `construction.module.def.*` ID.
+- Compared each exported binding's four-part source tuple (module ID, candidate host expression, graph/local-key expression and fixture binding) with the Markdown row.
+- Compared the full eligibility note against the source row.
+- For each binding carrying an explicit `graph_id`, checked that the graph exists, its building host is included in the candidate-host list, and each `room_or_portal_local_key_expression` alternative resolves to a declared graph node or portal key.
+
+**Result:** 20/20 exported binding records match a unique source row and its eligibility note. All 18 records with explicit graph IDs pass graph-existence, host-consistency and local-key checks. Two records intentionally have no direct graph ID:
+- `defense.barrier_segment`: resolves only where a level brief authors an exterior perimeter endpoint; no interior room key or default host is inferred.
+- `defense.reinforced_gate`: references an already-authored compatible portal; it must not create or own a duplicate portal identity.
+
+These two cases are not missing graph references to be filled with guessed defaults. Their conditional/exterior/portal semantics are explicitly represented in the source table and export.
+
+**Validation boundary:** this was a targeted independent parity check of the 20 module-binding rows, not execution of `validate_gdd_content_crosswalks.py`, not a full Markdown/JSON schema run, and not placed geometry, runtime or QA evidence. The two conditional rows still require their actual authored site/perimeter or existing portal instance when a level is placed.
+
+**Disposition:** no source or export change was needed. W4.2 remains 2/3; W7.5 remains 2/3; W7.1 remains 3/3; total remains **98/100 documented design coverage**. Proposed status and MVP boundary unchanged.
