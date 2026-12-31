@@ -545,6 +545,35 @@ These are abstract briefs for future authoring. They are not approved final loca
 - **QA acceptance:** validate the room/portal graph, both exterior access paths, fixture-key uniqueness, plot anchor count, goat-host containment/capacity if present, poultry module anchor if selected, navigation/egress, storage-cap behavior, water-reservation boundaries and save identity. Exact dimensions, collision, visual kit and performance remain unvalidated until blockout.
 - **MVP boundary:** full-game proposal only. This brief does not add agriculture, husbandry or construction to MVP 0.1.
 
+
+
+### 10.23 Building-graph to level-brief coverage index
+
+The following index establishes one primary candidate brief for each of the 18 building graph definitions. This is a documentation crosswalk only; it does not approve every candidate location or imply that all archetypes are included in MVP.
+
+| Building graph definition | Primary level brief | Mapping status / note |
+|---|---|---|
+| `building.def.residential.starting_home` | `level_brief.res.starter.home` (§10.1) | Direct candidate mapping; MVP relevance remains as stated in §10.1 |
+| `building.def.residential.community_shelter` | `level_brief.res.community_shelter` (§10.16) | Direct proposed mapping; optional treatment/service node gap remains |
+| `building.def.medical.small_center` | `level_brief.med.clinic` (§10.5) | Direct candidate mapping; clinic is not a guaranteed operating service |
+| `building.def.commercial.general_grocery` | `level_brief.com.general_grocery` (§10.17) | Direct proposed mapping; §10.3 is its concept reference, not another graph |
+| `building.def.industrial.main_workshop` | `level_brief.ind.workshop` (§10.4) | Direct candidate mapping; distinct from vehicle-repair garage |
+| `building.def.industrial.warehouse_storage` | `level_brief.ind.warehouse_storage` (§10.18) | Direct proposed mapping |
+| `building.def.industrial.municipal_utility` | `level_brief.ind.municipal_utility` (§10.9) | Direct proposed mapping; utility node archetype mismatch remains |
+| `building.def.outskirts.small_farmstead` | `level_brief.out.small_farmstead` (§10.8) | Direct proposed mapping; full-game only |
+| `building.def.residential.detached_row_houses` | `level_brief.res.detached_row_unit` (§10.10) | Per-unit mapping; no assumed unit count |
+| `building.def.residential.small_apartment_block` | `level_brief.res.small_apartment_block` (§10.11) | Shared-core plus per-authored-unit mapping |
+| `building.def.commercial.local_pharmacy` | `level_brief.com.local_pharmacy` (§10.19) | Direct proposed mapping; no treatment room or guaranteed special medicine |
+| `building.def.commercial.hardware_general_goods` | `level_brief.com.hardware_general_goods` (§10.20) | Direct proposed mapping |
+| `building.def.commercial.small_service_office` | `level_brief.com.small_service_office` (§10.21) | Direct proposed mapping |
+| `building.def.industrial.garage_vehicle_repair` | `level_brief.ind.garage_vehicle_repair` (§10.22) | Direct proposed mapping; distinct from main workshop |
+| `building.def.outskirts.agricultural_shed` | `level_brief.out.agricultural_shed` (§10.12) | Direct proposed mapping; work-node role unresolved |
+| `building.def.outskirts.roadside_service_stop` | `level_brief.out.roadside_service_stop` (§10.13) | Direct proposed mapping; service-node role unresolved |
+| `building.def.security.small_watch_post` | `level_brief.sec.small_watch_post` (§10.14) | Direct proposed mapping; legacy brief ID §10.6 retained for traceability |
+| `building.def.industrial.large_shell` | `level_brief.ind.large_shell` (§10.15) | Direct proposed mapping; shell/interior representation unresolved |
+
+`level_brief.res.common.home` (§10.2) remains a generic residential variation brief and is not counted as a nineteenth graph definition. `level_brief.com.corner.shop` (§10.3) is retained as a high-level concept reference to the general-grocery archetype, not as a separate building graph. The older `level_brief.sec.checkpoint` ID (§10.6) remains a traceability alias for the small-watch-post concept, not a separate checkpoint archetype.
+
 ## 11. Resource, encounter and narrative placement matrix
 
 A level brief should identify candidate anchors, not hardcode inventory contents.
