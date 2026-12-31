@@ -327,6 +327,14 @@ MVP نسخه 0.1 به یک Vertical Slice کوچک برای اثبات حلقه 
 
 ---
 
+## 15. Narrative content and historical-truth continuity gate — PROPOSED
+
+Every authored quest, dynamic event, character biography, faction dossier, environmental clue and ending epilogue must classify its historical statements as one of: established Canon fact; attributed witness testimony; personal memory; belief; rumor; disputed claim; or UNKNOWN. A character's statement, a quest outcome, repeated dialogue or a discovered document cannot promote an UNKNOWN to Canon without an explicit Product Owner decision and a corresponding Truth Ledger entry.
+
+Use relative dating where the exact date is not established. The proposed shared start timestamp in §3.1 is a scenario presentation baseline, not evidence of the exact collapse date or a license to invent a dated global event. Local documents may carry authored dates only when their author, provenance and plausible access to that calendar are defined; conflicting records remain attributed evidence until reconciled.
+
+If a named character is absent, missing or deceased, their earlier testimony and records remain attributed to the person and time of creation. A later successor may learn from a record but does not become its original witness. No ending or post-ending epilogue may reveal the collapse cause, infected origin or first infection as objective truth unless the authoritative ledger is explicitly revised and approved.
+
 ## پیوست A — قالب کوتاه Truth Record
 
 برای ثبت هر حقیقت یا مجهول جدید از قالب زیر استفاده شود:
@@ -349,10 +357,3 @@ MVP نسخه 0.1 به یک Vertical Slice کوچک برای اثبات حلقه 
 
 ---
 
-## 15. Narrative content and historical-truth continuity gate — PROPOSED
-
-Every authored quest, dynamic event, character biography, faction dossier, environmental clue and ending epilogue must classify its historical statements as one of: established Canon fact; attributed witness testimony; personal memory; belief; rumor; disputed claim; or UNKNOWN. A character's statement, a quest outcome, repeated dialogue or a discovered document cannot promote an UNKNOWN to Canon without an explicit Product Owner decision and a corresponding Truth Ledger entry.
-
-Use relative dating where the exact date is not established. The proposed shared start timestamp in §3.1 is a scenario presentation baseline, not evidence of the exact collapse date or a license to invent a dated global event. Local documents may carry authored dates only when their author, provenance and plausible access to that calendar are defined; conflicting records remain attributed evidence until reconciled.
-
-If a named character is absent, missing or deceased, their earlier testimony and records remain attributed to the person and time of creation. A later successor may learn from a record but does not become its original witness. No ending or post-ending epilogue may reveal the collapse cause, infected origin or first infection as objective truth unless the authoritative ledger is explicitly revised and approved.
