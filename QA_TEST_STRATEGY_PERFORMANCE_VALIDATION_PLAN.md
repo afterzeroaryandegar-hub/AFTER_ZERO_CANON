@@ -187,6 +187,17 @@ Maintain a traceability register with:
 - Any requirement change must update linked tests and expected results.
 - Orphan tests without a requirement or investigation purpose should be reviewed for removal.
 
+### 6.3 Survival bite/infection state-machine integration — PROPOSED full-product tests
+
+These cases provide central traceability to PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md §§3.7, 9.1–9.8, 12.1–12.4 and 14.6–14.7, GDD.md §8, ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md §§4.5, 9.3–9.3.1, and COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md §§9.1–9.4. They are full-product tests, not MVP 0.1 acceptance criteria or evidence of implementation.
+
+| Test ID | Scenario | Required result / evidence |
+|---|---|---|
+| SURV-INF-001 | Validated bite contact, repeated collision callbacks, animation overlap and event replay | One stable bite-contact identity produces exactly one physical bite-damage application and one unresolved-infection count increment; ordinary attacks, scratches, proximity and blood contact do not create infection. |
+| SURV-INF-002 | Bite aggregation across Suspicious/Active thresholds and elapsed-time progression | Counts 1/2–4/5+ map to Suspicious/Active/Critical; the first validated bite starts the single 24-hour pre-critical deadline, later bites do not reset it, and the 48-hour Critical deadline starts at the defined transition. |
+| SURV-INF-003 | Doctor and special-medicine eligibility at each infection stage | Doctor treatment takes 12 hours and completes only while Suspicious/Active and before both disqualifying boundaries; special medicine immediately resolves Suspicious/Active/Critical; doctor cannot treat Critical; physical bite-wound treatment does not resolve infection. |
+| SURV-INF-004 | Save/restore around bite events, warning thresholds, treatment and Critical expiry | Bite count, stage, deadlines, one-shot warnings, treatment and medicine consumption restore deterministically; no event, damage, warning or treatment is duplicated; expired Critical remains irreversible/fatal. |
+
 ### 6.2 Dialogue-to-knowledge effect integration — PROPOSED full-product tests
 
 These tests provide traceability for DIALOGUE_CONVERSATION_BIBLE.md §12.5 and PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md §§6.6–7.4, 12.1. They are exploratory/full-product integration tests, not MVP 0.1 acceptance criteria, not evidence of implementation, and do not approve new gameplay scope.
