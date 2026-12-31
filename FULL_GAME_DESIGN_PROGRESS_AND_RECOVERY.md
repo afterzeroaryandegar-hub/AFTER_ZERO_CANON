@@ -6610,3 +6610,20 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Validation boundary:** static document/catalog and cross-source review only. No Godot, Python, runtime, audio playback/mixing, rendering/camera, collision/navigation, physical placement, interaction, save/restore, destruction or performance tests were run.
 
 **Status unchanged:** W7.1 3/3 closed; W7.5 2/3 open; documented design coverage 99/100. The exhaustive independent paragraph-level assurance gate across all current root Markdown files remains open. No Canon or MVP promotion/expansion; no Save/Load schema or gameplay numeric changes.
+
+### Checkpoint DG-42 — five-file building/character/combat/identity assurance batch (2026-12-31)
+
+**Current root inventory:** refreshed from the active branch; 62 root Markdown files. DG-37…DG-41 plus this batch give **14/62 complete and 48 remaining** in the new paragraph-level assurance effort. This count is separate from the historical 56-file W7.1 scan and from the overall design-coverage score.
+
+**Five complete files reviewed:**
+1. `BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md` — 1,351 lines. Cross-checked against the four-area/18-archetype World District authority, Building Access, all four building audits, Content Identity, Construction, Economy/Storage, Agriculture, Narrative/Quest, Actor Movement, Technical Architecture and QA. The 18-archetype cap, legacy-candidate retirement, room/landmark/POI boundaries, 18.9–18.13 graph/module/anchor semantics and MVP lock reconcile. Semantic role/count gaps remain explicitly unresolved (municipal utility, agricultural shed, roadside service stop, large shell, shelter treatment node, grocery cold storage, apartment lower variant and watch-post composition); all placed-anchor evidence remains EVIDENCE_NOT_LINKED. No correction required.
+2. `BUILDING_PORTAL_ACCESS_EGRESS_PERSISTENCE_AUDIT.md` — 232 lines. Verified static topology (18/18 mandatory graphs connected, one exterior ingress bridge per graph, 77/82 mandatory bridges, one farmstead cycle, 14 RESTRICTED and 84 null access annotations), owner boundaries and QA §13.3. Corrected persistence wording/restore step to use `BuildingStateRecordV1.portal_state[]`, `fixture_state[]` and `building_structural_delta[]`; no schema or portal behavior changed.
+3. `CHARACTER_BIBLE.md` — 751 lines. Cross-checked player identity/customization, seven Proposed recurring characters, scenario availability, faction/quest dependencies, knowledge, succession, identity namespace and MVP. CHR_NPC_* is correctly owner-scoped; person identity, player-control identity, social role, procedural knowledge, health/death and quest truth remain distinct. No correction required.
+4. `COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md` — 875 lines. Cross-checked camera/movement, Zombie AI, Health/Medical, Item/Inventory, Crafting repair, Audio, Progression, Save/Load and QA. Combat resolves hit cause; receiving domains commit durable consequences. Clarified §14.3 so Proposed damage/attack values are not mistaken for final locked balance. No numeric value changed.
+5. `CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md` — 272 lines. Verified global namespaces vs domain-owned ID families, full building-child tuple, world-scoped instances, compatibility lifecycle, fail-closed validation and narrow MVP identity boundary. No correction required.
+
+**Files updated:** Building Portal Access/Egress Audit; Combat Weapons/Damage Design; W7 §§167–171; Completion Audit §§180–184; this checkpoint.
+
+**Validation boundary:** static source-document, reference and topology-contract review only. No Godot/Python/runtime tests, validator execution, blockout, physical portal traversal, collision/navigation, character simulation, combat, damage, audio, save/restore or performance tests were run.
+
+**Status unchanged:** W7.1 3/3 closed; W7.5 2/3 open; documented design coverage 99/100. Independent paragraph-level assurance across all current root Markdown files remains open. No Canon/MVP promotion or expansion; no Save/Load schema or gameplay numeric changes.
