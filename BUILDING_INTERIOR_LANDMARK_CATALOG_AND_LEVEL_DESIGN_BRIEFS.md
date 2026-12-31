@@ -547,6 +547,71 @@ These are abstract briefs for future authoring. They are not approved final loca
 
 
 
+
+
+### 10.24 Cross-archetype blockout acceptance protocol — Proposed
+
+This protocol is the minimum evidence gate for a greybox/blockout review of any of the 18 building definitions. It does not approve geometry or expand MVP. A reviewer records PASS / FAIL / NOT APPLICABLE plus a screenshot, graph/scene reference or reproducible test note for every applicable check.
+
+#### A. Graph and traversal integrity
+1. Instantiate the exact definition/version and stable local keys; resolve every repeated-unit placeholder to a unique authored unit key before evaluating endpoints.
+2. Confirm every mandatory traversable room has an intentional portal path from an exterior entry or a documented one-way transition. Optional rooms must either have a valid portal when instantiated or be explicitly designated non-traversable data/anchor nodes; an isolated ROOM_NODE is not silently accepted as a room.
+3. For every permitted optional-node combination, verify endpoint resolution, no dangling portal, no duplicate local key and no unintended cross-unit link.
+4. Walk every authored room and portal in both directions where the transition is intended to be bidirectional. Confirm a valid return route to exterior; any intentional one-way transition must be signposted and separately approved.
+5. Verify all exterior-to-interior access points against the building's portal envelope. Internal room links, windows and yard/site endpoints are not counted as exterior portals.
+6. Confirm door states (open, closed-unlocked, closed-locked, blocked, damaged/destroyed where supported) keep visual state, authoritative access state, collision and navigation consistent.
+7. Validate player, zombie and survivor navigation profiles separately. No actor may pass through a closed/blocked portal unless its movement rules explicitly permit it.
+
+#### B. Player and threat route quality
+1. Test at least one direct entry-to-objective route, one retreat-to-exterior route and every authored branch/optional route.
+2. Test a hostile approach from each legal zombie entry portal and from each connected exterior approach. Zombies may use only authored door/portal routes; **zombies never enter through windows**, including open, broken or ground-level windows.
+3. Record dead ends, choke points, narrow doorways, door-swing conflicts, actor bottlenecks, blind corners and places where furniture/fixtures can trap the player. A dead end is not automatically a failure, but must have a deliberate risk/reward and a viable escape or clearly authored one-way condition.
+4. Test player and zombie traversal with doors open, closed, locked and blocked. Validate that a door does not create a navigation bypass or leave a stale path.
+5. For stairs/floors, validate landing-to-landing connectivity, floor identity, vertical clearance and return path. A stair node alone does not prove an upper floor exists or is traversable.
+6. Test egress under the most restrictive authored state (for example, a locked restricted room, a closed main door or a blocked optional branch). Required player access must not depend on an unapproved destructible wall.
+
+#### C. Camera, visibility and spatial readability
+1. Validate the complete approved camera rotation range and supported zoom distances, not one showcase angle.
+2. At every entry, threshold, stair landing and major interaction anchor, verify player silhouette, immediate threat, portal destination and interaction target remain legible.
+3. Check roof/wall/partition/prop occlusion using the smallest useful semantic occluder group. Fading must not change collision, navigation, line of sight or sound propagation, and must not reveal unrelated undiscovered rooms.
+4. Check doorway transitions for opacity flicker, sudden exposure, hidden actors and interaction prompts that jump between adjacent fixtures.
+5. Verify furniture, shelves, racks, vehicles and equipment preserve the required navigation width and do not create camera traps or hide a threat that is otherwise within legitimate player awareness.
+
+#### D. Content, state and persistence
+1. Confirm every searchable fixture has an owning container/loot record, stable identity, valid approach anchor and persistence policy. Repeated searches must not duplicate contents.
+2. Confirm restricted spaces have an explicit access rule and readable feedback; do not add arbitrary locks solely to create difficulty.
+3. Confirm stock, occupants, services, beds, vehicle repair, utility output and medical treatment are not implied by room presence alone. Each requires its owning system's explicit state/record.
+4. Verify destruction only changes explicitly destructible components and updates visual, collision, navigation, sound and persistence together. No global collapse or unbounded debris is implied.
+5. Verify save/restore preserves building definition/version, room and portal identities, door/access states and persistent fixture/container state without changing the authored graph.
+
+#### E. Blockout evidence package
+For each accepted building variant, attach: (i) top-down room/portal diagram with stable keys; (ii) floor/height map where multi-floor; (iii) exterior portal schedule; (iv) player and zombie route traces; (v) camera screenshots at representative obstruction cases; (vi) collision/navigation validation notes; (vii) optional-node variant list; and (viii) unresolved issue list. No exact dimensions or performance claim is accepted without measured blockout/runtime evidence.
+
+### 10.25 Per-archetype risk and acceptance focus — Proposed
+
+| Building | Primary route / egress risk to test | Zombie / encounter route focus | Camera / occlusion focus | Blockout acceptance blocker |
+|---|---|---|---|---|
+| Starting home | Entry-to-living retreat; bedroom/storage branches must not trap player | One legal exterior door approach; no window ingress | Living/bedroom partitions and roof fade at entry | Safehouse route and required exit remain traversable |
+| Community shelter | Shared hub must retain readable routes to every branch and exterior | Multiple branches from hub must not become unavoidable blind ambush pockets | Shared-hub visibility without exposing unrelated sleeping rooms | Missing optional treatment/service node remains unimplemented; existing six branches validated |
+| Medical small center | Reception branching must preserve access/egress to consult, treatment and storage | Restricted treatment/storage thresholds and approach visibility | Reception occlusion, treatment-room privacy and counter/fixture overlap | Validate all treatment branches and explicit access states; no service assumed |
+| General grocery | Entry-sales-counter-stock route; delivery access only if separately authored | Shelf aisles must not create AI traps or invisible approach lanes | Shelf-height occlusion and player silhouette between aisles | Continuous public route plus valid restricted stock access |
+| Main workshop | Bay must connect to tools/materials/service/office without blocking exit | Large bay sightlines and restricted service approach | Vehicle/tool prop occlusion around work anchors | Work envelope and pedestrian egress both remain clear |
+| Warehouse storage | Loading-to-storage return route; separate pedestrian path from handling area | Long aisle segmentation and side-branch threat visibility | Rack/stack occlusion and distant threat readability | Aisle navigation, office restriction and handling clearance verified |
+| Municipal utility | Entry-control-utility-storage return path; apparatus cannot block egress | Restricted utility approach and one-way dead-end risk | Control interaction visible without revealing all restricted contents | Resolve utility node's service-passage semantic mismatch before acceptance |
+| Small farmstead | House-to-yard links and optional utility room route | Yard approach and outbuilding exposure; no implied safe zone | Roof/yard transition and interior-to-exterior camera continuity | Optional utility room currently has no incident portal; do not instantiate as traversable until graph/source disposition |
+| Detached/row unit | Entry retreat; upper-floor stair and optional storage branches | Party walls prevent cross-unit navigation; threats use only authored exterior access | Tight domestic partitions and stair/landing camera | Test detached and row variants, unit identity and floor mapping |
+| Small apartment block | Shared lobby/corridor/stair and every unit entry; floor return route | Shared-core chokepoints and unit-door approaches | Stairwell/floor visibility and unit doorway readability | Resolve symbolic per-unit endpoints for each stable unit key; validate all instantiated units |
+| Local pharmacy | Public route terminates at counter; restricted medical storage remains reachable only by authored access | Counter approach and restricted threshold, without guaranteed special loot | Counter/display occlusion and storage doorway visibility | No accidental treatment interaction; stock access and persistence valid |
+| Hardware/general goods | Customer aisle route and restricted stock egress | Heavy goods/shelves cannot create impassable AI lanes | Low fixture occlusion and readable counter approach | Optional service node's functional role defined before instantiation |
+| Small service office | Reception-to-exterior egress; optional corridor/office pair must not create pocket | Short sightlines; records room access and exit legibility | Filing cabinets/partitions cannot hide player or interaction target | Optional corridor and office must be instantiated as a coherent connected pair |
+| Garage/vehicle repair | Pedestrian egress independent of vehicle bay-to-yard route | Yard approach and vehicle-shell concealment | Vehicle/equipment occlusion around bay and yard threshold | Yard remains exterior endpoint; vehicle clearance only after actual vehicle workflow is authored |
+| Agricultural shed | Entry-to-bay/storage/work route and safe exterior retreat | Exposed work apron; storage aisles and bay approach | Roof/large opening transition and deep storage occlusion | Work node role/archetype and loading-vs-storage functional split resolved |
+| Roadside service stop | Public-to-service-to-stock route; secondary exterior portal only if explicitly added | Exposed approach, optional bay and retreat alternatives | Long exterior sightlines balanced with interior cover | Service/stock role and optional bay clearance resolved |
+| Small watch post | Shelter-to-post-to-exterior retreat; optional store reachable | Observation approach must not create a fortified kill-box | Validated observation cone with player/threat silhouette readability | Decide combined vs separate shelter/post area and test egress |
+| Large industrial shell | Exterior-only variant has no interior route; limited variant has one explicit access/return route | Perimeter approach and limited-access threshold | Large mass occlusion around approach and retreat | Settle shell-envelope vs traversable loading-bay representation before any interior navigation |
+
+This table is a risk-based test focus, not a statement that any route, camera result, collision mesh or blockout has already passed. Each row becomes testable only after the relevant variant is actually authored.
+
 ### 10.23 Building-graph to level-brief coverage index
 
 The following index establishes one primary candidate brief for each of the 18 building graph definitions. This is a documentation crosswalk only; it does not approve every candidate location or imply that all archetypes are included in MVP.
