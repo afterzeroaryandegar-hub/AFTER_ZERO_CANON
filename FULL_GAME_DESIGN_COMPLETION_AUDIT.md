@@ -3531,3 +3531,28 @@ The formulas are relational (for example, doorway clear width derives from the l
 - No numeric metre values, dimensions, collision profiles, movement capabilities, camera limits, room count, MVP scope or runtime behavior were invented or approved.
 - No Python/Godot, collision, navigation-bake, camera, blockout or performance validation was executed.
 - Coverage remains **98/100**; W4.2 remains 2/3, W7.5 remains 2/3, W7.1 remains 3/3.
+
+
+## 144. Actor movement, collision and camera profile contract (2026-12-31)
+
+### New authoritative working contract
+Created `ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md` as a proposed system/production contract. It consolidates evidence-backed movement and presentation constraints while keeping numerical values open.
+
+Established source-backed constraints recorded:
+- Player: walk, fast and stealth locomotion; stealth is slower and quieter but not silent. A mandatory run capability is not established.
+- Zombies: slow-walk/shuffle pursuit only; zombies never run. At 1–50 HP, movement speed is reduced by 20% and attack recovery increased by 20%. Further limb-related movement changes require an explicit supported damage event.
+- Zombie navigation: only physically valid traversable paths; no wall penetration or teleportation on navigation failure.
+- Survivors: shared locomotion/work/interact/alert/evade presentation exists, but numeric movement and collision envelopes are unspecified.
+- Camera: elevated third-person oblique / isometric-readable, free 360-degree rotation, adjustable distance and smart obstruction handling; numeric zoom endpoints/FOV remain unspecified.
+- Animation is presentation, not movement authority; character mesh proportions remain separate from gameplay collision dimensions.
+
+### Dimensional derivation and ownership
+The new contract defines actor profile fields, collision/navigation invariants, clearance derivations, camera-readability requirements, a numeric-freeze sequence, and 15 validation cases. It explicitly lists owner deliverables still missing: player and survivor envelopes, player movement limits, zombie base speed/envelope, supported impairment profiles, camera limits, and engine/physics scale parameters.
+
+Building brief §10.26 now points to this actor-profile contract as the prerequisite authority for numeric clearances. No unsupported metre values or movement parameters were invented.
+
+### Authority and validation boundary
+- No numerical dimensions, actor speeds, new movement abilities, camera values, graph topology, room/portal content, MVP scope or approved product rule changed.
+- No Godot scene, physics shape, navigation mesh or runtime implementation changed.
+- Documentation-only source inspection. No Godot/Python execution, navigation bake, collision test, camera test or performance validation was performed.
+- Coverage remains **98/100**; W4.2 remains 2/3, W7.5 remains 2/3, W7.1 remains 3/3.
