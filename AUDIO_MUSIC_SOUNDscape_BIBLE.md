@@ -169,8 +169,8 @@ Only classes explicitly consumed by gameplay hearing should create stimuli. Cosm
 
 1. The authoritative gameplay system validates that an action occurred.
 2. It emits one event with a stable identity and gameplay-relevant parameters.
-3. The stimulus service applies environmental masking and eligible listener rules.
-4. Zombie perception receives an observation if the stimulus is audible under those rules.
+3. The gameplay-stimulus interface routes the validated event and source/environment context to Zombie/AI; it does not determine audibility or select eligible listeners.
+4. Zombie/AI perception applies hearing thresholds, distance/occlusion, environmental masking and listener eligibility, then emits an observation only when the stimulus is audible. Investigation and memory remain Zombie/AI-owned.
 5. Audio presentation independently chooses and plays an appropriate asset.
 6. Optional accessibility presentation may show a cue if allowed by design and settings.
 7. The event expires according to gameplay lifetime rules; the audio tail may continue or end independently.
