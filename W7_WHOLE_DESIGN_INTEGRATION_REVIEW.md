@@ -1928,3 +1928,13 @@ The same pass compared Matrix §9.1's Proposed logical field families against Sa
 
 **W7.1 remains 2/3.** Full paragraph-level authority/value/state-transition and stable-ID use-site classification remains open; inventory coverage and six row corrections are necessary but not sufficient for closure. W7.5 remains 2/3 pending independent closeout. Total remains 97/100.
 
+
+
+## 125. W7.1 section-reference and stable-ID namespace reconciliation — partial
+
+The repository-wide reference pass checked 464 valid numbered section-reference endpoints across W7, the Audit, the Progress/Recovery log and additional owner/source documents. All resolve to existing target files and numbered headings. The 92 local Markdown links in the seven link-bearing documents also resolve to files in the current root tree.
+
+The same pass found unregistered proposed ID examples in Character Bible §14 and Narrative & Content Bible §13. Both were reconciled to the central identity contract: player-control/person identity, leadership role, relationships, dialogue, narrative threads/quests/events/endings and location/World-Building IDs now use their registered owner boundaries. No new namespace or active ID was created; old generic examples are explicitly retired in the Identity Contract. WPN/AMMO remain Combat profile keys, not physical item identities.
+
+**W7.1 remains 2/3.** The reference/namespace checks are now substantially stronger, but the criterion's complete paragraph-level review of all normative values, derived rules, state transitions and authority claims across all 56 Markdown documents remains open. W7.5 remains 2/3 pending independent closeout. No score change; total remains 97/100.
+
