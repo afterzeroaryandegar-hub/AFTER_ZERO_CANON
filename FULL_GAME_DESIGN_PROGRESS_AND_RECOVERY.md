@@ -7,16 +7,16 @@
 
 **Repository:** `afterzeroaryandegar-hub/AFTER_ZERO_CANON`  
 **Branch:** `docs/documentation-organization-2026-12-29`  
-**Verified source HEAD before this recovery-log update:** `2a31c9483f370d571c42db9eb2ae573781642e0e`  
-**Latest saved five-file checkpoint before this update:** DG-44 — `6f7c25c753f26a7258e35a36d9bcd21af5607bae`.
+**Verified source HEAD before this recovery-log update:** `db5afbbc1814df9ab3510b0bea4c3ceee0ed8195`  
+**Latest saved five-file checkpoint before this update:** DG-45 (see the checkpoint entry below).
 
-**Current user-authorized review run:** 15/20 files complete (DG-43, DG-44 and DG-45); 5 remain for DG-46. Save after each five-file batch and continue to the authorized 20-file limit, then stop for user direction.
+**Current user-authorized review run:** **20/20 files complete** (DG-43 through DG-46). The requested run is complete; stop here and wait for the user's next instruction. The five-file checkpoint cadence was maintained throughout.
 
-**Cumulative paragraph-level root-document assurance:** 29/62 complete; 33 remain. This is separate from the historical 56-file W7.1 scan and from the documented design-coverage score.
+**Cumulative paragraph-level root-document assurance:** **34/62 complete; 28 remain**. This is separate from the historical 56-file W7.1 scan and from the documented design-coverage score.
 
 **Current design status:** W7.1 3/3 closed; W7.5 2/3 open; documented design coverage 99/100. No Canon/MVP promotion or implementation authorization.
 
-**Next five-file batch (DG-46):** `ITEM_RESOURCE_CONTENT_CATALOG.md`, `ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md`, `MACHINE_ENVIRONMENT.md`, `MAIN_NARRATIVE_OUTLINE.md`, `MAIN_QUEST_CATALOG.md`.
+**Next five-file batch if explicitly authorized (DG-47):** `MVP.md`, `MVP_ACCEPTANCE_TEST_TRACEABILITY.md`, `MVP_IMPLEMENTATION_EXECUTION_PLAN.md`, `MVP_VERTICAL_SLICE_LEVEL_DESIGN_BRIEF.md`, `NARRATIVE_CONTENT_BIBLE.md`.
 
 ### Historical checkpoint history (append-only)
 
@@ -6696,3 +6696,25 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Validation boundary:** static full-file/document review, audit-log heading scan and current-branch reference/status reconciliation. No Python validator, Godot/runtime, save/restore, gameplay balance, performance benchmark or implementation test was executed.
 
 **Status unchanged:** W7.1 3/3 closed; W7.5 2/3 open; documented design coverage 99/100. No Canon/MVP promotion, gameplay-value approval, schema/migration change or implementation authorization.
+
+
+### Checkpoint DG-46 — five-file item-schema/narrative/quest continuity assurance batch (2026-12-31)
+
+**Current root inventory:** 62 root Markdown files. DG-45 closed 29/62; this batch brings cumulative paragraph-level assurance to **34/62 complete and 28 remaining**. The user's requested 20-file run (DG-43 through DG-46) is now **20/20 complete**; stop and await a new explicit instruction before DG-47.
+
+**Five complete files reviewed:**
+1. `ITEM_RESOURCE_CONTENT_CATALOG.md` — all 1,308 lines. Reviewed authority/owners, ID/version lifecycle, schema, legacy candidate disposition, 50-item roster, units/loadouts, condition/freshness, 72 functional tags, domain profile resolution, provenance/identity granularity, transactions, save compatibility, MVP boundary and production gates. Cross-checked exact effects against Survival (+35 Hunger basic ration, +40 Thirst safe/treated water), weapon wear against Combat (8/12/20 valid melee impacts and 150 firearm rounds), recipe inputs/output quantities against Crafting, stock/freshness against Economy and crop/animal outputs against Agriculture. Corrected schema drift against the shared Framework: added schema_version, durability_policy, perishability_policy, content_owner, domain_owner_refs, compatibility_policy, unit_name_key and usable_actions; aligned canonical field names (unit_weight/icon_ref/equip_profile/world_distribution_tags); made tags functional-only with category as a separate typed field; defined stack/condition enum mapping; aligned status lifecycle; clarified functional tags are assigned but not yet exported; reordered §6.10 after §6.9 and restored the missing §19 heading; updated retired-ID validation. No item IDs, gameplay values, roster counts, MVP scope or approved effects were changed.
+2. `ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md` — all 506 lines. Reviewed shared schema, identity/version, category/tag taxonomy, stack/weight/condition/perishability, ownership, distribution, authoring, MVP, persistence, compatibility and validation contracts. Clarified that the 14 taxonomy entries are conceptual facets while the active roster uses eight canonical categories; clarified static registry ownership versus gameplay domain ownership; added optional domain_owner_refs; aligned the status enum with Draft/Proposed/Approved/Deprecated/Retired; and pointed conceptual tag families to the 72 exact namespaced functional tags in Item Catalog §6.15.1.
+3. `MACHINE_ENVIRONMENT.md` — all 61 lines. Reviewed the dated Windows/hardware/tool snapshot and its privacy/scope boundary. Left unchanged: it explicitly records a point-in-time baseline last verified 2026-12-27, and no local machine probe was performed in this documentation review. Do not treat its old PATH/executable observations as newly verified.
+4. `MAIN_NARRATIVE_OUTLINE.md` — all 770 lines. Reviewed five movements mapped to the GDD's four stages, eight narrative threads, three narrative scales, player-route freedom, proposed network conflict, opening beat sheet, 16-quest dependency references, seven character functions, three primary communities/integrated roles, four ending families plus two continuation states, scenario compatibility, MVP exclusion and Canon/Truth Ledger controls. Moved the §14.1 scenario/cast/ending crosswalk beneath §14 and changed it to a correctly nested H3. No story beat, character, history or ending condition was promoted.
+5. `MAIN_QUEST_CATALOG.md` — all 665 lines. Reviewed all 16 proposed quest cards, shared quest data/persistence contract, five-movement mapping, eight narrative threads, approach/refusal/failure/death handling, concurrency arbitration, three-community/four-area identity, building/actor availability safeguards, S01/S02/S03 compatibility, ending/succession/open-world handling, MVP exclusion and production gates. Moved the §5.2 per-quest scenario availability matrix directly under §5, after §5.1 and before §6. No quest ID, card, trigger, consequence, Canon status or MVP scope was changed.
+
+**Cross-file structural verification:** the active roster, per-entry crosswalk and functional-tag table each contain 50 unique item IDs with exact set equality; the 72 functional tags assigned in per-entry arrays match the 72-entry vocabulary exactly (no missing/unused tags); no category tags or legacy field aliases remain in the active catalog schema; all shared required schema fields are present; §6.9/6.10/6.11 and §19/20 are ordered; narrative §14.1 and quest §5.2 are correctly nested before their following main sections. Current root Markdown count remains 62.
+
+**Files updated:** Item/Resource Catalog; Item/Resource Catalog Framework; Main Narrative Outline; Main Quest Catalog; this Progress/Recovery log. Machine Environment was reviewed but not modified.
+
+**Validation boundary:** full-file static review, cross-document item/weapon/consumable/recipe/owner/quest/scenario reconciliation, exact ID/tag set comparison and heading/schema checks. No local Python validator, Godot/runtime, save/restore, balance/playtest, seed fairness simulation, asset/localization export or implementation test was run.
+
+**Open gates preserved:** MVP item subset remains Proposed; Product Owner confirmation for physical melee-weapon inclusion remains open. Item export/schema tests, tag-consumer validation, seed fairness, localization/assets and save/content compatibility tests remain production gates. W7.1 3/3 closed; W7.5 2/3 open; documented design coverage 99/100. No Canon/MVP promotion, new gameplay approval, save-schema/migration change or implementation authorization.
+
+**Next authorized action:** none until the user explicitly requests DG-47.
