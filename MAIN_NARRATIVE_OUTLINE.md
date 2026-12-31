@@ -591,6 +591,28 @@ For each scenario, production must specify:
 
 Scenario variants may change the player's starting knowledge and opportunities. They must not quietly establish contradictory historical facts.
 
+### 14.1 Scenario, cast and ending continuity crosswalk — PROPOSED
+
+The narrative spine uses one shared world-state authority across all scenarios. This crosswalk prevents the outline, quest catalog and scenario setup from maintaining competing cast or ending truth.
+
+| Narrative layer | Authoritative source | Consumption rule |
+|---|---|---|
+| Starting community state and named-character availability | WORLD_DISTRICT_BIBLE.md §13.1 | Scenario start state is authoritative; quest and narrative documents do not create a second roster. |
+| Character identity, knowledge, relationships and succession eligibility | CHARACTER_BIBLE.md | A role can be substituted only by a real capable/willing actor; identity, private memory and trust are not inherited. |
+| Three primary communities and integrated service roles | FACTION_DOSSIERS.md and FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md | Only Common Ground, Relay Network and The Works are initial primary communities; medical, watch and food-production references are integrated functions. |
+| Historical truth and unresolved claims | WORLD_TIMELINE_TRUTH_LEDGER.md | Canon facts, attributed testimony, belief, rumor and unknowns remain distinct; quest repetition cannot promote a rumor into truth. |
+| Main quest state and resolution | MAIN_QUEST_CATALOG.md | The 16-card baseline remains optional/stateful except the core opening need; scenario-specific missing prerequisites suppress or delay cards. |
+| Retained side quests and dynamic events | SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md | Five distinct authored SQ templates and thirteen active DE archetypes; merged aliases never schedule separately. |
+| Ending family eligibility and epilogue evidence | This outline §11 | Evaluate from one durable ending snapshot and authoritative system states; no hidden morality score or independent duplicate thresholds. |
+
+**Ending continuity rules:**
+- END-A through END-D are four proposed thematic families. Multiple families may be reflected in one epilogue when their independently evaluated conditions are true.
+- MQ-15 handles two distinct transitions: playable succession after player death (requires an actually eligible successor) and NPC/institutional role succession (never changes player control).
+- If player death leaves no eligible successor, the playable run ends with a community/legacy summary; no generated person, resurrection or fifth ending family is created.
+- MQ-16 represents open-world continuation by choice and does not require the player to complete or select an ending family.
+- A formal ending does not reset the world. Post-ending play preserves the ending snapshot's consequences and continues only through supported world systems.
+- An ending may acknowledge unresolved mysteries, missing people, incomplete quests and disputed testimony. It must not invent closure for an UNKNOWN in the Truth Ledger.
+
 ## 15. Mission and quest production pipeline
 
 Each authored main-story mission must have:
@@ -745,25 +767,3 @@ Before approving any main-story beat, verify:
 **The main narrative gives the world direction; it must never make the world smaller than the player's choices.**
 
 ---
-
-## 14.1 Scenario, cast and ending continuity crosswalk — PROPOSED
-
-The narrative spine uses one shared world-state authority across all scenarios. This crosswalk prevents the outline, quest catalog and scenario setup from maintaining competing cast or ending truth.
-
-| Narrative layer | Authoritative source | Consumption rule |
-|---|---|---|
-| Starting community state and named-character availability | WORLD_DISTRICT_BIBLE.md §13.1 | Scenario start state is authoritative; quest and narrative documents do not create a second roster. |
-| Character identity, knowledge, relationships and succession eligibility | CHARACTER_BIBLE.md | A role can be substituted only by a real capable/willing actor; identity, private memory and trust are not inherited. |
-| Three primary communities and integrated service roles | FACTION_DOSSIERS.md and FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md | Only Common Ground, Relay Network and The Works are initial primary communities; medical, watch and food-production references are integrated functions. |
-| Historical truth and unresolved claims | WORLD_TIMELINE_TRUTH_LEDGER.md | Canon facts, attributed testimony, belief, rumor and unknowns remain distinct; quest repetition cannot promote a rumor into truth. |
-| Main quest state and resolution | MAIN_QUEST_CATALOG.md | The 16-card baseline remains optional/stateful except the core opening need; scenario-specific missing prerequisites suppress or delay cards. |
-| Retained side quests and dynamic events | SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md | Five distinct authored SQ templates and thirteen active DE archetypes; merged aliases never schedule separately. |
-| Ending family eligibility and epilogue evidence | This outline §11 | Evaluate from one durable ending snapshot and authoritative system states; no hidden morality score or independent duplicate thresholds. |
-
-**Ending continuity rules:**
-- END-A through END-D are four proposed thematic families. Multiple families may be reflected in one epilogue when their independently evaluated conditions are true.
-- MQ-15 handles two distinct transitions: playable succession after player death (requires an actually eligible successor) and NPC/institutional role succession (never changes player control).
-- If player death leaves no eligible successor, the playable run ends with a community/legacy summary; no generated person, resurrection or fifth ending family is created.
-- MQ-16 represents open-world continuation by choice and does not require the player to complete or select an ending family.
-- A formal ending does not reset the world. Post-ending play preserves the ending snapshot's consequences and continues only through supported world systems.
-- An ending may acknowledge unresolved mysteries, missing people, incomplete quests and disputed testimony. It must not invent closure for an UNKNOWN in the Truth Ledger.
