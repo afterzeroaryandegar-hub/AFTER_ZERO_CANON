@@ -689,6 +689,62 @@ Execution rules:
 - No universal interaction radius, approach offset, prompt priority or placement clearance is assumed by this QA catalogue.
 - The 14 global cases do not expand MVP scope or authorize implementation of full-product modules.
 
+### 13.5 Building camera, lighting, occlusion and floor-readability QA — Proposed full-product catalogue
+
+The companion `BUILDING_CAMERA_LIGHTING_VISIBILITY_AUDIT.md` reconciles the camera/Art Bible/environment contracts and identifies the missing placed-variant, floor and runtime evidence. These are Proposed full-product tests, not MVP acceptance criteria and not executed results.
+
+| Test ID | Building | Required focus | Required evidence |
+|---|---|---|---|
+| CAMVIS-ARCH-001 | `building.def.residential.starting_home` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
+| CAMVIS-ARCH-002 | `building.def.residential.community_shelter` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
+| CAMVIS-ARCH-003 | `building.def.medical.small_center` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
+| CAMVIS-ARCH-004 | `building.def.commercial.general_grocery` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
+| CAMVIS-ARCH-005 | `building.def.industrial.main_workshop` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
+| CAMVIS-ARCH-006 | `building.def.industrial.warehouse_storage` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
+| CAMVIS-ARCH-007 | `building.def.industrial.municipal_utility` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
+| CAMVIS-ARCH-008 | `building.def.outskirts.small_farmstead` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
+| CAMVIS-ARCH-009 | `building.def.residential.detached_row_houses` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
+| CAMVIS-ARCH-010 | `building.def.residential.small_apartment_block` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
+| CAMVIS-ARCH-011 | `building.def.commercial.local_pharmacy` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
+| CAMVIS-ARCH-012 | `building.def.commercial.hardware_general_goods` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
+| CAMVIS-ARCH-013 | `building.def.commercial.small_service_office` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
+| CAMVIS-ARCH-014 | `building.def.industrial.garage_vehicle_repair` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
+| CAMVIS-ARCH-015 | `building.def.outskirts.agricultural_shed` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
+| CAMVIS-ARCH-016 | `building.def.outskirts.roadside_service_stop` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
+| CAMVIS-ARCH-017 | `building.def.security.small_watch_post` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
+| CAMVIS-ARCH-018 | `building.def.industrial.large_shell` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
+
+Global camera, lighting and visibility tests:
+
+| Test ID | Scenario | Required evidence |
+|---|---|---|
+| CAMVIS-GLOBAL-001 | Full 360-degree camera rotation at near/far supported zoom | Versioned camera rig, recorded sweep, player/threat/route/portal/interactable legibility |
+| CAMVIS-GLOBAL-002 | Camera collision and obstruction response | No wall/ceiling clipping; valid obstruction fallback; no camera penetration concealed by fade |
+| CAMVIS-GLOBAL-003 | Wall/partition/prop occlusion group transition | Stable semantic group IDs, smallest useful fade set, no flicker/residue or target switching |
+| CAMVIS-GLOBAL-004 | Roof/ceiling and upper-floor fade | Physical floor/collision/navigation retained; no unrelated room reveal; correct floor identity |
+| CAMVIS-GLOBAL-005 | Multi-floor room/floor/vertical-transition mapping | Stable floor IDs, every room assigned, exact lower/upper endpoints, landing and navigation links |
+| CAMVIS-GLOBAL-006 | Daylight and low-angle/dusk readability | Walkable surface/wall separation, silhouette and portal/route legibility |
+| CAMVIS-GLOBAL-007 | Night with practical interior lights | Player/threat/interaction readability, plausible light sources, bounded local light/shadow cost |
+| CAMVIS-GLOBAL-008 | Dark-to-lit interior/exterior threshold | No sudden exposure jump, crushed silhouette or loss of threat/route readability |
+| CAMVIS-GLOBAL-009 | Rain/wet-surface reflection | Wet highlights do not erase floor boundaries, portals, props or actor silhouettes |
+| CAMVIS-GLOBAL-010 | Fog and atmospheric visibility | Rendering and Environment/AI visibility remain separately owned; no false AI line of sight |
+| CAMVIS-GLOBAL-011 | Visual fade versus zombie line of sight | Faded geometry remains an AI occluder where physically present; independent perception evidence |
+| CAMVIS-GLOBAL-012 | Camera visibility versus interaction reachability | Visible-but-blocked targets remain non-interactable; prompt and dispatch target remain identical |
+| CAMVIS-GLOBAL-013 | Camera visibility versus sound propagation | Fade/hide never changes acoustic transmission or gameplay stimulus |
+| CAMVIS-GLOBAL-014 | Undiscovered-room and information fairness | Camera/roof fade does not expose unrelated undiscovered rooms, actors, loot or routes |
+| CAMVIS-GLOBAL-015 | Color-vision and value-contrast accessibility | Critical cues use shape/value/edge/posture/iconography; no red/green-only or color-only state |
+| CAMVIS-GLOBAL-016 | Target-machine lighting/occlusion performance | Target build, renderer, resolution, camera state, frame-time distribution, memory and fallback comparison |
+| CAMVIS-GLOBAL-017 | Visibility transitions under actor/camera movement | No flicker, stale fade, prompt jumping or actor disappearance during rapid movement/rotation |
+| CAMVIS-GLOBAL-018 | Distant LOD/culling and gameplay-critical visibility | Decorative culling allowed; actors, doors, routes and targets never incorrectly culled |
+
+Execution rules:
+- Run the archetype case against an actual placed, versioned variant. Do not treat a graph or level brief as a runtime pass.
+- Multi-floor cases are applicable only when a multi-floor variant has explicit floor and vertical-transition records. A floor cap alone is not evidence.
+- Exterior-only/limited-access tiers may mark interior-lighting tests NOT APPLICABLE with a source-grounded reason; exterior silhouette, approach and camera tests remain required.
+- Keep rendering visibility, AI line of sight, interaction reachability, collision/navigation, sound propagation and discovery state as separate assertions and evidence.
+- Test a bounded risk-based combination of lighting/weather/camera scenarios; do not require every possible combinatorial combination.
+- No camera, exposure, light, shadow, fade or occlusion numeric becomes Canon through this QA matrix.
+
 ## 14. Offline and platform QA
 
 The product is single-player and fully offline.
@@ -988,60 +1044,3 @@ This plan is ready for production use when:
 - release gates have named evidence sources and reviewers.
 
 Document completion is not test execution, QA sign-off, performance certification or release approval.
-
-
-### 13.5 Building camera, lighting, occlusion and floor-readability QA — Proposed full-product catalogue
-
-The companion `BUILDING_CAMERA_LIGHTING_VISIBILITY_AUDIT.md` reconciles the camera/Art Bible/environment contracts and identifies the missing placed-variant, floor and runtime evidence. These are Proposed full-product tests, not MVP acceptance criteria and not executed results.
-
-| Test ID | Building | Required focus | Required evidence |
-|---|---|---|---|
-| CAMVIS-ARCH-001 | `building.def.residential.starting_home` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
-| CAMVIS-ARCH-002 | `building.def.residential.community_shelter` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
-| CAMVIS-ARCH-003 | `building.def.medical.small_center` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
-| CAMVIS-ARCH-004 | `building.def.commercial.general_grocery` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
-| CAMVIS-ARCH-005 | `building.def.industrial.main_workshop` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
-| CAMVIS-ARCH-006 | `building.def.industrial.warehouse_storage` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
-| CAMVIS-ARCH-007 | `building.def.industrial.municipal_utility` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
-| CAMVIS-ARCH-008 | `building.def.outskirts.small_farmstead` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
-| CAMVIS-ARCH-009 | `building.def.residential.detached_row_houses` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
-| CAMVIS-ARCH-010 | `building.def.residential.small_apartment_block` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
-| CAMVIS-ARCH-011 | `building.def.commercial.local_pharmacy` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
-| CAMVIS-ARCH-012 | `building.def.commercial.hardware_general_goods` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
-| CAMVIS-ARCH-013 | `building.def.commercial.small_service_office` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
-| CAMVIS-ARCH-014 | `building.def.industrial.garage_vehicle_repair` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
-| CAMVIS-ARCH-015 | `building.def.outskirts.agricultural_shed` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
-| CAMVIS-ARCH-016 | `building.def.outskirts.roadside_service_stop` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
-| CAMVIS-ARCH-017 | `building.def.security.small_watch_post` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
-| CAMVIS-ARCH-018 | `building.def.industrial.large_shell` | Full camera/lighting/occlusion review for the authored tier and variant; use NOT APPLICABLE only for absent interior/floor scope with reason | Build/blockout hash, graph/variant, camera sweep, floor map where applicable, occluder IDs, lighting scenarios, threat/player/route/interaction readability and independent gameplay-visibility evidence |
-
-Global camera, lighting and visibility tests:
-
-| Test ID | Scenario | Required evidence |
-|---|---|---|
-| CAMVIS-GLOBAL-001 | Full 360-degree camera rotation at near/far supported zoom | Versioned camera rig, recorded sweep, player/threat/route/portal/interactable legibility |
-| CAMVIS-GLOBAL-002 | Camera collision and obstruction response | No wall/ceiling clipping; valid obstruction fallback; no camera penetration concealed by fade |
-| CAMVIS-GLOBAL-003 | Wall/partition/prop occlusion group transition | Stable semantic group IDs, smallest useful fade set, no flicker/residue or target switching |
-| CAMVIS-GLOBAL-004 | Roof/ceiling and upper-floor fade | Physical floor/collision/navigation retained; no unrelated room reveal; correct floor identity |
-| CAMVIS-GLOBAL-005 | Multi-floor room/floor/vertical-transition mapping | Stable floor IDs, every room assigned, exact lower/upper endpoints, landing and navigation links |
-| CAMVIS-GLOBAL-006 | Daylight and low-angle/dusk readability | Walkable surface/wall separation, silhouette and portal/route legibility |
-| CAMVIS-GLOBAL-007 | Night with practical interior lights | Player/threat/interaction readability, plausible light sources, bounded local light/shadow cost |
-| CAMVIS-GLOBAL-008 | Dark-to-lit interior/exterior threshold | No sudden exposure jump, crushed silhouette or loss of threat/route readability |
-| CAMVIS-GLOBAL-009 | Rain/wet-surface reflection | Wet highlights do not erase floor boundaries, portals, props or actor silhouettes |
-| CAMVIS-GLOBAL-010 | Fog and atmospheric visibility | Rendering and Environment/AI visibility remain separately owned; no false AI line of sight |
-| CAMVIS-GLOBAL-011 | Visual fade versus zombie line of sight | Faded geometry remains an AI occluder where physically present; independent perception evidence |
-| CAMVIS-GLOBAL-012 | Camera visibility versus interaction reachability | Visible-but-blocked targets remain non-interactable; prompt and dispatch target remain identical |
-| CAMVIS-GLOBAL-013 | Camera visibility versus sound propagation | Fade/hide never changes acoustic transmission or gameplay stimulus |
-| CAMVIS-GLOBAL-014 | Undiscovered-room and information fairness | Camera/roof fade does not expose unrelated undiscovered rooms, actors, loot or routes |
-| CAMVIS-GLOBAL-015 | Color-vision and value-contrast accessibility | Critical cues use shape/value/edge/posture/iconography; no red/green-only or color-only state |
-| CAMVIS-GLOBAL-016 | Target-machine lighting/occlusion performance | Target build, renderer, resolution, camera state, frame-time distribution, memory and fallback comparison |
-| CAMVIS-GLOBAL-017 | Visibility transitions under actor/camera movement | No flicker, stale fade, prompt jumping or actor disappearance during rapid movement/rotation |
-| CAMVIS-GLOBAL-018 | Distant LOD/culling and gameplay-critical visibility | Decorative culling allowed; actors, doors, routes and targets never incorrectly culled |
-
-Execution rules:
-- Run the archetype case against an actual placed, versioned variant. Do not treat a graph or level brief as a runtime pass.
-- Multi-floor cases are applicable only when a multi-floor variant has explicit floor and vertical-transition records. A floor cap alone is not evidence.
-- Exterior-only/limited-access tiers may mark interior-lighting tests NOT APPLICABLE with a source-grounded reason; exterior silhouette, approach and camera tests remain required.
-- Keep rendering visibility, AI line of sight, interaction reachability, collision/navigation, sound propagation and discovery state as separate assertions and evidence.
-- Test a bounded risk-based combination of lighting/weather/camera scenarios; do not require every possible combinatorial combination.
-- No camera, exposure, light, shadow, fade or occlusion numeric becomes Canon through this QA matrix.
