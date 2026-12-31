@@ -689,6 +689,30 @@ This table supplies a first bounded data profile for all 18 roster definitions. 
 | building.def.security.small_watch_post | C / Any of four areas, optional | 6 × 6 m | 1 | 1–2 compact rooms/areas: sheltered post and optional service/store | 1–2 | No security faction, guard roster, patrol or guaranteed equipment; observation only at authored safe sightline | Exterior/limited access |
 | building.def.industrial.large_shell | C / Industrial/Services | 24 × 18 m | 1 | Exterior shell and at most one explicitly authored limited-access area; no full factory floor plan | 1–2, may be blocked | No production line, stock, factory service or interior content implied | Exterior shell only |
 
+**Candidate node-count crosswalk for the seven flagged profiles (Proposed; requires level-brief confirmation)**
+
+The classifications below are a consistent counting proposal, not a change to the graph or a declaration that the spaces have been laid out. “Counted” means a functional room/area included in the §18.10 room envelope; “circulation” means access/vertical movement excluded from that envelope; “conditional” means counted only when the optional node is instantiated and authored as usable.
+
+| Building | Counted functional nodes | Excluded circulation / shell nodes | Optional count effect | Candidate count vs. profile |
+|---|---|---|---|---|
+| Municipal utility | control, utility/service, storage | entry | staff adds 1 | 3–4; matches 3–4 if entry is circulation |
+| Detached/row unit | living, kitchen, bedroom, storage | entry, stair | storage adds 1; stair does not add a room | 3–4 in current graph; within 3–5, with one profile slot not represented |
+| Apartment block (per unit) | living, kitchen, bedroom, storage | per-unit entry; shared lobby, corridor and stair are building-core circulation | storage adds 1; shared core counted separately from per-unit envelope | 3–4 per authored unit; within 2–4 upper range, but current graph does not realize the 2-room lower variant |
+| Agricultural shed | loading/work bay, storage | entry, service passage | office adds 1 | 2–3; matches 2–3 if loading/work bay and storage are distinct functional areas |
+| Roadside service stop | public room, storage | entry, service passage | loading bay adds 1 | 2–3; matches 2–3 if service passage is circulation and storage remains a distinct area |
+| Small watch post | control/post | shelter/entry | store adds 1 | 1–2; matches 1–2 if shelter is the access threshold rather than a separate functional room |
+| Large shell | none by default | shell envelope is non-traversable exterior/shell scope until a level brief explicitly authors a traversable interior; service passage is conditional | service area adds at most 1 when explicitly authored and accessible | 0–1 interior rooms; consistent with “shell + at most one limited-access area” only if shell is not counted as an interior room |
+
+**Two additional content-coverage gaps (not room-count conflicts)**
+- Community shelter: the profile includes an optional treatment/service room, but the current graph has no optional treatment or service node. Add one only through a separately reviewed graph/source revision; do not reinterpret the mandatory shared living/lobby nodes as treatment space.
+- General grocery: the profile names optional office/cold-storage, while the graph only contains an optional back-office node. The office node does not prove cold-storage capability. A cold-storage function requires an explicit room/module/anchor and Economy-owned storage/temperature rules before it can be claimed.
+
+**Crosswalk safeguards**
+- A circulation node remains a real traversable space; exclusion applies only to the §18.10 functional room-count metric, not to geometry, collision, navigation, egress or production workload.
+- For repeated units, report both per-unit functional count and building-total instantiated count; do not multiply by an assumed unit count.
+- A shell/yard/exterior endpoint is not an interior room merely because the export currently serializes a node. Its placement scope and traversability must be explicit in the level brief.
+- These classifications are proposed defaults. If a later authored brief gives a space a distinct functional role (for example, a staffed reception or a separately usable shelter room), the count crosswalk must be updated with that evidence.
+
 **Shared definition fields for every row**
 - stable building definition ID/version and exact four-area placement family;
 - nominal footprint, floor cap, room/portal graph revision and local-key namespace;
