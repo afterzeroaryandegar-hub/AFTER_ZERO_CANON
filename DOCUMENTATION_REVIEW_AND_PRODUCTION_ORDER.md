@@ -120,11 +120,13 @@ A specialist document may quote approved constraints while its new content remai
 
 ## 5. Initial repository inventory and static checks
 
-At the latest review:
+At the initial repository-organization baseline review (2026-12-29):
 
 - 33 specialist documents are present: 31 full-game specialist documents and 2 MVP support documents.
 - 16 core/operational documents are present, including the Persian GDD reading summary, this guide, the content identity contract, production readiness report and MVP acceptance traceability register.
 - The root inventory contains 56 Markdown files: 33 specialist documents (31 full-game specialist documents and 2 MVP support documents), 16 core/operational documents, 4 full-game audit/roster/recovery/review records, 2 director/Product Owner review packets and 1 legacy audio overview retained for traceability.
+
+**Current inventory update (2026-12-31):** the active branch contains 62 root Markdown files. The separate paragraph-level assurance effort is tracked in `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md`; DG-42 records 14/62 files complete and 48 remaining. The historical 56-file organization baseline above is retained for traceability and must not be confused with the current 62-file inventory or the separate historical W7.1 scan.
 - The 33 specialist files have been checked for presence, title/section structure and common unresolved-marker terms. Multiple focused semantic-audit passes have reconciled identified cross-document conflicts; the latest W7 source-to-target ledger remains explicitly partial.
 - Source-level checks have confirmed the bounded 50-item and 18-building rosters and added checks for other domain-owned ID families. The focused Python validator now covers catalog and stable-ID crosswalks, but it has not yet been executed against a local repository checkout. Legacy candidate IDs and room/visual variants remain excluded from active building counts.
 
