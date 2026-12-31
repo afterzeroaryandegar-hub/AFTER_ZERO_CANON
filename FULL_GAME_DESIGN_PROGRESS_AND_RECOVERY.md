@@ -6949,3 +6949,20 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Validation boundary:** static document/link/source-owner review only. No Python validator, Godot/runtime test, simulation, playtest, build, save/load or performance benchmark was run. No Canon, MVP scope, release commitment, runtime identity or implementation authorization changed.
 
 **Inventory/status:** current root tree contains 62 Markdown files among 67 root entries. W7.5 remains OPEN at 2/3; documented design coverage remains 99/100. Remaining work includes package-wide stable-ID occurrence/use-site classification and exhaustive citation/section-endpoint reconciliation. Stop after this five-file batch and wait for the next explicit user instruction.
+
+
+### Checkpoint DG-60 — identity, production-order and W4/W5 packet audit (2027-01-01)
+
+**Starting verified checkpoint:** DG-59, commit `c42a16e5c34e760511ed587e9b5e78b17f1cedac`. Repository/branch unchanged: `afterzeroaryandegar-hub/AFTER_ZERO_CANON`, `docs/documentation-organization-2026-12-29`.
+
+**Five complete files reviewed:** `GAME_IDENTITY.md`, `DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md`, `W4_PRODUCT_OWNER_REVIEW_PACKET.md`, `W5_DIRECTOR_RECOMMENDATION_PACKET.md`, and `FULL_GAME_CONTENT_DEFINITION_COMPLETION_AUDIT.md`.
+
+**Result:** product identity agrees with GDD and approved direction. The authority hierarchy and separation of approval/design coverage/evidence in the production-order guide are correct. W5's eight recommendations remain Proposed pending consolidated PO review. W4.2 remains closed at design-coverage 3/3 across seven bounded content families (18 buildings, 12 construction modules, 50 items, 3 vehicles, 4 crops, 2 animal groups, 9 recipes), without approving the Proposed rosters or claiming production evidence.
+
+**Corrections:** (1) W4 packet opening roster and §5.1/§6 acceptance wording now identifies the 50-item and 18-building rosters as Proposed design baselines, not approved runtime content or placed instances. (2) Documentation Review & Production Order now explicitly marks DG-42's 14/62 and 48-remaining figures as historical; current pre-DG60 status is DG-59, coverage 99/100, W7.5 OPEN at 2/3. Current bounded work is documentation-only W7.5 stable-ID occurrence/use-site and citation/section-endpoint reconciliation.
+
+**Files updated:** `W4_PRODUCT_OWNER_REVIEW_PACKET.md`; `DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md`; `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md` (§179); `FULL_GAME_DESIGN_COMPLETION_AUDIT.md`; and this Progress/Recovery log.
+
+**Validation boundary:** static full-file document review only. No Python validator, Godot/runtime test, simulation, playtest, build, save/load or performance benchmark was run. No Canon, MVP scope, faction count, content roster, product commitment, save schema, implementation or runtime authorization changed.
+
+**Status:** W7.5 remains OPEN at 2/3; documented design coverage remains 99/100. Package-wide stable-ID occurrence/use-site classification and exhaustive citation/section-endpoint reconciliation remain incomplete. Stop after this five-file batch and wait for the next explicit user instruction.
