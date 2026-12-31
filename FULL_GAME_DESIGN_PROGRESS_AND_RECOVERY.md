@@ -6073,3 +6073,33 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **W7.5 remains 2/3; total remains 99/100.** Static documentation/catalog review only. No placed geometry, collision/navigation, actor reachability, interaction arbitration, container transaction, save/restore, blockout, Godot/Python execution, playtest or benchmark occurred.
 
 **Next bounded unit:** review `BUILDING_PORTAL_ACCESS_EGRESS_PERSISTENCE_AUDIT.md` against the Building graph/portal source, level briefs, actor clearance, access-state ownership, fixture/module anchors, Save/Load and QA §13.3. Preserve the distinction between graph connectivity and physically traversable, authorized, persistent routes.
+
+
+### Checkpoint DG-9 — sixth and final post-baseline source review (Building Portal, Access-State, Egress & Persistence Audit) (2026-12-31)
+
+**Review scope:** complete BUILDING_PORTAL_ACCESS_EGRESS_PERSISTENCE_AUDIT.md against the proposed graph JSON, level-brief catalog §§10.24–10.29/18.11, Building Access/Destruction §§5, 7–8, 10, 17 and 21–25, Actor Movement/Collision/Camera Profile §§5–7, blockout-readiness audit, Save/Load §§3–5, MVP and QA §13.3.
+
+**Independent static recomputation:**
+- Recomputed the graph metrics using qualified endpoint expressions and one representative stable unit key (UNIT_A), omitting optional node/edge pairs and treating edges as undirected only for abstract topology.
+- Reproduced: 18 graphs; 98 total edges; 82 mandatory edges; 18 exterior ingress edges; 77 mandatory bridges; 14 RESTRICTED annotations; 84 null access-condition values; one mandatory cycle in the small farmstead.
+- Confirmed all 18 exterior ingress edges are bridges. The apartment graph requires qualified stable-unit endpoint expressions for correct connectivity analysis.
+- Preserved the evidence boundary: topology does not prove traversal direction, placed portal existence, actor permission, collision/navigation, safe physical egress or runtime behavior.
+
+**Source-owner findings/corrections:**
+- Catalog §18.11 distinguishes semantic graph edges from placed portals with valid access state and collision/navigation/egress evidence.
+- Building §§8 and 10 separate canonical access state from animation and require explicit traversal/navigation links. Null access condition remains unspecified, not open/public; RESTRICTED remains an annotation, not an invented lock/key/tool rule.
+- Actor Profile and level-brief geometry contracts require measured actor envelopes, door/corridor clearance, approach, turning, stair and return-route evidence. Proposed margins/dimensions remain unapproved pending profile-owner review and versioned blockout testing.
+- Building §17 and Save/Load ownership align on exact building/version identity, authoritative portal/damage deltas, owner-separated loot references, restore ordering and idempotency. Animation, camera fade and derived navigation caches remain transient.
+- QA §13.3 provides 18 BLD-ACCESS archetype cases and eight BLD-PERSIST global cases; none was executed. MVP remains unchanged.
+- Expanded the audit source list and added cross-source owner reconciliation plus independent static recomputation. No graph, portal, access state, lock requirement, alternate exit, dimension, save schema, MVP or Canon decision changed.
+
+**Commits:**
+- 15b68ca100b9ffc56f956bb8471f863d2ba6e6b6 — portal/access/egress audit source-owner reconciliation.
+- ac62e7a526838f3a25a861296a6ab7c44df637c2 — W7 §137 source-owner review record.
+- 607b790b9037dd79fca1509ea2b083b0fbf28fa9 — Audit §161 source-owner review record.
+
+**Review progress:** 6/6 post-historical-56-file documents reviewed at source-content level. No post-baseline building audit remains.
+
+**W7.5 remains 2/3; total remains 99/100.** All six source-owner reviews are documentation/static-analysis work only. No physical blockout, Godot/Python execution, collision/navigation bake, actor traversal, door interaction, save/load, playtest or performance benchmark occurred. The final review does not itself satisfy the outstanding W7.5 evidence gate.
+
+**Next bounded unit:** reconcile the six completed post-baseline source reviews against W7.5's remaining evidence criterion and the overall GDD completion audit. Identify the exact missing artifact/validation required for the final W7.5 point; do not claim 100/100 from documentation-only reviews or fabricate runtime evidence.
