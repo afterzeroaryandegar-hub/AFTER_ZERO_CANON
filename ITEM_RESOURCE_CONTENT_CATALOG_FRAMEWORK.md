@@ -239,7 +239,7 @@ If both are used, their relationship must be explicit. Avoid two independent bar
 
 Perishable items require one authoritative owner for freshness/degradation state, storage effects, time basis and contamination/quality where implemented.
 
-Inventory owns the authoritative condition/quality state of each physical item instance or stack, whether carried or stored. Economy/Storage owns site-stock accounting, storage location, reservation/transfer records and spoilage scheduling; it may request a condition/freshness transition through the Inventory transaction boundary, but must not maintain a second condition value or parallel clock. Food production and UI consume the authoritative state.
+For perishable food batches, Economy/Storage owns the authoritative batch freshness/safety state, accumulated exposure, storage-rate calculation and spoilage transition, regardless of whether the batch is site-stored, player-carried or in transit. It advances that state from the single authoritative SimulationClock. Inventory owns physical item/stack quantity, custody and non-food item-instance condition; carried food stores a reference to the Economy-owned batch state and must not create, reset, independently advance or duplicate freshness/quality state. Economy/Storage commits freshness transitions through the appropriate inventory/economy transaction boundary. Food production and UI consume the authoritative batch state. This distinction prevents a second freshness clock while preserving Inventory's authority over physical custody and non-food condition.
 
 ### 7.4 No hidden degradation
 
