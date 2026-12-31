@@ -945,7 +945,7 @@ Before assignment/start and whenever a task resumes, a worker changes, or a mate
 
 All required gates must pass. A failed or unresolved gate blocks start/resume and identifies the owning system; no input is consumed and no output is created. Reassignment performs a fresh check. Work-order progress may follow a worker handoff only where the task contract allows it; personal skill, knowledge, condition and learning progress never transfer. Skill and physical-condition effects are applied separately and once.
 
-Crafting §6.3 applies this to work orders. Community §9.3.2 applies it to delegated tasks. Progression §11.5 defines the shared contract and adds a QA case.
+Crafting §6.3 applies this to work orders. Community §9.3.2 applies it to delegated tasks. Progression §11.6 defines the shared task-readiness contract and adds a QA case.
 
 **Validation boundary:** static cross-domain readiness and ownership review only. No scheduler, worker simulation, inventory reservation, condition calculation, work-order execution, save/load or runtime test was run. Numeric thresholds and handoff policy remain OPEN; MVP 0.1 unchanged.
 
