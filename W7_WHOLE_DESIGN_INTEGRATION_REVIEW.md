@@ -1996,11 +1996,11 @@ A targeted review of the seven filenames identified by the current root-inventor
 
 ## 131. W7.5 independent closure review — current authority, open-question and historical-status reconciliation (2026-12-31)
 
-### 1. Current criterion state and historical-record handling
+### Current criterion state and historical-record handling
 
 The controlling current score is W1 10/10, W2 15/15, W3 20/20, W4 15/15, W5 15/15, W6 10/10 and W7 14/15: **99/100**. W4.2 is CLOSED 3/3 (W7 §129; Audit §154), W7.1 is CLOSED 3/3 (W7 §126 and the current 62-file classification in §§130–131), and W7.5 remains OPEN 2/3. The older score snapshots and interim status statements in §§91–124 are retained as dated historical work records; they are not current status projections and must not override the current criterion table in §89 or the later closure entries §§126, 129–131. In particular, old references to W4.2/W7.1 as open and old totals of 97/100 or 98/100 are superseded snapshots.
 
-### 2. Open-question and approval-authority reconciliation
+### Open-question and approval-authority reconciliation
 
 The current `OPEN_QUESTIONS.md` states that no immediate blocking Product Owner question has been identified. Its remaining entries were classified against `DECISIONS.md` and the current design/production boundary:
 
@@ -2016,7 +2016,7 @@ The current `OPEN_QUESTIONS.md` states that no immediate blocking Product Owner 
 
 The delegated design/production tasks in `OPEN_QUESTIONS.md` §§2–3 are therefore not reclassified as new Product Owner questions or silently erased. They remain visible as later work. Proposed recommendations remain Proposed until the Product Owner reviews and explicitly approves them under `DECISIONS.md` governance.
 
-### 3. Authority and status cross-check
+### Authority and status cross-check
 
 - `DECISIONS.md` remains the approval log; no pending proposal in a specialist document is promoted by this review.
 - `MVP.md` remains the sole MVP 0.1 scope authority; no full-game proposal or production brief expands it.
@@ -2025,7 +2025,7 @@ The delegated design/production tasks in `OPEN_QUESTIONS.md` §§2–3 are there
 - `OPEN_QUESTIONS.md` correctly distinguishes no immediate Product Owner blocker from delegated design/production work; O-002/O-003 remain technical/operational open decisions, not hidden product-scope changes.
 - The current status projection remains 99/100 with W7.5 2/3 in `GDD.md`, `README.md` and `PRODUCTION_READINESS_AND_REMAINING_WORK_REPORT.md`; the current criterion table is §89, not the older snapshots retained in this ledger.
 
-### 4. W7.5 acceptance checklist — documentary scope
+### W7.5 acceptance checklist — documentary scope
 
 | Acceptance condition | Result | Evidence / limitation |
 |---|---|---|
@@ -2037,7 +2037,7 @@ The delegated design/production tasks in `OPEN_QUESTIONS.md` §§2–3 are there
 | Current score/status projections reconciled without overwriting history | PASS | W7 §89/§131 and current top-level projections |
 | Independent source-owner review of every substantive current specialist paragraph and all current use-sites | **NOT YET DEMONSTRATED** | Existing W7.1 closure evidence is a 56-file inventory/selected reference and owner crosswalk. The six later files have since received individual source-content reviews recorded in W7 §§132–137 and Audit §§156–161; however, the earlier 56 files have not been freshly re-reviewed paragraph by paragraph in this final pass, and an exhaustive current use-site classification is not yet demonstrated. This is broader than filename classification and must not be falsely claimed. |
 
-### 5. W7.5 disposition
+### W7.5 disposition
 
 This pass closes the current status, inventory, authority and open-question reconciliation. It does **not** claim a fresh exhaustive paragraph-by-paragraph source review across all 62 Markdown files. The remaining W7.5 point cannot be awarded solely for a consistent score table or a self-authored checklist. W7.5 remains **2/3**, total documented design coverage remains **99/100**, and Full Game Design remains OPEN pending the genuinely independent assurance evidence identified above. This remaining documentary review is not a request to run Godot, Python, GDScript, runtime, save/load, balance or production tests. No Canon, MVP, save-schema or Proposed numeric value was changed or promoted.
 
