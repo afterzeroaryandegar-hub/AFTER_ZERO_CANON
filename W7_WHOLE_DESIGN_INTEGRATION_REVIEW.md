@@ -2324,3 +2324,14 @@ Existing ownership boundaries are consistent: trade agreement owns commercial te
 A bounded specification gap remained in the explicit transaction gates between accepted quote, stale-term revalidation, source reservation, dispatch, partial accepted delivery and credit settlement. Economy §10.7 now defines those gates, including stable obligation/transaction identity, settlement only against evidenced fulfillment, in-transit remainder handling and append-only compensation/dispute events. QA §6.8 adds Proposed full-product tests TRADE-TXN-001..003.
 
 No currency, price, value, barter rule, Canon, MVP or save schema changed. No tests were executed. This bounded review does not complete the exhaustive 62-file paragraph-level source-owner/use-site assurance. W7.5 remains 2/3; coverage remains 99/100.
+
+
+## 156. W7.5 bounded community reserve, allocation and rationing review (2026-12-31)
+
+Reviewed FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md §§5.2–5.5/14.1/19, ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md §§12.1–12.5/17.1–17.4, CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§4.1/5.9 and WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §§7.1–7.3/17.2–17.3.
+
+The existing ownership model is consistent: Community/Faction owns policy, priorities, authority, support obligations and rationale; Economy/Storage owns physical site stock, reservations, custody and transaction execution; Survival owns needs/effects; Regional Simulation owns aggregate activity rather than a local stock ledger. The community's stock/coverage records are projections and reservation references, not an independent physical quantity ledger.
+
+The bounded gap was the missing end-to-end transaction contract between a community policy allocation and owner-committed reservation, issue, release and consumption. Economy §12.5 now specifies authorization, reserve override evidence, owner-side validation, one reservation identity, fulfil/release, rationing provenance and replay/restore reconciliation. QA §6.9 adds Proposed full-product tests RESERVE-TXN-001..003.
+
+The existing two-day protected reserve, three-day operating target, tradeability only above four days, and Critical/Strained/Stable coverage bands are unchanged. No physical stock, FDSU/WDSU coefficient, Canon, MVP or save schema changed. No tests were executed. This bounded review does not complete the exhaustive 62-file paragraph-level source-owner/use-site assurance. W7.5 remains 2/3; coverage remains 99/100.
