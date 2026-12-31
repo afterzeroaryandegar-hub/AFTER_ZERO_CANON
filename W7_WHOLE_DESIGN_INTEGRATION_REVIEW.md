@@ -2402,3 +2402,47 @@ Completed a full 221-line review of AUDIO_MUSIC_SOUND_DESIGN_BIBLE.md. Its heade
 **Correction made:** aligned §6's legacy World Effects mix-group label with the controlling Soundscape/UX Effects player-facing category and clarified that Combat/Infected may be internal sub-buses, not mandatory extra sliders. No new mix control or audio behavior was created.
 
 **Disposition:** no further material conflict, stale gameplay rule, duplicated ownership or missing QA trace found. The legacy status and detailed-document supremacy are retained. No Canon, MVP, gameplay hearing range, sound stimulus, music rule, save schema, production asset, budget or runtime capability changed. Static review only; no audio playback, Godot import, mixing, perception, licensing or performance test was run. This is the fourth complete file in the 62-file W7.5 assurance effort; W7.5 remains 2/3 and design coverage remains 99/100.
+
+## 162. Audio, Music & Soundscape Bible source-owner/use-site review (2026-12-31)
+
+Reviewed all 800 lines of `AUDIO_MUSIC_SOUNDscape_BIBLE.md` against GDD §14 and approved movement/camera direction; Actor Movement Contract §§2–3; Zombie AI hearing/perception; Vehicle stimulus ownership; Environment weather/masking; UX audio/accessibility; Save/Load and Preferences ownership; Art production standards; and QA §12.
+
+**Disposition:** audio presentation and gameplay stimulus remain correctly separate. Movement, combat, building, vehicle, weather and AI owners emit/consume authoritative events; mix, playback, mute, voice stealing, variants and emitter recreation cannot alter stimulus identity or strength. Music remains cinematic but non-continuous; silence is valid. Four-area ambience, subtitle/dialogue ownership, player-facing bus controls, asset provenance/commercial rights, target-machine profiling and the narrow MVP essential-audio boundary reconcile. QA §12 explicitly uses this file as the detailed audio authority.
+
+**Correction:** two movement descriptions incorrectly treated Run as an established player capability. Aligned §2.1 and §7.2 to the Actor Contract's walk/fast/stealth modes; Run-specific sound coverage remains conditional on separate approval. Zombie slow-walk/no-run restrictions remain unchanged. No gameplay hearing threshold, sound strength, audio asset ID, MVP feature or save field changed.
+
+No audio assets, playback, Godot import, mix, perception, licensing or performance tests were executed.
+
+## 163. 18-archetype building graph/blockout readiness audit source-owner review (2026-12-31)
+
+Reviewed all 177 lines of `BUILDING_ARCHETYPE_BLOCKOUT_READINESS_AUDIT.md`, including its graph topology/optional-node findings and 18-row readiness register. Cross-checked the level-design briefs, graph catalog, Building Access/Destruction, Actor Movement Contract and QA §13.2.
+
+**Disposition:** 18 unique graph definitions and IDs; one explicit exterior ingress edge per template; 18/18 mandatory topologies connected after stable per-unit expansion; 17/18 full candidate-node sets connected because the farmstead's isolated optional utility candidate is explicitly excluded from v1. Yard/site endpoints remain distinct from interior rooms. Four semantic room-role decisions, the large-shell envelope/room distinction, watch-post composition and apartment lower-variant gap are correctly recorded as pre-blockout gates, not silent edits. The 18 BLD-GRAPH cases exist in QA §13.2.
+
+No graph JSON, node, edge, archetype, room role, dimensions, placed geometry or MVP scope changed. Static graph/document review only; no blockout, collision, navigation, camera, save/restore or runtime test.
+
+## 164. Building camera, lighting, visibility and occlusion audit source-owner review (2026-12-31)
+
+Reviewed all 217 lines of `BUILDING_CAMERA_LIGHTING_VISIBILITY_AUDIT.md` against Actor Movement camera direction, Art Bible, Technical Architecture, Environment/Weather, UX accessibility, building graph/level briefs and QA §13.5.
+
+**Disposition:** presentation visibility remains distinct from AI line of sight, interaction eligibility, collision/navigation, sound propagation and discovery. The 360-degree rotation/zoom evidence requirement follows approved camera direction; perspective Camera3D remains the technical first-implementation baseline with projection configurable for visual comparison. No floor assignment or vertical-transition records exist in the v1 graph JSON; floor caps do not prove authored floors. Lighting scenarios, smallest semantic occluders, accessibility/value contrast and target-hardware evidence are properly Proposed. QA §13.5 provides 18 archetype and 18 global CAMVIS cases.
+
+No camera, lighting, exposure, occlusion, floor, graph, MVP or Canon value changed. No scene/render/camera/AI/performance or accessibility runtime test was executed.
+
+## 165. Fixture, interaction-anchor and module-placement readiness audit source-owner review (2026-12-31)
+
+Reviewed all 222 lines of `BUILDING_FIXTURE_INTERACTION_ANCHOR_AUDIT.md` against Building §§11/17/23–25, level briefs and graph/anchor catalog, Construction, Technical Architecture, UX, Content Identity, Save/Load and QA §13.4.
+
+**Disposition:** 20 proposed module-host bindings are distinct from fixture definitions, semantic anchors and placed anchor instances. Eighteen fixed-host bindings resolve to declared graph/local-key expressions; two polymorphic defense bindings correctly await an authored perimeter segment or compatible existing portal. All remain Proposed; all 18 placed-anchor ledger rows remain EVIDENCE_NOT_LINKED. Anchor presence does not grant capacity or consume materials. Interaction candidate discovery/arbitration still lacks a single concretely assigned implementation owner and tie-break/hysteresis decision; the audit correctly leaves this as an open implementation/acceptance gap rather than assigning it to UI or fixture scripts. QA §13.4 contains the 18 archetype and 14 global cases.
+
+No binding, anchor, capacity, transform, interaction radius, graph, save schema or MVP requirement changed. No placement, reachability, transaction or persistence runtime test was executed.
+
+## 166. Building, Interior Access & Partial Destruction design source-owner/use-site review (2026-12-31)
+
+Reviewed all 773 lines of `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md` against GDD/DECISIONS/MVP, Technical Architecture, Content Identity, Save/Load typed schemas and owner registry, Building graph/anchor audits and level briefs, Construction, Inventory/Loot, Camera/Visibility, Audio/Perception, Environment, UX and QA.
+
+**Disposition:** the 18-archetype boundary, stable building/child identity tuple, floor/room/portal hierarchy, canonical access state versus animation presentation, zombie prohibition on window entry, semantic occlusion separation, bounded damage, owner-specific repair/construction, deterministic restore, low-cost performance discipline and explicit MVP deferrals reconcile. Building/World owns placed building identity and committed structural/portal/fixture state; Construction owns project/module/work/repair state; Inventory/Loot owns physical container contents; Narrative owns quest/event truth.
+
+**Correction:** §17.1–§17.2 previously proposed an independent `room_deltas[]` and separate door/window/destruction arrays, while Save/Load `BuildingStateRecordV1` defines only `building_instance_id`, `building_definition_ref`, `portal_state[]`, `fixture_state[]` and `building_structural_delta[]`. Aligned the building proposal to that typed owner schema, removed the unowned room ledger, and clarified that quest truth and Construction work-state are not duplicated in BuildingState. This is a documentation reconciliation; no Save/Load schema or implementation was changed.
+
+MVP remains limited to the small neighborhood, home/safehouse, a few buildings, basic doors/containers and necessary session persistence. No general destruction, systemic multi-floor simulation or broad building catalog was added. No Canon, MVP or implementation change. Static review only; no Godot, Python, save/restore, collision/navigation, destruction or performance test.
