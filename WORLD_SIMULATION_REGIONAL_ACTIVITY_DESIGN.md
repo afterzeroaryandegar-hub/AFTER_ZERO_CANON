@@ -388,6 +388,71 @@ Every activity needs:
 
 An activity must not be marked successful if its required participants, resources, access, or capabilities were unavailable.
 
+### 12.1 Persistent regional activity and shipment identity — PROPOSED
+
+- Regional summaries are projections of authoritative domain records, not independent copies of inventory, character, vehicle, community or district state. A regional update may change only fields owned by the domain that commits the underlying event.
+- Persistent activity, shipment, route commitment, encounter and regional event records require stable owner-scoped identities. Their IDs must not be derived from district labels, display text, array order, simulation tick, runtime node IDs or current coordinates.
+- A shipment has one stable shipment/transfer identity, a source-release transaction, one authoritative in-transit custody state at a time, and destination delivery/return/loss outcomes. Logistics owns the shipment record and cargo-manifest reference list, not a second quantity ledger. Each manifest line resolves to the exact Inventory stack/cargo custody record or Economy/Storage site-stock lot and quantity. Inventory owns physical item/stack quantity and custody while player- or vehicle-carried/in transit; Economy/Storage owns site stock, reservations and source/destination accounting; Vehicle owns only its physical vehicle state and derived load summary. A delivery/partial-delivery/return/loss transition uses the common transaction envelope and stable idempotency key; each committed quantity moves once. Goods are never counted at origin, in transit and destination simultaneously.
+- Local player-controlled travel and abstract regional travel are mutually exclusive modes for a single journey identity. A fidelity transition preserves journey identity, elapsed progress, route decision, cargo custody and committed outcome; it cannot restart, duplicate or complete the journey twice.
+- Regional event/activity definition version, persistent event-record schema, route/region definition version, world-generation revision and game build are distinct. Required unresolved journey, shipment, owner or destination references fail closed; optional presentation/rumor references may be skipped only under a declared deterministic policy.
+- Deterministic macro simulation must record sufficient cause, time basis, inputs and committed result to prevent repeated evaluation from applying the same production, loss, delivery, threat or relationship consequence twice.
+
+### Bounded shipment and manifest lifecycle — PROPOSED
+
+A shipment is one logical origin-to-destination custody operation; its shipment_id is distinct from journey_id, vehicle instance ID, trade-agreement ID and every transaction ID. A shipment has one active journey reference at a time. A journey may carry multiple shipment manifests subject to carrier capacity. Multi-leg transshipment, relay depots and autonomous freight-network routing are outside this bounded baseline.
+
+A manifest is a set of reference lines, not a second inventory. Each line resolves to one exact source lot/stack/cargo record, item definition/version, quantity/unit and condition/batch reference where applicable. The same quantity cannot be referenced by two active shipments. The vehicle stores only shipment/manifest references and a derived load summary.
+
+**Lifecycle:**
+1. **Prepared:** shipment terms, origin, destination, carrier/receiver and manifest lines are recorded; no stock has moved.
+2. **Reserved:** each source quantity is reserved by its owner; source stock remains at origin but is unavailable for other use.
+3. **In Transit:** source release and custody transfer have committed once; physical cargo is held by the named carrier/Inventory custody record and is no longer available at origin.
+4. **Partially Delivered:** one or more delivery portions have committed, while other declared quantity remains in transit or has a recorded exception.
+5. **Delivered:** all declared quantity has been delivered and credited to the destination exactly once.
+6. **Returned / Lost:** all remaining quantity has a committed return or causally supported loss disposition. If some quantity was already delivered, the shipment closes as **Partially Settled** with each portion's outcome preserved.
+7. **Cancelled:** permitted only before any source release. After dispatch, cancellation requires a return, loss or other explicit custody disposition; it cannot erase in-transit goods.
+
+For each manifest line, the declared quantity must reconcile across unreserved, reserved, in-transit, delivered, returned and lost portions in the owning stock/custody records. Shipment aggregate status is derived from these line outcomes, not maintained as a second independent quantity counter. A partial delivery creates a stable delivery transaction for the exact portion; it reduces in-transit custody and credits one destination once. Remaining quantity stays in transit until another delivery or an explicit return/loss transaction. Replaying any portion transaction returns its committed result and cannot credit it twice. Delay and diversion are journey/route conditions, not new cargo quantities or terminal shipment states.
+
+**Ownership:** Economy/Storage validates and commits site-stock reservations/debits/credits; Inventory owns physical stack quantity and custody while carried or in transit; Logistics owns shipment/manifest lifecycle and transition provenance; Vehicle owns physical vehicle state and capacity; World/District owns route topology; Trade owns agreement terms and obligations. Required source, destination, carrier, route and manifest references fail closed. A missing optional presentation reference cannot block or mutate physical custody.
+
+This is a minimal Proposed contract, not a distributed freight simulator. Exact serialized fields, line-allocation schema and transaction protocol remain implementation design work and must be failure-tested before runtime claims.
+
+### 12.2 Manifest-line contract and custody transaction sequence — PROPOSED
+
+The following is a logical contract, not a frozen serialized schema.
+
+**Shipment header references:**
+- world identity and stable shipment_id, plus the Logistics record-schema version;
+- one exact source owner/stock reference and one destination owner/location reference;
+- one carrier reference and, after dispatch, at most one active journey_id;
+- optional trade_agreement reference where a commercial agreement exists;
+- a collection of stable manifest-line keys unique within this shipment.
+
+**Each manifest line identifies:**
+- stable line key scoped to shipment_id (never array order);
+- exact item definition ID and definition_version;
+- positive declared quantity and unit;
+- one exact source lot/stack/cargo reference;
+- condition, quality, freshness or provenance reference where that item requires it;
+- source reservation and release transaction references after those operations commit;
+- current in-transit custody reference after dispatch;
+- committed delivery, return or loss transaction references for any settled portions.
+
+The declared quantity is the shipment commitment, not a second stock ledger. Delivered, returned, lost and remaining quantities are derived from committed participant transaction results; do not persist independent mutable counters in the manifest. If one item is drawn from multiple source lots/stacks, create separate manifest lines. A shipment has one destination and one active carrier/journey at a time; a different destination or multi-leg transshipment requires a separate shipment or a later approved design.
+
+**Transaction sequence:**
+1. **Prepare:** Logistics validates required identities, source availability, destination, carrier, route compatibility, item definition/version, quantity/unit and capacity. Creating a prepared record does not move stock.
+2. **Reserve:** Economy/Storage reserves site stock, or Inventory reserves carried cargo, using a stable transaction identity. The quantity remains at its source but is unavailable to competing operations.
+3. **Dispatch:** the source owner commits release/debit once; Inventory commits physical in-transit custody once; Logistics records In Transit only after participant results reconcile. Vehicle state changes only through its own owner and references the manifest.
+4. **Partial/full delivery:** validate exact in-transit custody, destination permission and capacity. One stable delivery transaction commits the exact portion; Inventory releases in-transit custody and Economy/Storage or Inventory credits the one destination. Logistics records the committed result. Replays return that result.
+5. **Return/loss:** return requires a valid receiving destination and a custody-credit transaction. Loss requires a supported causal event and an explicit terminal transaction; no silent deletion.
+6. **Cancel:** before source release, abort and release reservations. After source release, cancellation alone is invalid; all remaining quantity must be delivered, returned or causally recorded lost.
+
+A multi-owner operation follows Matrix §5.9: each participant validates and commits only its own domain state under the shared transaction identity. Logistics must not mark a shipment transition committed until all required participant results reconcile. Interrupted validated operations enter the declared recovery path; retries inspect the durable result before any write. This does not mandate a distributed transaction framework.
+
+All required source, destination, item/version, custody and carrier references fail closed. Optional trade, rumor or presentation references may be absent only under their declared policy.
+
 ## 13. Proposed regional activity patterns
 
 The following 18 patterns are an initial design pool, not a production quota. All are PROPOSED. They do not assert that any named faction, settlement, character, or location exists.
@@ -826,67 +891,3 @@ This specification is ready for detailed systems review when:
 
 ---
 
-## 12.1 Persistent regional activity and shipment identity — PROPOSED
-
-- Regional summaries are projections of authoritative domain records, not independent copies of inventory, character, vehicle, community or district state. A regional update may change only fields owned by the domain that commits the underlying event.
-- Persistent activity, shipment, route commitment, encounter and regional event records require stable owner-scoped identities. Their IDs must not be derived from district labels, display text, array order, simulation tick, runtime node IDs or current coordinates.
-- A shipment has one stable shipment/transfer identity, a source-release transaction, one authoritative in-transit custody state at a time, and destination delivery/return/loss outcomes. Logistics owns the shipment record and cargo-manifest reference list, not a second quantity ledger. Each manifest line resolves to the exact Inventory stack/cargo custody record or Economy/Storage site-stock lot and quantity. Inventory owns physical item/stack quantity and custody while player- or vehicle-carried/in transit; Economy/Storage owns site stock, reservations and source/destination accounting; Vehicle owns only its physical vehicle state and derived load summary. A delivery/partial-delivery/return/loss transition uses the common transaction envelope and stable idempotency key; each committed quantity moves once. Goods are never counted at origin, in transit and destination simultaneously.
-- Local player-controlled travel and abstract regional travel are mutually exclusive modes for a single journey identity. A fidelity transition preserves journey identity, elapsed progress, route decision, cargo custody and committed outcome; it cannot restart, duplicate or complete the journey twice.
-- Regional event/activity definition version, persistent event-record schema, route/region definition version, world-generation revision and game build are distinct. Required unresolved journey, shipment, owner or destination references fail closed; optional presentation/rumor references may be skipped only under a declared deterministic policy.
-- Deterministic macro simulation must record sufficient cause, time basis, inputs and committed result to prevent repeated evaluation from applying the same production, loss, delivery, threat or relationship consequence twice.
-
-### Bounded shipment and manifest lifecycle — PROPOSED
-
-A shipment is one logical origin-to-destination custody operation; its shipment_id is distinct from journey_id, vehicle instance ID, trade-agreement ID and every transaction ID. A shipment has one active journey reference at a time. A journey may carry multiple shipment manifests subject to carrier capacity. Multi-leg transshipment, relay depots and autonomous freight-network routing are outside this bounded baseline.
-
-A manifest is a set of reference lines, not a second inventory. Each line resolves to one exact source lot/stack/cargo record, item definition/version, quantity/unit and condition/batch reference where applicable. The same quantity cannot be referenced by two active shipments. The vehicle stores only shipment/manifest references and a derived load summary.
-
-**Lifecycle:**
-1. **Prepared:** shipment terms, origin, destination, carrier/receiver and manifest lines are recorded; no stock has moved.
-2. **Reserved:** each source quantity is reserved by its owner; source stock remains at origin but is unavailable for other use.
-3. **In Transit:** source release and custody transfer have committed once; physical cargo is held by the named carrier/Inventory custody record and is no longer available at origin.
-4. **Partially Delivered:** one or more delivery portions have committed, while other declared quantity remains in transit or has a recorded exception.
-5. **Delivered:** all declared quantity has been delivered and credited to the destination exactly once.
-6. **Returned / Lost:** all remaining quantity has a committed return or causally supported loss disposition. If some quantity was already delivered, the shipment closes as **Partially Settled** with each portion's outcome preserved.
-7. **Cancelled:** permitted only before any source release. After dispatch, cancellation requires a return, loss or other explicit custody disposition; it cannot erase in-transit goods.
-
-For each manifest line, the declared quantity must reconcile across unreserved, reserved, in-transit, delivered, returned and lost portions in the owning stock/custody records. Shipment aggregate status is derived from these line outcomes, not maintained as a second independent quantity counter. A partial delivery creates a stable delivery transaction for the exact portion; it reduces in-transit custody and credits one destination once. Remaining quantity stays in transit until another delivery or an explicit return/loss transaction. Replaying any portion transaction returns its committed result and cannot credit it twice. Delay and diversion are journey/route conditions, not new cargo quantities or terminal shipment states.
-
-**Ownership:** Economy/Storage validates and commits site-stock reservations/debits/credits; Inventory owns physical stack quantity and custody while carried or in transit; Logistics owns shipment/manifest lifecycle and transition provenance; Vehicle owns physical vehicle state and capacity; World/District owns route topology; Trade owns agreement terms and obligations. Required source, destination, carrier, route and manifest references fail closed. A missing optional presentation reference cannot block or mutate physical custody.
-
-This is a minimal Proposed contract, not a distributed freight simulator. Exact serialized fields, line-allocation schema and transaction protocol remain implementation design work and must be failure-tested before runtime claims.
-
-### 12.2 Manifest-line contract and custody transaction sequence — PROPOSED
-
-The following is a logical contract, not a frozen serialized schema.
-
-**Shipment header references:**
-- world identity and stable shipment_id, plus the Logistics record-schema version;
-- one exact source owner/stock reference and one destination owner/location reference;
-- one carrier reference and, after dispatch, at most one active journey_id;
-- optional trade_agreement reference where a commercial agreement exists;
-- a collection of stable manifest-line keys unique within this shipment.
-
-**Each manifest line identifies:**
-- stable line key scoped to shipment_id (never array order);
-- exact item definition ID and definition_version;
-- positive declared quantity and unit;
-- one exact source lot/stack/cargo reference;
-- condition, quality, freshness or provenance reference where that item requires it;
-- source reservation and release transaction references after those operations commit;
-- current in-transit custody reference after dispatch;
-- committed delivery, return or loss transaction references for any settled portions.
-
-The declared quantity is the shipment commitment, not a second stock ledger. Delivered, returned, lost and remaining quantities are derived from committed participant transaction results; do not persist independent mutable counters in the manifest. If one item is drawn from multiple source lots/stacks, create separate manifest lines. A shipment has one destination and one active carrier/journey at a time; a different destination or multi-leg transshipment requires a separate shipment or a later approved design.
-
-**Transaction sequence:**
-1. **Prepare:** Logistics validates required identities, source availability, destination, carrier, route compatibility, item definition/version, quantity/unit and capacity. Creating a prepared record does not move stock.
-2. **Reserve:** Economy/Storage reserves site stock, or Inventory reserves carried cargo, using a stable transaction identity. The quantity remains at its source but is unavailable to competing operations.
-3. **Dispatch:** the source owner commits release/debit once; Inventory commits physical in-transit custody once; Logistics records In Transit only after participant results reconcile. Vehicle state changes only through its own owner and references the manifest.
-4. **Partial/full delivery:** validate exact in-transit custody, destination permission and capacity. One stable delivery transaction commits the exact portion; Inventory releases in-transit custody and Economy/Storage or Inventory credits the one destination. Logistics records the committed result. Replays return that result.
-5. **Return/loss:** return requires a valid receiving destination and a custody-credit transaction. Loss requires a supported causal event and an explicit terminal transaction; no silent deletion.
-6. **Cancel:** before source release, abort and release reservations. After source release, cancellation alone is invalid; all remaining quantity must be delivered, returned or causally recorded lost.
-
-A multi-owner operation follows Matrix §5.9: each participant validates and commits only its own domain state under the shared transaction identity. Logistics must not mark a shipment transition committed until all required participant results reconcile. Interrupted validated operations enter the declared recovery path; retries inspect the durable result before any write. This does not mandate a distributed transaction framework.
-
-All required source, destination, item/version, custody and carrier references fail closed. Optional trade, rumor or presentation references may be absent only under their declared policy.
