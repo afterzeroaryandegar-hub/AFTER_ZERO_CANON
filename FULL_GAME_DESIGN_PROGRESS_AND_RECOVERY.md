@@ -6103,3 +6103,23 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **W7.5 remains 2/3; total remains 99/100.** All six source-owner reviews are documentation/static-analysis work only. No physical blockout, Godot/Python execution, collision/navigation bake, actor traversal, door interaction, save/load, playtest or performance benchmark occurred. The final review does not itself satisfy the outstanding W7.5 evidence gate.
 
 **Next bounded unit:** reconcile the six completed post-baseline source reviews against W7.5's remaining evidence criterion and the overall GDD completion audit. Identify the exact missing artifact/validation required for the final W7.5 point; do not claim 100/100 from documentation-only reviews or fabricate runtime evidence.
+
+
+### Checkpoint DG-10 — W7.5 final closure review, six-file source-evidence reconciliation (2026-12-31)
+
+**Review scope:** reconcile W7.5 §131's outstanding assurance condition with the six post-historical-56-file documents now individually source-reviewed; recheck current score/status projections and preserve the distinction between documentation coverage and production evidence.
+
+**Findings:**
+- All six post-baseline documents have completed bounded source-content reviews against their declared owners, cross-system contracts, QA evidence and MVP boundary: Actor Profile, current Audio Soundscape Bible, and four focused building audits. Records are W7 §§132–138 and Audit §§156–162.
+- Corrected the outdated W7 §131 checklist explanation: the six newer files no longer have only role classification; they have individual source-owner reviews. The full 62-file assurance condition remains NOT YET DEMONSTRATED because the historical 56-file scan did not inspect every substantive paragraph and all current use-sites.
+- Independently rechecked current status projections: GDD, README, Production Readiness, Open Questions and W7's current criterion table consistently report 99/100, W4.2 3/3, W7.1 3/3 and W7.5 2/3. Historical score snapshots remain historical and are not current projections. MVP remains approved and unchanged; P1–P5 remain not started/not verified and MVP 0.1 is not implemented.
+- Confirmed the current 62-file tree inventory remains distinct from the historical 56-file reference scan. No claim is made that the historical 464 section endpoints / 92 local links were rerun against the 62-file package.
+- No Canon, MVP, save-schema or Proposed numeric/content decision changed. No Godot, Python, runtime, save/load, balance or production test was run.
+
+**Commits:**
+- c58c5cc14dc9b94be64f0ada618b9e84607147b7 — W7 §131 evidence correction and §138 six-file source-review reconciliation.
+- d7aa13433ac8a3ecf6f659895b0b1cb80d84add4 — Audit §162 six-file evidence reconciliation.
+
+**Current W7.5 state:** 2/3; total documented design coverage 99/100. Six post-baseline documents are source-reviewed; the remaining assurance gap is the fresh independent review of substantive paragraphs and current use-sites across the earlier 56-file package.
+
+**Next bounded unit:** begin the current-package use-site/reference assurance pass on the 56-file historical set. Revalidate local links and numbered section references where current content has changed; reconcile cross-system ownership and state-transition statements against GDD, DECISIONS, MVP, the ownership matrix and Save/Load. Keep the 56-file historical metrics clearly labeled until the new scan is complete; do not claim W7.5 closure from metadata or heading scans alone.
