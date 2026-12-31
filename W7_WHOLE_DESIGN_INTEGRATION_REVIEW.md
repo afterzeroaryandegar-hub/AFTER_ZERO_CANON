@@ -2942,3 +2942,38 @@ GDD generic player “run” wording in the movement/footstep passages was chang
 This five-file batch is **PASS with authority and status clarifications**. No MVP scope, test pass, runtime completion, product approval, release promise or Canon decision was added. Existing P0 evidence is historical; no new tests were run.
 
 **Validation:** full-file static review, section-heading order, owner/authority crosswalk, QA section-endpoint and test-ID mapping, current GitHub branch/commit metadata and P0 evidence-boundary reconciliation only. No Godot, Python, GDScript, build, benchmark, save/load, QA test or playtest was executed. W7.5 remains OPEN at 2/3 and documented design coverage remains 99/100 pending package-wide stable-ID occurrence/use-site classification, exhaustive current-62-file citation/section-endpoint reconciliation and remaining specialist/governance files.
+
+
+## 190. W7.5 current closeout evidence index, disposition matrix and withheld gates (2027-01-01)
+
+### Immutable evidence snapshot
+
+- Repository: `afterzeroaryandegar-hub/AFTER_ZERO_CANON`
+- Branch: `docs/documentation-organization-2026-12-29`
+- Evidence snapshot commit before this closeout-matrix append: `d06e57259a02993e7647654e37d06a8c285905ee`.
+- Root inventory: 62 Markdown files; inventory split and six post-historical-baseline additions are recorded in SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md §§8, 10–11.
+- Current 62-file structural evidence: this review §§163–167 (91 local Markdown links across seven link-bearing documents; all resolve; no duplicate numbered heading key after cross-level rescan). Section-reference evidence is bounded by §168 and the targeted current source-owner batches §§180–189; the historical 464-endpoint scan remains limited to the 56-file W7.1 snapshot.
+- Full source-owner review evidence: §§180–189; six post-baseline specialist/audit additions are individually covered in §§184–186; the remaining 35 specialist documents and core/operational sources are reconciled in the preceding review sections and the current batches.
+- Decision/approval evidence: DECISIONS.md, MVP.md, OPEN_QUESTIONS.md, W4_PRODUCT_OWNER_REVIEW_PACKET.md and W5_DIRECTOR_RECOMMENDATION_PACKET.md. P0 evidence is preserved in P0_EXECUTION_PLAN.md §§9–16.
+- The current closeout snapshot does not treat historical section 127/128 score statements (98/100, W4.2 2/3) as current: later documented reconciliation establishes W4.2 3/3, W7.1 3/3, W7.5 2/3 and total 99/100.
+
+### W7.5 acceptance matrix
+
+| Required closeout element | Current evidence | Status | Accountable owner / next action |
+|---|---|---|---|
+| Criterion-by-criterion evidence index with immutable source refs | Commit snapshot above; W7 §§163–189; current source files and audit/decision registers | <badge color="success">Assembled for independent review</badge> | Project Director maintains the index; independent reviewer verifies each cited source and criterion. |
+| Reproducible execution logs for required validator | `validate_gdd_content_crosswalks.py` blob `1a64308432ccbba4def80dbed02a8d64870028dc`; 18 Markdown inputs and four Proposed JSON exports; read-only file/JSON checks, no network/write behavior | <badge color="warning">Not run</badge> | Requires complete checkout and Python execution; capture exact command, stdout, stderr and exit code. This is a documentation crosswalk validator, not a gameplay/runtime test. |
+| Complete disposition of accepted/open/deferred items and approving authority | DECISIONS.md; OPEN_QUESTIONS.md; W4/W5 packets; Specialist Register §§5, 11; disposition summary below | <badge color="success">Recorded; reviewer verification pending</badge> | Product Owner retains approval authority; domain owners retain technical/production evidence ownership. |
+| Recorded independent reviewer conclusion against explicit acceptance tests | No external/independent review record exists in this chat; the authoring assistant cannot self-certify independence | <badge color="warning">Not performed</badge> | A separate reviewer (human or independently run Agency Agent) must issue PASS/FAIL/deferred findings against this matrix and immutable refs. |
+
+### Accepted, proposed, open and deferred disposition
+
+- **Approved product/authority decisions:** D-001–D-011 and D-014; MVP approval D-012; technology decision D-013; governance G-001–G-006. DECISIONS.md is the approval record. The user remains final Product Owner. P0 Foundation is COMPLETE only within P0_EXECUTION_PLAN.md's defined technical scope; it is not MVP 0.1 completion.
+- **Proposed, awaiting consolidated Product Owner review:** W4's eight content deliverable families and their bounded rosters/quantitative baselines; W5's eight recommendations (governance mapping, membership accounting, relationship visibility/diplomacy, barter, institutional continuity, population/reserve baseline, community UX hierarchy, full-game boundary); the seven named recurring character proposals; detailed faction/community governance; proposed recipes, items, buildings, vehicles, crops, animals, modules, endings, art/audio assets and localization. W4.2 is closed at design-coverage 3/3 only; no Proposed roster or number is thereby approved.
+- **Open operational decisions:** O-002 (free/accessible agent and orchestration approach) remains open; owner Product Owner/Project Director. O-003 (representative MVP benchmark on target hardware) remains open; owner Technical/QA. Neither is a current product-scope blocker.
+- **Open production/validation gates:** prototype-confirmed movement/collision/camera and pursuit behavior; placed building geometry, portal/room topology, module-anchor evidence and traversal clearance; deterministic seed/resource-path simulation; survival/combat/vehicle/crafting/economy balance; save/load/content-version compatibility; asset, audio, animation, licensing and localization production; full QA and performance evidence. Owners are the corresponding specialist source owners with QA/Technical coordination. These are not claims of missing product approval and are not to be marked complete from static documents.
+- **Deferred/out of current scope:** Android, multiplayer/co-op, online/cloud/account services and microtransactions (D-004/D-011); full community/faction simulation, advanced governance, full economy/vehicle/agriculture systems and final asset production are not MVP 0.1 commitments. A separate Run/Sprint capability remains conditional; current movement design is normal/fast/stealth. Zombie entry through windows is prohibited. No out-of-scope feature is implicitly authorized by this review.
+
+### Current disposition
+
+W7.1 remains 3/3; W4.2 remains 3/3; W7.5 remains 2/3; total documented design coverage remains **99/100**. The evidence index and disposition matrix are now prepared, but the validator execution log and separate independent reviewer conclusion are absent. The 100/100 point is therefore withheld. No Canon, MVP, save schema, release approval, Proposed status or implementation authorization is changed. No Python, Godot, GDScript, runtime, save/load, balance, geometry, playtest or benchmark was run for this matrix.
