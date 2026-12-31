@@ -1221,7 +1221,7 @@ Every catalog build should verify:
 - recipe references resolve;
 - weapon/ammunition compatibility resolves;
 - loot tables reference eligible catalog entries;
-- deprecated IDs are not newly emitted;
+- deprecated/retired IDs are not newly emitted except through an explicit approved compatibility path;
 - MVP-tagged entries are allowed by `MVP.md`.
 
 ### 16.2 Runtime transaction tests
