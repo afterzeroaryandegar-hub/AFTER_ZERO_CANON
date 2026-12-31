@@ -3325,3 +3325,60 @@ A targeted follow-up examined the two multi-floor-capable residential archetypes
 - The row-house stair correction is a source/export consistency fix to match already-authored “upper-floor variant only” intent.
 - The new floor rule is a Proposed documentation constraint. No floor assignments, vertical portal IDs, geometry, transforms, footprints, collision/navigation data or QA evidence were fabricated.
 - W4.2 remains 2/3; W7.5 remains 2/3; W7.1 remains 3/3; total remains **98/100 documented design coverage**. Multi-floor placed evidence remains open.
+
+
+## 138. Building profile room/portal envelope reconciliation (2026-12-31)
+
+### Count contract added to §18.10
+The profile table previously lacked an explicit rule for comparing room-count ranges with graph nodes and portal ranges with graph edges. Added a Proposed acceptance gate requiring a per-archetype node-count crosswalk that distinguishes functional rooms/areas, access/circulation spaces and exterior/site endpoints; captures optional-node scenarios; and states whether repeated-unit counts are per-unit or building-total. Exterior/site endpoints are excluded from interior-room counts. Portal envelopes are defined as exterior-to-interior access openings, not all internal graph edges. The v1 semantic graphs do not claim to contain every authored exterior door.
+
+### Graph inventory against profile envelopes
+
+| Building definition | Mandatory ROOM_NODE | Optional ROOM_NODE | Exterior/site endpoints | Exterior-access edges | All graph edges |
+|---|---:|---:|---:|---:|---:|
+| `building.def.residential.starting_home` | 4 | 1 | 0 | 1 | 5 |
+| `building.def.residential.community_shelter` | 7 | 0 | 0 | 1 | 7 |
+| `building.def.medical.small_center` | 6 | 1 | 0 | 1 | 7 |
+| `building.def.commercial.general_grocery` | 4 | 1 | 0 | 1 | 5 |
+| `building.def.industrial.main_workshop` | 6 | 0 | 0 | 1 | 6 |
+| `building.def.industrial.warehouse_storage` | 5 | 0 | 0 | 1 | 5 |
+| `building.def.industrial.municipal_utility` | 4 | 1 | 0 | 1 | 5 |
+| `building.def.outskirts.small_farmstead` | 5 | 1 | 1 | 1 | 7 |
+| `building.def.residential.detached_row_houses` | 4 | 2 | 0 | 1 | 6 |
+| `building.def.residential.small_apartment_block` | 7 | 1 | 0 | 1 | 8 |
+| `building.def.commercial.local_pharmacy` | 4 | 1 | 0 | 1 | 5 |
+| `building.def.commercial.hardware_general_goods` | 4 | 1 | 0 | 1 | 5 |
+| `building.def.commercial.small_service_office` | 4 | 2 | 0 | 1 | 6 |
+| `building.def.industrial.garage_vehicle_repair` | 4 | 1 | 1 | 1 | 6 |
+| `building.def.outskirts.agricultural_shed` | 4 | 1 | 0 | 1 | 5 |
+| `building.def.outskirts.roadside_service_stop` | 4 | 1 | 0 | 1 | 5 |
+| `building.def.security.small_watch_post` | 2 | 1 | 0 | 1 | 3 |
+| `building.def.industrial.large_shell` | 1 | 1 | 0 | 1 | 2 |
+
+The counts above are raw semantic graph inventory only. They are not yet the final profile-count crosswalk because entry, lobby, corridor, stair and service-passage nodes may or may not be counted as functional areas depending on the profile wording. Repeated apartment/row-house nodes are template multiplicities, not building-total room counts.
+
+### Reconciliation findings
+
+1. **Potential profile-count conflicts requiring a node-by-node mapping**
+   - Municipal utility: the profile says 3–4 rooms and describes staff/entry as optional, while the graph has four mandatory room nodes (entry, control, utility/service, storage) plus optional staff. If entry is counted, the optional scenario reaches five. The source needs to state whether entry is excluded from the functional-room count or revise the profile/graph later.
+   - Detached/row houses: profile says 3–5 rooms per unit; graph has four mandatory per-unit nodes plus optional storage and optional upper-floor stair. If stair is counted as a room, the upper-floor + storage variant reaches six. The crosswalk should classify stair as vertical circulation (not functional room count) if that is the intended reading; no profile value changed.
+   - Small apartment block: profile says 2–4 rooms per unit, while the graph has per-unit entry, living, kitchen and bedroom plus optional storage, in addition to shared lobby/corridor/stair. A per-unit count that includes entry reaches 4–5; excluding entry gives 3–4. The source must define whether unit entry is circulation or counted room, and keep shared-core spaces outside the per-unit total.
+   - Agricultural shed: profile describes a tool/storage bay, covered work area and optional office; graph separates loading bay, storage and service-passage work nodes, plus entry and optional office. The profile-to-node mapping may be 2 functional mandatory areas versus 3 graph mandatory ROOM_NODEs if loading/storage are intended as one combined zone. Confirm before changing either representation.
+   - Roadside service stop: profile describes a service/storage room as one combined area; graph separates service-passage and storage nodes. Confirm whether these are two spaces or one functional area plus circulation.
+   - Small watch post: profile's “sheltered post” may map to both shelter/entry and control-post nodes; determine whether these are distinct countable areas or one compact post area. Optional store remains separate.
+   - Large shell: profile allows an exterior shell and at most one limited-access area; graph represents shell as a ROOM_NODE using the loading-bay archetype plus optional service-passage node. The level brief must distinguish an exterior-only shell endpoint from an actually traversable interior room; no interior access may be inferred from the shell record.
+
+2. **Rows with plausible numerical fit but still needing authored crosswalk**
+   - Starting home, community shelter, medical center, grocery, workshop, warehouse, farmstead, pharmacy, hardware shop, service office and garage have raw node inventories that can be reconciled with their stated ranges under plausible inclusion/exclusion rules. This is not a validation pass: the per-node count semantics remain unauthored.
+   - Community shelter profile mentions an optional treatment/service room, but its current graph has no optional treatment/service node. This remains a separate content-coverage gap even though its current 7 mandatory nodes fit the 5–7 numerical envelope.
+   - Grocery profile allows an optional office/cold-storage area; graph currently models an optional back office only. Cold-storage is not separately represented; do not imply that the office node is automatically a cold-storage implementation.
+
+3. **Portal envelope**
+   - All 18 v1 graph templates currently declare exactly one exterior-to-interior edge. The profile portal envelopes range from 1 to 3 (or 1–2 for some variants). Because these are permitted envelopes rather than mandatory counts, this is not itself a mismatch. It does mean secondary exterior access points have not yet been authored in the semantic templates; their existence must be explicit in the later level brief and placed geometry.
+   - Internal room-to-room edges are connectivity relationships and must never be counted against the exterior portal envelope.
+
+### Disposition
+- No profile room-count range, footprint, floor cap, portal envelope, graph topology or room archetype was changed in this reconciliation.
+- §18.10 now requires a per-archetype node crosswalk before blockout acceptance. The seven potential conflicts above remain Proposed/open for level-brief resolution.
+- No geometry, exact room dimensions, exterior door locations, placed transforms, collision/navigation or runtime evidence is claimed.
+- W4.2 remains 2/3; W7.5 remains 2/3; W7.1 remains 3/3; total remains **98/100 documented design coverage**.
