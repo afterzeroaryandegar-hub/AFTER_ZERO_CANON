@@ -193,6 +193,7 @@ These tests provide traceability for DIALOGUE_CONVERSATION_BIBLE.md §12.5 and P
 
 | Test ID | Scenario | Required result / evidence |
 |---|---|---|
+| DIA-KNOW-000 | Static validation of production dialogue asset IDs and InformationGrant/InformationCheck references | All registered IDs are unique and resolve exactly once; each effect has exact target ID/version, typed class, explicit recipient/holder scope, provenance and owner route; required missing/incompatible refs are reported at asset/node/effect level, optional refs declare fallback, and no retired/legacy alias or implicit substitution is accepted. |
 | DIA-KNOW-001 | Grant targets a valid named recipient and exact knowledge/claim definition version | Correct owner validates and commits only the typed record for the declared recipient; evidence includes definition/version, acquisition/effect event ID, source/provenance and owner transaction. Invalid or unresolved required references fail closed. |
 | DIA-KNOW-002 | Grant is presented in a group/faction conversation with multiple nearby or rostered characters | Only explicitly named eligible recipients acquire personal knowledge; no proximity-, membership-, speaker-, or faction-wide broadcast. Institutional reports remain Community/Faction-owned and do not unlock personal procedures. |
 | DIA-KNOW-003 | Re-enter, retry or replay the same dialogue grant/acquisition event | Existing committed outcome is returned/reused; no duplicate holder record, duplicate progress, or second application under the same event/effect identity. |
