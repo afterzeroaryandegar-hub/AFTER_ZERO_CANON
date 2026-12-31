@@ -859,3 +859,36 @@ This plan is ready for production use when:
 - release gates have named evidence sources and reviewers.
 
 Document completion is not test execution, QA sign-off, performance certification or release approval.
+
+
+### 13.2 Per-archetype graph and blockout readiness QA — Proposed full-product catalogue
+
+The companion `BUILDING_ARCHETYPE_BLOCKOUT_READINESS_AUDIT.md` defines archetype-specific pre-blockout risks and decision gates. These IDs provide one traceability handle per proposed graph. They are exploratory/full-product tests, not MVP acceptance criteria and not evidence that any graph or blockout has passed.
+
+| Test ID | Building graph | Test focus | Required evidence |
+|---|---|---|---|
+| BLD-GRAPH-001 | Starting home | Entry/living retreat; bedroom and optional-storage branches; opening-camera readability | Graph/variant identity, door states, bidirectional route trace, camera sweep |
+| BLD-GRAPH-002 | Community shelter | Shared-hub orientation, all branches, sleeping-room privacy and exterior egress | Instantiated branch list, access matrix, route/camera evidence; treatment room remains absent |
+| BLD-GRAPH-003 | Medical small center | Reception branches, treatment variants and restricted medical storage | Optional node/edge pairing, access states, interaction approach and route evidence |
+| BLD-GRAPH-004 | General grocery | Public sales route, shelf aisles and restricted stock/optional office | Aisle route traces, stock access, door states and camera sweep |
+| BLD-GRAPH-005 | Main workshop | Bay work envelope, tools/materials/service branches and pedestrian egress | Measured work/egress envelope, route trace, fixture and camera evidence |
+| BLD-GRAPH-006 | Warehouse storage | Loading/storage return, rack aisles and pedestrian/handling separation | Aisle measurements, route traces, restriction states and storage identity |
+| BLD-GRAPH-007 | Municipal utility | Control-to-utility/storage traversal and apparatus egress | Approved semantic disposition, apparatus clearance, restricted access and return trace |
+| BLD-GRAPH-008 | Small farmstead | House/yard routes, authored exterior access and omission of isolated utility candidate | Placed graph revision, site endpoint classification, stable anchors and egress evidence |
+| BLD-GRAPH-009 | Detached/row houses | Per-unit identity, party walls, optional storage/stair and floor mapping | Stable unit keys, variant matrix, no cross-unit route and stair/egress evidence |
+| BLD-GRAPH-010 | Small apartment block | Shared core, every unit entry, stair landing and symbolic unit expansion | Stable unit-key expansion, floor/door matrix, route/camera sweep and profile variant disposition |
+| BLD-GRAPH-011 | Local pharmacy | Public counter route and restricted medical-storage access | Access matrix, interaction approach, storage ownership and no unintended treatment interaction |
+| BLD-GRAPH-012 | Hardware/general goods | Customer route, stock egress and optional service-node variant | Service-node role disposition, optional pairing, shelf clearance and camera evidence |
+| BLD-GRAPH-013 | Small service office | Reception egress, records restriction and optional corridor/office pair | Optional pair identity, access matrix, records ownership and route trace |
+| BLD-GRAPH-014 | Garage/vehicle repair | Bay-to-yard site route and pedestrian egress independent of vehicle placement | Site endpoint classification, pedestrian route, and vehicle envelope only if vehicle workflow is authored |
+| BLD-GRAPH-015 | Agricultural shed | Entry/bay/work/storage route and work-area semantic role | Work-node disposition, bay/storage role, measured clearance and egress trace |
+| BLD-GRAPH-016 | Roadside service stop | Public/service/stock route, optional bay and exterior retreat | Service-node disposition, stock relationship, optional bay pairing and approach/retreat trace |
+| BLD-GRAPH-017 | Small watch post | Shelter/post composition, observation sightline and safe retreat | Chosen placed variant, sightline sweep, access states and retreat evidence |
+| BLD-GRAPH-018 | Large industrial shell | Exterior-only envelope versus limited-access interior representation | Approved graph/schema disposition, node-kind evidence and explicit portal/return route if interior exists |
+
+Execution rules:
+- Select the test only when its building variant is actually authored. NOT APPLICABLE requires a design-grounded reason.
+- Record graph/definition version, placed instance and variant IDs, stable room/portal keys, actor profile versions, door/access states, route direction, measured dimensions, camera configuration, build hash, outcome, evidence and defect owner.
+- A graph-connectivity or JSON-reference check is static evidence only. It cannot pass physical traversal, collision, camera, interaction, save/restore or performance acceptance.
+- All dimensional inputs remain Proposed until the actor-profile owner approves the profile and the versioned blockout passes the applicable BLD-CLR tests.
+- These tests do not create an MVP requirement, authorize a new room archetype, or approve any building for production.
