@@ -3587,3 +3587,50 @@ These values are intentionally isolated from Canon. The building brief §10.26 n
 - No Python/Godot execution, benchmark, frame-time capture, collision test, camera test or traversal test was performed.
 - Performance target remains a validation objective, not a claim of achieved performance.
 - Documentation coverage remains **98/100**; W4.2 remains 2/3, W7.5 remains 2/3, W7.1 remains 3/3.
+
+## 146. Provisional building-clearance schedule and route-class validation matrix (2026-12-31)
+
+### Source reconciliation and correction
+Reconciled the building brief §10.26 against actor-profile contract §11. The prior §10.26 authority sentence said the actor contract supplied no numeric actor/camera values; that became stale after Checkpoint 145 introduced explicitly Proposed prototype hypotheses. Corrected the sentence: candidate values now exist, but no approved actor or camera profile exists and all candidate values remain **PROPOSED / NOT CANON**.
+
+### Derived dimensional schedule
+Added building brief §10.27 to translate the current §11.1 candidate standing radii into a bounded sensitivity schedule:
+- Player candidate radius 0.34 m → diameter 0.68 m.
+- Functional zombie candidate radius 0.36 m → diameter 0.72 m.
+- Survivor candidate radius 0.34 m → diameter 0.68 m.
+- Illustrative per-side margin sweep: 0.05 / 0.075 / 0.10 m.
+- Illustrative two-actor separation test point: 0.10 m.
+- Single-actor formula: W = D + 2M.
+- Two-actor straight-passing formula: W = D1 + D2 + S + 2M.
+
+The resulting candidate ranges are:
+- Largest single-actor straight passage (functional zombie): 0.82–0.92 m.
+- Player + zombie: 1.60–1.70 m.
+- Player + survivor: 1.56–1.66 m.
+- Zombie + survivor: 1.60–1.70 m.
+
+The intermediate values for M = 0.075 m are retained in the source table. Arithmetic is derived from the stated candidate inputs only. The schedule explicitly excludes door-leaf/approach reductions, turning, diagonal entry, local avoidance, stairs, interaction reach and other geometry; it cannot approve final building dimensions or establish that simultaneous traffic is required.
+
+### Route-class test coverage added
+Added nine proposed building clearance test IDs, BLD-CLR-001 through BLD-CLR-009, covering:
+1. single-actor door/corridor;
+2. player–zombie opposing passage;
+3. player–survivor shared passage;
+4. tight turn and door-to-corner;
+5. adjacent door-leaf / portal interaction;
+6. fixture interaction and mandatory egress;
+7. threshold, ramp, stair and landing;
+8. exterior approach and retreat;
+9. camera readability in constrained interiors.
+
+Each test requires versioned actor/building identity, measured dimensions, applicable door/posture state, route trace, outcome and evidence reference. Not-applicable cases require a design-grounded reason.
+
+### Guardrails and validation
+- All margin and separation inputs are explicitly sensitivity-test variables, not approved standards.
+- No radius, movement capability, door/corridor/stair dimension, route traffic requirement, room graph, placed building, MVP scope or Canon decision was changed.
+- The stale statement in §10.26 was corrected; §10.27 keeps the numeric-freeze gate and distinguishes straight-passage arithmetic from full traversal validation.
+- Static GitHub content verification confirmed the new section, all nine test IDs, both formulas, Proposed/Not Canon labeling and removal of the stale authority claim.
+- Arithmetic cross-check: 0.72 + 2M yields 0.82 / 0.87 / 0.92 m; 0.68 + 0.72 + 0.10 + 2M yields 1.60 / 1.65 / 1.70 m; 0.68 + 0.68 + 0.10 + 2M yields 1.56 / 1.61 / 1.66 m.
+- Documentation-only work. No Python/Godot execution, blockout, collision test, navigation bake, camera test, frame-time capture or benchmark was performed.
+- Documentation coverage remains **98/100**; W4.2 remains 2/3, W7.5 remains 2/3, W7.1 remains 3/3. No score increase is claimed from adding a Proposed schedule without runtime evidence.
+
