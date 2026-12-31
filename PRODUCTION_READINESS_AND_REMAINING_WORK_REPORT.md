@@ -84,8 +84,8 @@ The Proposed `CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md` resolves the documenta
 - Save schema, content definition, content catalog, world-generation and game-build versions remain distinct.
 
 Static catalog checks currently show:
-- 50 unique active item definition IDs in Item Catalog §6.6, with 50 matching weight/stack rows in §6.12. Legacy candidate IDs are excluded from the active roster.
-- 18 active city building archetypes controlled by WORLD_DISTRICT_BIBLE.md §7.4; legacy building candidates and room/visual variants do not create additional archetypes.
+- 50 unique item-definition IDs are present in the current Proposed planning roster in Item Catalog §6.6, with 50 matching weight/stack rows in §6.12. The roster is active for design reconciliation only; all entries remain Proposed pending Product Owner review and are not approved runtime content. Legacy candidate IDs are excluded from this planning roster.
+- The current Proposed city-building design roster contains 18 archetypes, controlled by WORLD_DISTRICT_BIBLE.md §7.4; legacy building candidates and room/visual variants do not create additional archetypes. These definitions are design targets, not approved runtime content or placed instances.
 - Current building definition references resolve within the catalog.
 
 Still required:
