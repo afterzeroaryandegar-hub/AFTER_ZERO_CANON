@@ -116,8 +116,8 @@ Owns:
 - Seasonal context derived from the approved world-calendar/time source; Environment does not create or advance a separate clock.
 - Ambient temperature by relevant world region or local zone.
 - Visibility conditions and broad atmospheric attenuation.
-- Wind and precipitation intensity bands.
-- Wetness/precipitation exposure inputs where supported.
+- Wind and precipitation intensity bands, with timestamped precipitation observations/history addressable by region/local zone and authoritative world-time interval.
+- Wetness/precipitation exposure inputs where supported; plot-specific shelter/runoff interpretation and crop-demand offsets remain with their owning dependent systems.
 - Environmental event identity, start/end basis, and provenance.
 - Compact regional environment summaries for reduced-fidelity simulation.
 
