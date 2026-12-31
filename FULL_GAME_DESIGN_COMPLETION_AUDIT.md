@@ -4014,3 +4014,12 @@ W7 §152 records a bounded source-owner/use-site review across Economy/Storage, 
 Weather/route ownership also reconciles: Environment supplies conditions; World/District owns route topology; Navigation/Regional Simulation resolves traversability/estimates; Logistics alone advances the persistent journey; Vehicle owns vehicle state and reports local movement. QA §6.5 adds Proposed full-product cases LOG-ENV-001..003 for freshness across custody/storage/power/save transitions, spoilage with partial shipments, and weather-sensitive route/local-regional handoff idempotency.
 
 No gameplay values, freshness rates, route topology, MVP, Canon or save schema changed. No tests were executed. This bounded review does not close the exhaustive 62-file paragraph-level assurance. W7.5 remains 2/3; design coverage remains 99/100.
+
+
+## 166. Food/water physical-stock and shipment-manifest reconciliation review (2026-12-31)
+
+W7 §153 records a bounded cross-domain review of Agriculture production claims, Economy/Storage physical stock, Inventory custody, FDSU/WDSU projections and Logistics manifest/partial-settlement records. A stale contradictory row in ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md §9 was corrected to align with §§7.3 and the Economy §17.6 / Item Catalog §14.5 contract: Inventory owns carried quantity/custody and non-food condition; Economy/Storage owns site stock and perishable food-batch freshness/safety/exposure/spoilage across all custody locations.
+
+The reviewed shipment contract requires one exact source lot/stack per manifest line, separate lines for multiple source lots, and reconciliation of committed reserved/in-transit/delivered/returned/lost portions. Logistics derives status from owner transaction results and does not maintain a duplicate mutable cargo quantity. FDSU/WDSU remain derived projections, not additional physical stocks; production water litres are not human-safe WDSU without validation. QA §6.6 adds Proposed full-product cases LOG-STK-001..003 covering production claims, physical stock versus planning projections, and split-source partial shipment settlement/replay.
+
+No Canon, MVP, balance values, save schema or gameplay values changed; no tests were executed. The bounded work does not close the exhaustive 62-file paragraph-level assurance. W7.5 remains 2/3; design coverage remains 99/100.
