@@ -74,7 +74,7 @@ The systems are connected but must not own each other's authoritative state.
 | Character/Social | Personal identity, relationships and evidence-backed roster availability/absence |
 | World/Building | Site geometry, authored facility/location state and access; reads actor location from its authoritative owner |
 | Community/Faction | Work priorities, labor assignment, policies, permissions |
-| World/Environment | Site geometry, weather, hazards, local damage context |
+| World/Environment | Weather, environmental hazards and local environmental context/deltas; authored site/building geometry remains World/Building-owned |
 | Time | Authoritative simulation time and scheduled completion |
 | Persistence | Durable state, versioning, transaction recovery |
 
@@ -399,7 +399,7 @@ Workstations should be introduced only when they create a meaningful spatial or 
 
 The bounded full-game proposal uses three actual crafting workstation classes:
 1. **General work surface** — simple assembly, basic tool/gear repair and low-complexity construction components.
-2. **Workshop repair bench** — mechanical/electrical component repair, supported utility assembly and higher-capability maintenance.
+2. **Workshop repair bench** — mechanical/electrical fault repair and higher-capability maintenance of supported existing utility devices.
 3. **Food/water processing surface** — meal preparation, safe-water treatment and food preservation.
 
 Hand work without a dedicated station remains valid for simple actions. A medical treatment location is a service location, not a crafting workstation. Agricultural plots and animal enclosures are production sites, not crafting stations. Power/utility installations are construction targets, not separate workstations.
@@ -1082,7 +1082,7 @@ This document does not authorize a save schema change or implementation against 
 
 Crafting/Production owns immutable recipe definitions and versions, typed input requirements, output/effect specifications, work-order identity, progress, reservation references, completion/cancellation state and the single-use output claim until commit. Inventory or Economy/Storage remains the source owner of each physical input quantity/custody; Crafting cannot copy or directly mutate a second stock ledger. The destination owner creates the output quantity once after the validated completion transaction.
 
-Construction/Building owns construction-project identity, placed module instance identity, host/anchor reference, placement/operational/integrity/diagnosis/repair state and repair transaction identity. Building Content owns authored building/graph/room/portal/fixture definitions and candidate module-host bindings. The module definition and version plus repair-profile definition/version and its bounded fault vocabulary are immutable content references, not mutable placed-module state. World/Building owns the resulting building structural damage/destruction deltas.
+Construction/Building owns construction-project identity, placed module instance identity, host/anchor reference, placement/operational/integrity/diagnosis/repair state and repair transaction identity. Building Content owns authored building/graph/room/portal/fixture definitions and candidate module-host bindings. Crafting/Construction owns immutable module and module-repair profile definitions, their versions, and the bounded repair-fault vocabulary; these are content references, not mutable placed-module state. World/Building owns the resulting building structural damage/destruction deltas.
 
 A repair transaction validates the exact module instance, definition/version, repair profile/version, diagnosis and fault ID, required tools/material reservations and current integrity band before commit. It changes the existing module instance once; it cannot create a replacement module, duplicate a repair outcome or directly edit raw stock. Save/restore preserves either the pending transaction with its original ID or its committed result. These clauses clarify ownership only and do not authorize a save-schema change or MVP scope expansion.
 
