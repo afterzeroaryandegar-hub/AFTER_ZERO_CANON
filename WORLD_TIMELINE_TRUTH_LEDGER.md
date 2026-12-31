@@ -349,7 +349,7 @@ MVP نسخه 0.1 به یک Vertical Slice کوچک برای اثبات حلقه 
 
 ---
 
-## 9.1 Narrative content and historical-truth continuity gate — PROPOSED
+## Narrative content and historical-truth continuity gate — PROPOSED
 
 Every authored quest, dynamic event, character biography, faction dossier, environmental clue and ending epilogue must classify its historical statements as one of: established Canon fact; attributed witness testimony; personal memory; belief; rumor; disputed claim; or UNKNOWN. A character's statement, a quest outcome, repeated dialogue or a discovered document cannot promote an UNKNOWN to Canon without an explicit Product Owner decision and a corresponding Truth Ledger entry.
 
