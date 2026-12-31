@@ -224,7 +224,7 @@ The following five movements are sub-phases within the four-stage narrative stru
 
 ## 6. Opening sequence — proposed beat sheet
 
-This is a production-oriented sequence outline. The shared date/time/season/weather baseline is defined in GDD §13.2 and WORLD_DISTRICT_BIBLE.md §13.1. This beat sheet does not prescribe final dialogue, exact street/building geography, a mandatory named-character appearance or a fixed opening cinematic.
+This is a production-oriented sequence outline. The shared date/time/season/weather baseline is defined in GDD §13.2 and WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md §7.4. This beat sheet does not prescribe final dialogue, exact street/building geography, a mandatory named-character appearance or a fixed opening cinematic.
 
 | Beat | Player experience | Narrative delivery | Required system proof |
 |---|---|---|---|
