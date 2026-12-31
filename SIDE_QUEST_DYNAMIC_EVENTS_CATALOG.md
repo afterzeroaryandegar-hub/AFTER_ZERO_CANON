@@ -810,7 +810,7 @@ A card is ready for implementation review only when:
 
 The following are excluded from MVP 0.1:
 - The five retained side-quest templates; merged legacy IDs are not separate production commitments.
-- The 16 dynamic-event patterns and their scheduler/lifecycle.
+- The 13 active dynamic-event archetypes and their scheduler/lifecycle; DE-009, DE-013 and DE-015 remain merged aliases and are not independently scheduled.
 - Multi-stage optional quest chains and persistent social consequences.
 - Faction event/reputation/obligation simulation.
 - Regional off-screen simulation and event-driven population movement.
