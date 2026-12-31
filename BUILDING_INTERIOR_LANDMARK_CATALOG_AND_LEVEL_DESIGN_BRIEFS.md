@@ -432,6 +432,91 @@ These are abstract briefs for future authoring. They are not approved final loca
 - **People / services:** no guard, patrol, security faction, roster, weapon cache or active alert service is created.
 - **QA / unresolved:** author whether shelter/post are combined or distinct; verify sightline, camera, access/egress, optional store and actor navigation. Observation module eligibility remains conditional on the validated anchor; no observation service is present by default.
 
+
+
+### 10.16 `level_brief.res.community_shelter` — Community shelter
+
+- **Status / authority:** Proposed brief for `building.def.residential.community_shelter`; a bounded shared shelter, not a settlement headquarters, hospital or guaranteed staffed refuge.
+- **Purpose / player read:** communicate communal refuge through a clearly readable shared entrance, gathering space and limited sleeping/storage functions. Its presence does not guarantee safety, occupancy, supplies or faction control.
+- **Functional layout:** shared living/gathering, kitchen, two separately keyed sleeping rooms and storage are the current graph's functional spaces. Entry is threshold circulation. The profile's optional treatment/service room is absent from the graph and remains a documented coverage gap; do not repurpose the shared room or either sleeping room as treatment.
+- **Graph mapping:** retain `entry`, `shared`, `living`, `kitchen`, `sleep.a`, `sleep.b`, `storage`. A future treatment/service space requires a separately reviewed node/archetype and explicit access edge; it is not part of this brief's current room count.
+- **Route/access:** exterior → entry → shared hub; shared hub branches to living, kitchen, both sleeping rooms and storage. Keep restricted stock or private sleeping access legible if later authored; no additional lock or staff-only state is implied by the graph.
+- **Threat / camera:** shared hub must allow orientation and multiple readable exits into branches without turning sleeping rooms into dead-end traps. Keep furniture and beds outside primary navigation paths.
+- **Resources / persistence:** no guaranteed residents, bed occupancy, food, medical supplies or active community service. Occupancy, stock and any treatment capability belong to their owning systems and require explicit records.
+- **Lighting / audio:** warm, practical communal lighting is conditional on available power/light sources; avoid implying an operational generator. Ambient evidence may communicate prior use without asserting current occupants.
+- **QA / unresolved:** validate all six hub branches, actor traversal, bed/door clearance, privacy/readability and egress. Reconcile the missing optional treatment/service room through graph/profile change control before claiming that capability. No MVP refuge or NPC roster is created.
+
+### 10.17 `level_brief.com.general_grocery` — General grocery
+
+- **Status / authority:** Proposed brief for `building.def.commercial.general_grocery`; the existing `level_brief.com.corner.shop` is its high-level concept reference, not a second building definition.
+- **Purpose / player read:** a compact neighborhood grocery with an immediately readable public sales floor, service counter and restricted stockroom.
+- **Functional layout:** sales floor, counter/service and stockroom are the current graph's distinct functional areas. Entry is circulation. Optional back office branches from stockroom. The profile's cold-storage wording is not fulfilled by the optional office node; cold storage remains unmodeled unless separately authored as an explicit room/module and backed by Economy/temperature rules.
+- **Graph mapping:** `entry` → `sales` → `counter` → restricted `stock` → optional restricted `office`. Keep the existing keys and access states; do not infer a rear exterior delivery portal.
+- **Route/access:** public route must be legible from entry to sales/counter. Stockroom access is restricted and should be visually distinct without requiring an arbitrary lock. Any delivery access is a separate authored exterior portal, not implied by stockroom adjacency.
+- **Threat / camera:** shelf rows provide partial cover and sightline choices but retain at least one readable continuous public route. Avoid shelf spacing that creates AI navigation traps or fully occludes the player.
+- **Resources / persistence:** merchandise is finite stock with Economy ownership; no guaranteed food, medicine, refrigeration, powered cold chain or active shop operation. Loot distribution must not promise a fixed item set.
+- **Lighting / audio:** retail lighting and refrigeration sounds only when corresponding fixtures and power state exist. No refrigeration sound or cold-storage capability is implied by the office node.
+- **QA / unresolved:** test sales/counter/stock traversal, restricted stock access, shelf collision, camera occlusion and stock persistence. Cold-storage coverage remains a separate design gap. Tier B/C follows authored importance; no quest or service is guaranteed.
+
+### 10.18 `level_brief.ind.warehouse_storage` — Warehouse storage
+
+- **Status / authority:** Proposed brief for `building.def.industrial.warehouse_storage`; a bounded storage facility, not a logistics network or guaranteed distribution hub.
+- **Purpose / player read:** communicate bulk storage and handling through a clear loading interface and a small number of legible storage zones.
+- **Functional layout:** loading bay, main storage, secondary stockroom and office are distinct functional spaces. The service-passage node is a traversable support/circulation area; whether it has an independent function must be resolved during blockout, but it remains part of navigation and egress. Do not count the exterior loading interface as an interior room.
+- **Graph mapping:** exterior → `loading`; loading branches to `main` and `service`; main connects to `secondary` and restricted `office`. Preserve these local keys and the restricted office edge.
+- **Route/access:** loading route must support the authored handling method; vehicle access, turning radius and dock equipment are not implied by the loading-bay archetype. Keep a continuous pedestrian path independent of any vehicle maneuver area.
+- **Threat / camera:** long aisles must be broken into readable sightline segments; stacked props cannot block navigation or create invisible threat approach routes. Provide a clear return path to loading/exterior.
+- **Resources / persistence:** storage stock is finite, individually owned and capacity-checked. No specific commodity, vehicle, staff, operating logistics or guaranteed inventory is implied.
+- **Damage / persistence:** structural damage may affect only explicitly authored racks/doors/fixtures; stock loss or transfer must follow owner-system rules and cannot be inferred from visual destruction.
+- **QA / unresolved:** validate loading access, aisle widths, rack collision, office restriction, service-area traversal, egress and storage-capacity/persistence. Define handling clearance only after the intended manual/vehicle workflow is selected. No exact dimensions or capacity are asserted.
+
+### 10.19 `level_brief.com.local_pharmacy` — Local pharmacy
+
+- **Status / authority:** Proposed brief for `building.def.commercial.local_pharmacy`; a small retail pharmacy, not a clinic or guaranteed source of prescription/infection medicine.
+- **Purpose / player read:** distinguish a public sales/counter zone from a restricted medical-storage area and optional back office.
+- **Functional layout:** sales floor, service counter and medical storage are distinct functional areas. Entry is circulation. Optional back office is accessed through medical storage in the current graph; preserve that topology unless a reviewed revision changes it.
+- **Graph mapping:** `entry` → `sales` → `counter` → restricted `med.store` → optional restricted `back`. Do not reinterpret the pharmacy as a treatment facility; no consultation/treatment room is present in this graph.
+- **Route/access:** public access ends at the counter; storage and back office are restricted. Restriction may be physical, locked or otherwise authored, but must communicate a plausible access boundary and preserve valid navigation when open.
+- **Threat / camera:** counter and display fixtures may shape cover and sightlines but must not trap the player at the entry. Keep the restricted threshold visible enough to communicate access state.
+- **Resources / persistence:** medicines and supplies are finite Economy/medical-domain stock. No guaranteed special infection drug, prescription, pharmacist, powered refrigeration or active dispensing service. Special medicine placement follows Survival distribution fairness and all applicable medical rules.
+- **Lighting / audio:** refrigeration or alarm cues only when corresponding powered fixtures exist. Do not imply cold storage from `room.medical.storage` alone.
+- **QA / unresolved:** verify public/restricted route, storage access, optional back-office reachability, stock persistence, camera visibility and no accidental treatment interaction. This archetype provides scavenging context only, not medical care.
+
+### 10.20 `level_brief.com.hardware_general_goods` — Hardware and general goods
+
+- **Status / authority:** Proposed brief for `building.def.commercial.hardware_general_goods`; neighborhood hardware retail, not a guaranteed weapon, ammunition or specialist industrial supplier.
+- **Purpose / player read:** readable sales floor and counter supported by a restricted stockroom; optional service passage is a bounded variant.
+- **Functional layout:** sales floor, counter and stockroom are the mandatory functional areas. Entry is circulation. Optional service-passage node is not automatically a second sales or work room; its purpose must be defined in the authored variant before it is counted as functional space.
+- **Graph mapping:** `entry` → `sales` → `counter` → restricted `stock` → optional `service`. Keep optional service passage connected to stock as authored; do not create an exterior service door by inference.
+- **Route/access:** maintain a clear customer route and a distinct restricted stock boundary. Heavy goods must be staged outside primary player/AI paths; shelving must retain readable sightlines.
+- **Threat / camera:** use low display fixtures and limited aisle occlusion; avoid weapon-like silhouettes or prop placement that promises a particular item category. No kill funnel at the counter.
+- **Resources / persistence:** ordinary hardware/general-goods stock is finite and context-driven. No guaranteed weapons, ammunition, tools, fuel, rare parts or operating staff. Regulated items remain subject to separate content and distribution rules.
+- **QA / unresolved:** validate aisle navigation, counter access, restricted stock state, optional service node function, camera occlusion and inventory ownership. Define service-node use before blockout acceptance; do not infer it from archetype name alone.
+
+### 10.21 `level_brief.com.small_service_office` — Small service office
+
+- **Status / authority:** Proposed brief for `building.def.commercial.small_service_office`; a small administrative/service workplace, not a government authority, staffed public service or guaranteed quest hub.
+- **Purpose / player read:** a reception-facing entry sequence with one primary office, records storage and optional secondary office/corridor variant.
+- **Functional layout:** reception, primary office and records storage are mandatory functional areas. Entry is threshold circulation. Optional second office is a distinct functional room; optional corridor is circulation and does not increase functional-room count. Records access is restricted from the primary office.
+- **Graph mapping:** `entry` → `reception` → `office.a` → restricted `records`; optional `corridor` branches from `office.a` and optional restricted `office.b` branches from corridor. The optional corridor and office should be authored as a coherent pair; do not instantiate office.b without a valid route.
+- **Route/access:** public approach terminates at reception; office and records are controlled zones. Keep the primary egress path direct and ensure optional corridor does not create an inaccessible pocket.
+- **Threat / camera:** short sightlines and simple room relationships support orientation; furniture and filing storage must not block the main route. Avoid a maze of cubicles.
+- **Resources / persistence:** records are environmental/narrative content with explicit persistence rules; no real-world identity data, guaranteed quest clue, active staff or operational public service is implied.
+- **Audio / lighting:** quiet office ambience only when supported by authored sources; lighting state follows world power and fixture state.
+- **QA / unresolved:** validate optional corridor/office pairing, records restriction, reception-to-exit legibility, navigation, camera occlusion and save ownership for any persistent evidence. No staff roster or service outcome is created.
+
+### 10.22 `level_brief.ind.garage_vehicle_repair` — Garage and vehicle repair
+
+- **Status / authority:** Proposed brief for `building.def.industrial.garage_vehicle_repair`; distinct from the main workshop and not a guaranteed operational repair service.
+- **Purpose / player read:** communicate a vehicle-oriented work bay with tool/parts storage and direct relationship to an exterior yard.
+- **Functional layout:** workshop bay, tools storage and parts stockroom are mandatory functional spaces. Entry is circulation. Optional office is a secondary support space. Yard is an exterior/site endpoint, not an interior room.
+- **Graph mapping:** exterior → `entry` → `bay`; bay branches to `tools`, `parts` and exterior `yard`; optional `office` branches from entry. Preserve the yard endpoint as exterior/site scope and do not count it as a room.
+- **Route/access:** the bay-to-yard connection is a distinct site access path. Vehicle entry, vehicle turning/parking, lift pits and repair clearance require authored geometry and compatible vehicle rules; the graph alone proves none of them. Keep a pedestrian egress path independent of vehicle placement.
+- **Threat / camera:** vehicle shells and equipment may occlude the camera; preserve readable player silhouettes and safe retreat around the bay. Avoid clutter inside the bay's required working envelope.
+- **Resources / persistence:** tools and parts are finite stock; a repair action requires compatible vehicle state, tools, parts, skill/time and a valid work order. The building does not imply staff, fuel, a lift, spare vehicles or an active service.
+- **Damage / persistence:** persistent repair state belongs to vehicle/repair systems; building owns only its physical site and authored fixture state.
+- **QA / unresolved:** verify yard endpoint classification, bay-to-yard access, pedestrian egress, vehicle clearance if vehicles are supported, tool/parts stock ownership, optional office route and camera/navigation. Exact yard size, vehicle count and repair capability remain unauthored.
+
 ### 10.15 `level_brief.ind.large_shell` — Large industrial shell
 
 - **Status / authority:** Proposed brief for `building.def.industrial.large_shell`; exterior shell only unless one limited-access interior area is explicitly authored. Not a factory floor or production facility.
