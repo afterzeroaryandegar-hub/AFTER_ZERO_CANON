@@ -118,6 +118,17 @@ No universal door, corridor, room, ceiling, stair or ramp dimensions are set her
 - Camera tests must include narrow rooms, doorways, overlapping buildings, multi-floor spaces and large props/vehicles.
 - A screenshot is not sufficient evidence for collision, navigation, interaction, persistence or performance acceptance.
 
+
+### 6.1 Camera presentation and gameplay-truth separation — Proposed evidence contract
+
+For camera/occlusion validation, apply the companion `BUILDING_CAMERA_LIGHTING_VISIBILITY_AUDIT.md`:
+- Camera fade/hide is presentation-only. It never changes collision, navigation, zombie/survivor line of sight, sound propagation, interaction eligibility or discovery state.
+- Review the full supported rotation and zoom range at every authored entrance, threshold, stair landing and major interaction anchor.
+- Use the smallest useful stable semantic occluder group; prevent flicker, stale transparency, actor disappearance, prompt switching and unrelated-room reveal.
+- Roof/upper-floor fade does not remove physical floors or create vertical traversal.
+- Floor assignment and vertical transitions require placed-instance evidence; a floor cap or stair room archetype is not proof.
+- All camera and occlusion numeric parameters remain tuning inputs until tested in a versioned scene.
+
 ## 7. Authoring sequence and numeric freeze gate
 
 Numeric building dimensions must not be frozen until this sequence is complete:
