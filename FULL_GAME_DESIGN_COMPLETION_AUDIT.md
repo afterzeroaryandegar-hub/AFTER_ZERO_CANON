@@ -3996,3 +3996,12 @@ W7 §149 records a bounded source-content review of the dialogue identity, dialo
 W7 §150 records a bounded source-owner review of GDD, Survival/Medical, Zombie AI, Combat/Weapons/Damage, World Environment/Weather and QA. Ownership boundaries and approved infection thresholds/timing/treatment rules reconcile. A central QA traceability gap was corrected by adding SURV-INF-001..004 to QA §6.3 and linking the detailed Survival infection checklist to those integration cases. This provides named cross-domain coverage for bite-event idempotency, case progression, treatment eligibility and persistence/warning behavior.
 
 These are Proposed full-product test definitions only; no test was executed. No MVP, Canon, gameplay value or save-schema change occurred. The review is one bounded domain cluster and does not satisfy the remaining exhaustive 62-file paragraph-level source-owner/use-site assurance. W7.5 remains 2/3; total design coverage remains 99/100.
+
+
+## 164. Environment/agriculture/regional simulation ownership and rainfall traceability review (2026-12-31)
+
+W7 §151 records the bounded cross-document review. The principal owners reconcile: Environment supplies authoritative weather/season and timestamped precipitation history; World/Building supplies plot-specific exposure/shelter/runoff context; Agriculture derives crop-cycle rainfall adequacy and owns growth/yield/loss; Economy/Infrastructure owns physical water stock; Economy/Storage owns produced food stock/freshness; Regional Simulation schedules bounded summaries without duplicating local crop/weather state.
+
+The review corrected an interface ambiguity in Agriculture §6.4.4 by assigning the seven-day effective-rainfall band to Agriculture's crop-cycle calculation from Environment history plus World/Building plot context. Environment's precipitation-history interface was clarified. QA §6.4 now defines ENV-AGR-001..003 for this derivation, non-duplication of rainfall offset versus captured stock, and exactly-once fidelity transitions/save-restore. QA section order was normalized to 6.2–6.4.
+
+No gameplay values, crop roster, irrigation amount, MVP, Canon or save schema changed. These are Proposed full-product test definitions only; none was executed. This bounded review does not close the exhaustive 62-file paragraph-level assurance gate. W7.5 remains 2/3; design coverage remains 99/100.
