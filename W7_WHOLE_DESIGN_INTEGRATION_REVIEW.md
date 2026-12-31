@@ -2736,3 +2736,28 @@ This five-file source-owner batch is **PASS with no source correction required**
 All 19 item-ID use-sites in Crafting and all 12 item-ID use-sites in Economy resolve against the Item Catalog. The nine recipe IDs, twelve module IDs and five project-template IDs are unique within their respective rosters. The five documents' explicit Markdown section citations resolve to their target documents and named endpoints. The three primary community boundary, 50-item roster, nine-recipe baseline and 12-module baseline remain Proposed; none is promoted to Canon or MVP.
 
 This five-file batch is **PASS after structural/status-clarity corrections**. No owner conflict or missing definition required a design change. Static full-file document and cross-reference review only; no Python validator, Godot/runtime test, simulation, playtest, build, save/load or performance benchmark was run. No Canon, MVP scope, gameplay value, faction count, save schema, implementation or runtime authorization changed. W7.5 remains OPEN at 2/3 and documented design coverage remains 99/100 while the package-wide stable-ID occurrence/use-site and exhaustive citation/section-endpoint reconciliation continue.
+
+
+## 182. W7.5 progression, survival/medical, ownership matrix, persistence and technical architecture source-owner review (2027-01-01)
+
+### Complete files reviewed
+
+- `PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md`
+- `PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md`
+- `CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md`
+- `SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md`
+- `TECHNICAL_ARCHITECTURE.md`
+
+### Source-owner and authority reconciliation
+
+- **Progression/Knowledge:** six skill domains and five descriptive proficiency bands remain Proposed as in GDD §5. Concrete skill effects cannot write medical, combat, crafting, agriculture, community, vehicle/logistics or world state. Character/Progression owns individual proficiency and learned procedural KnowledgeState; Character/Social owns personal relationships, episodic memory and subjective belief; Community/Faction owns institutional source-record custody/access and faction reports; Narrative/World owns authoritative facts and quest truth. Learning events and teaching outcomes are recipient-specific and idempotent. No XP economy, mandatory class, global level or MVP skill progression is introduced.
+- **Survival/Medical:** approved temperature bands and bite-only infection state machine match GDD. The one-case aggregation, 24-hour pre-critical deadline, 12-hour doctor treatment for Suspicious/Active, immediate special-medicine path, threshold-triggered/elapsed-time Critical transition and 48-hour fatal Critical window match the approved baseline. General illness, physical bite wound and Zombie Infection remain separate. All 14 item-ID references resolve to the Item Catalog. QA §6.3 defines SURV-INF-001–004 with the corresponding once-only bite, timing, treatment and restore assertions; these remain Proposed/unexecuted.
+- **Cross-System Matrix:** the owner and transaction matrix agrees with the reviewed specialist contracts and the Save/Load registry. Inventory owns carried physical quantity/custody; Economy/Storage owns site stock, reservations and freshness; Logistics owns journey/shipment lifecycle; Vehicle owns physical vehicle state; World/District owns route topology; Character/Progression owns personal skill/knowledge; Community/Faction owns membership/governance/institutional records; Survival/Health owns health/injury/infection truth. The proposed 50-item and 18-building rosters are no longer described as approved/active runtime content. Reordered §5.10 under §5 and §9.2–§9.3 between §9.1 and §9.4, preserving their IDs and body text.
+- **Save/Load:** the approved MVP envelope, synchronous save behavior and restore order remain controlled by Technical Architecture. Full-product typed manifests, owner-domain records, identity/versioning, compatibility outcomes and transaction envelopes remain Proposed. The single-writer and restore contracts align with the Matrix and the domain owners; no schema version, migration or MVP payload change is authorized.
+- **Technical Architecture:** D-013's Godot 4.8 Stable / Compatibility Renderer / GDScript choice and the P0 architecture baseline are correctly scoped to MVP/P0. The acceptance gates are requirements, not evidence of completion. The document explicitly records that no project files, Godot runtime test or FPS benchmark were produced by authoring it. No implementation or performance readiness is inferred.
+
+### Citation and structural disposition
+
+The explicit section references in this batch resolve: Survival → QA §6.3; Matrix → World Simulation §3.5, World District §7.4, Save/Load §§6.5–6.6, Item Catalog §4/§6.13–§6.15, Crafting §§4–5/§7/§11.2.2/§11.2.8–§11.2.11, Building Catalog §§18.9–18.14, Agriculture §§6.4/§8.3, Vehicle §§4–8 and UX §8.3; Save/Load → Matrix §5.9. The five files have no duplicate numbered heading keys.
+
+This five-file batch is **PASS after Matrix structure/status clarification**. No source-owner conflict, missing definition or approved-value mismatch was found. No Canon, MVP scope, gameplay value, save schema, migration, implementation or runtime authorization changed. Static full-file document and cross-reference review only; no Python validator, Godot/runtime test, simulation, playtest, build, save/load or performance benchmark was run. W7.5 remains OPEN at 2/3 and documented design coverage remains 99/100 while package-wide stable-ID occurrence/use-site and citation/section-endpoint reconciliation continues.
