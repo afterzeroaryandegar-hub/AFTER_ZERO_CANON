@@ -2972,3 +2972,27 @@ A separate source/target comparison found six Save/Load §4 owner rows under-spe
 
 **Validation boundary:** the six edited Save/Load rows were re-read and matched against the corresponding Matrix field families; the 56-file root inventory was enumerated and all filenames classified in W7 §118. This does not complete the paragraph-level authority/value/state-transition sweep, all stable-ID use sites, all Markdown link anchors or the independent W7.5 closeout. W7.1 remains 2/3; W4.2 remains 2/3; W7.5 remains 2/3. Total remains **97/100**. No Canon, MVP or schema approval.
 
+
+
+## 123. W7.1 repository-wide reference and legacy-ID reconciliation — partial
+
+**Explicit numbered section references:** a robust multi-level section parser (including nested numbers such as 4.0.4 and 11.2.10) checked:
+- 164 valid section-reference endpoints in W7 against 43 actual target Markdown files;
+- 113 valid endpoints in this Audit against 28 actual target files;
+- 116 valid endpoints in the Progress/Recovery log against 32 actual target files;
+- 71 additional endpoints across 21 owner/source documents.
+
+All **464 checked endpoints** resolve to an existing target file and numbered heading. False `BIBLE.md` tokens were excluded because they are regex fragments of the mixed-case `AUDIO_MUSIC_SOUNDscape_BIBLE.md` filename. The earlier Vehicle ownership citation overreach was corrected; its historical explanation was rewritten so it no longer appears as an active invalid reference.
+
+**Markdown links:** 92 local Markdown links in the seven link-bearing documents (README, Persian GDD reading aid, Open Questions, MVP execution plan, QA strategy, W4 review packet and Roadmap) were checked against the current root tree; no missing target file or unresolved link anchor was found.
+
+**Stable-ID namespace reconciliation:** a targeted scan found two owner documents still carrying generic Proposed ID patterns that were absent from the central identity contract:
+- Character Bible §14: `CHR_PLAYER_*`, `CHR_LEADER_*`, `REL_*`, `DIA_*`, `ARC_*).
+- Narrative & Content Bible §13: `CHR_<DOMAIN>_*`, `QST_*`, `EVT_*`, `LOC_*`, `DIA_*`, `STORY_*).
+
+Both sections now use the registered owner families and record boundaries. Player control/person identity is separated; leadership is a role on an existing person; relationship records remain Character/Social-owned; dialogue uses CONV/NODE/LINE/CHOICE/INFO/MEM/RUMOR; narrative uses MN/MQ/SQ/DE/END; locations use the World/Building owner IDs/keys. No new namespace or ID was created. Identity Contract §3.2 now explicitly classifies these old suggestions as retired examples. WPN_*/AMMO_* are clarified as Combat behavior/compatibility profile keys, not physical item/global definition IDs; FAC_REL/FAC_EVT/FAC_RUMOR/FAC_ASSET remain explicitly unapproved.
+
+A focused seven-document recheck found the old patterns only in the two source sections and in the central contract's explicit retirement note; they are absent from the active roster, Dialogue Bible, Main Narrative Outline and quest/event catalogs.
+
+**Boundary:** this materially improves reference and namespace integrity but does not yet constitute a complete paragraph-by-paragraph review of every normative numeric/derived value, state transition and authority claim in all 56 files. W7.1 remains 2/3; W7.5 remains 2/3; W4.2 remains 2/3. Total remains **97/100**. No Canon, MVP or save-schema change.
+
