@@ -3957,3 +3957,15 @@ Range citations were checked by their start and end headings, not by proving eve
 A source-owner/use-site comparison across `GDD.md` §11, `FACTION_DOSSIERS.md` §§1–3 and `FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md` §§2–3.3.1 found one stale Proposed roster statement: the Faction Dossiers status table described the six social-role profiles as allowing “3 to 4” main groups, while the selected starting-city structure is exactly three primary communities. The dossier introduction and §3 already stated the correct three-community model and identified Lifeline, Watchline and Greenbelt as integrated services/work units, not additional factions. The inconsistent status-table row is now aligned: six profiles remain Proposed role patterns; the starting city has exactly three primary communities, and integrated service roles are not counted as independent factions.
 
 This corrects an internal document contradiction without adding or approving a faction, changing the three-community product baseline, or altering the proposed membership/capacity values. The six profile identities, names, leaders and histories remain Proposed; historical unknowns remain Unknown. No runtime or production test was performed.
+
+
+## 172. Narrative/faction authority and starting-roster consistency review (2026-12-31)
+
+A bounded source-owner review compared the approved GDD/Decision Log boundary with `NARRATIVE_CONTENT_BIBLE.md`, `MAIN_NARRATIVE_OUTLINE.md`, `CHARACTER_BIBLE.md`, `FACTION_DOSSIERS.md`, `FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md` and `WORLD_TIMELINE_TRUTH_LEDGER.md`.
+
+- The four-stage GDD narrative structure and the outline's five movements are explicitly mapped: Movements I–III map to Stages 1–3; IV and V together map to Stage 4. The Narrative Bible independently uses the same four-stage frame. No extra mandatory act or locked mission sequence is introduced.
+- The three starting scenarios, three primary communities, four proposed ending families, ordinary/player-authored survivor identity, and post-ending generational continuation are aligned across the checked documents. Names, leaders, history, ending conditions and other authored content remain Proposed where indicated.
+- Collapse cause, infected origin, exact historical chronology and other Truth Ledger entries remain Unknown; no narrative document promotes a rumor or Proposed premise to Canon.
+- Found and corrected one stale roster contradiction in Faction Dossiers §2: “3 to 4” main groups now aligns with the selected exact-three primary-community baseline. The six dossier profiles remain role templates, with medical/security/food-production services integrated rather than independent initial factions.
+
+This is a bounded domain review, not an exhaustive paragraph-by-paragraph review of all narrative/faction use-sites or every character/quest record. No named character, faction, historical fact, scenario or ending was promoted to Canon. No MVP scope or gameplay value changed. No runtime or production test was performed.
