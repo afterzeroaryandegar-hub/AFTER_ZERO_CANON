@@ -6915,3 +6915,20 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Validation boundary:** static source review and text reconciliation only. No Python validator, test suite, Godot/runtime, simulation or playtest was run. No central ID namespace, Canon, MVP, save schema, migration or implementation authorization changed.
 
 **Status:** QA test-label ownership classification PASS for the reviewed documents. The actual requirement-to-test traceability register and package-wide scan of remaining artifacts are still open. W7.5 remains OPEN at 2/3; documented design coverage remains 99/100. Next bounded work: scan the next unreviewed root-artifact batch with owner-specific ID patterns, classify local/global use sites, and continue toward exhaustive citation/section-endpoint reconciliation. Stop here and wait for the next explicit user instruction.
+
+
+### Checkpoint DG-58 — MVP and production-governance stable-ID occurrence/use-site audit (2027-01-01)
+
+**Starting verified source:** DG-57, branch head `dd8b9b95b42b2bd825bc2a1d982d7a533d4906a6`. Repository/branch unchanged: `afterzeroaryandegar-hub/AFTER_ZERO_CANON`, `docs/documentation-organization-2026-12-29`.
+
+**Five complete files reviewed:** `MVP.md`, `MVP_IMPLEMENTATION_EXECUTION_PLAN.md`, `MVP_VERTICAL_SLICE_LEVEL_DESIGN_BRIEF.md`, `PRODUCTION_READINESS_AND_REMAINING_WORK_REPORT.md`, and `PRODUCTION_RELEASE_AND_LAUNCH_PLAN.md`.
+
+**Result:** exact owner/use-site boundaries pass for this batch. D-/O- references resolve to DECISIONS; the two required MVP item IDs and one conditional weapon item resolve to Item Catalog §6.1; MVP-AT-01–10 references consume the central MVP acceptance traceability owner; END-A–END-D references consume Main Narrative Outline. P1–P5, P0–P8, Stage 0–7, route/anchor labels and release/build metadata are not global content-ID families. No missing, duplicate, unowned or alias-confused stable ID was found in the five files.
+
+**Source clarification:** updated `PRODUCTION_READINESS_AND_REMAINING_WORK_REPORT.md` so the 50-item and 18-building rosters are explicitly described as Proposed planning/design rosters, not approved runtime content or placed instances. This resolves wording ambiguity only; no roster count, content status, MVP scope or approval changed.
+
+**Files updated:** `PRODUCTION_READINESS_AND_REMAINING_WORK_REPORT.md`; `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md` (§177); `FULL_GAME_DESIGN_COMPLETION_AUDIT.md`; and this Progress/Recovery log.
+
+**Validation boundary:** static documentation/source-owner review only. No Python validator, Godot/runtime test, simulation, playtest, build, save/load or performance test was run. No Canon, MVP acceptance criterion, item/building roster, release promise, save schema, migration or implementation authorization changed.
+
+**Status:** W7.5 remains OPEN at 2/3; documented design coverage remains 99/100. Package-wide stable-ID occurrence/use-site classification and exhaustive current-package citation/section-endpoint reconciliation remain incomplete. Stop after this five-file batch and wait for the next explicit user instruction.
