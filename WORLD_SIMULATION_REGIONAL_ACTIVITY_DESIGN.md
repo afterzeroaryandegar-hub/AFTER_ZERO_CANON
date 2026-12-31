@@ -835,7 +835,7 @@ This specification is ready for detailed systems review when:
 - Regional event/activity definition version, persistent event-record schema, route/region definition version, world-generation revision and game build are distinct. Required unresolved journey, shipment, owner or destination references fail closed; optional presentation/rumor references may be skipped only under a declared deterministic policy.
 - Deterministic macro simulation must record sufficient cause, time basis, inputs and committed result to prevent repeated evaluation from applying the same production, loss, delivery, threat or relationship consequence twice.
 
-### 12.1 Bounded shipment and manifest lifecycle — PROPOSED
+### Bounded shipment and manifest lifecycle — PROPOSED
 
 A shipment is one logical origin-to-destination custody operation; its shipment_id is distinct from journey_id, vehicle instance ID, trade-agreement ID and every transaction ID. A shipment has one active journey reference at a time. A journey may carry multiple shipment manifests subject to carrier capacity. Multi-leg transshipment, relay depots and autonomous freight-network routing are outside this bounded baseline.
 
