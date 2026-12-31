@@ -187,6 +187,16 @@ Maintain a traceability register with:
 - Any requirement change must update linked tests and expected results.
 - Orphan tests without a requirement or investigation purpose should be reviewed for removal.
 
+
+### 6.1.1 Test-case label scope and central traceability — Proposed
+
+The IDs printed in specialist test tables in this document (for example DIA-KNOW-*, SURV-INF-*, ENV-AGR-*, LOG-ENV-*, LOG-STK-*, CRAFT-TXN-*, CONS-TXN-*, TRADE-TXN-*, RESERVE-TXN-*, BLD-CLR-*, BLD-GRAPH-*, ACT-MOVE-* and ACT-CLEAR-*) are **document-local test-case handles**. Their prefixes group test intent within this QA plan; they do not independently register global content namespaces, persistent game IDs, or new central acceptance-ID families.
+
+The central acceptance traceability families remain MVP-AT-* and QA-FT-* as mapped by CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md §3.2 and MVP_ACCEPTANCE_TEST_TRACEABILITY.md. A specialist test handle becomes part of a release/acceptance trace only when an explicit traceability-register row links it to a requirement ID, exact owner/source section, authority/scope status, central acceptance case where applicable, evidence and reviewer. A local handle alone does not make a Proposed full-product test an MVP obligation or an executed test.
+
+Other test-design documents may use their own scoped handles (for example MVP-TX-*, MVP-TIME-*, MVP-SAVE-*, CONTENT-ID-*). Their owning document defines the local grammar and purpose; cross-document use must cite the owner and exact case, not infer a globally registered prefix. If a future governance decision requires a new central QA family, update the QA owner, identity contract and full roster register together, enumerate every use site, and define compatibility/retirement behavior before treating it as registered.
+
+
 ### 6.2 Dialogue-to-knowledge effect integration — PROPOSED full-product tests
 
 These tests provide traceability for DIALOGUE_CONVERSATION_BIBLE.md §12.5 and PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md §§6.6–7.4, 12.1. They are exploratory/full-product integration tests, not MVP 0.1 acceptance criteria, not evidence of implementation, and do not approve new gameplay scope.
