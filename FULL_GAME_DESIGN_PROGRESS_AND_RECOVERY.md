@@ -6463,3 +6463,20 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Scope/verification:** Documentation ownership reconciliation and Proposed full-product QA definitions only. No Canon, MVP, freshness durations/rates, vehicle balance, route topology, save schema or gameplay values changed. No Python, Godot, runtime or production test was executed. This bounded review does not satisfy the full 62-file paragraph-level assurance. W7.1 remains closed 3/3; W7.5 remains 2/3; total design coverage remains 99/100.
 
 **Next bounded unit:** review water/food stock lifecycle and logistics manifest/custody crosswalk, specifically ensure Agriculture production claims, Economy stock, Inventory custody and Logistics shipment quantities remain a single physical quantity through split batches, partial delivery, return and restore.
+
+
+### Checkpoint DG-32 — food/water physical-stock and shipment manifest reconciliation (2026-12-31)
+
+**Reviewed:** AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md §§6.4.4/6.6/8.3.2–8.3.3; ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md §§6.1–6.3/7.1.2/7.1.6/9.3/17.1–17.6; ITEM_RESOURCE_CONTENT_CATALOG.md §§2.2/9.1.1/9.3/14.5; ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md §§7.3/9; WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §§12.1–12.2/17.
+
+**Finding and correction:** ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md §9 retained a stale ownership row that assigned carried and stored item quantity/condition to Inventory and reduced Economy/Storage to a referencing role. Corrected it to match the already reconciled §7.3, Economy §17.6 and Item Catalog §14.5: Inventory owns player/carrier-held quantity/custody and non-food instance condition; Economy/Storage owns site stock and the perishable food-batch freshness/safety/exposure/spoilage record across custody locations.
+
+**Cross-domain findings:** Agriculture owns crop/group process and output claim; the destination owner commits physical quantity exactly once. FDSU/WDSU are derived planning projections, not extra stock. Bulk production water remains physical litres and is not human-safe WDSU until validated. Logistics owns shipment/manifest lifecycle and references, not a duplicate cargo ledger. Each source lot/stack has its own manifest line; portions reconcile from committed idempotent transactions.
+
+**QA:** QA §6.6 adds Proposed full-product cases LOG-STK-001..003 for production output claim idempotency, physical water/food versus FDSU/WDSU and reservation accounting, and split-source manifest partial delivery/return/loss/replay reconciliation.
+
+**Commits:** Catalog Framework `01e441cd1c42d157cb3a650f1fc4a07b3b368c98`; QA `89a0ff36c5a565e24731faa9fae509e4a661acc5`; W7 `ea03b7e42edf6659db44a428788b7a96ed8e9b13`; Audit `e6e838f39f6dcb9552b146d3e1235e3fd9176bbe`.
+
+**Scope/verification:** Documentation reconciliation and Proposed full-product QA definitions only. No Canon, MVP, crop/animal output rates, food/water quantities, FDSU/WDSU coefficients, storage rates, save schema or gameplay values changed. No Python, Godot, runtime or production test executed. W7.1 remains closed 3/3; W7.5 remains 2/3; total design coverage remains 99/100.
+
+**Next bounded unit:** review resource-production, crafting/processing and consumption transaction boundaries, focusing on input reservation/commit, output batch identity, failed/partial jobs and replay across save/restore; verify that production and consumption cannot double-debit or create output twice.
