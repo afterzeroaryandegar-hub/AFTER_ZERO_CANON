@@ -3226,3 +3226,30 @@ These two cases are not missing graph references to be filled with guessed defau
 **Validation boundary:** this was a targeted independent parity check of the 20 module-binding rows, not execution of `validate_gdd_content_crosswalks.py`, not a full Markdown/JSON schema run, and not placed geometry, runtime or QA evidence. The two conditional rows still require their actual authored site/perimeter or existing portal instance when a level is placed.
 
 **Disposition:** no source or export change was needed. W4.2 remains 2/3; W7.5 remains 2/3; W7.1 remains 3/3; total remains **98/100 documented design coverage**. Proposed status and MVP boundary unchanged.
+
+
+## 134. 18-graph topology and vertical-scope gap audit (2026-12-31)
+
+A read-only structural review examined all 18 exported semantic building graphs against Building Catalog §§18.10–18.11. This is distinct from placed geometry: it checks graph topology and whether the exported representation carries enough floor semantics to realize the stated archetype envelope.
+
+### Confirmed baseline
+- 18/18 graph definitions have unique building-definition IDs and graph IDs.
+- 18/18 graph definitions contain unique local node keys and unique local portal keys.
+- All declared portal endpoints resolve under their declared local/qualified identity expressions, including the per-unit namespace expressions used by the row-house and apartment graphs.
+- The graph export remains semantic-only: it contains no placed transforms, footprint geometry, collision/navigation profiles or authored building instances, consistent with its declared evidence boundary.
+
+### Gaps requiring a Proposed graph-contract revision
+1. **Multi-storey floor identity is not represented.** §18.10 permits 1–2 floors for detached/row-house units and the small service office, and fixes the apartment block at two floors. The current graph-node schema has no floor key/index or floor-membership field. The apartment graph has a shared stair node and the row-house graph has a per-unit stair node, but neither declares upper-floor room instances or explicit vertical portal edges. The service-office graph has a 1–2-floor envelope but no stair/vertical transition node or edge. The current graphs therefore describe room connectivity but do not yet encode the floor topology needed to validate a multi-storey realization.
+2. **Optional farmstead utility room is unbound in the graph.** The small-farmstead graph declares optional `utility` (`room.laundry.utility`) but §18.11's portal list has no edge incident to it. Unlike the apartment's optional storage node, whose per-unit portal is declared through qualified expressions, the farmstead utility node has no portal expression at all. It must either be explicitly defined as non-traversable/non-instantiated in this graph version, or receive a Proposed portal binding in a future graph revision after level-design intent is confirmed. Do not silently attach it to a guessed room.
+3. **The multi-storey limits must remain caps, not implied content.** The floor maximum in §18.10 does not itself create an upper floor, room set, occupancy or extra capacity. Any floor instance and its vertical circulation must be explicitly authored and validated.
+
+### Recommended bounded remediation (Proposed; no current source mutation)
+- Extend the semantic graph contract with a stable floor-local key / floor membership for every room instance; define the ground/exterior relationship and explicit vertical portal endpoints where a second floor is actually authored.
+- For the apartment, keep the shared lobby/corridor/stair identity separate from each unit's stable namespace, and bind each authored unit to the correct floor without generating implied units.
+- For detached/row houses, define whether the stair node is optional and which per-unit rooms exist on the upper floor; do not assume every unit is two-storey.
+- For the small service office, either keep the realized blockout to one floor or add an explicitly authored stair/vertical graph contract before claiming a two-floor layout.
+- Resolve the farmstead utility node by an explicit authored access edge or a documented non-traversable/non-instantiated disposition. Preserve its optional status and do not add a new room archetype.
+
+**Acceptance evidence for closure:** updated Proposed source table and JSON export with matching graph/version references; floor-to-room and vertical-edge parity checks; connected-graph validation for each authored floor instance; explicit optional-node disposition; later placed-instance transforms, collision/navigation, stair clearance, access/egress and camera validation against the actual blockout.
+
+**Score and authority:** this identifies additional semantic-topology work inside the existing W4.2 gap; it does not create new buildings, rooms, floors, MVP scope or approved requirements. No source graph was silently edited. W4.2 remains 2/3; W7.5 remains 2/3; W7.1 remains 3/3; total remains **98/100 documented design coverage**. All affected specifications and exports remain Proposed.
