@@ -2073,3 +2073,24 @@ Findings:
 
 ### Disposition
 This bounded source-owner review and its three documentation corrections are complete. No Canon, MVP, save schema or numeric tuning decision changed; no tests or audio implementation were performed. This is **two of six** post-historical-56-file documents reviewed at source-content level. Four building audit documents remain. W7.5 remains 2/3 and total documented design coverage remains 99/100.
+
+
+## 134. W7.5 bounded source-owner review — 18-Archetype Building Graph & Blockout Readiness Audit (2026-12-31)
+
+### Review scope and static source reconciliation
+The complete `BUILDING_ARCHETYPE_BLOCKOUT_READINESS_AUDIT.md` was reviewed against the finite 18-archetype crosswalk and level briefs in `BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md` §§18.1–18.12 and §10, the complete proposed graph JSON, `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md`, the Portal Access/Egress, Fixture/Interaction-Anchor and Camera/Lighting/Visibility audits, MVP/vertical-slice boundaries and QA §13.2.
+
+Static reconciliation confirmed:
+- The JSON contains 18 graph definitions, 18 unique definition IDs, 18 unique graph IDs and 98 portal edges; every template has exactly one explicit exterior ingress. Farmstead and garage additionally contain a distinct yard/site endpoint, not an interior room.
+- After resolving the stable-unit-key expressions for representative row-house/apartment units, all 18 mandatory topologies are connected. There are 17 optional room nodes; 16 have matching optional incident edges, while the farmstead's optional `utility` node is isolated and remains excluded. This is distinct from the 17/18 full-candidate-node completeness count and reconciles the 18/18 mandatory-connectivity result in the Portal Access/Egress audit.
+- The seven primary pre-blockout decision groups are accurately grounded: utility, agricultural work, roadside service, hardware optional service, large-shell envelope/room distinction, watch-post composition and apartment two-room lower variant. The level briefs and §18.10 crosswalk explicitly carry these unresolved semantics; the audit does not invent replacements.
+- Per-archetype node/endpoint counts and optional variants in the 18-row register match the JSON. The 18 `BLD-GRAPH-001..018` identifiers map one-to-one to QA §13.2.
+- Fixture and camera audits reinforce the audit's evidence boundary: module bindings are not placed fixtures; floor caps are not authored floors; camera/lighting, collision, navigation, interaction, persistence and performance remain unproven until placed-variant evidence exists.
+- MVP.md and the vertical-slice brief remain the scope authority. The audit does not add the 18 full-game archetypes, multi-floor requirements, blockout or systemic building work to MVP.
+
+### Corrections and disposition
+Two documentation improvements were made:
+1. The audit's executive topology wording now distinguishes **18/18 connected mandatory topologies** from **17/18 templates with every declared candidate node connected**, with the farmstead optional utility as the sole isolated candidate. This removes ambiguity against the Portal Access/Egress audit.
+2. The catalog's §18.28 cross-reference now uses the same mandatory-versus-optional distinction. The audit also explicitly records that the grocery's optional back-office node does not prove cold-storage capability, that the detached/row-house fifth-room allowance is unused headroom rather than a required room, and that the community-shelter optional treatment/service room remains absent pending a separately reviewed graph revision.
+
+All seven decision groups remain unresolved/proposed as applicable. No graph JSON, room archetype, portal, stable ID, dimensions, access rule, MVP boundary, Canon or save schema was changed. No blockout, Godot/Python execution, collision/navigation bake, camera sweep, persistence test or benchmark was performed. This is **three of six** post-historical-baseline documents reviewed at source-content level; three building audits remain. W7.5 remains 2/3 and total design coverage remains 99/100.
