@@ -891,6 +891,8 @@ Telemetry should be used for development and balancing, not as an excuse to add 
 - Resolving a case resets bite count for the next case.
 - Treating the physical bite wound does not resolve infection.
 
+QA traceability: the full-product integration and persistence cases for this state machine are mirrored as SURV-INF-001..004 in QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md §6.3. The detailed local test checklist remains authoritative for infection-specific expected behavior.
+
 ### 14.7 Persistence and regression tests
 
 Test save/load at:
