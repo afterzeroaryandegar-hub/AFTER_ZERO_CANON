@@ -3657,6 +3657,7 @@ Added QA plan §13.1 to register BLD-CLR-001 through BLD-CLR-009 as Proposed exp
 ### Verification and status
 - Building brief heading-order check confirms one occurrence each of §10.23, §10.24, §10.25, §10.26 and §10.27 in ascending sequence.
 - QA plan contains all nine BLD-CLR test IDs exactly once in its new catalogue and retains the Proposed/full-product/non-MVP boundary.
+- Final catalogue check confirms each BLD-CLR-001 through BLD-CLR-009 identifier appears once in the building matrix and once in the QA register; descriptive references do not duplicate test IDs.
 - No building graph JSON, room/portal topology, stable IDs, actor profiles, numerical Canon, MVP scope or runtime files changed.
 - No Python/Godot execution, blockout, collision/navigation/camera run, benchmark or performance claim was made.
 - Documentation coverage remains **98/100**; W4.2 remains 2/3, W7.5 remains 2/3, W7.1 remains 3/3. The new QA traceability catalogue does not count as runtime evidence or justify a score increase.
