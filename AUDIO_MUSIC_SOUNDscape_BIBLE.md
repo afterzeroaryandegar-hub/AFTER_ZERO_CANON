@@ -31,7 +31,7 @@ The following are controlling product requirements:
 - Silence and environmental sound are important parts of pacing and atmosphere.
 - Environment, infected, survivors, interactions, combat and events need distinct and recognizable audio identities.
 - All audio assets must have clear commercial-use rights.
-- Walking/running footsteps vary by surface; movement type changes intensity.
+- Walking and fast-movement footsteps vary by surface; the approved movement mode changes intensity. Run-specific footstep coverage remains conditional on separate approval of a Run capability.
 - Stealth movement reduces footstep noise substantially and reduces movement speed; it does not make the survivor literally silent.
 - Survivor fatigue and injury do not directly change footstep loudness. Footstep sound is driven primarily by movement type and surface to keep stealth predictable.
 - Vehicle movement can sound different on different surfaces; engine sound remains a major stimulus.
@@ -195,13 +195,13 @@ The zombie perception system owns hearing thresholds, distance/occlusion evaluat
 ### 7.2 Footsteps
 
 Footstep presentation should reflect:
-- movement mode (walk, run, stealth movement);
+- movement mode (walk, fast, stealth movement);
 - surface family;
 - indoor/outdoor context where meaningful;
 - footwear or equipment only if a later system justifies the added complexity.
 
 Approved constraints:
-- walking and running have different sound intensity;
+- walking and fast movement have different sound intensity; Run-specific capability and audio remain conditional on separate approval;
 - surfaces create recognizable differences;
 - stealth movement substantially reduces footstep noise;
 - stealth remains slower;
