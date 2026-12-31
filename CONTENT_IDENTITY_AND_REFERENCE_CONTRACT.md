@@ -229,6 +229,12 @@ A catalog validator must check:
 
 A validator reports all violations with file, row/entry, offending ID/reference, and rule identifier. It must not auto-correct IDs or rewrite content.
 
+Dialogue-content validation (full-product, Proposed) additionally checks:
+16. Every production `CONV_*`, `NODE_*`, `LINE_*`, `CHOICE_*`, `INFO_*`, `MEM_*` and `RUMOR_*` reference uses its registered owner family and stable identity; no display text or retired/legacy alias is used as an identity.
+17. Every production InformationGrant/InformationCheck resolves exactly one declared target definition ID and positive definition version, typed claim/report/belief or procedural-knowledge class, explicit character or institution/faction recipient scope, source/provenance reference, and owning-domain effect route. A procedural grant must resolve a named character holder and acquisition event identity; claim/report effects must not be routed to Character/Progression as procedural KnowledgeState.
+18. Every referenced conversation, node, line, choice, information and memory definition resolves exactly once at its declared version; required unresolved references fail validation, while optional references declare their deterministic fallback. The validator reports the precise asset/node/effect and violated rule and never silently substitutes a recipient, target, version or owner.
+
+
 ## 8. MVP 0.1 boundary
 
 MVP uses only the stable identity needed for its approved authored interactables:
