@@ -5945,3 +5945,28 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **W7.5 status:** remains **2/3**. Current score/status, inventory and open-gate reconciliation are complete, but an independent paragraph-level source-owner/use-site assurance pass across the current 62-file package is not demonstrated by existing evidence. Total remains **99/100 documented design coverage**.
 
 **Next small unit:** perform a bounded independent pass on the six documents added after the historical 56-file scan, comparing substantive normative statements and cross-references against their declared owners/authority boundaries. Then decide whether the same assurance criterion requires broader source sampling or can close with a justified risk-based review. Continue GDD-only; no Godot/Python/GDScript/runtime/tests/benchmark/production setup.
+
+
+### Checkpoint DG-4 — first post-baseline specialist source review (Actor Profile) (2026-12-31)
+
+**Starting HEAD:** `7a955789908e8f6215c97135eaf29d6ab9ea76c1` (DG-3). **Checkpoint work is limited to GDD/QA documentation and cross-reference governance.**
+
+**Reviewed:** the full `ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md` (280 lines) against GDD, Zombie AI, Art/Animation, Character, Building, Technical Architecture and QA source owners.
+
+**Findings and corrections:**
+- Product direction and authority boundaries align: elevated oblique/isometric-readable 360-degree camera; player walk/fast/stealth; zombie slow-walk/no-run; explicit damage-state movement; physical collision/navigation; presentation-only camera fade.
+- All candidate movement, collision and camera numbers remain Proposed; no numeric freeze, new ability, MVP expansion or Canon change.
+- Found that the contract's 14 ACT-* validation IDs were not in the central QA catalogue. Added QA §13.6 with all 14 IDs, evidence requirements, MVP applicability limits and explicit non-execution rules.
+- Clarified actor contract authority: product/design owners versus Technical Architecture implementation baseline and QA evidence ownership.
+- Specialist Register now contains 35 explicit rows, adding the Actor Profile Contract and the previously unlisted Content Identity & Stable Reference Contract; this reconciles the table with the 35-specialist inventory count.
+
+**Commits:**
+- `6bb6b69aee1d84af6ae6732a8e44c5efaaeebb28` — QA §13.6 actor profile test traceability.
+- `82961a4f40fc67006c77fee63ef4c0ee3815a465` — actor authority and QA ownership correction.
+- `13eed5b3a631422241c16db245510c08697d8115` — specialist register 35-row reconciliation.
+- `5b918b8fce469198edb1e8aabf2f1f9e79a7f0c9` — W7 §132 source-owner review record.
+- `ff23381ffe0382d5b7edc8df2d6f58db89899e7f` — Audit §156 review record.
+
+**Review progress:** 1/6 post-historical-56-file documents reviewed at source-content level. Remaining five: current Audio Soundscape Bible and four building audits. W7.5 remains 2/3; total remains 99/100. No tests were run.
+
+**Next bounded unit:** review `AUDIO_MUSIC_SOUNDscape_BIBLE.md` against GDD, Zombie AI/audio stimulus ownership, Art Bible, UX/accessibility, QA and MVP boundary; reconcile any genuine conflict without promoting Proposed audio values or expanding MVP.
