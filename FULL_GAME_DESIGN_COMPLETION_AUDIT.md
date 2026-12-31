@@ -4023,3 +4023,10 @@ W7 §153 records a bounded cross-domain review of Agriculture production claims,
 The reviewed shipment contract requires one exact source lot/stack per manifest line, separate lines for multiple source lots, and reconciliation of committed reserved/in-transit/delivered/returned/lost portions. Logistics derives status from owner transaction results and does not maintain a duplicate mutable cargo quantity. FDSU/WDSU remain derived projections, not additional physical stocks; production water litres are not human-safe WDSU without validation. QA §6.6 adds Proposed full-product cases LOG-STK-001..003 covering production claims, physical stock versus planning projections, and split-source partial shipment settlement/replay.
 
 No Canon, MVP, balance values, save schema or gameplay values changed; no tests were executed. The bounded work does not close the exhaustive 62-file paragraph-level assurance. W7.5 remains 2/3; design coverage remains 99/100.
+
+
+## 167. Crafting/production and consumable transaction integrity review (2026-12-31)
+
+W7 §154 records a bounded review across Crafting/Production, Economy/Storage, Inventory, Item Catalog and Survival/Health. The current source-owner contracts reconcile: source systems retain physical inputs and reservations; Crafting/Production owns recipe-version-bound work-order progress and a single output claim until destination commit; destination owners create output once; Survival/Health owns consumable effect truth; treatment scheduling cannot directly rewrite health-case state. Stable IDs and idempotent replay/restore requirements are specified.
+
+QA §6.7 adds Proposed full-product cases CRAFT-TXN-001 (multi-source staged reservation, interruption and refund), CRAFT-TXN-002 (single output claim across duplicate completion and save/fidelity replay), and CONS-TXN-001 (atomic owner-authoritative effect plus one item debit). No values, recipe balance, treatment duration, Canon, MVP or save schema changed. No tests were executed. The bounded review does not close the exhaustive 62-file paragraph-level assurance; W7.5 remains 2/3 and coverage remains 99/100.
