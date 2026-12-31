@@ -2232,7 +2232,7 @@ Compared GDD/Decision Log authority with Narrative Bible, Main Narrative Outline
 Found one stale Proposed status-table phrase allowing “3 to 4” main groups in Faction Dossiers §2. It has been corrected to the selected exact-three primary-community baseline, with integrated service roles excluded from independent faction count. This is a source-owner consistency correction, not a new product decision. No new Canon, named character, faction, scenario, ending or MVP scope was added. W7.5 remains 2/3; total documented design coverage remains 99/100.
 
 
-## 146. W7.5 bounded governance-to-GDD authority spot-check (2026-12-31)
+## Supplemental W7.5 governance-to-GDD authority spot-check (2026-12-31)
 
 Compared `DECISIONS.md` current Approved/Open entries and governance rules with GDD §11 and the faction dossier/simulation owner sources. No new conflict was found in this bounded scope. D-004 remains Windows-PC current scope with Android outside current scope; D-012 approves MVP product scope only; D-013 selects Godot 4.8 Stable/Compatibility/GDScript without asserting runtime validation; G-006 authorizes design work but does not convert Proposed material to Approved. The exactly-three primary-community starting baseline in GDD §11 aligns with the corrected Faction Dossiers status row and Faction Simulation opening-city baseline. Leader/profile histories and other explicitly Proposed details remain Proposed. No additional Approved decision was inferred or added. This spot-check does not close all decision use-sites or the full semantic source-owner sweep. W7.5 remains 2/3; total documented design coverage remains 99/100.
 ## 147. P0 execution-plan status chronology clarification (2026-12-31)
