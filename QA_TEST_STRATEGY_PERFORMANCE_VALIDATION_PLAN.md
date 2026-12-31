@@ -592,6 +592,52 @@ Execution rules:
 - All dimensional inputs remain Proposed until the actor-profile owner approves the profile and the versioned blockout passes the applicable BLD-CLR tests.
 - These tests do not create an MVP requirement, authorize a new room archetype, or approve any building for production.
 
+### 13.3 Building portal access, egress and persistence QA — Proposed full-product catalogue
+
+The companion `BUILDING_PORTAL_ACCESS_EGRESS_PERSISTENCE_AUDIT.md` defines the graph-level bridge and access-state findings. These tests are future/full-product exploratory coverage, not MVP acceptance criteria and not executed evidence.
+
+| Test ID | Building graph | Required focus | Required evidence |
+|---|---|---|---|
+| BLD-ACCESS-001 | building.def.residential.starting_home | Exterior return through `entry.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
+| BLD-ACCESS-002 | building.def.residential.community_shelter | Exterior return through `entry.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
+| BLD-ACCESS-003 | building.def.medical.small_center | Exterior return through `entry.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
+| BLD-ACCESS-004 | building.def.commercial.general_grocery | Exterior return through `entry.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
+| BLD-ACCESS-005 | building.def.industrial.main_workshop | Exterior return through `entry.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
+| BLD-ACCESS-006 | building.def.industrial.warehouse_storage | Exterior return through `loading.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
+| BLD-ACCESS-007 | building.def.industrial.municipal_utility | Exterior return through `entry.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
+| BLD-ACCESS-008 | building.def.outskirts.small_farmstead | Exterior return through `entry.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
+| BLD-ACCESS-009 | building.def.residential.detached_row_houses | Exterior return through `entry.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
+| BLD-ACCESS-010 | building.def.residential.small_apartment_block | Exterior return through `exterior.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
+| BLD-ACCESS-011 | building.def.commercial.local_pharmacy | Exterior return through `entry.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
+| BLD-ACCESS-012 | building.def.commercial.hardware_general_goods | Exterior return through `entry.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
+| BLD-ACCESS-013 | building.def.commercial.small_service_office | Exterior return through `entry.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
+| BLD-ACCESS-014 | building.def.industrial.garage_vehicle_repair | Exterior return through `entry.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
+| BLD-ACCESS-015 | building.def.outskirts.agricultural_shed | Exterior return through `entry.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
+| BLD-ACCESS-016 | building.def.outskirts.roadside_service_stop | Exterior return through `entry.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
+| BLD-ACCESS-017 | building.def.security.small_watch_post | Exterior return through `exterior.access`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
+| BLD-ACCESS-018 | building.def.industrial.large_shell | Exterior return through `exterior.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
+
+Global persistence and recovery tests:
+
+| Test ID | Scenario | Required evidence |
+|---|---|---|
+| BLD-PERSIST-001 | Save while a door is mid-animation | Restored canonical access state; no partial animation state serialized |
+| BLD-PERSIST-002 | Save after committed damage but before visual completion | Authoritative collision/access state and visual convergence |
+| BLD-PERSIST-003 | Save/restore a restricted portal | Requirement owner, authorization result, feedback and egress remain consistent |
+| BLD-PERSIST-004 | Save optional branch present and omitted | Variant identity, optional node/edge pairing and child references remain unambiguous |
+| BLD-PERSIST-005 | Restore after blocker/damage changes local navigation | Local navigation reconciliation; no unbounded world rebuild |
+| BLD-PERSIST-006 | Apply the same restore twice | Idempotency; no duplicate debris, loot, sound or state transitions |
+| BLD-PERSIST-007 | Load missing/incompatible building definition version | Preserve recoverable save data; explicit unresolved compatibility; no silent substitution |
+| BLD-PERSIST-008 | Restore a building whose world placement is invalid | Recoverable placement failure; complete save remains preserved |
+
+Execution rules:
+- Select an archetype test only when the corresponding placed variant exists; NOT APPLICABLE requires a design-grounded reason.
+- The graph's `access_condition: null` is not evidence that a portal is open, unlocked or public.
+- `RESTRICTED` must be mapped to an explicit access owner/requirement; do not invent a key/tool or equate role restriction with a locked door.
+- Every single-ingress building must prove an actual return route through its authored portal states, or document an explicitly approved one-way exception.
+- Record graph/definition versions, placed instance/variant, stable portal key, source/destination, traversal type/direction, initial and resulting states, actor permissions, interaction/arrival anchors, collision/navigation/audio behavior, save payload, restore result, build hash and evidence.
+- These tests do not create an MVP requirement, approve alternate exits, or establish runtime readiness.
+
 ## 14. Offline and platform QA
 
 The product is single-player and fully offline.
@@ -891,49 +937,3 @@ This plan is ready for production use when:
 - release gates have named evidence sources and reviewers.
 
 Document completion is not test execution, QA sign-off, performance certification or release approval.
-
-### 13.3 Building portal access, egress and persistence QA — Proposed full-product catalogue
-
-The companion `BUILDING_PORTAL_ACCESS_EGRESS_PERSISTENCE_AUDIT.md` defines the graph-level bridge and access-state findings. These tests are future/full-product exploratory coverage, not MVP acceptance criteria and not executed evidence.
-
-| Test ID | Building graph | Required focus | Required evidence |
-|---|---|---|---|
-| BLD-ACCESS-001 | building.def.residential.starting_home | Exterior return through `entry.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
-| BLD-ACCESS-002 | building.def.residential.community_shelter | Exterior return through `entry.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
-| BLD-ACCESS-003 | building.def.medical.small_center | Exterior return through `entry.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
-| BLD-ACCESS-004 | building.def.commercial.general_grocery | Exterior return through `entry.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
-| BLD-ACCESS-005 | building.def.industrial.main_workshop | Exterior return through `entry.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
-| BLD-ACCESS-006 | building.def.industrial.warehouse_storage | Exterior return through `loading.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
-| BLD-ACCESS-007 | building.def.industrial.municipal_utility | Exterior return through `entry.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
-| BLD-ACCESS-008 | building.def.outskirts.small_farmstead | Exterior return through `entry.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
-| BLD-ACCESS-009 | building.def.residential.detached_row_houses | Exterior return through `entry.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
-| BLD-ACCESS-010 | building.def.residential.small_apartment_block | Exterior return through `exterior.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
-| BLD-ACCESS-011 | building.def.commercial.local_pharmacy | Exterior return through `entry.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
-| BLD-ACCESS-012 | building.def.commercial.hardware_general_goods | Exterior return through `entry.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
-| BLD-ACCESS-013 | building.def.commercial.small_service_office | Exterior return through `entry.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
-| BLD-ACCESS-014 | building.def.industrial.garage_vehicle_repair | Exterior return through `entry.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
-| BLD-ACCESS-015 | building.def.outskirts.agricultural_shed | Exterior return through `entry.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
-| BLD-ACCESS-016 | building.def.outskirts.roadside_service_stop | Exterior return through `entry.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
-| BLD-ACCESS-017 | building.def.security.small_watch_post | Exterior return through `exterior.access`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
-| BLD-ACCESS-018 | building.def.industrial.large_shell | Exterior return through `exterior.main`; every mandatory bridge portal; restricted/optional portal state coverage as applicable | Resolved portal keys, state matrix, both-direction route traces, actor permissions, collision/navigation sync, save/restore identity |
-
-Global persistence and recovery tests:
-
-| Test ID | Scenario | Required evidence |
-|---|---|---|
-| BLD-PERSIST-001 | Save while a door is mid-animation | Restored canonical access state; no partial animation state serialized |
-| BLD-PERSIST-002 | Save after committed damage but before visual completion | Authoritative collision/access state and visual convergence |
-| BLD-PERSIST-003 | Save/restore a restricted portal | Requirement owner, authorization result, feedback and egress remain consistent |
-| BLD-PERSIST-004 | Save optional branch present and omitted | Variant identity, optional node/edge pairing and child references remain unambiguous |
-| BLD-PERSIST-005 | Restore after blocker/damage changes local navigation | Local navigation reconciliation; no unbounded world rebuild |
-| BLD-PERSIST-006 | Apply the same restore twice | Idempotency; no duplicate debris, loot, sound or state transitions |
-| BLD-PERSIST-007 | Load missing/incompatible building definition version | Preserve recoverable save data; explicit unresolved compatibility; no silent substitution |
-| BLD-PERSIST-008 | Restore a building whose world placement is invalid | Recoverable placement failure; complete save remains preserved |
-
-Execution rules:
-- Select an archetype test only when the corresponding placed variant exists; NOT APPLICABLE requires a design-grounded reason.
-- The graph's `access_condition: null` is not evidence that a portal is open, unlocked or public.
-- `RESTRICTED` must be mapped to an explicit access owner/requirement; do not invent a key/tool or equate role restriction with a locked door.
-- Every single-ingress building must prove an actual return route through its authored portal states, or document an explicitly approved one-way exception.
-- Record graph/definition versions, placed instance/variant, stable portal key, source/destination, traversal type/direction, initial and resulting states, actor permissions, interaction/arrival anchors, collision/navigation/audio behavior, save payload, restore result, build hash and evidence.
-- These tests do not create an MVP requirement, approve alternate exits, or establish runtime readiness.
