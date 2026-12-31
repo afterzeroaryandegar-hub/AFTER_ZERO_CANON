@@ -6495,3 +6495,18 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Scope/verification:** Documentation owner-chain review and Proposed full-product QA definitions only. No recipe inputs/outputs, item quantities, survival effects, treatment durations, Canon, MVP or save schema changed. No Python, Godot, runtime or production test executed. W7.1 remains closed 3/3; W7.5 remains 2/3; total design coverage remains 99/100.
 
 **Next bounded unit:** inspect trade agreement/quote, reservation, dispatch and settlement across Economy, Inventory and Logistics; ensure quote acceptance, credit/obligation and partial shipment never create premature ownership, duplicate debit/credit or unbacked debt.
+
+
+### Checkpoint DG-34 — trade agreement, shipment and credit settlement (2026-12-31)
+
+**Reviewed:** ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md §§10.3–10.7/17.1–17.6; FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md §§5.6/6.4/14.1; VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §§9.2/15.1; ITEM_RESOURCE_CONTENT_CATALOG.md §§12/14.5.
+
+**Findings and correction:** Existing ownership boundaries were consistent: agreements own commercial terms/obligations/disputes; Economy/Storage and Inventory own respective stock/custody; Logistics owns shipment/manifest/journey/delivery; Faction/Community owns policy/authority. Clarified Economy §10.7 to make quote acceptance, stale-term revalidation, source-owned reservation, dispatch, partial accepted delivery, obligation creation/settlement and append-only compensation explicit. Settlement is limited to evidenced fulfillment; promises/reservations/dispatch do not settle by default.
+
+**QA:** Added Proposed full-product tests TRADE-TXN-001 (acceptance/stale quote/reservation idempotency), TRADE-TXN-002 (multi-line partial delivery and custody reconciliation), TRADE-TXN-003 (deferred obligation partial fulfillment, dispute, compensation and replay).
+
+**Commits:** Economy `d0f989360ad009816f42af83cbd15b73401476d4`; QA `6d1feb22fb0cb6e3e04ca1d3e12ef1ed22e22704`; W7 `8b4724fd6eb4f49e4f9a3a0142a1e914e4471b46`; Audit `11a2a8cbe08e89833dfbf7cd6bf26e47e7a27bc7`.
+
+**Scope/verification:** Documentation and proposed QA definitions only. No currency, price/value rules, Canon, MVP or save schema changed. No tests executed. W7.1 remains closed 3/3; W7.5 remains 2/3; design coverage remains 99/100.
+
+**Next bounded unit:** review faction/community resource allocation, protected reserves and rationing against Economy/Storage transactions, ensuring policy priorities never create a second stock ledger or allow one reserve to be allocated/consumed twice.
