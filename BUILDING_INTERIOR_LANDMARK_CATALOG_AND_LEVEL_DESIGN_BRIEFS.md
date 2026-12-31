@@ -1270,7 +1270,7 @@ Values are rounded to the nearest 0.01 m and are direct arithmetic from the stat
 |---|---|---|---|
 | BLD-CLR-001 | Single-actor doorway and corridor | Largest applicable profile; narrowest portal and pinch point | Measured effective clear width/height, collision overlay, traversal both directions |
 | BLD-CLR-002 | Player–zombie opposing passage | Both candidate profiles; straight and offset approach | Repeated opposing trials, contact/deadlock count, minimum separation and route trace |
-| BLD-CLR-003 | Player–survivor shared passage | Only where survivor traffic is authored | Same evidence as BLD-CLR-002; record whether passing is actually required by the design |
+| BLD-CLR-003 | Player–survivor shared passage | Only where survivor traffic is authored | Same evidence fields as the preceding opposing-passage test; record whether passing is actually required by the design |
 | BLD-CLR-004 | Tight turn / door-to-corner | Largest applicable profile; 90-degree turn and door approach | Swept-envelope overlay, approach/stop/turn trace, no trapping or wall penetration |
 | BLD-CLR-005 | Door leaf and adjacent portal interaction | Two nearby doors in restrictive/open states | Door-leaf collision sweeps, interaction reach, no overlapping access states |
 | BLD-CLR-006 | Fixture interaction and mandatory egress | Room's functional fixtures and interaction anchors | Fixture/access overlay plus continuous egress trace; no fixture blocks required exit |
