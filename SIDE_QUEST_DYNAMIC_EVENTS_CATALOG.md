@@ -635,10 +635,12 @@ For each DE:
 - A saved event must not resume with an actor, route, or item that no longer exists without a defined invalidation path.
 - Event history should support debugging without becoming an unbounded log; retention policy is an engineering decision.
 
-### 9.3 Illustrative neutral record
+### 9.3 Illustrative partial neutral record
+
+The following sketch intentionally shows only a subset of fields. It is not a complete SQ/DE production record and does not waive any required field in §3.
 
 ```yaml
-content_id: DE_SAMPLE_001
+content_id: DE-SAMPLE-001
 version: 1
 status: PROPOSED
 canon_level: PROPOSED
@@ -849,7 +851,7 @@ This catalog is ready for a production planning review when:
 
 ---
 
-### 10.2 Scenario availability matrix for retained SQ and active DE content — PROPOSED
+## Appendix A — Scenario availability matrix for retained SQ and active DE content — PROPOSED
 
 The scenario is a starting-state profile, not an event quota. All entries below remain conditional on the real trigger and eligibility record. S01 tends to delay contact and logistics opportunities; S02 makes more services/routes discoverable; S03 raises local pressure while potentially reducing service capacity. None guarantees an event, named actor, shipment, or casualty.
 
