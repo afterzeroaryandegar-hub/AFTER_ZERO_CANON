@@ -985,6 +985,15 @@ Agriculture/Husbandry owns crop/animal process state and emits one production cl
 
 Each transfer/consumption/spoilage/production event is uniquely identified and idempotent. A save/restore boundary must represent either a pending transaction with its original identity or the committed source/destination state, never both a debit and missing destination, or duplicate stock/freshness. This clarifies current design; it does not change approved food quantities, freshness rates or MVP scope.
 
+### 17.7 Persistent stock, batch and transfer identity reconciliation — PROPOSED
+
+- Physical site stock, player-carried stacks and in-transit cargo are mutually exclusive custody states for each tracked quantity. Aggregate community/resource projections are derived views, not additional stock records.
+- Every tracked stock lot/batch has an owner-scoped stable identity and provenance. A transfer uses one stable transaction ID and explicit source, destination, quantity, reservation, custody transition and terminal state (delivered, returned, lost or cancelled). A retry returns the committed result; it cannot debit or credit twice.
+- Perishable food has exactly one Economy/Storage-owned freshness batch record and one elapsed-exposure accumulator from its authoritative creation/output commit. The record remains stable across site storage, player custody and tracked transit. Inventory stores physical quantity/custody and a reference only; it does not own or advance freshness.
+- Splitting or merging food quantities must preserve traceable batch provenance. A split creates child batch references whose total quantity equals source quantity and whose exposure basis is inherited; a merge is allowed only when compatible freshness/definition provenance can be preserved without loss. Otherwise retain separate batches. No operation may reset age or make quantity appear/disappear.
+- Stock record schema, resource/item definition version, catalog/manifest revision, world-generation revision and game build are separate compatibility dimensions. Retired or unresolved required stock/batch references cannot be silently rebound by item name or category.
+- FDSU/WDSU remain planning projections over physical food/water quantities, not additional inventory. Reservation and custody changes update the projection once and never create a second physical ledger.
+
 ## 18. UI and player communication
 
 The economy UI should answer:
@@ -1128,15 +1137,6 @@ A universal currency, standardized city-wide exchange medium or player-facing mo
 
 ---
 
-**End of document.**
-
 ---
 
-## 21.1 Persistent stock, batch and transfer identity reconciliation — PROPOSED
-
-- Physical site stock, player-carried stacks and in-transit cargo are mutually exclusive custody states for each tracked quantity. Aggregate community/resource projections are derived views, not additional stock records.
-- Every tracked stock lot/batch has an owner-scoped stable identity and provenance. A transfer uses one stable transaction ID and explicit source, destination, quantity, reservation, custody transition and terminal state (delivered, returned, lost or cancelled). A retry returns the committed result; it cannot debit or credit twice.
-- Perishable food has exactly one Economy/Storage-owned freshness batch record and one elapsed-exposure accumulator from its authoritative creation/output commit. The record remains stable across site storage, player custody and tracked transit. Inventory stores physical quantity/custody and a reference only; it does not own or advance freshness.
-- Splitting or merging food quantities must preserve traceable batch provenance. A split creates child batch references whose total quantity equals source quantity and whose exposure basis is inherited; a merge is allowed only when compatible freshness/definition provenance can be preserved without loss. Otherwise retain separate batches. No operation may reset age or make quantity appear/disappear.
-- Stock record schema, resource/item definition version, catalog/manifest revision, world-generation revision and game build are separate compatibility dimensions. Retired or unresolved required stock/batch references cannot be silently rebound by item name or category.
-- FDSU/WDSU remain planning projections over physical food/water quantities, not additional inventory. Reservation and custody changes update the projection once and never create a second physical ledger.
+**End of document.**
