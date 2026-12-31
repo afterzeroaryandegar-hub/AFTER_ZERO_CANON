@@ -160,36 +160,33 @@ This crosswalk checks all nine representative recipe definitions in §4.2 agains
 - Work-order lifecycle, input reservation/consumption, cancellation, interruption, destination-capacity validation, exactly-once output/effect and persistence references are shared contracts in §§5.1–6.1 and 19. They are not duplicated as recipe-specific state.
 - Vehicle repair is explicitly outside these nine generic recipes and remains owned by the Vehicle system. No tenth recipe is implied.
 
-### 4.2.4 Proposed typed input/output export contract
+## 5. Recipe data contract
 
-The companion `recipe_catalog_full_game_v1.proposed.json` export now represents all nine representative recipes with:
-- `input_requirements[]` groups using explicit `REQUIRED`, `ALL`, `ONE_OF_BRANCHES` or `TARGET_PROFILE_DECLARED_SET` modes;
-- per-item positive numeric quantities normalized to catalogued units: 0.5 kg food batches/packages, 0.5 L water bottles/batches, litres of fuel, 0.5 L lubricant containers, standard component packs/bundles, 0.5 kg fastener packs and 2 kg compost sacks;
-- source-authored branch conditions and target-profile-driven subsystem selection only; no implicit substitutes;
-- `output_spec` discriminated as `ITEM_BATCH`, `TARGET_EFFECT`, `MODULE_INSTANCE` or `TARGET_STATE_TRANSITION`, separating item output from a repair target or plot/module state change;
-- unchanged source expressions and item-reference arrays for traceability.
+Every recipe should use a stable identifier and explicit, testable inputs.
 
-**Normalized unit contract:**
+Recommended fields:
+- `recipe_id` — stable unique identifier;
+- `definition_version` — positive integer scoped to `recipe_id`; immutable once referenced by a supported save. This is distinct from the recipe-record schema version, catalog/manifest revision, save-schema version and game build;
+- display name and localization key;
+- category and tags;
+- output item/module and quantity;
+- input resources, quantities, and accepted substitutes;
+- required tool tags and minimum tool condition;
+- required station or valid work location;
+- required skill-domain ID and minimum proficiency band, if applicable; the domain ID and band are validated by Character/Progression. Internal competencies do not create separate sub-skill gates by default;
+- required knowledge ID plus exact definition version, if applicable; knowledge prerequisites are recipient-held records, not merely a community report or physical manual;
+- explicit unlock condition referencing the required knowledge definition/version, if any;
+- base work duration;
+- labor count or labor effort;
+- environmental/site requirements;
+- quality/condition outcome rules;
+- interruption and cancellation policy;
+- unlock/knowledge condition, if any;
+- noise, heat, exposure, or other risk tags;
+- version and compatibility metadata.
 
-| Item definition | One catalogued unit | Recipe quantity convention |
-|---|---|---|
-| `item.food.raw.ingredient`, `item.food.fresh.produce` | 0.50 kg batch | Whole batch units |
-| `item.food.prepared.meal`, `item.food.preserved` | 0.50 kg package | Whole package units |
-| `item.water.untreated`, `item.water.treated`, `item.water.safe.drink` | 0.50 L bottle/batch | Whole bottle/batch units |
-| `item.material.fuel` | 1.00 L | Measured litres; fractional litre quantities allowed |
-| `item.material.lubricant` | 0.50 L container | Fractional container units; 0.10 container = 0.05 L |
-| `item.material.mechanical`, `item.material.metal.component` | 1.00 kg pack | Whole pack units |
-| `item.material.electrical` | 0.50 kg pack | Whole pack units |
-| `item.material.textile` | 1.00 kg bundle | Whole bundle units |
-| `item.material.fastener` | 0.50 kg pack | Fractional pack units; 0.50 pack = 0.25 kg |
-| `item.material.wood.processed` | 2.00 kg bundle | Whole bundle units |
-| `item.agriculture.compost` | 2.00 kg sack | Whole sack units |
+Do not require a station for trivial hand-crafted actions unless it improves clarity or balance. Do not require a skill gate where tool and material constraints already create sufficient choice.
 
-These units inherit the Proposed standard units in Item Catalog §6.12. They do not make the recipes Canon-approved or prove balance. Fractions are permitted only where this table explicitly allows them; no generic unit is interchangeable across item definitions.
-
-**Validation boundary:** the focused checker now verifies typed input/output structure, positive quantities, unit presence, exact input/output item-reference parity, target-item references and the barrier module reference. Read-only structural validation has passed against the current JSON. The Python checker has not been run against a local checkout; transaction, reservation, save/restore, balance, station-instance and runtime behavior remain unvalidated.
-
-**Acceptance rule:** a recipe row is content-complete only when every required §5 field is populated or explicitly N/A with rationale, all item/module/tool/station/capability references resolve to stable IDs and versions, all quantities use the standardized units, and its output/target transaction passes static and runtime idempotency tests. This crosswalk exposes the current nine-row field gaps; it does not close W4.2 by itself.
 
 ### 4.2.2 Recipe metadata defaults and unresolved-field policy — PROPOSED
 
@@ -256,13 +253,6 @@ These defaults are Proposed design completion for the nine representative record
 
 **Explicit exclusions remain:** no medicine or special infection medicine crafting; no ammunition/firearm manufacturing; no weapon attachments; no industrial-scale food/material production; no infinite fuel, food or component loops.
 
-### 4.4 Condition profile and repair compatibility
-
-- General/cutting/fastening/agricultural tools use RCP_TOOL_REPAIR_01; one completed order restores one condition band.
-- Existing weapons use RCP_WEAPON_MAINT_01; firearm repair requires the workshop bench and relevant capability, melee repair may use hand/general work.
-- Head/body protective gear uses RCP_GEAR_REPAIR_01 only when its item profile declares textile/fastener compatibility. Ordinary clothing, footwear and gloves have no baseline wear and are not repair targets in this recipe. A gear item without a valid repair profile does not silently consume generic materials; it remains non-repairable in the baseline until an explicit supported profile exists.
-- Vehicle repair is excluded from all generic recipes and follows its own system-specific repair actions.
-- Repair restores one band at most and resets that item's current-band wear counter. It cannot repair an item marked Unusable unless the item profile explicitly allows the selected repair method.
 
 ### 4.2.3 Proposed functional tag arrays for the nine representative recipes — PROPOSED
 
@@ -298,36 +288,52 @@ This section assigns typed functional tags to the existing nine representative r
 - Vehicle repair remains Vehicle-owned and receives no generic recipe tag or tenth recipe. No ammunition manufacturing, medicine crafting, weapon manufacturing or additional construction recipe is introduced.
 - The matrix is Proposed. Typed export, consumer-owner confirmation, static tag/reference validation and runtime compatibility/idempotency tests remain required.
 
+
+### 4.2.4 Proposed typed input/output export contract
+
+The companion `recipe_catalog_full_game_v1.proposed.json` export now represents all nine representative recipes with:
+- `input_requirements[]` groups using explicit `REQUIRED`, `ALL`, `ONE_OF_BRANCHES` or `TARGET_PROFILE_DECLARED_SET` modes;
+- per-item positive numeric quantities normalized to catalogued units: 0.5 kg food batches/packages, 0.5 L water bottles/batches, litres of fuel, 0.5 L lubricant containers, standard component packs/bundles, 0.5 kg fastener packs and 2 kg compost sacks;
+- source-authored branch conditions and target-profile-driven subsystem selection only; no implicit substitutes;
+- `output_spec` discriminated as `ITEM_BATCH`, `TARGET_EFFECT`, `MODULE_INSTANCE` or `TARGET_STATE_TRANSITION`, separating item output from a repair target or plot/module state change;
+- unchanged source expressions and item-reference arrays for traceability.
+
+**Normalized unit contract:**
+
+| Item definition | One catalogued unit | Recipe quantity convention |
+|---|---|---|
+| `item.food.raw.ingredient`, `item.food.fresh.produce` | 0.50 kg batch | Whole batch units |
+| `item.food.prepared.meal`, `item.food.preserved` | 0.50 kg package | Whole package units |
+| `item.water.untreated`, `item.water.treated`, `item.water.safe.drink` | 0.50 L bottle/batch | Whole bottle/batch units |
+| `item.material.fuel` | 1.00 L | Measured litres; fractional litre quantities allowed |
+| `item.material.lubricant` | 0.50 L container | Fractional container units; 0.10 container = 0.05 L |
+| `item.material.mechanical`, `item.material.metal.component` | 1.00 kg pack | Whole pack units |
+| `item.material.electrical` | 0.50 kg pack | Whole pack units |
+| `item.material.textile` | 1.00 kg bundle | Whole bundle units |
+| `item.material.fastener` | 0.50 kg pack | Fractional pack units; 0.50 pack = 0.25 kg |
+| `item.material.wood.processed` | 2.00 kg bundle | Whole bundle units |
+| `item.agriculture.compost` | 2.00 kg sack | Whole sack units |
+
+These units inherit the Proposed standard units in Item Catalog §6.12. They do not make the recipes Canon-approved or prove balance. Fractions are permitted only where this table explicitly allows them; no generic unit is interchangeable across item definitions.
+
+**Validation boundary:** the focused checker now verifies typed input/output structure, positive quantities, unit presence, exact input/output item-reference parity, target-item references and the barrier module reference. Read-only structural validation has passed against the current JSON. The Python checker has not been run against a local checkout; transaction, reservation, save/restore, balance, station-instance and runtime behavior remain unvalidated.
+
+**Acceptance rule:** a recipe row is content-complete only when every required §5 field is populated or explicitly N/A with rationale, all item/module/tool/station/capability references resolve to stable IDs and versions, all quantities use the standardized units, and its output/target transaction passes static and runtime idempotency tests. This crosswalk exposes the current nine-row field gaps; it does not close W4.2 by itself.
+
+
 ### 4.3 Vehicle repair ownership exception
 
 Vehicle repair is a specialized action owned by VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md Section 8. It uses the same shared item IDs and atomic reservation/commit rules, but its time, condition gain, fault compatibility and recovery requirements are vehicle-specific. The generic RCP_TOOL_REPAIR_01, RCP_WORKSHOP_REPAIR_01 and other portable-item recipes do **not** repair vehicles and must not be applied to vehicle condition. Vehicle repair does not create new vehicle-part item IDs.
 
-## 5. Recipe data contract
 
-Every recipe should use a stable identifier and explicit, testable inputs.
+### 4.4 Condition profile and repair compatibility
 
-Recommended fields:
-- `recipe_id` — stable unique identifier;
-- `definition_version` — positive integer scoped to `recipe_id`; immutable once referenced by a supported save. This is distinct from the recipe-record schema version, catalog/manifest revision, save-schema version and game build;
-- display name and localization key;
-- category and tags;
-- output item/module and quantity;
-- input resources, quantities, and accepted substitutes;
-- required tool tags and minimum tool condition;
-- required station or valid work location;
-- required skill-domain ID and minimum proficiency band, if applicable; the domain ID and band are validated by Character/Progression. Internal competencies do not create separate sub-skill gates by default;
-- required knowledge ID plus exact definition version, if applicable; knowledge prerequisites are recipient-held records, not merely a community report or physical manual;
-- explicit unlock condition referencing the required knowledge definition/version, if any;
-- base work duration;
-- labor count or labor effort;
-- environmental/site requirements;
-- quality/condition outcome rules;
-- interruption and cancellation policy;
-- unlock/knowledge condition, if any;
-- noise, heat, exposure, or other risk tags;
-- version and compatibility metadata.
+- General/cutting/fastening/agricultural tools use RCP_TOOL_REPAIR_01; one completed order restores one condition band.
+- Existing weapons use RCP_WEAPON_MAINT_01; firearm repair requires the workshop bench and relevant capability, melee repair may use hand/general work.
+- Head/body protective gear uses RCP_GEAR_REPAIR_01 only when its item profile declares textile/fastener compatibility. Ordinary clothing, footwear and gloves have no baseline wear and are not repair targets in this recipe. A gear item without a valid repair profile does not silently consume generic materials; it remains non-repairable in the baseline until an explicit supported profile exists.
+- Vehicle repair is excluded from all generic recipes and follows its own system-specific repair actions.
+- Repair restores one band at most and resets that item's current-band wear counter. It cannot repair an item marked Unusable unless the item profile explicitly allows the selected repair method.
 
-Do not require a station for trivial hand-crafted actions unless it improves clarity or balance. Do not require a skill gate where tool and material constraints already create sufficient choice.
 
 ### 5.1 Recipe validation
 
