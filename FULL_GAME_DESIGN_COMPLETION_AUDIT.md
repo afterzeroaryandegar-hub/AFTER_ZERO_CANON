@@ -3043,3 +3043,14 @@ The 56-file inventory, section-reference and stable-ID checks in Audit §123 wer
 **Next safe action:** inspect the latest focused Python validator and its exact expected inputs/outputs, then run it only against a complete checkout of this branch if the required local execution environment is available. Capture the real result before changing any criterion score. Keep the remaining W4.2 evidence gap separate from W7.5 independent review.
 
 **Change boundary:** this checkpoint records status only. No Canon, MVP, content identity, design value, schema, or approval state is changed.
+
+
+## 126. W4.2 validator execution-readiness inspection — no score change (2026-12-31)
+
+The focused validator `validate_gdd_content_crosswalks.py` was inspected from its current branch version. It is a standard-library-only Python script (imports: `json`, `re`, `sys`, `pathlib.Path`) and accepts an optional repository-root argument. It reads 18 named Markdown owner/source documents and four companion Proposed JSON exports: item, recipe, construction-module and building-graph/module-anchor catalogs. It checks selected domain-ID rosters, section/table crosswalks, graph/room/module/binding relationships, item and recipe tag arrays, typed recipe input/output references, and module installation/repair fields. It returns exit code 1 on accumulated mismatches and 0 only on its selected static checks passing.
+
+**Execution boundary:** this inspection establishes the validator's declared dependencies and required input set; it is not a successful execution. The connected GitHub file-reading path does not itself provide a checked-out working tree for running the script. No local repository checkout or Python process was available in this cycle, so no PASS/FAIL execution result is claimed. A complete branch checkout containing the script, all 18 Markdown inputs and all four JSON exports is required for the real run.
+
+**Important scope limitation:** even a PASS would cover only the assertions implemented in this focused checker. Its own header and terminal note explicitly exclude runtime behavior, balance, geometry, asset/licensing, localization completeness, save compatibility and Product Owner approval. W4.2 therefore remains 2/3 until the remaining typed per-entry and placed-production evidence gates are independently satisfied; W7.5 remains 2/3 pending independent closeout. Overall documented design coverage remains **98/100**.
+
+**Next action:** obtain a complete checkout of this exact branch, run `python validate_gdd_content_crosswalks.py <checkout-root>`, preserve the complete stdout/stderr and exit code, then triage any failures without weakening checks or changing Proposed/Approved status.
