@@ -155,7 +155,7 @@ Use the six broad domains already specified in GDD §5, under “Skill domains a
 5. **Agriculture & Animal Care** — cultivation, soil/crop care, animal handling, harvest handling and post-harvest preservation awareness; recipe execution remains Crafting-owned.
 6. **Social & Organization** — negotiation, mediation, teaching, leadership, delegation, morale support, logistics, transport/cargo handling, route scheduling and task coordination.
 
-These six domains are the six independent proficiency tracks specified by GDD: each character has one human-readable proficiency band per domain. They are not mandatory classes and are not six permanent HUD meters; the detailed character profile may show the six domain bands, while moment-to-moment UI remains contextual. The listed competencies are internal capabilities/tags within their parent domain, not separate proficiency tracks by default. A separate sub-skill track requires a demonstrated player-facing decision and later approval. The taxonomy groups competencies for readability; it does not transfer authoritative state ownership from Agriculture, Crafting, Medical, Combat, Vehicle/Logistics, Character/Social or other domain systems. Each concrete effect still requires one defined owner and a specific, testable contract. Field food/water handling is not recipe processing; Agriculture owns crop/animal process and harvest handoff; post-harvest preservation awareness may sit within Agriculture, while recipe execution belongs to Crafting; social/logistics competence does not own cargo or journey state; perception/awareness does not write combat or world truth.
+These six domains are the six candidate domains proposed in GDD §5; this document models them as independent planning tracks. Under this Proposed model, each character would have one human-readable proficiency band per domain. They are not mandatory classes and are not six permanent HUD meters; the detailed character profile may show the six domain bands, while moment-to-moment UI remains contextual. The listed competencies are internal capabilities/tags within their parent domain, not separate proficiency tracks by default. A separate sub-skill track requires a demonstrated player-facing decision and later approval. The taxonomy groups competencies for readability; it does not transfer authoritative state ownership from Agriculture, Crafting, Medical, Combat, Vehicle/Logistics, Character/Social or other domain systems. Each concrete effect still requires one defined owner and a specific, testable contract. Field food/water handling is not recipe processing; Agriculture owns crop/animal process and harvest handoff; post-harvest preservation awareness may sit within Agriculture, while recipe execution belongs to Crafting; social/logistics competence does not own cargo or journey state; perception/awareness does not write combat or world truth.
 
 ## 5. Skill representation
 
@@ -392,7 +392,7 @@ Avoid constant pop-ups and XP notifications. Progression feedback should be cont
 
 ### 11.1 Individual capability profile
 
-Each survivor has the six-domain proficiency profile required by GDD, plus only the supporting records that matter:
+Under the Proposed model aligned with GDD §5, each survivor would have a six-domain proficiency profile, plus only the supporting records that matter:
 - one proficiency band per domain;
 - character-held knowledge records actually acquired;
 - personal traits where mechanically/narratively relevant;
@@ -425,7 +425,7 @@ When a specialist dies or is absent:
 
 Community capability is a current, evidence-based assessment of available people, their relevant competencies, accessible knowledge, tools, facilities, supplies and time. It is recalculated from those inputs; it is not a permanent faction stat. A community may retain the procedure for a task while losing the only person currently capable of performing it. This distinction must be visible in work-order availability and failure reasons.
 
-### 11.6 Initial domain proficiency assignment — PROPOSED
+### 11.5 Initial domain proficiency assignment — PROPOSED
 
 Every character begins with one initial proficiency band in each of the six domains. The profile is compact and domain-level; it does not assign a separate level to every internal competency.
 
@@ -440,7 +440,7 @@ Initial bands must be justified by credible prior-life experience, post-collapse
 
 All six domains remain open to later growth. Initial profiles are starting evidence, not permanent class locks or an upper bound. Exact initial distributions remain scenario/content authoring and balance work; no arbitrary numeric allocation table is introduced here.
 
-### 11.5 Task capability and availability evaluation — PROPOSED
+### 11.6 Task capability and availability evaluation — PROPOSED
 
 A task's required capability is a conjunction of independent gates, not a single community skill score. Before assignment/start and whenever a paused task resumes, validate the named actor against:
 - **Competence:** required skill/proficiency and character-held procedural knowledge, owned by Character/Progression.
