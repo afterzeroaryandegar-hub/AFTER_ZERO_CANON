@@ -5776,3 +5776,30 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Status:** active work may continue; this is a checkpoint, not a pause instruction.
 
+
+
+### Checkpoint DC — W7.1 closed; documented design coverage 98/100 (2026-12-31)
+
+**Verified prior checkpoint:** DB. Current audit closure commits: Audit §124 089ce7698a35014ecc96c37ae3d79ff5ff68350b; W7 §126 22e7b83b8a0d98e76dce3c5ec6b87651c67543cb.
+
+**Why the point was awarded:**
+- 56/56 root Markdown files are classified in the W7 source/target register.
+- 464 valid explicit numbered-section endpoints across W7, Audit, Progress/Recovery and other owner/source docs resolve to existing headings.
+- 92 local Markdown links across seven link-bearing docs resolve to existing files.
+- Legacy/unregistered Proposed ID patterns in Character Bible §14 and Narrative Bible §13 were reconciled to the central identity contract; no new ID family was created.
+- All 24 logical field-owner domains in Matrix §9.1 were compared with Save/Load §4; six under-specified Save/Load owner summaries were corrected. The 23 Save/Load rows intentionally combine World/District summary and route graph under one domain row.
+- Repeated GDD baseline values and state rules were cross-checked against specialist owners: survival/illness/infection, inventory, community/FDSU-WDSU, freshness, city/start-state, narrative roster, zombie/combat, vehicle, camera/movement proposals and performance target. No conflicting active baseline remained in the checked set.
+- Audit §124 records the numeric/state crosswalk and closes W7.1 at 3/3 for documented design coverage. W7 §126 records the closure and limits.
+
+**Score:** **98/100 documented design coverage**. W7.1 3/3; W4.2 2/3; W7.5 2/3. Full Game Design remains OPEN and NOT 100%.
+
+**Remaining two points:**
+- W4.2: per-entry typed content fields and placed/host-anchor/geometry evidence; requires completion of the authored content and placement evidence, not merely more prose.
+- W7.5: independent closure review of the final package and the remaining W4.2 gate.
+
+**Validation exclusions:** Python validator has not yet been run on a local checkout; no Godot runtime, save/load, replay, balance, playtest or performance result is claimed. No implementation evidence is counted. No Canon/MVP approval or save-schema expansion.
+
+**Exact next action:** continue W4.2 by auditing each proposed content export against its owner source and required typed fields, beginning with building graph/anchor and placed-module records, then vehicle/crop/animal/recipe records. Do not award the next point until the full per-entry schema and placement evidence is complete. After that, perform W7.5 independent closure review.
+
+**Status:** active work may continue; this is a checkpoint, not a pause instruction.
+
