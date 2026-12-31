@@ -3851,3 +3851,12 @@ Two specific consistency issues were corrected:
 2. UX §11 and QA §12 had a stale pointer to the legacy `AUDIO_MUSIC_SOUND_DESIGN_BIBLE.md`. They now point to current detailed `AUDIO_MUSIC_SOUNDscape_BIBLE.md`, while preserving the legacy document as historical overview only. UX and QA ownership boundaries remain intact.
 
 All sound event names, asset IDs, loudness/mix values, music transitions, formats, budgets and accessibility cue details remain Proposed. No Canon/MVP/save-schema change, numeric promotion, audio implementation or test execution occurred. This is the second of six post-baseline documents reviewed; four building audits remain. W7.5 remains 2/3; total coverage remains 99/100.
+
+
+## 158. 18-archetype building graph and blockout readiness source-owner review (2026-12-31)
+
+The complete 18-archetype blockout-readiness audit was compared with the controlling roster/level-brief catalog, proposed graph JSON, Building Access/Destruction design, portal/egress, fixture/interaction-anchor and camera/lighting audits, MVP/vertical-slice scope and QA §13.2.
+
+Static reconciliation confirms 18 graph definitions, 18 unique definition IDs, 18 unique graph IDs, 98 portal edges and one explicit exterior ingress per graph. Farmstead and garage yard endpoints remain site endpoints, not interior rooms. After stable-unit-key normalization, all 18 mandatory topologies are connected; among 17 optional room nodes, 16 have matching optional edges and the farmstead optional utility is the sole isolated candidate. This reconciles mandatory connectivity 18/18 with full candidate-node connectivity 17/18. All 18 BLD-GRAPH IDs map to QA §13.2. The unresolved semantic/variant gates are source-grounded and remain Proposed; no physical traversal, placed geometry, floor, camera, interaction, persistence or performance evidence is inferred.
+
+The audit and catalog §18.28 were clarified to separate mandatory topology from optional-node completeness. The audit additionally states that the grocery optional back-office node does not establish cold storage, the detached/row-house fifth-room allowance is unused headroom, and the community-shelter treatment/service option remains absent until a reviewed graph revision. No graph, room archetype, portal, ID, dimension, access rule, MVP, Canon or save-schema decision changed. No tests or implementation were performed. This is the third of six post-baseline documents reviewed; three building audits remain. W7.5 remains 2/3 and total coverage remains 99/100.
