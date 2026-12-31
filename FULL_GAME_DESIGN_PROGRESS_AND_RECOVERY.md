@@ -6525,3 +6525,17 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Scope/verification:** Documentation and proposed QA definitions only. Existing two-day protected reserve, three-day operating target, above-four-day tradeability threshold, Critical/Strained/Stable bands, physical quantities, FDSU/WDSU coefficients, Canon, MVP and save schema are unchanged. No tests executed. W7.1 remains closed 3/3; W7.5 remains 2/3; design coverage remains 99/100.
 
 **Next bounded unit:** inspect community demand/coverage and supported-population transitions against membership, guest hosting, travel-supply responsibility and Economy projections, ensuring daily FDSU/WDSU demand changes exactly once on admission, departure, death, hosting or supplier handoff.
+
+### Checkpoint DG-36 — community demand and supplier-handoff consistency (2026-12-31)
+
+**Reviewed:** FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md §§3.2–3.3.1/4.7–4.8.1/5.4.1; ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md §§5.2/8.4.2/12.5; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§4.1/5.9; WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §§6.1/17; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md community transition/safe-boundary contracts; QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md community transition cases.
+
+**Finding:** no new design gap. The existing documents consistently specify one primary full membership; guest hosting with one host, existing slot and support owner; atomic admission/conversion/departure; one current supplier for each supported person; travel handoff only after receiving-supplier acceptance; preservation of the prior supplier on failed/interrupted handoff; one-time support closure on departure/validated death; and player-community formation only from accepted members, existing slots and physically transferred stock. Economy/Storage owns physical stock and support ledger; Community/Faction owns membership and logical transitions; Regional Simulation holds aggregates/references only.
+
+**QA:** Existing QA-FT-COM-01..05 already cover recruitment, guest lifecycle, supplier handoff, player-community formation and save/load transition atomicity. No duplicate QA IDs added.
+
+**Files updated:** W7 §157; Full-Game Design Completion Audit §170; this progress checkpoint.
+
+**Validation boundary:** static GitHub document review only. No Python, Godot, executable validator, travel simulation, transaction replay, save/load, runtime or balance test was run.
+
+**Status:** W7.1 remains 3/3 closed; W7.5 remains 2/3 open; documented design coverage remains 99/100. The outstanding point is still exhaustive independent paragraph-level source-owner/use-site assurance across all 62 current root Markdown files. No Canon, MVP, population value, bed capacity, FDSU/WDSU coefficient, reserve threshold or save schema changed.
