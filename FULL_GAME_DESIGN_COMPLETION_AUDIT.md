@@ -3634,3 +3634,30 @@ Each test requires versioned actor/building identity, measured dimensions, appli
 - Documentation-only work. No Python/Godot execution, blockout, collision test, navigation bake, camera test, frame-time capture or benchmark was performed.
 - Documentation coverage remains **98/100**; W4.2 remains 2/3, W7.5 remains 2/3, W7.1 remains 3/3. No score increase is claimed from adding a Proposed schedule without runtime evidence.
 
+## 147. Building documentation sequence and QA traceability integration (2026-12-31)
+
+### Documentation organization
+Reordered the building-brief tail so its sections now read sequentially:
+- §10.23 — building-graph to level-brief coverage index;
+- §10.24 — cross-archetype blockout acceptance protocol;
+- §10.25 — per-archetype risk and acceptance focus;
+- §10.26 — dimensional authoring and clearance contract;
+- §10.27 — provisional dimensional envelope schedule.
+
+The §10.23 graph-to-brief crosswalk content was preserved; this was a documentation-order correction, not a graph or mapping change.
+
+### QA traceability integration
+Added QA plan §13.1 to register BLD-CLR-001 through BLD-CLR-009 as Proposed exploratory/full-product tests and link each to building brief §10.26–§10.27. The QA section now explicitly requires:
+- selecting only tests applicable to the authored graph, placed variant, actor traffic and route;
+- recording a reason for NOT APPLICABLE;
+- preserving profile/build/blockout/portal/door-state identity and measured dimensions;
+- distinguishing static design evidence from executed runtime collision/navigation/camera evidence;
+- preventing the catalogue from creating MVP obligations or authorizing new capabilities.
+
+### Verification and status
+- Building brief heading-order check confirms one occurrence each of §10.23, §10.24, §10.25, §10.26 and §10.27 in ascending sequence.
+- QA plan contains all nine BLD-CLR test IDs exactly once in its new catalogue and retains the Proposed/full-product/non-MVP boundary.
+- No building graph JSON, room/portal topology, stable IDs, actor profiles, numerical Canon, MVP scope or runtime files changed.
+- No Python/Godot execution, blockout, collision/navigation/camera run, benchmark or performance claim was made.
+- Documentation coverage remains **98/100**; W4.2 remains 2/3, W7.5 remains 2/3, W7.1 remains 3/3. The new QA traceability catalogue does not count as runtime evidence or justify a score increase.
+
