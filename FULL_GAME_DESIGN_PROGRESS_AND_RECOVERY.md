@@ -6227,3 +6227,26 @@ The appended Narrative Content and Historical-Truth Continuity Gate in `WORLD_TI
 - `0916089ee6f8d2e1b16542e4c4d82acfd75e8b3a` — Audit §168 record.
 
 W7.5 remains 2/3; total documented design coverage remains 99/100. The broader 62-file reference-target review remains open.
+
+
+### Checkpoint DG-16 — W7/Audit/Progress explicit-reference endpoint reconciliation (2026-12-31)
+
+**Scope:** targeted review of explicit Markdown section citations in W7, Full Game Design Completion Audit and Progress/Recovery, compared with the actual current target headings.
+
+**Target families reviewed:** GDD/product/MVP; ownership matrix and Save/Load; items, crafting, agriculture, vehicles and economy; buildings and world; character, faction, progression, combat, zombie, dialogue, narrative and audio; QA, technical architecture, production, specialist register and documentation guide.
+
+**Reference defects corrected:**
+- MVP vertical-slice preamble was previously cited as nonexistent §0; now described as opening preamble plus §1.
+- Documentation guide audio listing was previously cited as nonexistent §4.2; now §2, Stage G.
+- World Timeline continuity gate reused §9.1; it now has unique §15 and W7 points to §15.
+- Audit and other source documents' duplicated numeric heading identities were disambiguated; Save/Load §9.4 and §11.3 retain the intended targets cited by W7/Audit.
+- Full 62-file all-level heading-identity rescan reports no duplicate numeric heading key.
+
+**Commits:**
+- `af6f628665c474b0b3cfe99104b784f439e33eb4` — Audit §169.
+- `35326cdad344cc53cc87807fc704ec761d1457bb` — W7 §143.
+- Timeline §15 and W7 citation commits are recorded in DG-15.
+
+**Evidence limitation:** cited range endpoints were checked; intermediate subsections were not exhaustively verified in every range. This is a control-document citation pass, not full paragraph-level source-owner/use-site assurance across all 62 documents. W7.5 remains 2/3; total remains 99/100. No Canon, MVP, owner, gameplay numeric, content ID or save schema changed. No Python, Godot or production test was run.
+
+**Next bounded unit:** expand explicit citation-target validation from control documents to the remaining specialist source documents and check each cited endpoint, then begin the deeper paragraph-level owner/use-site sweep. Keep all historical metrics dated and scoped to their original 56-file baseline.
