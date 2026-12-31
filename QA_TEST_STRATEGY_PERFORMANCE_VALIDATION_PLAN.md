@@ -937,3 +937,55 @@ This plan is ready for production use when:
 - release gates have named evidence sources and reviewers.
 
 Document completion is not test execution, QA sign-off, performance certification or release approval.
+
+
+### 13.4 Fixture, interaction-anchor and module-placement QA — Proposed full-product catalogue
+
+The companion `BUILDING_FIXTURE_INTERACTION_ANCHOR_AUDIT.md` defines the static semantic-binding findings and placed-anchor evidence gap. These are proposed full-product tests, not MVP acceptance criteria and not executed results.
+
+| Test ID | Building | Required focus | Required evidence |
+|---|---|---|---|
+| FIXTURE-ARCH-001 | `building.def.residential.starting_home` | Fixture and module-anchor inventory, host-key resolution, approach/clearance, interaction state and owner evidence where applicable | Exact fixture/anchor IDs, room/floor, coordinate frame, transform, footprint, approach envelope, collision/support, access/egress, interaction owner, persistence and evidence links |
+| FIXTURE-ARCH-002 | `building.def.residential.community_shelter` | Fixture and module-anchor inventory, host-key resolution, approach/clearance, interaction state and owner evidence where applicable | Exact fixture/anchor IDs, room/floor, coordinate frame, transform, footprint, approach envelope, collision/support, access/egress, interaction owner, persistence and evidence links |
+| FIXTURE-ARCH-003 | `building.def.medical.small_center` | Fixture and module-anchor inventory, host-key resolution, approach/clearance, interaction state and owner evidence where applicable | Exact fixture/anchor IDs, room/floor, coordinate frame, transform, footprint, approach envelope, collision/support, access/egress, interaction owner, persistence and evidence links |
+| FIXTURE-ARCH-004 | `building.def.commercial.general_grocery` | Fixture and module-anchor inventory, host-key resolution, approach/clearance, interaction state and owner evidence where applicable | Exact fixture/anchor IDs, room/floor, coordinate frame, transform, footprint, approach envelope, collision/support, access/egress, interaction owner, persistence and evidence links |
+| FIXTURE-ARCH-005 | `building.def.industrial.main_workshop` | Fixture and module-anchor inventory, host-key resolution, approach/clearance, interaction state and owner evidence where applicable | Exact fixture/anchor IDs, room/floor, coordinate frame, transform, footprint, approach envelope, collision/support, access/egress, interaction owner, persistence and evidence links |
+| FIXTURE-ARCH-006 | `building.def.industrial.warehouse_storage` | Fixture and module-anchor inventory, host-key resolution, approach/clearance, interaction state and owner evidence where applicable | Exact fixture/anchor IDs, room/floor, coordinate frame, transform, footprint, approach envelope, collision/support, access/egress, interaction owner, persistence and evidence links |
+| FIXTURE-ARCH-007 | `building.def.industrial.municipal_utility` | Fixture and module-anchor inventory, host-key resolution, approach/clearance, interaction state and owner evidence where applicable | Exact fixture/anchor IDs, room/floor, coordinate frame, transform, footprint, approach envelope, collision/support, access/egress, interaction owner, persistence and evidence links |
+| FIXTURE-ARCH-008 | `building.def.outskirts.small_farmstead` | Fixture and module-anchor inventory, host-key resolution, approach/clearance, interaction state and owner evidence where applicable | Exact fixture/anchor IDs, room/floor, coordinate frame, transform, footprint, approach envelope, collision/support, access/egress, interaction owner, persistence and evidence links |
+| FIXTURE-ARCH-009 | `building.def.residential.detached_row_houses` | Fixture and module-anchor inventory, host-key resolution, approach/clearance, interaction state and owner evidence where applicable | Exact fixture/anchor IDs, room/floor, coordinate frame, transform, footprint, approach envelope, collision/support, access/egress, interaction owner, persistence and evidence links |
+| FIXTURE-ARCH-010 | `building.def.residential.small_apartment_block` | Fixture and module-anchor inventory, host-key resolution, approach/clearance, interaction state and owner evidence where applicable | Exact fixture/anchor IDs, room/floor, coordinate frame, transform, footprint, approach envelope, collision/support, access/egress, interaction owner, persistence and evidence links |
+| FIXTURE-ARCH-011 | `building.def.commercial.local_pharmacy` | Fixture and module-anchor inventory, host-key resolution, approach/clearance, interaction state and owner evidence where applicable | Exact fixture/anchor IDs, room/floor, coordinate frame, transform, footprint, approach envelope, collision/support, access/egress, interaction owner, persistence and evidence links |
+| FIXTURE-ARCH-012 | `building.def.commercial.hardware_general_goods` | Fixture and module-anchor inventory, host-key resolution, approach/clearance, interaction state and owner evidence where applicable | Exact fixture/anchor IDs, room/floor, coordinate frame, transform, footprint, approach envelope, collision/support, access/egress, interaction owner, persistence and evidence links |
+| FIXTURE-ARCH-013 | `building.def.commercial.small_service_office` | Fixture and module-anchor inventory, host-key resolution, approach/clearance, interaction state and owner evidence where applicable | Exact fixture/anchor IDs, room/floor, coordinate frame, transform, footprint, approach envelope, collision/support, access/egress, interaction owner, persistence and evidence links |
+| FIXTURE-ARCH-014 | `building.def.industrial.garage_vehicle_repair` | Fixture and module-anchor inventory, host-key resolution, approach/clearance, interaction state and owner evidence where applicable | Exact fixture/anchor IDs, room/floor, coordinate frame, transform, footprint, approach envelope, collision/support, access/egress, interaction owner, persistence and evidence links |
+| FIXTURE-ARCH-015 | `building.def.outskirts.agricultural_shed` | Fixture and module-anchor inventory, host-key resolution, approach/clearance, interaction state and owner evidence where applicable | Exact fixture/anchor IDs, room/floor, coordinate frame, transform, footprint, approach envelope, collision/support, access/egress, interaction owner, persistence and evidence links |
+| FIXTURE-ARCH-016 | `building.def.outskirts.roadside_service_stop` | Fixture and module-anchor inventory, host-key resolution, approach/clearance, interaction state and owner evidence where applicable | Exact fixture/anchor IDs, room/floor, coordinate frame, transform, footprint, approach envelope, collision/support, access/egress, interaction owner, persistence and evidence links |
+| FIXTURE-ARCH-017 | `building.def.security.small_watch_post` | Fixture and module-anchor inventory, host-key resolution, approach/clearance, interaction state and owner evidence where applicable | Exact fixture/anchor IDs, room/floor, coordinate frame, transform, footprint, approach envelope, collision/support, access/egress, interaction owner, persistence and evidence links |
+| FIXTURE-ARCH-018 | `building.def.industrial.large_shell` | Fixture and module-anchor inventory, host-key resolution, approach/clearance, interaction state and owner evidence where applicable | Exact fixture/anchor IDs, room/floor, coordinate frame, transform, footprint, approach envelope, collision/support, access/egress, interaction owner, persistence and evidence links |
+
+Global fixture/interaction/persistence tests:
+
+| Test ID | Scenario | Required evidence |
+|---|---|---|
+| FIXTURE-GLOBAL-001 | Fixture definition and placed instance identity | Stable definition/version, instance ID, exact host tuple and no coordinate-derived identity |
+| FIXTURE-GLOBAL-002 | Coordinate-frame and transform validation | Declared frame, origin, axes, handedness, unit, transform and source artifact revision |
+| FIXTURE-GLOBAL-003 | Approach and interaction reachability | Valid actor approach, clear interaction envelope, no collision or unauthorized route crossing |
+| FIXTURE-GLOBAL-004 | Overlapping interaction candidates | Deterministic target selection, stable tie-break and no prompt oscillation |
+| FIXTURE-GLOBAL-005 | Visible-but-blocked and occluded-but-reachable targets | Correct candidate filtering and player feedback; camera visibility does not override collision/access truth |
+| FIXTURE-GLOBAL-006 | Fixture/door/module clearance conflict | Door swing, egress, stair landing, service access and module operating envelopes remain clear |
+| FIXTURE-GLOBAL-007 | Search interrupted before and after commit | Atomic item transfer, no duplicate or lost contents, correct authoritative visual state |
+| FIXTURE-GLOBAL-008 | Destroyed/inaccessible fixture with owned contents | Contents preserved unless an explicit owner rule authorizes loss; restore remains recoverable |
+| FIXTURE-GLOBAL-009 | Fixture and container save/restore | Stable identity, authoritative state restored, no transient animation serialization, repeated restore idempotent |
+| FIXTURE-GLOBAL-010 | Optional/missing/incompatible module anchor | Fail-closed before material reservation; no silent host substitution |
+| FIXTURE-GLOBAL-011 | Module installation and capacity transaction | Unique module instance, separate owner-scoped capacity, no duplicate stock/capacity ledger |
+| FIXTURE-GLOBAL-012 | Reinforced gate and perimeter barrier identity | Gate reuses existing portal; barrier requires exact authored perimeter segment; no graph edge synthesis |
+| FIXTURE-GLOBAL-013 | Blockout/anchor revision changes | Prior geometry/traversal evidence invalidated when host, key meaning or compatibility changes |
+| FIXTURE-GLOBAL-014 | Fixture target changes during actor interruption | Cancellation and state commit remain atomic; no stale target dispatch or duplicate action |
+
+Execution rules:
+- Each archetype test inventories actual placed fixtures and semantic module anchors separately; do not treat the 20 module-binding rows as the complete fixture list.
+- If an archetype has no placed fixture in the tested variant, record NOT APPLICABLE with a variant/source-grounded reason; do not convert missing evidence into a pass.
+- Every UNKNOWN field must name its owner, required evidence and acceptance case.
+- No universal interaction radius, approach offset, prompt priority or placement clearance is assumed by this QA catalogue.
+- The 14 global cases do not expand MVP scope or authorize implementation of full-product modules.
