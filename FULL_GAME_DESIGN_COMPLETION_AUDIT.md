@@ -4005,3 +4005,12 @@ W7 §151 records the bounded cross-document review. The principal owners reconci
 The review corrected an interface ambiguity in Agriculture §6.4.4 by assigning the seven-day effective-rainfall band to Agriculture's crop-cycle calculation from Environment history plus World/Building plot context. Environment's precipitation-history interface was clarified. QA §6.4 now defines ENV-AGR-001..003 for this derivation, non-duplication of rainfall offset versus captured stock, and exactly-once fidelity transitions/save-restore. QA section order was normalized to 6.2–6.4.
 
 No gameplay values, crop roster, irrigation amount, MVP, Canon or save schema changed. These are Proposed full-product test definitions only; none was executed. This bounded review does not close the exhaustive 62-file paragraph-level assurance gate. W7.5 remains 2/3; design coverage remains 99/100.
+
+
+## 165. Storage freshness and weather-route journey ownership review (2026-12-31)
+
+W7 §152 records a bounded source-owner/use-site review across Economy/Storage, item catalog, Vehicle, Regional Simulation and Environment. A real contradiction in ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md §7.3 was corrected: Economy/Storage is the sole owner of perishable food-batch freshness/safety and elapsed exposure, while Inventory owns physical quantity/custody and non-food item condition. Carried food retains only a reference to the Economy-owned batch state. This now aligns the framework with Economy §§9.2/17.6 and catalog §§8.4/14.
+
+Weather/route ownership also reconciles: Environment supplies conditions; World/District owns route topology; Navigation/Regional Simulation resolves traversability/estimates; Logistics alone advances the persistent journey; Vehicle owns vehicle state and reports local movement. QA §6.5 adds Proposed full-product cases LOG-ENV-001..003 for freshness across custody/storage/power/save transitions, spoilage with partial shipments, and weather-sensitive route/local-regional handoff idempotency.
+
+No gameplay values, freshness rates, route topology, MVP, Canon or save schema changed. No tests were executed. This bounded review does not close the exhaustive 62-file paragraph-level assurance. W7.5 remains 2/3; design coverage remains 99/100.
