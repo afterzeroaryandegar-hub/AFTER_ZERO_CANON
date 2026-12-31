@@ -6,17 +6,16 @@
 - Purpose: connect every approved MVP acceptance criterion to its implementation ownership, test level, dependencies and required evidence.
 - This document creates no new gameplay requirement and does not claim any test has run or passed.
 
-## 1. Status semantics
+## 1. Test-design state and execution-status semantics
 
-| Status | Meaning |
-|---|---|
-| Planned | Test case and expected result are specified; no executable test evidence is claimed |
-| Implemented | Test code exists at a cited Game commit |
-| Passed | Test ran against a named build/environment and its output is recorded |
-| Failed | Test ran and did not meet expected result |
-| Blocked | Test cannot run because a named dependency is missing |
+The design state and execution evidence are separate:
 
-At creation, all MVP acceptance cases below are **Planned** unless an existing P0 test explicitly covers only its narrow P0 behavior. P0 tests do not count as MVP acceptance passes.
+- **Design state — Planned:** the test case, setup, expected result and evidence requirements are specified. This does not mean test code exists or has run.
+- **Execution status:** use exactly the QA vocabulary in `QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md`: **Not Run**, **Blocked**, **In Progress**, **Pass**, **Fail**, **Not Applicable** or **Superseded**.
+- **Implementation evidence:** when test code exists, record its exact Game repository path and commit. Implementation alone does not change execution status to Pass.
+- **Pass/Fail:** use the QA terms `Pass` and `Fail`, not `Passed` or `Failed`. A blocked test uses `Blocked`; a planned but unexecuted test uses `Not Run`.
+
+All MVP acceptance cases below have design state **Planned** and execution status **Not Run**. Existing P0 tests remain separately scoped and do not count as MVP acceptance passes.
 
 ## 2. Acceptance traceability matrix
 
@@ -60,7 +59,7 @@ These are required before persistent authored content is locked. They are not MV
 
 | Test ID | Invariant | Minimum assertion |
 |---|---|---|
-| CONTENT-ID-01 | ID grammar | Every ID matches the namespace-specific lowercase ASCII grammar |
+| CONTENT-ID-01 | ID grammar | Every ID matches the exact registered grammar and owner scope for its namespace; global `item.*` IDs use lowercase dotted tokens, while owner-scoped families (for example `MQ-*`, `SQ-*`, `DE-*`, `CHR_NPC_*`, `FAC_*`, `VEH_*`, `CROP_*`, `ANM_*` and `RCP_*`) use their declared owner-specific grammar; never apply the global grammar universally or normalize malformed IDs silently |
 | CONTENT-ID-02 | Definition uniqueness | Duplicate global definition IDs fail validation |
 | CONTENT-ID-03 | Local-key uniqueness | Duplicate floor/room/portal/fixture keys fail within the same building definition/version |
 | CONTENT-ID-04 | Reference integrity | Every required definition and portal endpoint resolves exactly once |
@@ -75,7 +74,7 @@ The validator must be read-only. It reports file/entry, offending value, referen
 
 For each test run, record:
 - test ID and requirement;
-- result (Pass / Fail / Blocked / Not Run);
+- execution status (Not Run / Blocked / In Progress / Pass / Fail / Not Applicable / Superseded), using the exact QA vocabulary;
 - exact Game repository commit and build/package identifier;
 - Godot version and renderer;
 - machine specification and operating system;
@@ -89,9 +88,9 @@ For target-machine performance, record at least three comparable integrated-MVP 
 
 ## 6. Current status and exit gate
 
-- MVP-AT-01 through MVP-AT-10: **Planned / Not Run**.
-- MVP-TX and MVP-SAVE subtests: **Planned / Not Run**.
-- CONTENT-ID validator tests: **Planned / Not Run**; validator implementation is outstanding.
+- MVP-AT-01 through MVP-AT-10: design state **Planned**; execution status **Not Run**.
+- MVP-TX and MVP-SAVE subtests: design state **Planned**; execution status **Not Run**.
+- CONTENT-ID validator tests: design state **Planned**; execution status **Not Run**; validator implementation is outstanding.
 - Existing P0 lifecycle, Player-isolation, architecture and blockout benchmark evidence remains P0-only.
 - MVP 0.1 remains **NOT IMPLEMENTED** until the integrated build passes the approved acceptance cases and the Product Owner reviews the evidence.
 
