@@ -6539,3 +6539,15 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Validation boundary:** static GitHub document review only. No Python, Godot, executable validator, travel simulation, transaction replay, save/load, runtime or balance test was run.
 
 **Status:** W7.1 remains 3/3 closed; W7.5 remains 2/3 open; documented design coverage remains 99/100. The outstanding point is still exhaustive independent paragraph-level source-owner/use-site assurance across all 62 current root Markdown files. No Canon, MVP, population value, bed capacity, FDSU/WDSU coefficient, reserve threshold or save schema changed.
+
+### Checkpoint DG-37 — agriculture and husbandry source-owner review (2026-12-31)
+
+**Reviewed:** all 1,135 lines of AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md against GDD, MVP, Ownership Matrix, Economy, Survival/Health, Environment, Regional Simulation, Item Catalog, Crafting/Construction, Community Management and QA.
+
+**Finding:** no material source-owner conflict or stale use-site requiring correction. Crop/group process and output claims remain Agriculture/Husbandry-owned; physical water, site stock, freshness, carried custody, processing, needs, time, authored host geometry and task policy remain with their respective owner domains. Crop/animal output commits once to a physical destination; FDSU/WDSU remain planning projections; rain offsets do not create stock; protected human drinking reserve is not silently consumed by production; freshness does not reset on transfer. Existing item IDs, construction/building host contracts, 8 FDSU site cap handling and QA ENV-AGR/LOG-ENV/LOG-STK coverage reconcile.
+
+**Files updated:** W7 §158; Completion Audit §171; this progress checkpoint. Source design remains Proposed and outside MVP 0.1. No Canon, MVP, save schema or Proposed numeric value changed.
+
+**Validation boundary:** static document review only; no Python, Godot, agronomic simulation, runtime, save/load or balance test.
+
+**Status:** W7.1 3/3 closed; W7.5 2/3 open; documented design coverage 99/100. The remaining gate is still exhaustive independent paragraph-level source-owner/use-site assurance across all 62 current root Markdown files; DG-37 reviews one complete file and is not a claim that the full package has been reviewed.
