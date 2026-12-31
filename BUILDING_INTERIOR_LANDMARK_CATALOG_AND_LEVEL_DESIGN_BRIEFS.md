@@ -614,6 +614,8 @@ This table is a risk-based test focus, not a statement that any route, camera re
 
 ### 10.26 Dimensional authoring and clearance contract — Proposed
 
+**Actor-profile authority:** derive all actor dimensions and movement limits from `ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md` and the versioned profiles owned by Player/Movement, Zombie AI, NPC/Movement and Camera/Presentation. The contract currently defines ownership, evidence-backed capabilities, formulas and validation gates; it intentionally supplies no numeric actor or camera values.
+
 This section defines how building dimensions are to be derived and measured. It deliberately does not assign unsupported metre values: the authoritative player, zombie and survivor collision envelopes, movement capabilities and approved camera limits must be available before numeric dimensions can be frozen. All formulas below are design constraints for blockout, not measured or runtime-validated values.
 
 #### A. Measurement basis
