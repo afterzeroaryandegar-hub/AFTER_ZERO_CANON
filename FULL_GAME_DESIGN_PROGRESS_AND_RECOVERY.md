@@ -5996,3 +5996,28 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **W7.5 remains 2/3; total remains 99/100.** No Canon/MVP/save-schema change, numeric proposal promotion, audio implementation or tests occurred.
 
 **Next bounded unit:** review `BUILDING_ARCHETYPE_BLOCKOUT_READINESS_AUDIT.md` against the building graph/content authority, level-design briefs, portal/access/fixture/camera audits, MVP and QA. Check that its static graph findings do not overclaim physical traversal, placed geometry, runtime or validation.
+
+
+### Checkpoint DG-6 — third post-baseline source review (18-Archetype Building Graph & Blockout Readiness Audit) (2026-12-31)
+
+**Review scope:** complete `BUILDING_ARCHETYPE_BLOCKOUT_READINESS_AUDIT.md` against the controlling 18-archetype roster/level-brief catalog, proposed graph JSON, Building Access/Destruction design, portal/egress, fixture/interaction-anchor and camera/lighting audits, MVP/vertical-slice boundary and QA §13.2.
+
+**Static reconciliation:**
+- Confirmed 18 graph definitions, 18 unique definition IDs, 18 unique graph IDs, 98 portal edges and exactly one explicit exterior ingress per graph. Farmstead and garage yard endpoints are separate site endpoints, not interior rooms.
+- Re-resolved representative stable-unit-key expressions for apartment and row-house templates. All 18 mandatory topologies are connected. Across 17 optional room nodes, 16 have matching optional incident edges; the farmstead optional `utility` node is the sole isolated candidate and remains excluded.
+- Clarified the denominator: 18/18 mandatory topologies connected; 17/18 templates have every declared candidate node connected. This agrees with the Portal Access/Egress audit and prevents conflating an optional isolated node with a mandatory route failure.
+- Confirmed the seven primary semantic/variant gates against source briefs: municipal utility, agricultural work, roadside service, hardware optional service, large-shell envelope/room distinction, watch-post composition and apartment two-room lower variant.
+- Confirmed 18 `BLD-GRAPH-001..018` cases map one-to-one to QA §13.2. Cross-checks with fixture and camera audits preserve the boundary between semantic anchors/floor caps and actual placed evidence.
+- Added explicit notes: grocery optional back-office does not establish cold-storage capability; detached/row-house fifth-room allowance is unused headroom rather than a requirement; community-shelter optional treatment/service room remains absent pending reviewed graph revision.
+
+**Commits:**
+- `3d34e309bf9ba5232121a9b75d7cde09e3b5fd91` — audit connectivity wording and profile-coverage notes.
+- `408bda58b5c7f302623af3ae14d9026c38d9c4c8` — catalog §18.28 mandatory/optional connectivity reconciliation.
+- `922743400dc171d17a1a1062c5c4a71f52ec8850` — W7 §134 source-owner review record.
+- `5b970497227e32fb4adf18577e62aaf6a2fe5936` — Audit §158 source-owner review record.
+
+**Review progress:** 3/6 post-historical-56-file documents reviewed at source-content level. Three remaining: `BUILDING_CAMERA_LIGHTING_VISIBILITY_AUDIT.md`, `BUILDING_FIXTURE_INTERACTION_ANCHOR_AUDIT.md`, `BUILDING_PORTAL_ACCESS_EGRESS_PERSISTENCE_AUDIT.md`.
+
+**W7.5 remains 2/3; total remains 99/100.** No graph JSON, room archetype, portal, stable ID, dimension, access rule, MVP, Canon or save-schema decision changed. No blockout, Godot/Python execution, collision/navigation bake, camera sweep, save/restore test or benchmark occurred.
+
+**Next bounded unit:** review `BUILDING_CAMERA_LIGHTING_VISIBILITY_AUDIT.md` against GDD camera direction, Actor Profile, Art Bible, Environment/AI perception, Building Access/Destruction, MVP/vertical-slice and QA §13.5. Keep presentation visibility separate from gameplay visibility and do not infer authored floors or placed camera/light evidence.
