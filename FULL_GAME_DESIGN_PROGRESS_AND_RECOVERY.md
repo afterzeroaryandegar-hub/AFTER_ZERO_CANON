@@ -6551,3 +6551,17 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Validation boundary:** static document review only; no Python, Godot, agronomic simulation, runtime, save/load or balance test.
 
 **Status:** W7.1 3/3 closed; W7.5 2/3 open; documented design coverage 99/100. The remaining gate is still exhaustive independent paragraph-level source-owner/use-site assurance across all 62 current root Markdown files; DG-37 reviews one complete file and is not a claim that the full package has been reviewed.
+
+### Checkpoint DG-38 — actor movement, collision and camera profile review (2026-12-31)
+
+**Reviewed:** ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md against GDD, Zombie AI, Art/Animation, Character Bible, Technical Architecture, Building/Level Design, Combat, Content Identity, Save/Persistence and QA §13.6.
+
+**Finding:** source ownership and dependent use-sites reconcile. Player walk/fast/stealth and camera identity remain consistent; formal run/sprint is not approved; zombies remain slow-shuffle and never run; 1–50 HP impairment remains 20% movement reduction and 20% attack-recovery increase; camera/animation presentation cannot modify gameplay truth; building clearance derives from authoritative collision profiles. Existing ACT-MOVE-001..007, ACT-CLEAR-001..004, ACT-CAMERA-001..002 and ACT-PERSIST-001 trace the required future validation.
+
+**Correction:** aligned Actor Contract §11.3 Proposed camera tuning with GDD §19.3.1: 12 m default / 8–16 m follow-distance range and 50° default / 45–55° elevation range. FOV remains a separate Proposed parameter. No value became Canon.
+
+**Files updated:** Actor Contract §11.3; W7 §159; Completion Audit §172; this progress checkpoint.
+
+**Validation boundary:** static document review only. No Python, Godot, physics, navigation, camera, performance, save/load or runtime test was run.
+
+**Status:** W7.1 3/3 closed; W7.5 2/3 open; coverage 99/100. This is the second complete file reviewed in the new 62-file paragraph-level assurance effort; 60 root Markdown files remain unreviewed in that effort. No MVP, save schema or Canon change.
