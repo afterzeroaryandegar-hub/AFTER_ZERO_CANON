@@ -1137,6 +1137,4 @@ A universal currency, standardized city-wide exchange medium or player-facing mo
 
 ---
 
----
-
 **End of document.**
