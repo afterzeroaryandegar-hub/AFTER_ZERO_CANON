@@ -3478,3 +3478,27 @@ Added §10.23 as a one-to-one crosswalk for all 18 building graph definitions. E
 - Exact dimensions, floor plans, exterior door placement, transforms, collision/navigation, camera, performance and runtime evidence remain outstanding.
 - No Python or Godot runtime validation was executed.
 - W4.2 remains 2/3; W7.5 remains 2/3; W7.1 remains 3/3; total remains **98/100 documented design coverage**.
+
+
+## 142. Building blockout acceptance protocol and graph topology preflight (2026-12-31)
+
+### Acceptance protocol added
+Added §10.24–§10.25 to the building/level-brief source:
+- A common blockout acceptance protocol covering graph identity and endpoint integrity, bidirectional traversal/egress, optional variants, exterior portal accounting, door-state/navigation parity, separate player/zombie/survivor navigation, legal zombie approach routes, camera/occlusion, fixture ownership, persistence and the required evidence package.
+- An 18-archetype risk matrix identifying each building's principal route/egress, zombie approach, camera/occlusion and blockout acceptance risks.
+- The approved rule that zombies never enter buildings through windows is repeated as an explicit acceptance test, including open, broken and ground-level windows.
+- The protocol is a proposed future validation gate; no route, geometry, camera result, collision mesh or runtime test is claimed to have passed.
+
+### Static graph preflight
+Re-read the current version-1 JSON and resolved per-unit symbolic endpoint expressions using the declared stable-unit-key placeholder. Results:
+- 18/18 graph definitions have no unresolved portal endpoint references after symbolic per-unit resolution.
+- 18/18 graph definitions currently serialize exactly one exterior-to-interior portal edge. This is a template observation, not proof that the permitted exterior portal envelope is fully authored; any secondary exterior access must be separately represented and tested.
+- 17/18 graphs have every ROOM_NODE connected to the graph's traversable component.
+- The optional `utility` ROOM_NODE in `building.def.outskirts.small_farmstead` has no incident portal edge and is isolated. It must not be instantiated as a traversable room until a graph/source revision adds an intentional connection or formally reclassifies the node as a non-traversable data/anchor object. No edge was invented in this pass.
+- The apartment and row-house templates resolve correctly when their unit placeholder is treated symbolically; the initial raw-key comparison was not used as a defect finding.
+
+### Authority and validation boundary
+- No graph JSON, profile range, room archetype, portal envelope, MVP scope or approved product rule was changed.
+- The farmstead isolated optional node is an actionable graph issue, not a runtime failure; a later controlled graph revision is required before blockout acceptance of that optional room.
+- Static endpoint/connectivity inspection only. No Python, Godot, navigation bake, camera test, geometry test or runtime performance validation was executed.
+- W4.2 remains 2/3; W7.5 remains 2/3; W7.1 remains 3/3; total remains **98/100 documented design coverage**.
