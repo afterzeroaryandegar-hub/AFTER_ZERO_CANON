@@ -1,5 +1,7 @@
 # Development Machine Baseline
 
+> **Current workflow clarification (2027-01-01):** The OpenCode installation/configuration details below are a dated historical tooling snapshot, not the active project orchestration plan. The current operating direction is to use Agency Agents as the organizing method with ChatGPT directing the work and prioritize free tooling accessible through GitHub and Termux. Do not resume the OpenCode setup detour or treat the listed model catalog as an active dependency without explicit user approval. Hardware/tool paths and installed versions below remain point-in-time observations from 2026-12-27 and must be re-verified before operational use.
+
 Last verified: 2026-12-27
 Purpose: record the user's current Windows development-machine constraints for AFTER ZERO tooling and performance planning. This is an environment note, not a game-runtime specification.
 
