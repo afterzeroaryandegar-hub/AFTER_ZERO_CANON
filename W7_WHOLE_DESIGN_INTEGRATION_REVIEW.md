@@ -2543,3 +2543,31 @@ Scanned the complete current root inventory: all 62 Markdown files plus the five
 **TR-family exact-ID ownership and current-package use-site classification: PASS.** The broader W7.5 criterion is not closed: narrative content-level ID consumers beyond the truth-record family and exhaustive current-package citation endpoint reconciliation remain open. W7.5 therefore remains 2/3 and documented design coverage remains 99/100.
 
 No new truth, date, cause, origin, narrative event, quest, gameplay capability, MVP feature, save schema, migration or implementation authorization was created. No Python validator, Godot/runtime test, simulation, playtest or production validation was run.
+
+
+## 174. W7.5 narrative-content identity and consumer/use-site classification — first pass (2027-01-01)
+
+### Scope and method
+
+Performed a bounded exact-ID and cross-reference review of the current narrative-content owners and principal consumers: `CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md` §§3.1–3.2, `NARRATIVE_CONTENT_BIBLE.md` §13, `MAIN_NARRATIVE_OUTLINE.md`, `MAIN_QUEST_CATALOG.md`, `SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md`, `CHARACTER_BIBLE.md`, `FACTION_DOSSIERS.md`, and `DIALOGUE_CONVERSATION_BIBLE.md`. Compared concrete identifier occurrences, roster authority, merged aliases, scenario/actor references and sample-only dialogue tokens. This is a static documentation pass, not a complete scan of every root file for every family.
+
+### Family ownership and observed consumers
+
+- **Narrative threads:** `MAIN_NARRATIVE_OUTLINE.md` owns eight `MN-01`–`MN-08` threads. `MAIN_QUEST_CATALOG.md` references all eight in its movement/thread mapping and quest cards; the Narrative Bible and Identity Contract identify the family and owner. No missing thread reference was found in the checked mappings.
+- **Main quests:** `MAIN_QUEST_CATALOG.md` owns `MQ-01`–`MQ-16`. The Main Narrative Outline, Character Bible and Side Quest/Event catalog consume selected MQ IDs. Checked cross-references resolve to the 16-card owner roster; the catalog explicitly excludes these full-game quests from MVP 0.1.
+- **Side quests:** the Side Quest/Event catalog retains five distinct templates (`SQ-002`, `SQ-004`, `SQ-009`, `SQ-015`, `SQ-016`). Eleven legacy concepts remain traceable but are merged into main-quest approaches or reusable interactions; they are not independently schedulable. Character Bible and Main Quest references to the retained cards align with that disposition. No use of a merged SQ as an active independent template was identified in the checked consumers.
+- **Dynamic events:** the catalog defines 13 active archetypes: `DE-001`–`DE-008`, `DE-010`–`DE-012`, `DE-014`, and `DE-016`. `DE-009`, `DE-013`, and `DE-015` are merged aliases into `DE-006`, `DE-007`, and `DE-011`, respectively. Character Bible and Main Narrative references use the active event IDs or explicitly identify legacy merged concepts; no separately schedulable alias use was found in the checked consumers.
+- **Ending families:** the Main Narrative Outline owns exactly four families, `END-A`–`END-D`; Main Quest and Narrative Bible references preserve these four and distinguish succession/open-world continuation from additional ending families.
+- **Named characters:** Character Bible owns seven recurring person IDs, `CHR_NPC_001`–`CHR_NPC_007`. Main Narrative, Main Quest, Faction and Side Quest/Event consumers resolve to those people or explicitly allow a replaceable/unnamed actor. No retired player/leader/relationship/dialogue/arc example namespace was found being used as a live person identity in the checked documents.
+- **Communities and service-role trace IDs:** Faction Dossiers owns three primary community IDs (`FAC_COMM_001`, `FAC_LOG_002`, `FAC_WORK_004`). `FAC_MED_003`, `FAC_SEC_005`, and `FAC_FIELD_006` remain service/work-role trace IDs only, not independent factions; narrative and quest references preserve that distinction.
+- **Dialogue identifiers:** Dialogue Bible's `CONV_SAMPLE_001`, `NODE_SAMPLE_*`, `LINE_SAMPLE_*`, and `CHOICE_SAMPLE_*` occur in an explicitly illustrative sample schema. Identity Contract §3.2 and Narrative Bible §13 treat the dialogue families as proposed schema vocabulary, not an active authored dialogue roster. No production dialogue roster is claimed.
+
+### Non-definition labels and limitations
+
+The reviewed narrative also contains functional labels such as `ROLE-01`–`ROLE-06` and opening-beat labels such as `O-03`–`O-08`. In their checked contexts these label narrative functions/outline beats; they are not declared as persistent character, quest, event or global content-definition identities. Their use must remain presentation/planning labels unless an owning source explicitly registers a separate stable record family. This pass did not establish an exhaustive whole-package occurrence ledger for every narrative-family ID, every reference range, every dialogue token, or all cross-domain ID families.
+
+### Acceptance and boundary
+
+**Narrative-content family ownership and principal-consumer mapping: PARTIAL PASS for the reviewed documents.** The checked owner rosters, counts, merge dispositions and principal cross-document references are internally aligned. The broader W7.5 condition remains open until a package-wide exact occurrence/consumer sweep is completed for all narrative families and the remaining non-narrative stable-ID families, followed by exhaustive citation/section-endpoint reconciliation. W7.5 remains 2/3 and documented design coverage remains 99/100.
+
+No narrative content, character, faction, quest, event, ending, Canon fact, MVP feature, save schema, migration or implementation authorization was added or promoted. No Python validator, Godot/runtime test, dialogue implementation, simulation, playtest or production validation was run.
