@@ -81,11 +81,11 @@ These are validation/production tasks, not reasons to change the design now:
 - Asset/localization key inventory.
 - Exact building-instance counts/placement, unique landmark assets and room-graph prototypes.
 
-## Current status
+## Status at packet creation (2026-12-30)
 
-W4 is **not closed**. The content contracts are internally reconciled, but the decisions above and the validation/production gates remain. W5 and W7 remain open. Overall full-game design is not 100%.
+At packet creation, W4 was **not closed**. The content contracts were internally reconciled, but the decisions above and the validation/production gates remained. W5 and W7 remained open. Overall full-game design was not 100%.
 
-No game implementation or runtime validation is authorized by this review packet.
+No game implementation or runtime validation was authorized by this review packet.
 
 ## 5. Director working recommendations for autonomous completion (2026-12-30)
 
@@ -118,7 +118,7 @@ The following remain evidence/production gates and must not be misreported as co
 
 These gates have owners in the relevant specialist documents and are not reasons to invent more item/building archetypes or expand MVP 0.1. Any discovered contradiction that changes a product-level rule must be recorded as Proposed for the consolidated review.
 
-**Current working status:** W4 content recommendations are now selected for documentation integration; they are not approved Canon. W4 may be closed at specification level only after the cross-document content contract and W7 integration audit pass. Runtime/balance evidence remains a separate production gate.
+**Working status at packet creation (2026-12-30):** W4 content recommendations were selected for documentation integration; they were not approved Canon. Specification-level closure remained conditional on the cross-document content contract and W7 integration audit. Runtime/balance evidence remained a separate production gate.
 
 
 ## 6. W4 content deliverable ownership and acceptance map
@@ -137,3 +137,8 @@ These gates have owners in the relevant specialist documents and are not reasons
 **Acceptance interpretation:** a row is specification-complete when its owning document defines the bounded content identity and gameplay contract and cross-references resolve. Runtime simulation, playtests, final asset creation, localization production and save-compatibility evidence are separate production gates; they must not be claimed as completed by this document review.
 
 **W4 closeout candidate:** the content roster and major system contracts are specified and statically cross-referenced. The remaining evidence gates are not blockers to documentation-level completion, but any contradiction found during W7 integration must be corrected before final full-design closure. Proposed content remains pending consolidated Product Owner review.
+
+
+## 7. Current status reconciliation (2026-12-31)
+
+`W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md` §89 and §129 now record W4.2 full-game content-definition coverage as **CLOSED — 3/3** and the current W4 workstream score as **15/15**. This is documentation-level design coverage only. It does not mean the Product Owner has approved the 50-item roster, proposed numeric baselines, vehicles, crops, animals, recipes or other recommendations in this packet; those remain Proposed pending consolidated review. Seed simulation, balance/playtests, assets/localization, placed geometry, runtime validation and implementation remain separate gates. This packet remains a review/recommendation surface, not an approval record, and it does not authorize implementation or MVP expansion.
