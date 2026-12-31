@@ -7,16 +7,14 @@
 
 **Repository:** `afterzeroaryandegar-hub/AFTER_ZERO_CANON`  
 **Branch:** `docs/documentation-organization-2026-12-29`  
-**Verified source HEAD before this recovery-log update:** `3bca4490367c70d3f83026a750904cc0d716b441`  
-**Latest saved five-file checkpoint before this update:** DG-50 — `7a4654cd3930117dcd7ccd0e1e882af97cab5fd7`.
+**Verified source HEAD before this recovery-log update:** `5444d5b381617a6336eecfa675751a42e85da4ef`  
+**Latest saved root-document assurance checkpoint before this update:** DG-51 — source review complete through 59/62.
 
-**Current user authorization:** continue the independent root-document assurance autonomously until **62/62** is reached. Complete and save one five-file batch at a time; do not skip a checkpoint.
+**Current user authorization:** independent root-document assurance through 62/62 has now been completed. Any further work is limited to the separately defined W7.5 closure assessment and must preserve all approval/Canon boundaries.
 
-**Current batch:** DG-51 complete (5/5). **Cumulative paragraph-level root-document assurance: 59/62 complete; 3 remain.** This is separate from the historical 56-file W7.1 scan and from the documented design-coverage score.
+**Current batch:** DG-52 complete (3/3 final files). **Cumulative paragraph-level root-document assurance: 62/62 complete.** This is separate from the historical 56-file W7.1 scan and from the documented design-coverage score.
 
-**Current design status:** W7.1 3/3 closed; W7.5 2/3 open; documented design coverage 99/100. W7.5's remaining independent all-document reference/dependency assurance is not closed by this checkpoint. No Canon/MVP promotion or implementation authorization.
-
-**Final three-file batch (DG-52):** `WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md`, `WORLD_TIMELINE_TRUTH_LEDGER.md`, `ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md`. After DG-52, the 62/62 root-document assurance target will be reached; perform a separate W7.5 closure assessment before changing the 99/100 score.
+**Current design status:** W7.1 3/3 closed; W7.5 remains 2/3 open pending its separate closure assessment; documented design coverage remains 99/100 until that assessment is completed and evidenced. No Canon/MVP promotion or implementation authorization.
 
 ### Historical checkpoint history (append-only)
 
@@ -6821,3 +6819,21 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Open gates preserved:** W7.5 remains 2/3; overall design coverage remains 99/100. Product Owner decisions for Proposed W4/W5 content remain pending; W4.2 documentation closure does not approve content or validate production. World layout, building roster, scenarios, environment climate/opening state and exact calendar implementation remain Proposed where stated. MVP 0.1 remains unchanged and not implemented. No Canon, MVP, save schema, migration, platform, gameplay numeric or implementation authorization changed.
 
 **Next action:** DG-52 — audit the final three root Markdown files: `WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md`, `WORLD_TIMELINE_TRUTH_LEDGER.md` and `ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md`. After all three are fully reviewed and checkpointed, perform a separate W7.5 closeout assessment; do not award 100/100 solely because the 62/62 file count is reached.
+### Checkpoint DG-52 — final three root-document assurance files (2026-12-31)
+
+**Root inventory:** 62 root Markdown files. This final batch completes the independent paragraph-level source-owner assurance target: **62/62 complete**. The batch contains the final three root documents rather than five because only three remained in the verified inventory.
+
+**Three complete files reviewed:**
+1. `WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md` — all 893 lines. Reviewed authority/status, regional activity tiers, simulation cadence and fidelity, settlement/community population activity, resource production/consumption, trade and shipment lifecycle, route/manifest identity, persistence, ownership boundaries, regional events, world-state transitions, performance, QA, cross-system dependencies and MVP exclusion. Reconciled §12 hierarchy: persistent regional activity/shipment identity and manifest-line transaction contract now appear as subsections 12.1 and 12.2 under `## 12. Regional activity model`, before §13. Content and IDs were preserved; only heading level/placement was corrected. Cross-checked vehicle cargo and route references against this document's §12.1–12.2 and Matrix §5.10.
+2. `WORLD_TIMELINE_TRUTH_LEDGER.md` — all 359 lines. Reviewed Canon/proposal authority, chronology and uncertainty, source confidence, truth-record schema, event causality, faction/character knowledge, rumor vs fact, narrative continuity, collapse/infection unknowns, timeline governance and appendices. Moved §15 narrative/historical-truth continuity gate before appendices so the appendix is no longer followed by a main numbered section. Reconciled §13 dependent outputs: the city geography source and Character Bible/Main Narrative Outline already exist; wording now calls for continuity review rather than their initial creation. Updated section title to describe the existing document/outputs accurately. No unknown cause, exact historical date or speculative truth was promoted to Canon.
+3. `ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md` — all 756 lines. Reviewed zombie capability archetypes, perception channels, sensory stimuli, hearing/vision/smell, investigation/search, memory and target confidence, navigation, crowd fidelity, attack/contact validation, bite event identity, damage/recovery, dismemberment, environment responses, persistence, performance, QA and MVP boundaries. Aligned movement-noise wording with the approved movement profile: walking versus fast movement is distinguished, while a separate Run/Sprint capability/category remains conditional on explicit approval. No new movement mode or zombie capability was approved. Confirmed single validated bite contact emits one event and the approved bite-only infection rule remains intact.
+
+**Cross-document reconciliation:** regional activity identity and shipment/manifest references align with World District, Vehicle Transportation and Matrix §5.10. Timeline's source-document references now point to existing Character Bible, Main Narrative Outline and World District Bible rather than describing them as future documents to create. Zombie movement wording no longer implies an unapproved separate Run/Sprint capability; the bite event identity and bite-only infection boundary remain aligned with GDD and Survival/Medical. Root Markdown inventory remains 62.
+
+**Files updated:** `WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md`, `WORLD_TIMELINE_TRUTH_LEDGER.md`, `ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md`, and this Progress/Recovery log.
+
+**Validation boundary:** complete source-file review, hierarchy/order correction, source-owner and dependent-reference reconciliation, movement-capability and bite-event boundary checks, and 62-file root inventory confirmation. No Python validator, Godot/runtime test, regional simulation, AI/perception playtest, combat/infection test, save/restore execution, performance benchmark or production gate was run.
+
+**Status after DG-52:** independent root-document paragraph-level assurance is **62/62 complete**. W7.1 remains 3/3 closed. W7.5 remains 2/3 open until its separately specified closure criterion is evaluated against the full 62-file inventory and its evidence is recorded. Documented design coverage remains **99/100**; do not change it based only on file count. Proposed world simulation, timeline details and zombie AI implementation remain subject to their stated approval and production gates. No Canon/MVP promotion, gameplay decision, save schema, migration or implementation authorization was made.
+
+**Next action:** perform the separately bounded W7.5 closeout assessment: verify the 62-file inventory, each source document's declared owner and actual consumer/use-site mapping, all relevant cross-document references and dependency endpoints, stale/missing/ambiguous links, and evidence traceability. Only if every W7.5 criterion is demonstrably satisfied may the W7.5 status and 99/100 design coverage be updated. Stop for user direction after this requested save; do not begin the closeout assessment without the next explicit instruction.
