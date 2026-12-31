@@ -88,7 +88,7 @@ Each definition includes:
 - `item_id`;
 - `definition_version`;
 - `catalog_revision`;
-- `status` (Proposed, Approved, Deprecated);
+- `status` (`Draft`, `Proposed`, `Approved`, `Deprecated`, `Retired`);
 - `introduced_in_content_revision`;
 - optional `replaced_by_item_id` only for explicit migration planning.
 
