@@ -494,6 +494,31 @@ The per-quest cards and Section 5 matrix must also be evaluated against the actu
 
 A named character is never a hard prerequisite when their role can be performed by another real, capable, willing and authorized actor. If no such actor exists, the quest must permit delay, partial resolution, refusal, failure, invalidation or omission as its card specifies. A building's narrative importance does not grant it plot armor: occupancy, access, damage and destruction are real persistent states.
 
+### 5.2 Per-quest scenario availability matrix — PROPOSED
+
+This matrix closes the per-card scenario assignment question without guaranteeing actors, locations or outcomes. “Core” means the functional need is present in every scenario; “Conditional” means the card may instantiate only when its stated world evidence exists; “Deferred/optional” means it can appear later or be omitted without blocking unrelated play. Scenario labels never override actual save state.
+
+| Quest | S01 — Quiet Neighborhood | S02 — Signs of Life | S03 — Local Siege | Non-negotiable availability rule |
+|---|---|---|---|---|
+| MQ-01 A Roof for Tonight | Core | Core | Core | Starting shelter need; no named household or fixed home layout. |
+| MQ-02 The Shape of a Routine | Core | Core | Core | Survival/resource plan follows actual starting stock and threats. |
+| MQ-03 A Sign Someone Was Here | Deferred/optional | Conditional | Conditional | Requires a credible trace; absent trace delays or omits it. |
+| MQ-04 Terms Before Trust | Deferred/optional | Conditional | Conditional | Requires a real contact; no faction meeting is guaranteed. |
+| MQ-05 The Unanswered Signal | Optional | Conditional | Conditional | Requires a real message/source/route; no citywide network assumption. |
+| MQ-06 The Price of a Passage | Conditional | Conditional | Conditional | Requires a relevant route/access problem; alternate routes remain valid. |
+| MQ-07 Care Has a Limit | Conditional | Conditional | Conditional | Requires a real patient and capable provider/service; care may be unavailable. |
+| MQ-08 What the Workshop Can Actually Do | Conditional | Conditional | Conditional | Requires a real worksite, repair need and feasible capability; no mandatory workshop. |
+| MQ-09 Food Beyond the Next Meal | Conditional | Conditional | Conditional | Requires a real food pressure/source; farming and The Works are not mandatory. |
+| MQ-10 A Boundary Under Pressure | Conditional | Conditional | Conditional | Requires credible competing claims; omit if no conflict exists. |
+| MQ-11 The Account That Does Not Agree | Conditional | Conditional | Conditional | Requires at least two traceable sources or becomes a record-preservation task. |
+| MQ-12 Who Carries the Decision? | Deferred/optional | Conditional | Conditional | Requires a real group/collective task; smaller delegation choice may substitute. |
+| MQ-13 What Is Worth Keeping? | Conditional | Conditional | Conditional | Requires an existing persistent asset/capability and a credible maintain/repurpose/abandon choice. |
+| MQ-14 The Turning Point Is Local | Conditional | Conditional | Conditional | Adaptive composition from current world facts; no fixed cast or forced campaign climax. |
+| MQ-15 What the Next Person Inherits | Event-gated | Event-gated | Event-gated | Player succession only after permanent death and only with a real eligible successor; NPC-role continuity is a separate path. |
+| MQ-16 The Unfinished World | Universal player choice | Universal player choice | Universal player choice | The player may continue without a formal ending; no forced closure. |
+
+S02's greater contact opportunity and S03's earlier pressure do not guarantee any named person is present. S01 may reveal content later as the player travels. A Conditional card that never obtains its prerequisites is correctly omitted; the catalog must not fabricate an actor, shipment, service, route or historical fact to fill the matrix.
+
 ## 6. Character, community, and location reference policy
 
 The baseline full-game city uses exactly three primary communities:
@@ -637,28 +662,3 @@ Escalate to the Product Owner only if a proposal changes approved player identit
 **A main quest should reveal a meaningful choice in the living world; it must never reduce the player's freedom to follow a predetermined campaign route.**
 
 ---
-
-### 5.2 Per-quest scenario availability matrix — PROPOSED
-
-This matrix closes the per-card scenario assignment question without guaranteeing actors, locations or outcomes. “Core” means the functional need is present in every scenario; “Conditional” means the card may instantiate only when its stated world evidence exists; “Deferred/optional” means it can appear later or be omitted without blocking unrelated play. Scenario labels never override actual save state.
-
-| Quest | S01 — Quiet Neighborhood | S02 — Signs of Life | S03 — Local Siege | Non-negotiable availability rule |
-|---|---|---|---|---|
-| MQ-01 A Roof for Tonight | Core | Core | Core | Starting shelter need; no named household or fixed home layout. |
-| MQ-02 The Shape of a Routine | Core | Core | Core | Survival/resource plan follows actual starting stock and threats. |
-| MQ-03 A Sign Someone Was Here | Deferred/optional | Conditional | Conditional | Requires a credible trace; absent trace delays or omits it. |
-| MQ-04 Terms Before Trust | Deferred/optional | Conditional | Conditional | Requires a real contact; no faction meeting is guaranteed. |
-| MQ-05 The Unanswered Signal | Optional | Conditional | Conditional | Requires a real message/source/route; no citywide network assumption. |
-| MQ-06 The Price of a Passage | Conditional | Conditional | Conditional | Requires a relevant route/access problem; alternate routes remain valid. |
-| MQ-07 Care Has a Limit | Conditional | Conditional | Conditional | Requires a real patient and capable provider/service; care may be unavailable. |
-| MQ-08 What the Workshop Can Actually Do | Conditional | Conditional | Conditional | Requires a real worksite, repair need and feasible capability; no mandatory workshop. |
-| MQ-09 Food Beyond the Next Meal | Conditional | Conditional | Conditional | Requires a real food pressure/source; farming and The Works are not mandatory. |
-| MQ-10 A Boundary Under Pressure | Conditional | Conditional | Conditional | Requires credible competing claims; omit if no conflict exists. |
-| MQ-11 The Account That Does Not Agree | Conditional | Conditional | Conditional | Requires at least two traceable sources or becomes a record-preservation task. |
-| MQ-12 Who Carries the Decision? | Deferred/optional | Conditional | Conditional | Requires a real group/collective task; smaller delegation choice may substitute. |
-| MQ-13 What Is Worth Keeping? | Conditional | Conditional | Conditional | Requires an existing persistent asset/capability and a credible maintain/repurpose/abandon choice. |
-| MQ-14 The Turning Point Is Local | Conditional | Conditional | Conditional | Adaptive composition from current world facts; no fixed cast or forced campaign climax. |
-| MQ-15 What the Next Person Inherits | Event-gated | Event-gated | Event-gated | Player succession only after permanent death and only with a real eligible successor; NPC-role continuity is a separate path. |
-| MQ-16 The Unfinished World | Universal player choice | Universal player choice | Universal player choice | The player may continue without a formal ending; no forced closure. |
-
-S02's greater contact opportunity and S03's earlier pressure do not guarantee any named person is present. S01 may reveal content later as the player travels. A Conditional card that never obtains its prerequisites is correctly omitted; the catalog must not fabricate an actor, shipment, service, route or historical fact to fill the matrix.
