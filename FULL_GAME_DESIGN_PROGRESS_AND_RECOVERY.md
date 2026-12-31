@@ -6265,3 +6265,19 @@ W7.5 remains 2/3; total documented design coverage remains 99/100. The broader 6
 **Limitations:** range starts/ends were checked; intermediate subsections were not exhaustively verified. This does not close paragraph-level authority/use-site review across all 62 files. W7.5 remains 2/3; total remains 99/100. No Canon, MVP, owner, gameplay numeric, content ID or save schema changed. No Python, Godot, runtime or production test was run.
 
 **Next bounded unit:** reconcile all current source-owner references and paragraph-level use-sites against the authority matrix and GDD/MVP boundaries, prioritizing W7's remaining full-package checklist and any stale statements that still refer to historical 56-file metrics.
+
+
+### Checkpoint DG-18 — faction role roster / three-community baseline consistency correction (2026-12-31)
+
+**Finding:** Faction Dossiers §2 had one stale Proposed row stating “3 to 4” main groups. This conflicted with GDD §11 and Faction Dossiers §3 / Faction Simulation §3.3.1, which define exactly three primary communities in the selected starting-city structure. The dossier's own introduction already said the six profile templates do not imply six main factions.
+
+**Correction:** the row now says six social-role profiles remain Proposed, while the selected starting city has exactly three primary communities and integrated medical/security/food-production roles are not independent factions.
+
+**Commits:**
+- `29169e9cce45f46414e437b5dedb816dc3062e9e` — Faction Dossiers count row.
+- `90287b969fa30949b0c5c0067fd5c57b2cf2422c` — Audit §171.
+- `c8cc9cdd52b1430a2ff246ca28c25f9259fd94e2` — W7 §145.
+
+No faction, leader, name, history, membership/capacity value or Canon rule was added or promoted. No runtime or production test was run. W7.5 remains 2/3; total remains 99/100.
+
+**Next bounded unit:** continue paragraph-level owner/use-site reconciliation for narrative, character, faction, identity and world-truth documents, looking for stale numbers, authority drift and contradictory local statements.
