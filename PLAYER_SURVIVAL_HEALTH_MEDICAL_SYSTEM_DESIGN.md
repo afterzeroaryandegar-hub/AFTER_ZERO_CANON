@@ -145,7 +145,7 @@ The following values and rules are taken from the approved GDD and are reproduce
 - If the unresolved count reaches 5 before the 24-hour deadline, the case immediately enters Critical and its 48-hour window begins at that moment. Otherwise, an unresolved case enters Critical when the 24-hour pre-critical deadline expires.
 - In Critical, a doctor is no longer sufficient; only special medicine is effective.
 - If the Critical 48-hour deadline expires, the outcome is irreversible and fatal.
-- Pre-critical warnings: case start, 6 hours remaining, 1 hour remaining; the label may be Suspicious or Active.
+- Active warnings: stage start, 6 hours remaining, 1 hour remaining.
 - Critical warnings: stage start, 24 hours remaining, 6 hours remaining, 1 hour remaining.
 - Each warning is shown only once.
 - Special medicine is rare, but every valid World Seed must provide at least one genuine, discoverable access path. The proposed deterministic placement and fallback rule is specified in section 9.6; it is not a fixed guaranteed loot drop at the player's starting location.
@@ -583,24 +583,22 @@ Bites are aggregated into the same case. After a case is fully resolved, a new c
 
 ### 9.3 Suspicious state
 
-The approved baseline defines Suspicious as one unresolved bite. It does not define a separate fixed timer or treatment route for this state. Implementation must not invent a new pre-infection illness stage, fever, or weakness warning.
+The approved baseline defines Suspicious as one unresolved bite. Suspicious is a label within the same infection case, not a separate illness or timer. The shared 24-hour pre-critical deadline begins with the first validated bite; the 12-hour shelter-doctor route and immediate special-medicine treatment apply to Suspicious and Active as defined in §3.7. Do not invent a Suspicious-specific timer or treatment route, nor a new pre-infection illness stage, fever, or weakness warning.
 
 The player should receive the information required by the approved infection UI and case rules without adding contradictory symptoms.
 
 ### 9.4 Active state
 
-Active begins when the unresolved bite count reaches the Active threshold.
+Active is the label for 2–4 unresolved bites. The shared 24-hour pre-critical deadline starts with the first validated bite while the case is Suspicious; entering Active does not start or reset that deadline.
 
-- Deadline: 24 hours.
-- Shelter doctor treatment: 12 hours.
-- Doctor treatment must complete before the Active deadline.
-- One dose of special medicine can treat immediately without a doctor or shelter.
+- Shelter-doctor treatment takes 12 hours and may resolve the case while Suspicious or Active, provided it completes before the shared deadline and before the unresolved bite count reaches 5.
+- One dose of special medicine treats Suspicious or Active immediately without a doctor or shelter; it also remains the only effective treatment in Critical (§§9.5–9.6).
 
 Treatment must be scheduled against the authoritative world clock. The system must determine eligibility at the time treatment starts and must not allow a treatment that finishes after the deadline to be reported as successful.
 
 ### 9.5 Critical state
 
-After the Active 24-hour deadline, the case enters Critical with a 48-hour window.
+If the shared 24-hour pre-critical deadline started by the first validated bite expires unresolved, or the unresolved bite count reaches 5 before that deadline, the case enters Critical. The 48-hour Critical window starts at that transition.
 
 - A doctor is no longer sufficient.
 - Only special medicine is effective.
@@ -615,9 +613,8 @@ Special medicine is rare. Every valid World Seed must provide at least one genui
 If the primary source becomes permanently inaccessible or is destroyed before the player has had a fair opportunity to reach it, the fallback reservation becomes available through a coherent in-world source. The system must never create duplicate doses: the primary/fallback state is one logical guaranteed-access entitlement, and transfer or activation is atomic. At least one clue or information path must make the existence of a possible source discoverable without revealing its exact location automatically. The guarantee is about a valid opportunity, not guaranteed survival or an easy route.
 
 Special medicine:
-- Is the only effective treatment during Critical Zombie Infection.
-- Provides immediate treatment under the approved rule.
-- Can treat an Active case immediately.
+- Provides immediate treatment for Suspicious, Active, and Critical cases under the approved rule; no doctor or shelter is required.
+- In Critical, it is the only effective treatment.
 - Does not become a general medicine item.
 - Must not be consumed if the treatment transaction fails validation.
 
@@ -880,13 +877,11 @@ Telemetry should be used for development and balancing, not as an excuse to add 
 - One unresolved bite is Suspicious.
 - Two to four unresolved bites are Active.
 - Five or more unresolved bites are Critical.
-- Active deadline is 24 hours.
-- Doctor treatment requires 12 hours and must finish before the deadline.
-- Special medicine treats Active immediately.
-- Critical lasts 48 hours and only special medicine works.
-- Doctor treatment cannot cure Critical infection.
-- Expired Critical deadline is fatal and irreversible.
-- Warning thresholds fire exactly once.
+- The shared 24-hour pre-critical deadline starts with the first validated bite and is not reset by later bites.
+- Doctor treatment takes 12 hours, may resolve Suspicious or Active, and must finish before the shared deadline and before the unresolved bite count reaches 5.
+- Special medicine treats Suspicious, Active, and Critical immediately; it is the only effective treatment in Critical.
+- The 48-hour Critical window begins when the case enters Critical; expiry is fatal and irreversible.
+- Active warnings fire at stage start, 6 hours remaining, and 1 hour remaining; Critical warnings fire at stage start, 24 hours, 6 hours, and 1 hour remaining. Each warning fires once per case/stage threshold.
 - Every valid World Seed has a genuine special-medicine opportunity.
 - Resolving a case resets bite count for the next case.
 - Treating the physical bite wound does not resolve infection.
