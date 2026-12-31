@@ -6159,8 +6159,8 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Commits:**
 - `c90ba96176650ac9e3f893bd667cf2ecf26745b2` — Audit reference and duplicate-heading correction.
-- [next Audit reference correction commit recorded in branch history].
-- [W7 §140 commit recorded in branch history].
+- `e58543e1c65a8fd279ab200f39d5e7f20fe7935f` — corrected the documentation-guide reference to §2, Stage G.
+- `deb72a8e75ae4fbc53a03e001de431e1b95b5bff` — W7 §140 targeted reference-validation record.
 
 **Status:** W7.5 remains 2/3; total documented design coverage remains 99/100. The checks above are a verified subset only; full current 62-file section-reference and source-owner/use-site assurance remains open. No Canon, MVP, owner, gameplay numeric, content ID or save schema changed. No Python, Godot, runtime, save/load or production test was run.
 
