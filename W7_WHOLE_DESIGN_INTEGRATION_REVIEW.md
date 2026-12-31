@@ -2571,3 +2571,29 @@ The reviewed narrative also contains functional labels such as `ROLE-01`–`ROLE
 **Narrative-content family ownership and principal-consumer mapping: PARTIAL PASS for the reviewed documents.** The checked owner rosters, counts, merge dispositions and principal cross-document references are internally aligned. The broader W7.5 condition remains open until a package-wide exact occurrence/consumer sweep is completed for all narrative families and the remaining non-narrative stable-ID families, followed by exhaustive citation/section-endpoint reconciliation. W7.5 remains 2/3 and documented design coverage remains 99/100.
 
 No narrative content, character, faction, quest, event, ending, Canon fact, MVP feature, save schema, migration or implementation authorization was added or promoted. No Python validator, Godot/runtime test, dialogue implementation, simulation, playtest or production validation was run.
+
+
+
+## 175. W7.5 stable-ID family occurrence scan — bounded package sample and classification (2027-01-01)
+
+### Scope and method
+
+Performed a bounded exact-token scan across 36 unique current-package artifacts selected from the verified 62-Markdown/five-non-Markdown root inventory. The reviewed set covered the content roster and identity contract, narrative owners/consumers, character/faction/dialogue, item/recipe/agriculture/vehicle, building/graph/anchor catalogs and audits, regional activity, progression, save/persistence, QA, technical architecture, Truth Ledger, four Proposed JSON exports and the Python crosswalk validator. Candidate patterns were then checked against source-owner prose and selected exact line ranges. This is not yet an exhaustive 67-artifact scan; unreviewed root files and less predictable token forms remain.
+
+### Confirmed owner-scoped families and non-families
+
+- The Content Identity Contract §3.2 remains the owner map for FAC_*, CHR_NPC_*, VEH_*, RCP_*, MQ/SQ/DE/MN/END, S0*, dotted building/construction/station definitions, item.*, landmark/POI/room/level-brief definitions, dialogue sample families, T-*/TR-*, art.* and QA trace families. Its §3.2 correctly distinguishes definition IDs from world-scoped instances, local graph keys, save-record identities and schema/version fields.
+- Item definitions use lowercase dotted item.* identities; the 50-record Proposed JSON export is subordinate to the Item Catalog. WPN_* and AMMO_* are profile/compatibility keys, not extra physical item identities. Recipe definitions use RCP_* with independent definition versions; crop/animal IDs and three vehicle archetypes remain in their specialist owner documents.
+- Building building.def.*, building.graph.*, module, landmark, POI and room identities are catalog/local-definition scopes. GRAPH-*, ARCH-*, CLR-* and room/portal/fixture keys appearing in the blockout and audit material are graph/template/audit-local identities, not evidence of placed world instances. The four Proposed JSON exports remain non-Canon and do not authorize placements or runtime records.
+- Regional activity labels RA-001–RA-018 are explicitly descriptive design/template labels; the regional simulation document defers persistent record identity to the central contract and owner-domain tuple. They must not be serialized as a newly invented global namespace without registration.
+- TA-001–TA-010 are technical-architecture decision/constraint labels. DE-000 is explicitly a sample-only sentinel, not an active event. FAC_MED_003, FAC_SEC_005, FAC_FIELD_006 are legacy service/work-role trace IDs; FAC_REL, FAC_EVT, FAC_RUMOR, FAC_ASSET, CHR_PLAYER_*, CHR_LEADER_*, REL_*, DIA_*, ARC_*, QST_*, EVT_*, LOC_* and STORY_* are explicitly non-families/retired examples.
+- The merged SQ-005 occurrence in Character Bible is explicitly annotated as a legacy alias folded into MQ-07/DE-008; the Python crosswalk validator asserts that annotation. It is not a live independent quest. The three merged DE aliases likewise remain traceability-only and are not independently schedulable.
+- QA strategy includes local test-group labels such as KNOW-*, INF-*, AGR-*, ENV-*, STK-*, TXN-*, AT-*, COM-*, MOVE-* and CLEAR-*. Their role as local test-case IDs versus globally registered QA trace IDs needs a dedicated owner-level reconciliation against the QA/acceptance traceability documents; this pass does not silently register them as global namespaces.
+
+### Findings and remaining work
+
+The checked source-owner relationships are internally consistent for the listed families and explicit non-families. The scan also shows why a simple uppercase-token search is insufficient: local audit labels, examples, role keys, aliases, graph-local keys and test-group labels must be classified by their source context rather than counted as global definitions. No dangling SQ-005 or DE-000 dependency was found in the checked contexts.
+
+**Acceptance: bounded stable-ID classification — PARTIAL PASS.** The full W7.5 family/use-site condition remains open. Remaining work includes scanning every unreviewed root artifact and all registered ID families with owner-specific patterns, checking exact occurrences and consumer endpoints, reconciling the QA-local test groups, and completing exhaustive current-package citation/section-endpoint validation. W7.5 remains 2/3; documented design coverage remains 99/100.
+
+No ID namespace, content, Canon fact, MVP scope, save schema, migration or implementation authorization was added or promoted. The validator source was inspected but not executed; no Python/Godot/runtime, simulation, playtest or production validation was run.
