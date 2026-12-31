@@ -6866,3 +6866,18 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Validation boundary:** static source/consumer scan only. No new Canon/product decision was made; TR-014 reflects existing D-014. No gameplay, MVP, save-schema, migration or implementation authorization changed. No Python validator, Godot/runtime test, simulation, playtest or production validation was run.
 
 **Remaining W7.5 work:** complete the broader narrative content-level ID consumer/use-site classification (beyond TR records), then finish exhaustive current-package citation/section-endpoint reconciliation. Do not update the 99/100 score until all remaining W7.5 criteria have explicit verified evidence.
+
+
+### Checkpoint DG-55 — narrative-content ID ownership and principal-consumer mapping (2027-01-01)
+
+**Starting verified source:** DG-54, commit `d95ea160f9c9e57b1ee4b92887893f0105a05120`. Repository: `afterzeroaryandegar-hub/AFTER_ZERO_CANON`; branch: `docs/documentation-organization-2026-12-29`.
+
+**Work completed:** performed a bounded exact-ID and cross-reference review of Content Identity §§3.1–3.2, Narrative Content Bible §13, Main Narrative Outline, Main Quest Catalog, Side Quest/Dynamic Events Catalog, Character Bible, Faction Dossiers and Dialogue Bible. Verified the principal owner/consumer relationships and roster boundaries: eight MN threads; 16 MQ cards; five retained SQ templates plus eleven merged concepts; 13 active DE archetypes plus three merged aliases; four END families; seven CHR_NPC identities; three primary FAC community IDs plus three service/work-role trace IDs; and illustrative-only dialogue sample tokens. Checked references in the named consumers and preserved the distinction between content definitions, aliases, role labels, sample schema tokens and world-scoped instances. Functional labels ROLE-01–ROLE-06 and O-03–O-08 are planning/outline labels, not registered persistent content identities in their checked contexts.
+
+**Disposition:** no source-owner correction was required in this bounded pass. W7 §174 records the method, owner roster, consumers, alias dispositions, limitations and acceptance boundary. This is a partial pass over the named narrative documents, not a package-wide exact occurrence ledger for all stable-ID families or all reference endpoints.
+
+**Files updated:** `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md` (§174) and this Progress/Recovery log.
+
+**Validation boundary:** static text/roster/reference review only. No Python validator, Godot/runtime test, dialogue implementation, simulation, playtest or production validation was run. No Canon, MVP, content, character, faction, quest, event, ending, save-schema, migration or implementation authorization changed.
+
+**Status:** W7.5 remains OPEN at 2/3; documented design coverage remains 99/100. Next bounded work: continue package-wide exact occurrence/consumer classification for the remaining narrative families and other registered stable-ID families, then complete exhaustive current-package citation/section-endpoint reconciliation. Stop after this checkpoint and wait for the next explicit user instruction.
