@@ -3285,3 +3285,16 @@ A second independent pass compared the 23-room grammar in Building Catalog §7, 
 **Evidence boundary:** these checks use the current Proposed source table and JSON export only. They do not prove a blockout, floor layout, portal opening, transform, footprint, collision/navigation, capacity or QA acceptance. No source graph, profile, room archetype, MVP scope or Canon decision was changed in this checkpoint.
 
 **Score and authority:** W4.2 remains 2/3; W7.5 remains 2/3; W7.1 remains 3/3; total remains **98/100 documented design coverage**. All findings above remain Proposed/open pending source reconciliation and later placed-instance evidence.
+
+
+## 136. Starting-home optional-storage parity correction (2026-12-31)
+
+Closed the direct source/export mismatch identified in §135 without changing the intended design:
+- Building Catalog §18.11 now marks the starting-home storage room node itself as optional, in addition to its optional bedroom.storage portal edge.
+- The JSON graph node now has optional=true and source_expression "room.storage (optional)".
+- The graph's source_expressions.nodes summary now carries the same optional marker.
+- The graph constraint remains unchanged: storage is optional, and no additional sleeping slot is implied.
+
+**Verification:** re-fetched the source Markdown and JSON from the active branch after both commits. The table row, JSON node flag, node source expression, edge optional flag and graph source-expression summary all agree (5/5 targeted parity assertions). This is a narrow source/export consistency correction, not placed geometry, blockout or runtime evidence.
+
+**Remaining open work:** the farmstead utility node has no access edge; floor identity/vertical topology is not represented; room-count and portal-envelope inclusion rules still require explicit reconciliation; the community-shelter shared-space/profile intent remains open. W4.2 remains 2/3; W7.5 remains 2/3; W7.1 remains 3/3; total remains **98/100 documented design coverage**.
