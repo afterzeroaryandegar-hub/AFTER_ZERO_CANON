@@ -274,7 +274,7 @@ Not every state requires a vocal cue. Silence or irregular breathing may be more
 
 ### 8.3 Zombie movement and contact
 
-Movement audio should distinguish broad actions such as walking, shuffling, running where applicable, collision, falling, recovery and impact. Exact locomotion categories depend on approved zombie movement behavior and animation.
+Infected movement audio must distinguish the approved slow shuffle/walk, detection turns, approach and more urgent but still slow-walk pursuit, collision, falling, recovery and impact. Zombies never run; do not author a zombie run, sprint or fast-pursuit footstep/locomotion cue. Exact variants must remain subordinate to the approved Zombie AI locomotion and animation states.
 
 Do not use a sound to imply an attack hit before collision validation confirms contact.
 
