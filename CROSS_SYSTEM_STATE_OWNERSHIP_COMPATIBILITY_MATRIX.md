@@ -340,7 +340,7 @@ One version number must not be overloaded to represent all content and persisten
 
 ### 8.2 Remaining integration checks before implementation
 
-- ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md and ITEM_RESOURCE_CONTENT_CATALOG.md align on lowercase ASCII dotted item IDs. A static review of the current active set confirms 50 unique item IDs with no malformed active IDs; all 50 have matching weight/stack rows, and the reviewed Economy, Agriculture and Crafting references resolve to the active roster. A build-time validator must still reject future malformed or duplicate IDs before content is locked.
+- ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md and ITEM_RESOURCE_CONTENT_CATALOG.md align on lowercase ASCII dotted item IDs. A static review of the current proposed active roster confirms 50 unique item IDs with no malformed roster IDs; all 50 have matching weight/stack rows, and the reviewed Economy, Agriculture and Crafting references resolve to this proposed roster. A build-time validator must still reject future malformed or duplicate IDs before content is locked.
 - WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §3.5 defers all persistent regional entity/record IDs to CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md and the owning domain's record contract. Descriptive family labels are not reserved prefixes or serialized IDs; regional records must not create a parallel namespace or infer IDs from display labels.
 - BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md and BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md are reconciled at the documentation level by CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md: global definitions, world-scoped instances, and building-local floor/room/portal/fixture keys have separate scopes. The contract remains Proposed; runtime ID assignment and compatibility tests are still required.
 - Character progression and community simulation must distinguish personal skills from collective knowledge and role assignments.
@@ -349,7 +349,7 @@ One version number must not be overloaded to represent all content and persisten
 - Agriculture harvests, food processing and storage must share one item/stock transaction boundary.
 - Weather/time and survival exposure must not create parallel clocks or duplicate modifiers.
 
-The active city roster is exactly 18 building archetypes under WORLD_DISTRICT_BIBLE.md §7.4; legacy candidates and room/visual variants are not active archetypes. The building catalog's §18 crosswalk resolves its retained briefs and legacy candidates to that finite roster. The new identity contract resolves the documentation-level local-key/version model; a validator and runtime save/load tests are still required.
+The proposed city archetype roster contains 18 building archetypes under WORLD_DISTRICT_BIBLE.md §7.4; legacy candidates and room/visual variants are not additional archetypes. The building catalog's §18 crosswalk resolves its retained briefs and legacy candidates to that finite roster. The new identity contract resolves the documentation-level local-key/version model; a validator and runtime save/load tests are still required.
 
 These are design integration issues, not Product Owner decisions unless they alter approved product rules. A delegated technical/content owner may propose a resolution; product-level changes remain with the Product Owner.
 
