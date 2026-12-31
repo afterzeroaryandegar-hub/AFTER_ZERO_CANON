@@ -3909,3 +3909,14 @@ No Canon, MVP, system owner, numeric gameplay value, content ID or save schema c
 ## 165. Remaining explicit section-target correction — documentation reading-order guide (2026-12-31)
 
 The §4.2 citation to `DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md` in the audio-document authority spot-check was invalid: the guide has no §4.2 heading. The intended location is §2, Stage G — Player-facing presentation and release, whose ordered list names `AUDIO_MUSIC_SOUNDscape_BIBLE.md` as the active detailed audio source. The citation is corrected to §2, Stage G. This is a reference-only correction; the audio authority hierarchy and both audio documents remain unchanged.
+
+
+## 166. Repository-wide same-level numbered-heading collision cleanup (2026-12-31)
+
+The current 62-file heading-identity scan found additional duplicate same-level section numbers outside the audit's own historical progress log. The collisions and targeted repairs were:
+- `FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md`: retained §6.3 Diplomacy and interaction; removed the duplicate `6.3` prefix from the later player-facing relationship visibility/escalation proposal.
+- `QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md`: retained §8.3 Full-product community transition persistence cases; removed the duplicate `8.3` prefix from the later Future content compatibility heading.
+- `SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md`: retained §9.4 Required-reference resolution and compatibility outcomes because W7's §9.4 citation explicitly refers to that contract; removed the duplicate prefix from Deleted or retired content.
+- `SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md`: retained §11.3 Typed transaction record and operation-payload contract because W7/Audit cite it for TransactionRecordV1; removed the duplicate prefix from Shipment and manifest restore reconciliation.
+
+The corrections preserve all section content and chronology while making formal numeric citations resolve to one intended heading. The separate section-number validation remains bounded: all 62 files have been scanned for same-level numbered-heading collisions, but a complete paragraph-level authority/use-site review and full reference-endpoint verification are still in progress. No Canon, MVP, owner, gameplay value, ID or save-schema decision changed. No runtime or production test was run.
