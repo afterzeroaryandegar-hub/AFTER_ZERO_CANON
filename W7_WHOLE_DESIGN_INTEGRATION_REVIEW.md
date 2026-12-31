@@ -1875,3 +1875,22 @@ The top-level documents now state the same boundary: GDD 1.1 is a completed prod
 Corrected the stale 52-file inventory to 56 and reconciled the category split between specialist/core documents, audit/roster/recovery records, W4/W5 review packets and the legacy audio overview. Updated the Production Readiness and Open Questions status language to reflect the authored-but-not-executed validator and the already-existing Narrative & Content Bible.
 
 These corrections do not close the exhaustive W7.1 paragraph-level sweep. W7.1 remains **2/3**; W7 IN PROGRESS; Full Game Design OPEN and NOT 100%; coverage remains **97/100**.
+
+
+## 122. W7.1 narrative and content identity use-site audit — partial
+
+The current targeted pass compared the Narrative & Content Bible, Content Identity Contract, Side Quest & Dynamic Events Catalog, Full Content Roster, Character Bible, Main Quest Catalog, Main Narrative Outline and World Timeline Truth Ledger.
+
+| Check | Result | Boundary |
+|---|---|---|
+| Side-quest IDs | 16 total; 5 retained; 11 rostered aliases | Catalog cards remain traceable; aliases are not independent quest commitments |
+| Dynamic-event IDs | 16 total; 13 active; 3 rostered aliases | DE-009/013/015 resolve to DE-006/007/011 respectively |
+| Required Identity Contract families | All 27 required family tokens present | Presence is not proof that every use site across all documents resolves |
+| Named character / main quest / narrative thread / ending IDs | 7 / 16 / 8 / 4 | Targeted owner-source inventory only |
+| Timeline / truth records | 7 T-* anchors / 15 TR-* records | Full provenance and every reference/use remain open |
+| SQ-005 alias use | Catalog + roster + Character Bible agree | Character Bible explicitly prohibits independent activation/counting |
+
+No discrepancy was found in these targeted counts and alias dispositions. The catalog's three merged DE cards remain in the source for traceability, but the active roster excludes them from scheduler identity. This is a targeted source/use-site check, not the exhaustive 56-file ID/anchor audit or a runtime event test.
+
+**W7.1 remains 2/3.** The full paragraph-level authority/reference sweep and full stable-ID use-site classification remain open. W7.5 remains 2/3 pending independent closure audit. No Canon or MVP approval is implied.
+
