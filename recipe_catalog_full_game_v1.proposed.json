@@ -152,7 +152,7 @@
         "item.material.fuel",
         "item.water.untreated"
       ],
-      "output_effect_expression": "2 item.water.treated, committed only after authoritative treatment/safety validation",
+      "output_effect_expression": "4 item.water.treated bottles (each 0.5 L; total 2.0 L), committed only after authoritative treatment/safety validation",
       "output_item_refs": [
         "item.water.treated"
       ],
