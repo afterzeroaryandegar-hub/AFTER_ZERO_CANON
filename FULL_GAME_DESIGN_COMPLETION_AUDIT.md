@@ -4078,3 +4078,23 @@ Corrected unqualified player run animation wording in §11.2 and §16.2 to walk/
 W7 §161 records the complete 221-line review of AUDIO_MUSIC_SOUND_DESIGN_BIBLE.md. The file correctly declares itself a legacy proposed overview with no independent authority; AUDIO_MUSIC_SOUNDscape_BIBLE.md is the detailed controlling specification, as QA §12 also states. Its music direction/crossfade, four-area ambience, causal source-positioned sounds, stimulus/presentation separation, weather and vehicle stimulus ownership, dialogue/subtitle and accessibility boundaries, persistence, commercial rights and target-machine performance discipline reconcile with GDD §14, UX, Zombie AI, Environment, Vehicle, Combat, Narrative and QA. MVP remains limited to essential audio only.
 
 Aligned the legacy §6 World Effects group name to the controlling player-facing Effects category and clarified that Combat/Infected can remain internal sub-buses, not extra required sliders. Run-related footsteps remain conditional on separately approved movement capability. No Canon, MVP, gameplay hearing rule, save schema, or asset delivery status changed. Static review only; no audio/runtime/performance tests. W7.5 remains 2/3; design coverage remains 99/100.
+
+## 175. Audio, Music & Soundscape Bible review (2026-12-31)
+
+W7 §162 records the full 800-line review of `AUDIO_MUSIC_SOUNDscape_BIBLE.md`. Audio event production and gameplay stimulus remain separate from presentation/mix; domain owners retain event and perception truth; UX/Preferences own settings; QA §12 identifies this as the detailed audio specification. Corrected the two player footstep references that implied Run was approved: use walk/fast/stealth, with Run-specific audio conditional on separate movement approval. No zombie movement, hearing parameter, MVP or save change. Static review only.
+
+## 176. Building archetype graph/blockout readiness audit review (2026-12-31)
+
+W7 §163 records the full 177-line review of `BUILDING_ARCHETYPE_BLOCKOUT_READINESS_AUDIT.md`. Its 18-graph topology, stable unit-key handling, optional farmstead utility exclusion, site-endpoint distinction, semantic pre-blockout gates and BLD-GRAPH-001…018 QA mapping reconcile with the graph catalog, level briefs, Building design and QA §13.2. All findings remain Proposed gates; no graph/archetype/room/dimension or MVP change. Static review only.
+
+## 177. Building camera, lighting, visibility and occlusion audit review (2026-12-31)
+
+W7 §164 records the full 217-line review of `BUILDING_CAMERA_LIGHTING_VISIBILITY_AUDIT.md`. Presentation visibility remains separate from AI sight, interaction, collision/navigation, audio and discovery. No floor membership/vertical-transition data exists in v1 graph templates; floor caps are not authored floors. QA §13.5 maps 18 archetype and 18 global CAMVIS tests. No numeric camera/light/occlusion, floor, MVP or Canon change; no runtime/render/performance test.
+
+## 178. Fixture, interaction-anchor and module-placement readiness audit review (2026-12-31)
+
+W7 §165 records the full 222-line review of `BUILDING_FIXTURE_INTERACTION_ANCHOR_AUDIT.md`. The 20 proposed module bindings reconcile: 18 fixed-host references resolve, two polymorphic defense bindings remain authored-host-dependent; all 18 placed-anchor rows remain EVIDENCE_NOT_LINKED. Capacity, physical stock, construction transactions, container contents and UI presentation retain their distinct owners. The unresolved interaction arbitration implementation owner/tie-break remains an explicit gap. QA §13.4 maps 18 archetype and 14 global cases. No placement or runtime claim.
+
+## 179. Building, Interior Access & Partial Destruction design review (2026-12-31)
+
+W7 §166 records the full 773-line review of `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md`. Reconciled §17.1–§17.2 to the existing Save/Load `BuildingStateRecordV1`: `building_instance_id`, `building_definition_ref`, `portal_state[]`, `fixture_state[]`, `building_structural_delta[]`. Removed the unsupported `room_deltas[]` and parallel door/window/destruction arrays; clarified Narrative quest/event ownership, Inventory/Loot contents and Construction project/work/repair ownership. This changes the proposal text only, not the save schema. MVP deferrals and all Canon constraints remain intact. Static review only; no save/load or runtime test.
