@@ -6414,3 +6414,18 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Verification boundary:** GitHub accepted both audit records; no executable validator, Python, Godot, runtime, save/load or production test was run. No Canon, MVP, save schema, gameplay value or approval state changed.
 
 **Next bounded unit:** continue W7.5 current-package source-owner/use-site assurance, choosing one coherent domain cluster at a time and tracing normative claims from authoritative source to all material consumer references. Preserve exact coverage counts and do not declare the final point until the full 62-file scope and independent reviewer conclusion are evidenced.
+
+
+### Checkpoint DG-29 — survival/combat/environment source-owner and QA traceability review (2026-12-31)
+
+**Reviewed:** GDD §§7–8/19.3.1; PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md §§3.4/3.6–3.7/4/6/8–9/12/14; ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md §§4–5/9.1–9.3.1; COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md §9; WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md §§2.2/4; QA §§6/7/10/20.
+
+**Result:** System ownership and approved infection rules are consistent. Environment supplies conditions; Survival owns exposure/infection state and treatment; Zombie AI validates contact and emits a single bite identity; Combat/Health resolves physical damage. Bite-only infection, count thresholds, deadlines, doctor/special-medicine eligibility and physical-wound separation align between GDD and Survival. No product-level conflict was found in this bounded slice.
+
+**Gap closed:** Survival already had detailed infection and persistence checklists, but central QA lacked named cross-domain traceability. QA §6.3 now defines Proposed full-product cases SURV-INF-001..004 for single-application bite identity, aggregation/deadline progression, treatment eligibility, and persistence/warning idempotency. Survival §14.6 links to the central cases. W7 §150 and Audit §163 record the review and its scope.
+
+**Commits:** Survival `1d4b08d1871b161893bbadacaf328ef9269185cd`; QA `2f89674075576a0f638de5364c9cac0cd1b10d33`; W7 `1d61efd06aae4d3e60811659aa01314420143caf`; Audit `54e2b7f58969343c85a3addce64a7fb5f285a459`.
+
+**Scope/verification:** Proposed full-product QA definitions only; no MVP, Canon, gameplay values or save schema changed. No Python, Godot, runtime or production test was executed. This is one bounded cluster, not exhaustive 62-file assurance. W7.1 remains closed 3/3; W7.5 remains 2/3; total design coverage remains 99/100.
+
+**Next bounded unit:** review the environment/weather-to-agriculture and environment/weather-to-world-simulation consumer chain, checking that the Environment authority only supplies inputs and that seasonal/weather effects are not duplicated or promoted beyond their owning systems.
