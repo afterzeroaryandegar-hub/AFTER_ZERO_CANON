@@ -2937,24 +2937,6 @@ This aligns the summary persistence registry with the existing Matrix owner regi
 
 
 
-## 121. W7.1 Matrix-to-persistence field-family reconciliation — partial, no score change
-
-A direct field-family comparison of CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §9.1 against SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §4 found under-specified persistence owner rows for World/Building, Community/Faction, Crafting/Production, Construction/Building, Agriculture/Husbandry and Narrative. The Matrix already declared these as Proposed logical fields, but the Save/Load owner summary did not expose several of the same references and lifecycle records.
-
-**Correction:** Save/Load §4 now explicitly carries the matching logical field families:
-- World/Building: placed graph ID/version, room/portal/fixture local-key references, placed-anchor identity/frame/transform, mutable portal/fixture state, capacity-instance refs and structural deltas; immutable graph definitions remain content-owned.
-- Community/Faction: institutional source/access records and provenance-bearing faction report/belief records.
-- Crafting/Production: exact recipe ID/version/catalog tuple, typed input requirement refs, output claim and target-effect ref.
-- Construction/Building: exact project/module/repair-profile references, host-anchor and placed-module refs, diagnosis/fault records and repair transaction.
-- Agriculture/Husbandry: plot and crop/animal definition refs, growth/care state, production-job and single-use output claims.
-- Narrative: quest/event instance and definition/version refs, objective/resolution, reward-entry/transaction refs and applied-effect/provenance index.
-
-This aligns the summary persistence registry with the existing Matrix owner register without promoting Proposed contracts to Canon or expanding the approved MVP save envelope. Immutable content definitions remain outside mutable save state; domain owners retain their single-writer boundaries.
-
-**Verification boundary:** exact wording of the six edited Save/Load owner rows was re-read against Matrix §9.1. This is a targeted owner-field reconciliation only. The complete 56-file paragraph-level authority/value/ID/state-transition sweep and W7.5 independent closeout remain open. W7.1 remains 2/3; W4.2 remains 2/3; W7.5 remains 2/3. Total remains **97/100**.
-
-
-
 ## 122. W7.1 complete repository inventory classification and owner-field reconciliation — partial
 
 The active branch tree was re-read at HEAD `ffa54d172cc2d16877f06f8bce732425f1adb2c8`: exactly 56 root Markdown files were present. The W7 §118 source-to-target ledger was extended to classify the 12 filenames not previously matched by its case-sensitive filename scan:
@@ -3898,3 +3880,15 @@ The audit now cites the level-brief geometry/portal contract, Actor Profile, Sav
 ## 162. W7.5 six-file post-baseline source-review reconciliation (2026-12-31)
 
 W7 §§132–138 and Audit §§156–161 now record individual source-content reviews of all six Markdown documents added after the historical 56-file W7.1 scan: the Actor Movement/Collision/Camera Profile Contract, current Audio Music & Soundscape Bible, and four focused building audits. Each review reconciles its source-owner contracts, cross-system dependencies, QA evidence boundary and MVP scope. This supersedes the earlier §155 statement that these six files had only role classification. It does not extend the historical 56-file reference/filename scan or establish exhaustive paragraph-level source-owner/use-site assurance across the remaining 56 files. The complete 62-file W7.5 condition remains NOT YET DEMONSTRATED; W7.5 remains 2/3 and total coverage remains 99/100. No product decision, Canon, MVP, save schema or Proposed value changed. No tests or runtime validation were executed.
+
+
+## 163. Current 62-file filename, local-link and numbered-H2 structural scan (2026-12-31)
+
+A fresh read-only scan fetched all 62 Markdown blobs from the current branch tree (Git tree response not truncated) and checked filename references, relative Markdown links and numbered H2 uniqueness.
+
+- 2,318 Markdown filename-reference occurrences were found across the 62 files.
+- No unresolved in-repository filename reference was found. The apparent out-of-tree tokens are classified: ARCHITECTURE_CONTRACTS.md and P0_CODE_REVIEW.md intentionally refer to documents in the separate AFTER_ZERO_GAME repository; BIBLE.md is a regex fragment of the mixed-case AUDIO_MUSIC_SOUNDscape_BIBLE.md filename; FILE.md is a generic placeholder in prose, not a claimed repository document.
+- 91 relative Markdown links were found across seven link-bearing documents; all 91 resolve to files in the current 62-file root tree.
+- The numbered-H2 scan found one duplicate: the exact same Audit §121 block appeared twice. The redundant duplicate block was removed, preserving the single original §121 and all later section numbers. No other duplicate numbered H2 was found in the scan.
+
+This is a structural filename/link/heading check, not a paragraph-level semantic review and not a numbered section-endpoint validation. The historical 464 section-reference endpoint count remains limited to the earlier 56-file package. A fresh current-package section-reference pass and owner/state-transition review remain open; W7.5 is not closed by this scan. No product rule, Canon, MVP, content ID or save schema changed. No Python, Godot or runtime test was executed.
