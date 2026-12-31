@@ -11,7 +11,7 @@
 
 The proposed graph catalog contains 18 graph definitions and 18 unique graph IDs. Each graph contains exactly one explicit world-exterior ingress edge. The farmstead and garage graphs additionally represent a site/yard endpoint; those site endpoints are not additional world-exterior ingress edges and must remain distinct from interior room nodes.
 
-Static topology review, including symbolic per-unit resolution for the apartment and row-house templates, preserves the prior finding that 17 of 18 graph templates have their intended room/site component connected. The small-farmstead optional `utility` room remains isolated and is explicitly deferred from the v1 placed instance. It is not an accepted traversable room.
+Static topology review, including symbolic per-unit resolution for the apartment and row-house templates, confirms that **all 18/18 mandatory graph topologies are connected** to their intended exterior/site component. At the broader full-candidate-node level, **17/18 templates have every declared node connected**: the small-farmstead optional `utility` room is the sole isolated candidate and is explicitly deferred from the v1 placed instance. It is not an accepted traversable room. This distinction reconciles the 18/18 mandatory-topology result in the Portal Access/Egress audit with the one isolated optional-node finding here.
 
 The most important pre-blockout decisions are semantic rather than dimensional:
 1. Municipal utility: the `utility` node currently uses `room.service.passage`, which does not describe the authored apparatus room.
@@ -77,6 +77,11 @@ The status means **documentation readiness for a future representative blockout*
 | 16 | `building.def.outskirts.roadside_service_stop` | 5 room nodes; service branches to stock and optional bay | Public-to-service-to-stock route, exposed exterior approach, alternate retreat and optional bay clearance | **Blocked pending semantic disposition** of service node and its relationship to stock |
 | 17 | `building.def.security.small_watch_post` | 3 room nodes; optional store | Shelter/post route, observation sightline, approach/retreat and non-fortified camera readability | **Conditional on placed-variant choice**; decide combined vs separate shelter/post spaces before blockout |
 | 18 | `building.def.industrial.large_shell` | 2 room nodes; optional service; shell uses loading-bay archetype | Exterior perimeter approach; if limited-access, one explicit threshold and return route | **Blocked pending graph representation decision**; exterior shell envelope cannot be silently treated as an interior room |
+
+**Cross-profile coverage notes:**
+- The general-grocery profile's optional “office/cold-storage” area is represented in the current graph only by an optional back-office node. That node does not establish cold-storage capability. Cold storage requires an explicit authored room/module/anchor and Economy-owned storage/temperature rules; do not infer it from the profile label.
+- The detached/row-house profile's five-room upper allowance is not fully represented by the current graph. The current 3–4 functional-room mapping is intentional planning headroom, not a requirement to add another room.
+- The community-shelter profile's optional treatment/service room is also absent from the graph; the absent variant must remain absent unless a separately reviewed graph/source revision adds it. Do not repurpose the shared living/lobby nodes.
 
 ## 5. Cross-system and content-owner gates
 
