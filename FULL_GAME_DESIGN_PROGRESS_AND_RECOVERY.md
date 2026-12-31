@@ -5924,3 +5924,24 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **W7.5 status:** remains **2/3**. The current inventory metadata is reconciled, but the six later files have not been added retroactively to the old W7.1 scan metrics, and no exhaustive paragraph-level scan of the current 62-file package is claimed. Total remains **99/100 documented design coverage**.
 
 **Next small unit:** inspect the remaining W7 acceptance/closure sections and compare the current register's authority boundaries against them; then reconcile any genuinely stale status statement or uncovered design owner. Do not run Godot, Python, GDScript, runtime, benchmark or production tasks.
+
+
+### Checkpoint DG-3 — W7.5 current-status and open-gate reconciliation (2026-12-31)
+
+**Verified branch HEAD before this checkpoint note:** `2cc988e702fa408092ffd31fe47823e6528a08e9`.
+
+**Work completed:**
+- Re-fetched W7, the specialist document register, full-game completion audit, OPEN_QUESTIONS and DECISIONS.
+- Examined W7 §§89–90 and the historical ledger entries §§91–130. Confirmed that older score/status statements are historical snapshots, not current projections; the current table is §89 and latest reconciliation is §131.
+- Updated the W7.1 current-status row to distinguish the present 62/62 inventory classification from the historical 56-file scan metrics (464 section-reference endpoints and 92 local links). No unsupported claim that those metrics were rerun for six later documents.
+- Added W7 §131: reconciled current 99/100 score, W4.2/W7.1 closures, O-002/O-003, Proposed approval status, MVP authority, and delegated/production gates. Added a documentary acceptance checklist and explicit limitation.
+- Added Audit §155 to record the same W7.5 status/authority/open-gate review.
+- Found no current immediate blocking Product Owner question in OPEN_QUESTIONS. O-002 is technical tooling/orchestration; O-003 is target-hardware validation. Both remain open but do not constitute missing GDD design points. Proposed content remains Proposed pending consolidated PO review.
+
+**Commits:**
+- `13a6c29cb7e181a7144ad8ac1238abfe0068a5be` — `docs: reconcile W7.5 current status and open gates`.
+- `2cc988e702fa408092ffd31fe47823e6528a08e9` — `audit: record W7.5 current status and open gate review`.
+
+**W7.5 status:** remains **2/3**. Current score/status, inventory and open-gate reconciliation are complete, but an independent paragraph-level source-owner/use-site assurance pass across the current 62-file package is not demonstrated by existing evidence. Total remains **99/100 documented design coverage**.
+
+**Next small unit:** perform a bounded independent pass on the six documents added after the historical 56-file scan, comparing substantive normative statements and cross-references against their declared owners/authority boundaries. Then decide whether the same assurance criterion requires broader source sampling or can close with a justified risk-based review. Continue GDD-only; no Godot/Python/GDScript/runtime/tests/benchmark/production setup.
