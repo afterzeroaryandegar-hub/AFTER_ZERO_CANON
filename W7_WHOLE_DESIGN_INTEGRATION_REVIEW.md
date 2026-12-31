@@ -2035,7 +2035,7 @@ The delegated design/production tasks in `OPEN_QUESTIONS.md` §§2–3 are there
 | Open Product Owner decisions separated from delegated and production tasks | PASS | `OPEN_QUESTIONS.md`, `DECISIONS.md`, this section's table |
 | Approved Canon/MVP authority protected; Proposed content remains Proposed | PASS | `DECISIONS.md`, `MVP.md`, GDD and specialist ownership boundaries |
 | Current score/status projections reconciled without overwriting history | PASS | W7 §89/§131 and current top-level projections |
-| Independent source-owner review of every substantive current specialist paragraph and all current use-sites | **NOT YET DEMONSTRATED** | Existing W7.1 closure evidence is a 56-file inventory/selected reference and owner crosswalk; the later six files have role classification, not a fresh exhaustive paragraph-level scan. This is a broader independent assurance step than filename classification and must not be falsely claimed. |
+| Independent source-owner review of every substantive current specialist paragraph and all current use-sites | **NOT YET DEMONSTRATED** | Existing W7.1 closure evidence is a 56-file inventory/selected reference and owner crosswalk. The six later files have since received individual source-content reviews recorded in W7 §§132–137 and Audit §§156–161; however, the earlier 56 files have not been freshly re-reviewed paragraph by paragraph in this final pass, and an exhaustive current use-site classification is not yet demonstrated. This is broader than filename classification and must not be falsely claimed. |
 
 ### 5. W7.5 disposition
 
@@ -2150,3 +2150,16 @@ Findings:
 
 ### Disposition
 This sixth and final post-baseline source-owner review is complete. No physical blockout, collision/navigation, AI traversal, door interaction, save/load, Godot/Python execution or performance benchmark was performed. All six post-historical-baseline documents have now been reviewed at source-content level. W7.5 remains 2/3 and total documented design coverage remains 99/100; this review does not itself satisfy the remaining W7.5 evidence gate.
+
+
+## 138. W7.5 final closure review — six post-baseline documents source-reviewed (2026-12-31)
+
+The six Markdown files added after the historical 56-file W7.1 scan have now each received a bounded source-content review against their controlling owners, cross-system contracts, QA evidence and MVP boundary:
+- Actor Movement/Collision/Camera Profile Contract — W7 §132 / Audit §156.
+- Current Audio Music & Soundscape Bible — W7 §133 / Audit §157.
+- Building Archetype Blockout Readiness Audit — W7 §134 / Audit §158.
+- Building Camera, Lighting & Visibility Audit — W7 §135 / Audit §159.
+- Building Fixture, Interaction Anchor & Module-Placement Audit — W7 §136 / Audit §160.
+- Building Portal, Access-State, Egress & Persistence Audit — W7 §137 / Audit §161.
+
+This closes the six-file post-baseline source-owner review gap identified by §131 and replaces the earlier role-classification-only evidence for those six files. It does not retroactively expand the 56-file scan metrics or claim a fresh exhaustive paragraph-by-paragraph review of those 56 existing documents. Nor does it claim that every current use-site has been independently classified. The W7.5 checklist row for the entire current package therefore remains NOT YET DEMONSTRATED. W7.5 remains 2/3; total documented design coverage remains 99/100. No Canon, MVP, save-schema or Proposed value changed; no runtime or production tests were performed.
