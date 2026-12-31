@@ -6281,3 +6281,23 @@ W7.5 remains 2/3; total documented design coverage remains 99/100. The broader 6
 No faction, leader, name, history, membership/capacity value or Canon rule was added or promoted. No runtime or production test was run. W7.5 remains 2/3; total remains 99/100.
 
 **Next bounded unit:** continue paragraph-level owner/use-site reconciliation for narrative, character, faction, identity and world-truth documents, looking for stale numbers, authority drift and contradictory local statements.
+
+
+### Checkpoint DG-19 — narrative architecture, faction roster and world-truth consistency review (2026-12-31)
+
+**Scope:** bounded source-owner review of GDD/DECISIONS against Narrative Bible, Main Narrative Outline, Character Bible, Faction Dossiers, Faction Simulation and World Timeline Truth Ledger.
+
+**Results:**
+- Four GDD narrative stages and five outline movements are explicitly mapped; Movements I–III correspond to Stages 1–3, and IV–V together correspond to Stage 4. Narrative Bible matches the four-stage frame.
+- Three starting scenarios, exactly three primary communities, four Proposed ending families, ordinary player-survivor identity and post-ending generational continuation align across the checked documents.
+- Collapse cause, infected origin and unresolved historical chronology remain Unknown. Names, leaders, histories, ending conditions and other authored content remain Proposed where labeled.
+- Corrected the stale “3 to 4 main groups” phrase in Faction Dossiers §2; the six profiles remain Proposed role templates and the starting-city structure remains exactly three primary communities with integrated service roles.
+
+**Commits:**
+- `29169e9cce45f46414e437b5dedb816dc3062e9e` — Faction Dossiers row correction.
+- `1c31dce099abe9c3060e975e131534fe33a81038` — Audit §172.
+- `419f597797590f77d801051831690fe3929c68c6` — W7 §146.
+
+This is a bounded domain review, not exhaustive paragraph-by-paragraph review of every narrative/faction use-site or every character/quest record. No Canon, named content, MVP scope or gameplay value changed. No Python, Godot, runtime or production test was run. W7.5 remains 2/3; total remains 99/100.
+
+**Next bounded unit:** continue source-owner/use-site review for character identity, quest/event ownership, relationship knowledge, dialogue provenance and save/persistence semantics across the narrative content package.
