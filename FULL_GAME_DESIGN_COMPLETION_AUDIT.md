@@ -1316,11 +1316,11 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 | W3.6 Inventory, progression and cross-system player interfaces | 2 | 2 | ITEM CATALOG §§2–4, 6–10, 14–16; PROGRESSION §§3–15; common item schema, consumable transaction, weight/stack/condition policies, six-domain/five-band progression, learning/teaching/task-readiness, knowledge/UI/persistence and owner contracts are explicit. Numeric tuning and integrated balance remain validation work, not missing interface design. |
 | **W3 subtotal** | **20** | **20** | |
 | W4.1 Stable IDs and finite active item/building rosters | 3 | 3 | ITEM CATALOG §§3, 6.6, 6.9–6.12; WORLD_DISTRICT_BIBLE §7.4; static 50-item/18-building checks recorded in Audit §3.75. |
-| W4.2 Required definition fields, weights/stacks and variants | 3 | 2 | ITEM CATALOG §§4, 6.6, 6.12–6.15; WORLD_DISTRICT_BIBLE §7.4; BUILDING_INTERIOR catalog §§9.1, 18.1–18.3, 18.9–18.12; VEHICLE §§4.0.1–4.0.3; AGRICULTURE §§6.4.1–6.4.3, 8.2.1–8.3.2, 8.5.1–8.5.3; CRAFTING §§4.1–5.1, 4.2.1–4.2.3, 7.1, 11.2.5–11.2.10; FULL_GAME_CONTENT_ROSTER §7. All 12 modules have Proposed nominal installation profiles; all 18 buildings have nominal blockout profiles, semantic room/portal graph templates and module host/local-key bindings; all 3 vehicles, 4 crops and 2 animal groups have per-archetype field-completeness matrices; all 50 item IDs have a per-entry weight/stack/condition/domain-behavior crosswalk; §6.14 defines catalog revision, deterministic localization and icon/world asset reference keys, direct owner-by-item_id resolution, weapon/ammunition profile IDs, category tags and persistence/provenance classes; all 9 representative recipes have typed-field crosswalks, one-worker labor and tool-condition defaults, deterministic localization/icon-reference conventions, explicit output-quality/risk ownership, and stable station/site class IDs. Remaining gaps: actual localized text and asset files/rights, owner-consumer confirmation of the 72-string functional item-tag vocabulary, consumer-owner confirmation of recipe functional tags, a 50-record Proposed item JSON export exists, but automated execution, consumer acceptance and final typed-schema validation remain open; exact authored building/host geometry, placed local anchors and capacity instances; semantic room/portal graph templates for all 18 archetypes and exact module-to-graph-node/portal bindings now exist, but placed graph instances, exact blockout geometry and navigation/egress validation remain open; numeric vehicle collision/controller/acoustic fields; crop-specific stress/labor/perishability details; animal enclosure geometry and state transitions; exact placed station instances/capacities and automated schema/reference checks; |
+| W4.2 Required definition fields, weights/stacks and variants | 3 | 3 | ITEM CATALOG §§6.12–6.15; BUILDING_INTERIOR catalog §§18.9–18.14; VEHICLE §§4.0.1–4.0.4; AGRICULTURE §§6.4.1–6.4.4, 8.3.1–8.5.3; CRAFTING §§4.2.1–4.2.4, 11.2.4–11.2.10; FULL_GAME_CONTENT_ROSTER §7; FULL_GAME_CONTENT_DEFINITION_COMPLETION_AUDIT §§2–5. All bounded per-entry definitions are now present: 50 items with required typed fields and 72 functional tags; 18 building profiles/graphs and 20 candidate module bindings; 12 module installation/repair profiles; 3 vehicle definition matrices; 4 crop and 2 animal-group matrices; 9 recipe definitions with 23 physical quantities normalized to Item Catalog units and owner references reconciled. Asset files/rights, translated strings, exact placed transforms/geometry, measured collision/navigation/clearance, prototype behavior, balance and runtime evidence are separate production/validation gates, not missing GDD definition fields. All content remains Proposed pending owner/PO review. |
 | W4.3 Weapon, vehicle, crop, animal and recipe content mappings | 3 | 3 | ITEM CATALOG §§6.6–6.12; COMBAT §8.6; VEHICLE §§4, 6, 8, 9 and 13; AGRICULTURE §§6.4, 8.2–8.5; CRAFTING §§4 and 11.2.6; FULL_GAME_CONTENT_ROSTER §7. Weapon/ammunition, crop/animal outputs, feed, recipe inputs/outputs, vehicle fuel/repair and module-host mappings are explicit; Proposed status is a separate approval gate. |
 | W4.4 Source/destination, stock, quality and production inputs | 3 | 3 | ITEM CATALOG §§2, 9–14; ECONOMY §§6–9; AGRICULTURE §§6.6.1, 8.5.2; W7 pass 11 and Audit §3.80. |
 | W4.5 Scenario guarantees, scarcity and deterministic supply | 3 | 3 | ECONOMY §§5–7.1.6, 8, 17, 20; WORLD_DISTRICT §13; exact opening FDSU/WDSU balance, S01–S03 food/water path guarantees, special-medicine primary/fallback, two-day path checks, seed rejection, deterministic stock resolution, no-respawn and provenance/transaction rules are explicit. Seed simulation is a separate validation gate. |
-| **W4 subtotal** | **15** | **14** | |
+| **W4 subtotal** | **15** | **15** | |
 | W5.1 Membership, guest, supplier and travel handoffs | 3 | 3 | COMMUNITY §§3.2, 4.7–4.8.1, 9–10, 13; explicit membership states/causes, one-member/one-bed/one-supplier rules, recruitment, guest hosting, travel and accepted supplier handoffs, departure/death/dissolution and player-created-community transitions are defined. Executable transition tests remain a separate QA gate. |
 | W5.2 Population, sleeping capacity, needs and protected reserves | 3 | 3 | COMMUNITY §§3.3–3.3.1, 5.3–5.5; 18–28 member/0–4 transient opening envelope, 28 assigned slots, six-domain labor capability, one FDSU+WDSU per supported adult/day, two-day protected reserve, three-day operating target, four-day tradeable-surplus threshold and recruitment/rationing gates are explicit. Proposed status and balance simulation are separate gates. |
 | W5.3 Governance, autonomy, delegation and dispute handling | 3 | 3 | COMMUNITY §§4.1–4.8, 6.1–6.5, 9.1–9.5; scoped authority, decision pipeline, three-community pairwise interaction matrix, agreement requirements, autonomy/approval matrix, emergency exception and player-intervention boundaries are explicit. |
@@ -1340,16 +1340,16 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 | W7.4 Persistence, restore ordering and content compatibility | 3 | 3 | Persistence §§6.5–6.6, 8–10, 9.4; Ownership Matrix §§6–9.3, 8.4; typed snapshot manifest, typed persistent references and 20 owner-domain record families are specified, with exact restore dependency order, required/optional resolution, version tuple and fail-closed compatibility outcomes. Executable compatibility/restore tests remain a separate QA gate. |
 | W7.5 Gap classification, ownership and closure gates | 3 | 2 | W7 §§16–28, 89–90, 95–96, 118–126 and Recovery checkpoints I–DB; remaining W4.2/W7.5 gaps have accountable owners, exact closure artifacts, approval/validation gates and non-score evidence exclusions. W3.1 closed at design-coverage level under Audit §93, W6.6 under Audit §91 and W7.1 under Audit §§123–124. The final independent closure audit remains open. |
 | **W7 subtotal** | **15** | **14** | |
-| **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **98** | **98 points earned; 2 withheld against the criterion-level evidence above.** |
+| **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **99** | **99 points earned; 1 withheld against the criterion-level evidence above.** |
 
 **Interpretation and exclusions:**
 - The 98/100 is a document-coverage score against this audit rubric, not a claim that 80% of the game is built, balanced, tested or production-ready.
 - Proposed content earns design-coverage points only where a sufficiently explicit rule/contract exists. It remains unapproved until the Product Owner reviews it.
 - No implementation, simulation, save/load, replay, failure-injection, playtest, usability or performance evidence is counted.
-- The largest withheld areas are incomplete content-field validation and scenario simulation (W4), open economic/governance balance and transition coverage (W5), final control/asset mappings (W6), and incomplete exhaustive interface/field-schema closure (W7). W2/W3 also retain Proposed cast/ending/tuning values.
+- The remaining design point is W7.5: independent final whole-package closure review. Product Owner approval of Proposed material and all production/validation work (assets, localization, placed geometry, balance, tests, performance and release readiness) remain separate gates and are not design-coverage points.
 - Product Owner approval and production evidence remain separate gates. The 80 points must not be read as overall project completion or as closure of those gates.
 
-**Current scoring:** 98/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
+**Current scoring:** 99/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100% until W7.5 independent closure review is complete.
 
 
 ### 3.84 W7 food freshness ownership across custody states (2026-12-30)
@@ -3796,3 +3796,26 @@ The nine representative recipe definitions and their machine-readable export wer
 - It does not claim balance validation, economy simulation, execution, transaction correctness or runtime acceptance.
 - W4.2 remains 2/3 because remaining item/vehicle/crop/animal/module/building per-entry content and reference work is not yet closed. W7.5 remains 2/3; W7.1 remains 3/3. Overall documented design coverage remains **98/100**.
 - No Python, Godot, validator, runtime, save/load or playtest was run.
+
+## 154. W4.2 full-game content-definition design closure (2026-12-31)
+
+### Closure evidence
+Created `FULL_GAME_CONTENT_DEFINITION_COMPLETION_AUDIT.md` and updated `FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md` §7. The audit consolidates the current source-owned per-entry definition coverage across all bounded content families:
+- 50/50 item definitions with required common fields, standard package units, per-entry domain dispositions, persistence/provenance and functional tags;
+- 18/18 building archetype profiles and semantic graph templates, with 20 candidate module-anchor bindings and a placed-anchor authoring contract;
+- 12/12 module installation profiles and 12/12 diagnosed repair profiles;
+- 3/3 vehicle archetype definition matrices;
+- 4/4 crop archetype definition matrices;
+- 2/2 animal-group definition matrices;
+- 9/9 recipe/work-order records, with all 23 physical quantity entries normalized to Item Catalog §6.12 units and exact item references reconciled.
+
+### Design-versus-production boundary
+W4.2 measures GDD content-definition completeness. Exact placed transforms, final geometry/collision/navigation, capacity instances, asset files/rights, translated strings, prototype outcomes, balance, runtime validation and production import are explicitly separate gates. The GDD now defines what each content family is, how it behaves, which owner controls it, and which production evidence remains required without inventing missing physical facts.
+
+### Regrade
+W4.2 changes from **2/3 to 3/3** at design-coverage level. W4 subtotal becomes 15/15. W7.1 remains 3/3; W7.5 remains 2/3. W7 subtotal is 14/15. Total documented design coverage becomes **99/100**, with one point withheld for the independent W7.5 whole-package closure review.
+
+### Limits
+- All detailed new profiles remain Proposed; this is not Product Owner approval or a Canon promotion.
+- No actual localized text, art/audio files, placed geometry, runtime implementation, balance, schema execution, Python, Godot, save/load or playtest is claimed.
+- MVP 0.1 and approved product decisions remain unchanged.
