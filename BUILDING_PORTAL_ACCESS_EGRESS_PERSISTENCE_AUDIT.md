@@ -153,13 +153,13 @@ A restricted edge must not automatically be treated as a locked door. A role-res
 
 ## 9. Persistence and restore audit
 
-The access contract requires authoritative deltas to be persisted (for example changed door/window access state, destructible component state and selected fixture state) while transient animation frames, camera fades, particles and derived navigation caches are not saved.
+The access contract requires authoritative state to be persisted through the controlling Save/Load `BuildingStateRecordV1`: changed door/window access is represented by the owning `portal_state[]`; committed destructible-component changes by `building_structural_delta[]`; and selected fixture interaction state by `fixture_state[]`. Physical container contents remain Inventory/Loot-owned. Transient animation frames, camera fades, particles and derived navigation caches are not saved.
 
 Required restore sequence:
 1. Validate world seed and building instance identity.
 2. Resolve the exact building definition version.
 3. Instantiate authored structure and static collision.
-4. Apply authoritative door/window and fixture deltas.
+4. Apply authoritative `portal_state[]` and `fixture_state[]` records, including the canonical access state for any door/window component.
 5. Apply damage/destruction deltas.
 6. Reconcile collision and local navigation.
 7. Restore loot/container references through their owning system.
