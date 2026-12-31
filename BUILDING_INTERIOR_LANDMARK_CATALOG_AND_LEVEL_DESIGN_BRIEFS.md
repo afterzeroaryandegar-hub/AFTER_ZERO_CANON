@@ -1334,3 +1334,17 @@ Controls and findings:
 - QA plan §13.4 registers 18 archetype cases and 14 global fixture/interaction/persistence cases; all remain proposed full-product tests.
 
 No graph, anchor key, module compatibility, capacity, transform, MVP boundary or Canon decision is changed.
+
+### 10.31 Building camera, lighting, occlusion and floor-readability audit — Proposed
+
+See `BUILDING_CAMERA_LIGHTING_VISIBILITY_AUDIT.md` for the static cross-document audit and the 18-archetype review register.
+
+Controls:
+- Evaluate the complete supported 360-degree camera rotation and zoom range at entrances, thresholds, stairs/landings, major interaction anchors, large props and exterior retreat routes.
+- Use the smallest useful stable semantic occluder group. Camera fade/hide is presentation-only and must not change collision, navigation, AI line of sight, sound propagation, interaction eligibility or discovery state.
+- The v1 graph JSON contains no floor-membership or vertical-transition records. Detached/row-house, apartment and small-service-office floor caps do not prove that upper floors or stairs are authored. Every placed multi-floor variant needs stable floor IDs, room-to-floor assignment and explicit lower/upper transition evidence.
+- Roof/upper-floor fade must preserve physical geometry, navigation, floor identity and information fairness.
+- Review bounded daylight, dusk, night/practical-light, dark-interior threshold, rain/wet-surface and fog scenarios. Exact exposure, color temperature, light intensity, shadow quality and fade thresholds remain prototype decisions.
+- Prioritize expensive dynamic shadows near the player; use measured low-cost/baked distant approaches where appropriate. Profile the real target machine and retain gameplay readability at reduced fidelity.
+- QA plan §13.5 registers 18 archetype cases and 18 global cases. All remain Proposed full-product tests; no runtime result is implied.
+- No camera, light, floor, graph, room, portal, MVP or Canon decision is changed.
