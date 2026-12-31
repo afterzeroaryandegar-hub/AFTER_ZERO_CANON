@@ -3,7 +3,7 @@
 - Status: **PROPOSED DOCUMENTATION AUDIT — NOT CANON**
 - Audit date: 2026-12-31
 - Scope: all 18 proposed building graph templates; 98 portal edges; mandatory topology after omitting optional node/edge pairs; restricted-access annotations; building access and persistence contracts.
-- Sources: `building_graph_and_module_anchor_catalog_full_game_v1.proposed.json`; `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md` §§5, 7–8, 10, 17, 21; `BUILDING_ARCHETYPE_BLOCKOUT_READINESS_AUDIT.md`; QA plan §§8, 13.
+- Sources: `building_graph_and_module_anchor_catalog_full_game_v1.proposed.json`; `BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md` §§10.24–10.29 and 18.11; `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md` §§5, 7–8, 10, 17, 21, 23–25; `ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md` §§5–7; `BUILDING_ARCHETYPE_BLOCKOUT_READINESS_AUDIT.md`; `SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md` §§3–5; `MVP.md`; QA plan §§8 and 13.3.
 - This is a static authoring-contract review. It does not prove physical traversal, door collision, key/tool availability, AI navigation, save implementation or runtime behavior.
 
 ## 1. Executive findings
@@ -195,7 +195,22 @@ For each authored building instance, retain:
 
 Static graph connectivity is not a pass for collision, traversal, door interaction, AI navigation, persistence or performance.
 
-## 11. Change-control disposition
+## 11. Cross-source owner and acceptance reconciliation
+
+The source-owner review confirms the following boundaries. These are reconciliations of Proposed authoring contracts, not approvals of new portal mechanics:
+
+- **Graph versus placed portal:** Catalog §18.11 defines stable semantic room/portal keys and explicitly states that a graph edge is traversable only when a placed portal exists, its access state permits passage, and collision/navigation/egress validation succeeds. Graph connectivity and bridge analysis therefore remain topology evidence only.
+- **Door/access authority:** Building §§8.1–8.3 define canonical access state separately from animation phase. Interaction validates range, facing, line of sight and current state; collision, sound and saved state must converge on that authoritative state. A graph `RESTRICTED` annotation is not a lock profile, and null `access_condition` is not an open/public state.
+- **Actor clearance and spatial evidence:** Actor Profile and level-brief §§10.24–10.29 provide actor-envelope, doorway/corridor, approach, turning, stair and egress measurement contracts. Candidate dimensions and margins remain Proposed until the relevant profile owner approves them and a versioned blockout is tested. Static graph reachability cannot substitute for actor-specific collision/navigation evidence.
+- **Navigation and return routes:** Building §10 requires explicit doorway/stair/transition connectivity, bounded local navigation updates and detection of unreachable rooms/invalid arrival anchors. Every single-ingress topology needs a placed, authorized, physically traversable return route through its supported portal states, unless a one-way exception is separately authored and approved. No alternate exit is inferred or added by this audit.
+- **Persistence ownership:** Building §17 and Save/Load §§3–5 require durable authoritative access/damage deltas, exact definition/version identity, owner-separated loot/container references, restore ordering and idempotency. Animation frames, camera fades and derived navigation caches remain transient. Save/Load guidance remains Proposed full-product direction and does not alter the approved MVP save architecture.
+- **QA and MVP boundary:** QA §13.3 supplies 18 `BLD-ACCESS-001…018` archetype cases and eight `BLD-PERSIST-001…008` global recovery cases. They remain Proposed full-product tests, not executed evidence. `MVP.md` remains authoritative; this audit does not add full portal-state matrices, broad multi-floor traversal or full persistence variants to MVP 0.1.
+
+### Independent static recomputation
+
+The proposed JSON was re-evaluated using the qualified endpoint expressions with one representative stable unit key (`UNIT_A`), excluding optional node/edge pairs and treating graph edges as undirected solely for topology analysis. Results reproduce the audit totals: 18 graphs; 98 total edges; 82 mandatory edges; 18 exterior ingress edges; 77 mandatory bridges; 14 `RESTRICTED` annotations; 84 null access-condition values; and one mandatory cycle, in the small farmstead. All 18 exterior ingress edges are bridges. This confirms the abstract topology calculation only; it does not establish directionality, physical traversability, permission, safe egress or runtime behavior.
+
+## 12. Change-control disposition
 
 No graph JSON was modified. No portal, node, room archetype, stable ID, initial access state, lock requirement, alternate exit, MVP scope or Canon decision was added or changed.
 
@@ -206,7 +221,7 @@ The following are recorded as authoring/QA gates rather than silent design chang
 4. Preserve optional node/edge pairs and stable per-unit keys through save/restore.
 5. Validate restore ordering and idempotency for every persistent portal/damage variant.
 
-## 12. Validation boundary
+## 13. Validation boundary
 
 - Static JSON and source-document analysis only.
 - All 18 templates connected after representative stable-unit-key resolution.
