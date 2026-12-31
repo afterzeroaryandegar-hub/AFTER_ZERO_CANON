@@ -75,6 +75,8 @@ All documents in Section 2 are **WORKING DRAFT — PROPOSED; NOT CANON**, unless
 | 31 | `ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md` | Zombie perception, memory, pursuit, search and attack | Proposed; no MVP expansion |
 | 32 | `MVP_VERTICAL_SLICE_LEVEL_DESIGN_BRIEF.md` | Compact MVP neighborhood topology, Safehouse, building/POI composition, zombie encounter routes and acceptance mapping | Proposed level brief; no MVP scope expansion |
 | 33 | `MVP_IMPLEMENTATION_EXECUTION_PLAN.md` | Dependency-ordered P1–P5 MVP work packages, implementation gates, test mapping, risks and evidence ledger | Proposed execution plan; does not change MVP scope or phase status |
+| 34 | `CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md` | Definition/instance/local-key identity, stable references, namespace and compatibility boundaries | Proposed cross-system identity contract; no MVP feature or save-schema change |
+| 35 | `ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md` | Actor movement/collision profile ownership, traversal clearance, camera constraints and profile-linked acceptance cases | Proposed system/QA contract; numeric profiles remain Proposed; no MVP expansion or runtime claim |
 
 ## 3. Core and operational document register
 
