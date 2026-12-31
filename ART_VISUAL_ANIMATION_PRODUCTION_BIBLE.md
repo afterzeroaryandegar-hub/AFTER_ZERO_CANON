@@ -468,6 +468,18 @@ Proposed rules:
 
 Exact exposure, color temperature, shadow quality and lighting style remain prototype decisions.
 
+
+### 13.1 Camera readability, lighting fairness and scalable visibility — Proposed acceptance controls
+
+- Review assets at normal gameplay zoom and through the full supported camera rotation/zoom range, not only close-up or a showcase angle.
+- Player, nearby threats, traversable ground, portals, interactables and route boundaries retain the Art Bible's priority hierarchy in daylight, dusk, night, dark interiors and relevant weather conditions.
+- Lighting and post-processing remain presentation systems; AI perception and Environment own gameplay visibility/attenuation rules.
+- Camera fade/hide is presentation-only and cannot change collision, navigation, AI line of sight, sound propagation, interaction eligibility or discovery state.
+- Roof/wall/partition/prop occlusion uses the smallest useful stable semantic group and must not reveal unrelated undiscovered spaces.
+- Local light and shadow costs remain bounded; prioritize high-cost dynamic shadows near the player and use measured low-cost/baked distant approaches where appropriate.
+- Reduced-fidelity fallbacks must preserve silhouettes, value hierarchy, route boundaries and critical interactable cues. No numeric lighting/camera/fade threshold is canonized here.
+- See `BUILDING_CAMERA_LIGHTING_VISIBILITY_AUDIT.md` and QA plan §13.5 for the Proposed 18-archetype and 18-global-case evidence matrix.
+
 ## 14. VFX and screen-space effects
 
 VFX should be brief, purposeful and bounded:
