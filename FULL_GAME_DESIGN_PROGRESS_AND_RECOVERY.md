@@ -6966,3 +6966,18 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Validation boundary:** static full-file document review only. No Python validator, Godot/runtime test, simulation, playtest, build, save/load or performance benchmark was run. No Canon, MVP scope, faction count, content roster, product commitment, save schema, implementation or runtime authorization changed.
 
 **Status:** W7.5 remains OPEN at 2/3; documented design coverage remains 99/100. Package-wide stable-ID occurrence/use-site classification and exhaustive citation/section-endpoint reconciliation remain incomplete. Stop after this five-file batch and wait for the next explicit user instruction.
+
+
+### Checkpoint DG-61 — world, environment, regional simulation, timeline and zombie AI source-owner audit (2027-01-01)
+
+**Starting verified checkpoint:** DG-60, commit `7dfb62e6f0610e4fd64b1e86bd23336aa9584e8b`. Repository/branch unchanged: `afterzeroaryandegar-hub/AFTER_ZERO_CANON`, `docs/documentation-organization-2026-12-29`.
+
+**Five complete files reviewed:** `WORLD_DISTRICT_BIBLE.md`, `WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md`, `WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md`, `WORLD_TIMELINE_TRUTH_LEDGER.md`, and `ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md`.
+
+**Result:** source-owner boundaries and checked section references agree. All District MQ/SQ/DE references resolve to quest/event owners; TR-001–TR-015 are unique ledger entries; MN references resolve to the eight narrative threads. The 18 building entries remain archetypes, not placed instances. Approved temperature boundaries match GDD and Survival/Medical. Environment consumes SimulationClock; regional summary is a bounded projection; shipment/cargo/route ownership matches the cross-system, save/load and vehicle contracts. Zombie bite emission and once-only wound/infection handling match Survival/Medical. No correction was required.
+
+**Files updated:** `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md` (§180); `FULL_GAME_DESIGN_COMPLETION_AUDIT.md`; and this Progress/Recovery log.
+
+**Validation boundary:** static full-file document and source-reference review only. No Python validator, Godot/runtime test, simulation, playtest, build, save/load or performance benchmark was run. No Canon, MVP scope, content approval, save schema, implementation or runtime authorization changed.
+
+**Status:** W7.5 remains OPEN at 2/3; documented design coverage remains 99/100. Package-wide exhaustive stable-ID occurrence/use-site classification and citation/section-endpoint reconciliation remain incomplete. Stop after this five-file batch and wait for the next explicit user instruction.
