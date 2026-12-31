@@ -8,8 +8,8 @@
 
 The current cross-system specification is internally reconciled:
 
-- 50 active item IDs and 50 matching weight/stack definitions.
-- 18 building archetypes and 18 scenario/distribution rows.
+- 50 Proposed full-game item-definition IDs and 50 matching weight/stack definitions; the roster is a bounded design baseline, not approved runtime content.
+- 18 Proposed building archetypes and 18 scenario/distribution rows; the roster is a bounded design baseline, not approved placed instances or runtime content.
 - Five weapon roles and two ammunition families, with one-to-one compact/long compatibility.
 - Three vehicle archetypes.
 - Four crop archetypes and two animal groups.
@@ -93,7 +93,7 @@ The Product Owner has directed the design director to continue GDD work without 
 
 ### 5.1 Full-game item roster
 
-**Working recommendation:** retain the 50 active item IDs in Item Catalog §6.6 as the bounded full-game baseline. Keep the one-to-one 50-row weight/stack table. Do not add an item ID for cosmetic, packaging, minor quality or crop-species variants; use instance/batch metadata where appropriate. Add a new ID only when a distinct gameplay function cannot be represented safely by an existing definition.
+**Working recommendation:** retain the 50 Proposed item IDs in Item Catalog §6.6 as the bounded full-game design baseline. Keep the one-to-one 50-row weight/stack table. Do not add an item ID for cosmetic, packaging, minor quality or crop-species variants; use instance/batch metadata where appropriate. Add a new ID only when a distinct gameplay function cannot be represented safely by an existing definition.
 
 ### 5.2 MVP physical melee weapon
 
@@ -125,7 +125,7 @@ These gates have owners in the relevant specialist documents and are not reasons
 
 | Content deliverable | Authoritative owner | Specification acceptance condition | Current document status | Later evidence / production gate |
 |---|---|---|---|---|
-| Item/resource roster and shared units | ITEM_RESOURCE_CONTENT_CATALOG.md; Economy owns stock and conversion | 50 unique active IDs; one matching weight/stack row per ID; cross-domain references resolve | Static ID and weight/stack checks pass | Balance, inventory/loadout and save compatibility tests |
+| Item/resource roster and shared units | ITEM_RESOURCE_CONTENT_CATALOG.md; Economy owns stock and conversion | 50 unique Proposed roster IDs; one matching weight/stack row per ID; cross-domain references resolve | Static ID and weight/stack checks pass | Balance, inventory/loadout and save compatibility tests |
 | Building archetypes and interiors | WORLD_DISTRICT_BIBLE.md; BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md | Finite 18-archetype roster; room/portal/fixture grammar and level briefs do not add archetypes | Crosswalk specified | Authored placement, room-graph and navigation prototypes |
 | Weapons and ammunition | COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md; Item Catalog owns item identities | Five weapon roles; two ammunition families; compatible firearm/ammo pairing explicit | Roster and identity crosswalk specified | Representative loadouts, condition and combat balance tests |
 | Vehicles | VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md; Item Catalog owns shared parts/fuel IDs | Three vehicle archetypes; capacity, fuel, condition, repair, cargo and passenger contracts specified | Proposed quantitative baseline specified | Driving, fuel, cargo, damage and target-hardware tests |
