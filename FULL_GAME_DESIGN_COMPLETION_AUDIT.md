@@ -3754,3 +3754,23 @@ Completed a static review of all 18 proposed building graph templates, all 98 po
 - No camera parameter, exposure, light intensity, color temperature, shadow distance, fade threshold, occlusion algorithm, floor, graph node, portal, building archetype, MVP boundary or Canon decision was changed.
 - No Godot/Python execution, camera sweep, lighting bake, occlusion, AI perception, accessibility or target-hardware benchmark was performed.
 - Documentation coverage remains **98/100**; W4.2 remains 2/3, W7.5 remains 2/3, W7.1 remains 3/3. No score increase is claimed.
+
+## 152. Recipe-to-station water-treatment quantity reconciliation (2026-12-31)
+
+### Design finding
+A content-level quantity mismatch was found between the nine-recipe baseline and the authored water-treatment module capacity:
+- The item catalog defines each untreated-water batch and treated-water bottle as 0.5 L, and the fuel item as one litre per standard unit (ITEM_RESOURCE_CONTENT_CATALOG.md §6.12).
+- The water-treatment module declares a 2.0 L output batch per 20 in-game minutes (Crafting/Construction §11.2.8).
+- The former RCP_WATER_TREAT_01 recipe specified two 0.5 L untreated-water units and two 0.5 L treated-water units, which represented only 1.0 L input/output and therefore contradicted the module's 2.0 L capacity statement.
+
+### Documentation-only correction
+- RCP_WATER_TREAT_01 now consumes four 0.5 L untreated-water units (2.0 L total) plus 0.25 L fuel and produces four 0.5 L treated-water bottles (2.0 L total) after the Water authority commits a valid safe-treatment result.
+- Work duration remains 20 in-game minutes; the module's declared throughput remains 2.0 L / 20 minutes.
+- The source recipe table, nine-row definition-field crosswalk and Proposed typed JSON export now use the same normalized quantities and units.
+- No item ID, recipe ID, module ID, station class, water-safety authority, treatment outcome, player survival value, MVP scope or Canon approval status changed. The updated recipe remains PROPOSED.
+
+### Boundary and status
+- This closes one concrete design-level arithmetic/quantity contradiction and improves W4.2's per-entry content definition.
+- The other eight recipe records, remaining item/vehicle/crop/animal/module/building fields and all owner references still require their own design review. This does not close W4.2 or award a coverage point.
+- No Python, Godot, runtime, schema-validator, balance, save/load or production test was run or is claimed.
+- Overall documented design coverage remains **98/100**; W4.2 remains 2/3 and W7.5 remains 2/3. W7.1 remains closed at 3/3.
