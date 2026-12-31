@@ -2868,3 +2868,23 @@ The top-level authority/status documents were compared against the current desig
 A stale root inventory in DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md was corrected from 52 to 56 Markdown files and the category split was aligned with the Specialist Register. The register's earlier W4/W5/W7 packet classification and fixed “six audit phases” count were corrected. OPEN_QUESTIONS.md now distinguishes the already-authored Narrative & Content Bible from remaining production-detail work and correctly records that the focused validator exists but has not been run locally.
 
 These are status/authority consistency corrections, not product or scope changes. W7.1 remains **2/3**; overall design coverage remains **97/100**.
+
+
+## 118. W7.1 narrative/content identity and SQ/DE alias use-site audit — partial, no score change
+
+A targeted read-only comparison fetched the current Narrative & Content Bible, Content Identity Contract, Side Quest & Dynamic Events Catalog, Full Content Roster, Character Bible, Main Quest Catalog, Main Narrative Outline and World Timeline Truth Ledger from the working branch.
+
+**Stable-ID cross-check results:**
+- The side-quest catalog contains 16 distinct SQ IDs. The roster registers 11 as merged aliases and retains exactly SQ-002, SQ-004, SQ-009, SQ-015 and SQ-016 as independent authored templates.
+- The dynamic-event catalog contains 16 distinct DE IDs. The roster registers DE-009, DE-013 and DE-015 as merged aliases, leaving 13 active archetypes: DE-001 through DE-008, DE-010 through DE-012, DE-014 and DE-016.
+- The Content Identity Contract contains all 27 required ID-family entries checked by the current focused validator, including the narrative, dialogue, truth-ledger, art, architecture, QA and domain-owned families.
+- Targeted owner-source inventories matched the expected seven named character IDs, 16 main-quest IDs, eight narrative-thread IDs, four ending-family IDs, seven timeline anchors and 15 truth-record IDs.
+- The SQ-005 use-site check found its catalog definition, roster alias mapping and Character Bible reference. The Character Bible explicitly says SQ-005 is a merged legacy ID under MQ-07/DE-008 and must not be independently activated or counted.
+- The three DE aliases remain visible as legacy catalog cards for traceability, while the catalog's active roster and roster register identify their canonical active owners. Alias cards do not create additional active scheduler identities.
+
+**Disposition:** no mismatch was found in the targeted roster counts, active/alias split or the checked alias use sites. This does not prove every use of every ID across all 56 Markdown files, nor does it validate every narrative outcome, state transition, truth-provenance claim, anchor or runtime event lifecycle.
+
+**Score/status:** unchanged at **97/100**. W7.1 remains 2/3; W7.5 remains 2/3; W4.2 remains 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%. No Canon, MVP, save-schema or product-scope change.
+
+**Exact next action:** continue the exhaustive registered-source sweep beyond the targeted narrative/identity set; enumerate all global IDs and references across the 56 Markdown files, validate section anchors and Proposed/Approved/Unknown status ownership, then run the full focused validator on an actual repository checkout. Keep W4.2's per-entry typed-field and placement-evidence gap separate from W7.1/W7.5 closure.
+
