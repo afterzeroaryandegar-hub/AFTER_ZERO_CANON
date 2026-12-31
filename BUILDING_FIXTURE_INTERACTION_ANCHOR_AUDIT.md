@@ -3,7 +3,7 @@
 - Status: **PROPOSED DOCUMENTATION AUDIT — NOT CANON**
 - Audit date: 2026-12-31
 - Scope: fixture/interaction contract, all 20 proposed module-to-host/graph/anchor bindings, all 18 building graph templates, placed-anchor evidence contract, interaction selection, access/egress, and persistence ownership.
-- Sources: `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md` §§11, 17, 21, 23–25; `BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md` §§18.9–18.14 and §§10.24–10.29; `building_graph_and_module_anchor_catalog_full_game_v1.proposed.json`; `TECHNICAL_ARCHITECTURE.md` §§5, 8–10; QA plan §13.
+- Sources: `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md` §§11, 17, 21, 23–25; `BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md` §§18.9–18.14 and §§10.24–10.29; `building_graph_and_module_anchor_catalog_full_game_v1.proposed.json`; `CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md` §§11.2.2, 11.2.8, 11.2.10 and 11.6; `TECHNICAL_ARCHITECTURE.md` §§5, 8–10; `UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md` §§2.2, 3.2, 4 and 9; `SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md` §§3–5; QA plan §§13.1–13.4.
 - Static document/catalog review only. It does not establish that any fixture or module has been physically placed, can be reached in-game, or has passed runtime interaction/persistence tests.
 
 ## 1. Executive disposition
@@ -182,7 +182,21 @@ Add explicit QA coverage for:
 - missing fixture/module definition version during restore;
 - placed anchor transform changed by a blockout revision, invalidating prior geometry/traversal evidence.
 
-## 11. Change-control disposition
+## 11. Cross-source owner and QA reconciliation
+
+The source-owner pass confirms the following boundaries. These are documentation reconciliations, not approvals of proposed implementation details:
+
+- **Interaction authority:** Technical Architecture §5 places an interaction controller on the Player and calls for explicit component methods/typed signals. Building §23 assigns interaction validation to Player & Interaction; UX owns prompts, accessible feedback and translated strings. The current sources do not name a single concrete candidate-discovery/arbitration implementation owner or settle tie-break/hysteresis behavior. Keep that as an implementation decision and acceptance gap; do not assign it to UI or individual fixture scripts by implication.
+- **MVP boundary:** UX §2.2 limits the MVP interaction prompt to doors, loot containers and Safehouse. The full-product fixture/module catalogue and its evidence requirements do not expand MVP 0.1. MVP acceptance remains governed by `MVP.md`.
+- **Module definitions and placement:** Construction §11.2.2 defines twelve proposed module definitions; §11.2.8 states that nominal footprints are proposed clear-space targets, not proof that a candidate host has room. Exact anchors, collision/navigation, access and egress still require authored level briefs and blockout evidence. §11.6 assigns construction project/module identity and separates Building/World anchor ownership, Economy/Storage stock, Inventory custody and Crafting work-order lifecycle. These contracts support the audit's rule that an anchor does not itself grant capacity or authorize material consumption.
+- **Persistence ownership:** Save/Load §4 assigns World/buildings the stable building/graph/room/portal/fixture references, placed-anchor identity and authored transform data, plus mutable building/interactable state. Loot/container contents remain with their owning inventory/loot domain. This is a proposed full-product ownership map, not an approved save schema or permission to serialize scene nodes, presentation state or duplicate owner data.
+- **QA traceability:** QA §13.4 already defines 18 per-archetype `FIXTURE-ARCH-001…018` cases and 14 global `FIXTURE-GLOBAL-001…014` cases. The audit's unresolved fields should link to these IDs; none is evidence of a passed test. Physical placement, collision/navigation, interaction arbitration, container transactions and save/restore remain unexecuted.
+
+### Static reconciliation result
+
+A fresh structural check of the current proposed exports found 18 graph templates, 20 module-anchor bindings and 12 construction-module definitions. All 20 binding records reference an existing module definition and remain `PROPOSED`. The 18 explicit-host bindings resolve to their declared graph and local-key expression; the two intentionally polymorphic defense bindings have no fixed graph ID and remain dependent on a specifically authored perimeter segment or compatible existing portal. This does not validate placement geometry or runtime eligibility.
+
+## 12. Change-control disposition
 
 No graph JSON, fixture definition, anchor key, room, portal, module compatibility, capacity quantity, transform, interaction radius, placement coordinate, MVP boundary or Canon decision was changed.
 
@@ -195,9 +209,9 @@ Recommended owner follow-ups:
 4. UX/Gameplay: resolve interaction reach, candidate filtering, arbitration, prompt metadata and cancellation semantics.
 5. Inventory/Loot: define container transaction and authoritative persistence ownership.
 6. Construction/service domains: validate module installation and separate capacity records.
-7. QA: link evidence to the acceptance cases below.
+7. QA: link evidence to the acceptance cases in QA §13.4.
 
-## 12. Validation boundary
+## 13. Validation boundary
 
 - Static source and JSON review only.
 - 20/20 binding records are Proposed; 18 explicit-host records resolve to declared graph/local-key expressions; 2 polymorphic records remain host-specific by design.
