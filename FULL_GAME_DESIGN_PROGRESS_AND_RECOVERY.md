@@ -3,7 +3,22 @@
 > **Purpose:** durable handoff/checkpoint for continuing full-game design completion across chat sessions.
 > **Rule:** update and commit this file immediately after every meaningful completed unit of work. Do not rely on chat history alone.
 
-## Current checkpoint
+## Current checkpoint (refreshed 2026-12-31)
+
+**Repository:** `afterzeroaryandegar-hub/AFTER_ZERO_CANON`  
+**Branch:** `docs/documentation-organization-2026-12-29`  
+**Verified source HEAD before this recovery-log update:** `2a31c9483f370d571c42db9eb2ae573781642e0e`  
+**Latest saved five-file checkpoint before this update:** DG-44 — `6f7c25c753f26a7258e35a36d9bcd21af5607bae`.
+
+**Current user-authorized review run:** 15/20 files complete (DG-43, DG-44 and DG-45); 5 remain for DG-46. Save after each five-file batch and continue to the authorized 20-file limit, then stop for user direction.
+
+**Cumulative paragraph-level root-document assurance:** 29/62 complete; 33 remain. This is separate from the historical 56-file W7.1 scan and from the documented design-coverage score.
+
+**Current design status:** W7.1 3/3 closed; W7.5 2/3 open; documented design coverage 99/100. No Canon/MVP promotion or implementation authorization.
+
+**Next five-file batch (DG-46):** `ITEM_RESOURCE_CONTENT_CATALOG.md`, `ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md`, `MACHINE_ENVIRONMENT.md`, `MAIN_NARRATIVE_OUTLINE.md`, `MAIN_QUEST_CATALOG.md`.
+
+### Historical checkpoint history (append-only)
 
 ### Checkpoint AN — Character knowledge ownership and cross-domain labor-state reconciliation (2026-12-30)
 
@@ -6303,7 +6318,7 @@ This is a bounded domain review, not exhaustive paragraph-by-paragraph review of
 **Next bounded unit:** continue source-owner/use-site review for character identity, quest/event ownership, relationship knowledge, dialogue provenance and save/persistence semantics across the narrative content package.
 
 
-### Checkpoint DG-19 — DECISIONS/GDD/faction authority spot-check (2026-12-31)
+### Checkpoint DG-19A — DECISIONS/GDD/faction authority spot-check (2026-12-31)
 
 **Scope:** bounded comparison of `DECISIONS.md` Approved/Open decisions and governance rules against GDD §11 and the Faction Dossiers/Faction Simulation owner sources.
 
@@ -6663,3 +6678,21 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Validation boundary:** complete-file static review and cross-document source-owner/reference/quantity/scope reconciliation. No local Python validator, Godot/runtime, save/restore, balance, scenario-seed, production, performance or implementation test was executed.
 
 **Status unchanged:** W7.1 3/3 closed; W7.5 2/3 open; documented design coverage 99/100. All new/changed numerical and faction content remains Proposed; no Canon or MVP promotion, no schema/migration change and no implementation authorization.
+
+
+### Checkpoint DG-45 — five-file audit/progress/GDD identity assurance batch (2026-12-31)
+
+**Current root inventory:** 62 root Markdown files. DG-44 closed 24/62; this batch brings cumulative paragraph-level assurance to **29/62 complete and 33 remaining**. Within the user's current 20-file run, DG-43–DG-45 complete **15/20**, with five remaining for DG-46.
+
+**Five complete files reviewed:**
+1. `FULL_GAME_DESIGN_COMPLETION_AUDIT.md` — 4,121 lines. Reviewed the completion standard, preserved product/MVP constraints, historical domain-gap baseline, work-package/status chronology, current W7.5/99-of-100 disposition, and all numbered audit heading identities/latest review entries. Found later append-only DG/source-review notes had reused numbered H2 IDs 162–174, including a second §172, after the earlier structural scan. To preserve existing numbered citations, converted those later notes to descriptive headings, retained the original §162–184 references, and added §185 documenting the correction. A fresh numbered-H2 scan reports no duplicate numeric key; historical gaps 8–11 remain gaps.
+2. `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md` — 6,666 lines. Reviewed the non-negotiable design-only operating rules, approved product constraints, original work-package baseline, checkpoint index and latest DG-41…DG-44 records. Corrected the duplicate historical checkpoint label by renaming the second DG-19 to DG-19A. Refreshed the opening recovery index with the current repository/branch/HEAD, DG-44 prior checkpoint, this 20-file authorization (15/20 complete), cumulative 29/62 coverage, current W7 status and exact DG-46 next-file list. Historical checkpoint bodies remain append-only.
+3. `GAME_IDENTITY.md` — all 55 lines. Confirmed compact fictional city, 3D Stylized Realistic identity, elevated third-person oblique/isometric-readable camera, Windows PC/offline current platform, and the five product pillars align with GDD. Qualified the 50–100-hour duration as an initial Proposed estimate not locked by GDD 1.1 and not a release/MVP acceptance commitment.
+4. `GDD.md` — all 1,042 lines. Reviewed product identity, start/player freedom, city and camera/art direction, survival/injury/infection, zombie perception/behavior, combat, community/factions, economy/crafting, calendar/environment, UI/audio/localization, technical product requirements, platform/performance, acceptance criteria, exclusions and the GDD completion/governance boundary. Confirmed the three-primary-community baseline, bite-only infection, no-window-entry rule, Windows PC/fully offline scope, 40 FPS minimum/50 FPS preferred target as benchmark-dependent, and Proposed vs Approved distinctions. No GDD source change required; no runtime/implementation claim.
+5. `GDD_READING_SUMMARY_FA.md` — all 222 lines. Cross-checked the study guide against current GDD 1.1 and corrected four stale details: the source branch reference; the bite-count transition where five unresolved bites immediately starts Critical/48h; the obsolete 360-day/90-day season model, now aligned to the real Solar Hijri/Gregorian shared calendar; and the obsolete “three to four initial groups” statement, now exactly three primary communities with medical/security/food-production roles integrated. The guide remains subordinate to GDD.
+
+**Files updated:** GDD Reading Summary; Game Identity; Full-Game Design Completion Audit; this Progress/Recovery log. GDD source itself was not changed.
+
+**Validation boundary:** static full-file/document review, audit-log heading scan and current-branch reference/status reconciliation. No Python validator, Godot/runtime, save/restore, gameplay balance, performance benchmark or implementation test was executed.
+
+**Status unchanged:** W7.1 3/3 closed; W7.5 2/3 open; documented design coverage 99/100. No Canon/MVP promotion, gameplay-value approval, schema/migration change or implementation authorization.
