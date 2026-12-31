@@ -727,7 +727,7 @@ Global camera, lighting and visibility tests:
 | CAMVIS-GLOBAL-007 | Night with practical interior lights | Player/threat/interaction readability, plausible light sources, bounded local light/shadow cost |
 | CAMVIS-GLOBAL-008 | Dark-to-lit interior/exterior threshold | No sudden exposure jump, crushed silhouette or loss of threat/route readability |
 | CAMVIS-GLOBAL-009 | Rain/wet-surface reflection | Wet highlights do not erase floor boundaries, portals, props or actor silhouettes |
-| CAMVIS-GLOBAL-010 | Fog and atmospheric visibility | Rendering and Environment/AI visibility remain separately owned; no false AI line of sight |
+| CAMVIS-GLOBAL-010 | Fog, dense smoke and atmospheric visibility | Rendering and Environment/AI visibility remain separately owned; dense smoke may limit/block zombie sight under the approved rules; no false AI line of sight |
 | CAMVIS-GLOBAL-011 | Visual fade versus zombie line of sight | Faded geometry remains an AI occluder where physically present; independent perception evidence |
 | CAMVIS-GLOBAL-012 | Camera visibility versus interaction reachability | Visible-but-blocked targets remain non-interactable; prompt and dispatch target remain identical |
 | CAMVIS-GLOBAL-013 | Camera visibility versus sound propagation | Fade/hide never changes acoustic transmission or gameplay stimulus |
