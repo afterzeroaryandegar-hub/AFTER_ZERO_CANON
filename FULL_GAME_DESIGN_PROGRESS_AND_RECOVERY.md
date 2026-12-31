@@ -6325,3 +6325,12 @@ A stale interim status in `P0_EXECUTION_PLAN.md` §12 said the full P0 remained 
 **Commit:** `8fbf275fbcf25402532ccda647167185e6e05847` — P0 status chronology clarification.
 
 No runtime test was run. P0 Foundation remains COMPLETE; MVP 0.1 and P1–P8 remain separate. W7.5 remains 2/3; documented design coverage remains 99/100.
+
+
+### Checkpoint DG-21 — P0 plan temporal-status reconciliation (2026-12-31)
+
+The opening sentence of `P0_EXECUTION_PLAN.md` was stale: it stated the plan did not claim implementation/test completion despite later §§3–15 recording completed P0 implementation and validation. It now identifies that sentence as the original document-creation boundary and explicitly references the later evidence/current P0 Foundation COMPLETE verdict. MVP 0.1 remains separate and incomplete.
+
+**Commit:** `cc575205d7e85582a7fa85f73631309292145505` — P0 plan opening-status reconciliation.
+
+No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99/100.
