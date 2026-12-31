@@ -5905,3 +5905,22 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **W7.5 status:** still **2/3**. This closes the seven-filename classification ambiguity only; it is not the independent whole-package closure review. Total remains **99/100 documented design coverage**.
 
 **Next small unit:** reconcile the W7 document's current-status projections and specialist-document register against the actual current root inventory, then inspect only any remaining unclassified or conflicting entries. Continue to avoid Godot, Python, GDScript, runtime, tests, benchmarking and production setup.
+
+
+### Checkpoint DG-2 — current specialist-register inventory reconciliation (2026-12-31)
+
+**Verified branch HEAD before this checkpoint note:** `2853b1dcb83a640c1162e728eb7fbb8d1d8b808d`.
+
+**Work completed:**
+- Re-fetched the branch HEAD and current W7, specialist document register, README, OPEN_QUESTIONS, GDD and Production Readiness documents before editing.
+- Queried the current Git tree recursively; the response was not truncated and contains exactly **62 Markdown files**.
+- Confirmed the six-file delta from the historical 56-file inventory consists of the Actor Movement/Collision/Camera Profile Contract, current Audio Music & Soundscape Bible, and four focused building audits (blockout readiness, camera/lighting/visibility, fixture/interaction anchors, portal/access/egress/persistence).
+- Reconciled the specialist document register's current inventory paragraph and added §10. The current classification is 35 specialist, 16 core/operational, 8 full-game audit/roster/recovery/review, 2 director/Product Owner review packets and 1 legacy audio overview (62 total).
+- Relabeled the 56-file filename/heading scan as historical evidence from the time it ran; its 1,875 filename-reference occurrences and 92 local Markdown links are not misrepresented as having been re-scanned across the six later additions.
+- Confirmed README, GDD and Production Readiness currently project 99/100 and W7.5 as the remaining gate; OPEN_QUESTIONS correctly separates that design review from production/validation tasks. No status-score edits were necessary in those files in this work unit.
+
+**Commit:** `2853b1dcb83a640c1162e728eb7fbb8d1d8b808d` — `docs: reconcile current specialist register inventory`.
+
+**W7.5 status:** remains **2/3**. The current inventory metadata is reconciled, but the six later files have not been added retroactively to the old W7.1 scan metrics, and no exhaustive paragraph-level scan of the current 62-file package is claimed. Total remains **99/100 documented design coverage**.
+
+**Next small unit:** inspect the remaining W7 acceptance/closure sections and compare the current register's authority boundaries against them; then reconcile any genuinely stale status statement or uncovered design owner. Do not run Godot, Python, GDScript, runtime, benchmark or production tasks.
