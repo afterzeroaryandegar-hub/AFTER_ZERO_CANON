@@ -6565,3 +6565,17 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Validation boundary:** static document review only. No Python, Godot, physics, navigation, camera, performance, save/load or runtime test was run.
 
 **Status:** W7.1 3/3 closed; W7.5 2/3 open; coverage 99/100. This is the second complete file reviewed in the new 62-file paragraph-level assurance effort; 60 root Markdown files remain unreviewed in that effort. No MVP, save schema or Canon change.
+
+### Checkpoint DG-39 — art and animation source-owner review (2026-12-31)
+
+**Reviewed:** all 770 lines of ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md against GDD, DECISIONS, MVP, Actor Movement/Collision/Camera Contract, Character Bible, Zombie AI, Combat, Technical Architecture, UX/UI Accessibility, Environment/Weather, Content Identity and QA.
+
+**Finding:** source ownership and use-sites reconcile. Approved Stylized Realistic 3D identity, elevated oblique/isometric-readable camera with 360° rotation, four functional map areas, one primary classic zombie identity, purposeful destruction and low-cost MVP visual slice remain aligned. Art, animation, VFX, camera and lighting are presentation-only; gameplay owners retain authoritative state. art.* asset IDs remain distinct from gameplay IDs, instances and save schema. Proposed manifest entries are not completed assets; 40 FPS minimum / 50 FPS preferred remains unvalidated target.
+
+**Correction:** removed ambiguous unqualified Run wording from player animation coverage and asset manifest. Wording now uses walk/fast/stealth; Run animation remains conditional on separate approval, matching Actor Contract. No capability change.
+
+**Files updated:** Art Bible §11.2/§16.2; W7 §160; Completion Audit §173; this checkpoint.
+
+**Validation boundary:** static document review only. No Godot import/rendering, animation, accessibility, performance, save/load, Python or runtime test was run.
+
+**Status:** W7.1 3/3 closed; W7.5 2/3 open; design coverage 99/100. This is the third complete file in the new 62-file paragraph-level assurance effort; 59 root Markdown files remain. No Canon, MVP or save-schema change.
