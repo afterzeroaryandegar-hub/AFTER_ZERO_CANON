@@ -887,7 +887,7 @@ Document completion is not implementation, save reliability certification or app
 
 ---
 
-## 12.1 Persistent identity coverage and cross-domain restore gates — PROPOSED
+## Appendix A — Persistent identity coverage and cross-domain restore gates — PROPOSED
 
 The restore contract must preserve the following distinctions and dependencies in addition to the registry in §4:
 
@@ -902,7 +902,7 @@ The restore contract must preserve the following distinctions and dependencies i
 
 These are proposed full-game restore requirements. The approved MVP envelope, payload, synchronous behavior and restore order remain unchanged; this section does not authorize migrations or implementation.
 
-### Shipment and manifest restore reconciliation — PROPOSED
+### A.1 Shipment and manifest restore reconciliation — PROPOSED
 
 A shipment is not restorable as complete merely because its Logistics header parses. Before dependent travel resumes, restore validation must resolve:
 - the shipment's world-scoped identity and record-schema version;
