@@ -2909,7 +2909,7 @@ A separate targeted sweep across 16 specialist/owner sources checked 41 addition
 
 ## 120. Vehicle source-section reference correction — partial, no score change
 
-The Audit's earlier ownership crosswalks (§§53 and 55) cited VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §§3.1–3.2. A direct heading inspection confirmed the source contains §3 and §3.1, but no §3.2. The cited material is owned by §3.1 (single-writer and reconciliation rules); the remaining references to §§12–13 and §15 are valid.
+The Audit's earlier ownership crosswalks (§§53 and 55) contained an over-extended Vehicle subsection citation. A direct heading inspection confirmed that the source has the general ownership section and its §3.1 single-writer/reconciliation subsection, but no additional numbered subsection for the cited material. Both active citations now point to §3.1; their separate references to §§12–13 and §15 remain valid.
 
 **Correction:** both citations now point to §3.1 and their separately valid sections. No new source section was invented and no Vehicle design rule changed.
 
