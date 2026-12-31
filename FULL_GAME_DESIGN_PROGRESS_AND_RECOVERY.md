@@ -6250,3 +6250,18 @@ W7.5 remains 2/3; total documented design coverage remains 99/100. The broader 6
 **Evidence limitation:** cited range endpoints were checked; intermediate subsections were not exhaustively verified in every range. This is a control-document citation pass, not full paragraph-level source-owner/use-site assurance across all 62 documents. W7.5 remains 2/3; total remains 99/100. No Canon, MVP, owner, gameplay numeric, content ID or save schema changed. No Python, Godot or production test was run.
 
 **Next bounded unit:** expand explicit citation-target validation from control documents to the remaining specialist source documents and check each cited endpoint, then begin the deeper paragraph-level owner/use-site sweep. Keep all historical metrics dated and scoped to their original 56-file baseline.
+
+
+### Checkpoint DG-17 — specialist-source section-reference endpoint sweep (2026-12-31)
+
+**Scope:** extract explicit cross-document citations from narrative/identity; economy/agriculture/crafting/faction/combat/vehicle; Matrix/item framework/Save-Load; building blockout/camera/fixture/portal audits; and production/QA/UX/specialist/world/environment sources, then compare their stated endpoints with current target headings.
+
+**Result:** all checked endpoints resolve in the current branch. The verified set includes World Simulation §§12.1–12.2, World District §§13.1–13.2/14.2, World Timeline §15, Matrix §5.10, Faction Simulation §§3.3.1/14.4, Progression §11.5, Economy §§7.1.2/17.6, Crafting §§11.2.2/11.2.8/11.2.10/11.6, Agriculture §§6.4.1–6.4.4/8.3.1–8.5.3, Building Catalog §§10.1–10.31/18.9–18.14, Actor Profile §§5–7/11, UX §§2.2/3.2/4/8.3/9/11–14, Save/Load §§3–6.6/8–11.3 and QA §13.6. No further missing target endpoint was identified in this sweep.
+
+**Commits:**
+- `53ba2be386cc82650850e733241d2f2cd1734ca9` — Audit §170.
+- `04c6f7193522af0fa59f5a08cb24b77e1aa79c25` — W7 §144.
+
+**Limitations:** range starts/ends were checked; intermediate subsections were not exhaustively verified. This does not close paragraph-level authority/use-site review across all 62 files. W7.5 remains 2/3; total remains 99/100. No Canon, MVP, owner, gameplay numeric, content ID or save schema changed. No Python, Godot, runtime or production test was run.
+
+**Next bounded unit:** reconcile all current source-owner references and paragraph-level use-sites against the authority matrix and GDD/MVP boundaries, prioritizing W7's remaining full-package checklist and any stale statements that still refer to historical 56-file metrics.
