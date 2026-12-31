@@ -169,7 +169,7 @@ The AI stores only the state needed for the current encounter. Group behavior, m
 - Health, Hunger, and Thirst are separate typed components with explicit methods and typed change signals.
 - Need decay is driven by one session-owned game-time source; pause stops progression.
 - Safehouse rest advances the same authoritative clock at the approved GDD rest rate where required by the MVP flow. No independent per-component timers.
-- Inventory owns runtime stacks and capacity rules. The capacity model remains configurable until its product rule is resolved.
+- Inventory owns runtime stacks and capacity rules. The approved product model is weight/carry-capacity based, not grid/slot based; exact base capacity, equipment contribution and overload effects remain design/tuning values to be validated against GDD and MVP usability evidence.
 - Static item definitions are custom Godot Resources stored under `data/items/`.
 - Runtime inventory stacks are mutable runtime objects/records; never mutate shared item-definition Resources.
 - Item IDs are stable strings and are validated for uniqueness.
