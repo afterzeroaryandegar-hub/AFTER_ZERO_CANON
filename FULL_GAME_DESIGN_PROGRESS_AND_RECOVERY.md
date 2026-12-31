@@ -6021,3 +6021,30 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **W7.5 remains 2/3; total remains 99/100.** No graph JSON, room archetype, portal, stable ID, dimension, access rule, MVP, Canon or save-schema decision changed. No blockout, Godot/Python execution, collision/navigation bake, camera sweep, save/restore test or benchmark occurred.
 
 **Next bounded unit:** review `BUILDING_CAMERA_LIGHTING_VISIBILITY_AUDIT.md` against GDD camera direction, Actor Profile, Art Bible, Environment/AI perception, Building Access/Destruction, MVP/vertical-slice and QA §13.5. Keep presentation visibility separate from gameplay visibility and do not infer authored floors or placed camera/light evidence.
+
+
+### Checkpoint DG-7 — fourth post-baseline source review (Building Camera, Lighting & Visibility Audit) (2026-12-31)
+
+**Review scope:** complete `BUILDING_CAMERA_LIGHTING_VISIBILITY_AUDIT.md` against Actor Movement/Collision/Camera Profile, Art Bible, Building Access/Destruction §9, 18-archetype profile/floor-cap catalog and proposed graph JSON, Technical Architecture, Environment/Weather §§2–5/§9, Zombie AI, UX/accessibility §§11–12, MVP/vertical-slice and QA §13.5.
+
+**Findings/corrections:**
+- Confirmed elevated third-person oblique/isometric-readable camera, free 360-degree rotation, adjustable distance and smart obstruction handling. Perspective Camera3D is a configurable technical comparison baseline only; perspective vs orthogonal remains a visual-test decision. All camera/FOV/zoom/obstruction numbers remain Proposed.
+- Confirmed all 18 archetype floor caps match catalog §18.10. Floor caps and stair nodes do not prove authored upper floors or traversable vertical transitions; proposed graph JSON has no floor-membership/vertical-transition records.
+- Confirmed presentation visibility, AI visual perception, interaction eligibility, collision/navigation, sound propagation and discovery remain independent authorities. Camera fade is presentation-only.
+- Confirmed Compatibility Renderer/scalable local-distant lighting guidance aligns with Technical Architecture and Art Bible; no measured performance budget or FPS claim.
+- Found missing explicit dense-smoke scenario: Environment/Weather and Zombie AI allow dense smoke to limit or fully block zombie visual detection. Camera audit source list also omitted UX/accessibility despite setting accessibility criteria.
+- Updated camera audit source list to include Building Access/Destruction §9, Environment/Weather §9 and UX/accessibility §§11–12. L6 now explicitly includes fog and dense smoke, their distinct AI effects, presentation/AI separation and a dense-smoke sightline priority combination. Accessibility criteria now defer camera shake, motion blur, sensitivity/smoothing and flashing/lightning comfort controls to UX ownership and clarify that proposed settings are not implementation promises until tested.
+- Updated QA §13.5 CAMVIS-GLOBAL-010 to explicitly cover fog, dense smoke and atmospheric visibility.
+- Confirmed the 18-archetype camera/lighting catalogue is Proposed full-product QA, not MVP acceptance. No general-purpose world-occlusion or multi-floor system was added to MVP.
+
+**Commits:**
+- `2adff4dd265cdff93e9d86cddb4f0cf55c5870f4` — camera audit smoke scenario and UX accessibility authority.
+- `32c9f86b75bee386186c35b9a4cbf4dd31228f39` — QA CAMVIS-GLOBAL-010 dense-smoke coverage.
+- `a633376bb8c68e6cff540b11bd5793cf63209afd` — W7 §135 source-owner review.
+- `551c4c9b6b097bb84625bab9dccb0e55614d2af8` — Audit §159 source-owner review.
+
+**Review progress:** 4/6 post-historical-56-file documents reviewed at source-content level. Two remaining: `BUILDING_FIXTURE_INTERACTION_ANCHOR_AUDIT.md` and `BUILDING_PORTAL_ACCESS_EGRESS_PERSISTENCE_AUDIT.md`.
+
+**W7.5 remains 2/3; total remains 99/100.** No camera/projection numeric, floor, graph, room, portal, occlusion algorithm, lighting numeric, accessibility default, Canon or MVP decision changed. No scene, camera rig, light, placed variant, render capture, AI sightline, lighting bake, test, playtest or benchmark occurred.
+
+**Next bounded unit:** review `BUILDING_FIXTURE_INTERACTION_ANCHOR_AUDIT.md` against Building Access/Destruction §11, proposed module/anchor catalogs, item/loot and construction ownership, UX interaction targeting, actor clearance, MVP and QA. Keep semantic anchors separate from placed transforms, physical reachability and runtime interaction evidence.
