@@ -6301,3 +6301,18 @@ No faction, leader, name, history, membership/capacity value or Canon rule was a
 This is a bounded domain review, not exhaustive paragraph-by-paragraph review of every narrative/faction use-site or every character/quest record. No Canon, named content, MVP scope or gameplay value changed. No Python, Godot, runtime or production test was run. W7.5 remains 2/3; total remains 99/100.
 
 **Next bounded unit:** continue source-owner/use-site review for character identity, quest/event ownership, relationship knowledge, dialogue provenance and save/persistence semantics across the narrative content package.
+
+
+### Checkpoint DG-19 — DECISIONS/GDD/faction authority spot-check (2026-12-31)
+
+**Scope:** bounded comparison of `DECISIONS.md` Approved/Open decisions and governance rules against GDD §11 and the Faction Dossiers/Faction Simulation owner sources.
+
+**Result:** no new conflict found in this bounded scope. D-004 remains Windows PC current scope with Android outside current scope; D-012 approves MVP product scope only; D-013 selects Godot 4.8 Stable/Compatibility/GDScript without asserting runtime proof; G-006 authorizes design execution but does not promote Proposed content to Canon. GDD §11's exactly-three starting primary communities align with the corrected Faction Dossiers row and Faction Simulation opening-city baseline. Proposed leaders/profile histories remain Proposed. No new Approved decision was inferred or added.
+
+**Commits:**
+- `64f4d9f96d3c024b1497f42fe6cd1c45d8e348a3` — Audit §172.
+- `b9f1571b4fde6091cc42d7979f859aef2902ec05` — W7 §146.
+
+This is a bounded spot-check, not complete decision use-site or semantic source-owner assurance. W7.5 remains 2/3; total documented design coverage remains 99/100. No Python/Godot/runtime/production test was run.
+
+**Next bounded unit:** continue the same paragraph-level authority check with the next small group of source-owner documents; stop after the next short work window for user direction.
