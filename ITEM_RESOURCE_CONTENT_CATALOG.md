@@ -110,6 +110,7 @@ A released definition version is immutable. Correcting a typo in localized text 
 
 ```text
 ItemDefinition
+  schema_version
   item_id
   definition_version
   catalog_revision
@@ -118,27 +119,34 @@ ItemDefinition
   subcategory
   display_name_key
   description_key
-  icon_asset_id
+  unit_name_key
+  icon_ref
   world_visual_asset_id
   audio_profile_id
   tags[]
-  base_weight
+  unit_weight
   stack_policy
   max_stack
   condition_policy
+  durability_policy
+  perishability_policy
   condition_profile_id
   use_profile_id
-  equipment_profile_id
+  usable_actions[]
+  equip_profile
   recipe_tags[]
   trade_tags[]
-  loot_tags[]
+  world_distribution_tags[]
   storage_tags[]
+  content_owner
+  domain_owner_refs[]
+  compatibility_policy
   persistence_policy
   source_provenance_policy
   content_tier
 ```
 
-Fields that do not apply should be omitted or explicitly marked not applicable; do not add meaningless defaults to every item.
+The shared field names above follow `ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md` §4. The canonical export names are `unit_weight`, `icon_ref`, `equip_profile` and `world_distribution_tags`; do not export the older shorthand names `unit_weight`, `icon_ref`, `equip_profile` or `world_distribution_tags`. `use_profile_id` is a separately versioned behavior-profile reference and is not a substitute for the action IDs in `usable_actions[]`. `content_owner` identifies the static definition registry owner (Item Catalog); `domain_owner_refs[]` identifies the authoritative gameplay owners. Fields that do not apply should be omitted or explicitly marked not applicable; do not add meaningless defaults to every item.
 
 ### 4.2 Optional domain profiles
 
@@ -470,27 +478,6 @@ This is the selected compact full-game content roster for design review. It repl
 
 **Roster size:** 50 functional item/resource definitions across eight categories. This is a bounded content target, not 51 mandatory loot drops, not a count of visual assets and not an MVP requirement. Resource stocks such as water, food, fuel and construction material may be represented as site/settlement quantities where they are not carried by the player.
 
-### 6.10 Physical inventory versus abstract stock, services and world objects
-
-The item roster is not a mandate to represent every resource as a carried object. Use the following ownership boundary:
-
-| Representation | Examples from this catalog | Authoritative state |
-|---|---|---|
-| Player-carried physical items | ration, safe water, dressing, medicine, tools, weapons, ammunition, clothing, battery, portable light, local communication device, key, physical record | Inventory owns quantity, custody, carried weight and live item-instance condition. |
-| Batch/site/settlement stock | bulk food, water, fuel, raw/processed materials, seeds, compost, animal feed, eggs and milk | Economy/Storage/Agriculture owns stock quantity, batch quality, reservation, production and custody. A carried amount becomes an Inventory item only when physically transferred. |
-| Equipment entities | weapons, tools, protective gear, packs, portable devices | Item Catalog owns definition metadata; Inventory owns item instance/custody; Combat/Survival/Vehicle systems own domain behavior. |
-| Services and labor | medical care, repair capacity, transport, watch/security, work hours, treatment slots | Service/Community/Economy records; never fake these as inventory tokens. |
-| Knowledge and access facts | learned routes, trusted introductions, known hazards, access permissions | Knowledge/Access/Quest records. Only a physical paper/map/key uses an item definition. |
-| World objects / production sites | containers, doors, workbenches, crop plots, animal enclosures, vehicles, generators | World/Building/Agriculture/Vehicle systems own object identity and state; they are not carried items merely because the player can interact with them. |
-
-**Single-writer rules:**
-- Inventory does not own site stock or service capacity.
-- Economy does not duplicate physical item custody; it references the same source/destination stock records and transfer transactions.
-- Agriculture owns crop/animal production state and emits catalogued outputs; Economy/Storage owns the resulting stock after transfer.
-- Survival/Medical owns treatment eligibility and effects; item definitions only identify required consumables/tools.
-- Combat owns weapon handling/damage; Inventory owns the physical weapon instance and condition record.
-- A batch moved from a site to the player must be removed from site stock and added to inventory in one atomic transfer. No simultaneous availability.
-
 ### 6.7 Compact crop and animal archetype proposal
 
 The item roster does not itself select crop species or animals. To close the content gap without creating a large agriculture simulator, the proposed full-game roster is:
@@ -560,6 +547,28 @@ The earlier candidate rows in Sections 6.1–6.5 are preserved for traceability.
 | item.utility.container | A searchable-container/world-object definition, not a carried item. |
 
 A retired candidate may remain in old notes but must not be instantiated as an additional active definition. Once any active ID is used in persistent content, changes follow the versioned identity contract.
+
+### 6.10 Physical inventory versus abstract stock, services and world objects
+
+The item roster is not a mandate to represent every resource as a carried object. Use the following ownership boundary:
+
+| Representation | Examples from this catalog | Authoritative state |
+|---|---|---|
+| Player-carried physical items | ration, safe water, dressing, medicine, tools, weapons, ammunition, clothing, battery, portable light, local communication device, key, physical record | Inventory owns quantity, custody, carried weight and live item-instance condition. |
+| Batch/site/settlement stock | bulk food, water, fuel, raw/processed materials, seeds, compost, animal feed, eggs and milk | Economy/Storage/Agriculture owns stock quantity, batch quality, reservation, production and custody. A carried amount becomes an Inventory item only when physically transferred. |
+| Equipment entities | weapons, tools, protective gear, packs, portable devices | Item Catalog owns definition metadata; Inventory owns item instance/custody; Combat/Survival/Vehicle systems own domain behavior. |
+| Services and labor | medical care, repair capacity, transport, watch/security, work hours, treatment slots | Service/Community/Economy records; never fake these as inventory tokens. |
+| Knowledge and access facts | learned routes, trusted introductions, known hazards, access permissions | Knowledge/Access/Quest records. Only a physical paper/map/key uses an item definition. |
+| World objects / production sites | containers, doors, workbenches, crop plots, animal enclosures, vehicles, generators | World/Building/Agriculture/Vehicle systems own object identity and state; they are not carried items merely because the player can interact with them. |
+
+**Single-writer rules:**
+- Inventory does not own site stock or service capacity.
+- Economy does not duplicate physical item custody; it references the same source/destination stock records and transfer transactions.
+- Agriculture owns crop/animal production state and emits catalogued outputs; Economy/Storage owns the resulting stock after transfer.
+- Survival/Medical owns treatment eligibility and effects; item definitions only identify required consumables/tools.
+- Combat owns weapon handling/damage; Inventory owns the physical weapon instance and condition record.
+- A batch moved from a site to the player must be removed from site stock and added to inventory in one atomic transfer. No simultaneous availability.
+
 
 ### 6.11 Domain archetype and output crosswalk
 
@@ -729,16 +738,20 @@ The same loaded repair/scavenging haul without the backpack weighs 25.40 kg agai
 This register reconciles all 50 entries in §6.6 with the common ItemDefinition schema (§4.1), proposed weight/stack baselines (§6.12), condition rules (§8.2), and applicable domain behavior. It is a data-authoring checklist, not a claim that all records have already been exported as machine-readable definitions.
 
 **Common record baseline for all 50 rows**
-- definition_version: Proposed v1; status: PROPOSED.
-- catalog_revision: item_catalog.full_game.v1 (Proposed catalog release revision; definition_version remains independently scoped to each item_id).
-- category/subcategory: use the eight §6.6 categories and the per-entry function below.
-- display_name_key / description_key: deterministic keys loc.<item_id>.name and loc.<item_id>.description; translated/display text remains unassigned.
-- icon_asset_id / world_visual_asset_id: proposed stable reference keys asset.icon.<item_id>.v1 and asset.world.<item_id>.v1; actual files remain UNASSIGNED_NOT_SHIP. audio_profile_id is N/A unless a distinct item-specific sound is authored.
-- tags, recipe_tags, trade_tags, loot_tags and storage_tags: category-tag convention is in §6.14; functional arrays are optional and must be declared only when an owning system consumes them.
-- condition_policy and domain profiles follow this table and §8.2. A condition or profile marked N/A is intentionally absent, not a default hidden state.
-- persistence_policy and source_provenance_policy follow the explicit identity-class mapping in §6.14 and the authoritative identity-granularity table in §9.1.1.
+- schema_version: `item_definition.v1`; definition_version: Proposed `1`; status: PROPOSED.
+- catalog_revision: `item_catalog.full_game.v1` (Proposed catalog release revision; definition_version remains independently scoped to each item_id).
+- content_owner: `Item Catalog` for all 50 static definition records; `domain_owner_refs[]` names the behavior/transaction owners listed in §6.14.
+- category/subcategory: use the eight stable category values and the per-entry function below; category is a typed field, not a tag.
+- display_name_key / description_key: deterministic keys `loc.<item_id>.name` and `loc.<item_id>.description`; `unit_name_key` uses `loc.<item_id>.unit` only where a standardized unit label is displayed. Translated/display text remains unassigned.
+- icon_ref / world_visual_asset_id: proposed stable reference keys `asset.icon.<item_id>.v1` and `asset.world.<item_id>.v1`; actual files remain UNASSIGNED_NOT_SHIP. `audio_profile_id` is N/A unless a distinct item-specific sound is authored.
+- `tags[]` contains only the functional tags in §6.15; `recipe_tags[]`, `trade_tags[]`, `world_distribution_tags[]` and `storage_tags[]` remain optional owner-specific projections and are empty in this release.
+- `unit_weight` and `max_stack` follow §6.12. `stack_policy` is defined per row in the table below.
+- `condition_policy` and optional condition/domain profiles follow this table and §8.2. `durability_policy` is `none` for all 50 items: discrete event-counted condition transitions are not a separate remaining-use durability meter.
+- `perishability_policy` is `batch_freshness` for fresh produce, raw ingredients, prepared meals, eggs and milk; `shelf_stable` for basic ration and preserved food; `not_applicable` for all other items. Water safety/provenance remains a separate owner state.
+- `compatibility_policy` is `exact_item_id_and_definition_version_plus_owner_validation`; tags alone never authorize a recipe, use, equipment, access, weapon or animal/crop compatibility.
+- `persistence_policy` and `source_provenance_policy` follow the explicit identity-class mapping in §6.14 and the authoritative identity-granularity table in §9.1.1.
 
-| # | Item definition ID | Base weight / standard unit | Max stack | Stack / condition policy | Required domain profile or explicit disposition |
+| # | Item definition ID | Unit weight / standard unit | Max stack | Stack / condition policy | Required domain profile or explicit disposition |
 |---:|---|---:|---:|---|---|
 | 1 | item.food.basic.ration | 0.50 kg / ration | 10 | Count stack; shelf-stable; no condition | Approved +35 Hunger consumable profile |
 | 2 | item.food.preserved | 0.50 kg / package | 10 | Count stack; shelf-stable; no condition | Proposed +30 Hunger consumable profile |
@@ -792,7 +805,7 @@ This register reconciles all 50 entries in §6.6 with the common ItemDefinition 
 | 50 | item.animal.product.milk | 1.03 kg / 1 L container | 3 | Homogeneous perishable batch | Proposed +30 Hunger; goat output and food-safety profile |
 
 **Remaining machine-record fields — not yet complete**
-- The deterministic localization and asset-reference key conventions, Proposed catalog revision, and category-tag convention are defined in §6.14; translated strings, actual art files, functional tag arrays and asset approval evidence remain unassigned.
+- The deterministic localization and asset-reference key conventions, Proposed catalog revision, category values and domain-owner references are defined in §6.14. Functional tag arrays are assigned in §6.15 but are not yet exported/validated; translated strings, actual art files and asset approval evidence remain unassigned.
 - Domain behavior resolves directly by item_id where an exact owner row exists. Separate profile IDs are required only for independently versioned behavior; the five weapon roles and two ammunition families use the existing Combat profile IDs in §6.14.
 - Per-entry persistence/provenance class is mapped in §6.14 and §9.1.1; the machine export and static reference validation remain outstanding.
 - The matrix records proposed weight, stack and condition baselines; it does not establish final balance, created/licensed assets, loot distribution or production readiness.
@@ -816,7 +829,7 @@ This section resolves how the 50 item definitions bind to their owning domain re
 | Food, water and medical items: item.food.*, item.water.*, item.medical.*, item.tool.medical.kit | Survival/Medical §3.8 resolves effects/eligibility by exact item_id; Water/World owns source safety and treatment provenance | N/A where the exact item_id row is authoritative; no duplicate use profile |
 | Raw ingredients, preserved food, fuel, materials and repair inputs | Crafting §4.2 resolves exact item_id and quantity; Economy/Storage owns stock/custody | N/A unless a future recipe explicitly introduces a distinct processing profile |
 | Four tool items | Crafting §§4.2, 5, 8–9 resolves exact item_id, capability and repair eligibility; Inventory owns live condition | N/A where capability is directly keyed by item_id; condition follows §8.2 |
-| Weapons: item.weapon.melee.improvised / utility / purpose; item.weapon.firearm.compact / long | Combat §8.6.1 owns the weapon-role profile and resolves the physical item by item_id | equipment_profile_id = WPN_MELEE_IMPROVISED / WPN_MELEE_UTILITY / WPN_MELEE_PURPOSE / WPN_FIREARM_COMPACT / WPN_FIREARM_LONG, respectively |
+| Weapons: item.weapon.melee.improvised / utility / purpose; item.weapon.firearm.compact / long | Combat §8.6.1 owns the weapon-role profile and resolves the physical item by item_id | equip_profile = WPN_MELEE_IMPROVISED / WPN_MELEE_UTILITY / WPN_MELEE_PURPOSE / WPN_FIREARM_COMPACT / WPN_FIREARM_LONG, respectively |
 | Ammunition: item.ammo.compact / item.ammo.long | Combat §8.6.1 owns compatibility and resolves exact family | use_profile_id = AMMO_COMPACT / AMMO_LONG, respectively; weapon definition remains the authority for accepted compatibility |
 | Head/body protective gear | Combat §11.2 owns localized protection; Item Catalog §8.2 owns condition/wear | N/A where Combat resolves the exact item_id; no generic armor profile for other clothing |
 | Clothing, footwear, gloves and backpack | Survival/Environment and Inventory resolve the exact item_id and declared equipment function | N/A unless an owner document introduces a separately versioned profile |
@@ -826,10 +839,10 @@ This section resolves how the 50 item definitions bind to their owning domain re
 
 **Profile rule:** profile IDs are optional fields. If an authoritative owner document contains an exact item_id-keyed behavior row, the item definition omits the separate profile ID and stores only the exact owner reference. If behavior is independently versioned from the item, a stable profile ID is required. Never copy domain behavior into the Item Catalog or create a second item identity.
 
-**Tag policy**
-- Required broad category tags use the canonical form tag.category.<category_slug>, with category slugs food_drink, medical_care, materials_components, tools_field_equipment, weapons_ammunition, clothing_protection, utility_access_information and agriculture_animal.
+**Category and tag policy**
+- The `category` field uses one of eight stable values: `food_drink`, `medical_care`, `materials_components`, `tools_field_equipment`, `weapons_ammunition`, `clothing_protection`, `utility_access_information` or `agriculture_animal`. Category is not duplicated as a functional tag.
 - Functional tags are added only when an owner actually consumes them (for example recipe input, tool capability, ammunition compatibility, storage/perishability, loot eligibility or trade eligibility). Exact tag strings must be declared in the owning schema/register before use; do not infer compatibility from text labels.
-- Empty optional recipe/trade/loot/storage tag arrays are valid when no consuming system requires them. The current per-entry resolution is recorded in §6.15: all 50 active definitions receive one broad category tag plus their declared functional_tags; the current registry contains 72 unique functional tag strings. Exact item IDs and owner-domain profiles remain authoritative.
+- Empty optional recipe/trade/world-distribution/storage tag arrays are valid when no consuming system requires them. The current per-entry resolution is recorded in §6.15: all 50 active definitions have one typed category value plus their declared `functional_tags`; the registry contains 72 unique functional tag strings. Exact item IDs and owner-domain profiles remain authoritative.
 
 **Asset reference policy**
 - Every physical definition receives proposed stable reference keys asset.icon.<item_id>.v1 and asset.world.<item_id>.v1. They are identifiers for planned slots, not proof of created art files.
@@ -856,67 +869,67 @@ This mapping is consistent with §§9.1–9.1.1 and 14. It does not make vehicle
 This section assigns deterministic functional tags to all 50 active item definitions. Tags are lookup/compatibility metadata only: they do not replace exact item_id references, create new behavior, grant eligibility, or authorize substitutions. Every consuming system must still validate the exact item definition/version and its owner-domain rules.
 
 **Tag contract**
-- Canonical ItemDefinition `tags[]` is the sorted, unique union of the item's one `category_tag` and its §6.15 `functional_tags`. The Proposed JSON export keeps `category_tag` and `functional_tags` separately for audit readability and also emits the normalized `tags[]` array.
-- `recipe_tags[]`, `trade_tags[]`, `loot_tags[]` and `storage_tags[]` are optional owner-specific projections; they remain empty in this release because the current consumers use the shared `tags[]` vocabulary plus exact item/profile checks. Do not duplicate the same tag into multiple arrays.
+- Canonical ItemDefinition `tags[]` is the sorted, unique set of the item's §6.15 `functional_tags` only. The typed `category` field remains separate and is never duplicated as a tag.
+- `recipe_tags[]`, `trade_tags[]`, `world_distribution_tags[]` and `storage_tags[]` are optional owner-specific projections; they remain empty in this release because the current consumers use the shared `tags[]` vocabulary plus exact item/profile checks. Do not duplicate the same tag into multiple arrays.
 - Namespace: tag.<domain>.<role>, lowercase ASCII, stable and language-independent.
 - Tags are assigned only where an existing owner system consumes the declared function: Survival/Medical, Crafting, Combat, Inventory/Equipment, Vehicle, Access/Quest or Agriculture/Husbandry.
-- Every active item has the broad category tag from §6.14 plus the exact functional tags in the table. Empty functional arrays are not used in this baseline; where a definition has no gameplay tag consumer, its functional array is explicitly N/A with rationale.
+- Every active item has one category value and the exact functional tags in the table. Empty functional arrays are not used in this baseline; where a definition has no gameplay tag consumer, its functional array is explicitly N/A with rationale.
 - Arrays are unique and lexicographically sorted in exported records. No tag may be inferred from localized name, description, icon, visual asset, material resemblance or item family label.
 - A tag is not proof of recipe acceptance, weapon compatibility, medical eligibility, water safety, access permission, equipment protection, or animal/crop compatibility. The exact owner record remains authoritative.
 - Adding a new consumer or changing a tag's semantics requires a versioned tag-registry review and a compatibility scan. Removing a tag must not silently invalidate supported saves or authored recipes.
 
-| Item definition ID | Proposed functional_tags array | Category tag | Authoritative consumer / purpose |
+| Item definition ID | Proposed functional_tags array | Category value | Authoritative consumer / purpose |
 |---|---|---|---|
-| item.food.basic.ration | tag.food.consumable; tag.food.shelf_stable; tag.survival.hunger_input | tag.category.food_drink | Survival consumes exact approved ration profile; shelf-stable classification only. |
-| item.food.preserved | tag.food.consumable; tag.food.shelf_stable; tag.survival.hunger_input | tag.category.food_drink | Survival/Economy; proposed preserved-food use profile remains balance-gated. |
-| item.food.fresh.produce | tag.agriculture.harvest_output; tag.food.perishable; tag.recipe.input.fresh_produce | tag.category.food_drink | Agriculture output and Crafting preservation input; freshness remains batch state. |
-| item.food.raw.ingredient | tag.food.recipe_only; tag.recipe.input.raw_ingredient | tag.category.food_drink | Crafting input only; not directly consumable. |
-| item.food.prepared.meal | tag.food.consumable; tag.food.perishable; tag.survival.hunger_input | tag.category.food_drink | Survival/Economy; freshness and safe provenance remain batch-owned. |
-| item.water.safe.drink | tag.recipe.input.safe_water; tag.survival.thirst_input; tag.water.consumable_safe | tag.category.food_drink | Survival drinking and approved food-recipe alternative; exact safe provenance required. |
-| item.water.untreated | tag.recipe.input.untreated_water; tag.water.untreated | tag.category.food_drink | Water/Crafting input; direct consumption blocked unless authoritative safety state permits it. |
-| item.water.treated | tag.recipe.input.safe_water; tag.survival.thirst_input; tag.water.consumable_safe | tag.category.food_drink | Survival drinking and recipe input after Water safety validation. |
-| item.medical.dressing | tag.medical.wound_care | tag.category.medical_care | Survival/Health wound-care action; does not imply treatment success. |
-| item.medical.general | tag.medical.general_illness | tag.category.medical_care | Survival/Health general-illness treatment only; never infection cure. |
-| item.medical.special.infection | tag.medical.infection_treatment | tag.category.medical_care | Infection state machine only; exact entitlement/primary-fallback rule remains authoritative. |
-| item.tool.medical.kit | tag.medical.caregiver_equipment | tag.category.medical_care | Treatment readiness/equipment check; does not certify doctor eligibility. |
-| item.material.wood.raw | tag.material.wood.raw | tag.category.materials_components | Crafting/Economy material input; requires processing where recipe demands processed wood. |
-| item.material.wood.processed | tag.material.wood.processed | tag.category.materials_components | Crafting/Construction material input. |
-| item.material.metal.scrap | tag.material.metal.salvage | tag.category.materials_components | Economy salvage classification; not a direct processed-component substitute. |
-| item.material.metal.component | tag.material.metal.component; tag.repair.material.metal | tag.category.materials_components | Crafting/module/device repair inputs where exact profiles list it. |
-| item.material.fastener | tag.material.fastener; tag.repair.material.fastener | tag.category.materials_components | Crafting/Construction assembly and repair input. |
-| item.material.textile | tag.material.textile; tag.repair.material.textile | tag.category.materials_components | Gear/module repair input only where the exact target profile lists it. |
-| item.material.glass | tag.material.glass; tag.repair.material.glass | tag.category.materials_components | Vehicle/device repair only where the owning profile lists it. |
-| item.material.electrical | tag.material.electrical; tag.repair.material.electrical | tag.category.materials_components | Device/vehicle repair compatibility; no generic substitution. |
-| item.material.mechanical | tag.material.mechanical; tag.repair.material.mechanical | tag.category.materials_components | Tool/device/module/vehicle repair where exact profile lists it. |
-| item.material.fuel | tag.material.fuel; tag.vehicle.fuel_input | tag.category.materials_components | Vehicle fuel transfer and recipe fuel input only under exact quantity/source rules. |
-| item.material.lubricant | tag.material.lubricant; tag.repair.maintenance_lubricant | tag.category.materials_components | Maintenance/repair input where exact recipe/profile lists it. |
-| item.tool.hand.general | tag.tool.capability.general_hand; tag.tool.repair_eligible | tag.category.tools_field_equipment | Crafting/Construction hand-work readiness and supported repair target. |
-| item.tool.cutting | tag.tool.capability.cutting; tag.tool.repair_eligible | tag.category.tools_field_equipment | Cutting actions only where owner action explicitly requires this tool. |
-| item.tool.fastening | tag.tool.capability.fastening; tag.tool.repair_eligible | tag.category.tools_field_equipment | Fastening/assembly capability where explicitly required. |
-| item.tool.agriculture | tag.tool.capability.agriculture; tag.tool.repair_eligible | tag.category.tools_field_equipment | Basic agricultural actions; does not bypass plot/input/labor rules. |
-| item.weapon.melee.improvised | tag.combat.weapon.melee; tag.combat.weapon.role.improvised | tag.category.weapons_ammunition | Combat profile resolution; exact WPN_MELEE_IMPROVISED remains authoritative. |
-| item.weapon.melee.utility | tag.combat.weapon.melee; tag.combat.weapon.role.utility; tag.tool.capability.dual_use | tag.category.weapons_ammunition | Combat and declared utility-work profile share one physical condition record. |
-| item.weapon.melee.purpose | tag.combat.weapon.melee; tag.combat.weapon.role.purpose_built | tag.category.weapons_ammunition | Combat profile resolution; exact WPN_MELEE_PURPOSE remains authoritative. |
-| item.weapon.firearm.compact | tag.combat.weapon.firearm; tag.combat.weapon.role.compact | tag.category.weapons_ammunition | Combat profile resolution; exact WPN_FIREARM_COMPACT remains authoritative. |
-| item.weapon.firearm.long | tag.combat.weapon.firearm; tag.combat.weapon.role.long | tag.category.weapons_ammunition | Combat profile resolution; exact WPN_FIREARM_LONG remains authoritative. |
-| item.ammo.compact | tag.combat.ammunition; tag.combat.ammunition.family.compact | tag.category.weapons_ammunition | Combat compatibility lookup; weapon record validates exact accepted family. |
-| item.ammo.long | tag.combat.ammunition; tag.combat.ammunition.family.long | tag.category.weapons_ammunition | Combat compatibility lookup; weapon record validates exact accepted family. |
-| item.gear.clothing.weather | tag.equipment.clothing; tag.equipment.thermal_layer | tag.category.clothing_protection | Equipment/Survival exposure input; visual appearance alone grants no protection. |
-| item.gear.footwear | tag.equipment.footwear | tag.category.clothing_protection | Equipment/Movement profile where explicitly supported. |
-| item.gear.gloves | tag.equipment.gloves | tag.category.clothing_protection | Equipment/Hazard profile only where explicitly authored. |
-| item.gear.head.protective | tag.combat.protection.head; tag.equipment.protective_gear; tag.repair.target.gear | tag.category.clothing_protection | Combat protection and RCP_GEAR_REPAIR_01 target compatibility. |
-| item.gear.body.protective | tag.combat.protection.body; tag.equipment.protective_gear; tag.repair.target.gear | tag.category.clothing_protection | Combat protection and RCP_GEAR_REPAIR_01 target compatibility. |
-| item.gear.carry.pack | tag.equipment.carry_capacity | tag.category.clothing_protection | Inventory/Character capacity while equipped and usable; own weight still counts. |
-| item.utility.battery | tag.utility.power_cell | tag.category.utility_access_information | Device power/charge input only where an exact device profile consumes it. |
-| item.utility.light.portable | tag.utility.device.light; tag.utility.repair_target.diagnosed_fault | tag.category.utility_access_information | Utility function and RCP_WORKSHOP_REPAIR_01 only for declared compatible faults. |
-| item.utility.communication.local | tag.utility.device.local_communication; tag.utility.repair_target.diagnosed_fault | tag.category.utility_access_information | Local communication function and diagnosed fault repair; no network coverage implied. |
-| item.utility.key.access | tag.access.physical_key | tag.category.utility_access_information | Access system resolves exact target/lock identity; possession does not grant unrelated access. |
-| item.document.field.record | tag.information.physical_record | tag.category.utility_access_information | Quest/Character evidence custody; reading/learning is a separate KnowledgeState action. |
-| item.agriculture.seed.batch | tag.agriculture.planting_input; tag.agriculture.seed_batch | tag.category.agriculture_animal | Agriculture validates crop metadata, plot, season and batch provenance before planting. |
-| item.agriculture.compost | tag.agriculture.soil_amendment | tag.category.agriculture_animal | RCP_COMPOST_PLOT_01 and Agriculture plot preparation only. |
-| item.animal.feed | tag.husbandry.feed_input | tag.category.agriculture_animal | Husbandry validates group compatibility, quantity and care schedule. |
-| item.animal.product.egg | tag.food.consumable; tag.food.perishable; tag.husbandry.production_output; tag.survival.hunger_input | tag.category.agriculture_animal | Husbandry output and Survival consumption; batch safety/freshness remain authoritative. |
-| item.animal.product.milk | tag.food.consumable; tag.food.perishable; tag.husbandry.production_output; tag.survival.hunger_input | tag.category.agriculture_animal | Husbandry output and Survival consumption; batch safety/freshness remain authoritative. |
+| item.food.basic.ration | tag.food.consumable; tag.food.shelf_stable; tag.survival.hunger_input | food_drink | Survival consumes exact approved ration profile; shelf-stable classification only. |
+| item.food.preserved | tag.food.consumable; tag.food.shelf_stable; tag.survival.hunger_input | food_drink | Survival/Economy; proposed preserved-food use profile remains balance-gated. |
+| item.food.fresh.produce | tag.agriculture.harvest_output; tag.food.perishable; tag.recipe.input.fresh_produce | food_drink | Agriculture output and Crafting preservation input; freshness remains batch state. |
+| item.food.raw.ingredient | tag.food.recipe_only; tag.recipe.input.raw_ingredient | food_drink | Crafting input only; not directly consumable. |
+| item.food.prepared.meal | tag.food.consumable; tag.food.perishable; tag.survival.hunger_input | food_drink | Survival/Economy; freshness and safe provenance remain batch-owned. |
+| item.water.safe.drink | tag.recipe.input.safe_water; tag.survival.thirst_input; tag.water.consumable_safe | food_drink | Survival drinking and approved food-recipe alternative; exact safe provenance required. |
+| item.water.untreated | tag.recipe.input.untreated_water; tag.water.untreated | food_drink | Water/Crafting input; direct consumption blocked unless authoritative safety state permits it. |
+| item.water.treated | tag.recipe.input.safe_water; tag.survival.thirst_input; tag.water.consumable_safe | food_drink | Survival drinking and recipe input after Water safety validation. |
+| item.medical.dressing | tag.medical.wound_care | medical_care | Survival/Health wound-care action; does not imply treatment success. |
+| item.medical.general | tag.medical.general_illness | medical_care | Survival/Health general-illness treatment only; never infection cure. |
+| item.medical.special.infection | tag.medical.infection_treatment | medical_care | Infection state machine only; exact entitlement/primary-fallback rule remains authoritative. |
+| item.tool.medical.kit | tag.medical.caregiver_equipment | medical_care | Treatment readiness/equipment check; does not certify doctor eligibility. |
+| item.material.wood.raw | tag.material.wood.raw | materials_components | Crafting/Economy material input; requires processing where recipe demands processed wood. |
+| item.material.wood.processed | tag.material.wood.processed | materials_components | Crafting/Construction material input. |
+| item.material.metal.scrap | tag.material.metal.salvage | materials_components | Economy salvage classification; not a direct processed-component substitute. |
+| item.material.metal.component | tag.material.metal.component; tag.repair.material.metal | materials_components | Crafting/module/device repair inputs where exact profiles list it. |
+| item.material.fastener | tag.material.fastener; tag.repair.material.fastener | materials_components | Crafting/Construction assembly and repair input. |
+| item.material.textile | tag.material.textile; tag.repair.material.textile | materials_components | Gear/module repair input only where the exact target profile lists it. |
+| item.material.glass | tag.material.glass; tag.repair.material.glass | materials_components | Vehicle/device repair only where the owning profile lists it. |
+| item.material.electrical | tag.material.electrical; tag.repair.material.electrical | materials_components | Device/vehicle repair compatibility; no generic substitution. |
+| item.material.mechanical | tag.material.mechanical; tag.repair.material.mechanical | materials_components | Tool/device/module/vehicle repair where exact profile lists it. |
+| item.material.fuel | tag.material.fuel; tag.vehicle.fuel_input | materials_components | Vehicle fuel transfer and recipe fuel input only under exact quantity/source rules. |
+| item.material.lubricant | tag.material.lubricant; tag.repair.maintenance_lubricant | materials_components | Maintenance/repair input where exact recipe/profile lists it. |
+| item.tool.hand.general | tag.tool.capability.general_hand; tag.tool.repair_eligible | tools_field_equipment | Crafting/Construction hand-work readiness and supported repair target. |
+| item.tool.cutting | tag.tool.capability.cutting; tag.tool.repair_eligible | tools_field_equipment | Cutting actions only where owner action explicitly requires this tool. |
+| item.tool.fastening | tag.tool.capability.fastening; tag.tool.repair_eligible | tools_field_equipment | Fastening/assembly capability where explicitly required. |
+| item.tool.agriculture | tag.tool.capability.agriculture; tag.tool.repair_eligible | tools_field_equipment | Basic agricultural actions; does not bypass plot/input/labor rules. |
+| item.weapon.melee.improvised | tag.combat.weapon.melee; tag.combat.weapon.role.improvised | weapons_ammunition | Combat profile resolution; exact WPN_MELEE_IMPROVISED remains authoritative. |
+| item.weapon.melee.utility | tag.combat.weapon.melee; tag.combat.weapon.role.utility; tag.tool.capability.dual_use | weapons_ammunition | Combat and declared utility-work profile share one physical condition record. |
+| item.weapon.melee.purpose | tag.combat.weapon.melee; tag.combat.weapon.role.purpose_built | weapons_ammunition | Combat profile resolution; exact WPN_MELEE_PURPOSE remains authoritative. |
+| item.weapon.firearm.compact | tag.combat.weapon.firearm; tag.combat.weapon.role.compact | weapons_ammunition | Combat profile resolution; exact WPN_FIREARM_COMPACT remains authoritative. |
+| item.weapon.firearm.long | tag.combat.weapon.firearm; tag.combat.weapon.role.long | weapons_ammunition | Combat profile resolution; exact WPN_FIREARM_LONG remains authoritative. |
+| item.ammo.compact | tag.combat.ammunition; tag.combat.ammunition.family.compact | weapons_ammunition | Combat compatibility lookup; weapon record validates exact accepted family. |
+| item.ammo.long | tag.combat.ammunition; tag.combat.ammunition.family.long | weapons_ammunition | Combat compatibility lookup; weapon record validates exact accepted family. |
+| item.gear.clothing.weather | tag.equipment.clothing; tag.equipment.thermal_layer | clothing_protection | Equipment/Survival exposure input; visual appearance alone grants no protection. |
+| item.gear.footwear | tag.equipment.footwear | clothing_protection | Equipment/Movement profile where explicitly supported. |
+| item.gear.gloves | tag.equipment.gloves | clothing_protection | Equipment/Hazard profile only where explicitly authored. |
+| item.gear.head.protective | tag.combat.protection.head; tag.equipment.protective_gear; tag.repair.target.gear | clothing_protection | Combat protection and RCP_GEAR_REPAIR_01 target compatibility. |
+| item.gear.body.protective | tag.combat.protection.body; tag.equipment.protective_gear; tag.repair.target.gear | clothing_protection | Combat protection and RCP_GEAR_REPAIR_01 target compatibility. |
+| item.gear.carry.pack | tag.equipment.carry_capacity | clothing_protection | Inventory/Character capacity while equipped and usable; own weight still counts. |
+| item.utility.battery | tag.utility.power_cell | utility_access_information | Device power/charge input only where an exact device profile consumes it. |
+| item.utility.light.portable | tag.utility.device.light; tag.utility.repair_target.diagnosed_fault | utility_access_information | Utility function and RCP_WORKSHOP_REPAIR_01 only for declared compatible faults. |
+| item.utility.communication.local | tag.utility.device.local_communication; tag.utility.repair_target.diagnosed_fault | utility_access_information | Local communication function and diagnosed fault repair; no network coverage implied. |
+| item.utility.key.access | tag.access.physical_key | utility_access_information | Access system resolves exact target/lock identity; possession does not grant unrelated access. |
+| item.document.field.record | tag.information.physical_record | utility_access_information | Quest/Character evidence custody; reading/learning is a separate KnowledgeState action. |
+| item.agriculture.seed.batch | tag.agriculture.planting_input; tag.agriculture.seed_batch | agriculture_animal | Agriculture validates crop metadata, plot, season and batch provenance before planting. |
+| item.agriculture.compost | tag.agriculture.soil_amendment | agriculture_animal | RCP_COMPOST_PLOT_01 and Agriculture plot preparation only. |
+| item.animal.feed | tag.husbandry.feed_input | agriculture_animal | Husbandry validates group compatibility, quantity and care schedule. |
+| item.animal.product.egg | tag.food.consumable; tag.food.perishable; tag.husbandry.production_output; tag.survival.hunger_input | agriculture_animal | Husbandry output and Survival consumption; batch safety/freshness remain authoritative. |
+| item.animal.product.milk | tag.food.consumable; tag.food.perishable; tag.husbandry.production_output; tag.survival.hunger_input | agriculture_animal | Husbandry output and Survival consumption; batch safety/freshness remain authoritative. |
 
 #### 6.15.1 Canonical functional-tag vocabulary — PROPOSED
 
@@ -1276,6 +1289,8 @@ The existing specialist documents are the authoritative versioned data sheets fo
 Each owning source must retain revision, owner, approval status, authority and validation status. Proposed data remains Proposed until approved through project governance. Do not combine all balance numbers into this catalog or silently fork a second source of truth.
 
 
+
+## 19. Remaining content and production tasks
 
 - Review the 50-definition proposed full-game roster and approve/revise it at the final Product Owner review.
 - Run prototype/loadout tests against the proposed Section 6.12 weights/stacks and Section 8.2 wear thresholds; static sanity checks are recorded in §6.12. Retain condition only on the selected item families.
