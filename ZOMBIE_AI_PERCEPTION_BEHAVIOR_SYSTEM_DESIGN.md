@@ -177,7 +177,7 @@ Vegetation and environmental cover should reduce the quality or continuity of vi
 
 Sound events should be emitted by their source systems and carry a compact description:
 - Source position.
-- Event category (for example: footstep, sprint, impact, gunshot, engine, alarm, environmental breakage).
+- Event category (for example: footstep, fast movement, impact, gunshot, engine, alarm, environmental breakage). A distinct Run/Sprint category is conditional on separate movement-capability approval.
 - Relative intensity band.
 - Event time.
 - Optional propagation/occlusion context where supported.
@@ -185,7 +185,7 @@ Sound events should be emitted by their source systems and carry a compact descr
 The zombie perception system evaluates whether an event is audible under the current conditions. It should not require full acoustic ray tracing or a complex simulation for every surface.
 
 Approved sound relationships:
-- Walking and running produce different footstep noise.
+- Walking and fast movement produce different footstep noise; any distinct Run/Sprint mode remains conditional on separate approval.
 - Ground surfaces alter footstep noise.
 - Stealth movement minimizes but does not eliminate footstep noise.
 - Fatigue and injury do not directly change footstep sound.
@@ -636,7 +636,7 @@ All unapproved numeric parameters must be tuned through controlled prototypes. R
 - Darkness, lighting, and supported weather variations.
 
 ### 16.2 Auditory tests
-- Walk versus run on representative surfaces.
+- Walk versus fast movement on representative surfaces; test a distinct Run/Sprint mode only if it is separately approved.
 - Stealth movement at close and farther distances.
 - Footstep events with and without relevant obstruction.
 - Repeated impacts, gunshots, engine noise, and vehicle alarm.
