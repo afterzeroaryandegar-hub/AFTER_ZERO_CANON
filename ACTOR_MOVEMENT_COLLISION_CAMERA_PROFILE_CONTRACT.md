@@ -173,3 +173,96 @@ A test may be marked NOT APPLICABLE only with a recorded reason. No test is cons
 - No room, portal, graph JSON, building count, MVP scope or approved product rule is changed.
 - No Godot scene, physics shape, navigation mesh or runtime behavior is implemented by this document.
 - This contract is a proposed design/QA specification. All numeric profiles and blockout tests remain open until owned, versioned and validated.
+
+
+## 11. Initial numerical tuning hypothesis — PROPOSED / NOT CANON
+
+This section supplies a practical first-prototype starting point so movement, blockout and camera tests can be planned. Every value below is a **tuning hypothesis**, not an approved product rule, final physical specification, or evidence of runtime implementation. The profile owner may revise it after controlled testing. Do not use these values to freeze building dimensions before collision and traversal validation.
+
+### 11.1 Candidate starting values
+
+| Parameter | Player | Zombie (functional) | Survivor NPC | Candidate rationale / status |
+|---|---:|---:|---:|---|
+| Standing collision height | 1.78 m | 1.78 m | 1.75 m | Initial human-scale capsule hypothesis; validate against final body proportions and headroom |
+| Horizontal collision radius | 0.34 m | 0.36 m | 0.34 m | Allows readable separation without oversized corridor demand; validate at doors and crowd contact |
+| Normal walk / shuffle speed | 1.45 m/s | 0.65 m/s | 1.35 m/s | Zombie remains clearly slower than a walking survivor; no zombie run state |
+| Fast player movement | 2.15 m/s | Not supported | Not specified | Treat as fast walk, not a sprint mechanic; Product Owner decision still required before MVP inclusion |
+| Stealth player movement | 0.90 m/s | Not applicable | Not specified | Slower movement supports the existing stealth/noise trade-off |
+| Acceleration | 7.0 m/s² | 3.0 m/s² | 6.0 m/s² | Responsive player control; heavier, less reactive zombie onset |
+| Braking deceleration | 9.0 m/s² | 4.0 m/s² | 8.0 m/s² | Test stopping distance near doors, fixtures and attack ranges |
+| Maximum turn rate | 540°/s | 240°/s | 420°/s | Responsive player orientation; slower zombie turn supports readable threat approach |
+| Step-up candidate | 0.22 m | 0.18 m | 0.20 m | Must not imply vaulting or climbing; test only ordinary walkable thresholds |
+| Maximum walkable slope | 30° | 25° | 28° | Conservative initial traversal envelope; validate ascent, descent and lateral stability |
+
+The zombie impaired movement rule remains the already-authored multiplier: at 1–50 HP, apply 0.80 to its current valid movement speed. On the 0.65 m/s starting hypothesis this yields 0.52 m/s; this arithmetic example does not establish a new damage rule. Further capability loss remains tied to explicit supported damage states.
+
+### 11.2 Initial test ranges
+
+Use these bounded ranges for the first controlled tuning pass; do not silently widen them to make a scene pass:
+
+| Parameter | Initial exploration range |
+|---|---:|
+| Player standing height | 1.70–1.85 m |
+| Player collision radius | 0.30–0.38 m |
+| Zombie standing height | 1.70–1.90 m |
+| Zombie collision radius | 0.32–0.42 m |
+| Player walk speed | 1.30–1.60 m/s |
+| Player fast movement speed | 1.90–2.35 m/s |
+| Player stealth speed | 0.75–1.00 m/s |
+| Zombie shuffle speed | 0.50–0.75 m/s |
+| Survivor walk speed | 1.20–1.50 m/s |
+| Player acceleration | 5.0–8.0 m/s² |
+| Player braking deceleration | 7.0–10.0 m/s² |
+| Player turn rate | 420–600°/s |
+| Zombie turn rate | 180–300°/s |
+| Step-up | 0.15–0.25 m |
+| Walkable slope | 20–30° |
+
+These ranges are for sensitivity testing, not a guarantee that every combination is physically or visually acceptable. Test a small representative set rather than exhaustively combining every endpoint.
+
+### 11.3 Camera starting hypothesis
+
+| Parameter | Initial candidate | Exploration range | Status |
+|---|---:|---:|---|
+| Perspective vertical FOV | 50° | 45–55° | Proposed; technical architecture currently identifies perspective Camera3D as the first comparison baseline |
+| Follow distance | 9.0 m | 7.0–12.0 m | Proposed |
+| Camera elevation above horizontal | 42° | 35–50° | Proposed |
+| Follow smoothing time constant | 0.18 s | 0.12–0.30 s | Proposed; avoid input-lag sensation |
+| Rotation | Full 360° | Fixed by current design direction | Existing direction; numeric speed/sensitivity still tunable |
+
+The camera numbers are an initial visual-test setup only. They must be checked in open streets, small rooms, doorways, multi-floor interiors and against imminent threats. If perspective distortion at the near/far range harms navigation readability, compare the orthogonal presentation already permitted as a configurable visual test; do not silently replace the approved camera identity.
+
+### 11.4 Derived movement checks
+
+At the candidate player walk speed (1.45 m/s), fast movement speed (2.15 m/s), stealth speed (0.90 m/s), and zombie shuffle speed (0.65 m/s):
+- Fast movement is approximately 1.48× walk speed.
+- Stealth movement is approximately 0.62× walk speed.
+- Zombie shuffle is approximately 0.45× player walk speed and 0.30× fast movement speed.
+- The zombie remains slower than the player in all currently proposed player movement modes; this is a balance hypothesis and must be tested in pursuit scenarios with obstacles, turns and fatigue/encumbrance modifiers that are actually in scope.
+
+For an idealized constant-speed 10 m unobstructed route, the corresponding travel-time estimates are about 6.9 s (player walk), 4.7 s (fast movement), 11.1 s (stealth), and 15.4 s (zombie shuffle). These are arithmetic planning examples only; they exclude acceleration, braking, turning, path detours, attack wind-up, collision and frame-time effects.
+
+### 11.5 Performance-aware first prototype
+
+The reference target remains the QA plan's i3-1005G1 / approximately 4 GB RAM / Intel UHD machine, with 40 FPS minimum and 50 FPS preferred. This implies a 25 ms frame budget at 40 FPS and a 20 ms frame budget at 50 FPS. The target resolution/settings combination must be recorded; 1080p is not mandatory.
+
+For the first movement/camera prototype:
+- Use the existing architecture baseline: player and zombie roots are `CharacterBody3D`; movement and collision remain root-owned.
+- Use code-driven movement with animation presentation; do not add root-motion dependency.
+- Keep the MVP neighborhood as one authored connected scene; do not add world streaming or procedural city simulation.
+- Keep initial MVP zombie avoidance/crowd simulation disabled unless measured collision/navigation tests demonstrate it is required.
+- Use the existing controlled perception interval and physics navigation update; do not add per-render-frame global searches.
+- Profile one player, one zombie, then a small controlled encounter and the representative route; record frame-time distribution, memory and settings, not only average FPS.
+- Do not set a full-product memory budget or maximum actor count without representative profiling.
+- A movement/camera scene passing does not prove the full game meets 40/50 FPS.
+
+### 11.6 Decision gates and unresolved approvals
+
+1. **Movement prototype gate:** compare the candidate player walk/fast/stealth speeds and zombie shuffle speed over a measured route with repeatable start/stop/turn trials.
+2. **Threat fairness gate:** verify that the slow zombie remains threatening through positioning, sound, numbers and environmental pressure without needing to run. If the player can trivially disengage in every representative encounter, tune encounter composition and route constraints before changing zombie identity.
+3. **Traversal gate:** test the candidate collision capsules through the narrowest authored doorway, corridor, corner, threshold and interaction approach. Only after this may the building team derive provisional clearances.
+4. **Camera gate:** evaluate the proposed FOV/distance/elevation across the full 360-degree rotation, indoors/outdoors, and at the intended display resolution.
+5. **Performance gate:** capture warm and cold runs on the actual reference laptop with the exact build, resolution, settings, actor counts, route and frame-time distribution.
+6. **Product Owner gate:** any proposal to make fast movement a formal run/sprint ability, add crouch/crawl/vault/jump, change zombie locomotion identity, or alter MVP scope requires explicit approval.
+
+Until these gates are completed, every value in §11 remains **PROPOSED / NOT CANON**. The numeric-freeze gate in §7 remains in force.
