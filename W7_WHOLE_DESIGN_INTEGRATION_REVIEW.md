@@ -1894,3 +1894,11 @@ No discrepancy was found in these targeted counts and alias dispositions. The ca
 
 **W7.1 remains 2/3.** The full paragraph-level authority/reference sweep and full stable-ID use-site classification remain open. W7.5 remains 2/3 pending independent closure audit. No Canon or MVP approval is implied.
 
+
+
+## 123. W7.1 Audit reference-integrity correction — partial
+
+The Full Game Design Completion Audit's explicit numbered section references were checked against the target headings. The pass found two invalid references to Vehicle §3.2 in Audit §§53 and 55; the Vehicle source has §3.1 but no §3.2. Both citations were corrected to §3.1, preserving the valid adjacent references to Vehicle §§12–13 and §15. The remaining checked Audit section references resolved to existing target headings.
+
+This is a concrete reference-integrity correction, not closure of the full 56-file authority/ID-use sweep. W7.1 remains 2/3; W7.5 remains 2/3; no score change, Canon approval or MVP change.
+
