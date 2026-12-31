@@ -3,7 +3,7 @@
 - Status: **PROPOSED DOCUMENTATION AUDIT — NOT CANON**
 - Audit date: 2026-12-31
 - Scope: camera readability, 360-degree rotation/zoom, wall/roof/partition/prop occlusion, multi-floor presentation, day/night and weather lighting, threat/interactable contrast, visual/gameplay visibility separation, and target-hardware rendering constraints across all 18 building archetypes.
-- Sources: `ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md` §6 and §11; `ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md` §§5, 6.2, 13–15; `BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md` §§10.1–10.18, 18.10–18.13 and §10.26; `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md` §9; `TECHNICAL_ARCHITECTURE.md` §§5–6; `WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md` §§2–5 and §9; `UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md` §§11–12; `building_graph_and_module_anchor_catalog_full_game_v1.proposed.json`; QA plan §13.5.
+- Sources: `ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md` §6 and §11; `ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md` §§5, 6.2, 13–15; `BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md` §§10.1–10.18, 18.10–18.14, §§10.26–10.27 and §10.31; `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md` §9; `TECHNICAL_ARCHITECTURE.md` §§5–6; `WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md` §§2–5 and §9; `UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md` §§11–12; `building_graph_and_module_anchor_catalog_full_game_v1.proposed.json`; QA plan §13.5.
 - Evidence class: static cross-document and graph-catalog review. No scene, image, render capture, lighting bake, occlusion group, camera rig, AI perception or runtime behavior was executed or inspected.
 
 ## 1. Executive findings
