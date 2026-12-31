@@ -3,7 +3,7 @@
 - Status: **PROPOSED DOCUMENTATION AUDIT — NOT CANON**
 - Audit date: 2026-12-31
 - Scope: camera readability, 360-degree rotation/zoom, wall/roof/partition/prop occlusion, multi-floor presentation, day/night and weather lighting, threat/interactable contrast, visual/gameplay visibility separation, and target-hardware rendering constraints across all 18 building archetypes.
-- Sources: `ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md` §6 and §11; `ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md` §§5, 6.2, 13–15; `BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md` §§10.1–10.18, 18.10–18.13 and §10.26; `TECHNICAL_ARCHITECTURE.md` §§5–6; `WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md` §§2–5; `building_graph_and_module_anchor_catalog_full_game_v1.proposed.json`; QA plan §13.
+- Sources: `ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md` §6 and §11; `ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md` §§5, 6.2, 13–15; `BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md` §§10.1–10.18, 18.10–18.13 and §10.26; `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md` §9; `TECHNICAL_ARCHITECTURE.md` §§5–6; `WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md` §§2–5 and §9; `UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md` §§11–12; `building_graph_and_module_anchor_catalog_full_game_v1.proposed.json`; QA plan §13.5.
 - Evidence class: static cross-document and graph-catalog review. No scene, image, render capture, lighting bake, occlusion group, camera rig, AI perception or runtime behavior was executed or inspected.
 
 ## 1. Executive findings
@@ -123,10 +123,10 @@ Use a bounded scenario set rather than testing every possible combination:
 - **L3 — night with authored practical lights:** local light pools, dark corners, player/threat readability and plausible light-source placement.
 - **L4 — dark interior / lit exterior:** entering and exiting; avoid sudden exposure changes or crushed interior silhouettes.
 - **L5 — rain / wet surfaces:** reflected highlights must not erase floor/portal boundaries or interactable shape.
-- **L6 — fog / reduced atmospheric visibility:** world visibility presentation must agree with Environment/AI ownership; local indoor geometry must not receive an unjustified fog blanket.
+- **L6 — fog / smoke / reduced atmospheric visibility:** world visibility presentation must agree with Environment/AI ownership; dense smoke may limit or fully block zombie visual detection under the Environment/AI rules, while fog and heavy rain reduce detection. Local indoor geometry must not receive an unjustified fog/smoke blanket; rendering density must not independently set AI detection.
 - **L7 — mixed interior/exterior occlusion:** camera rotation through doors/windows and building overlaps while lighting contexts change.
 
-Use pairwise or risk-based combinations. Do not create a combinatorial explosion of weather, time, room, material and camera settings. Prioritize night + interior practical lights, dusk + backlighting, rain + reflective ground, fog + exterior approach, and a dark-to-lit threshold.
+Use pairwise or risk-based combinations. Do not create a combinatorial explosion of weather, time, room, material and camera settings. Prioritize night + interior practical lights, dusk + backlighting, rain + reflective ground, fog + exterior approach, dense smoke + partially enclosed/interior sightlines, and a dark-to-lit threshold.
 
 Readability acceptance must use value, silhouette, shape, edge, posture, iconography and placement together. Do not rely on color alone, red/green distinction, bloom outlines or a universal post-process filter. Darkness creates atmosphere but must not require pixel-perfect inspection.
 
@@ -197,7 +197,7 @@ A screenshot alone cannot prove AI perception, collision, navigation, interactio
 - Occlusion: correct smallest useful semantic group; no flicker/residue; no unrelated room reveal; no change to collision, navigation, AI line of sight, sound or discovery.
 - Multi-floor: only authored floor IDs are shown; player and threat floor identity remains legible; stair/landing continuity is preserved; no fade-based physical bypass.
 - Lighting: daylight, dusk, night, dark interior, rain and fog scenarios preserve gameplay hierarchy and fair threat readability.
-- Accessibility: critical distinctions do not depend on color alone; avoid mandatory excessive bloom, motion blur or full-screen distortion.
+- Accessibility: critical distinctions do not depend on color alone; avoid mandatory excessive bloom, motion blur or full-screen distortion. Camera shake, motion blur, camera sensitivity/smoothing and flashing/lightning comfort controls must follow the UX specification; proposed defaults/options are not promises of implementation until tested.
 - Performance: local/distant lighting tiers and fallback are measured on target hardware; no unsupported FPS claim.
 - Ownership: Camera/Presentation, Environment, AI, Interaction, Building/Access, Navigation and Audio retain separate authoritative responsibilities.
 
