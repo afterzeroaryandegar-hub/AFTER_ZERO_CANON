@@ -5667,3 +5667,30 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Status:** active work may continue; this is a checkpoint, not a pause instruction.
 
+
+
+### Checkpoint CY — W7 ledger section-reference validation and correction (2026-12-31)
+
+**Verified branch HEAD immediately before this checkpoint sequence:** 7bef03153643e1daf74cd9335314cff304360c91. The Audit update was then committed as b764d7221e3367f11343370a13cffe4aa218eeca.
+
+**Work completed since Checkpoint CX:**
+- Reviewed the current W7 criterion table and confirmed the three withheld points remain W4.2 2/3, W7.1 2/3 and W7.5 2/3.
+- Audited 166 extracted section-reference occurrences in W7 §118. Three `BIBLE.md` regex hits were false fragments of `AUDIO_MUSIC_SOUNDscape_BIBLE.md`; 163 references resolved to 43 actual target Markdown files.
+- Confirmed 156 numbered-section reference occurrences resolve to existing numbered headings.
+- Found seven apparent section references to unnumbered whole-document authorities: DECISIONS.md, MVP.md, README.md and ROADMAP.md. Corrected W7 §118 to cite these as entire documents rather than nonexistent numbered sections.
+- Checked 41 additional explicit section-reference occurrences across 16 specialist/owner documents; no unresolved target section was found in that subset.
+- Added Audit §119 with the method, results and limits. No Canon, product scope, MVP or save-schema change.
+
+**Commits created:**
+- W7 ledger correction: 7bef03153643e1daf74cd9335314cff304360c91
+- Audit §119: b764d7221e3367f11343370a13cffe4aa218eeca
+- This recovery checkpoint: pending this commit.
+
+**Validation boundary:** the W7 §118 numbered references and selected owner-source references were checked. The full 56-file paragraph-level authority/reference sweep, every plain-text anchor, every Markdown link anchor and every stable-ID use site remain open. The Python validator still has not been executed on a local checkout; no runtime or implementation validation is claimed.
+
+**Score/status:** unchanged at **97/100 documented design coverage**. W4.2 2/3; W7.1 2/3; W7.5 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%.
+
+**Exact next action:** continue the remaining registered-source and ID-use sweep across all 56 Markdown files, reconcile only proven discrepancies, then arrange a real repository checkout for full validator execution. Keep W4.2 typed per-entry/placement evidence and W7.5 independent closure as separate gates.
+
+**Status:** active work may continue; this is a checkpoint, not a pause instruction.
+
