@@ -5694,3 +5694,28 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Status:** active work may continue; this is a checkpoint, not a pause instruction.
 
+
+
+### Checkpoint CZ — Audit section-reference correction (2026-12-31)
+
+**Verified branch HEAD immediately before this checkpoint sequence:** 803644bf4ca75f416e59d15728c92256ec50799c; Audit §120 was committed as 762c0e203972a5680c418c57fd3f24410215081a.
+
+**Work completed since Checkpoint CY:**
+- Checked 32 explicit section-reference occurrences across FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md, PRODUCTION_READINESS_AND_REMAINING_WORK_REPORT.md and SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md against nine target documents; all resolved.
+- Checked 110 explicit section-reference expressions in FULL_GAME_DESIGN_COMPLETION_AUDIT.md. The 109 references to actual target files were compared against their headings; one `BIBLE.md` token was a parser fragment of AUDIO_MUSIC_SOUNDscape_BIBLE.md.
+- Found two invalid references to Vehicle §3.2 in Audit §§53 and 55. The Vehicle document has §3.1 but no §3.2. Corrected both citations to §3.1 while retaining their valid adjacent source sections.
+- Added Audit §120 and W7 §123 to record the finding, correction and limits. No Vehicle design rule, Canon, MVP or product scope changed.
+
+**Commits created:**
+- Audit §120: 762c0e203972a5680c418c57fd3f24410215081a
+- W7 §123: 803644bf4ca75f416e59d15728c92256ec50799c
+- This recovery checkpoint: pending this commit.
+
+**Validation boundary:** selected explicit section references in W7 §118, the Audit, the roster, production-readiness report, specialist register and 16 owner-source documents have been checked. This is not yet the exhaustive 56-file paragraph-level authority/ID-use audit. The Python validator still has not been executed against a local checkout; runtime, balance, persistence and production tests are not claimed.
+
+**Score/status:** unchanged at **97/100 documented design coverage**. W4.2 2/3; W7.1 2/3; W7.5 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%.
+
+**Exact next action:** continue the remaining 56-file authority/ID/state-transition sweep, then execute the focused validator on an actual repository checkout and pursue W7.5 independent closure. Keep W4.2 per-entry typed data/placement evidence separate.
+
+**Status:** active work may continue; this is a checkpoint, not a pause instruction.
+
