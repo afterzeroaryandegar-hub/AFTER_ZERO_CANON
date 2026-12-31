@@ -3941,3 +3941,12 @@ A targeted endpoint review enumerated the explicit Markdown section citations in
 Confirmed corrections from this reference pass are recorded in §§164–168: no numbered §0 exists in the MVP vertical-slice brief; the documentation guide's audio listing is §2, Stage G rather than §4.2; the timeline continuity gate is §15 rather than colliding with its date-record §9.1; the Audit's historical merged progress headings and other source documents had ambiguous repeated numeric heading identities; and the Save/Load/W7 citations now resolve to unique §9.4 and §11.3 targets. The full 62-file heading-identity rescan reports no remaining duplicate numeric heading key.
 
 Range citations in this pass were checked at their stated endpoints. This does not assert that every intermediate subsection in each range exists, nor that every explicit citation or paragraph-level use-site in all 62 documents has been fully reviewed. A broader source-owner/use-site assurance pass remains open. No Canon, MVP, owner, gameplay numeric, content ID or save schema changed. No runtime or production test was executed.
+
+
+## 170. Specialist-source section-reference endpoint sweep — narrative, systems, building and production (2026-12-31)
+
+A further current-branch pass extracted explicit cross-document section citations from the narrative/identity documents; economy, agriculture, crafting, faction, combat and vehicle specifications; the ownership matrix, item framework and Save/Load; the building blockout/camera/fixture/portal audits and their owner sources; and the production, QA, UX, specialist-register and world/environment documents.
+
+The checked target endpoints resolve in the current branch, including World Simulation §§12.1–12.2 after shipment-subheading disambiguation, World District §§13.1–13.2 and 14.2, World Timeline §15, Matrix §5.10, Faction Simulation §3.3.1/§14.4, Progression §11.5, Economy §7.1.2/§17.6, Crafting §11.2.2/§11.2.8/§11.2.10/§11.6, Agriculture §6.4.1–§6.4.4/§8.3.1–§8.5.3, Building Catalog §10.1–§10.31/§18.9–§18.14, Actor Profile §§5–7/11, UX §§2.2/3.2/4/8.3/9/11–14, Save/Load §§3–6.6/8–11.3, and QA §13.6. No further missing target endpoint was identified in this sweep.
+
+Range citations were checked by their start and end headings, not by proving every intermediate subsection. This pass is reference-structure assurance, not full semantic paragraph/use-site review. W7.5 remains open. No Canon, MVP, owner, gameplay numeric, content ID or save schema changed. No runtime or production test was run.
