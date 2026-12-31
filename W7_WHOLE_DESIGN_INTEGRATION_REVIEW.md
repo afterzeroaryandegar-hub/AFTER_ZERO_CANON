@@ -1827,7 +1827,7 @@ This ledger records the specific source/target comparisons completed in the curr
 | 20 core/owner documents in the current reference scan | Referenced files and numbered headings | Exact explicit file/section references checked | 34 explicit FILE.md section references resolved. Full 56-file plain-text and anchor sweep remains open. | Director / integration owner |
 
 | DIALOGUE_CONVERSATION_BIBLE.md §§12.1–12.4 | Identity Contract §3.2; Narrative/Quest/Character owners | Exact dialogue asset/node/line/choice ID ownership | CONV/NODE/LINE/CHOICE/INFO/MEM/RUMOR are proposed language-neutral content IDs; the sample schema tokens are illustrative only, not an active dialogue roster or persistent world state. No active dialogue production roster is claimed. | Dialogue + Narrative |
-| WORLD_TIMELINE_TRUTH_LEDGER.md §§3–5, 9 | Identity Contract §3.2; Narrative/World owner boundaries | Exact timeline-period versus truth-record identity | Seven T-* timeline anchors and 15 TR-* truth records were found; truth class/provenance remains separate from runtime quest/event instance IDs. Cross-check of every TR reference/use remains open. | Narrative / World Truth |
+| WORLD_TIMELINE_TRUTH_LEDGER.md §§3–5, 9 | Identity Contract §3.2; Narrative/World owner boundaries | Exact timeline-period versus truth-record identity | Seven T-* timeline anchors and 15 TR-* truth records were found; truth class/provenance remains separate from runtime quest/event instance IDs. The complete exact-ID sweep across all 62 root Markdown files and 5 non-Markdown artifacts is recorded in §173; every literal TR-### occurrence is classified. No authored downstream content consumes a concrete TR ID; narrative family-level consumer integration remains open. | Narrative / World Truth |
 | ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md §§16–16.2 | Identity Contract §3.2; Combat §18.3; World/Building and domain state owners | Exact asset identity versus gameplay authority | 20 Proposed art asset IDs are unique in the current manifest. Asset IDs/revisions are not gameplay IDs or save records; all remain UNASSIGNED_NOT_SHIP pending files, rights, import and performance evidence. | Art / Animation |
 | AUDIO_MUSIC_SOUND_DESIGN_BIBLE.md §9; AUDIO_MUSIC_SOUNDscape_BIBLE.md §17–17.1 | Matrix §9.1 Audio; Save/Load §4 Audio; Zombie AI §15.2 | Exact audio source/presentation/stimulus owner boundary | Legacy overview and current soundscape agree that audio renders events; Zombie AI owns hearing, source owners emit stimulus once, and playback is not gameplay save state. No audio asset-ID roster exists in these sources. | Audio + Zombie/AI |
 | PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md §§15–15.5 | Matrix §9.1 Character/Progression; Save/Load §4 and typed owner record | Exact character-held skill/knowledge writer | Character/Progression owns SkillState and personal KnowledgeState; Social/private memory, institutional records and faction beliefs remain separate. Learning event replay is idempotent; full field-level event/cursor schema remains open. | Character/Progression |
@@ -2517,3 +2517,29 @@ No correction required. No namespace, ID, alias, migration, Save schema, catalog
 ### Disposition
 
 **W7.5 remains OPEN at 2/3; documented design coverage remains 99/100.** The 62/62 paragraph-level assurance is accepted as complete evidence for source-document review, but the remaining use-site and citation-endpoint ledger is not yet exhaustive enough to award the final point. Do not infer 100/100 from the file count. Next bounded work: close the remaining stable-ID family and consumer/use-site mappings, beginning with the TR-* truth records and narrative-content IDs, then complete a current-package citation-endpoint reconciliation. This is documentation-only work. No Canon, MVP, gameplay, numeric balance, save schema, migration or implementation authorization changes. No Python, Godot, runtime, simulation, playtest or production validation was run.
+
+
+## 173. W7.5 truth-record ID ownership and exact-use-site sweep (2026-12-31)
+
+### Scope and method
+
+Scanned the complete current root inventory: all 62 Markdown files plus the five non-Markdown root artifacts (four Proposed JSON exports and the Python crosswalk validator) for literal `TR-###` identifiers. Separately inspected the owning Truth Ledger, Identity Contract §3.2, Narrative & Content Bible §13, GDD, DECISIONS and OPEN_QUESTIONS. This is a static text/use-site audit; it does not assert that a runtime truth-record system exists.
+
+### Exact occurrence classification
+
+- `WORLD_TIMELINE_TRUTH_LEDGER.md` owns the complete 15-record set, `TR-001` through `TR-015`; no identifier is missing, duplicated or unregistered within the owner ledger.
+- The only additional literal exact-ID occurrence in the current root package is `TR-015` in `FULL_GAME_DESIGN_PROGRESS_AND_RECOVERY.md`, where it is a historical status reference, not a downstream authored-content dependency.
+- No other Markdown or non-Markdown root artifact contains a literal `TR-###` reference. `CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md` §3.2 and `NARRATIVE_CONTENT_BIBLE.md` §13 declare the generic `T-*` / `TR-*` family and its provenance boundary; they do not instantiate or consume a concrete record ID.
+- Therefore the current package has no unowned, ambiguous, alias, retired or dangling exact `TR-###` use-site. Authored narrative content has not yet populated exact truth-record references; that future consumer integration remains under the broader narrative content-level ID sweep and is not misreported as a completed dependency graph.
+
+### Source-owner corrections
+
+- `TR-008` remains CANON. Its source pointer is corrected from the non-authoritative status summaries `DECISIONS / OPEN_QUESTIONS` to `GDD.md` §9, specifically the approved zombie-species diversity decision. The canonical statement itself is unchanged.
+- `TR-014` was stale: it described the city/real-world geography as UNKNOWN and awaiting a decision, although approved `DECISIONS.md` D-014 already establishes a compact fictional city and explicitly removes any requirement for a real city, country or real-world location. The ledger now records that existing approved fact as CANON with D-014 as its source. This is source reconciliation, not a new product decision or scope change.
+- The owner ledger is now ordered sequentially from `TR-001` to `TR-015`. `TR-012` and `TR-013` remain UNKNOWN. `TR-015` remains PROPOSED and is not promoted to Canon.
+
+### Acceptance and boundary
+
+**TR-family exact-ID ownership and current-package use-site classification: PASS.** The broader W7.5 criterion is not closed: narrative content-level ID consumers beyond the truth-record family and exhaustive current-package citation endpoint reconciliation remain open. W7.5 therefore remains 2/3 and documented design coverage remains 99/100.
+
+No new truth, date, cause, origin, narrative event, quest, gameplay capability, MVP feature, save schema, migration or implementation authorization was created. No Python validator, Godot/runtime test, simulation, playtest or production validation was run.
