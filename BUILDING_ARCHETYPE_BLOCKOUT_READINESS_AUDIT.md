@@ -158,3 +158,14 @@ The per-archetype exploratory test IDs are registered in QA plan §13.2:
 - No room archetype, portal edge, stable ID, module binding, building count, dimension, actor profile, access rule, MVP scope or Canon decision was changed.
 - No blockout, Godot/Python execution, collision/navigation bake, camera sweep, save/restore test, benchmark or runtime result is claimed.
 - The audit is a planning and traceability artifact; it does not promote any candidate to Approved or Production Ready.
+
+
+## 10. Optional node/edge integrity cross-check
+
+The graph JSON contains 17 optional room nodes across the 18 definitions:
+- 16 optional room nodes have matching incident portal edges that are also explicitly optional.
+- One optional room node, farmstead `utility`, has no incident edge and remains isolated.
+- The small service-office optional corridor is a paired variant: `office.a.corridor` and `corridor.office.b` must be instantiated together when office.b is present.
+- No other optional-node/edge pairing defect was identified in this pass.
+
+This check confirms authoring-reference pairing only. It does not establish physical access, clear width, safe egress or runtime navigation.
