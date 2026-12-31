@@ -3712,3 +3712,24 @@ Completed a static review of all 18 proposed building graph templates, all 98 po
 - Graph JSON was read but not modified; its content SHA remains `146e17c3910ab722e91e52d23a888e89a05f5385`.
 - No new exit, portal, room, key/tool requirement, door state, graph edge, stable ID, MVP requirement or Canon decision was introduced.
 - Documentation coverage remains **98/100**; W4.2 remains 2/3, W7.5 remains 2/3, W7.1 remains 3/3. No coverage increase is claimed without the missing runtime evidence.
+
+
+## 150. Fixture, interaction-anchor and module-placement readiness audit (2026-12-31)
+
+### Scope and source reconciliation
+- Reviewed fixture/container/interaction contract in `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md` §§11, 17 and 21; semantic anchor and binding registry §§18.9–18.14; technical interaction/save ownership; all 18 graph templates and all 20 module-anchor bindings.
+- Created `BUILDING_FIXTURE_INTERACTION_ANCHOR_AUDIT.md`, cross-referenced it from building brief §10.30, and registered proposed archetype/global QA coverage in QA plan §13.4.
+
+### Static findings
+- 20/20 exported module bindings remain Proposed.
+- 18 bindings have explicit candidate hosts and resolve to declared graph/local-key expressions, including the apartment stable-unit-key-qualified bedroom after representative namespace resolution.
+- 2 bindings are intentionally host-polymorphic: authored perimeter barrier segment and reinforced gate referencing an existing compatible portal.
+- No duplicate complete binding tuple was found.
+- All 18 placed-anchor ledger rows remain `EVIDENCE_NOT_LINKED`.
+- The semantic module-binding export is not a complete ordinary-fixture inventory. No placed fixture instances, transforms, footprints, approaches, clearances, capacity instances or linked geometry/interaction evidence were identified in the reviewed catalog.
+
+### QA and governance
+- Added 18 archetype cases `FIXTURE-ARCH-001` through `FIXTURE-ARCH-018` and 14 global cases `FIXTURE-GLOBAL-001` through `FIXTURE-GLOBAL-014` in QA plan §13.4.
+- No graph JSON, fixture/anchor key, module compatibility, capacity, transform, interaction radius, MVP boundary or Canon decision was changed.
+- No Godot/Python execution, placed-geometry inspection, interaction, container transaction, save/load or runtime test was performed.
+- Documentation coverage remains **98/100**; W4.2 remains 2/3, W7.5 remains 2/3, W7.1 remains 3/3. No evidence-based coverage increase is claimed.
