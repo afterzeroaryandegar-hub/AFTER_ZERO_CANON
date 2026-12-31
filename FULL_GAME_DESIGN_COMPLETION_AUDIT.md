@@ -3158,3 +3158,20 @@ The exact branch ref was resolved through Git's ref endpoint to commit `e7eaab66
 **Reproduction command from repository root:** `python validate_gdd_content_crosswalks.py .`. Run from a complete checkout at commit `e7eaab6637d05555707a0c54cd6238538ab82de4`; preserve the interpreter version, exact command, stdout, stderr and process exit code. If the checkout commit differs, first re-fetch and re-pin the validator and all 22 inputs before comparing results.
 
 **Status:** W4.2 = 2/3; W7.5 = 2/3; W7.1 = 3/3; total = **98/100 documented design coverage**. This manifest is traceability evidence only; no score, Canon, MVP, schema or approval state changes.
+
+
+## 130. Independent JSON export smoke-check — structure and selected reference parity only (2026-12-31)
+
+Using the exact four JSON inputs pinned in §129, all four files were fetched again from the active branch and parsed successfully as JSON. A separate read-only structural pass (not the Python validator) returned:
+
+- Declared and actual record counts match: items 50/50; recipes 9/9; construction modules 12/12; building graphs 18/18; module-anchor bindings 20/20.
+- Primary identity uniqueness: item IDs, recipe IDs, module IDs, graph IDs, building-definition IDs and binding keys are each unique within their respective export.
+- Every inspected record and binding status is `PROPOSED`; no approval promotion is implied.
+- All typed recipe input alternatives, output item references and target-item references resolve to the 50-item export.
+- All module installation-input item references resolve to the item export.
+- The 20 binding rows cover the 12-module roster; candidate host building references resolve to the 18-building graph roster.
+- All 18 bindings that carry an explicit `graph_id` resolve to an exported graph ID. Two bindings intentionally do not carry a direct graph ID; their source-expression/local-key semantics remain subject to the Python validator's source-table parity and local-key checks.
+
+**Scope limitation:** this smoke-check does not run the Python script, parse the 18 Markdown source tables, compare Markdown-to-JSON values, validate every nested schema/field, validate local graph keys against Markdown/graph nodes, or test runtime placement, geometry, capacities, localization, rights, owner acceptance or save/load. It is not a PASS for `validate_gdd_content_crosswalks.py`.
+
+**Disposition:** record this as preliminary machine-readable export integrity evidence only. W4.2 remains 2/3; W7.5 remains 2/3; W7.1 remains 3/3; total remains **98/100 documented design coverage**. No Canon, MVP, schema or Proposed/Approved status changes.
