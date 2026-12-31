@@ -3166,7 +3166,7 @@ A focused follow-up checked the apparent two-file audio naming collision against
 - `AUDIO_MUSIC_SOUND_DESIGN_BIBLE.md` explicitly labels itself a legacy overview, names `AUDIO_MUSIC_SOUNDscape_BIBLE.md` as the detailed controlling specification, and prohibits creating new requirements from the overview.
 - `AUDIO_MUSIC_SOUNDscape_BIBLE.md` is the registered specialist design document; it remains Proposed / not Canon.
 - `SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md` §2 lists only the Soundscape Bible as the specialist audio specification; its root inventory count includes one legacy audio overview for traceability.
-- `DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md` §4.2 and `README.md` link to the Soundscape Bible as the active detailed source.
+- `DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md` §2, Stage G and `README.md` link to the Soundscape Bible as the active detailed source.
 - The audit's audio-authority and soundscape-consolidation progress entry already records the reconciliation and explicitly designates the same authority relationship; its duplicated historical numeric prefix has been removed in this pass.
 
 The branch root listing independently returned 61 entries: 56 Markdown documents, four JSON exports and one Python validator. This matches the 56-Markdown inventory convention; the additional five non-Markdown files are not missing documents or unexplained duplicate Markdown sources.
@@ -3904,3 +3904,8 @@ A focused reference-integrity pass inspected current cross-document section cita
 - The matrix target §5.9, QA §13.6, Environment §7.7, Building Catalog §10.1/§10.28 and the six post-baseline source citations checked in this pass resolve to existing target headings. This is a targeted validation sample, not yet a claim that every explicit section reference in all 62 documents has been verified.
 
 No Canon, MVP, system owner, numeric gameplay value, content ID or save schema changed. No runtime or production tests were executed.
+
+
+## 165. Remaining explicit section-target correction — documentation reading-order guide (2026-12-31)
+
+The §4.2 citation to `DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md` in the audio-document authority spot-check was invalid: the guide has no §4.2 heading. The intended location is §2, Stage G — Player-facing presentation and release, whose ordered list names `AUDIO_MUSIC_SOUNDscape_BIBLE.md` as the active detailed audio source. The citation is corrected to §2, Stage G. This is a reference-only correction; the audio authority hierarchy and both audio documents remain unchanged.
