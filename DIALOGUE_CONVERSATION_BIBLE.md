@@ -1030,6 +1030,7 @@ A conversation is production-ready when:
 - Exit, interruption, and re-entry behavior are defined.
 - Death, absence, and role changes are covered.
 - Persistent effects are idempotent and survive save/load.
+- Every InformationGrant/InformationCheck resolves its exact target ID/version, registered identity family, typed information class, explicit recipient/holder scope, provenance and owner route; all required references pass the static content-identity validator, with optional fallbacks declared.
 - All text has stable localization keys.
 - RTL and supported language layouts pass in-context review.
 - VO and subtitle requirements are complete or explicitly out of scope.
