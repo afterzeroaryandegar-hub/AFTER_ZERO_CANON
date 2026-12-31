@@ -3547,7 +3547,7 @@ Established source-backed constraints recorded:
 - Animation is presentation, not movement authority; character mesh proportions remain separate from gameplay collision dimensions.
 
 ### Dimensional derivation and ownership
-The new contract defines actor profile fields, collision/navigation invariants, clearance derivations, camera-readability requirements, a numeric-freeze sequence, and 15 validation cases. It explicitly lists owner deliverables still missing: player and survivor envelopes, player movement limits, zombie base speed/envelope, supported impairment profiles, camera limits, and engine/physics scale parameters.
+The new contract defines actor profile fields, collision/navigation invariants, clearance derivations, camera-readability requirements, a numeric-freeze sequence, and 14 validation cases. It explicitly lists owner deliverables still missing: player and survivor envelopes, player movement limits, zombie base speed/envelope, supported impairment profiles, camera limits, and engine/physics scale parameters.
 
 Building brief §10.26 now points to this actor-profile contract as the prerequisite authority for numeric clearances. No unsupported metre values or movement parameters were invented.
 
