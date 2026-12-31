@@ -404,3 +404,13 @@ Specialist findings were adapted to AFTER ZERO's Canon, Godot 4.8, MVP boundary,
 - Non-blocking limitations: no independent screenshot/video capture; no long-session stability test; no GPU frame-time/utilization, thermal, or power telemetry. The performance result applies only to the minimal P0 blockout and is not generalized to production content or MVP.
 - Specialist method: sequential handoff in this conversation, not independently spawned agent sessions. Reality Checker source: `testing/testing-reality-checker.md`, Agency Agents revision `589a1bbd907d7f78dcd80a4a623fc637fedd67ff`.
 - Verdict: **PASS**. All eight P0 gate items are supported by evidence at the scope defined in this plan. P0 Foundation is **COMPLETE**; MVP 0.1 and P1–P8 remain separate work.
+
+
+## 16. Current code-repository metadata check (2027-01-01)
+
+- Repository: afterzeroaryandegar-hub/AFTER_ZERO_GAME (private).
+- The GitHub branch API returned only the remote main branch at this check.
+- Current remote main HEAD: fb0aeaaa078b4ceb157d36b6b0527b37aa569708 (2026-12-29, “docs: reconcile README with completed P0 evidence”).
+- Comparing the P0 final-review commit 551545e7a0cd053d4ed2c630cedd757395fd0f3b with the current HEAD shows two later commits and changes only to README.md and docs/P0_CODE_REVIEW.md. No runtime project source file changed after the P0 final-review commit.
+- This metadata check supports the existing P0 Foundation COMPLETE verdict and does not show P1–P5 MVP implementation on remote main. It does not make MVP 0.1 complete or certify any later local/unpushed work.
+- Evidence boundary: GitHub repository metadata and commit comparison only. No Godot, Python, GDScript, build, test, benchmark or local project execution was performed for this update.
