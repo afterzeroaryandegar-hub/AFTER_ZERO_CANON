@@ -7,16 +7,16 @@
 
 **Repository:** `afterzeroaryandegar-hub/AFTER_ZERO_CANON`  
 **Branch:** `docs/documentation-organization-2026-12-29`  
-**Verified source HEAD before this recovery-log update:** `db5afbbc1814df9ab3510b0bea4c3ceee0ed8195`  
-**Latest saved five-file checkpoint before this update:** DG-45 (see the checkpoint entry below).
+**Verified source HEAD before this recovery-log update:** `76650355fb9cce11b55297841e2c19e83999ea8e`  
+**Latest saved five-file checkpoint before this update:** DG-46 — `5a1864b5f33ab5fd7191e157f53c80d199082993`.
 
-**Current user-authorized review run:** **20/20 files complete** (DG-43 through DG-46). The requested run is complete; stop here and wait for the user's next instruction. The five-file checkpoint cadence was maintained throughout.
+**Current user authorization:** continue the independent root-document assurance autonomously until **62/62** is reached. Complete and save one five-file batch at a time; do not skip a checkpoint.
 
-**Cumulative paragraph-level root-document assurance:** **34/62 complete; 28 remain**. This is separate from the historical 56-file W7.1 scan and from the documented design-coverage score.
+**Current batch:** DG-47 complete (5/5). **Cumulative paragraph-level root-document assurance: 39/62 complete; 23 remain.** This is separate from the historical 56-file W7.1 scan and from the documented design-coverage score.
 
-**Current design status:** W7.1 3/3 closed; W7.5 2/3 open; documented design coverage 99/100. No Canon/MVP promotion or implementation authorization.
+**Current design status:** W7.1 3/3 closed; W7.5 2/3 open; documented design coverage 99/100. W7.5's remaining independent all-document reference/dependency assurance is not closed by this checkpoint. No Canon/MVP promotion or implementation authorization.
 
-**Next five-file batch if explicitly authorized (DG-47):** `MVP.md`, `MVP_ACCEPTANCE_TEST_TRACEABILITY.md`, `MVP_IMPLEMENTATION_EXECUTION_PLAN.md`, `MVP_VERTICAL_SLICE_LEVEL_DESIGN_BRIEF.md`, `NARRATIVE_CONTENT_BIBLE.md`.
+**Next five-file batch (DG-48):** `OPEN_QUESTIONS.md`, `P0_EXECUTION_PLAN.md`, `PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md`, `PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md`, `PRODUCTION_READINESS_AND_REMAINING_WORK_REPORT.md`.
 
 ### Historical checkpoint history (append-only)
 
@@ -6718,3 +6718,24 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Open gates preserved:** MVP item subset remains Proposed; Product Owner confirmation for physical melee-weapon inclusion remains open. Item export/schema tests, tag-consumer validation, seed fairness, localization/assets and save/content compatibility tests remain production gates. W7.1 3/3 closed; W7.5 2/3 open; documented design coverage 99/100. No Canon/MVP promotion, new gameplay approval, save-schema/migration change or implementation authorization.
 
 **Next authorized action:** none until the user explicitly requests DG-47.
+
+### Checkpoint DG-47 — five-file MVP scope, implementation, QA traceability and narrative boundary assurance (2026-12-31)
+
+**Current root inventory:** 62 root Markdown files. DG-46 closed 34/62; this batch brings independent paragraph-level assurance to **39/62 complete and 23 remaining**. The user has explicitly authorized autonomous continuation to 62/62, with a GitHub checkpoint after every five complete files.
+
+**Five complete files reviewed:**
+1. `MVP.md` — all 71 lines. Revalidated the Product Owner-approved MVP 0.1 boundary, ten acceptance criteria, offline vertical-slice purpose, one-character/one-neighborhood/one-zombie scope, survival basics, Safehouse and reliable Save/Load, and explicit exclusions. Cross-checked D-012/D-013, GDD and the active Item Catalog §6.1. Confirmed the exact two required physical item IDs are basic ration and safe water; the improvised melee item is explicitly not required and only applies if the selected basic combat method needs a physical weapon. No change to this approved product authority.
+2. `MVP_ACCEPTANCE_TEST_TRACEABILITY.md` — all 99 lines. Reviewed all ten MVP-AT cases, transaction/time/save subtests, content identity validator cases, execution evidence requirements and release gate against MVP, Technical Architecture, QA and Content Identity Contract. Corrected a status-vocabulary mismatch: `Planned` is now explicitly a test-design state, while execution status uses QA's exact `Not Run / Blocked / In Progress / Pass / Fail / Not Applicable / Superseded` vocabulary; `Implemented`, `Passed` and `Failed` are no longer treated as execution statuses. Corrected CONTENT-ID-01 so it validates each namespace against its registered owner-specific grammar; global lowercase dotted grammar must not be applied to owner-scoped families such as MQ/SQ/DE, CHR_NPC, FAC, VEH, CROP, ANM and RCP. All tests remain Planned / Not Run; no execution is claimed.
+3. `MVP_IMPLEMENTATION_EXECUTION_PLAN.md` — all 320 lines. Reviewed P0 baseline, P1–P5 dependency order, P1 interaction/inventory/survival gates, P2 identity/persistence, P3 encounter and three response choices, P4 content/UI/audio integration, P5 acceptance/performance/Product Owner review, architecture/state ownership, offline/security, risks and change control. Tightened P1.2 to name the exact two required MVP item IDs and explicitly state that a physical weapon item is not required; the improvised melee item is conditional only, and a defense/shove/escape action does not authorize a new MVP item ID. Verified the recorded Game `main` baseline `3a5e58a05b677438a189d3cd8ce9fe7025c00026` is the parent of current `main` `fb0aeaaa078b4ceb157d36b6b0527b37aa569708`; the intervening commit changes only README.md, so the plan's inspected source baseline remains a valid historical snapshot.
+4. `MVP_VERTICAL_SLICE_LEVEL_DESIGN_BRIEF.md` — all 380 lines. Reviewed neighborhood topology, Safehouse, building/interior minimum, scavenging fairness, one-zombie encounter, combat/stealth/escape viability, lighting/audio, navigation/collision/interaction anchors, persistent state, scene decomposition, mapping to MVP-AT-01…10, target-machine constraints and open implementation choices. Verified all concrete layout choices remain Proposed and subordinate to MVP.md; the brief does not alter P0-03 or add systems/acceptance criteria. No change required.
+5. `NARRATIVE_CONTENT_BIBLE.md` — all 447 lines. Reviewed approved narrative identity, post-collapse start, relative-date/Truth Ledger guardrails, Proposed four-stage structure, player agency, NPC/community/quest/event design, succession and endings, scenario proposals, dialogue knowledge/provenance, identity namespaces, localization/accessibility, content QA, downstream document dependencies and Canon governance. Confirmed its owner-scoped ID families match `CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md` and its Proposed scenario/ending ideas remain subordinate to GDD. Corrected §12: the MVP narrative list and its six checks are now explicitly Proposed, non-binding recommendations; `MVP.md` remains the sole MVP scope and product acceptance authority. No new narrative requirement, story fact or Canon decision was promoted.
+
+**Cross-document verification:** MVP item subset §6.1 matches the approved MVP item IDs and Item Catalog; MVP acceptance cases map to the ten approved MVP criteria; execution status values now match QA; CONTENT-ID-01 now preserves the central identity contract's global-vs-owner-scoped grammar distinction; P0/technical implementation sequence remains consistent; the level brief and narrative Bible remain subordinate to MVP/GDD. The current Game `main` commit's only intervening change from the plan's recorded baseline is README.md. Root Markdown inventory remains 62.
+
+**Files updated:** `MVP_ACCEPTANCE_TEST_TRACEABILITY.md`, `MVP_IMPLEMENTATION_EXECUTION_PLAN.md`, `NARRATIVE_CONTENT_BIBLE.md`, and this Progress/Recovery log. `MVP.md` and `MVP_VERTICAL_SLICE_LEVEL_DESIGN_BRIEF.md` were reviewed and left unchanged.
+
+**Validation boundary:** full-file static review, cross-document scope/authority/status/identity/implementation dependency checks, exact root-file inventory check, and read-only Game `main` commit-parent/file-change verification. No Python validator, Godot/runtime test, Save/Load test, performance benchmark, playtest or implementation test was run.
+
+**Open gates preserved:** MVP remains approved but NOT IMPLEMENTED; MVP-AT-01…10 and related tests remain Planned / Not Run; content-ID validator implementation remains outstanding; physical melee-item inclusion remains conditional and unapproved; target-machine 40 FPS minimum / 50 FPS preferred remains unproven for integrated MVP. W7.1 3/3 closed; W7.5 2/3 open; documented design coverage 99/100. No Canon/MVP expansion, no schema/migration change, no new gameplay approval and no implementation authorization.
+
+**Next action:** DG-48 — audit `OPEN_QUESTIONS.md`, `P0_EXECUTION_PLAN.md`, `PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md`, `PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md` and `PRODUCTION_READINESS_AND_REMAINING_WORK_REPORT.md`; save the next checkpoint after all five are fully reviewed.
