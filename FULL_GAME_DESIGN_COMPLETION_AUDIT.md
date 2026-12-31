@@ -3556,3 +3556,34 @@ Building brief §10.26 now points to this actor-profile contract as the prerequi
 - No Godot scene, physics shape, navigation mesh or runtime implementation changed.
 - Documentation-only source inspection. No Godot/Python execution, navigation bake, collision test, camera test or performance validation was performed.
 - Coverage remains **98/100**; W4.2 remains 2/3, W7.5 remains 2/3, W7.1 remains 3/3.
+
+
+## 145. Initial actor movement and camera tuning hypothesis (2026-12-31)
+
+### Source reconciliation
+Rechecked the actor-profile contract against `TECHNICAL_ARCHITECTURE.md`, `QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md`, `COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md`, `ZOMBIE_AI_PERCEPTION_BEHAVIOR_SYSTEM_DESIGN.md` and `GDD.md`.
+
+Confirmed existing constraints:
+- Reference validation hardware: Windows 10 Pro, Intel Core i3-1005G1 (2C/4T), approximately 4 GB RAM and Intel UHD.
+- Performance target: 40 FPS minimum / 50 FPS preferred; 1080p is not mandatory. QA requires exact tested resolution/settings and frame-time distribution; 25 ms and 20 ms are the respective frame budgets.
+- Technical Architecture already selects `CharacterBody3D` roots for player and zombies, camera-relative horizontal movement, code-driven player movement, a perspective Camera3D as the first visual-test baseline, and no initial MVP zombie crowd-avoidance simulation unless profiling requires it.
+- Combat already has Proposed aiming movement modifiers of 10% (compact firearm) and 15% (long firearm); these remain owned by Combat and were not duplicated or overwritten.
+- Zombie AI already specifies slow-walk movement, no running, and a 20% movement-speed reduction in the 1–50 HP impaired band.
+
+### New proposed values
+Actor contract §11 now contains a bounded initial numerical hypothesis for player, zombie and survivor collision/movement, step/slope, turning, and camera FOV/distance/elevation. It includes exploration ranges, derived pursuit/travel-time examples, prototype sequence and explicit approval gates.
+
+Key candidate anchors (all **PROPOSED / NOT CANON**):
+- Player: 1.45 m/s walk, 2.15 m/s fast movement, 0.90 m/s stealth; 1.78 m standing collision height and 0.34 m radius.
+- Functional zombie: 0.65 m/s shuffle; 1.78 m standing collision height and 0.36 m radius. The already-defined impaired multiplier gives 0.52 m/s only as arithmetic on this candidate base.
+- Survivor: 1.35 m/s walk; 1.75 m standing collision height and 0.34 m radius.
+- Camera visual-test seed: 50° vertical FOV, 9 m follow distance and 42° elevation; all remain tunable.
+- Step-up and slope values are test hypotheses only, not traversal authorization for new movement mechanics.
+
+These values are intentionally isolated from Canon. The building brief §10.26 now explicitly prevents using them to freeze building dimensions until actor-profile and traversal gates pass.
+
+### Validation and status
+- Documentation-only changes; no runtime scripts, scenes, physics shapes, navigation meshes or authored building graph data changed.
+- No Python/Godot execution, benchmark, frame-time capture, collision test, camera test or traversal test was performed.
+- Performance target remains a validation objective, not a claim of achieved performance.
+- Documentation coverage remains **98/100**; W4.2 remains 2/3, W7.5 remains 2/3, W7.1 remains 3/3.
