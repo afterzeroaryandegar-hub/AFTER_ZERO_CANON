@@ -740,7 +740,7 @@ Every production `InformationGrant` and `InformationCheck` must resolve an expli
 
 The dialogue/Narrative layer may request an effect and retain its stable effect/provenance reference; only the owning domain commits its record. The same acquisition/effect event may be applied once only. Re-entry, retry, replay and save restore must resolve to the existing committed outcome rather than minting a new acquisition. Missing or incompatible required identity/version/recipient references fail closed without substituting another holder; explicitly optional effects follow their authored fallback. The YAML below remains illustrative, not a frozen wire schema.
 
-### 12.5 Example neutral schema (illustrative only)
+### 12.6 Example neutral schema (illustrative only)
 
 ```yaml
 conversation_id: CONV_SAMPLE_001
