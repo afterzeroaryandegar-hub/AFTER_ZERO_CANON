@@ -3932,3 +3932,12 @@ The full 62-file rescan on the latest branch now reports no duplicate numeric he
 ## 168. World Timeline section-reference disambiguation (2026-12-31)
 
 The cross-level heading scan found the appended Narrative Content and Historical-Truth Continuity Gate was numbered §9.1 even though §9.1 already belongs to the date-record template under §9. The W7 ledger's explicit citation to §9.1 was intended to point to the newer narrative continuity gate. The appended gate is now uniquely numbered §15, and W7's citation is updated accordingly. The original §9.1 date-record template remains unchanged. This preserves the intended authority/traceability relation without changing any Canon truth, unknown, narrative fact or production rule.
+
+
+## 169. W7/Audit/Progress explicit-reference endpoint reconciliation (2026-12-31)
+
+A targeted endpoint review enumerated the explicit Markdown section citations in W7, the Full Game Design Completion Audit and the Progress/Recovery log, then compared cited section numbers with the current target headings in the branch. The review covers the target families used by these three control documents: product/GDD and MVP; ownership matrix and Save/Load; item, craft, agriculture, vehicle and economy; building and world; character, faction, progression, combat, zombie, dialogue, narrative and audio; QA, technical architecture, production, specialist register and repository guide.
+
+Confirmed corrections from this reference pass are recorded in §§164–168: no numbered §0 exists in the MVP vertical-slice brief; the documentation guide's audio listing is §2, Stage G rather than §4.2; the timeline continuity gate is §15 rather than colliding with its date-record §9.1; the Audit's historical merged progress headings and other source documents had ambiguous repeated numeric heading identities; and the Save/Load/W7 citations now resolve to unique §9.4 and §11.3 targets. The full 62-file heading-identity rescan reports no remaining duplicate numeric heading key.
+
+Range citations in this pass were checked at their stated endpoints. This does not assert that every intermediate subsection in each range exists, nor that every explicit citation or paragraph-level use-site in all 62 documents has been fully reviewed. A broader source-owner/use-site assurance pass remains open. No Canon, MVP, owner, gameplay numeric, content ID or save schema changed. No runtime or production test was executed.
