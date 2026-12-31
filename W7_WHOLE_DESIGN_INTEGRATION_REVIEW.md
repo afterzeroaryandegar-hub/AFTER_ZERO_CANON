@@ -1918,3 +1918,13 @@ This is a concrete reference-integrity correction, not closure of the full 56-fi
 
 **56-file inventory reconciliation:** the ledger now explicitly classifies all Markdown files in the current repository tree. The remaining twelve files not previously matched by the case-sensitive W7 filename scan are classified above (the current Soundscape Bible was already substantively reviewed; the other eleven are non-authority, execution/evidence, proposal-packet or checkpoint documents). This closes the *inventory classification* gap only. It does not convert the partial source-to-target ledger into a paragraph-by-paragraph authority audit.
 
+
+
+## 124. W7.1 full root-document inventory classification and Save/Load owner-field reconciliation — partial
+
+The current root tree contains 56 Markdown documents. The §118 source/target ledger now names/classifies every root Markdown file, including the previously unlisted Persian GDD reading aid, development-machine note, MVP acceptance/implementation/vertical-slice documents, P0 plan, production/release plan, W4/W5 review packets, progress/recovery log and current mixed-case Audio Soundscape Bible. Non-authority documents are explicitly classified as reader aid, tooling/evidence, implementation proposal, review packet or checkpoint log so they cannot silently become product authority.
+
+The same pass compared Matrix §9.1's Proposed logical field families against Save/Load §4. Six under-specified owner summaries were expanded: World/Building, Community/Faction, Crafting/Production, Construction/Building, Agriculture/Husbandry and Narrative. Immutable definitions remain separate from mutable saved state; this is not an MVP schema change.
+
+**W7.1 remains 2/3.** Full paragraph-level authority/value/state-transition and stable-ID use-site classification remains open; inventory coverage and six row corrections are necessary but not sufficient for closure. W7.5 remains 2/3 pending independent closeout. Total remains 97/100.
+
