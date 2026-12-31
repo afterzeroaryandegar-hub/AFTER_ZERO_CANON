@@ -3,7 +3,7 @@
 - Status: **PROPOSED DOCUMENTATION AUDIT — NOT CANON**
 - Audit date: 2026-12-31
 - Scope: all 18 version-1 proposed building graph definitions and their mapped level-design briefs.
-- Controlling sources: `BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md` §§10.1–10.28, 18.1–18.12; `building_graph_and_module_anchor_catalog_full_game_v1.proposed.json`; `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md`; `ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md`; QA plan §13.
+- Controlling sources: `BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md` §§10.1–10.31, 18.1–18.14; `building_graph_and_module_anchor_catalog_full_game_v1.proposed.json`; `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md`; `ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md`; QA plan §13.
 - Purpose: establish a repeatable, archetype-specific pre-blockout review so semantic mismatches, optional-node traps, symbolic identity rules, exterior endpoints and route/camera risks are resolved before geometry is authored.
 - Authority boundary: this audit does not approve any archetype, room, portal, placed instance, floor plan, dimension, vehicle workflow, access rule, MVP content or runtime behavior.
 
