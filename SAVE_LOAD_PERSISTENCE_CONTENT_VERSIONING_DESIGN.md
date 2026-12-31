@@ -424,7 +424,7 @@ For generated or seeded content, compatibility may depend on:
 
 A change to generator logic can alter the meaning of a saved coordinate or generated entity. It must be treated as compatibility-relevant and tested.
 
-### 9.4 Deleted or retired content
+### Deleted or retired content
 
 A future content removal policy may:
 - reject incompatible saves;
