@@ -3175,3 +3175,18 @@ Using the exact four JSON inputs pinned in §129, all four files were fetched ag
 **Scope limitation:** this smoke-check does not run the Python script, parse the 18 Markdown source tables, compare Markdown-to-JSON values, validate every nested schema/field, validate local graph keys against Markdown/graph nodes, or test runtime placement, geometry, capacities, localization, rights, owner acceptance or save/load. It is not a PASS for `validate_gdd_content_crosswalks.py`.
 
 **Disposition:** record this as preliminary machine-readable export integrity evidence only. W4.2 remains 2/3; W7.5 remains 2/3; W7.1 remains 3/3; total remains **98/100 documented design coverage**. No Canon, MVP, schema or Proposed/Approved status changes.
+
+
+## 131. Audio-document authority and root-inventory spot-check (2026-12-31)
+
+A focused follow-up checked the apparent two-file audio naming collision against the current branch contents and the governing documentation records. This is **not** an unresolved duplicate:
+
+- `AUDIO_MUSIC_SOUND_DESIGN_BIBLE.md` explicitly labels itself a legacy overview, names `AUDIO_MUSIC_SOUNDscape_BIBLE.md` as the detailed controlling specification, and prohibits creating new requirements from the overview.
+- `AUDIO_MUSIC_SOUNDscape_BIBLE.md` is the registered specialist design document; it remains Proposed / not Canon.
+- `SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md` §2 lists only the Soundscape Bible as the specialist audio specification; its root inventory count includes one legacy audio overview for traceability.
+- `DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md` §4.2 and `README.md` link to the Soundscape Bible as the active detailed source.
+- `FULL_GAME_DESIGN_COMPLETION_AUDIT.md` §§3.25–3.26 already record the reconciliation and explicitly designate the same authority relationship.
+
+The branch root listing independently returned 61 entries: 56 Markdown documents, four JSON exports and one Python validator. This matches the 56-Markdown inventory convention; the additional five non-Markdown files are not missing documents or unexplained duplicate Markdown sources.
+
+**Disposition:** no file rename, deletion, merge or content edit is warranted. The apparent audio duplication is an intentional legacy-overview / detailed-specification hierarchy with explicit cross-reference. Preserve both files and their current Proposed boundaries. This spot-check does not change W7.1, W4.2, W7.5 or the 98/100 documented design-coverage score.
