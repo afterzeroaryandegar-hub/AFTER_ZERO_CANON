@@ -537,6 +537,29 @@ Full-product content tests should cover:
 
 Content review includes both automated validation and human inspection.
 
+### 13.1 Building blockout and spatial traversal QA — Proposed full-product catalogue
+
+The building brief §10.24–§10.27 defines the spatial authoring contract and candidate dimensional schedule. The following test IDs are the QA traceability handles for that work. They are **Proposed exploratory/full-product tests**, not MVP acceptance criteria, not evidence of implementation, and not a requirement that every building support every traffic pattern.
+
+| Test ID | Source / requirement | Test focus | Required evidence |
+|---|---|---|---|
+| BLD-CLR-001 | Building brief §10.26–§10.27 | Largest applicable actor through the narrowest doorway and single-file corridor | Actor profile/version, portal state, measured effective clear width/height, collision overlay, bidirectional route trace |
+| BLD-CLR-002 | Building brief §10.27 | Player–zombie opposing passage where authored | Both profile versions, margin/separation inputs, repeated trials, contact/deadlock observations, route trace |
+| BLD-CLR-003 | Building brief §10.27 | Player–survivor shared passage where authored | Survivor route requirement, both profiles, repeated trials and evidence that passing is or is not required |
+| BLD-CLR-004 | Building brief §10.26–§10.27 | Tightest turn, junction and door-to-corner approach | Swept-envelope overlay, approach/stop/turn trace, no trapping or wall penetration |
+| BLD-CLR-005 | Building brief §10.26–§10.27 | Adjacent door leaves, portal access and interaction states | Door-state matrix, leaf/collision sweeps, interaction envelope and no access-state overlap |
+| BLD-CLR-006 | Building brief §10.26–§10.27 | Fixture interaction approach while preserving mandatory egress | Fixture/access overlay and continuous egress route in the restrictive authored state |
+| BLD-CLR-007 | Building brief §10.26–§10.27 | Threshold, ramp, stair, landing and headroom | Measured rise/run/grade, landing/section evidence and ascent/descent/turn results |
+| BLD-CLR-008 | Building brief §10.26–§10.27 | Interior-to-exterior approach and retreat | Continuous route trace with door states, yard props and no prop-created pinch point |
+| BLD-CLR-009 | Building brief §10.26–§10.27 | Camera readability in constrained interiors | Supported camera configuration, recorded view sweep, player/threat/portal/interactable legibility observations |
+
+Execution rules:
+- Select only test cases applicable to the building's graph, placed variant, actor traffic and authored routes. A test marked NOT APPLICABLE requires a recorded design reason.
+- Treat all §10.27 margin/separation calculations as sensitivity inputs until the relevant actor profile owner approves them; never convert a calculated width into a pass criterion without its profile/version and route context.
+- Record build hash, blockout revision, graph/placed-variant IDs, stable room/portal IDs, actor profile versions, posture, door state, route direction, measured dimensions, camera setup where relevant, outcome, evidence and defect owner.
+- A static plan, graph-connectivity check, screenshot or dimension table alone cannot pass a traversal test. Runtime collision/navigation/camera claims require execution in a versioned build.
+- These tests do not create an MVP requirement, authorize a new actor capability, approve a building for production, or change the product scope.
+
 ## 14. Offline and platform QA
 
 The product is single-player and fully offline.
