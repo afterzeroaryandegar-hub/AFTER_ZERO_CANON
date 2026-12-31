@@ -2912,3 +2912,33 @@ The movement discrepancy recorded in §186 has been reconciled at the documentat
 GDD generic player “run” wording in the movement/footstep passages was changed to “fast movement”; the GDD now consistently avoids implying a separate Run/Sprint mode. Art and Soundscape continue to mark a distinct Run state/asset set conditional on separate approval. GDD §3.4 now states that zombie entry is through approved non-window entrances only, consistent with the explicit no-window-entry rule in §9.5 and the Building Access design. GDD version notes record these clarifications; §19.3.1 numerical bands themselves were not changed.
 
 **Disposition:** the prior numeric proposal mismatch is closed as a source-alignment issue. Final tuning, physical collision/traversal clearance, player pursuit balance and any separate Run capability remain Proposed/production gates. No gameplay feature was added, no GDD band was changed, and no MVP scope or approval changed. Static document correction only; no prototype, runtime, test, save/load or benchmark was executed.
+
+
+## 189. W7.5 GDD authority, UX, QA, P0 evidence and specialist-register closure review (2027-01-01)
+
+### Complete files reviewed
+
+- GDD.md
+- UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md
+- QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md
+- P0_EXECUTION_PLAN.md
+- SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md
+
+### Authority, scope, evidence and traceability reconciliation
+
+- **GDD product authority:** the 20-section product baseline remains internally ordered and the approved/proposed boundaries are preserved. The approved camera, offline Windows PC direction, compact fictional city, three primary communities, MVP boundary, survival/infection, combat, environment and content-source ownership remain consistent with their specialist owners. The §19.3.1 movement bands remain Proposed and now control the subordinate Actor profile point candidates as documented in W7 §188. General player “run” wording was normalized to “fast movement” so no distinct Run/Sprint capability is implied. The general building-destruction sentence now explicitly limits zombie entry to approved non-window entrances, consistent with the specific no-window-entry rule. GDD version notes record these editorial clarifications; no numerical band, MVP rule or Canon decision changed.
+- **UX/UI/accessibility/localization:** the spec protects a compact, decision-oriented HUD and does not turn fatigue, exposure, infection timers or advanced medical state into MVP meters. Fever/weakness are not added. Health, Hunger, Thirst and time/weather remain the MVP information core; full-product fatigue/exposure/infection presentation is conditional on meaningful decisions. UI reads owner state and cannot become a second writer. Muting/volume, accessibility settings, subtitles, color cues, controller compatibility and RTL/localization are presentation contracts, not gameplay rule changes. MVP remains keyboard/mouse-first while preserving future controller compatibility; no controller acceptance or new MVP scope is silently added.
+- **QA strategy:** the ten MVP-AT cases remain planned and Not Run. Specialist QA handles reconcile with source-owner tables: BLD-GRAPH, CAMVIS, FIXTURE, BLD-ACCESS/BLD-PERSIST and ACT-MOVE families; the MVP acceptance traceability register maps all ten criteria. Actual numbered section references in the QA plan were checked against their target headings; no missing in-repository section endpoint was found. Test IDs remain test-design handles, not content namespaces or proof of execution. P0 evidence remains separate from MVP acceptance evidence. Full-product QA suites remain future tests and do not create MVP requirements.
+- **P0 execution evidence and current repository state:** P0 remains COMPLETE for the defined technical foundation only. The P0 plan preserves historical smoke, lifecycle, source-audit, interactive user-report and three-run minimal-blockout benchmark evidence with their limitations; no result is generalized to MVP/full production. A new metadata-only snapshot records remote AFTER_ZERO_GAME main at fb0aeaaa078b4ceb157d36b6b0527b37aa569708. The remote branch API returned only main; comparing P0 final-review commit 551545e7a0cd053d4ed2c630cedd757395fd0f3b with current HEAD shows only README.md and docs/P0_CODE_REVIEW.md changes, with no runtime project source changes. No P1–P5 MVP implementation is evidenced on remote main. This check did not run code or tests.
+- **Specialist Document Register:** the 62-Markdown inventory split remains 35 specialist, 16 core/operational, 8 audit/roster/recovery/review, 2 director/Product Owner packets and 1 legacy audio overview. The six additions relative to the historical 56-file baseline remain Actor Movement, Audio Soundscape and four focused Building audits. W7 §§184–188 now record full source-owner reviews and the movement-band alignment follow-up. The historical 56-file W7.1 filename scan is not represented as a scan of all 62 current files. W7.5 remains a separate open closure gate; local execution of the focused crosswalk checker and runtime compatibility evidence remain outside this documentation-only pass.
+
+### Corrections and status
+
+- GDD terminology and window-entry clarifications are recorded in GDD's version notes.
+- Actor movement point candidates and exploration ranges are aligned to GDD §19.3.1 Proposed bands; all remain unvalidated/Proposed.
+- P0_EXECUTION_PLAN.md §16 records the current remote main metadata snapshot; P0 historical evidence is preserved.
+- SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md receives a current W7.5 progress snapshot and adds movement/collision/camera values to the open evidence list.
+
+This five-file batch is **PASS with authority and status clarifications**. No MVP scope, test pass, runtime completion, product approval, release promise or Canon decision was added. Existing P0 evidence is historical; no new tests were run.
+
+**Validation:** full-file static review, section-heading order, owner/authority crosswalk, QA section-endpoint and test-ID mapping, current GitHub branch/commit metadata and P0 evidence-boundary reconciliation only. No Godot, Python, GDScript, build, benchmark, save/load, QA test or playtest was executed. W7.5 remains OPEN at 2/3 and documented design coverage remains 99/100 pending package-wide stable-ID occurrence/use-site classification, exhaustive current-62-file citation/section-endpoint reconciliation and remaining specialist/governance files.
