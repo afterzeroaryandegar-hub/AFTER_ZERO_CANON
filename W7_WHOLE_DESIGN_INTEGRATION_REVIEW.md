@@ -1965,3 +1965,11 @@ This is a documentation-level correction to one recipe's normalized quantities. 
 Crafting §4.2, §4.2.1 and §4.2.4 and the nine-record Proposed recipe JSON export now normalize all recipe input/output quantities to ITEM_RESOURCE_CONTENT_CATALOG.md §6.12 package/batch units. This resolves generic unit strings and makes fractional fuel/lubricant/fastener quantities explicit in physical terms. The water-treatment recipe remains aligned at 2.0 L per 20-minute batch (four 0.5 L units in/out plus 0.25 L fuel). All nine IDs, work durations, output effects, owner boundaries and MVP scope remain unchanged. Values remain Proposed.
 
 This closes one recipe-level content-definition gap, not the entire W4.2 criterion. Remaining item, vehicle, crop, animal, module/building and reference fields still require their own reconciliation. No score change: W4.2 2/3, W7.1 3/3, W7.5 2/3; total 98/100. No execution, schema validator, runtime, balance or playtest evidence is claimed.
+
+## 129. W4.2 full-game content-definition design closure — 3/3 (2026-12-31)
+
+The per-family audit in `FULL_GAME_CONTENT_DEFINITION_COMPLETION_AUDIT.md` and revised roster register §7 closes W4.2 at the GDD design-coverage level. All bounded content families now have per-entry definition fields and owner references: 50 items, 18 building archetypes, 12 construction modules, 3 vehicles, 4 crops, 2 animal groups and 9 representative recipes. The recipe export contains 23 physical quantity entries normalized to the Item Catalog's standard units. Building semantic graphs, nominal archetype profiles and candidate module-anchor bindings are defined; actual placed geometry is correctly separated as production evidence.
+
+**Regrade:** W4.2 changes from 2/3 to **3/3**; W4 subtotal becomes 15/15. W7.1 remains 3/3. W7.5 remains 2/3, pending independent final whole-package closure review. W7 subtotal is 14/15 and total documented design coverage is **99/100**.
+
+All content values remain Proposed; no Canon approval or MVP scope change is implied. Localization text, created/licensed assets, exact placed transforms, blockout geometry, collision/navigation, prototype results, balance, schema execution, Python, Godot and runtime evidence remain separate production/validation gates. No test or implementation is claimed.
