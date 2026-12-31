@@ -3662,3 +3662,28 @@ Added QA plan §13.1 to register BLD-CLR-001 through BLD-CLR-009 as Proposed exp
 - No Python/Godot execution, blockout, collision/navigation/camera run, benchmark or performance claim was made.
 - Documentation coverage remains **98/100**; W4.2 remains 2/3, W7.5 remains 2/3, W7.1 remains 3/3. The new QA traceability catalogue does not count as runtime evidence or justify a score increase.
 
+
+
+## 148. Eighteen-archetype graph and blockout readiness audit (2026-12-31)
+
+### Scope and source review
+Completed a cross-document review of all 18 proposed version-1 building graph definitions, their level-design briefs, the building access/destruction contract, actor movement/collision/camera contract and QA strategy. Created `BUILDING_ARCHETYPE_BLOCKOUT_READINESS_AUDIT.md` and cross-referenced it from building brief §10.28.
+
+### Static graph findings
+- JSON declares 18 graphs; inspection confirms 18 graph entries and 18 unique graph IDs.
+- Every graph has exactly one explicit world-exterior ingress edge.
+- Farmstead and garage additionally represent a yard/site endpoint; these endpoints are not room nodes and must not be counted as interior rooms.
+- Symbolic per-unit references in row-house and apartment graphs must be expanded through stable unit keys; literal placeholder strings are not treated as missing endpoints.
+- Prior symbolic connectivity inspection remains applicable: 17/18 templates have their intended traversable component connected. The farmstead's optional `utility` room remains isolated and is excluded from the v1 placed instance.
+- The audit identifies semantic or representation decisions before blockout: municipal utility `utility` room role; agricultural shed `work` role and bay/storage split; roadside service `service` role and stock relationship; hardware optional service-node role; large-shell exterior-envelope vs traversable-room representation; watch-post combined/separate shelter/post variant; apartment two-room lower-profile variant mismatch.
+
+### QA traceability and governance
+- Added QA plan §13.2 with 18 proposed archetype-specific test IDs, `BLD-GRAPH-001` through `BLD-GRAPH-018`.
+- Added building brief §10.28 linking the audit and test register.
+- All test cases require versioned graph/placed-variant identity and evidence; static graph checks cannot pass physical traversal, collision, camera, interaction, persistence or performance acceptance.
+- The graph JSON itself was read but not modified. No graph edge, node, room archetype, portal, module binding, stable ID, numeric Canon, building count or MVP scope changed.
+- No Godot/Python execution, blockout, collision/navigation bake, camera sweep, save/restore test or benchmark was performed.
+
+### Status
+- This is a documentation and static-structure audit, not a production-readiness approval.
+- Documentation coverage remains **98/100**; W4.2 remains 2/3, W7.5 remains 2/3, W7.1 remains 3/3. No score increase is claimed without the missing execution evidence.
