@@ -5639,3 +5639,31 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Exact next action:** continue the remaining registered-document sweep through all 56 files. Prioritize exact source/target validation of GDD normative values, DECISIONS and open-question status, then full roster and section-reference checks. The current validator still needs an actual run against a repository checkout; no full checker pass is claimed. Keep implementation/runtime/benchmark evidence separate from design coverage.
 
 **Status:** active work may continue; this is a checkpoint, not a pause instruction.
+
+
+### Checkpoint CX — targeted narrative identity and event-alias audit (2026-12-31)
+
+**Verified branch HEAD immediately before this checkpoint sequence:** 2836521178eb9343f01dcbdd79d86b177e174602. The audit and W7 evidence updates below were then committed sequentially on this branch.
+
+**Work completed since Checkpoint CW:**
+- Recovered the actual branch HEAD and verified Checkpoint CW as the latest prior progress record.
+- Fetched and compared the Narrative & Content Bible, Content Identity Contract, Side Quest & Dynamic Events Catalog, Full Content Roster, Character Bible, Main Quest Catalog, Main Narrative Outline and World Timeline Truth Ledger.
+- Confirmed the 16 SQ IDs resolve to five retained templates plus 11 rostered aliases; the 16 DE IDs resolve to 13 active archetypes plus three aliases (DE-009/013/015 → DE-006/007/011).
+- Confirmed all 27 required identity-family tokens are present in the Content Identity Contract and targeted owner-source counts match: seven characters, 16 main quests, eight narrative threads, four ending families, seven timeline anchors and 15 truth records.
+- Rechecked SQ-005 in its catalog, roster and Character Bible use sites. The Character Bible explicitly marks it as merged under MQ-07/DE-008 and prohibits independent activation/counting.
+- No mismatch was found in the targeted ID counts or alias dispositions. No product, Canon, MVP or save-schema change was made.
+- Added the targeted results and limits to FULL_GAME_DESIGN_COMPLETION_AUDIT.md §118 and W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md §122.
+
+**Commits created in this checkpoint sequence:**
+- Audit §118: 5e6fcf8f785ebd69c180e73a0ba8619655feb04a
+- W7 §122: 11b70fdfd10edc9d56eb5d6ee73c0f49facb1cab
+- This recovery checkpoint: pending this commit.
+
+**Validation boundary:** targeted identity/alias checks only. The exhaustive 56-Markdown paragraph-level authority/reference and section-anchor sweep remains open. The full Python validator still has not been executed against an actual local repository checkout. No runtime event, save/restore, transaction, geometry or performance test is claimed.
+
+**Score/status:** unchanged at **97/100 documented design coverage**. W7.1 remains 2/3; W7.5 remains 2/3; W4.2 remains 2/3. W7 IN PROGRESS; Full Game Design OPEN and NOT 100%.
+
+**Exact next action:** continue the remaining registered-source sweep and complete repository-wide ID/anchor/use-site classification; then run the focused validator from a real checkout and reconcile only proven findings. Keep W4.2's typed per-entry data/placement evidence and W7.5's independent closure audit as separate gates.
+
+**Status:** active work may continue; this is a checkpoint, not a pause instruction.
+
