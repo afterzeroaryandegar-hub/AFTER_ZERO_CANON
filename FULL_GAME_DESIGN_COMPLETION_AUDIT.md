@@ -3769,6 +3769,12 @@ A content-level quantity mismatch was found between the nine-recipe baseline and
 - The source recipe table, nine-row definition-field crosswalk and Proposed typed JSON export now use the same normalized quantities and units.
 - No item ID, recipe ID, module ID, station class, water-safety authority, treatment outcome, player survival value, MVP scope or Canon approval status changed. The updated recipe remains PROPOSED.
 
+### Follow-up source-document consistency correction
+- Reconciled the earlier module-readiness snapshot in Crafting §§11.2.4–11.2.7 with the later proposed installation profiles in §11.2.8, repair profiles in §11.2.10 and host/local-anchor registry in §11.2.9. The twelve module definition profiles are now described as authored Proposed design data; exact placed transforms and measured geometry remain level-production evidence, not fabricated GDD facts.
+- Updated the module-by-module register to reference the current profile owners and explicitly separate definition completeness from physical placement evidence.
+- Corrected the remaining stale water-treatment quantity in the operating-dependency crosswalk and stale repair/installation OPEN statements for the observation module and module repair profiles.
+- The recipe-to-module quantity contract is now consistently four 0.5 L water units in/out (2.0 L total) per 20-minute treatment batch, plus 0.25 L fuel.
+
 ### Boundary and status
 - This closes one concrete design-level arithmetic/quantity contradiction and improves W4.2's per-entry content definition.
 - The other eight recipe records, remaining item/vehicle/crop/animal/module/building fields and all owner references still require their own design review. This does not close W4.2 or award a coverage point.
