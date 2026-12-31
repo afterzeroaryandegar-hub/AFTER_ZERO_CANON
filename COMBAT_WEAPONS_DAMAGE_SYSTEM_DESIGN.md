@@ -615,7 +615,7 @@ Tune combat through repeatable scenarios and telemetry:
 - Additional threats attracted by sound.
 - Player comprehension and perceived fairness.
 
-Do not lock numerical damage, health, attack timing, accuracy, or spawn values in this document. They require controlled playtesting and performance validation.
+Do not treat the numerical damage, health, attack timing, accuracy, or spawn values recorded in this document as final locked balance. Where a value is listed as a Proposed baseline or explicitly referenced from the GDD, it remains a reviewable starting point until controlled playtesting and performance validation; no value becomes Canon through this document.
 
 ## 15. Skills and Progression Integration
 
