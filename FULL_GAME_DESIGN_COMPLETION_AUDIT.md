@@ -1334,22 +1334,22 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 | W6.5 Localization, fallback and RTL behavior | 1 | 1 | UX §12 and §17.3; externalized strings, fallback and RTL test expectations are specified. |
 | W6.6 Audio, visual and animation production contracts | 2 | 2 | ART §§11–17, especially §16.2; AUDIO §§5–6, 15–21, especially §15.4; minimum visual/animation and gameplay-event-to-audio asset manifests, source authority, variants, fallback, stimulus separation, performance/rights metadata and production gates are explicit. Actual asset creation, licensed inventory, mix/animation review and profiling remain separate production/validation gates. |
 | **W6 subtotal** | **10** | **10** | |
-| W7.1 Cross-document authority and reference consistency | 3 | 2 | SPECIALIST_DOCUMENT_REGISTER §§1, 4, 8; W7 §§16–28 record targeted identity, route, stock and system crosswalks; the review is not exhaustive paragraph-by-paragraph. |
+| W7.1 Cross-document authority and reference consistency | 3 | 3 | W7 §§16–28, 89–90, 95–96, 118–126; Audit §§118–124; full 56-file inventory classification, 464 valid numbered-section endpoints, 92 local Markdown links, stable-ID namespace reconciliation, 24-domain owner/persistence field crosswalk and approved GDD numeric-baseline/source-owner reconciliation. No unresolved reference, duplicate active identity namespace or conflicting repeated approved baseline remains in the checked design set. Runtime/production tests remain separate gates. |
 | W7.2 Single-writer ownership and state boundaries | 3 | 3 | Ownership Matrix §§3–5; Persistence §4; Economy §17; W7 passes 6–9. |
 | W7.3 Transaction identity, atomicity, replay and failure semantics | 3 | 3 | Ownership Matrix §§5.6–5.10, 9.3; Persistence §§5, 11.1–11.3; typed TransactionRecordV1, TypedPersistentRefV1, ParticipantResultV1 and seven operation-specific V1 payload field sets; immutable terminal states, participant reconciliation, deterministic recovery and nine-point failure/replay injection matrix are explicit. Executing those tests remains a separate QA gate. |
 | W7.4 Persistence, restore ordering and content compatibility | 3 | 3 | Persistence §§6.5–6.6, 8–10, 9.4; Ownership Matrix §§6–9.3, 8.4; typed snapshot manifest, typed persistent references and 20 owner-domain record families are specified, with exact restore dependency order, required/optional resolution, version tuple and fail-closed compatibility outcomes. Executable compatibility/restore tests remain a separate QA gate. |
-| W7.5 Gap classification, ownership and closure gates | 3 | 2 | W7 §§16–28, 89–90, 95–96 and Recovery checkpoints I–BB; remaining W4.2/W7.1/W7.5 gaps have accountable owners, exact closure artifacts, approval/validation gates and non-score evidence exclusions. W3.1 closed at design-coverage level under Audit §93 and W6.6 under Audit §91. The exhaustive paragraph-level reference sweep and final independent closure audit remain open. |
-| **W7 subtotal** | **15** | **13** | |
-| **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **97** | **97 points earned; 3 withheld against the criterion-level evidence above.** |
+| W7.5 Gap classification, ownership and closure gates | 3 | 2 | W7 §§16–28, 89–90, 95–96, 118–126 and Recovery checkpoints I–DB; remaining W4.2/W7.5 gaps have accountable owners, exact closure artifacts, approval/validation gates and non-score evidence exclusions. W3.1 closed at design-coverage level under Audit §93, W6.6 under Audit §91 and W7.1 under Audit §§123–124. The final independent closure audit remains open. |
+| **W7 subtotal** | **15** | **14** | |
+| **TOTAL DOCUMENTED DESIGN COVERAGE** | **100** | **98** | **98 points earned; 2 withheld against the criterion-level evidence above.** |
 
 **Interpretation and exclusions:**
-- The 97/100 is a document-coverage score against this audit rubric, not a claim that 80% of the game is built, balanced, tested or production-ready.
+- The 98/100 is a document-coverage score against this audit rubric, not a claim that 80% of the game is built, balanced, tested or production-ready.
 - Proposed content earns design-coverage points only where a sufficiently explicit rule/contract exists. It remains unapproved until the Product Owner reviews it.
 - No implementation, simulation, save/load, replay, failure-injection, playtest, usability or performance evidence is counted.
 - The largest withheld areas are incomplete content-field validation and scenario simulation (W4), open economic/governance balance and transition coverage (W5), final control/asset mappings (W6), and incomplete exhaustive interface/field-schema closure (W7). W2/W3 also retain Proposed cast/ending/tuning values.
 - Product Owner approval and production evidence remain separate gates. The 80 points must not be read as overall project completion or as closure of those gates.
 
-**Current scoring:** 97/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
+**Current scoring:** 98/100 documented design-coverage points. Full-game design remains OPEN and is NOT 100%.
 
 
 ### 3.84 W7 food freshness ownership across custody states (2026-12-30)
@@ -2995,4 +2995,36 @@ Both sections now use the registered owner families and record boundaries. Playe
 A focused seven-document recheck found the old patterns only in the two source sections and in the central contract's explicit retirement note; they are absent from the active roster, Dialogue Bible, Main Narrative Outline and quest/event catalogs.
 
 **Boundary:** this materially improves reference and namespace integrity but does not yet constitute a complete paragraph-by-paragraph review of every normative numeric/derived value, state transition and authority claim in all 56 files. W7.1 remains 2/3; W7.5 remains 2/3; W4.2 remains 2/3. Total remains **97/100**. No Canon, MVP or save-schema change.
+
+
+
+## 124. W7.1 normative baseline and owner-source crosswalk — criterion closed at design-coverage level
+
+The 56-file inventory, section-reference and stable-ID checks in Audit §123 were supplemented by a direct comparison of repeated GDD baselines against their authoritative specialist sources. The following repeated numeric/state anchors were checked; no conflicting active value was found:
+
+| Baseline cluster | GDD anchor | Owning source and cross-document result |
+|---|---|---|
+| Hunger/Thirst | +35 Hunger per basic ration; +40 Thirst per 0.5 L safe/treated water; 1/2 point hourly depletion | Survival/Health and Item Catalog agree; treated water retains provenance and is not a general illness/infection cure. |
+| Fatigue | 24 h continuous wake to zero; +20 per 2 h rest; full recovery after 8 h safe sleep | Survival/Health retains the same anchors; interpolation remains Proposed. |
+| Temperature/exposure | Cold below 5°C; non-critical 5–30°C inclusive; heat danger above 30°C; ExposureIndex thresholds 25/50/75/90 | Survival/Health and Environment use the same strict boundaries and inclusive neutral interval. |
+| General illness/injury | General illness 12/24/48 h; physical injury base treatment 4/12/24 h; bite wound 6 h; Serious/Critical 10%/20% relevant-capability penalties | Survival/Health and Combat distinguish general illness, physical injury and Zombie Infection; no timer or treatment path is conflated. |
+| Zombie Infection | Bite-only; 1 bite Suspicious, 2–4 Active, 5+ Critical; 24 h pre-critical deadline; 48 h Critical window; 12 h doctor treatment | Survival/Health state machine matches GDD; special medicine and doctor eligibility are separate; AI emits one validated bite event and applies 15 HP total instead of the ordinary 10 HP hit. |
+| Inventory capacity | 20 kg base; +10 kg standard backpack; 10% movement penalty above capacity through 125%; 25% and no fast movement above 125% | Item Catalog §6.12 carries the same load thresholds and includes the backpack's own weight. |
+| Community scale | Three primary communities; 18–28 organized members, initial planning value 22; 28 assigned sleeping slots | Faction Simulation and World District scenario matrix preserve the same three-community and opening-capacity envelope. |
+| Food/water planning | 1 FDSU + 1 WDSU per supported adult-day; 2-day protected reserve; 3-day operating target | Community and Economy agree. Economy defines WDSU as 2.0 L safe drinking-water equivalent and keeps bulk irrigation/animal-care water in a separate physical-litre ledger. |
+| Freshness | Proposed fresh produce/raw ingredients/eggs/milk: 72 h Fresh + 48 h Use Soon; prepared meals: 24 h + 24 h | Economy §9.2 is the duration owner; Item Catalog and Crafting reference the same windows without restarting exposure on custody transfer. |
+| City topology and opening state | Four connected city areas; common opening state 12 Mehr 1405 / 4 October 2026 at 07:30 local, 16°C and overcast | World District, World Simulation and Environment agree; scenario differences are in starting resources, threat, services, routes and information, not a second geography or clock. |
+| Narrative roster | Seven named characters; 16 main quest functions; five retained side-quest templates; 13 active event archetypes; four ending families | Character Bible, Roster, Main Quest, Side Quest and Main Narrative agree; aliases remain traceability records and do not add active content identities. |
+| Zombie combat/damage | One archetype; 100 HP; 2.0× head, 1.0× torso, 0.6× limb; ordinary attack 10 HP; bite 15 HP total; impaired band 1–50 HP with 20% movement/recovery changes | Zombie AI and Combat retain the same GDD anchors; temporary fall is distinct from 0-HP incapacitation. |
+| Attack timing | Wind-up 0.8–1.1 s; active contact 0.15–0.25 s; recovery 1.1–1.5 s | Zombie AI §9.2 repeats the same proposed attack phases and one-event hit rule. |
+| Weapon damage | Improvised 15–20; utility 20–25; purpose-built melee 30–40; compact firearm 25–35; long firearm 35–45 | Combat's five role bands match GDD §19.3.1; physical item IDs and Combat profile IDs remain separate. |
+| Vehicle baseline | Three archetypes; condition/fuel 0–100; cargo bands and per-archetype capacity/handling | Vehicle source owns its detailed three-archetype seat, cargo, fuel and condition values; GDD retains only the approved three-family envelope. |
+| Performance target | 40 FPS minimum design target; 50 FPS preferred on reference hardware | Technical Architecture, Combat, Vehicle and UX repeat the same objective and explicitly deny measured/guaranteed performance absent target-machine benchmarking. |
+| Camera/movement tuning | Proposed 45–55° camera angle (default 50°), 8–16 m distance, 360° rotation; proposed player/zombie movement and perception bands | GDD remains the numeric proposal owner; specialist AI/UX docs reference these values as proposal anchors and do not publish conflicting replacement values. |
+
+**Authority disposition:** repeated approved GDD anchors resolve to the named specialist owner; specialist-only proposals remain in their own source and are not promoted by repetition. Where GDD leaves a value Proposed, the specialist source preserves that status and its validation gate. No hidden conversion between player meters and community FDSU/WDSU, no duplicate freshness/stock ledger, no second identity namespace and no second writer was found in the checked crosswalks.
+
+**W7.1 closure decision:** with the full 56-file source inventory classified, 464 valid numbered-section endpoints and 92 local links resolved, stable-ID namespace drift corrected, all 24 Matrix owner domains reconciled against persistence ownership, and repeated approved GDD numeric/state baselines checked against their specialist owners, W7.1 is now **3/3 at documented design-coverage level**. This does not award implementation, simulation, save/load, performance, balance or production-validation credit.
+
+**Remaining score:** W4.2 remains 2/3 pending per-entry typed content/placement evidence; W7.5 remains 2/3 pending independent closure review. Total documented design coverage is now **98/100**. Full Game Design remains OPEN and NOT 100%.
 
