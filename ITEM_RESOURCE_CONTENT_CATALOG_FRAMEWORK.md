@@ -192,7 +192,7 @@ Potential tag families:
 - `tradeable`;
 - `restricted_storage`.
 
-The families above are conceptual examples, not literal serialized tag strings. For the active 50-item roster, use the 72 exact namespaced functional tags in `ITEM_RESOURCE_CONTENT_CATALOG.md` §6.15.1. The final tag vocabulary must be centrally validated. Avoid free-form synonyms such as `med`, `medical_item` and `medicine` for the same meaning.
+The families above are conceptual examples, not literal serialized tag strings. For the proposed 50-item full-game roster, use the 72 exact namespaced functional tags in `ITEM_RESOURCE_CONTENT_CATALOG.md` §6.15.1. The final tag vocabulary must be centrally validated. Avoid free-form synonyms such as `med`, `medical_item` and `medicine` for the same meaning.
 
 ## 6. Stack, quantity and weight rules
 
@@ -480,7 +480,7 @@ Delegated tasks and current status:
 - The detailed full-game item/resource entries now exist in ITEM_RESOURCE_CONTENT_CATALOG.md §6.6 as a bounded 50-definition Proposed roster; do not create a parallel item list here.
 - The MVP item subset remains isolated and governed by MVP.md; this framework does not expand it.
 - Shared unit conventions, weight/stack rows and relevant condition/perishability policies are specified in the detailed catalog §§6.12 and 8.
-- Economy, Survival, Medical, Combat, Agriculture, Vehicle and Crafting crosswalks are documented in their owning contracts; current reviewed item references resolve to the 50 active IDs.
+- Economy, Survival, Medical, Combat, Agriculture, Vehicle and Crafting crosswalks are documented in their owning contracts; current reviewed item references resolve to the 50 proposed active-roster IDs.
 - Economy §7.1.1–7.1.5 owns the 18-archetype building stock/distribution and deterministic seed rules; no second container loot table is permitted.
 - Remaining production gates: authoritative runtime tag vocabulary/manifest validation, seed-level fairness simulation, localization/asset reference validation, and save/content-version compatibility tests.
 
