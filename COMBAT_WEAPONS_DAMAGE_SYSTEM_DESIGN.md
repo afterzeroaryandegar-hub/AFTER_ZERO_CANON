@@ -316,6 +316,23 @@ The baseline contains two firearm roles only: compact firearm and long firearm. 
 
 Protective clothing, helmets, gloves, and other equipment may reduce selected injury risks or damage severity. Protection must have trade-offs such as weight, heat burden, noise, mobility, condition, or resource cost where appropriate.
 
+### 8.6 Weapon data contract
+
+Each weapon definition should provide, at minimum:
+- Stable content ID and version.
+- Weapon family and use category.
+- Supported actions and animation set.
+- Reach or effective range.
+- Handling and recovery parameters.
+- Damage profile by hit region or damage channel.
+- Noise profile.
+- Durability and maintenance rules.
+- Weight and inventory burden.
+- Compatibility tags for ammunition, attachments, or workstations where applicable.
+- UI name, description, icons, localization keys, and audio references.
+
+Content identity and save compatibility must follow the project's versioned catalog and persistence rules. Renaming or removing a content ID must not silently invalidate saved equipment.
+
 ### 8.6.1 Bounded weapon and ammunition roster — PROPOSED
 
 The full-game baseline is deliberately small: **three melee roles, two firearm roles and two compatible ammunition families**. These are functional archetypes, not specific real-world makes/models.
@@ -346,22 +363,6 @@ No cross-loading or universal ammunition compatibility is implied. Any future co
 - The three melee roles and two firearm roles do not imply equal availability or that firearms are the preferred response.
 - Stealth, evasion, rerouting and disengagement remain valid encounter solutions.
 
-### 8.6 Weapon data contract
-
-Each weapon definition should provide, at minimum:
-- Stable content ID and version.
-- Weapon family and use category.
-- Supported actions and animation set.
-- Reach or effective range.
-- Handling and recovery parameters.
-- Damage profile by hit region or damage channel.
-- Noise profile.
-- Durability and maintenance rules.
-- Weight and inventory burden.
-- Compatibility tags for ammunition, attachments, or workstations where applicable.
-- UI name, description, icons, localization keys, and audio references.
-
-Content identity and save compatibility must follow the project's versioned catalog and persistence rules. Renaming or removing a content ID must not silently invalidate saved equipment.
 
 ## 9. Damage Model
 
@@ -457,14 +458,6 @@ The final decision to include specific bleeding subtypes and numerical rates req
 
 Recovery may involve first aid, treatment facilities, rest, and time. The design should distinguish immediate stabilization from full recovery. Rest should not automatically erase serious injuries. Medical progression and treatment availability should create meaningful value without making the player perform repetitive chores.
 
-### 10.5.1 Bite damage and infection event single-resolution rule
-
-- A validated non-bite ordinary zombie attack applies the GDD ordinary-attack baseline of 10 HP.
-- A validated bite applies **15 HP total**, replacing the ordinary 10 HP attack value; it is not 10 + 15.
-- The same validated bite event increments the unresolved infection-case bite count exactly once. Physical bite damage and infection state are separate effects owned by Health and Survival/Medical respectively.
-- A single contact event must not emit duplicate bite increments because of animation overlap, retries, save/load or multiple collision callbacks.
-- Treating the physical bite wound (6 hours) does not resolve the infection case. Infection treatment follows the separate Suspicious/Active/Critical timing rules.
-
 ### 10.5 Bite and infection boundary
 
 A bite is both a physical injury event and the only approved source of zombie infection. Combat implementation must emit a validated bite event only when an actual bite contact condition is satisfied.
@@ -474,6 +467,15 @@ A bite is both a physical injury event and the only approved source of zombie in
 - Do not add fever, weakness, or other pre-infection warning stages that contradict the approved design.
 - Bite damage and infection state must be separately represented so that treating the wound does not silently cure infection.
 - The special drug and its availability must follow the relevant approved design; this document does not redefine distribution or treatment.
+
+### 10.5.1 Bite damage and infection event single-resolution rule
+
+- A validated non-bite ordinary zombie attack applies the GDD ordinary-attack baseline of 10 HP.
+- A validated bite applies **15 HP total**, replacing the ordinary 10 HP attack value; it is not 10 + 15.
+- The same validated bite event increments the unresolved infection-case bite count exactly once. Physical bite damage and infection state are separate effects owned by Health and Survival/Medical respectively.
+- A single contact event must not emit duplicate bite increments because of animation overlap, retries, save/load or multiple collision callbacks.
+- Treating the physical bite wound (6 hours) does not resolve the infection case. Infection treatment follows the separate Suspicious/Active/Critical timing rules.
+
 
 ## 11. Defense, Armor, and Avoidance
 
