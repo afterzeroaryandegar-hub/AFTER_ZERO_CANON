@@ -1,7 +1,7 @@
 # AFTER ZERO — UX, UI, Accessibility & Localization Specification
 
 - Status: **WORKING DRAFT — PROPOSED; NOT CANON**
-- Authority: derived from approved GDD sections 14–19, MVP 0.1, D-012, D-013 and the approved P0 technical architecture.
+- Authority: derived from GDD sections 14–19 with each section's own Approved/Proposed status preserved, the approved MVP 0.1 scope, D-012, D-013 and the approved P0 technical architecture. Proposed GDD details are not promoted by this reference.
 - Scope: full-product UX direction with an explicit MVP 0.1 implementation boundary.
 - This document specifies interaction and presentation behavior. It does not approve new gameplay systems, change product identity, or expand MVP scope.
 
