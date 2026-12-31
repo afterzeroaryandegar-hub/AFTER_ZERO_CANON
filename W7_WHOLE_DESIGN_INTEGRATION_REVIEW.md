@@ -2597,3 +2597,29 @@ The checked source-owner relationships are internally consistent for the listed 
 **Acceptance: bounded stable-ID classification — PARTIAL PASS.** The full W7.5 family/use-site condition remains open. Remaining work includes scanning every unreviewed root artifact and all registered ID families with owner-specific patterns, checking exact occurrences and consumer endpoints, reconciling the QA-local test groups, and completing exhaustive current-package citation/section-endpoint validation. W7.5 remains 2/3; documented design coverage remains 99/100.
 
 No ID namespace, content, Canon fact, MVP scope, save schema, migration or implementation authorization was added or promoted. The validator source was inspected but not executed; no Python/Godot/runtime, simulation, playtest or production validation was run.
+
+
+
+## 176. W7.5 QA test-label ownership and central traceability reconciliation (2027-01-01)
+
+### Audit result
+
+Reviewed QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md §§6, 6.1–6.3, 13.1–13.2 and selected later spatial/actor test tables; MVP_ACCEPTANCE_TEST_TRACEABILITY.md §§3–4; CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md §3.2; and FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md §§4–6.
+
+The review distinguishes three layers:
+
+1. **Central acceptance families:** MVP-AT-* and QA-FT-* are the centrally mapped acceptance/traceability families. The MVP traceability document explicitly lists MVP-AT-01–10 as planned/not run.
+2. **QA-plan local test handles:** DIA-KNOW-*, SURV-INF-*, ENV-AGR-*, LOG-ENV-*, LOG-STK-*, CRAFT-TXN-*, CONS-TXN-*, TRADE-TXN-*, RESERVE-TXN-*, BLD-CLR-*, BLD-GRAPH-*, ACT-MOVE-* and ACT-CLEAR-* group specialist test cases within the QA plan. They are not new global namespaces or runtime/content IDs.
+3. **Other test-design local handles:** MVP-TX-*, MVP-TIME-*, MVP-SAVE-* and CONTENT-ID-* are locally defined in the MVP Acceptance Test Traceability document. Their ownership and purpose are defined there; they do not create additional globally registered prefixes merely by appearing in a table.
+
+The QA plan's §6 traceability rules require each eventual traceability-register row to carry requirement ID, exact source section, authority/scope, owner, test case, status, evidence, limitation and reviewer. A local test handle alone does not prove a requirement mapping, release obligation, implementation, or execution.
+
+### Source-owner clarification
+
+Added QA plan §6.1.1 to state the local-handle boundary, identify the central MVP-AT/QA-FT families, and require explicit owner/requirement/evidence linkage before a specialist handle becomes a release/acceptance trace. It also directs any future central-family proposal through the owner → identity contract → full roster update sequence. No new namespace was registered.
+
+### Acceptance
+
+**QA test-label ownership and namespace classification: PASS for the reviewed documents.** The remaining work is to build/verify the actual requirement-to-test traceability rows and scan the remaining package artifacts for other locally scoped test labels and their consumers. This classification does not mean that the traceability register is complete or that any tests have been executed. W7.5 remains 2/3; documented design coverage remains 99/100.
+
+No gameplay, Canon, MVP, save schema, migration, central ID family or implementation authorization changed. No Python validator or runtime test was executed.
