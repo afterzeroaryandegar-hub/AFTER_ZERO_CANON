@@ -1124,7 +1124,7 @@ Document completion is not implementation completion, balance approval, ecologic
 
 ---
 
-## 19.1 Persistent crop, animal-group and output identity contract — PROPOSED
+## Persistent crop, animal-group and output identity contract — PROPOSED
 
 - crop_definition_id identifies an authored crop type; plot_instance_id identifies one persistent world plot; crop_cycle_id identifies one planting-to-harvest cycle on that plot. These identities are distinct and are never inferred from display name, array position, coordinate alone, scene path or current crop stage.
 - A crop cycle remains the same record through growth, pause, stress, harvest readiness and recovery. Replanting creates a new cycle identity; it does not overwrite prior harvest history. A plot's stable instance identity survives crop rotation, owner changes and region unload/reload.
