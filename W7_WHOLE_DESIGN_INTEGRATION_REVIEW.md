@@ -2623,3 +2623,24 @@ Added QA plan §6.1.1 to state the local-handle boundary, identify the central M
 **QA test-label ownership and namespace classification: PASS for the reviewed documents.** The remaining work is to build/verify the actual requirement-to-test traceability rows and scan the remaining package artifacts for other locally scoped test labels and their consumers. This classification does not mean that the traceability register is complete or that any tests have been executed. W7.5 remains 2/3; documented design coverage remains 99/100.
 
 No gameplay, Canon, MVP, save schema, migration, central ID family or implementation authorization changed. No Python validator or runtime test was executed.
+
+
+## 177. W7.5 stable-ID occurrence/use-site audit — MVP and production-governance batch (2027-01-01)
+
+### Scope and method
+
+Completed a full-file static review of five root Markdown artifacts: `MVP.md`, `MVP_IMPLEMENTATION_EXECUTION_PLAN.md`, `MVP_VERTICAL_SLICE_LEVEL_DESIGN_BRIEF.md`, `PRODUCTION_READINESS_AND_REMAINING_WORK_REPORT.md`, and `PRODUCTION_RELEASE_AND_LAUNCH_PLAN.md`. Scanned their exact references against the product/decision authority, Item Catalog, central identity/roster boundaries, narrative ending-family owner, MVP acceptance traceability owner, and the current Game repository baseline. Distinguished stable product/decision/content IDs from phase labels, build metadata and descriptive headings.
+
+### Occurrence and owner findings
+
+- `MVP.md` uses `D-013` only for the separately approved engine/renderer/script-language decision. It does not introduce an MVP-specific content ID, test family or additional feature requirement. The ten acceptance criteria and exclusions remain the product-scope authority.
+- `MVP_IMPLEMENTATION_EXECUTION_PLAN.md` consumes the two required MVP item IDs `item.food.basic.ration` and `item.water.safe.drink`, with `item.weapon.melee.improvised` explicitly conditional on the chosen basic combat method requiring a physical weapon. These resolve to Item Catalog §6.1; the plan does not create item identities. Its `MVP-AT-01`–`MVP-AT-10` references consume the central acceptance cases owned by `MVP_ACCEPTANCE_TEST_TRACEABILITY.md`. P1–P5 and P1.0–P1.4/P2–P5 labels are execution-plan decomposition, not global content IDs or new roadmap phase identities.
+- `MVP_VERTICAL_SLICE_LEVEL_DESIGN_BRIEF.md` references the same `MVP-AT-01`–`MVP-AT-10` owner records and creates no local test namespace. Its neighborhood, route, building, anchor and encounter labels are descriptive/proposed level-design concepts, not registered persistent world-instance IDs. Its weight-based inventory wording is supported by GDD §6.3; the detailed numeric weight/capacity baselines remain Proposed in the Item Catalog.
+- `PRODUCTION_READINESS_AND_REMAINING_WORK_REPORT.md` consumes decision IDs `D-003`, `D-004`, `D-005`, `D-006`, `D-009`, `D-011`, `D-012`, `D-013`, and `D-014`, the `END-A`–`END-D` families owned by Main Narrative Outline, and open operational item `O-002` owned by DECISIONS. No new IDs or independent owner records are introduced. Two phrases that called the 50-item and 18-building Proposed design rosters “active” were clarified in the source report to state explicitly that these are Proposed planning rosters, not approved runtime content or placed instances.
+- `PRODUCTION_RELEASE_AND_LAUNCH_PLAN.md` contains no global content, character, quest, event or QA trace IDs. Product/build version, build number/ID, source commit, content version and save-schema compatibility are release/build metadata fields, not additional content-ID namespaces. P0–P8 and Stage 0–7 are roadmap/release-sequence labels, not content identities.
+
+### Disposition and boundary
+
+The five-file batch is **PASS for the reviewed ID occurrence/owner boundaries**, with the readiness-report wording clarification recorded above. Central ownership remains unchanged: DECISIONS owns D-/O- records; Item Catalog owns item.* definitions; MVP traceability owns MVP-AT-*; Main Narrative Outline owns END-*; release/build metadata remains separate from content identity. No missing, duplicate, unowned or alias-confused stable ID was found in this batch.
+
+No Canon, MVP acceptance criterion, item roster, building roster, release promise, save schema, migration, or implementation authorization changed. The source wording correction only disambiguates Proposed planning status. Static documentation review only; no Python validator, Godot/runtime test, simulation, playtest, build, save/load or performance test was run. This five-file pass does not close the package-wide stable-ID/use-site inventory or citation endpoint audit. W7.5 remains OPEN at 2/3; documented design coverage remains 99/100.
