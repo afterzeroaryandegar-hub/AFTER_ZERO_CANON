@@ -1297,7 +1297,7 @@ The detailed per-archetype review is maintained in `BUILDING_ARCHETYPE_BLOCKOUT_
 
 Key authoring controls:
 - The proposed catalog has 18 unique graph IDs and one explicit world-exterior ingress edge per graph. Farmstead and garage additionally expose a yard/site endpoint; those endpoints are not interior rooms.
-- The prior static topology finding remains: 17/18 graph templates have their intended traversable component connected after symbolic per-unit resolution. The farmstead's isolated optional `utility` room remains excluded from the v1 placed instance.
+- Static topology review confirms all 18/18 mandatory graph topologies are connected after symbolic per-unit resolution. At the full candidate-node level, 17/18 templates have every declared node connected; the farmstead's isolated optional `utility` room is the sole exception and remains excluded from the v1 placed instance. This distinguishes mandatory connectivity from optional-candidate completeness and agrees with the Portal Access/Egress audit.
 - Municipal utility, agricultural shed and roadside service stop retain unresolved room-role semantics; hardware's optional service node needs a defined role; large industrial shell needs an exterior-envelope versus traversable-room representation decision.
 - Apartment unit multiplicity must be expanded through stable unit keys; its profile's two-functional-room lower variant is not represented by the current 3–4-room unit graph. Watch-post shelter/post composition remains a placed-variant decision.
 - These are pre-blockout decisions and traceability notes, not permission to edit graph JSON, create room archetypes, approve geometry or expand MVP.
