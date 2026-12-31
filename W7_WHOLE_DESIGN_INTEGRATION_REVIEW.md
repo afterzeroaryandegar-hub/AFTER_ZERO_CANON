@@ -2874,3 +2874,32 @@ This five-file batch is **PASS with structural and citation corrections; design/
 This five-file batch is **PASS with two ownership/authority clarifications and one unresolved numeric proposal conflict**. No Canon, MVP scope, movement mechanic, art approval, audio gameplay rule, save schema, implementation or runtime authorization changed.
 
 **Validation:** full-file static source review, heading hierarchy/duplicate-key checks, QA ID set reconciliation, content identity registration, graph/portal topology and bridge recomputation, and source-owner crosswalk only. No movement prototype, Godot scene, collision/navigation bake, animation playback, render/camera sweep, lighting test, audio playback, acoustic simulation, AI hearing test, save/load test or performance benchmark was run. W7.5 remains OPEN at 2/3 and documented design coverage remains 99/100 pending package-wide stable-ID occurrence/use-site classification, citation/section-endpoint reconciliation and remaining specialist/governance files.
+
+
+## 187. W7.5 character identity, decision authority, bounded content register and MVP traceability review (2027-01-01)
+
+### Complete files reviewed
+
+- CHARACTER_BIBLE.md
+- DECISIONS.md
+- FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md
+- MVP.md
+- MVP_ACCEPTANCE_TEST_TRACEABILITY.md
+
+### Authority, identity, content and scope reconciliation
+
+- **Character identity and named roster:** Character Bible defines exactly seven proposed recurring people, CHR_NPC_001–CHR_NPC_007. All seven resolve to the registered Character/Social owner-scoped CHR_NPC_* family, and the names/roles are consistent with Faction Dossiers and Narrative Outline. The three leaders are Mara Venn (Common Ground), Elias Rook (Relay Network) and Niko Vale (The Works); Sera Hale (medical), Tomas Reed (distributed watch/security) and June Mercer (food production) remain integrated service/work roles; Rowan Pike remains an independent newcomer. The three primary communities and three service/work trace IDs remain distinct; no fourth faction, leader namespace or role-owned person identity is created. Character names, biographies, starting presence and outcomes remain Proposed/Unknown as labelled. Scenario starting availability is owned only by World District §13.1. All quest, side-quest, dynamic-event and scenario references used by the seven-character content allocation resolve; SQ-005 is explicitly a retired alias merged into MQ-07/DE-008, not an active side quest. Character identity, control identity, membership/leadership, skill/knowledge, health/death and narrative truth remain separate owner domains.
+- **MVP boundary:** Character Bible §16 correctly excludes the full community, advanced relationships, succession/generational cycle and the named recurring-character roster from MVP 0.1. MVP.md remains the approved product boundary: one player, one small connected neighborhood, one home/safehouse, a few buildings, limited resources, one zombie archetype, basic survival, essential sounds, basic interaction and reliable save/load. The ten approved acceptance criteria are mirrored one-to-one by MVP-AT-01 through MVP-AT-10 in the Traceability Register and QA plan. All remain Planned / Not Run; no implementation or test pass is inferred.
+- **Test-handle scope:** MVP-TX-*, MVP-TIME-*, MVP-SAVE-*, MVP-REG-* and CONTENT-ID-* are local test-design handles owned by the Traceability Register, not new global content or central QA namespaces. QA §6.1.1 explicitly permits other test-design documents to use scoped handles and requires explicit mapping before a handle becomes a central acceptance trace. This boundary is consistent with the test design's own execution semantics.
+- **Decision authority:** DECISIONS.md aligns with GDD and MVP. D-012 approves MVP scope; D-013 approves Godot 4.8 Stable / Compatibility Renderer / GDScript for Windows PC; D-014 approves a compact fictional city. G-001–G-006 retain the user as final Product Owner, this repository as the central durable source, Proposed status until explicit review, and autonomous documentation/design execution without silent Canon/MVP approval. O-002 (agent/tooling choice) and O-003 (target-machine benchmark evidence) remain open. No decision was silently promoted, superseded or altered.
+- **Full-content roster register:** the register remains PROPOSED and index-only. Its bounded counts and owner documents reconcile: 3 proposed primary communities plus 3 integrated service/work roles; 7 named character proposals; 18 building archetypes; 9 landmark roles; 10 POI roles; 23 room archetypes; 50 proposed active-roster item/resource definitions; 4 crop archetypes; 2 animal-group archetypes; 3 vehicle archetypes; 9 representative recipes; 5 construction project families; 12 construction modules; 8 narrative threads; 5 retained side-quest templates; 13 dynamic-event archetypes; 4 proposed ending families and 2 continuation states. Counts summarize owner sources and do not approve content or expand MVP. W4.2 remains design-coverage CLOSED 3/3, not Product Owner approval or production completion.
+
+### Corrections and disposition
+
+- Moved Character Bible Appendices A and B after numbered sections 20 and 21; numbered section hierarchy is now 1–21 followed by appendices.
+- Corrected the Content Roster building-archetype citation: §18.1–§18.3 now support the finite roster, while §§18.9–18.14 support graph/module/placed-anchor contracts.
+- Renamed the Content Roster row “Active item/resource definitions” to “Proposed active-roster item/resource definitions” to prevent a runtime/approval misreading.
+
+This five-file batch is **PASS with structural and source-reference corrections**. No character name, role, community count, Canon decision, content approval, MVP criterion, test execution status, save schema or implementation authorization changed.
+
+**Validation:** full-file static review, heading hierarchy, unique character ID/quest/scenario reference checks, owner-family resolution, roster-count crosswalk, decision-to-GDD/MVP consistency, MVP-AT set comparison and local QA-handle scope checks only. No character simulation, dialogue playback, Godot/runtime test, MVP build, save/load execution, QA test execution, playtest or performance benchmark was run. W7.5 remains OPEN at 2/3 and documented design coverage remains 99/100 pending package-wide stable-ID occurrence/use-site classification, exhaustive citation/section-endpoint reconciliation and remaining specialist/governance files.
