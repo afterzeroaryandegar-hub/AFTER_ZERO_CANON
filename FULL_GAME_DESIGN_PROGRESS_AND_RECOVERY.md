@@ -5859,3 +5859,28 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Verified branch HEAD before this checkpoint update:** 22bdc6c4d42710c5f3e71ae084fc3028fab363a1.
 
 **Next GDD-only action:** independent W7.5 closure review. Reconcile the remaining audit/recovery ledgers, identify any stale current-status statements or true design-level gaps, and close the final point only if its documentary acceptance criteria are genuinely met. Do not start Godot/Python/runtime validation.
+
+
+### Checkpoint DG — GDD-only W7.5 closure review paused (2026-12-31)
+
+**User directive reaffirmed:** focus exclusively on completing the GDD. Do not spend the current workstream on Godot, Python, GDScript, runtime implementation, test execution, benchmarking or production setup. Continue the documentary design audit only.
+
+**Work completed since Checkpoint DF:**
+- Added `FULL_GAME_CONTENT_DEFINITION_COMPLETION_AUDIT.md`, a per-family design-coverage audit covering 50 items, 18 building archetypes, 12 construction modules, 3 vehicles, 4 crops, 2 animal groups and 9 representative recipes.
+- Normalized the nine recipe records' 23 physical quantity entries to Item Catalog §6.12 units. Reconciled water treatment to 2.0 L output in 20 minutes using four 0.5 L bottles, matching the declared treatment-module throughput.
+- Updated the full-game content roster §7, W7 criterion register, completion audit §154, W7 §129, GDD status, README and production-readiness status. W4.2 is now closed at design-definition coverage 3/3.
+- Clarified in the Specialist Document Register that W7.1's design-coverage closure is already evidenced, while the independent W7.5 review remains distinct.
+- Updated `OPEN_QUESTIONS.md` to distinguish the current GDD-only documentary work from downstream production/validation gates and to make the next action the independent W7.5 closure review.
+
+**Current documented design-coverage score:** 99/100. W4.2 3/3; W7.1 3/3; W7.5 2/3. The remaining point is W7.5's independent final whole-package documentary review. Do not claim 100/100 until that review is completed and reconciled.
+
+**W7.5 review progress / exact stopping point:**
+- Confirmed the root contains 62 Markdown files, including the newly added content-definition audit.
+- Compared filenames referenced in the W7 review document against the current root inventory. Seven current files are not yet explicitly named in that document: `ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md`, `AUDIO_MUSIC_SOUNDscape_BIBLE.md`, `BUILDING_ARCHETYPE_BLOCKOUT_READINESS_AUDIT.md`, `BUILDING_CAMERA_LIGHTING_VISIBILITY_AUDIT.md`, `BUILDING_FIXTURE_INTERACTION_ANCHOR_AUDIT.md`, `BUILDING_PORTAL_ACCESS_EGRESS_PERSISTENCE_AUDIT.md`, and `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md`. This is a filename-presence signal only, not proof of substantive omission; several are focused audit artifacts and the audio name may be a legacy alias.
+- The W7.5 review is NOT complete. The 62-file inventory still needs a controlled classification/relevance pass, reconciliation of aliases and audit records, and targeted reading of any genuinely uncovered design requirements. Do not blindly add every audit filename to W7 references or inflate the score.
+- `OPEN_QUESTIONS.md` continues to list proposed/production items; these must be classified correctly, not automatically treated as missing GDD design.
+
+**No tests or implementation were performed:** no Godot, Python, GDScript, runtime, save/load, balance, benchmark or production validation. No approved Canon decision or MVP 0.1 scope was changed. Detailed content values remain Proposed pending Product Owner review.
+
+**Next action:** resume W7.5 only. Reconcile all current root Markdown files against the authoritative document register and W7 evidence, classify each as core/specialist/operational/historical/audit/alias, inspect only genuine unresolved design-coverage gaps, correct stale score/status projections, and close the final point only if the independent documentary acceptance criteria are met.
+
