@@ -640,7 +640,7 @@ For each DE:
 The following sketch intentionally shows only a subset of fields. It is not a complete SQ/DE production record and does not waive any required field in §3.
 
 ```yaml
-content_id: DE-SAMPLE-001
+content_id: DE-000
 version: 1
 status: PROPOSED
 canon_level: PROPOSED
