@@ -4030,3 +4030,10 @@ No Canon, MVP, balance values, save schema or gameplay values changed; no tests 
 W7 §154 records a bounded review across Crafting/Production, Economy/Storage, Inventory, Item Catalog and Survival/Health. The current source-owner contracts reconcile: source systems retain physical inputs and reservations; Crafting/Production owns recipe-version-bound work-order progress and a single output claim until destination commit; destination owners create output once; Survival/Health owns consumable effect truth; treatment scheduling cannot directly rewrite health-case state. Stable IDs and idempotent replay/restore requirements are specified.
 
 QA §6.7 adds Proposed full-product cases CRAFT-TXN-001 (multi-source staged reservation, interruption and refund), CRAFT-TXN-002 (single output claim across duplicate completion and save/fidelity replay), and CONS-TXN-001 (atomic owner-authoritative effect plus one item debit). No values, recipe balance, treatment duration, Canon, MVP or save schema changed. No tests were executed. The bounded review does not close the exhaustive 62-file paragraph-level assurance; W7.5 remains 2/3 and coverage remains 99/100.
+
+
+## 168. Trade agreement, shipment and credit settlement integrity review (2026-12-31)
+
+W7 §155 records a bounded cross-domain review of Economy/Storage, Inventory, Logistics, Faction/Community and vehicle cargo references. Source ownership is consistent and avoids duplicate stock/cargo ledgers. Economy §10.7 clarifies execution gates: quote acceptance is commercial only; source-owned reservation precedes dispatch; actual accepted delivery controls destination credit; in-transit remainder is explicitly resolved; deferred obligations settle only against evidenced fulfillment; corrections append linked compensating events. QA §6.8 adds Proposed full-product cases TRADE-TXN-001, TRADE-TXN-002 and TRADE-TXN-003.
+
+No currency, price/value rules, Canon, MVP or save schema changed. No tests were executed. This bounded review does not close the exhaustive 62-file assurance; W7.5 remains 2/3 and coverage remains 99/100.
