@@ -365,6 +365,83 @@ These are abstract briefs for future authoring. They are not approved final loca
 - Resource context: transport/maintenance goods only where the authored history supports them.
 - Tier: B or C.
 
+
+
+### 10.9 `level_brief.ind.municipal_utility` — Municipal utility building
+
+- **Status / authority:** Proposed level brief for `building.def.industrial.municipal_utility`; one bounded utility site, not a city-scale plant or network.
+- **Purpose / player read:** communicate a small local control point and the physical limits of one utility function. Exterior silhouette should read as a compact fenced or service-oriented municipal facility without implying active power, water or network service.
+- **Functional layout:** control room as the primary decision/interaction space; one utility/service room containing the single authored utility apparatus; one finite storage room. The optional staff/back-office room is a secondary variant only. The entry vestibule is threshold/circulation and is excluded from the §18.10 functional-room count, but remains required traversal geometry.
+- **Graph mapping:** retain existing local keys `entry`, `control`, `utility`, `storage`, optional `staff`. The current `utility` node references `room.service.passage`; this archetype does not semantically describe a utility plant room. Treat this as an explicit room-archetype mismatch requiring a later room-grammar/graph review; do not silently rename it or claim a new archetype now.
+- **Route/access:** exterior → entry → control → utility (restricted) → storage. The staff room branches from control and remains optional/restricted. Keep the control-to-utility transition readable and provide a safe return route; restricted access is a state, not a new exterior portal.
+- **Threat / camera:** avoid a long blind corridor; preserve a view of the primary control interaction from the entry/control threshold where possible. Equipment must not obstruct the main egress path.
+- **Resources / persistence:** utility operation, output and repair state belong to the owning utility/service domain. Building presence grants no power, water, network coverage, operator or spare parts. Storage stock remains finite and separately owned.
+- **Lighting / audio:** restrained industrial task lighting; distinct low mechanical/electrical ambience only when the corresponding authored apparatus is present and active. No active hum implies an operational service.
+- **Destruction:** damage to the apparatus may disable only the single represented utility function; no cascading city-wide outage is implied.
+- **QA / unresolved:** verify entry/control/utility/storage traversal, restricted-state behavior, apparatus clearance, safe egress, camera occlusion and finite stock ownership. Resolve the `room.service.passage` versus utility-room semantic mismatch before blockout acceptance. Exact dimensions, equipment, doors and transforms remain unauthored.
+
+### 10.10 `level_brief.res.detached_row_unit` — Detached / row-house unit
+
+- **Status / authority:** Proposed per-unit brief for `building.def.residential.detached_row_houses`; applies to each explicitly authored unit, not to an assumed whole street or building count.
+- **Purpose / player read:** ordinary domestic interior with a compact, legible route and distinct private/public spaces. Detached and row variants share the same semantic unit graph; exterior shell, party walls and access relationship vary by authored variant.
+- **Functional layout:** living, kitchen and bedroom are the mandatory functional spaces. Storage is optional. Entry is threshold circulation; the upper-floor stair is optional vertical circulation and is never counted as a functional room. The 3-room minimum is achievable; the §18.10 upper allowance of five is unused flexibility, not a requirement to add rooms.
+- **Graph mapping:** instantiate `unit.<stable_unit_key>.entry`, `living`, `kitchen`, `bedroom`, optional `storage`, and optional `stair` under one stable unit namespace. Stair exists only for the approved upper-floor variant. The graph's optional stair must not be interpreted as proof that the current profile's maximum-floor variant is already authored.
+- **Route/access:** entry → living; living branches to kitchen and bedroom; optional storage branches from living; optional stair branches from entry. No cross-unit portals. Row party walls do not create openings; detached units retain a clear exterior approach.
+- **Threat / camera:** preserve a readable retreat to the unit entry. Furniture may create local concealment but must not choke the primary path or hide the player under supported camera rotations.
+- **Resources / persistence:** household stock and occupancy are not guaranteed. Per-unit building/room identities must remain stable across repeated units; no occupant or sleeping slot is inferred from a bedroom node.
+- **QA / unresolved:** test detached and row party-wall variants, per-unit namespace uniqueness, optional storage/stair presence, floor mapping for upper-floor variants, actor traversal and egress. The profile's 5-room ceiling is not currently represented by the graph; retain as unused headroom unless a later approved graph revision supplies another functional room. Exact unit count, dimensions and transforms remain open.
+
+### 10.11 `level_brief.res.small_apartment_block` — Small apartment block
+
+- **Status / authority:** Proposed brief for `building.def.residential.small_apartment_block`; maximum two floors and only the bounded authored unit set in §18.10.
+- **Purpose / player read:** a shared residential access core serving separately identifiable compact units. The exterior must communicate a small walk-up block, not a high-rise or a guaranteed occupied building.
+- **Functional layout and count:** per unit, living, kitchen and bedroom are mandatory functional spaces; storage is optional. Unit entry is threshold circulation. Shared lobby, corridor and stair are building-core circulation and are excluded from the per-unit room envelope. Thus the current graph yields 3–4 functional rooms per unit; the profile's 2-room lower variant is not represented by the current graph and remains an explicit graph/profile variant gap.
+- **Graph mapping:** shared keys `lobby`, `corridor`, `stair`; per-authored-unit keys use `unit.<stable_unit_key>.<local_key>` for entry/living/kitchen/bedroom/optional storage. Unit count must be explicitly authored and within §18.10; do not infer it from the graph template.
+- **Route/access:** exterior.main → lobby → corridor; corridor connects to shared stair and each authored unit entry. Inside each unit, entry → living; living branches to kitchen and bedroom; optional storage branches from entry. No unit-to-unit portals or implied roof access.
+- **Threat / camera:** shared core should offer clear orientation and at least one readable retreat to exterior. Door swings, clutter and stair geometry must not create navigation bottlenecks. Keep shared-core sightlines short enough for the elevated camera to preserve actor readability.
+- **Resources / persistence:** no implied occupancy, beds, community service or shared inventory. Each unit's stock and any sleeping slot require separate owner-domain records.
+- **QA / unresolved:** validate stable unit namespaces, shared-vs-per-unit graph identity, floor IDs and stair landings, all unit doors, exterior egress, navigation and camera occlusion. Decide whether a 2-room-per-unit variant is required; if yes, revise graph/profile together under change control rather than deleting a mandatory room informally. Exact unit count, geometry and transforms remain open.
+
+### 10.12 `level_brief.out.agricultural_shed` — Agricultural shed
+
+- **Status / authority:** Proposed brief for `building.def.outskirts.agricultural_shed`; a small agricultural work/storage building, not a barn complex or animal facility.
+- **Purpose / player read:** identify a practical rural work/storage space through a simple roofed mass, broad service opening where justified and a compact approach from the site. The building does not imply active production or livestock.
+- **Functional layout:** one tool/storage function and one covered work function; optional small office. Entry remains circulation. The current graph has `bay` (`room.loading.bay`), `storage` (`room.storage`), and `work` (`room.service.passage`). The work node's service-passage archetype is semantically suspicious for a covered work area; do not count it as circulation merely to force the profile count. This requires an explicit archetype/role decision.
+- **Graph / route:** entry → bay; bay connects to storage and work; optional restricted office branches from work. Keep a continuous actor route between entry and the functional work/storage spaces. Large vehicle access is not implied by the loading-bay tag; vehicle compatibility requires explicit clearance and site access evidence.
+- **Threat / camera:** avoid deep blind storage aisles; preserve a visible approach and retreat. Exterior work apron is exposed site space, not an interior room or safe zone.
+- **Resources / persistence:** seed, feed, tools and harvested goods are finite and owner-domain controlled. No animal group, crop plot, water source or production rate is implied.
+- **QA / unresolved:** decide whether loading bay and storage are distinct functional areas or a combined tool/storage zone; decide the correct semantic role/archetype for the covered work node. Verify roof/clearance, access opening, navigation, safe egress and storage ownership. No new room archetype or dimensions are authorized here.
+
+### 10.13 `level_brief.out.roadside_service_stop` — Roadside service stop
+
+- **Status / authority:** Proposed brief for `building.def.outskirts.roadside_service_stop`; a small roadside POI, not a functioning fuel station or full vehicle service center.
+- **Purpose / player read:** offer a recognizable pause point on a travel route, with a public-facing room and limited back-of-house service/storage.
+- **Functional layout:** public room and a service/storage function; optional small bay. Entry is circulation. Existing graph keys are `entry`, `public`, `service`, `stock`, optional `bay`. The `service` node uses `room.service.passage`, while the profile calls for a service/storage room. Its semantic role must be resolved in the level brief; do not automatically treat it as circulation or as a fully equipped service room.
+- **Route/access:** exterior → entry → public → service; restricted storage branches from service; optional bay branches from service. Keep public and restricted zones visually distinct. Secondary exterior access, if needed, must be explicitly authored as a distinct exterior portal and validated against the 2-portal profile.
+- **Threat / camera:** open approach and long exterior sightlines with localized cover; avoid a single unavoidable funnel at the public entrance. Interior clutter must not block retreat.
+- **Resources / persistence:** no guaranteed fuel, food, staff, repair capability or vehicle. Stock is finite and separately owned; repair requires compatible tools, parts, labor and a valid work order.
+- **QA / unresolved:** resolve whether `service` is a distinct functional service area or circulation and whether `stock` is separate or combined with it. Validate public/restricted access, optional bay clearance, exterior approach, egress and camera readability. Exact exterior door count and geometry remain open.
+
+### 10.14 `level_brief.sec.small_watch_post` — Small watch post
+
+- **Status / authority:** Proposed full-game brief for `building.def.security.small_watch_post`; replaces no other roster entry and does not create a staffed checkpoint.
+- **Purpose / player read:** a compact sheltered observation position with minimal supporting storage only in an authored optional variant.
+- **Functional layout:** the shelter and observation/control position may be one compact combined post or two distinct small spaces. The current graph separates `shelter` (entry vestibule) and `post` (control room), while the profile permits 1–2 areas. The level brief must decide the physical combination; until then, count 1–2 according to the placed variant rather than asserting a universal mapping. Optional `store` is a separate restricted storage space.
+- **Route/access:** exterior.access → shelter → post; optional restricted post.store. Maintain a visible approach, validated observation sightline and safe retreat. No gate, perimeter or secondary access is implied.
+- **Threat / camera:** observation is useful only if the player and approaching threats remain legible; do not sacrifice safe egress for a long sightline. Avoid a fortified kill-box.
+- **People / services:** no guard, patrol, security faction, roster, weapon cache or active alert service is created.
+- **QA / unresolved:** author whether shelter/post are combined or distinct; verify sightline, camera, access/egress, optional store and actor navigation. Observation module eligibility remains conditional on the validated anchor; no observation service is present by default.
+
+### 10.15 `level_brief.ind.large_shell` — Large industrial shell
+
+- **Status / authority:** Proposed brief for `building.def.industrial.large_shell`; exterior shell only unless one limited-access interior area is explicitly authored. Not a factory floor or production facility.
+- **Purpose / player read:** establish industrial scale and environmental history through the exterior mass, structural condition and site relationship. The silhouette must not promise an enterable interior where none is authored.
+- **Functional layout / graph mapping:** existing `shell` key references `room.loading.bay` **or** an exterior-only shell representation; these are not equivalent. If exterior-only, the shell must be treated as non-interior envelope/site scope and not as a traversable room. Optional `service` is the sole permitted limited-access interior area and is counted only when explicitly authored, accessible and connected. The current graph encoding is ambiguous and requires a later schema/graph disposition; do not infer interior traversal from the mandatory shell node.
+- **Route/access:** no interior route exists in the exterior-only variant. In the limited-access variant, author one explicit portal from shell/site threshold to service and validate it; blocked/unsafe access remains blocked rather than silently passable.
+- **Threat / camera:** exterior mass may occlude camera and sightlines; test approach, retreat and threat readability around the perimeter. No internal navigation mesh is implied by the shell.
+- **Resources / persistence:** no production line, machinery, stock, power service or factory capacity is implied. Any found object must be separately authored and finite.
+- **QA / unresolved:** settle the exterior-shell versus traversable-loading-bay representation, ensure the graph node kind and portal endpoint reflect that choice, and test the optional service area only when present. Confirm no unsupported interior route, module anchor or capacity is exposed. Exact dimensions, structural state and geometry remain unvalidated.
+
 ### 10.8 `level_brief.out.small_farmstead` — Small farmstead/garden
 
 - **Status / authority:** Proposed full-game level-design brief for the existing `building.def.outskirts.small_farmstead` archetype in Section 18.1. It does not create another building, barn, compound or district.
