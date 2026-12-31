@@ -192,7 +192,7 @@ Potential tag families:
 - `tradeable`;
 - `restricted_storage`.
 
-The final tag vocabulary must be centrally validated. Avoid free-form synonyms such as `med`, `medical_item` and `medicine` for the same meaning.
+The families above are conceptual examples, not literal serialized tag strings. For the active 50-item roster, use the 72 exact namespaced functional tags in `ITEM_RESOURCE_CONTENT_CATALOG.md` §6.15.1. The final tag vocabulary must be centrally validated. Avoid free-form synonyms such as `med`, `medical_item` and `medicine` for the same meaning.
 
 ## 6. Stack, quantity and weight rules
 
