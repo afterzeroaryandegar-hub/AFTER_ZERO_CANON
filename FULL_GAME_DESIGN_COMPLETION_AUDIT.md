@@ -3982,3 +3982,10 @@ A targeted authority/status check found that `P0_EXECUTION_PLAN.md` §12 retaine
 ## 174. P0 plan opening-status reconciliation (2026-12-31)
 
 A further status scan found the opening sentence of `P0_EXECUTION_PLAN.md` still said the plan “does not claim implementation or test completion,” despite its later §§3–15 now containing completed P0 implementation and validation evidence. The sentence was clarified as the document-creation boundary and now points to the later evidence and current P0 Foundation COMPLETE verdict. MVP 0.1 remains explicitly separate and incomplete. This changes no evidence or acceptance criteria; it removes a stale temporal statement.
+
+
+## 162. DG-27 dialogue identity/effect-reference assurance — W7.5 contribution and limit (2026-12-31)
+
+W7 §149 records a bounded source-content review of the dialogue identity, dialogue authoring/DoD, knowledge progression, save/load and QA contracts. DG-27 added explicit static validation rules for dialogue IDs/effect bindings, a corresponding production DoD requirement and DIA-KNOW-000. The changes strengthen the dialogue slice's traceability but do not constitute an executed validator or independent exhaustive paragraph-level review of all current 62 root documents/use-sites.
+
+**Score disposition:** W7.1 remains closed at 3/3. W7.5 remains 2/3; total documented design coverage remains 99/100. The remaining point still requires the complete current-package source-owner/use-site assurance and recorded independent closure conclusion. No runtime/production evidence, Canon/MVP/schema change or approval promotion is claimed.
