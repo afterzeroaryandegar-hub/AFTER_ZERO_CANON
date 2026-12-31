@@ -2289,3 +2289,16 @@ A concrete contradiction was found in ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md
 QA §6.5 adds LOG-ENV-001..003 for batch freshness across storage/custody/power/save transitions, spoilage and partial shipment reconciliation, and weather-sensitive route/journey handoff without duplicate journey progress or environmental application. No new freshness rates, route penalties or gameplay rules were introduced.
 
 Disposition: documentation ownership reconciliation and Proposed full-product QA traceability only. No Canon, MVP, food durations, storage-rate values, vehicle balance, route topology, save schema or gameplay values changed. No runtime, Python, Godot or production test was executed. This bounded cluster does not satisfy the full 62-file paragraph-level source-owner/use-site assurance. W7.5 remains 2/3 and design coverage remains 99/100.
+
+
+## 153. W7.5 bounded food/water stock and shipment manifest reconciliation review (2026-12-31)
+
+Reviewed AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md §§6.4.4/6.6/8.3.2–8.3.3, ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md §§6.1–6.3/7.1.2/7.1.6/9.3/17.1–17.6, ITEM_RESOURCE_CONTENT_CATALOG.md §§2.2/9.1.1/9.3/14.5, ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md §§7.3/9 and WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §§12.1–12.2/17.
+
+The physical-stock and manifest model is substantially aligned: Agriculture owns crop/group process and one output claim; Economy/Storage owns site stock, reservations and delivery accounting; Inventory owns player/carrier-held physical quantity/custody; Logistics owns shipment/manifest references and lifecycle, not a parallel quantity ledger. FDSU/WDSU are derived planning equivalents, not new physical stocks; bulk production water remains physical litres and is excluded from human-safe WDSU unless validated. A manifest line references one exact source lot/stack; multiple lots require separate lines; delivered/returned/lost/in-transit portions reconcile from idempotent owner transactions.
+
+Found and corrected a remaining stale ownership statement in ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md §9: its integration table still assigned item condition/custody across carried and stored locations to Inventory and described Economy/Storage as merely referencing Inventory-owned quantity/condition. That row contradicted the already corrected §7.3 and the current Economy §17.6 / Item Catalog §14.5 contract. The table now distinguishes Inventory's carried quantity/custody and non-food condition from Economy/Storage's site-stock ownership and food-batch freshness/safety/exposure/spoilage state across all custody locations.
+
+QA §6.6 adds LOG-STK-001..003 for production output claims, physical water/food versus FDSU/WDSU projections and reservation accounting, and split-source manifest-line partial delivery/return/loss/replay reconciliation. These are Proposed full-product definitions only.
+
+No Canon, MVP, food/water quantities, crop/animal output rates, FDSU/WDSU coefficients, storage rates, save schema or gameplay values changed. No tests were executed. This bounded review does not satisfy the full 62-file paragraph-level source-owner/use-site assurance. W7.5 remains 2/3; design coverage remains 99/100.
