@@ -3444,3 +3444,37 @@ The municipal utility brief independently flags the same archetype-level concern
 - Exact room dimensions, exterior door locations, transforms, collision/navigation, camera and runtime performance remain unauthored/unvalidated.
 - This is a source-document and crosswalk refinement only. No Python/Godot runtime test was executed.
 - W4.2 remains 2/3; W7.5 remains 2/3; W7.1 remains 3/3; total remains **98/100 documented design coverage**.
+
+
+## 141. Complete 18-graph building-to-level-brief coverage pass (2026-12-31)
+
+### Seven remaining briefs authored
+Added proposed archetype-specific briefs in §10.16–§10.22 for:
+- Community shelter: shared hub and sleeping spaces; optional treatment/service remains a separate graph coverage gap.
+- General grocery: public sales/counter and restricted stock; cold-storage is not inferred from back office.
+- Warehouse storage: loading, primary/secondary storage, office and service circulation; no implied vehicle logistics.
+- Local pharmacy: retail/counter/restricted medical stock; not a clinic or guaranteed source of special medicine.
+- Hardware/general goods: retail and restricted stock; no guaranteed regulated or specialist items.
+- Small service office: reception, primary office and records; optional corridor/office pairing must be authored coherently.
+- Garage/vehicle repair: distinct from main workshop; yard is exterior/site scope and vehicle repair capability is not implied by the graph.
+
+### Coverage index and mapping reconciliation
+Added §10.23 as a one-to-one crosswalk for all 18 building graph definitions. Existing briefs map to starting home, medical small center, general grocery concept, main workshop, roadside service stop, small farmstead and small watch post; the newly authored briefs cover the remaining graph definitions. Generic common-home variation is not counted as a nineteenth graph. The corner-shop brief is a concept reference for general grocery, not a separate graph. The legacy checkpoint brief ID remains traceability for small watch post, not another archetype.
+
+### Remaining semantic/coverage issues retained
+- Community shelter still has no optional treatment/service graph node.
+- Grocery back office still does not implement cold storage.
+- Municipal utility's `utility` node uses `room.service.passage`, a semantic mismatch.
+- Agricultural shed's `work` node and roadside service stop's `service` node use `room.service.passage`; their functional-vs-circulation roles remain unresolved.
+- Small watch post shelter/post combination remains a placed-variant decision.
+- Large shell still has an ambiguous exterior-shell vs traversable-loading-bay representation.
+- Small apartment block's current graph does not represent the profile's two-functional-room lower variant.
+- Warehouse service area and hardware optional service passage require final blockout role confirmation.
+- No extra exterior portal, room archetype, fixture, service, capacity, actor, stock, MVP feature or approved location was added.
+
+### Validation and authority
+- Static source check confirms seven new brief headings (§10.16–§10.22) and an 18-row graph-to-brief index (§10.23); graph JSON was not modified.
+- All briefs remain Proposed/candidate content and do not mean that all 18 buildings are approved for MVP or committed for production.
+- Exact dimensions, floor plans, exterior door placement, transforms, collision/navigation, camera, performance and runtime evidence remain outstanding.
+- No Python or Godot runtime validation was executed.
+- W4.2 remains 2/3; W7.5 remains 2/3; W7.1 remains 3/3; total remains **98/100 documented design coverage**.
