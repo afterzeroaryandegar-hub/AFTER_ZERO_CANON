@@ -2057,7 +2057,7 @@ Persistence §4 already contains the matching split between Character/Social and
 - Regional information now separates Community/Faction institutional records/reports, Character/Social personal belief/episodic interpretation, Character/Progression learned procedures and Narrative/World authoritative truth. Regional §16 explicitly limits its information "knowledge" to claims/reports/observations rather than procedural KnowledgeState.
 - Vehicle's responsibility table now separates Vehicle in-tank fuel state, Inventory portable/cargo custody, Economy/Storage site stock, Logistics journey/shipment lifecycle, World/District route topology and Survival/Health occupant injury.
 
-**Sources:** WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §§5, 8, 16–17; VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §§3.1–3.2 and 12–13; AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md §4; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§4.1, 5.1, 5.10 and 9.1; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§4 and 12.
+**Sources:** WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §§5, 8, 16–17; VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §3.1 and §§12–13; AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md §4; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§4.1, 5.1, 5.10 and 9.1; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§4 and 12.
 
 **Validation boundary:** targeted static documentation review only. No regional simulation, vehicle driving, route graph, cargo transfer, save/load, transaction replay, failure-injection, runtime, balance, playtest or performance test was run. The 79/100 documented design-coverage score is unchanged; wording/ownership corrections do not independently earn points. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged.
 
@@ -2086,7 +2086,7 @@ Persistence §4 already contains the matching split between Character/Social and
 - The vehicle record may retain a manifest reference and derived load/capacity presentation, but never a second physical cargo quantity ledger or a second journey record.
 - Both the Ownership Matrix logical field register and Persistence §4 now list Vehicle and Logistics separately.
 
-**Sources:** VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §§3.1–3.2 and 15; WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §§8 and 17; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§4.1, 5.5, 5.10 and 9.1; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§4 and 12.
+**Sources:** VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §3.1 and §15; WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §§8 and 17; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§4.1, 5.5, 5.10 and 9.1; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §§4 and 12.
 
 **Validation boundary:** targeted static field-owner/restore review only. Exact schema types, nullability, versioning, local-to-regional journey transitions, transaction participant ordering, save/load and failure-injection tests remain open. The 79/100 documented design-coverage score is unchanged; this consistency correction does not independently earn points. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged.
 
@@ -2904,4 +2904,16 @@ A separate targeted sweep across 16 specialist/owner sources checked 41 addition
 **Limit:** this is a W7-ledger and selected owner-source section-reference check. It is not yet a repository-wide scan of every explicit section mention, plain-text anchor, Markdown link anchor or paragraph-level authority claim across all 56 Markdown files. It does not prove that every normative value or stable-ID use is correctly owned.
 
 **Score/status:** unchanged at **97/100**. W7.1 remains 2/3 pending exhaustive paragraph-level authority/reference and ID-use closure; W7.5 remains 2/3 pending independent closeout; W4.2 remains 2/3 pending per-entry content-field and placement evidence. No Canon or MVP change.
+
+
+
+## 120. Vehicle source-section reference correction — partial, no score change
+
+The Audit's earlier ownership crosswalks (§§53 and 55) cited VEHICLE_DRIVING_TRANSPORTATION_SYSTEM_DESIGN.md §§3.1–3.2. A direct heading inspection confirmed the source contains §3 and §3.1, but no §3.2. The cited material is owned by §3.1 (single-writer and reconciliation rules); the remaining references to §§12–13 and §15 are valid.
+
+**Correction:** both citations now point to §3.1 and their separately valid sections. No new source section was invented and no Vehicle design rule changed.
+
+A targeted scan of the Audit's 110 explicit section-reference expressions checked 109 references against 29 actual target documents; the one remaining `BIBLE.md` token was a regex fragment of `AUDIO_MUSIC_SOUNDscape_BIBLE.md`. Two missing endpoints were both the invalid Vehicle §3.2 citation and are now corrected. All other checked numbered-section references resolved to existing headings.
+
+**Limit:** this validates explicit section references in the Audit, not every paragraph-level authority claim, every stable-ID use site, every Markdown link anchor or all 56 documents' plain-text references. W7.1 remains 2/3; W7.5 remains 2/3; W4.2 remains 2/3. Total remains **97/100**. No Canon, MVP or product-scope change.
 
