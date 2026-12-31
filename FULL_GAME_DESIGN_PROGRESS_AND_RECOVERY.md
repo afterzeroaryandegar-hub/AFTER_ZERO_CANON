@@ -6480,3 +6480,18 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Scope/verification:** Documentation reconciliation and Proposed full-product QA definitions only. No Canon, MVP, crop/animal output rates, food/water quantities, FDSU/WDSU coefficients, storage rates, save schema or gameplay values changed. No Python, Godot, runtime or production test executed. W7.1 remains closed 3/3; W7.5 remains 2/3; total design coverage remains 99/100.
 
 **Next bounded unit:** review resource-production, crafting/processing and consumption transaction boundaries, focusing on input reservation/commit, output batch identity, failed/partial jobs and replay across save/restore; verify that production and consumption cannot double-debit or create output twice.
+
+
+### Checkpoint DG-33 — crafting/production and consumable transaction integrity (2026-12-31)
+
+**Reviewed:** CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md §§6.1–6.2/19.1/21.1; ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md §§8.1/17.1–17.6; ITEM_RESOURCE_CONTENT_CATALOG.md §§7.4/9.3/13/14.5/16.2; PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md §§12.4/14.7.
+
+**Owner-chain result:** Source systems retain physical input quantities/custody and issue reservations. Crafting/Production owns recipe-version-bound work-order progress, stage policy and one output claim until commit; destination owner creates output exactly once. Survival/Health owns consumable effect truth; effect calculation and one item debit must commit atomically. Treatment Coordinator owns treatment scheduling/identity, not health-case truth. No contradictory writer assignment was found in this bounded chain.
+
+**QA:** QA §6.7 adds Proposed full-product cases CRAFT-TXN-001 (multi-source staged reservation, interruption/refund), CRAFT-TXN-002 (single output claim across duplicate completion and save/fidelity replay), and CONS-TXN-001 (atomic owner-authoritative effect plus one item debit).
+
+**Commits:** QA `39a920f388afbc8ae54773a2d35fc442345acc60`; W7 `a5b4c77fd91a536adfc1978a97a51265e0ac5bb4`; Audit `1ca52c2498366aeb33045ce75e06ac7060c5e807`.
+
+**Scope/verification:** Documentation owner-chain review and Proposed full-product QA definitions only. No recipe inputs/outputs, item quantities, survival effects, treatment durations, Canon, MVP or save schema changed. No Python, Godot, runtime or production test executed. W7.1 remains closed 3/3; W7.5 remains 2/3; total design coverage remains 99/100.
+
+**Next bounded unit:** inspect trade agreement/quote, reservation, dispatch and settlement across Economy, Inventory and Logistics; ensure quote acceptance, credit/obligation and partial shipment never create premature ownership, duplicate debit/credit or unbacked debt.
