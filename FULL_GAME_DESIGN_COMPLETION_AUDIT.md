@@ -3733,3 +3733,24 @@ Completed a static review of all 18 proposed building graph templates, all 98 po
 - No graph JSON, fixture/anchor key, module compatibility, capacity, transform, interaction radius, MVP boundary or Canon decision was changed.
 - No Godot/Python execution, placed-geometry inspection, interaction, container transaction, save/load or runtime test was performed.
 - Documentation coverage remains **98/100**; W4.2 remains 2/3, W7.5 remains 2/3, W7.1 remains 3/3. No evidence-based coverage increase is claimed.
+
+
+## 151. Building camera, lighting, occlusion and floor-readability audit (2026-12-31)
+
+### Scope and sources
+- Reconciled `ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md` §6/§11; `ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md` §§5, 6.2, 13–15; building brief §§10.1–10.18, 18.10–18.13 and §10.26; `TECHNICAL_ARCHITECTURE.md` §§5–6; Environment §§2–5; all 18 v1 graph templates.
+- Created `BUILDING_CAMERA_LIGHTING_VISIBILITY_AUDIT.md`; cross-referenced building brief §10.31, Actor/Camera contract §6.1 and Art Bible §13.1; registered 18 archetype and 18 global cases in QA §13.5.
+
+### Static findings
+- Camera direction remains elevated oblique / isometric-readable with 360-degree rotation, adjustable distance and smart obstruction handling; numeric limits remain tuning parameters.
+- Camera fade/hide is presentation-only and must not change collision, navigation, AI line of sight, sound propagation, interaction eligibility or discovery.
+- Art Bible supports plausible interior sources, fair threat/player readability, bounded local-light cost and near-player dynamic-shadow priority; exact exposure, color temperature and shadow quality remain prototype decisions.
+- All 18 graph templates remain semantic and contain no floor-membership or vertical-transition records.
+- Three profiles permit more than one floor: detached/row-house (1–2 per authored unit), small apartment block (2), and small service office (1–2). Their graph templates do not establish any actual upper-floor layout, stair endpoint or vertical traversal.
+- No placed camera rig, occlusion group, light, shadow, render capture, AI sightline or floor assignment was inspected.
+
+### QA and governance
+- Added `CAMVIS-ARCH-001` through `CAMVIS-ARCH-018` and `CAMVIS-GLOBAL-001` through `CAMVIS-GLOBAL-018` in QA plan §13.5.
+- No camera parameter, exposure, light intensity, color temperature, shadow distance, fade threshold, occlusion algorithm, floor, graph node, portal, building archetype, MVP boundary or Canon decision was changed.
+- No Godot/Python execution, camera sweep, lighting bake, occlusion, AI perception, accessibility or target-hardware benchmark was performed.
+- Documentation coverage remains **98/100**; W4.2 remains 2/3, W7.5 remains 2/3, W7.1 remains 3/3. No score increase is claimed.
