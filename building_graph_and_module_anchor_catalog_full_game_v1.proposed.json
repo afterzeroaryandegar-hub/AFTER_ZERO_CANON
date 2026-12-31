@@ -1175,9 +1175,9 @@
           "qualified_local_key_expression": "unit.<stable_unit_key>.stair",
           "node_kind": "ROOM_NODE",
           "room_archetype": "room.stair.core",
-          "optional": false,
+          "optional": true,
           "multiplicity_scope": "PER_UNIT",
-          "source_expression": "room.stair.core (upper-floor variant only)"
+          "source_expression": "room.stair.core (optional; upper-floor variant only)"
         }
       ],
       "portal_edges": [
@@ -1248,16 +1248,16 @@
           "from_endpoint_expression": "unit.<stable_unit_key>.entry",
           "to_endpoint": "stair",
           "to_endpoint_expression": "unit.<stable_unit_key>.stair",
-          "optional": false,
+          "optional": true,
           "access_condition": null,
           "multiplicity_scope": "PER_UNIT",
-          "source_expression": "entry.stair: entry → stair (upper-floor variant)"
+          "source_expression": "entry.stair: entry → stair (optional; upper-floor variant)"
         }
       ],
       "graph_constraint": "Instantiate each unit graph in a unique unit-local namespace; shared party walls do not create cross-unit portals.",
       "source_expressions": {
-        "nodes": "Per unit: entry: room.entry.vestibule; living: room.living; kitchen: room.kitchen; bedroom: room.bedroom; storage: room.storage (optional); stair: room.stair.core (upper-floor variant only)",
-        "portal_edges": "Per unit: entry.main: exterior → entry; entry.living: entry → living; living.kitchen: living → kitchen; living.bedroom: living → bedroom; living.storage: living → storage (optional); entry.stair: entry → stair (upper-floor variant)"
+        "nodes": "Per unit: entry: room.entry.vestibule; living: room.living; kitchen: room.kitchen; bedroom: room.bedroom; storage: room.storage (optional); stair: room.stair.core (optional; upper-floor variant only)",
+        "portal_edges": "Per unit: entry.main: exterior → entry; entry.living: entry → living; living.kitchen: living → kitchen; living.bedroom: living → bedroom; living.storage: living → storage (optional); entry.stair: entry → stair (optional; upper-floor variant)"
       }
     },
     {
