@@ -171,6 +171,7 @@ A test may be marked NOT APPLICABLE only with a recorded reason. No test is cons
 |---|---|---|
 | Player collision dimensions and supported posture set | Player/Movement | Numeric door/corridor/room clearances cannot be frozen |
 | Player speed, acceleration, braking, turning, step and slope | Player/Movement | Route length, stopping distance and vertical transitions cannot be validated |
+| Reconcile GDD §19.3.1 movement bands with §11.1 candidates, including stimulated/injured zombie bands | Product Owner + Player/Movement + Zombie AI | No movement tuning or blockout geometry may freeze on either conflicting proposal until a disposition is recorded |
 | Whether a distinct run mode exists in MVP | Product Owner + Player/Movement | Art bible's conditional fast-walk/run slot cannot be treated as approved run capability |
 | Zombie base shuffle speed and collision dimensions | Zombie AI / Movement | Zombie route clearance and encounter timing cannot be dimensioned |
 | Exact supported zombie impairment profiles and collision changes | Zombie AI + Combat/Health | Damage-state geometry cannot be finalized |
@@ -207,7 +208,9 @@ This section supplies a practical first-prototype starting point so movement, bl
 | Step-up candidate | 0.22 m | 0.18 m | 0.20 m | Must not imply vaulting or climbing; test only ordinary walkable thresholds |
 | Maximum walkable slope | 30° | 25° | 28° | Conservative initial traversal envelope; validate ascent, descent and lateral stability |
 
-The zombie impaired movement rule remains the already-authored multiplier: at 1–50 HP, apply 0.80 to its current valid movement speed. On the 0.65 m/s starting hypothesis this yields 0.52 m/s; this arithmetic example does not establish a new damage rule. Further capability loss remains tied to explicit supported damage states.
+**Cross-source movement-band reconciliation — OPEN; no selection made:** GDD §19.3.1 currently proposes player normal walk at 2.3–2.7 m/s, fast movement at 3.8–4.4 m/s and stealth movement at 1.2–1.6 m/s. This table proposes 1.45 m/s, 2.15 m/s and 0.90 m/s respectively. GDD also proposes stimulated-zombie movement at 0.75–0.95 m/s and injured-zombie movement at 0.30–0.50 m/s; this profile table has no separate stimulated-zombie row, and its 1–50 HP multiplier of 0.80 applied to the 0.65 m/s shuffle hypothesis yields 0.52 m/s. These are competing Proposed tuning baselines, not approved values. Neither set is selected or superseded by this note. Product Owner, Player/Movement and Zombie AI must reconcile the bands before tuning or blockout dimensions are frozen. The generic run wording in GDD footstep prose does not independently approve a distinct Run movement mode; Run remains conditional pending explicit approval.
+
+The zombie impaired movement rule remains the already-authored multiplier: at 1–50 HP, apply 0.80 to its current valid movement speed. The 0.52 m/s result above is arithmetic on this document's candidate shuffle value only; it does not establish a new damage rule. Further capability loss remains tied to explicit supported damage states.
 
 ### 11.2 Initial test ranges
 
