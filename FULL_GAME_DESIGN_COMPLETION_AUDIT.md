@@ -3028,3 +3028,18 @@ The 56-file inventory, section-reference and stable-ID checks in Audit §123 wer
 
 **Remaining score:** W4.2 remains 2/3 pending per-entry typed content/placement evidence; W7.5 remains 2/3 pending independent closure review. Total documented design coverage is now **98/100**. Full Game Design remains OPEN and NOT 100%.
 
+
+
+
+## 125. Recovery checkpoint — W7.1 closure and W4.2/W7.5 remaining (2026-12-31)
+
+**Verified working branch:** `docs/documentation-organization-2026-12-29`.
+**Verified baseline:** Audit §124 is the latest criterion-level status in this file: **98/100 documented design coverage**. W7.1 is closed at 3/3 for design-document coverage; W4.2 remains 2/3; W7.5 remains 2/3 pending independent closure review.
+
+**Recovery correction:** the earlier Checkpoint CZ summary records 97/100 and W7.1 2/3 as the state before the §124 regrade. It is historical and superseded by §124; do not restore that older score as current.
+
+**W4.2 evidence boundary:** current exports/crosswalks cover 50 item records, nine typed recipe records, twelve module records, 18 building graphs and 20 candidate bindings, plus crop/animal and vehicle profile work. These are Proposed design artifacts. They do not establish placed-instance geometry/transform/capacity evidence, owner-consumer acceptance, production localization/assets/rights, or a successful full local validator run. Do not award the final W4.2 point from export presence alone.
+
+**Next safe action:** inspect the latest focused Python validator and its exact expected inputs/outputs, then run it only against a complete checkout of this branch if the required local execution environment is available. Capture the real result before changing any criterion score. Keep the remaining W4.2 evidence gap separate from W7.5 independent review.
+
+**Change boundary:** this checkpoint records status only. No Canon, MVP, content identity, design value, schema, or approval state is changed.
