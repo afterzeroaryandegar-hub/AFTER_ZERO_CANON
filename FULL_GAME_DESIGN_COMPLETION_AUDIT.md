@@ -4098,3 +4098,23 @@ W7 §165 records the full 222-line review of `BUILDING_FIXTURE_INTERACTION_ANCHO
 ## 179. Building, Interior Access & Partial Destruction design review (2026-12-31)
 
 W7 §166 records the full 773-line review of `BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md`. Reconciled §17.1–§17.2 to the existing Save/Load `BuildingStateRecordV1`: `building_instance_id`, `building_definition_ref`, `portal_state[]`, `fixture_state[]`, `building_structural_delta[]`. Removed the unsupported `room_deltas[]` and parallel door/window/destruction arrays; clarified Narrative quest/event ownership, Inventory/Loot contents and Construction project/work/repair ownership. This changes the proposal text only, not the save schema. MVP deferrals and all Canon constraints remain intact. Static review only; no save/load or runtime test.
+
+## 180. Building, Interior & Landmark Catalog / Level Design Briefs review (2026-12-31)
+
+W7 §167 records the full 1,351-line review of `BUILDING_INTERIOR_LANDMARK_CATALOG_AND_LEVEL_DESIGN_BRIEFS.md`. The finite 18-archetype roster and four-area city remain the only proposed building boundary. Legacy candidates, 23 room archetypes, 21 candidate level briefs, landmark/POI roles, graph templates and module-anchor bindings do not create extra buildings/districts or MVP scope. The profile/dimension/capacity tables remain Proposed; unresolved semantic role and room-count gaps are explicitly retained as pre-blockout gates. All placed-anchor evidence remains EVIDENCE_NOT_LINKED. No correction or runtime claim.
+
+## 181. Building Portal, Access-State, Egress & Persistence Audit review (2026-12-31)
+
+W7 §168 records the full 232-line review of `BUILDING_PORTAL_ACCESS_EGRESS_PERSISTENCE_AUDIT.md`. Static topology results (18/18 mandatory graphs connected; one exterior ingress bridge per graph; 77/82 mandatory bridges; one farmstead cycle; 14 RESTRICTED and 84 null access annotations) are properly bounded as topology only. Updated persistence wording to match `BuildingStateRecordV1`: `portal_state[]`, `fixture_state[]`, `building_structural_delta[]`. No schema or access-state behavior changed. QA §13.3 remains Proposed/unexecuted.
+
+## 182. Character Bible review (2026-12-31)
+
+W7 §169 records the full 751-line review of `CHARACTER_BIBLE.md`. Seven named cast members and role profiles remain Proposed; World District owns scenario starts, Quest/Narrative owns quest/event truth, Character/Social owns personal identity/memory/relationships, Progression owns skills/learned procedure, Survival/Health owns health/death, and Community/Faction owns social roles. CHR_NPC_* identity family and legacy prefix retirement align with Content Identity. Succession preserves distinct person identity and does not copy private state. MVP remains narrow. No content or Canon change.
+
+## 183. Combat, Weapons & Damage System Design review (2026-12-31)
+
+W7 §170 records the full 875-line review of `COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md`. Combat cause/hit resolution remains separate from Health, Inventory, Zombie/AI, World/Building and Audio consequence ownership. The five weapon roles/two ammunition families, proposed damage/hit-region baselines, shared item condition, three injury severities, bite-only infection and once-only consequence commit reconcile with GDD and specialist owners. Clarified §14.3: numerical baselines are Proposed, not final locked balance until playtest/performance validation. No numerical value changed.
+
+## 184. Content Identity & Stable Reference Contract review (2026-12-31)
+
+W7 §171 records the full 272-line review of `CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md`. Global definition namespaces remain distinct from compact owner-scoped ID families; CHR_NPC_*, FAC_*, VEH_*, RCP_*, CROP_*, ANM_* and narrative/dialogue families retain source ownership. Building child references use the complete owner/instance/definition/version/kind/local-key context; instance IDs, record schemas, catalog/world revisions and build IDs remain distinct. Exact compatibility and fail-closed retirement rules align with Save/Load. MVP identity remains limited to approved interactables. No namespace, migration, save schema or Canon change.
