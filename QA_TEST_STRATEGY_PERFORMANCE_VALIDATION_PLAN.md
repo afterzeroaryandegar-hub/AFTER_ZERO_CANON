@@ -1047,7 +1047,7 @@ Every reproducible defect should include:
 - clean installation and first launch tested offline;
 - save location and recovery behavior documented.
 
-A gate can be Passed, Failed, Blocked or Not Applicable with a reason. Do not average gates into a misleading overall score.
+A gate uses the same controlled evidence vocabulary as §2.3: **Pass**, **Fail**, **Blocked** or **Not Applicable**, with a recorded reason and evidence. A gate that has not been evaluated remains **Not Run**; do not use the alternate labels `Passed` or `Failed`. Do not average gates into a misleading overall score.
 
 ## 19. Test evidence and reporting
 
