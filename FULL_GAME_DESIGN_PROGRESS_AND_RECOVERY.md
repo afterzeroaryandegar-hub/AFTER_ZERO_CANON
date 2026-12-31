@@ -6981,3 +6981,20 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Validation boundary:** static full-file document and source-reference review only. No Python validator, Godot/runtime test, simulation, playtest, build, save/load or performance benchmark was run. No Canon, MVP scope, content approval, save schema, implementation or runtime authorization changed.
 
 **Status:** W7.5 remains OPEN at 2/3; documented design coverage remains 99/100. Package-wide exhaustive stable-ID occurrence/use-site classification and citation/section-endpoint reconciliation remain incomplete. Stop after this five-file batch and wait for the next explicit user instruction.
+
+
+### Checkpoint DG-62 — crafting, economy, community, item catalog and framework source-owner audit (2027-01-01)
+
+**Starting verified checkpoint:** DG-61, commit `0bbe0653227c2ab6db8e9d5e82f785ad0477bde1`. Repository/branch unchanged: `afterzeroaryandegar-hub/AFTER_ZERO_CANON`, `docs/documentation-organization-2026-12-29`.
+
+**Five complete files reviewed:** `CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md`, `ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md`, `FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md`, `ITEM_RESOURCE_CONTENT_CATALOG.md`, and `ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md`.
+
+**Result:** the 50-item proposed roster, nine recipe definitions, twelve construction-module definitions and five project-template definitions are internally unique and remain Proposed. All 19 Crafting and 12 Economy item-ID use-sites resolve. Cross-system ownership and MVP exclusions agree with the Identity Contract, Ownership Matrix, Save/Load and MVP. No owner conflict or missing definition was found.
+
+**Corrections:** (1) reordered Crafting §4.2.2–§4.4 subsections while preserving IDs/body text; (2) reordered Economy §8.4.2 and §10.7 into numeric sequence; (3) moved Economy's appended stock/batch identity contract under Persistence as §17.7 after scanning all 62 root Markdown files and finding no citation to the former §21.1; (4) clarified Item Catalog/Framework wording to identify the 50-item roster as Proposed, not approved.
+
+**Files updated:** `CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md`; `ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md`; `ITEM_RESOURCE_CONTENT_CATALOG.md`; `ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md`; `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md` (§181); `FULL_GAME_DESIGN_COMPLETION_AUDIT.md`; and this Progress/Recovery log.
+
+**Validation boundary:** static full-file review, stable-ID count/use-site reconciliation and section-order/reference checks only. No Python validator, Godot/runtime test, simulation, playtest, build, save/load or performance benchmark was run. No Canon, MVP, gameplay value, faction count, save schema, implementation or runtime authorization changed.
+
+**Status:** W7.5 remains OPEN at 2/3; documented design coverage remains 99/100. The package-wide stable-ID occurrence/use-site classification and exhaustive citation/section-endpoint reconciliation remain in progress. Continue the next five-file batch.
