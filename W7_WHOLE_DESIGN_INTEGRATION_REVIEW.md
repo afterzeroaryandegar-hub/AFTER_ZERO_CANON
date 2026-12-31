@@ -2335,3 +2335,22 @@ The existing ownership model is consistent: Community/Faction owns policy, prior
 The bounded gap was the missing end-to-end transaction contract between a community policy allocation and owner-committed reservation, issue, release and consumption. Economy §12.5 now specifies authorization, reserve override evidence, owner-side validation, one reservation identity, fulfil/release, rationing provenance and replay/restore reconciliation. QA §6.9 adds Proposed full-product tests RESERVE-TXN-001..003.
 
 The existing two-day protected reserve, three-day operating target, tradeability only above four days, and Critical/Strained/Stable coverage bands are unchanged. No physical stock, FDSU/WDSU coefficient, Canon, MVP or save schema changed. No tests were executed. This bounded review does not complete the exhaustive 62-file paragraph-level source-owner/use-site assurance. W7.5 remains 2/3; coverage remains 99/100.
+
+## 157. Community demand, membership and supplier-handoff review (2026-12-31)
+
+Reviewed FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md §§3.2–3.3.1/4.7–4.8.1/5.4.1; ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md §§5.2/8.4.2/12.5; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§4.1/5.9; WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §§6.1/17; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md community transition and safe-boundary contracts; and QA_TEST_STRATEGY_PERFORMANCE_VALIDATION_PLAN.md §13 community transition cases.
+
+**Finding — consistent at document-contract level; no new design gap found.** Community/Faction owns primary membership, guest-host state, sleeping assignment, support responsibility and the stable logical transition. Building/World owns authored slot capacity. Character/Social owns evidence-backed availability; Survival/Health validates terminal death. Economy/Storage owns physical stock and the support-demand/supply ledger. Regional Simulation holds population/travel aggregates and references, not a second membership or demand ledger.
+
+The existing rules already cover the required lifecycle:
+- one primary full-community membership; guest status is not membership and has one host, one existing slot and one support owner;
+- admission/recruitment validates destination bed, role/support capacity and post-admission two-day food/safe-water coverage before any state changes;
+- guest departure, expiry or conversion closes/reassigns slot and support responsibility in the same committed transition;
+- travel alone does not transfer supply responsibility; the previous supplier remains responsible until the receiving supplier accepts an atomic handoff; failed/interrupted handoff preserves the prior owner;
+- departure and validated death close support once; missing status is not death; arrival/return does not recreate a second population or bed record;
+- player-created community receives only explicitly accepted members, existing assigned slots and physical stock transferred through Economy transactions;
+- stable transition identity, idempotent replay and save snapshots before/after the complete transition prevent duplicate or missing population, bed and supplier charges.
+
+Economy §8.4.2 already specifies the one-supplier invariant and no-double-charge/no-gap handoff; Community §§4.8–4.8.1 define the transition and owner contract; Regional §6.1 treats population and travel as reconciled state; the Ownership Matrix and Persistence registry agree. QA-FT-COM-01..05 already cover recruitment, guest lifecycle, travel handoff, player-community formation and save/load transition atomicity. No additional QA IDs are warranted by this review.
+
+No new mechanics, population values, FDSU/WDSU coefficients, reserve thresholds, stock, bed capacity, Canon, MVP scope or save-schema fields were changed. The stable transaction-ID/key format remains a later technical integration deliverable. This is static document review only; no executable tests, simulation, replay, save/load, runtime or balance validation was run. W7.5 remains 2/3 and documented design coverage remains 99/100; the exhaustive 62-file paragraph-level source-owner/use-site assurance remains open.
