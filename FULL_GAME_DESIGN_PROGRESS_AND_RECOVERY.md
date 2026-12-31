@@ -6932,3 +6932,20 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Validation boundary:** static documentation/source-owner review only. No Python validator, Godot/runtime test, simulation, playtest, build, save/load or performance test was run. No Canon, MVP acceptance criterion, item/building roster, release promise, save schema, migration or implementation authorization changed.
 
 **Status:** W7.5 remains OPEN at 2/3; documented design coverage remains 99/100. Package-wide stable-ID occurrence/use-site classification and exhaustive current-package citation/section-endpoint reconciliation remain incomplete. Stop after this five-file batch and wait for the next explicit user instruction.
+
+
+### Checkpoint DG-59 — governance, reading-summary and machine-baseline audit (2027-01-01)
+
+**Starting verified checkpoint:** DG-58, commit `4d39d1d00c4c670f07529da195bfd28e3bdc7ae1`. Repository/branch unchanged: `afterzeroaryandegar-hub/AFTER_ZERO_CANON`, `docs/documentation-organization-2026-12-29`.
+
+**Five complete files reviewed:** `README.md`, `GDD_READING_SUMMARY_FA.md`, `OPEN_QUESTIONS.md`, `ROADMAP.md`, and `MACHINE_ENVIRONMENT.md`.
+
+**Result:** README, Reading Summary, Open Questions and Roadmap local Markdown links all resolve (52, 4, 15 and 1 unique targets respectively). Faction identities and status resolve to the three Proposed communities in GDD §11 / Faction Dossiers / Specialist Register. P0 completion resolves to P0_EXECUTION_PLAN §§3–15 and remains separate from MVP/P1–P8. No broken local target was found.
+
+**Corrections:** (1) GDD Reading Summary §8 incorrectly described “three to four” starting factions and gave a medical group as an example. Corrected it to the three Proposed primary communities Common Ground (`FAC_COMM_001`), Relay Network (`FAC_LOG_002`) and The Works (`FAC_WORK_004`); medical, watch/security and food-production remain integrated service/work roles, not independent factions. (2) MACHINE_ENVIRONMENT.md now explicitly labels the 2026-12-27 OpenCode configuration as historical/parked and records the current Agency Agents + ChatGPT + free GitHub/Termux tooling direction. No hardware measurements or executable paths were changed or represented as freshly verified.
+
+**Files updated:** `GDD_READING_SUMMARY_FA.md`; `MACHINE_ENVIRONMENT.md`; `W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md` (§178); `FULL_GAME_DESIGN_COMPLETION_AUDIT.md`; and this Progress/Recovery log.
+
+**Validation boundary:** static document/link/source-owner review only. No Python validator, Godot/runtime test, simulation, playtest, build, save/load or performance benchmark was run. No Canon, MVP scope, release commitment, runtime identity or implementation authorization changed.
+
+**Inventory/status:** current root tree contains 62 Markdown files among 67 root entries. W7.5 remains OPEN at 2/3; documented design coverage remains 99/100. Remaining work includes package-wide stable-ID occurrence/use-site classification and exhaustive citation/section-endpoint reconciliation. Stop after this five-file batch and wait for the next explicit user instruction.
