@@ -5827,3 +5827,35 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 
 **Next action:** resume W4.2 from authored building graph/anchor and placed-module records, then vehicle/crop/animal/recipe exports. Do not award another point until per-entry fields and placement evidence are complete.
 
+
+### Checkpoint DF — W4.2 full-game content-definition closure (2026-12-31)
+
+**Scope:** documentation-only GDD completion. No Godot, Python, GDScript, runtime, save/load, balance or performance tests were run. No MVP or approved Canon decision was changed.
+
+**Work completed:**
+- Reconciled RCP_WATER_TREAT_01 from a 1.0 L recipe quantity to the existing 2.0 L / 20-minute treatment-module throughput: four 0.5 L untreated units + 0.25 L fuel → four 0.5 L treated bottles after Water safety validation.
+- Normalized all nine representative recipe JSON records (23 physical input/output quantity fields) to Item Catalog §6.12 standard units. Clarified litres, 0.5 L lubricant-container fractions, 0.5 kg fastener-pack fractions, material pack/bundle weights and food/water batch/package units.
+- Corrected stale module-readiness statements in Crafting §§11.2.4–11.2.7 so authored Proposed installation/repair profiles are not contradicted by older OPEN snapshots. Separated module definition completeness from actual placed geometry/transform/clearance evidence.
+- Created FULL_GAME_CONTENT_DEFINITION_COMPLETION_AUDIT.md with the per-family design-coverage review: 50 items, 18 buildings, 12 modules, 3 vehicles, 4 crops, 2 animal groups and 9 representative recipes.
+- Rewrote Full-Game Content Roster §7 as the current definition-field coverage crosswalk, distinguishing GDD design completeness from production evidence.
+- Regraded W4.2 from 2/3 to 3/3 at the GDD design-coverage level. Updated Audit §154, W7 §§89/90/129, GDD.md, README.md and Production Readiness report.
+
+**Current criterion score:**
+- W1 10/10; W2 15/15; W3 20/20; W4 15/15; W5 15/15; W6 10/10; W7 14/15.
+- **Total 99/100 documented design coverage.** W4.2 3/3; W7.1 3/3; W7.5 2/3.
+- W7.5's final independent whole-package documentary closure review is the only remaining design-coverage point. Production gates (assets, localization, exact placed geometry, balance, schema execution, runtime, performance and release) remain separate and are not GDD completion tasks.
+
+**Key commits in this work package:**
+- ef6b8e286cb5c38da94b6cfd259d67c6e179f0ba — recipe water-treatment quantity reconciliation.
+- 1d4f81e9d848b1e6cfb1faa4fabc33ae107cb4e7 — all-nine recipe quantity normalization and W7 record.
+- fe626a124dbbb673d0d11a1c5596bd40e7044ede — full-game content-definition completion audit.
+- b462b5a4d853da9ee92cf0d8c851390bb93c4f04 — roster §7 design-coverage crosswalk.
+- cea3f7529aba55640faebd389195b96d5f79aa0f — Audit §154 W4.2 regrade.
+- c19c4cb024fe103a5ad8291eebf6467f6be6467e — W7 §129 W4.2 closure record.
+- 84d8303f229bd556f8f26712e74f9a1e784029b4 — GDD status projection.
+- b077851d457eda1167bff64dd8f22ad30233ae80 — README status/link update.
+- 22bdc6c4d42710c5f3e71ae084fc3028fab363a1 — Production Readiness status update.
+
+**Verified branch HEAD before this checkpoint update:** 22bdc6c4d42710c5f3e71ae084fc3028fab363a1.
+
+**Next GDD-only action:** independent W7.5 closure review. Reconcile the remaining audit/recovery ledgers, identify any stale current-status statements or true design-level gaps, and close the final point only if its documentary acceptance criteria are genuinely met. Do not start Godot/Python/runtime validation.
