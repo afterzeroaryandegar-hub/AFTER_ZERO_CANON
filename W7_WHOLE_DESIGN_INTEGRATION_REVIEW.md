@@ -2644,3 +2644,24 @@ Completed a full-file static review of five root Markdown artifacts: `MVP.md`, `
 The five-file batch is **PASS for the reviewed ID occurrence/owner boundaries**, with the readiness-report wording clarification recorded above. Central ownership remains unchanged: DECISIONS owns D-/O- records; Item Catalog owns item.* definitions; MVP traceability owns MVP-AT-*; Main Narrative Outline owns END-*; release/build metadata remains separate from content identity. No missing, duplicate, unowned or alias-confused stable ID was found in this batch.
 
 No Canon, MVP acceptance criterion, item roster, building roster, release promise, save schema, migration, or implementation authorization changed. The source wording correction only disambiguates Proposed planning status. Static documentation review only; no Python validator, Godot/runtime test, simulation, playtest, build, save/load or performance test was run. This five-file pass does not close the package-wide stable-ID/use-site inventory or citation endpoint audit. W7.5 remains OPEN at 2/3; documented design coverage remains 99/100.
+
+
+## 178. W7.5 source-summary and governance-document batch (2027-01-01)
+
+### Scope and method
+
+Completed full-file review of five root Markdown artifacts: `README.md`, `GDD_READING_SUMMARY_FA.md`, `OPEN_QUESTIONS.md`, `ROADMAP.md`, and `MACHINE_ENVIRONMENT.md`. Checked local Markdown link targets against the current root tree, compared summary-level product/faction claims with GDD §11 and the Faction Dossiers/Specialist Register, checked D-/O- references against DECISIONS, compared P0 status with P0_EXECUTION_PLAN, and separated dated machine observations from current operating direction.
+
+### Findings and source corrections
+
+- README: all 52 unique local Markdown targets resolve within the current repository. Its repository-role boundary, decision governance, MVP approval, D-013 technology status, P0/MVP distinction and 99/100/W7.5 status are consistent with their source owners. No link or status edit was required.
+- GDD Reading Summary: all four unique local Markdown targets resolve. One substantive inconsistency was found in §8: it described “three to four” starting factions and gave a medical group as an example, while GDD §11, Faction Dossiers and Specialist Register define three Proposed primary communities only—Common Ground (`FAC_COMM_001`), Relay Network (`FAC_LOG_002`) and The Works (`FAC_WORK_004`). Medical, watch/security and food-production are integrated service/work roles, not independent factions. Corrected the summary paragraph to match the owner roster and retained Proposed status. No faction identity or approval changed.
+- Open Questions: all 15 unique local Markdown targets resolve. Its statement that there is no immediate blocking Product Owner question, the 99/100 design score, W7.5 as the remaining independent closure gate, the separation of delegated production work from owner decisions, and open benchmark/tooling work agree with the current project state. It correctly keeps Godot/Python execution outside the current documentation-only pass.
+- Roadmap: its single local Markdown link resolves. P0-00–P0-09 completion is consistent with P0_EXECUTION_PLAN §§3–15; the document correctly distinguishes P0 Foundation completion from MVP 0.1 and P1–P8 completion. The 40/50 FPS goal is not presented as a production-content guarantee. Agency Agents/orchestration remains an open tooling evaluation.
+- Machine Environment: reviewed the complete dated 2026-12-27 hardware/software baseline. The measurements and paths are historical observations, not current live verification. Added an explicit top-level clarification that the OpenCode configuration is historical/parked and not the active orchestration plan; current direction is Agency Agents organized by ChatGPT, prioritizing free GitHub/Termux-accessible tooling. No machine measurement, executable path, installed version or model availability was changed or re-asserted as current.
+
+### Disposition and boundary
+
+This five-file batch is **PASS after one summary correction and one governance clarification**. No missing local Markdown target was found in README, GDD Reading Summary, Open Questions or Roadmap. Faction identity/ownership resolves to the three Proposed dossier IDs; D-013 and D-014 remain DECISIONS-owned; P0 status resolves to P0_EXECUTION_PLAN. No approved Canon, MVP scope, release commitment, runtime identity or production authorization changed.
+
+Static documentation review only. No Python validator, Godot/runtime test, simulation, playtest, build, save/load or performance benchmark was run. The current root tree has 62 Markdown files among 67 root entries; this batch does not close the remaining package-wide stable-ID occurrence/use-site inventory or exhaustive citation/section-endpoint audit. W7.5 remains OPEN at 2/3; documented design coverage remains 99/100.
