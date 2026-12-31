@@ -3780,3 +3780,19 @@ A content-level quantity mismatch was found between the nine-recipe baseline and
 - The other eight recipe records, remaining item/vehicle/crop/animal/module/building fields and all owner references still require their own design review. This does not close W4.2 or award a coverage point.
 - No Python, Godot, runtime, schema-validator, balance, save/load or production test was run or is claimed.
 - Overall documented design coverage remains **98/100**; W4.2 remains 2/3 and W7.5 remains 2/3. W7.1 remains closed at 3/3.
+
+## 153. Nine-recipe quantity normalization against the item catalog (2026-12-31)
+
+### Design completion
+The nine representative recipe definitions and their machine-readable export were reconciled to the standard package/batch units in ITEM_RESOURCE_CONTENT_CATALOG.md §6.12. This replaces ambiguous source strings such as `fuel_unit`, `lubricant_unit` and generic `unit` with explicit catalogued quantities.
+
+- Food inputs/outputs use 0.5 kg batches/packages; water uses 0.5 L bottles/batches; fuel uses measured litres; lubricant uses a 0.5 L standard container with explicitly permitted fractional container quantities; material packs/bundles/sacks use their catalogued standard weights.
+- RCP_FOOD_MEAL_01 now specifies 0.10 L fuel; RCP_WATER_TREAT_01 specifies 4 × 0.5 L water (2.0 L) plus 0.25 L fuel and emits 4 × 0.5 L treated bottles; RCP_FOOD_PRESERVE_01 specifies 2 × 0.5 kg produce batches plus 0.25 L fuel and emits two 0.5 kg packages.
+- Tool/weapon repair lubricant is 0.05 L (0.10 of the catalogued 0.5 L container); gear repair uses 0.25 kg fasteners (half the catalogued 0.5 kg pack); the remaining component, textile, wood and compost inputs now explicitly state their catalogued package weights.
+- The source recipe table, nine-row field crosswalk, quantity-convention table and all nine Proposed JSON records now use the same unit vocabulary and values. Definition IDs, recipe count, work durations, owner systems, outputs/effects, and MVP boundary are unchanged.
+
+### Status and limits
+- This closes the recipe-level ambiguity between item package definitions and typed recipe quantities at the design-document level. All values remain Proposed pending consolidated Product Owner review.
+- It does not claim balance validation, economy simulation, execution, transaction correctness or runtime acceptance.
+- W4.2 remains 2/3 because remaining item/vehicle/crop/animal/module/building per-entry content and reference work is not yet closed. W7.5 remains 2/3; W7.1 remains 3/3. Overall documented design coverage remains **98/100**.
+- No Python, Godot, validator, runtime, save/load or playtest was run.
