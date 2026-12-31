@@ -6143,3 +6143,25 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **W7.5 remains 2/3; total remains 99/100.** No Canon, MVP, ID, save-schema or Proposed value changed. No Python, Godot or runtime tests were run.
 
 **Next bounded unit:** perform a fresh numbered-section-reference validation for current documents, starting with the six post-baseline audits and current W7/Audit/Progress records, then reconcile any invalid endpoints with the actual target headings. Preserve historical 464/56 metrics as dated evidence; do not claim they cover the current 62-file tree.
+
+
+### Checkpoint DG-12 — W7.5 targeted numbered-reference validation and audit-heading cleanup (2026-12-31)
+
+**Scope:** continue current 62-file W7.5 section-reference assurance by comparing citations with actual target headings, and correct confirmed reference/heading defects without changing design authority.
+
+**Verified target headings in this pass:** QA §13.6; Environment §7.7; Building Catalog §§10.1, 10.18, 10.24–10.31 and 18.9–18.14; Actor Profile §§5–7/11; Art §§5, 6.2, 13–16.2; Building Access §§2–3, 5–11 and 17/21–25; Technical Architecture §§2, 5–10; UX §§2.2, 3.2, 4, 9, 11–14; Crafting §§3–5, 6, 7, 8.2, 11.2.2/8/10/11 and 11.6; Save/Load §§3–6.6, 8–11.3; Matrix §§3–9.4; World District §§7.4, 10, 13.1–13.2 and 14.2; World Simulation §§3.5, 5, 8, 12 and 17.5; and targeted Survival, Progression, Combat, Dialogue, Identity, Faction, Economy and Vehicle references.
+
+**Corrections committed:**
+- `MVP_VERTICAL_SLICE_LEVEL_DESIGN_BRIEF.md §0/§1` was corrected to “opening preamble and §1”; no numbered §0 exists.
+- `DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md §4.2` was corrected to `§2, Stage G`; no §4.2 heading exists.
+- Removed later duplicate numeric prefixes from merged Audit historical progress headings 3.10, 3.11, 3.20, 3.21, 3.24–3.29 and nested 4.1, preserving titles, bodies and chronology.
+- Replaced the ambiguous Audit self-citation `§§3.25–3.26` for audio authority with the distinctive audio-authority/soundscape progress-entry title.
+
+**Commits:**
+- `c90ba96176650ac9e3f893bd667cf2ecf26745b2` — Audit reference and duplicate-heading correction.
+- [next Audit reference correction commit recorded in branch history].
+- [W7 §140 commit recorded in branch history].
+
+**Status:** W7.5 remains 2/3; total documented design coverage remains 99/100. The checks above are a verified subset only; full current 62-file section-reference and source-owner/use-site assurance remains open. No Canon, MVP, owner, gameplay numeric, content ID or save schema changed. No Python, Godot, runtime, save/load or production test was run.
+
+**Next bounded unit:** continue the full citation-target audit, prioritizing the remaining references in W7, Audit, Progress, Specialist Register and the source-owner documents; confirm every cited endpoint and identify intentional local subheading references versus invalid formal section references. Do not claim W7.5 closure until the complete 62-file scope is evidenced.
