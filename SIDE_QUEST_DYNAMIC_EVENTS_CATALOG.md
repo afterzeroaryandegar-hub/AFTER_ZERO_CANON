@@ -637,7 +637,7 @@ For each DE:
 
 ### 9.3 Illustrative partial neutral record
 
-The following sketch intentionally shows only a subset of fields. It is not a complete SQ/DE production record and does not waive any required field in §3.
+The following sketch intentionally shows only a subset of fields. It is not a complete SQ/DE production record and does not waive any required field in §3. `DE-000` is a sample-only sentinel, not an active or schedulable catalog definition.
 
 ```yaml
 content_id: DE-000
