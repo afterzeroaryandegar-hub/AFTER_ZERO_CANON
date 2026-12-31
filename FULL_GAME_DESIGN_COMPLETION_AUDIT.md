@@ -2953,3 +2953,22 @@ This aligns the summary persistence registry with the existing Matrix owner regi
 
 **Verification boundary:** exact wording of the six edited Save/Load owner rows was re-read against Matrix §9.1. This is a targeted owner-field reconciliation only. The complete 56-file paragraph-level authority/value/ID/state-transition sweep and W7.5 independent closeout remain open. W7.1 remains 2/3; W4.2 remains 2/3; W7.5 remains 2/3. Total remains **97/100**.
 
+
+
+## 122. W7.1 complete repository inventory classification and owner-field reconciliation — partial
+
+The active branch tree was re-read at HEAD `ffa54d172cc2d16877f06f8bce732425f1adb2c8`: exactly 56 root Markdown files were present. The W7 §118 source-to-target ledger was extended to classify the 12 filenames not previously matched by its case-sensitive filename scan:
+- the current mixed-case Audio Soundscape Bible (detailed source; legacy Audio Music Sound Design Bible remains overview);
+- Persian GDD reading aid (non-authoritative summary);
+- development-machine baseline (tooling constraints, not product spec);
+- MVP acceptance traceability, MVP implementation plan, MVP vertical-slice brief and P0 execution plan (test/implementation/level-realization proposals under existing MVP/technical authority);
+- production/release plan (proposed governance, not approved dates/prices/platform expansion);
+- W4 Product Owner and W5 Director packets (review/recommendation artifacts, not approval records);
+- progress/recovery log (checkpoint evidence, not design authority).
+
+The ledger now explicitly accounts for every root Markdown filename. This is inventory classification, not proof that every paragraph in each file has been reconciled.
+
+A separate source/target comparison found six Save/Load §4 owner rows under-specified relative to Matrix §9.1's Proposed logical field families. Save/Load §4 was updated to name the missing World/Building graph/anchor/portal/capacity references; Community institutional-source/access and faction-report/belief records; Crafting typed input/output/effect refs; Construction repair/diagnosis/host-anchor refs; Agriculture plot/process/output-claim refs; and Narrative definition/reward/applied-effect refs. The immutable content-definition versus mutable instance boundary remains explicit.
+
+**Validation boundary:** the six edited Save/Load rows were re-read and matched against the corresponding Matrix field families; the 56-file root inventory was enumerated and all filenames classified in W7 §118. This does not complete the paragraph-level authority/value/state-transition sweep, all stable-ID use sites, all Markdown link anchors or the independent W7.5 closeout. W7.1 remains 2/3; W4.2 remains 2/3; W7.5 remains 2/3. Total remains **97/100**. No Canon, MVP or schema approval.
+
