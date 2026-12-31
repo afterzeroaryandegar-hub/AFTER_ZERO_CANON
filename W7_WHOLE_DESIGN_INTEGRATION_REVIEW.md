@@ -2761,3 +2761,28 @@ This five-file batch is **PASS after structural/status-clarity corrections**. No
 The explicit section references in this batch resolve: Survival → QA §6.3; Matrix → World Simulation §3.5, World District §7.4, Save/Load §§6.5–6.6, Item Catalog §4/§6.13–§6.15, Crafting §§4–5/§7/§11.2.2/§11.2.8–§11.2.11, Building Catalog §§18.9–18.14, Agriculture §§6.4/§8.3, Vehicle §§4–8 and UX §8.3; Save/Load → Matrix §5.9. The five files have no duplicate numbered heading keys.
 
 This five-file batch is **PASS after Matrix structure/status clarification**. No source-owner conflict, missing definition or approved-value mismatch was found. No Canon, MVP scope, gameplay value, save schema, migration, implementation or runtime authorization changed. Static full-file document and cross-reference review only; no Python validator, Godot/runtime test, simulation, playtest, build, save/load or performance benchmark was run. W7.5 remains OPEN at 2/3 and documented design coverage remains 99/100 while package-wide stable-ID occurrence/use-site and citation/section-endpoint reconciliation continues.
+
+
+## 183. W7.5 narrative bible, main outline, quest/event catalog and dialogue source-owner review (2027-01-01)
+
+### Complete files reviewed
+
+- NARRATIVE_CONTENT_BIBLE.md
+- MAIN_NARRATIVE_OUTLINE.md
+- MAIN_QUEST_CATALOG.md
+- SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md
+- DIALOGUE_CONVERSATION_BIBLE.md
+
+### Narrative identity and content-owner reconciliation
+
+- **Narrative Content Bible:** approved narrative foundations remain separated from Proposed macro-structure, group families, characters, missions, events and ending details. Its six group archetype families are design templates, not a six-faction roster. Its stable-ID reference points to Content Identity §§3.1–3.2. No new history, named group, collapse cause or infected origin is promoted to Canon.
+- **Main Narrative Outline:** the four-stage GDD structure is correctly expanded into five sub-movements (I–III map to Stages 1–3; IV–V together map to Stage 4). The outline defines eight MN threads and four Proposed ending families END-A–END-D; succession and open-world play remain continuation states, not additional endings. The seven CHR_NPC references resolve to Character Bible definitions. The three primary communities are FAC_COMM_001, FAC_LOG_002 and FAC_WORK_004; FAC_MED_003, FAC_SEC_005 and FAC_FIELD_006 are integrated service/work-role trace references, not additional independent factions. Corrected one citation in the opening beat sheet: the shared date/time/season/weather opening state now points to World Environment §7.4 rather than the unrelated World District §13.1; the GDD §13.2 reference remains. World District §§13.1–13.2 remain the correct owner for scenario community/character and building/access start-state matrices.
+- **Main Quest Catalog:** all 16 MQ definitions are present and unique; the catalog maps to the eight MN threads and the four END families. Quest instances/effects remain distinct from definition IDs. Faction references use only the three primary community IDs or explicitly labeled integrated/legacy role traces. All content remains Proposed and outside MVP 0.1.
+- **Side Quest & Dynamic Events Catalog:** the 16 SQ brainstorm IDs remain traceable, but only SQ-002, SQ-004, SQ-009, SQ-015 and SQ-016 are retained as distinct authored side-quest templates; the other eleven are explicitly merged into main-quest approaches or reusable interactions. Thirteen DE archetypes are active; DE-009, DE-013 and DE-015 are merged aliases under DE-006, DE-007 and DE-011. DE-000 is explicitly sample-only and not active/schedulable. All SQ/DE material remains Proposed and outside MVP. No alias is counted as a separate schedulable identity.
+- **Dialogue Bible:** dialogue sample IDs (CONV_SAMPLE_*, NODE_SAMPLE_*, LINE_SAMPLE_*, CHOICE_SAMPLE_*) are illustrative schema examples, not a shipped roster or actor/quest/save IDs. Knowledge grants/checks require typed definition/version, recipient/holder, provenance and owner-routed effects; personal knowledge, institutional records, beliefs and world truth remain separately owned. Corrected the duplicate §12.5 heading: the knowledge-effect binding requirements retain §12.5 and the following illustrative neutral schema is now §12.6. The in-document §12.5 citation correctly targets the knowledge-effect contract.
+
+### Citation and structural disposition
+
+The explicit references in this batch resolve: Narrative Bible → Content Identity §§3.1–3.2; Main Narrative Outline → GDD §13.2, World Environment §7.4 and World District §§13.1–13.2. All five documents have unique numbered heading keys after the Dialogue §12.6 correction. Main Quest, narrative thread, ending, character and faction references resolve to their respective owner sources. The DE-000 sentinel is not counted as an active ID.
+
+This five-file batch is **PASS after two reference/heading corrections**. No Canon, faction count, character identity, narrative outcome, MVP scope, save schema or runtime authorization changed. Static full-file source-owner and cross-reference review only; no Python validator, Godot/runtime test, simulation, playtest, build, save/load or performance benchmark was run. W7.5 remains OPEN at 2/3 and documented design coverage remains 99/100 while package-wide stable-ID occurrence/use-site and citation/section-endpoint reconciliation continues.
