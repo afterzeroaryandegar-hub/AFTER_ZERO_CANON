@@ -6215,3 +6215,15 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W7.5 remains 2/3; total documented design coverage remains 99/100. This closes the numbered-heading collision check only. Full explicit cross-document reference endpoint and paragraph-level source-owner/use-site assurance remain in progress. No Canon, MVP, owner, gameplay value, content ID or save schema changed. No Python, Godot or runtime test was run.
 
 **Next bounded unit:** continue the full explicit cross-document citation audit. Verify every target filename and both endpoints of every cited range against current headings, beginning with W7, Audit, Progress, Specialist Register and all specialist source documents. Record intentional references to preambles, tables or line ranges separately from formal section citations.
+
+
+### Checkpoint DG-15 — World Timeline section-reference disambiguation (2026-12-31)
+
+The appended Narrative Content and Historical-Truth Continuity Gate in `WORLD_TIMELINE_TRUTH_LEDGER.md` had reused §9.1, which already identifies the date-record template under §9. The W7 ledger's citation to §9.1 was intended to identify the appended continuity gate. The gate is now uniquely numbered §15; W7's citation now points to §15. The original §9.1 template remains unchanged. No Canon truth, unknown, narrative fact or production rule changed.
+
+**Commits:**
+- `356b8d77c6bba5e79bdbc4ae188b666a39e9c1e8` — Timeline §15.
+- `76b196fb495c30c156d4afc8c7691a6ee0014076` — W7 reference update.
+- `0916089ee6f8d2e1b16542e4c4d82acfd75e8b3a` — Audit §168 record.
+
+W7.5 remains 2/3; total documented design coverage remains 99/100. The broader 62-file reference-target review remains open.
