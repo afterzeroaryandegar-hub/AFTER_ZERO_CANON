@@ -77,7 +77,7 @@ These values are product decisions. This document does not change them.
 - The city is fictional and compact; no real-world city or country is required. A bounded temperate four-season climate is proposed in Section 7.7; no real-world location is implied.
 - The approved product direction requires two equivalent calendar presentations: Gregorian for English UI and Solar Hijri for Persian UI. Both display the same authoritative in-game day and time; language changes presentation only. Exact conversion/leap-year implementation remains a Proposed technical detail and must use a validated official Solar Hijri algorithm rather than a fixed 33-year approximation.
 - Solar Hijri month lengths are six 31-day months, five 30-day months, and Esfand at 29/30 days. Leap years must follow a validated implementation of the official astronomical Solar Hijri calendar, not a fixed 33-year approximation.
-- The initial temperature and weather at the opening of the game are not established.
+- The exact initial temperature and weather are not approved as Canon; the values in §7.4 are a shared Proposed opening state only.
 
 No example or tuning scenario in this document may be mistaken for a canon fact about the opening scenario.
 
@@ -248,7 +248,7 @@ Seasons should change the world gradually and create planning opportunities. The
 ### 7.2 Seasonal phases
 A proposed implementation may represent a season as a sequence of phases such as onset, established, transition, and end. This is a modeling option, not a decision about the number or names of seasons.
 
-مدل پیشنهادی تقویم دو نمایش واقعی و هم‌ارز دارد:
+جزئیات اجرایی پیشنهادی برای تقویم دوگانه مصوب GDD دو نمایش واقعی و هم‌ارز را پیاده می‌کند:
 
 - **English UI:** Gregorian calendar؛ ۱۲ ماه با طول واقعی، ۳۶۵ روز در سال عادی و ۳۶۶ روز در سال کبیسه. قاعده کبیسه: بخش‌پذیری بر ۴، به‌جز سال‌های قرنی که فقط در صورت بخش‌پذیری بر ۴۰۰ کبیسه‌اند.
 - **Persian UI:** Solar Hijri calendar؛ فروردین تا شهریور هرکدام ۳۱ روز، مهر تا بهمن هرکدام ۳۰ روز و اسفند ۲۹ یا ۳۰ روز. کبیسه باید مطابق الگوریتم معتبر تقویم رسمی هجری شمسی و محاسبه نجومی اعتدال بهاری تعیین شود؛ چرخه ۳۳ساله ثابت و تقریبی کافی نیست.
