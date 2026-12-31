@@ -238,6 +238,8 @@ Fixed measurement procedure:
 
 ## 4. Later-stage dependency map
 
+**Phase-label clarification:** this table uses the full-product P0–P8 stages defined in `ROADMAP.md`. These labels are distinct from the MVP-specific P1–P5 execution packages in `MVP_IMPLEMENTATION_EXECUTION_PLAN.md`. In the MVP plan, P4 means MVP content/presentation integration and P5 means MVP acceptance/performance; in the full-product roadmap, P4 means Survivor Community, P5 means Legacy & Succession, P6 means Art & Content, P7 means Integration & QA, and P8 means Release. Never infer that full-product community, legacy or release work is part of MVP 0.1 from a matching phase number.
+
 | System / deliverable | Planned stage | P0 responsibility |
 |---|---|---|
 | Project bootstrap, composition root, player/camera technical proof | P0 | Implement and validate |
