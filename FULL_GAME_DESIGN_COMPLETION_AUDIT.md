@@ -3831,3 +3831,12 @@ W7 §131 performs the current documentary closure-gate reconciliation against th
 - The current 62-file inventory is classified, while historical 56-file scan metrics remain limited to the package that existed when that scan was run.
 
 **W7.5 disposition:** this closes current score, inventory, authority and open-question reconciliation only. A fresh independent paragraph-level source-owner/use-site assurance pass across the current 62-file package is not demonstrated by the existing evidence. W7.5 therefore remains 2/3 and total design coverage remains 99/100. This remaining documentary assurance is distinct from Godot/Python/GDScript/runtime/save-load/balance/production validation. No tests were run and no Canon/MVP/save-schema/numeric proposal was changed.
+
+
+## 156. Actor movement/collision/camera source-owner and QA traceability review (2026-12-31)
+
+The complete Actor Movement/Collision/Camera Profile Contract was compared with GDD, Zombie AI, Art/Animation, Character, Building, Technical Architecture and QA source ownership. Product-direction constraints align. The profile's candidate movement/collision/camera numbers remain Proposed; no new movement capability, dimension, MVP expansion, runtime claim or test pass was introduced.
+
+A concrete documentation gap was corrected: the profile's 14 ACT-* validation cases had no central QA register mirror. QA plan §13.6 now records all 14 IDs, profile/version/evidence requirements, applicability limits and explicit non-execution rules. The actor contract now identifies Technical Architecture as subordinate implementation baseline and QA plan as central test/evidence owner. The Specialist Register now has 35 explicit specialist entries, including the previously unlisted Actor Profile and Content Identity contracts.
+
+This is one bounded source-content review of the six post-historical-baseline documents; five remain. It does not close W7.5. Current score remains 99/100; W7.5 remains 2/3. No tests were executed.
