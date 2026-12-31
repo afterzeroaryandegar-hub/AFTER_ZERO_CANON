@@ -2711,3 +2711,28 @@ Static document review only. No Python validator, Godot/runtime test, simulation
 This five-file source-owner batch is **PASS with no source correction required**. Section targets, owner boundaries and the sampled exact ID use-sites resolve against their canonical sources. Proposed material remains Proposed; no Canon, MVP scope, content approval, save schema, implementation or runtime authorization changed.
 
 **Validation:** complete static document review and source/reference reconciliation only. No Python validator, Godot/runtime test, simulation, playtest, build, save/load or performance benchmark was run. W7.5 remains OPEN at 2/3 and documented design coverage remains 99/100 because this batch does not by itself complete package-wide occurrence/use-site classification or exhaustive citation/section-endpoint reconciliation.
+
+
+## 181. W7.5 crafting, economy, community, item-catalog and catalog-framework full source-owner review (2027-01-01)
+
+### Complete files reviewed
+
+- `CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md`
+- `ECONOMY_TRADE_RESOURCE_DISTRIBUTION_DESIGN.md`
+- `FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md`
+- `ITEM_RESOURCE_CONTENT_CATALOG.md`
+- `ITEM_RESOURCE_CONTENT_CATALOG_FRAMEWORK.md`
+
+### Owner, roster and use-site findings
+
+- **Crafting/Construction:** the document remains WORKING DRAFT — PROPOSED; NOT CANON and explicitly excludes full crafting/construction/progression from MVP 0.1. Its recipe owner roster contains nine unique RCP definitions; its functional construction-module roster contains twelve unique module definitions and its construction project templates contain five unique definitions. Crafting owns recipe validation/work orders/input reservations/output claims; Inventory owns physical item quantity/condition/custody; Economy/Storage owns site stock and reservations; Building owns placement/structure; Agriculture owns plot/crop state; Character/Progression owns individual skill and procedural knowledge. Cross-referenced item IDs all resolve in the Item Catalog. Reordered the §4.2.2–§4.4 subsection blocks into numeric sequence without changing section IDs or body text.
+- **Economy:** remains WORKING DRAFT — PROPOSED; NOT CANON and outside MVP 0.1 full-economy scope. Economy/Storage owns site stock, reservations, food-batch freshness and transaction ledger; Inventory owns carried/in-transit physical quantity/custody; Logistics owns shipment/journey lifecycle and manifest references; Vehicle owns physical vehicle state; World/District owns route topology; Community/Faction owns policy and priorities. The shipment and custody rules agree with the Ownership Matrix and Save/Load. Reordered §8.4.2 after §8.4.1, §10.7 after §10.6, and integrated the previously appended persistent stock/batch identity contract as §17.7 under Persistence. A scan of all 62 root Markdown files found no reference to the old Economy §21.1 location.
+- **Community/Faction:** remains Proposed and outside the autonomous faction-economy/diplomacy features excluded from MVP. Membership, governance, roles, policy, agreements and community relationships remain faction-owned; character identity/availability, health/death, carried custody, site stock, world location, simulation time and quest/event lifecycle remain with their respective owners. No fourth primary community, independent medical/security/food-production faction or duplicated stock ledger is introduced. The document's §3.3.1, Matrix §4.1 and UX §8.3 references resolve.
+- **Item Catalog:** the bounded §6.6 roster contains exactly 50 unique item IDs. The wider document also preserves candidate/legacy references, but these are not additional active definitions. The roster, weights, stacks, tags, asset keys and non-anchor behavior remain Proposed; only the explicitly inherited approved basic-ration and safe-water effects retain approved status. The MVP subset remains separately bounded. Clarified “50 active definitions” in §6.12 to “50 proposed active-roster definitions” to avoid implying Product Owner approval.
+- **Item Framework:** correctly delegates the 50-entry roster to Item Catalog §6.6 and owns shared schema/identity/stack/weight/condition/persistence rules rather than a competing roster. Domain behavior remains with Survival, Combat, Crafting, Agriculture, Economy/Storage and other declared owners. Clarified two “active 50-item” phrases to explicitly mean the proposed full-game roster. Its references to Item Catalog §§4, 6.6 and 6.15.1 resolve.
+
+### Cross-document validation and disposition
+
+All 19 item-ID use-sites in Crafting and all 12 item-ID use-sites in Economy resolve against the Item Catalog. The nine recipe IDs, twelve module IDs and five project-template IDs are unique within their respective rosters. The five documents' explicit Markdown section citations resolve to their target documents and named endpoints. The three primary community boundary, 50-item roster, nine-recipe baseline and 12-module baseline remain Proposed; none is promoted to Canon or MVP.
+
+This five-file batch is **PASS after structural/status-clarity corrections**. No owner conflict or missing definition required a design change. Static full-file document and cross-reference review only; no Python validator, Godot/runtime test, simulation, playtest, build, save/load or performance benchmark was run. No Canon, MVP scope, gameplay value, faction count, save schema, implementation or runtime authorization changed. W7.5 remains OPEN at 2/3 and documented design coverage remains 99/100 while the package-wide stable-ID occurrence/use-site and exhaustive citation/section-endpoint reconciliation continue.
