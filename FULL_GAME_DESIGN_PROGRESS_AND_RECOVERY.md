@@ -6123,3 +6123,23 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Current W7.5 state:** 2/3; total documented design coverage 99/100. Six post-baseline documents are source-reviewed; the remaining assurance gap is the fresh independent review of substantive paragraphs and current use-sites across the earlier 56-file package.
 
 **Next bounded unit:** begin the current-package use-site/reference assurance pass on the 56-file historical set. Revalidate local links and numbered section references where current content has changed; reconcile cross-system ownership and state-transition statements against GDD, DECISIONS, MVP, the ownership matrix and Save/Load. Keep the 56-file historical metrics clearly labeled until the new scan is complete; do not claim W7.5 closure from metadata or heading scans alone.
+
+
+### Checkpoint DG-11 — W7.5 current 62-file structural filename/link/heading scan (2026-12-31)
+
+**Review scope:** fresh read-only structural scan of every current root Markdown blob for filename references, relative Markdown links and numbered H2 duplicates. This is supplemental W7.5 evidence, not the full semantic/paragraph closure review.
+
+**Results:**
+- Current branch tree returned 62 root Markdown files with no truncation.
+- 2,318 filename-reference occurrences scanned; no unresolved in-repository target. ARCHITECTURE_CONTRACTS.md and P0_CODE_REVIEW.md are intentional external references to AFTER_ZERO_GAME; BIBLE.md is a parser fragment of AUDIO_MUSIC_SOUNDscape_BIBLE.md; FILE.md is a generic placeholder.
+- 91 relative Markdown links across seven files; all resolve to current root files.
+- Found one actual structural defect: duplicate identical Audit §121 H2 blocks. Removed the redundant duplicate, preserving the single original §121 and all later section numbering. No other duplicate numbered H2 was found in the 62-file scan.
+- The historical 464 numbered-section endpoint count remains scoped to the original 56-file package. This pass does not validate every numbered section endpoint or every substantive paragraph/use-site. A fresh current-package section-reference and source-owner/state-transition review remains open.
+
+**Commits:**
+- 8c5f8a42d9c0a91b42bb9e9b073c632eb824e22a — removed duplicate Audit §121 and recorded the 62-file structural scan in Audit §163.
+- 123512db49ca33baed71129d6bc6b3a160604d8a — W7 §139 structural assurance record.
+
+**W7.5 remains 2/3; total remains 99/100.** No Canon, MVP, ID, save-schema or Proposed value changed. No Python, Godot or runtime tests were run.
+
+**Next bounded unit:** perform a fresh numbered-section-reference validation for current documents, starting with the six post-baseline audits and current W7/Audit/Progress records, then reconcile any invalid endpoints with the actual target headings. Preserve historical 464/56 metrics as dated evidence; do not claim they cover the current 62-file tree.
