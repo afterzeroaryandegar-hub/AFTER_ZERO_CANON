@@ -287,3 +287,10 @@ W7 §§184–189 now record five full-file review batches (25 documents) plus th
 The current root inventory remains 62 Markdown files. The historical W7.1 filename/heading scan still applies only to the original 56-file snapshot; it is not a completed global scan of the current 62-file tree. W7.5 remains OPEN at 2/3 and documented design coverage remains 99/100. The remaining closure work is the package-wide stable-ID occurrence/use-site classification, exhaustive citation/section-endpoint reconciliation across the current inventory, review of the remaining specialist/governance documents and disposition of any consequential owner decisions. Proposed content, untested numeric candidates and production evidence remain distinct from approval.
 
 This status snapshot records documentation review only. It does not claim source-code review, local validator execution, runtime compatibility, balance validation, test execution or release readiness. The P0 Foundation result remains separate from MVP 0.1 completion.
+
+
+## 12. W7.5 final closeout readiness (2027-01-01)
+
+W7 §190 and FULL_GAME_DESIGN_COMPLETION_AUDIT.md §186 now contain the current immutable evidence index and the accepted/proposed/open/deferred disposition matrix. W7.5 remains OPEN at 2/3 and total design coverage remains 99/100. W7.1 and W4.2 are 3/3.
+
+The remaining W7.5 gates are explicit: (1) execute the read-only `validate_gdd_content_crosswalks.py` checker against a complete checkout of the current branch and preserve exact command/stdout/stderr/exit code; it checks 18 Markdown inputs and four Proposed JSON exports, not runtime/gameplay behavior; (2) obtain a separate independent reviewer conclusion against W7 §190. The script has been inspected but not run, and no independent reviewer has signed off. The current 62-file inventory remains distinct from the historical 56-file W7.1 scan. All 35 specialist documents have received full source-owner review; remaining open items are not to be converted into approvals by the closeout process.
