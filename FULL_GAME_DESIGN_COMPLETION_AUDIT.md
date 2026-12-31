@@ -3417,3 +3417,30 @@ Added a candidate per-node classification to §18.10 for the seven flagged arche
 - No assumed unit count, building-total count, geometry, floor assignment, exterior door or functional service was added.
 - All 18 graph exports remain unchanged in this pass. Static arithmetic and source inspection only; no Python/Godot runtime validator was executed.
 - W4.2 remains 2/3; W7.5 remains 2/3; W7.1 remains 3/3; total remains **98/100 documented design coverage**.
+
+
+## 140. Seven proposed building level briefs and semantic crosswalk refinement (2026-12-31)
+
+### Level briefs added
+Added seven proposed archetype-specific briefs to §10.9–§10.15:
+- Municipal utility: control / single utility function / finite storage; flags the utility node's current `room.service.passage` archetype as a semantic mismatch.
+- Detached/row unit: mandatory living, kitchen and bedroom; entry and optional stair treated as circulation; stable per-unit namespace retained.
+- Small apartment block: shared lobby/corridor/stair separated from per-unit rooms; current graph supports 3–4 functional rooms per unit, not the profile's 2-room lower variant.
+- Agricultural shed: preserves tool/storage and covered-work intent; does not misclassify the `work` service-passage node as circulation; role/archetype remains unresolved.
+- Roadside service stop: separates public and restricted back-of-house intent; does not assume `service` is mere circulation or that `stock` is the only service/storage function.
+- Small watch post: explicitly leaves shelter/post combination as a placed-variant decision; 1–2 functional areas depend on that decision.
+- Large industrial shell: distinguishes exterior-only shell from a traversable loading-bay interior; optional service room is the only permitted limited-access interior area.
+
+### Correction to the preceding candidate crosswalk
+The detailed briefs exposed that the earlier candidate crosswalk was too assertive for agricultural shed, roadside service stop and small watch post. Their table rows in §10 now explicitly mark those mappings unresolved/variant-dependent. The previous audit's candidate counts for those three must not be treated as accepted counts:
+- Agricultural shed: `room.service.passage` may represent the covered work function; its role cannot be excluded as circulation without an explicit semantic decision.
+- Roadside service stop: `room.service.passage` may represent a functional service area; it cannot be discarded as circulation simply to make the profile count fit.
+- Small watch post: shelter and post may be one combined authored area or two distinct areas; the placed variant determines the count.
+The municipal utility brief independently flags the same archetype-level concern for its utility node. No room-archetype catalog or graph JSON was changed.
+
+### Authority and evidence boundary
+- All seven new briefs are Proposed. They add no building archetype, room archetype, module, capacity, NPC, stock, service, MVP feature or approved location.
+- No profile range, graph node/edge, footprint, floor cap or portal envelope was changed.
+- Exact room dimensions, exterior door locations, transforms, collision/navigation, camera and runtime performance remain unauthored/unvalidated.
+- This is a source-document and crosswalk refinement only. No Python/Godot runtime test was executed.
+- W4.2 remains 2/3; W7.5 remains 2/3; W7.1 remains 3/3; total remains **98/100 documented design coverage**.
