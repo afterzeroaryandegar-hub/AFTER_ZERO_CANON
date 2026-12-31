@@ -132,10 +132,13 @@ A proposed item definition may include:
 | `trade_tags` | Trade restrictions/eligibility | Optional |
 | `world_distribution_tags` | Placement/distribution constraints | Optional |
 | `icon_ref` | Presentation asset reference | Optional |
-| `content_owner` | Authoritative system | Yes |
+| `content_owner` | Static definition/registry owner (normally the Item Catalog); this is distinct from gameplay behavior ownership | Yes |
+| `domain_owner_refs` | Typed references to the gameplay systems that own use, state, compatibility or transactions | Optional |
 | `compatibility_policy` | Save/content compatibility | Yes |
 
 Do not add empty or meaningless fields to every item. Conditional fields should exist only when the system uses them.
+
+**Owner-field semantics:** `content_owner` identifies the registry responsible for the static definition and stable item identity. For the active full-game roster this is `Item Catalog`. Domain behavior/state/transaction owners remain the systems in §9 and are referenced separately through optional `domain_owner_refs`; this field never transfers their write authority to the catalog.
 
 ### 4.1 Runtime state vs static definition
 
@@ -161,6 +164,8 @@ Proposed top-level categories:
 12. Containers and storage equipment
 13. Quest/story objects
 14. Information/access/service records where represented as data
+
+The 14 entries above are conceptual taxonomy facets from this framework, not a second final category registry. The active 50-definition roster in `ITEM_RESOURCE_CONTENT_CATALOG.md` consolidates them into eight canonical `category` values (food_drink, medical_care, materials_components, tools_field_equipment, weapons_ammunition, clothing_protection, utility_access_information and agriculture_animal). The active catalog's eight values control current records; do not materialize 14 parallel top-level categories or duplicate item identities.
 
 Categories are for navigation and organization. System compatibility must use explicit tags or typed definitions, not string matching against display names.
 
