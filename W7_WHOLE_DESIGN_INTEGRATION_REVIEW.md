@@ -1531,7 +1531,7 @@ This register preserves the original closure criteria while distinguishing desig
 | Criterion | Current score/status | Accountable design owner | Design-coverage evidence / disposition | Separate approval / production gate |
 |---|---|---|---|---|
 | W4.2 — Required content-definition fields, weights/stacks and variants | **CLOSED — 3/3** | Item Catalog, World/Building, Vehicle, Agriculture/Husbandry and Crafting/Construction content owners | All 50 items, 18 building archetypes, 12 modules, 3 vehicles, 4 crops, 2 animal groups and 9 representative recipes have per-entry design definitions, owner references and explicit UNKNOWN/N/A dispositions. Recipe quantities are normalized to the Item Catalog. See `FULL_GAME_CONTENT_DEFINITION_COMPLETION_AUDIT.md` and roster register §7. | Product Owner review of Proposed entries; actual localized strings/assets/rights, placed transforms/geometry, measured clearance and runtime/balance evidence remain production gates, not missing GDD definitions. |
-| W7.1 — Cross-document authority and reference consistency | **CLOSED — 3/3** | Director/integration owner with every specialist document owner | 56/56 root Markdown files classified; 464 explicit section-reference endpoints and 92 local Markdown links checked; legacy ID patterns reconciled; 24 logical field-owner domains compared with Save/Load. Audit §124 and W7 §126 record closure. | Later content changes must preserve the same source/owner/reference rules; a new material conflict requires a new review. |
+| W7.1 — Cross-document authority and reference consistency | **CLOSED — 3/3** | Director/integration owner with every specialist document owner | Current root inventory: 62/62 Markdown files classified (W7 §§130–131; Specialist Register §10). The underlying 464 explicit section-reference endpoints, 92 local Markdown links and 24 logical field-owner comparison were performed against the then-current 56-file package and remain dated evidence, not a claim that those counts were rerun for the six later files. Stable-ID namespace reconciliation and the 56-file scan are recorded in Audit §124 / W7 §§125–126. | Later content changes must preserve the same source/owner/reference rules; a new material conflict requires a new review. |
 | W7.5 — Gap classification, ownership and independent closure | **OPEN — 2/3** | Director/integration owner; each gap's domain owner is accountable for evidence | Canonical gap ledger includes criterion, impact, owner, dependency, status, closure artifact, evidence, blocked-by condition, validation type, approval authority and closure commit. W4.2 and W7.1 now have explicit closure records; only the independent final whole-package closure review remains. | Independent final audit and consolidated Product Owner review of Proposed recommendations. |
 
 **Non-score production/validation gates (not interchangeable with GDD design points):**
@@ -1992,3 +1992,51 @@ A targeted review of the seven filenames identified by the current root-inventor
 **Inventory-count reconciliation:** the earlier 56-Markdown-file count recorded in §§118–124 is retained as a dated historical snapshot, not overwritten. The current root inventory is 62 Markdown files. The six additional current documents are the actor contract, current soundscape Bible and four focused building audits listed above. The W7 filename scan's seventh omission was the W7 dossier itself, not a seventh newly added root file. This explains the count delta without treating the self-reference as a new design requirement.
 
 **W7.5 effect:** this resolves the seven-file classification ambiguity and confirms that these documents do not introduce an unowned product-authority source or an unrecorded approved feature. Their substantive constraints are either specialist Proposed design contracts or focused audit/production-evidence boundaries. This targeted pass does not yet constitute the independent whole-package closure review: the remaining current inventory and cross-document status/authority projections still require reconciliation. W7.5 remains **2/3**; total documented design coverage remains **99/100**. No Canon, MVP, save-schema or numerical Proposed value was promoted. No Godot, Python, GDScript, runtime or production validation was performed.
+
+
+## 131. W7.5 independent closure review — current authority, open-question and historical-status reconciliation (2026-12-31)
+
+### 1. Current criterion state and historical-record handling
+
+The controlling current score is W1 10/10, W2 15/15, W3 20/20, W4 15/15, W5 15/15, W6 10/10 and W7 14/15: **99/100**. W4.2 is CLOSED 3/3 (W7 §129; Audit §154), W7.1 is CLOSED 3/3 (W7 §126 and the current 62-file classification in §§130–131), and W7.5 remains OPEN 2/3. The older score snapshots and interim status statements in §§91–124 are retained as dated historical work records; they are not current status projections and must not override the current criterion table in §89 or the later closure entries §§126, 129–131. In particular, old references to W4.2/W7.1 as open and old totals of 97/100 or 98/100 are superseded snapshots.
+
+### 2. Open-question and approval-authority reconciliation
+
+The current `OPEN_QUESTIONS.md` states that no immediate blocking Product Owner question has been identified. Its remaining entries were classified against `DECISIONS.md` and the current design/production boundary:
+
+| Open item / source | Current classification | Design-coverage effect | Owner / next gate |
+|---|---|---|---|
+| O-002 — free Agency Agents/orchestration workflow (`DECISIONS.md`) | Technical/operational tooling choice; not a product/system design rule | No missing GDD design contract; does not withhold a design point | Technical Director; decide when the development workflow is resumed |
+| O-003 — target-hardware benchmark (`DECISIONS.md`, `OPEN_QUESTIONS.md`) | Production/performance validation evidence | Not a GDD design-coverage blocker; performance target and measurement contract are documented | Technical/QA owners; execute only in a later validation workstream |
+| Proposed item, building, vehicle, crop, animal, recipe, narrative, succession and specialist values | Documented director recommendations awaiting consolidated Product Owner review | Explicitly covered as Proposed design where bounded definitions/owners/evidence exist; approval remains separate from design coverage | Product Owner at consolidated review; no silent promotion to Approved/Canon |
+| Exact placed geometry, transforms, clearance, collision/navigation and physical egress | Level-production evidence | Not a missing semantic design definition where the authoring contract and acceptance requirements are already specified | Level Design + Technical/QA owners; production gate |
+| Localization, licensed/created assets, final audio/visual files and accessibility usability evidence | Content-production and acceptance evidence | Not a missing product-level design point where required behavior, content families and handoff are defined | Art/Audio/Localization/UX + QA; production gate |
+| Economy, combat, survival, vehicle, agriculture, community and progression tuning/playtests | Balance/prototype validation | Numeric and behavioral proposals are documented with status; empirical tuning remains separate | Relevant system owners + QA; validation gate |
+| Godot/Python/GDScript execution, runtime save/restore, validators and benchmark runs | Implementation/QA execution | Explicitly outside the current GDD-only workstream and not required to award the remaining documentary point | Engineering/QA in a later authorized workstream |
+
+The delegated design/production tasks in `OPEN_QUESTIONS.md` §§2–3 are therefore not reclassified as new Product Owner questions or silently erased. They remain visible as later work. Proposed recommendations remain Proposed until the Product Owner reviews and explicitly approves them under `DECISIONS.md` governance.
+
+### 3. Authority and status cross-check
+
+- `DECISIONS.md` remains the approval log; no pending proposal in a specialist document is promoted by this review.
+- `MVP.md` remains the sole MVP 0.1 scope authority; no full-game proposal or production brief expands it.
+- `GDD.md` remains the concise product-level design authority; specialist documents own bounded system details and must not contradict approved decisions.
+- `SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md` §8/§10 and W7 §130–131 now agree on the current 62-file inventory and the dated scope of historical scan metrics.
+- `OPEN_QUESTIONS.md` correctly distinguishes no immediate Product Owner blocker from delegated design/production work; O-002/O-003 remain technical/operational open decisions, not hidden product-scope changes.
+- The current status projection remains 99/100 with W7.5 2/3 in `GDD.md`, `README.md` and `PRODUCTION_READINESS_AND_REMAINING_WORK_REPORT.md`; the current criterion table is §89, not the older snapshots retained in this ledger.
+
+### 4. W7.5 acceptance checklist — documentary scope
+
+| Acceptance condition | Result | Evidence / limitation |
+|---|---|---|
+| Current root inventory classified; new documents have explicit authority boundaries | PASS | 62-file Git tree, Specialist Register §10, W7 §130 |
+| Historical 56-file scan scope distinguished from current 62-file inventory | PASS | W7.1 row in §89, Specialist Register §§8/10, W7 §130 |
+| W4.2 and W7.1 closure evidence reconciled to current score | PASS | W7 §§126/129, Audit §154 |
+| Open Product Owner decisions separated from delegated and production tasks | PASS | `OPEN_QUESTIONS.md`, `DECISIONS.md`, this section's table |
+| Approved Canon/MVP authority protected; Proposed content remains Proposed | PASS | `DECISIONS.md`, `MVP.md`, GDD and specialist ownership boundaries |
+| Current score/status projections reconciled without overwriting history | PASS | W7 §89/§131 and current top-level projections |
+| Independent source-owner review of every substantive current specialist paragraph and all current use-sites | **NOT YET DEMONSTRATED** | Existing W7.1 closure evidence is a 56-file inventory/selected reference and owner crosswalk; the later six files have role classification, not a fresh exhaustive paragraph-level scan. This is a broader independent assurance step than filename classification and must not be falsely claimed. |
+
+### 5. W7.5 disposition
+
+This pass closes the current status, inventory, authority and open-question reconciliation. It does **not** claim a fresh exhaustive paragraph-by-paragraph source review across all 62 Markdown files. The remaining W7.5 point cannot be awarded solely for a consistent score table or a self-authored checklist. W7.5 remains **2/3**, total documented design coverage remains **99/100**, and Full Game Design remains OPEN pending the genuinely independent assurance evidence identified above. This remaining documentary review is not a request to run Godot, Python, GDScript, runtime, save/load, balance or production tests. No Canon, MVP, save-schema or Proposed numeric value was changed or promoted.
