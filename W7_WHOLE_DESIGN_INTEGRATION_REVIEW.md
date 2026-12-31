@@ -2195,3 +2195,8 @@ A same-level numbered-heading collision scan across the current 62 root Markdown
 - Save/Load: the later Shipment and manifest restore reconciliation heading no longer repeats §11.3; §11.3 remains the typed transaction record/operation-payload contract cited by W7 and Audit.
 
 These are heading-identity corrections only. They preserve all text and proposed status; no schema, persistence behavior, Canon or MVP rule changed. The scan is a structural duplicate-heading check, not proof that every section citation and paragraph use-site is semantically correct. W7.5 remains 2/3 and total documented design coverage remains 99/100.
+
+
+## 142. W7.5 full 62-file cross-level heading-identity rescan (2026-12-31)
+
+After resolving the same-level and cross-level collisions, all 62 current root Markdown files were fetched again and scanned for repeated numeric heading keys at any Markdown heading level. No duplicate numbered heading remains in any of the 62 files. This includes the prior collisions in the Audit progress log, Faction Simulation, QA, Save/Load, World District, World Simulation, World Timeline, Agriculture, Faction Dossiers and the W7 local checklist. The scan is structural and does not validate all cross-document citations or paragraph-level semantics. W7.5 remains 2/3; total documented design coverage remains 99/100. No product, Canon, MVP, owner, gameplay numeric, ID or save-schema decision changed.
