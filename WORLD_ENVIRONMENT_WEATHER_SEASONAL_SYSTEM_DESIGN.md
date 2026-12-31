@@ -75,7 +75,7 @@ These values are product decisions. This document does not change them.
 ### 2.5 Canon unknowns that remain unknown
 - The opening date and starting environmental conditions are not established.
 - The city is fictional and compact; no real-world city or country is required. A bounded temperate four-season climate is proposed in Section 7.7; no real-world location is implied.
-- The proposed world clock supports two accurate calendar presentations: Gregorian for English UI and Solar Hijri for Persian UI. Both display the same authoritative in-game day and time; language changes presentation only.
+- The approved product direction requires two equivalent calendar presentations: Gregorian for English UI and Solar Hijri for Persian UI. Both display the same authoritative in-game day and time; language changes presentation only. Exact conversion/leap-year implementation remains a Proposed technical detail and must use a validated official Solar Hijri algorithm rather than a fixed 33-year approximation.
 - Solar Hijri month lengths are six 31-day months, five 30-day months, and Esfand at 29/30 days. Leap years must follow a validated implementation of the official astronomical Solar Hijri calendar, not a fixed 33-year approximation.
 - The initial temperature and weather at the opening of the game are not established.
 
