@@ -6165,3 +6165,25 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 **Status:** W7.5 remains 2/3; total documented design coverage remains 99/100. The checks above are a verified subset only; full current 62-file section-reference and source-owner/use-site assurance remains open. No Canon, MVP, owner, gameplay numeric, content ID or save schema changed. No Python, Godot, runtime, save/load or production test was run.
 
 **Next bounded unit:** continue the full citation-target audit, prioritizing the remaining references in W7, Audit, Progress, Specialist Register and the source-owner documents; confirm every cited endpoint and identify intentional local subheading references versus invalid formal section references. Do not claim W7.5 closure until the complete 62-file scope is evidenced.
+
+
+### Checkpoint DG-13 — current 62-file same-level heading collision cleanup (2026-12-31)
+
+**Scope:** extend W7.5 heading-identity validation from the historical audit log to all current root Markdown documents.
+
+**Findings and corrections:**
+- The Audit historical progress log's repeated sibling section numbers (3.10, 3.11, 3.20, 3.21, 3.24–3.29) and nested duplicate 4.1 were already disambiguated in DG-12.
+- Faction Simulation's second §6.3 heading was changed to an unnumbered descriptive heading; first §6.3 remains Diplomacy and interaction.
+- QA's second §8.3 heading was changed to an unnumbered descriptive heading; first §8.3 remains Full-product community transition persistence cases.
+- Save/Load's first §9.4 Deleted or retired content heading was changed to an unnumbered descriptive heading; §9.4 remains Required-reference resolution and compatibility outcomes, matching W7's intended citation.
+- Save/Load's second §11.3 Shipment and manifest restore reconciliation heading was changed to an unnumbered descriptive heading; §11.3 remains Typed transaction record and operation-payload contract, matching W7/Audit's intended citation.
+
+**Commits:**
+- `a5ceaebddfd440046c1beda77678309e4fa7d7b2` — Faction Simulation §6.3 collision.
+- `dab1566ed526c777480e1cfae751de753584a654` — QA §8.3 collision.
+- `bbffe31eb1b8f208c22ff15d5fecb442eaecfc51` and `2fa22e8146cb249d911133aa3546c5ab50497f23` — Save/Load §9.4 and §11.3 collisions.
+- Audit §166 and W7 §141 record the structural findings.
+
+**Status:** W7.5 remains 2/3; total documented design coverage remains 99/100. No Canon, MVP, owner, gameplay value, ID or persistence schema changed. No Python, Godot, runtime or production test was run.
+
+**Next bounded unit:** rerun the complete same-level heading scan against the latest branch and continue the current 62-file reference-target validation, especially the remaining explicit citations in W7, Audit, Progress and the specialist register.
