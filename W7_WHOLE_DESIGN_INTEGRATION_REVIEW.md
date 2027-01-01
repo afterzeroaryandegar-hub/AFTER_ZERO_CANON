@@ -2985,3 +2985,31 @@ A fresh root-inventory and checkpoint-log crosswalk confirms that all 62 Markdow
 This is a review-record coverage reconciliation, not a claim that every file has undergone the same automated paragraph-level occurrence scan or that all section citations are now closed. The W7.1 filename/heading scan and its 464 section-endpoint count remain limited to the historical 56-file snapshot. The remaining package-level work is the exhaustive stable-ID occurrence/use-site ledger and current-62-file citation/section-endpoint reconciliation, followed by the focused read-only validator execution record and a separate independent reviewer conclusion against §190.
 
 **Disposition:** full-file/source-owner review coverage is complete for the current root Markdown inventory; W7.5 remains OPEN at 2/3 and documented design coverage remains 99/100. No Canon, MVP, roster, Proposed status, save schema, implementation, runtime or release authorization changed. This reconciliation did not execute Python, Godot, GDScript, runtime, save/load, QA tests, simulation, playtest or benchmarks.
+
+
+## 192. W7.5 audio asset identity family registration and five-file occurrence/use-site batch (2027-01-01)
+
+### Complete files reviewed
+
+- `ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md`
+- `AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md`
+- `ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md`
+- `AUDIO_MUSIC_SOUND_DESIGN_BIBLE.md`
+- `AUDIO_MUSIC_SOUNDscape_BIBLE.md`
+
+### Occurrence, ownership and consumer findings
+
+- Actor Movement defines 14 ACT-MOVE / ACT-CLEAR / ACT-CAMERA / ACT-PERSIST case handles. All 14 resolve one-to-one to the matching QA source-owner rows in QA §13.6; these remain QA-local test handles, not runtime/content identities.
+- Agriculture defines four crop IDs (CROP_POTATO, CROP_BEAN, CROP_CABBAGE, CROP_TOMATO) and two animal-group IDs (ANM_POULTRY, ANM_GOAT). They resolve to the registered Agriculture owner family. Crop/animal identity remains batch/group definition metadata; shared physical outputs resolve to existing item.* definitions, and the proposed goat host is a building-local fixture key rather than a new global identity family. The existing preservation recipe resolves to RCP_FOOD_PRESERVE_01 under Crafting ownership.
+- Art's 20 proposed manifest IDs use the registered art.* family and remain asset identities, not gameplay or placed-instance identities. The short Audio Music & Sound Design Bible is a legacy overview with no independent authority; the detailed Soundscape Bible controls.
+- The detailed Soundscape manifest contains 30 distinct proposed stable audio asset IDs across sfx.*, amb.*, ui.feedback.* and music.*. These are audio-presentation asset identities, separate from gameplay source-event/stimulus identities. The central Content Identity §3.2 index previously registered art.* but omitted the already-authored audio asset families.
+
+### Source correction
+
+Added the owner-scoped `sfx.*`, `amb.*`, `ui.feedback.*` and `music.*` row to Content Identity §3.2, assigning AUDIO_MUSIC_SOUNDscape_BIBLE.md §15.4 as the canonical manifest owner. The row explicitly separates audio asset identity from gameplay event/stimulus identity and retains Proposed / UNASSIGNED_NOT_SHIP status pending production, rights and provenance evidence. No asset is marked shipped, no gameplay event namespace is created, and no sound behavior or MVP scope changes.
+
+### Disposition and boundary
+
+This five-file batch is **PASS after one central identity-registry correction**. No unowned actor case handle, crop/animal ID, item/recipe dependency or art asset family was found in the reviewed sources. The audio asset family omission is corrected at the central authority index. No Canon, MVP, content approval, save schema, implementation or runtime authorization changed.
+
+Documentation-only source-owner and exact-token review. No Python validator, Godot/GDScript execution, gameplay test, simulation, playtest, build, save/load or performance benchmark was run. Package-wide exhaustive stable-ID and citation/section-endpoint reconciliation remains separate work; W7.5 remains OPEN at 2/3 and documented design coverage remains 99/100.
