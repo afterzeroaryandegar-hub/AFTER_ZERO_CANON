@@ -3013,3 +3013,28 @@ Added the owner-scoped `sfx.*`, `amb.*`, `ui.feedback.*` and `music.*` row to Co
 This five-file batch is **PASS after one central identity-registry correction**. No unowned actor case handle, crop/animal ID, item/recipe dependency or art asset family was found in the reviewed sources. The audio asset family omission is corrected at the central authority index. No Canon, MVP, content approval, save schema, implementation or runtime authorization changed.
 
 Documentation-only source-owner and exact-token review. No Python validator, Godot/GDScript execution, gameplay test, simulation, playtest, build, save/load or performance benchmark was run. Package-wide exhaustive stable-ID and citation/section-endpoint reconciliation remains separate work; W7.5 remains OPEN at 2/3 and documented design coverage remains 99/100.
+
+## 193. Current 62-file identity/reference reconnaissance and GDD status correction (2027-01-01)
+
+### Scope and method
+
+- Reconfirmed the current branch root inventory at 62 Markdown files (tree response not truncated) and retrieved the complete text of each root Markdown document for a first-pass static identity/reference reconnaissance.
+- Extracted visible candidate stable-ID tokens and QA/content handles across the retrieved documents, then checked selected owner/consumer relationships against the central Content Identity Contract, content roster register, system-owner documents and QA strategy.
+- This was a lexical reconnaissance pass, not a complete paragraph-level occurrence/use-site ledger: token-pattern extraction is not a substitute for manually classifying every occurrence, resolving every definition/version, or checking every Markdown section endpoint. No exhaustive-resolution claim is made.
+
+### Confirmed dispositions
+
+- The building/interior catalog explicitly marks Sections 6.1–6.6 as historical candidate vocabulary only; its §18.1–18.3 finite 18-archetype version-1 roster controls, and §18.8 disposes of every legacy building candidate. The old candidate IDs are therefore not additional active archetypes and do not require promotion or migration.
+- DE-000 in SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md §9.3 is explicitly a sample-only sentinel, not an active or schedulable definition.
+- The current owner-family distinctions remain coherent in the sampled references: art.* and the registered sfx.*, amb.*, ui.feedback.*, music.* are presentation asset identities; ACT-* movement/camera/clearance/persistence handles and QA-FT/MVP-AT cases are QA-local evidence handles; item.* definitions remain owned by the item catalog; building/module/room/portal definition and instance identities remain separated by the Content Identity Contract.
+- The GDD front-matter status line was stale: it said only independent W7.5 review remained, while W7 §§190–192 and the Completion Audit also require a reproducible read-only validator log and package-level current-inventory reconciliation. GDD.md has now been corrected to state the actual 99/100 and open-gate status. This is a status clarification only.
+
+### Remaining work and limits
+
+- Convert the reconnaissance into a complete stable-ID occurrence/use-site ledger with explicit definition owner, consumer document/section, identity/version resolution, status, and exception/fallback disposition for every occurrence.
+- Reconcile all current citation/section endpoints across the 62-file inventory; the historical 464-endpoint W7.1 scan remains limited to the 56-file snapshot.
+- Run the focused read-only documentation validator only after the user authorizes that execution; preserve exact command, stdout, stderr and exit code.
+- Obtain a separate independent reviewer conclusion against §190. The authoring assistant cannot supply this sign-off.
+- No Python/Godot/GDScript execution, gameplay test, simulation, build, save/load test, playtest, benchmark, balance validation or geometry validation was performed. No Canon, MVP, Proposed status, save schema, implementation or release authorization changed.
+
+**Disposition:** first-pass current-inventory identity reconnaissance completed; legacy building candidates and the DE-000 sentinel are confirmed non-active examples. This does not close the exhaustive ledger, current citation/endpoint reconciliation or W7.5. W7.5 remains OPEN at 2/3 and documented design coverage remains 99/100.
