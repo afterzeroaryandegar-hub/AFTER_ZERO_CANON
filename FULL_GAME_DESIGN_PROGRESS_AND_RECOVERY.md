@@ -7140,3 +7140,17 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Correction:** added the audio asset-family owner row to CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md §3.2, assigning AUDIO_MUSIC_SOUNDscape_BIBLE.md §15.4 and preserving the distinction between presentation asset identity and gameplay event/stimulus identity. All entries remain Proposed / UNASSIGNED_NOT_SHIP. W7 §192 and Completion Audit §187 record the finding and correction. No gameplay behavior, Canon, MVP, asset approval, save schema, implementation or runtime authorization changed.
 
 **Validation boundary:** complete static review of the five named files and exact owner/consumer reconciliation for the listed families only. No Python validator, Godot/GDScript, gameplay tests, simulation, playtest, build, save/load or performance benchmark was run. W7.5 remains OPEN at 2/3 and documented design coverage remains 99/100; exhaustive package-wide ID and citation/section-endpoint reconciliation and the separate W7.5 closeout gates remain outside this batch.
+
+### Checkpoint DG-72 — current 62-file identity/reference reconnaissance (2027-01-01)
+
+**Repository/branch:** afterzeroaryandegar-hub/AFTER_ZERO_CANON, docs/documentation-organization-2026-12-29.
+
+**Verified starting point:** branch HEAD before this checkpoint was b2f8883c8598c31bf7d64142577751c2a1439c89; current root inventory contains 62 Markdown files (recursive tree not truncated). All 62 complete root Markdown texts were retrieved for first-pass lexical identity/reference reconnaissance.
+
+**Findings:** building catalog legacy candidates in §§6.1–6.6 are explicitly historical-only; finite 18-archetype roster §§18.1–18.3 and disposition §18.8 control. DE-000 in the side-quest/event catalog is explicitly sample-only. Sampled asset-family, QA-handle, item, building/module/room/portal owner boundaries remain consistent with the central identity contract. Corrected the stale GDD front-matter claim that only independent review remained; it now names the actual outstanding package reconciliation, validator-log and independent-review gates.
+
+**Files updated:** GDD.md; W7_WHOLE_DESIGN_INTEGRATION_REVIEW.md §193; FULL_GAME_DESIGN_COMPLETION_AUDIT.md §188; this Progress/Recovery checkpoint. Changes are documentation/status clarifications only.
+
+**Limits:** lexical token extraction and selected owner/consumer checks are reconnaissance, not a complete paragraph-level stable-ID occurrence/use-site ledger or exhaustive current-62-file citation/section-endpoint reconciliation. The historic 464-endpoint scan remains limited to the historical 56-file baseline. No validator was run; no independent reviewer sign-off exists. No Python/Godot/GDScript, gameplay test, simulation, playtest, build, save/load test, benchmark, balance or geometry validation was run. No Canon, MVP, Proposed status, save schema, implementation or release authorization changed.
+
+**Current status:** W4.2 3/3; W7.1 3/3; W7.5 2/3; documented design coverage 99/100. Remaining formal gates: exhaustive current-inventory occurrence/use-site and citation/endpoint reconciliation; authorized read-only validator execution log; separate independent reviewer conclusion. Do not claim 100/100 until evidence exists.
