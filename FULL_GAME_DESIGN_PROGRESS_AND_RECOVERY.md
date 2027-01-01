@@ -7127,3 +7127,16 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Validation boundary:** current GitHub root-tree inventory and review-history crosswalk only. This verifies that all 62 files have review records; it is not the exhaustive stable-ID occurrence/use-site ledger, not the full current-62-file citation/section-endpoint scan, and not an automated validator result. No Python, Godot, GDScript, runtime, simulation, playtest, build, save/load, QA test or performance benchmark was executed.
 
 **Current status:** full-file/source-owner review coverage is complete for the 62-file root Markdown inventory. W7.5 remains OPEN at 2/3 and documented design coverage remains 99/100. Remaining gates: exhaustive stable-ID occurrence/use-site classification; exhaustive current-62-file citation/section-endpoint reconciliation; reproducible execution log for the read-only `validate_gdd_content_crosswalks.py` checker; and a separate independent reviewer conclusion against W7 §190. Do not claim 100/100 until all required closeout gates have verified evidence.
+
+
+### Checkpoint DG-71 — audio asset identity registry reconciliation (2027-01-01)
+
+**Repository/branch:** `afterzeroaryandegar-hub/AFTER_ZERO_CANON`, `docs/documentation-organization-2026-12-29`.
+
+**Five complete files reviewed:** ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md; AGRICULTURE_FOOD_PRODUCTION_ANIMAL_HUSBANDRY_DESIGN.md; ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md; AUDIO_MUSIC_SOUND_DESIGN_BIBLE.md; AUDIO_MUSIC_SOUNDscape_BIBLE.md.
+
+**Finding:** Actor's 14 ACT-* QA handles map to QA §13.6; four CROP_* and two ANM_* definitions resolve to Agriculture ownership; item.* outputs and RCP_FOOD_PRESERVE_01 resolve to their existing owners; 20 art.* manifest entries resolve to the registered art family. The detailed Soundscape Bible contains 30 distinct proposed audio asset IDs across sfx.*, amb.*, ui.feedback.* and music.*; these stable audio asset families were absent from Content Identity §3.2 despite the already-authored manifest.
+
+**Correction:** added the audio asset-family owner row to CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md §3.2, assigning AUDIO_MUSIC_SOUNDscape_BIBLE.md §15.4 and preserving the distinction between presentation asset identity and gameplay event/stimulus identity. All entries remain Proposed / UNASSIGNED_NOT_SHIP. W7 §192 and Completion Audit §187 record the finding and correction. No gameplay behavior, Canon, MVP, asset approval, save schema, implementation or runtime authorization changed.
+
+**Validation boundary:** complete static review of the five named files and exact owner/consumer reconciliation for the listed families only. No Python validator, Godot/GDScript, gameplay tests, simulation, playtest, build, save/load or performance benchmark was run. W7.5 remains OPEN at 2/3 and documented design coverage remains 99/100; exhaustive package-wide ID and citation/section-endpoint reconciliation and the separate W7.5 closeout gates remain outside this batch.
