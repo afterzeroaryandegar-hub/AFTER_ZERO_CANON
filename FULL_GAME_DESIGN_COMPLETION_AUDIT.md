@@ -4213,3 +4213,15 @@ This closes the remaining document-coverage gap only. It does not convert the hi
 ## 187. Audio asset identity ownership crosswalk correction (2027-01-01)
 
 The five-file source-owner batch recorded in W7 §192 found that AUDIO_MUSIC_SOUNDscape_BIBLE.md §15.4 already defines 30 distinct proposed stable audio asset IDs across `sfx.*`, `amb.*`, `ui.feedback.*` and `music.*`. The Content Identity Contract §3.2 index listed the parallel `art.*` production asset family but omitted these audio asset families. Added the missing owner row, assigning the detailed Soundscape Bible as canonical owner and explicitly distinguishing audio-presentation asset identity from gameplay source-event/stimulus identity. All entries remain Proposed / UNASSIGNED_NOT_SHIP pending production, rights and provenance evidence. The legacy short Audio Bible remains non-authoritative. No gameplay event namespace, sound behavior, Canon, MVP scope, asset approval, implementation or runtime authorization changed. Documentation-only correction; no tests or runtime validation were run.
+
+## 188. Current-inventory identity/reference reconnaissance and front-matter correction (2027-01-01)
+
+A fresh current-branch tree inventory confirms 62 root Markdown files. The complete text of each root Markdown file was retrieved for a first-pass lexical stable-ID/QA-handle reconnaissance. Selected owner/consumer relationships were checked against the Content Identity Contract, content roster register, domain owner documents and QA strategy.
+
+Confirmed: the building/interior catalog Sections 6.1–6.6 are explicitly historical candidate vocabulary; the finite 18-archetype roster in §§18.1–18.3 controls and §18.8 disposes of the legacy candidates. SIDE_QUEST_DYNAMIC_EVENTS_CATALOG.md §9.3 explicitly labels DE-000 as sample-only, not schedulable. The registered art/audio asset families remain distinct from QA-local ACT-*, QA-FT and MVP-AT evidence handles, while item and building/module/room/portal identity ownership follows the central contract.
+
+The GDD front-matter status had incorrectly stated that only independent W7.5 review remained. It has been corrected to reflect the actual open gates: complete current-inventory identity/citation reconciliation, reproducible read-only validator execution record, and independent reviewer conclusion. This was a documentation-status correction only.
+
+This reconnaissance is not the exhaustive paragraph-level occurrence/use-site ledger and does not close the current-62-file citation/section-endpoint reconciliation. The historical 464-endpoint scan remains bounded to the 56-file W7.1 snapshot. The validator remains unrun and independent review remains unperformed. No Canon, MVP, Proposed status, save schema, implementation or release authorization changed. No Python, Godot, GDScript, gameplay test, simulation, playtest, build, save/load test, benchmark, balance or geometry validation was run.
+
+**Disposition:** first-pass reconnaissance complete; W7.5 remains OPEN at 2/3 and documented design coverage remains 99/100.
