@@ -7113,3 +7113,17 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Validation boundary:** full-file static review, GDD/UX/QA/P0 authority reconciliation, QA section-endpoint and test-ID mapping, current GitHub branch/commit comparison and inventory/status reconciliation only. No Godot, Python, GDScript, build, benchmark, save/load, QA test, playtest or runtime validation was executed for this update.
 
 **Status:** W7.5 remains OPEN at 2/3; documented design coverage remains 99/100. Remaining work includes package-wide stable-ID occurrence/use-site classification, exhaustive citation/section-endpoint reconciliation across the current 62-file inventory and review of remaining specialist/governance documents. The user has explicitly authorized continuing toward 100%; do not claim completion until these gates are closed.
+
+### Checkpoint DG-70 — current 62-file source-review coverage reconciliation (2027-01-01)
+
+**Starting verified checkpoint:** W7.5 closeout readiness in W7 §190; branch `docs/documentation-organization-2026-12-29`. The current branch was rechecked before recording this reconciliation.
+
+**Work completed:** re-fetched the current root inventory (62 Markdown files), parsed the Progress/Recovery checkpoint history and cross-checked it against the W7 source-review record. All 62 root Markdown paths have at least one full-file or explicit source-owner review entry. The inventory categories reconcile to 35 specialist documents, 16 core/operational documents, eight audit/roster/recovery/review records, two director/Product Owner packets and one legacy audio overview. The six additions relative to the historical 56-file W7.1 baseline are individually covered by W7 §§185–186. No unreviewed root Markdown document remains.
+
+**Duplicate-work prevention:** the five building documents initially selected for this continuation were already fully reviewed in W7 §185 / DG-66. No duplicate source review or artificial batch count was added. The five-file source-owner review cadence remains preserved for any future new review targets.
+
+**Corrections and files updated:** corrected the stale “remaining specialist/governance document review” wording in SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md §11; added W7 §191; appended the matching current-coverage disposition to FULL_GAME_DESIGN_COMPLETION_AUDIT.md; and recorded this checkpoint. No specialist source content, content ID, product rule, Canon, MVP, Proposed approval, save schema, implementation or runtime authorization changed.
+
+**Validation boundary:** current GitHub root-tree inventory and review-history crosswalk only. This verifies that all 62 files have review records; it is not the exhaustive stable-ID occurrence/use-site ledger, not the full current-62-file citation/section-endpoint scan, and not an automated validator result. No Python, Godot, GDScript, runtime, simulation, playtest, build, save/load, QA test or performance benchmark was executed.
+
+**Current status:** full-file/source-owner review coverage is complete for the 62-file root Markdown inventory. W7.5 remains OPEN at 2/3 and documented design coverage remains 99/100. Remaining gates: exhaustive stable-ID occurrence/use-site classification; exhaustive current-62-file citation/section-endpoint reconciliation; reproducible execution log for the read-only `validate_gdd_content_crosswalks.py` checker; and a separate independent reviewer conclusion against W7 §190. Do not claim 100/100 until all required closeout gates have verified evidence.
