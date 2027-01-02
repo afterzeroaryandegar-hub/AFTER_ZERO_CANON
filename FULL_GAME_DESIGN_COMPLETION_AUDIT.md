@@ -1336,7 +1336,7 @@ Scoring rule for this pass: points measure **documented design coverage only**. 
 | **W6 subtotal** | **10** | **10** | |
 | W7.1 Cross-document authority and reference consistency | 3 | 3 | W7 §§16–28, 89–90, 95–96, 118–126; Audit §§118–124; full 56-file inventory classification, 464 valid numbered-section endpoints, 92 local Markdown links, stable-ID namespace reconciliation, 24-domain owner/persistence field crosswalk and approved GDD numeric-baseline/source-owner reconciliation. No unresolved reference, duplicate active identity namespace or conflicting repeated approved baseline remains in the checked design set. Runtime/production tests remain separate gates. |
 | W7.2 Single-writer ownership and state boundaries | 3 | 3 | Ownership Matrix §§3–5; Persistence §4; Economy §17; W7 passes 6–9. |
-| W7.3 Transaction identity, atomicity, replay and failure semantics | 3 | 3 | Ownership Matrix §§5.6–5.10, 9.3; Persistence §§5, 11.1–11.3; typed TransactionRecordV1, TypedPersistentRefV1, ParticipantResultV1 and seven operation-specific V1 payload field sets; immutable terminal states, participant reconciliation, deterministic recovery and nine-point failure/replay injection matrix are explicit. Executing those tests remains a separate QA gate. |
+| W7.3 Transaction identity, atomicity, replay and failure semantics | 3 | 3 | Ownership Matrix §§5.6, 5.8–5.10, 9.3; Persistence §§5, 11.1–11.3; typed TransactionRecordV1, TypedPersistentRefV1, ParticipantResultV1 and seven operation-specific V1 payload field sets; immutable terminal states, participant reconciliation, deterministic recovery and nine-point failure/replay injection matrix are explicit. Executing those tests remains a separate QA gate. |
 | W7.4 Persistence, restore ordering and content compatibility | 3 | 3 | Persistence §§6.5–6.6, 8–10, 9.4; Ownership Matrix §§6–9.3, 8.4; typed snapshot manifest, typed persistent references and 20 owner-domain record families are specified, with exact restore dependency order, required/optional resolution, version tuple and fail-closed compatibility outcomes. Executable compatibility/restore tests remain a separate QA gate. |
 | W7.5 Gap classification, ownership and closure gates | 3 | 2 | W7 §§16–28, 89–90, 95–96, 118–126 and Recovery checkpoints I–DB; remaining W4.2/W7.5 gaps have accountable owners, exact closure artifacts, approval/validation gates and non-score evidence exclusions. W3.1 closed at design-coverage level under Audit §93, W6.6 under Audit §91 and W7.1 under Audit §§123–124. The final independent closure audit remains open. |
 | **W7 subtotal** | **15** | **14** | |
@@ -2170,7 +2170,7 @@ The save/load invariants prohibit duplicate transition application, duplicate el
 
 **Correction applied:** `regional_activity_id` is now explicitly owner-scoped to the underlying task domain (for example Crafting/Production, Community/Faction or Logistics); `shipment_id` remains Logistics-owned. Regional Simulation only schedules/evaluates due work and supplies fidelity context. It does not own a parallel activity ledger or commit another domain's state.
 
-**Sources:** WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §§5, 8, 12, 13 and 17; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§4.1, 5.4–5.10 and 9.2; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §4.
+**Sources:** WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md §§5, 8, 12, 13 and 17; CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md §§4.1, 5.4–5.6, 5.8–5.10 and 9.2; SAVE_LOAD_PERSISTENCE_CONTENT_VERSIONING_DESIGN.md §4.
 
 **Validation boundary:** targeted static identity/ownership review only. Exact activity schemas, scheduler cursor/recovery, fidelity-transition replay, cancellation and executable idempotency tests remain open. The 79/100 documented design-coverage score is unchanged; this clarification does not independently earn points. W7 remains IN PROGRESS; full-game design remains OPEN and NOT 100%; approved Canon and MVP 0.1 unchanged.
 
@@ -2913,7 +2913,7 @@ The Audit's earlier ownership crosswalks (§§53 and 55) contained an over-exten
 
 **Correction:** both citations now point to §3.1 and their separately valid sections. No new source section was invented and no Vehicle design rule changed.
 
-A targeted scan of the Audit's 110 explicit section-reference expressions checked 109 references against 29 actual target documents; the one remaining `BIBLE.md` token was a regex fragment of `AUDIO_MUSIC_SOUNDscape_BIBLE.md`. Two missing endpoints were both the invalid Vehicle §3.2 citation and are now corrected. All other checked numbered-section references resolved to existing headings.
+A targeted scan of the Audit's 110 explicit section-reference expressions checked 109 references against 29 actual target documents; the one remaining `BIBLE.md` token was a regex fragment of `AUDIO_MUSIC_SOUNDscape_BIBLE.md`. Two missing endpoints were both the invalid Vehicle subsection 3.2 citation and are now corrected. All other checked numbered-section references resolved to existing headings.
 
 **Limit:** this validates explicit section references in the Audit, not every paragraph-level authority claim, every stable-ID use site, every Markdown link anchor or all 56 documents' plain-text references. W7.1 remains 2/3; W7.5 remains 2/3; W4.2 remains 2/3. Total remains **97/100**. No Canon, MVP or product-scope change.
 
