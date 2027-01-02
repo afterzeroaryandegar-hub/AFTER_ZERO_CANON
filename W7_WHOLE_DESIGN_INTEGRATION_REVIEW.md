@@ -3197,3 +3197,10 @@ This closes only the bounded narrative-family tranche. Other identifier families
 The report `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_TR_DIALOGUE_2027-01-02.md` records exact-line classification of the fifteen Truth Ledger records and proposed dialogue family/sample tokens across eight owner/consumer/audit documents at baseline HEAD `ffdce301c0489acd04ee1907f54e7b1b8c48c5c2`. TR owner statuses remain as defined in the ledger; dialogue's concrete sample IDs remain illustrative and no active production dialogue roster is claimed. Decision, architecture, timeline and truth-record namespaces remain distinct.
 
 This closes only the bounded truth/dialogue tranche. Other identifier families and consumers, exhaustive current-inventory numbered-section endpoint reconciliation and independent review remain open. W7.5 remains OPEN; coverage remains 99/100.
+
+
+### W7.5 semantic occurrence tranche — S01 / S02 / S03 (2027-01-02)
+
+The report `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_SCENARIOS_2027-01-02.md` records exact-line classification of the three Proposed starting-scenario labels across eight owner/consumer/audit documents at baseline HEAD `987611dba9df7c7e10c30e6503fbe36b78e107cd`. World District §13.1 remains the sole start-state authority. The three scenarios share the same city/map/home/opening conditions and differ only in authored external state/opportunity; they do not create duplicate world or character identities.
+
+This closes only the bounded scenario-label tranche. World/building/seed identity families and all other current-inventory consumers, exhaustive numbered-section endpoint reconciliation and independent review remain open. W7.5 remains OPEN; coverage remains 99/100.
