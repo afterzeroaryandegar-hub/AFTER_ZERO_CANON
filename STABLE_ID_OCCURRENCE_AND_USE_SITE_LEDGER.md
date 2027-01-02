@@ -176,3 +176,14 @@ This is a bounded scenario tranche, not complete world/building/seed semantic cl
 - The endpoint report set is PASS within its 14-document scope only. It does not close current-tree endpoints across the remaining Markdown files.
 - The 464-endpoint W7.1 result remains historical evidence for the 56-file snapshot. The later 82/82 navigation-link result covers README, GDD Reading Summary, Open Questions and Roadmap only.
 - **W7.5 remains OPEN; coverage remains 99/100.** Full current-tree endpoint/link reconciliation, complete per-occurrence semantic classification and independent review remain outstanding.
+
+
+## 17. Current-tree endpoint scanner result — 2027-01-02
+
+- Added read-only `validate_gdd_section_endpoints.py` and wired it into the existing documentation-only GitHub Actions workflow.
+- Baseline HEAD: `7a4b24b9603f5c38f4eb2dcb65585ce4f339ca96`; 85 blobs (78 Markdown, four Proposed JSON, two Python documentation checkers, one workflow).
+- Latest scan: 78 root Markdown files; 90 local Markdown links; zero broken links/anchors; 640 explicit filename-section references; 1,297 known-alias section references; zero invalid explicit/alias endpoints.
+- 427 bare/implicit references remain for semantic owner review. Top sources: Completion Audit 116, Progress/Recovery 60, Building/Level Design Catalog 49, W7 42, Crafting/Construction 21, Item Catalog 15. These are review candidates, not confirmed broken endpoints.
+- Existing content crosswalk checker and new endpoint scanner both completed SUCCESS in Actions run `53300862666`.
+- The scanner's PASS is limited to explicit/known-alias endpoints and local links; implicit references remain open. It does not replace semantic owner review or independent sign-off.
+- **W7.5 remains OPEN; coverage remains 99/100.** No gameplay implementation, runtime, Godot or product Python tests were run.
