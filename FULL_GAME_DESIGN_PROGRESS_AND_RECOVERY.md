@@ -7189,3 +7189,12 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 - Character and quest/narrative occurrences are consumer associations; W7/Progress occurrences are audit/history records. No new faction or FAC namespace was introduced.
 - This is a targeted first tranche, not complete package-wide semantic classification. Remaining ID families, exhaustive current numbered-section endpoint reconciliation, and independent review remain open.
 - Coverage remains **99/100**; W7.5 remains **OPEN**. No game/runtime tests or implementation work performed.
+
+
+### 2027-01-02 — W7.5 semantic occurrence tranche: CHR_NPC
+
+- Added `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_CHR_2027-01-02.md`, based on immutable source snapshot HEAD `0fdbc94f45e958cd146bb568bb7a39fc99cf5721`.
+- Classified selected CHR occurrences by exact line across ten owner/consumer/audit documents. Character Bible owns seven Proposed recurring people, `CHR_NPC_001`–`CHR_NPC_007`.
+- Preserved identity boundaries: person ID is not player-control identity, faction membership, leadership role, dialogue-node identity, or world instance. No global `CHR_PLAYER_001` or `CHR_LEADER_*` family.
+- This is the second targeted namespace tranche, not complete semantic closure. Remaining ID families, exhaustive current numbered-section endpoint reconciliation, and independent review remain open.
+- Coverage remains **99/100**; W7.5 remains **OPEN**. No game/runtime tests or implementation work performed.
