@@ -37,7 +37,7 @@ ALIAS_SECTION_RE = re.compile(
     r"Building/Level Design|World District|Faction Dossiers|Character Bible|"
     r"Dialogue(?: Conversation)? Bible|Soundscape Bible|Audio Bible|"
     r"UX/UI(?: Spec)?|Technical Architecture|MVP Acceptance Traceability|"
-    r"QA Strategy|QA|Audit|Documentation Review(?: and Production Order)?|MVP Vertical Slice(?: Level Design Brief)?|" 
+    r"QA Strategy|QA|Completion Audit|Portal Audit|Documentation Review(?: and Production Order)?|MVP Vertical Slice(?: Level Design Brief)?|" 
     r"Ownership Matrix|Economy|Vehicle|Agriculture|Main Narrative(?: Outline)?|"
     r"Main Quest Catalog|Side Quest(?:/Dynamic Events)? Catalog|"
     r"Full Game Content Roster|Roster Register|Specialist Document Register|"
@@ -46,7 +46,7 @@ ALIAS_SECTION_RE = re.compile(
     r"Zombie AI|Combat|Actor[- ]Profile(?: Contract)?|Actor Movement(?: Contract)?|Actor Contract|" 
     r"Survival/Health|Survival|Building Access|World Environment|Environment|"
     r"Faction Simulation|Progression|Timeline/Truth Ledger|Narrative Content Bible|"
-    r"UX|Construction|Community(?: Simulation)?|Regional Simulation|World Simulation|"
+    r"UX|Construction|Actor|Community(?: Simulation)?|Regional Simulation|World Simulation|"
     r"Narrative & Content Bible|Player Survival|Player Progression|World Timeline|Art|Audio)",
     re.IGNORECASE,
 )
@@ -122,7 +122,7 @@ ALIASES = {
     "narrative content bible": "NARRATIVE_CONTENT_BIBLE.md",
     "ux": "UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md",
     "construction": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md",
-    "audit": "FULL_GAME_DESIGN_COMPLETION_AUDIT.md",
+    "completion audit": "FULL_GAME_DESIGN_COMPLETION_AUDIT.md",\n    "portal audit": "BUILDING_PORTAL_ACCESS_EGRESS_PERSISTENCE_AUDIT.md",\n    "actor": "ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md",
     "documentation review": "DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md",
     "documentation review and production order": "DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md",
     "mvp vertical slice": "MVP_VERTICAL_SLICE_LEVEL_DESIGN_BRIEF.md",
