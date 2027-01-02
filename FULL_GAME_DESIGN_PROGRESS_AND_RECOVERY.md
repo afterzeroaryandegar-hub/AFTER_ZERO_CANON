@@ -7207,3 +7207,12 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 - Preserved identity boundaries: vehicle archetype ≠ physical vehicle instance; crop/animal definition ≠ item ID; recipe definition ≠ work order, station, target/output item or module instance.
 - This is a bounded namespace tranche, not full semantic closure. Remaining narrative/dialogue and other ID families, exhaustive current numbered-section endpoint reconciliation and independent review remain open.
 - Coverage remains **99/100**; W7.5 remains **OPEN**. No game/runtime tests or implementation work performed.
+
+
+### 2027-01-02 — W7.5 semantic occurrence tranche: MN / MQ / SQ / DE / END
+
+- Added `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_MN_MQ_SQ_DE_END_2027-01-02.md`, based on immutable source snapshot HEAD `a26a861da616e951d52d2f53fce26def298d1cbb`.
+- Classified selected narrative-family occurrences by exact line across seven owner/consumer/audit documents: eight MN threads; sixteen MQ cards; sixteen SQ trace IDs (five retained, eleven merged); sixteen DE trace IDs (thirteen active, three merged aliases); exactly four ending families.
+- Preserved non-active boundaries: `DE-000` is sample-only; `END-E/F` are historical continuation labels; MQ-15/MQ-16 are succession/open-world continuation states, not ending families.
+- This is a bounded family tranche, not package-wide semantic closure. Dialogue/sample IDs, scenario/timeline/dotted namespaces, other owner families, exhaustive current numbered-section endpoint reconciliation and independent review remain open.
+- Coverage remains **99/100**; W7.5 remains **OPEN**. No game/runtime tests or implementation work performed.
