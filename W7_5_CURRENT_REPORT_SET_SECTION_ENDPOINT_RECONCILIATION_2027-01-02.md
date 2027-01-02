@@ -28,7 +28,7 @@
 - No report in this 14-file set contains a local Markdown link destination. Therefore there are **zero local-link targets** to resolve in this bounded set.
 - Concrete section references in the report set were checked against the current owner-document heading inventory. After the corrections below, the checked endpoints resolve.
 - The independent-review handoff's `§...` and `§§...` strings are literal placeholders instructing the independent reviewer to inspect all section references; they are not actual section targets.
-- The governance report's former `W7 §2009–2025` was a line-number range, not a section range. It now correctly reads `W7 lines 2009–2025`; those lines in W7 §190 contain the O-002/O-003 dispositions.
+- The governance report's former `W7 source lines 2009–2025` was a line-number range, not a section range. It now correctly reads `W7 lines 2009–2025`; those lines in W7 §190 contain the O-002/O-003 dispositions.
 - Exact line references in the item report were checked against their owner sources: Economy lines 316–325 and 347; Crafting lines 186–190 and 277–287. The recipe metadata key conventions and the FDSU/WDSU item equivalences are present at those lines.
 
 ### Verified target heading groups
@@ -56,7 +56,7 @@ The owner-document headings were inspected directly. The report set's other refe
 ## 3. Corrections found and committed before this report
 
 Six incorrect expressions were found and corrected in the relevant semantic reports:
-1. W7 line numbers 2009–2025 were mislabeled as `W7 §2009–2025`; corrected to a line range.
+1. W7 line numbers 2009–2025 were mislabeled as `W7 source lines 2009–2025`; corrected to a line range.
 2. Nonexistent Content Identity §3.3 was removed; the correct reference is §3.2.
 3. Crafting project-definition roster citation §11.1 corrected to §11.2.1.
 4. Crafting module-roster citation §11.2 corrected to §11.2.2.
