@@ -7322,3 +7322,14 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 - Refreshed `OPEN_QUESTIONS.md` from the stale 65-Markdown inventory to the verified 77-Markdown + four-Proposed-JSON inventory, and recorded the current tooling constraint: no laptop access at this checkpoint, Termux no longer used, and Claude Code Web cannot receive direct repository access; any later Claude review must be user-mediated.
 - **Coverage remains 99/100; W7.5 remains OPEN.** This bounded report review does not close exhaustive section/link reconciliation across all 77 Markdown files, full per-occurrence semantic classification, final validator evidence or independent review.
 - Next: continue the current-tree section/link endpoint inventory, starting with all newly added/changed report and audit files, then reconcile remaining untouched source-owner docs against the historical 464-endpoint baseline without treating that old count as current.
+
+
+## 2027-01-02 — W7.5 report-set endpoint reconciliation checkpoint
+
+- Added `W7_5_CURRENT_REPORT_SET_SECTION_ENDPOINT_RECONCILIATION_2027-01-02.md`; report commit `0ab1b71f6c0c8fab4b9ee4ecbd2406405a9ef21b`.
+- Bounded PASS: 14 W7.5 handoff/lexical/semantic reports reviewed; no local Markdown links in this report set; concrete section references checked against source headings and exact Economy/Crafting line references.
+- Six bad references were corrected and recorded in W7 §197 and Ledger §16.
+- This does not close the package-wide endpoint gate. Historical 464 endpoints remain scoped to the old 56-file snapshot; the 82/82 navigation check covers only four navigation documents.
+- Current tree after adding this report: 84 blobs (78 Markdown, four Proposed JSON, one Python checker, one workflow), pending final branch verification.
+- **Coverage remains 99/100; W7.5 remains OPEN.** Full current-tree endpoint/link reconciliation, complete semantic occurrence classification and independent reviewer sign-off remain outstanding.
+- Next: continue the full-tree endpoint inventory, prioritizing changed source-owner docs and the large Audit/Progress/W7 cross-reference surfaces; do not treat the bounded report-set PASS as package-wide closure.
