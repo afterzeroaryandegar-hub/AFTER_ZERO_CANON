@@ -74,7 +74,7 @@ The exports are typed handoff artifacts, not additional authorities. Their exact
 ## 5. Current-package scan record
 
 - The current recursive root tree contains 67 blobs: 62 Markdown documents, four Proposed JSON exports, and `validate_gdd_content_crosswalks.py`. The tree response was complete (`truncated=false`).
-- All 67 blobs were fetched by their exact tree blob SHA and scanned for the registered compact-ID families and the known lowercase dotted namespaces. Empty lexical matches in a document do not mean the document is irrelevant: some source-owner docs define concepts in prose or use other naming conventions.
+- All 67 blobs were fetched by their exact tree blob SHA. A broad lexical scan covered selected compact-token patterns and known lowercase dotted namespaces; domain-specific grammars such as vehicle, crop, animal and recipe IDs were separately reconciled against their authoritative owner rosters. Empty lexical matches in a document do not mean the document is irrelevant: some source-owner docs define concepts in prose or use other naming conventions.
 - The scan is not a substitute for the semantic owner/use-site review. In particular, JSON field suffixes, historical status logs, aliases, examples, and test labels require the dispositions in §§2–4.
 - The historical 56-file W7.1 filename/heading endpoint scan is not re-labelled as a 62-file scan. This ledger is a separate current-inventory identity pass.
 - This ledger does not claim exhaustive numbered-section endpoint reconciliation, checker execution, independent review, runtime validation, gameplay testing, balance, geometry, save/load, performance or release readiness.
