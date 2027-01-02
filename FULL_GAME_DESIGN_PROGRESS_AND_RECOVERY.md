@@ -7165,3 +7165,18 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 **Limits:** lexical token extraction and selected owner/consumer checks are reconnaissance, not a complete paragraph-level stable-ID occurrence/use-site ledger or exhaustive current-62-file citation/section-endpoint reconciliation. The historic 464-endpoint scan remains limited to the historical 56-file baseline. No validator was run; no independent reviewer sign-off exists. No Python/Godot/GDScript, gameplay test, simulation, playtest, build, save/load test, benchmark, balance or geometry validation was run. No Canon, MVP, Proposed status, save schema, implementation or release authorization changed.
 
 **Current status:** W4.2 3/3; W7.1 3/3; W7.5 2/3; documented design coverage 99/100. Remaining formal gates: exhaustive current-inventory occurrence/use-site and citation/endpoint reconciliation; authorized read-only validator execution log; separate independent reviewer conclusion. Do not claim 100/100 until evidence exists.
+
+
+---
+
+### Checkpoint — W7.5 lexical discovery and validator confirmation (2027-01-02)
+
+- Branch: `docs/documentation-organization-2026-12-29`.
+- Baseline lexical snapshot: HEAD `878c72fba8876eef249436978f190a0475f6a52c`, tree `80b47d7ada9690ca50f96b757fbf5529b2430032`; 64 Markdown files + four Proposed JSON exports were fetched by blob SHA and scanned with selected lexical patterns.
+- Discovery result: 4,021 raw selected-pattern matches across 68 files; 53 files had one or more matches. Full method and limitations are in `W7_5_CURRENT_INVENTORY_LEXICAL_ID_DISCOVERY_2027-01-02.md`. This is not semantic classification and does not close W7.5.
+- New discovery report and Claude Code Web read-only review handoff are committed. The owner/consumer ledger and W7 review were refreshed to distinguish historical inventory counts from the current inventory.
+- Latest branch HEAD before this progress-log update: `cb2429cd8b097f7b59e2e91248397b5ad9e9c03d` (W7 update commit); the subsequent Open Questions and ledger updates are included in the current branch checkpoint chain.
+- Static checker confirmation on HEAD `5a96d9bebffcdffc2ad3f71f78a3da4d57dfd06f`: Actions run `53286975898`, job `165022543500`, SUCCESS. The three immediately preceding documentation commits also passed runs `53286967826`, `53286973081`, and `53286859518`.
+- Current branch inventory at HEAD `5a96d9bebffcdffc2ad3f71f78a3da4d57dfd06f`: 65 Markdown files, four Proposed JSON exports, one Python checker and one workflow (71 blobs).
+- Status: documented design coverage remains **99/100**; W7.5 remains **OPEN**. Outstanding: semantic per-occurrence classification, exhaustive current numbered-section endpoint reconciliation, and independent reviewer conclusion. The focused checker PASS is not a whole-GDD or gameplay test.
+- Scope boundary preserved: no Godot/GDScript, gameplay/runtime, simulation, balance, geometry, save/load, playtest, benchmark, production, or implementation work.
