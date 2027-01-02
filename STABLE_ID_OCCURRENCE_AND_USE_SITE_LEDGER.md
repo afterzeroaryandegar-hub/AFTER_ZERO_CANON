@@ -128,3 +128,10 @@ This is a bounded family tranche, not complete package-wide semantic closure. W7
 The fifth semantic tranche is recorded in `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_TR_DIALOGUE_2027-01-02.md`, against immutable baseline HEAD `ffdce301c0489acd04ee1907f54e7b1b8c48c5c2`. It classifies the fifteen `TR-001`–`TR-015` truth records and the proposed Dialogue Bible families/sample tokens across eight owner/consumer/audit documents. Truth status remains eleven Canon, two Unknown and one Canon fictional-city fact plus one Proposed policy (as itemized in the owner ledger); dialogue's concrete CONV/NODE/LINE/CHOICE tokens are illustrative only, with no active production roster claimed. D-/TA-/T-/TR- namespaces remain distinct.
 
 This is a bounded tranche only. W7.5 remains OPEN; retain 99/100 coverage.
+
+
+## 13. Semantic occurrence tranche — S01 / S02 / S03 (2027-01-02)
+
+The sixth semantic tranche is recorded in `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_SCENARIOS_2027-01-02.md`, against immutable baseline HEAD `987611dba9df7c7e10c30e6503fbe36b78e107cd`. It classifies the three Proposed starting-scenario labels across eight owner/consumer/audit documents. `WORLD_DISTRICT_BIBLE.md` §13.1 remains the sole start-state authority; the scenarios share the same fictional city/map/home/opening conditions and differ only in authored external world state and opportunity. Scenario labels do not mint duplicate world, district, community or character identities.
+
+This is a bounded scenario tranche, not complete world/building/seed semantic closure. W7.5 remains OPEN; retain 99/100 coverage.
