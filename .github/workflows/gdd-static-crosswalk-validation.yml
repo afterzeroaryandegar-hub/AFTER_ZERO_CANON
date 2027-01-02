@@ -1,0 +1,29 @@
+name: GDD static crosswalk validation
+
+on:
+  push:
+    branches:
+      - docs/documentation-organization-2026-12-29
+    paths:
+      - "**.md"
+      - "*.json"
+      - "validate_gdd_content_crosswalks.py"
+      - ".github/workflows/gdd-static-crosswalk-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-gdd-crosswalks:
+    name: Validate documented content crosswalks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the exact branch commit
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run read-only GDD content crosswalk checker
+        run: python validate_gdd_content_crosswalks.py
