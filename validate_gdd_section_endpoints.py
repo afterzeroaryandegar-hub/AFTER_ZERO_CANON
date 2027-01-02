@@ -37,7 +37,10 @@ ALIAS_SECTION_RE = re.compile(
     r"Full Game Content Roster|Roster Register|Specialist Document Register|"
     r"Specialist Register|Open Questions|P0 Execution Plan|GDD|W7|Matrix|"
     r"Save/Load|Persistence|Art/Visual Production Bible|Art Bible|"
-    r"Zombie AI|Combat)",
+    r"Zombie AI|Combat|Actor[- ]Profile(?: Contract)?|Actor Movement(?: Contract)?|Actor Contract|" 
+    r"Survival/Health|Survival|Building Access|World Environment|Environment|"
+    r"Faction Simulation|Progression|Timeline/Truth Ledger|Narrative Content Bible|"
+    r"UX|Construction)",
     re.IGNORECASE,
 )
 SECTION_AFTER_ALIAS_RE = re.compile(
@@ -95,6 +98,23 @@ ALIASES = {
     "combat": "COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md",
     "mvp": "MVP.md",
     "decisions": "DECISIONS.md",
+    "actor profile": "ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md",
+    "actor profile contract": "ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md",
+    "actor-profile contract": "ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md",
+    "actor movement": "ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md",
+    "actor movement contract": "ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md",
+    "actor contract": "ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md",
+    "survival": "PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md",
+    "survival/health": "PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md",
+    "building access": "BUILDING_INTERIOR_ACCESS_DESTRUCTION_DESIGN.md",
+    "world environment": "WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md",
+    "environment": "WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md",
+    "faction simulation": "FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md",
+    "progression": "PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md",
+    "timeline/truth ledger": "WORLD_TIMELINE_TRUTH_LEDGER.md",
+    "narrative content bible": "NARRATIVE_CONTENT_BIBLE.md",
+    "ux": "UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md",
+    "construction": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md",
 }
 
 def github_slug(text: str) -> str:
@@ -189,6 +209,7 @@ def main() -> int:
 
     invalid_sections: list[str] = []
     ambiguous_sections: list[str] = []
+    ambiguous_by_file: Counter[str] = Counter()
     explicit_count = 0
     alias_count = 0
 
@@ -227,12 +248,14 @@ def main() -> int:
                     validate(target, section_match.group(1), source, line_no, "alias")
                 else:
                     ambiguous_sections.append(f"{source}:{line_no}: {alias_match.group('alias')}")
+                    ambiguous_by_file[source] += 1
 
             # Bare §n expressions without an explicit filename/known alias are
             # intentionally reported as ambiguous, not failed automatically.
             bare = list(re.finditer(r"§{1,2}\s*\d+(?:\.\d+)*(?:\s*[–-]\s*\d+(?:\.\d+)*)?", line))
             if bare and not consumed and not ALIAS_SECTION_RE.search(line):
                 ambiguous_sections.append(f"{source}:{line_no}: {line.strip()[:180]}")
+                ambiguous_by_file[source] += 1
 
     print("AFTER ZERO Markdown section/link endpoint scan")
     print(f"  root Markdown files: {len(files)}")
@@ -240,6 +263,9 @@ def main() -> int:
     print(f"  explicit filename-section references checked: {explicit_count}")
     print(f"  known-alias section references checked: {alias_count}")
     print(f"  implicit/ambiguous section references requiring semantic review: {len(ambiguous_sections)}")
+    print("  ambiguous references by source file (top 20):")
+    for name, count in ambiguous_by_file.most_common(20):
+        print(f"    {name}: {count}")
     print(f"  broken local links/anchors: {len(broken_links)}")
     print(f"  invalid explicit/alias section endpoints: {len(invalid_sections)}")
 
