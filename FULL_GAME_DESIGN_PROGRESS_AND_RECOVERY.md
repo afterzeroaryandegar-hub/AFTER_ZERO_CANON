@@ -3,18 +3,27 @@
 > **Purpose:** durable handoff/checkpoint for continuing full-game design completion across chat sessions.
 > **Rule:** update and commit this file immediately after every meaningful completed unit of work. Do not rely on chat history alone.
 
-## Current checkpoint (refreshed 2026-12-31)
+## Current checkpoint (refreshed 2027-01-02)
 
 **Repository:** `afterzeroaryandegar-hub/AFTER_ZERO_CANON`  
 **Branch:** `docs/documentation-organization-2026-12-29`  
-**Verified source HEAD before this recovery-log update:** `5444d5b381617a6336eecfa675751a42e85da4ef`  
-**Latest saved root-document assurance checkpoint before this update:** DG-51 — source review complete through 59/62.
+**Latest verified HEAD before this recovery-log update:** `8f5c735763a456f98f72777bf54762d43e9cfeb9`  
+**Current root inventory:** 63 Markdown documents, four Proposed JSON exports, one Python checker and one GitHub Actions workflow (69 blobs; recursive tree not truncated).
 
-**Current user authorization:** independent root-document assurance through 62/62 has now been completed. Any further work is limited to the separately defined W7.5 closure assessment and must preserve all approval/Canon boundaries.
+**Current user authorization:** complete the full-game design documentation toward 100%, preserving all Canon/MVP boundaries. Godot tests, GDScript, runtime validation, benchmarking, production setup and gameplay implementation remain outside the current task.
 
-**Current batch:** DG-52 complete (3/3 final files). **Cumulative paragraph-level root-document assurance: 62/62 complete.** This is separate from the historical 56-file W7.1 scan and from the documented design-coverage score.
+**Completed in this closeout pass:**
+- Added `STABLE_ID_OCCURRENCE_AND_USE_SITE_LEDGER.md` as a current owner/consumer/alias/sentinel register. It is not a complete per-line semantic occurrence transcript.
+- Corrected stale GDD section references: skills §17 → §5; inventory §6.3 → §6; Combat §§19/23 → §10 and §19.3.1; removed nonexistent GDD §13.2 references from current owner documents; corrected the false §3.4/§9.5 window-entry claim to the unnumbered subsection under GDD §9.
+- Corrected historical skill references in Audit and Progress/Recovery from GDD §17 to §5.
+- Audited current navigation links: README 57/57, GDD Reading Summary 5/5, Open Questions 19/19, Roadmap 1/1 resolve.
+- Added a branch-scoped GitHub Actions workflow for the focused read-only checker.
+- Executed `python validate_gdd_content_crosswalks.py` on HEAD `a1908db5219c6b267da470220aea5d7bc1fff672`: run `53264066711`, job `164949402335`, Python 3.12.16, no stderr output reported, exit status 0, result PASS.
+- Corrected checker expectations and the 50-record Proposed item JSON so typed category is separate and `tags[]` contains only `functional_tags[]`; aligned recipe unit-status validation to Crafting §4.2.4 and excluded sentinel DE-000 from active-event counts.
 
-**Current design status:** W7.1 3/3 closed; W7.5 remains 2/3 open pending its separate closure assessment; documented design coverage remains 99/100 until that assessment is completed and evidenced. No Canon/MVP promotion or implementation authorization.
+**Current design status:** documented design coverage remains **99/100**. W7.1 = 3/3 and W4.2 = 3/3. W7.5 remains OPEN. The focused checker gate is PASS, but a complete per-line semantic stable-ID occurrence/use-site audit, exhaustive current-inventory numbered-section endpoint reconciliation, and a separate independent reviewer conclusion against W7 §190 remain outstanding. Do not self-certify the independent reviewer gate.
+
+**No implementation/testing claims:** no Godot/GDScript execution, build, gameplay test, simulation, balance, geometry, save/load, playtest, benchmark, localization, asset/licensing or release validation was run. No Canon, MVP, Proposed status, save schema or implementation authorization changed.
 
 ### Historical checkpoint history (append-only)
 
