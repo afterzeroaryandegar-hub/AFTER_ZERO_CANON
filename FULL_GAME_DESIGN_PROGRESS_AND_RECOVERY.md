@@ -4159,7 +4159,7 @@ Resumed from recovery Checkpoint AK-R. The repository search did not surface a s
 ### Checkpoint BAP — W7 skill-domain taxonomy alignment (2026-12-30)
 
 **Work completed:**
-- W7 review found a mismatch: the first progression refinement introduced eight domains while GDD §17 specified six.
+- W7 review found a mismatch: the first progression refinement introduced eight domains while GDD §5 specified six.
 - Corrected PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md to the six GDD domains: Survival & Fieldcraft; Medical Care; Combat & Defense; Crafting, Construction & Repair; Agriculture & Animal Care; Social & Organization.
 - Consolidated logistics/transport/coordination under Social & Organization and construction/shelter under Crafting, Construction & Repair.
 - Kept five descriptive proficiency bands Proposed; no XP, global level, skill tree or new domain was introduced.
