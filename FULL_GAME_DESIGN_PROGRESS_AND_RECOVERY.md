@@ -7180,3 +7180,12 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 - Current branch inventory at HEAD `5a96d9bebffcdffc2ad3f71f78a3da4d57dfd06f`: 65 Markdown files, four Proposed JSON exports, one Python checker and one workflow (71 blobs).
 - Status: documented design coverage remains **99/100**; W7.5 remains **OPEN**. Outstanding: semantic per-occurrence classification, exhaustive current numbered-section endpoint reconciliation, and independent reviewer conclusion. The focused checker PASS is not a whole-GDD or gameplay test.
 - Scope boundary preserved: no Godot/GDScript, gameplay/runtime, simulation, balance, geometry, save/load, playtest, benchmark, production, or implementation work.
+
+
+### 2027-01-02 — W7.5 semantic occurrence tranche: FAC
+
+- Added `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_FAC_2027-01-02.md`, based on immutable source snapshot HEAD `0e983bf40d11d85182cb55095ec28b6434fa7a7c`.
+- Classified FAC-family occurrences by exact line and semantic role across ten owner/consumer/audit documents. The only primary communities are `FAC_COMM_001`, `FAC_LOG_002`, and `FAC_WORK_004`; `FAC_MED_003`, `FAC_SEC_005`, and `FAC_FIELD_006` remain integrated service/work-role traces.
+- Character and quest/narrative occurrences are consumer associations; W7/Progress occurrences are audit/history records. No new faction or FAC namespace was introduced.
+- This is a targeted first tranche, not complete package-wide semantic classification. Remaining ID families, exhaustive current numbered-section endpoint reconciliation, and independent review remain open.
+- Coverage remains **99/100**; W7.5 remains **OPEN**. No game/runtime tests or implementation work performed.
