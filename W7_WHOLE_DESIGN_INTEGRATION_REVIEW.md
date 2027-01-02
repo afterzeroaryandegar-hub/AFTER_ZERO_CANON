@@ -3204,3 +3204,17 @@ This closes only the bounded truth/dialogue tranche. Other identifier families a
 The report `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_SCENARIOS_2027-01-02.md` records exact-line classification of the three Proposed starting-scenario labels across eight owner/consumer/audit documents at baseline HEAD `987611dba9df7c7e10c30e6503fbe36b78e107cd`. World District §13.1 remains the sole start-state authority. The three scenarios share the same city/map/home/opening conditions and differ only in authored external state/opportunity; they do not create duplicate world or character identities.
 
 This closes only the bounded scenario-label tranche. World/building/seed identity families and all other current-inventory consumers, exhaustive numbered-section endpoint reconciliation and independent review remain open. W7.5 remains OPEN; coverage remains 99/100.
+
+
+## 197. W7.5 current report-set endpoint reconciliation — bounded PASS (2027-01-02)
+
+The new `W7_5_CURRENT_REPORT_SET_SECTION_ENDPOINT_RECONCILIATION_2027-01-02.md` records a bounded endpoint review of the 14 W7.5 handoff, lexical-discovery and semantic-classification reports present at immutable baseline `cdcd75f13aa14583033c709a8e36360dc5e63f12`.
+
+- No local Markdown links were authored in the 14-report set.
+- All concrete numbered-section references in the report set were checked against the current owner-document headings after correction; exact Economy/Crafting line references were also checked.
+- Six invalid references were corrected: W7 line numbers mislabeled as section numbers; nonexistent Content Identity §3.3; Crafting project definitions §11.1 → §11.2.1; module roster §11.2 → §11.2.2; module register §11.2.8 → §11.2.5; station classes §11.6 → §7.1.
+- The handoff's §... / §§... are reviewer instructions/placeholders, not concrete endpoints. The governance report's W7 lines 2009–2025 now correctly uses a line range.
+- The report-set endpoint check is **PASS for its bounded scope only**. It does not establish full current-repository endpoint closure. The historical 464-endpoint result remains limited to the original 56-file snapshot; the later 63-file navigation-link check covered only four navigation documents.
+- Current baseline inventory at the report-set check: 83 blobs (77 Markdown, four Proposed JSON exports, one Python checker, one workflow). Adding the report creates the next 78th Markdown document.
+- **W7.5 remains OPEN at 2/3; documented design coverage remains 99/100.** Full current-tree section/link endpoint reconciliation, complete per-occurrence semantic classification and separate independent reviewer sign-off remain outstanding. The focused validator gate is separately PASS on its previously recorded HEAD; no new validator execution is claimed here.
+- No Canon, MVP, Proposed status, save schema, production status or implementation scope changed.
