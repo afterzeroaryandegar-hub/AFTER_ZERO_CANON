@@ -296,7 +296,7 @@ W7 §190 and FULL_GAME_DESIGN_COMPLETION_AUDIT.md §186 contain the immutable ev
 
 ## 13. W7.5 current closeout evidence — 2027-01-02
 
-W7 §194 supersedes the earlier §12 statement that the focused checker had not been executed.
+W7 §195 supersedes the earlier §12 statement that the focused checker had not been executed.
 
 - Current root inventory: 63 Markdown documents, four Proposed JSON exports, one Python checker and one GitHub Actions workflow (69 blobs; recursive tree not truncated).
 - The owner/consumer/alias/sentinel register is now in `STABLE_ID_OCCURRENCE_AND_USE_SITE_LEDGER.md`. It is not a complete per-line semantic occurrence transcript.
