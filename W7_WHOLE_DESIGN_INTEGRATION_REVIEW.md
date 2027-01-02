@@ -3081,3 +3081,62 @@ W7 §183's earlier statement that the Main Narrative Outline's `GDD §13.2` refe
 - Therefore W7.5 remains **OPEN at 2/3** and documented design coverage remains **99/100**. This pass improves the handoff and corrects verified reference defects; it does not satisfy the final independent-review or validator evidence gates and does not promote Proposed content to Canon.
 
 **Commit evidence for this pass:** `46f2f840e4db545c4c4271d11c1dddc797307667`, `67e84e84ca76da31739eeb5389e541c0f1f47df4`, `53fbe0fb6654c5921e534cf4d758c9f1fbb4eb7a`, `e047830d958c4dd12041b85bd95a82c2bfc19f0b`, `ff93e5e5f66759b3e8afd202882826b737060b50`, and `abadd00d80e27497cf2d363399640ccf165624da`.
+
+
+## 194. W7.5 focused validator PASS and current-package reference correction checkpoint (2027-01-02)
+
+### Current branch and inventory
+
+- Branch: `docs/documentation-organization-2026-12-29`.
+- Validator-tested HEAD: `a1908db5219c6b267da470220aea5d7bc1fff672`.
+- Current recursive root tree: 69 blobs, comprising 63 Markdown documents, four Proposed JSON exports, `validate_gdd_content_crosswalks.py`, and `.github/workflows/gdd-static-crosswalk-validation.yml`; tree response was not truncated.
+- The new `STABLE_ID_OCCURRENCE_AND_USE_SITE_LEDGER.md` is the 63rd Markdown document. It consolidates owners, principal consumers and known identity dispositions; it is not a complete per-line semantic occurrence dump.
+
+### Focused static validator — executed and passed
+
+A branch-scoped GitHub Actions workflow was added to run the existing read-only checker on documentation/data pushes. The exact run checked out the validator-tested HEAD above.
+
+- Workflow run: `53264066711`.
+- Job: `164949402335`.
+- Exact command: `python validate_gdd_content_crosswalks.py`.
+- Python: 3.12.16.
+- Standard error: no stderr output was reported.
+- Exit status: 0; workflow/job conclusion: SUCCESS.
+- Final stdout:
+
+```text
+AFTER ZERO focused content crosswalk validation
+  active buildings: 18; graph templates/IDs: 18/18
+  active modules/export: 12/12; repair profiles: 12; candidate bindings: 20/20; building graphs: 18
+  domain IDs: factions 6; characters 7; vehicles 3; crops/animals 4/2; quests/threads/endings 16/8/4; scenarios 3
+  retained side quests/events: 5/13; rooms/landmarks/POIs: 23/9/10
+  timeline/truth IDs: 7/15; art assets: 20; architecture/test IDs: 10/10/10
+  room archetypes referenced: 21; item definitions/export: 50/50; functional tags: 72; recipe rows/export: 9/9; recipe tags: 43
+PASS — selected ID/count/reference crosswalks are internally consistent.
+```
+
+### Validator and export corrections made to obtain a contract-accurate PASS
+
+The first execution exposed mismatches between the checker and the current owner contracts, plus one sentinel-counting defect. The following were corrected without promoting Proposed content:
+
+1. `DE-000` is a sample-only sentinel in the Side Quest/Dynamic Events Catalog. The checker now excludes it from the active/alias event roster calculation.
+2. Item Catalog §6.15 states that typed `category` remains separate and `tags[]` contains only the sorted functional tags. The Proposed item JSON export was corrected across all 50 records: the redundant `category_tag` property was removed and `tags[]` now exactly mirrors `functional_tags[]`.
+3. Crafting §4.2.4 defines normalized catalogued input units and marks their source status `NORMALIZED_TO_ITEM_CATALOG`. The checker now validates that documented status rather than the stale `PROPOSED_SOURCE_WORDING` expectation.
+
+These are validator/export contract corrections. The item and recipe catalogs remain Proposed. No item roster, category, weight, stack, recipe, gameplay rule, Canon or MVP scope was expanded.
+
+### Current navigation and GDD-reference spot-check
+
+- Current navigation-document Markdown links were checked against the 63-file inventory: README 57/57, GDD Reading Summary 5/5, Open Questions 19/19, and Roadmap 1/1 resolve to current root Markdown files.
+- The current-inventory pass fetched all 63 Markdown blobs and scanned the explicit `GDD §...` reference pattern. Known invalid targets were corrected or explicitly superseded: skills `GDD §17` → §5; inventory `GDD §6.3` → §6; Combat `GDD §§19/23` → §10 and §19.3.1; the nonexistent `GDD §13.2` reference was removed from the two current owner documents; the false `GDD §3.4` / `§9.5` statement was corrected to the unnumbered window-entry subsection under GDD §9. Historical audit/recovery citations to §17 were corrected to §5.
+- The navigation-link check and GDD-target scan do not constitute exhaustive semantic reconciliation of every numbered-section endpoint in every document. The historical W7.1 464-endpoint result remains scoped to its original 56-file snapshot.
+
+### Remaining W7.5 gates and scope boundary
+
+- A complete per-line semantic occurrence/use-site classification for every token in every document is still not claimed. The ledger is an owner/consumer and exception register, not a line-by-line audit transcript.
+- Exhaustive current-inventory citation and numbered-section endpoint reconciliation remains open beyond the navigation-link and explicit GDD-target checks above.
+- No separate independent reviewer has signed the W7 §190 acceptance matrix. The authoring assistant cannot self-certify this gate.
+- Therefore W7.5 remains **OPEN** and documented design coverage remains **99/100**. The focused checker gate is now **PASS**, but it is not a runtime/gameplay test and does not close independent review or full endpoint reconciliation.
+- No Godot/GDScript execution, build, gameplay test, simulation, balance, geometry, save/load, playtest, benchmark, localization, asset/licensing or release validation was run. No Canon, MVP, Proposed status, save schema or implementation authorization changed.
+
+**Commit evidence:** workflow `b90cff9e7469edcee1baca83311ceb950201b6d8`; validator correction `009d3aea03b37b8785b094f26700a065738eb614`; item-export correction `a1908db5219c6b267da470220aea5d7bc1fff672`; historical endpoint corrections `4f6e85c4c3f9ab1ce219417274644cd9169089a9`, `9d80bc3f6b636945b4f56acf999f163d91d1f22b`, and `6cf1346bf5382e2f149179f0370c7a0a9862a0da`.
