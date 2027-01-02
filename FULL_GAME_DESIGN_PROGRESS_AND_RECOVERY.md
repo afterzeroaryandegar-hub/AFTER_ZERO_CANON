@@ -7234,3 +7234,13 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 - Preserved shared city/map/home/opening conditions and scenario-specific external-state variation; scenario labels do not create duplicate world, district, community or character identities.
 - This is a bounded tranche, not full world/building/seed semantic closure. Other owner families, exhaustive current numbered-section endpoint reconciliation and independent review remain open.
 - Coverage remains **99/100**; W7.5 remains **OPEN**. No game/runtime tests or implementation work performed.
+
+
+### 2027-01-02 — W7.5 semantic occurrence tranche: governance / architecture / MVP acceptance
+
+- Added `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_GOVERNANCE_ARCHITECTURE_MVP_2027-01-02.md`, based on immutable source snapshot HEAD `43d1df1f5dfc304c550846a78aeb8f67f99f3ba8`.
+- Classified the bounded owner/use-site semantics for D-*, G-*, O-*, TA-* and MVP-AT-* across the decision register, technical architecture, acceptance traceability, QA procedures, Open Questions and W7 integration review.
+- Preserved the distinction between product decisions, governance process, unresolved operational questions, technical architecture labels and acceptance criteria. MVP-AT-01–10 remain Planned / Not Run; TA references do not prove implementation or runtime behavior.
+- O-002 and O-003 remain Open and are not silently promoted to design blockers or approved decisions. G-006 remains documentation-process authorization only.
+- This is a bounded family tranche, not a package-wide occurrence transcript. QA-FT namespaces, other content families, dotted namespaces, exhaustive current numbered-section endpoint reconciliation and independent review remain open.
+- Coverage remains **99/100**; W7.5 remains **OPEN**. No game/runtime tests or implementation work performed.
