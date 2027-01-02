@@ -3130,7 +3130,7 @@ These are validator/export contract corrections. The item and recipe catalogs re
 ### Current navigation and GDD-reference spot-check
 
 - Current navigation-document Markdown links were checked against the 63-file inventory: README 57/57, GDD Reading Summary 5/5, Open Questions 19/19, and Roadmap 1/1 resolve to current root Markdown files.
-- The current-inventory pass fetched all 63 Markdown blobs and scanned the explicit `GDD §...` reference pattern. Known invalid targets were corrected or explicitly superseded: skills `GDD §17` → §5; inventory `GDD subsection 6.3` → §6; Combat `GDD §§19/23` → §10 and §19.3.1; the nonexistent GDD subsection 13.2 reference was removed from the two current owner documents; the false `GDD §3.4` / `§9.5` statement was corrected to the unnumbered window-entry subsection under GDD §9. Historical audit/recovery citations to §17 were corrected to §5.
+- The current-inventory pass fetched all 63 Markdown blobs and scanned the explicit `GDD §...` reference pattern. Known invalid targets were corrected or explicitly superseded: skills `GDD §17` → §5; inventory `GDD subsection 6.3` → §6; Combat `GDD §§19/23` → §10 and §19.3.1; the nonexistent GDD subsection 13.2 reference was removed from the two current owner documents; the false GDD subsection 3.4 / subsection 9.5 statement was corrected to the unnumbered window-entry subsection under GDD §9. Historical audit/recovery citations to §17 were corrected to §5.
 - The navigation-link check and GDD-target scan do not constitute exhaustive semantic reconciliation of every numbered-section endpoint in every document. The historical W7.1 464-endpoint result remains scoped to its original 56-file snapshot.
 
 ### Remaining W7.5 gates and scope boundary
