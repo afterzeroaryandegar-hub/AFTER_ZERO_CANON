@@ -11,7 +11,7 @@
 |---|---|---|
 | `D-*` | `DECISIONS.md` | Product, MVP, and technology decision records. D-001–D-014 are not a continuous sequence: D-012 and D-013 are separately scoped MVP/technology approvals, D-014 is the fictional-city decision. Preserve the intentional gap; never renumber. |
 | `G-*` | `DECISIONS.md` | Governance authority records G-001–G-006. G-006 authorizes autonomous documentation drafting/reconciliation but does not approve Proposed content, change Canon, expand MVP, or authorize implementation. |
-| `O-*` | `DECISIONS.md` with open-question consumer `OPEN_QUESTIONS.md` | O-002 and O-003 are unresolved operational/production-evidence decisions. W7 §2009–2025 explicitly treats them as not withholding a GDD design-coverage point. |
+| `O-*` | `DECISIONS.md` with open-question consumer `OPEN_QUESTIONS.md` | O-002 and O-003 are unresolved operational/production-evidence decisions. W7 lines 2009–2025 explicitly treat them as not withholding a GDD design-coverage point. |
 | `TA-*` | `TECHNICAL_ARCHITECTURE.md` | Ten P0/MVP technical architecture decision labels (TA-001–TA-010), not runtime object IDs, gameplay content IDs, or save-schema versions. Their status is technical architecture baseline and scope-limited to MVP/P0. |
 | `MVP-AT-*` | `MVP_ACCEPTANCE_TEST_TRACEABILITY.md` | Ten acceptance criteria (MVP-AT-01–10). Design state is Planned and execution status Not Run. References in QA and implementation planning do not constitute test execution or a pass. |
 
