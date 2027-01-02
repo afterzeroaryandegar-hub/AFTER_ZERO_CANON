@@ -92,7 +92,7 @@
 
 ## 6. W7.5 final closeout requirements — refreshed 2027-01-02
 
-Current documented coverage remains **99/100**: W7.1 = 3/3, W4.2 = 3/3, W7.5 remains OPEN. W7 §194 records the current 63-Markdown inventory, corrections and evidence.
+Current documented coverage remains **99/100**: W7.1 = 3/3, W4.2 = 3/3, W7.5 remains OPEN. W7 §§194–195 record the current 63-Markdown inventory, corrections and validator evidence.
 
 1. **Stable-ID occurrence/use-site completion — PARTIAL.** `STABLE_ID_OCCURRENCE_AND_USE_SITE_LEDGER.md` consolidates owner, principal consumer, roster bounds, alias/sentinel/history and local-test namespace dispositions. It is not yet a complete per-line semantic classification of every occurrence across all 63 Markdown files and four Proposed JSON exports.
 2. **Current-inventory section-endpoint reconciliation — PARTIAL.** The current-inventory scan fetched all 63 Markdown blobs and corrected known stale GDD targets. The current navigation links resolve: README 57/57, GDD Reading Summary 5/5, this document 19/19, and Roadmap 1/1. This is not yet an exhaustive semantic reconciliation of every numbered-section endpoint across every document. The historic W7.1 464-endpoint result remains scoped to its original 56-file snapshot.
