@@ -292,3 +292,15 @@ This status snapshot records documentation review only. It does not claim source
 ## 12. W7.5 final closeout readiness (2027-01-01)
 
 W7 §190 and FULL_GAME_DESIGN_COMPLETION_AUDIT.md §186 contain the immutable evidence index and accepted/proposed/open/deferred disposition matrix. W7.1 and W4.2 remain 3/3; W7.5 remains OPEN at 2/3 and documented design coverage remains 99/100. The package-level preparation work must be completed and evidenced: (a) a complete stable-ID occurrence/use-site ledger across the current root package, with definition owner, consumer location, version/alias/retirement status and disposition; (b) exhaustive current-inventory citation and numbered-section endpoint reconciliation, distinct from the historical 56-file W7.1 scan; and (c) the read-only `validate_gdd_content_crosswalks.py` execution record from a complete checkout, preserving exact command/stdout/stderr/exit code. The final acceptance gates are the validator evidence and a separate independent reviewer conclusion against W7 §190. The checker covers 18 Markdown inputs and four Proposed JSON exports; it is not a runtime/gameplay test. The script has been inspected but not run, and no independent reviewer has signed off. All 35 specialist documents have received full source-owner review; no Proposed content is promoted by closeout.
+
+
+## 13. W7.5 current closeout evidence — 2027-01-02
+
+W7 §194 supersedes the earlier §12 statement that the focused checker had not been executed.
+
+- Current root inventory: 63 Markdown documents, four Proposed JSON exports, one Python checker and one GitHub Actions workflow (69 blobs; recursive tree not truncated).
+- The owner/consumer/alias/sentinel register is now in `STABLE_ID_OCCURRENCE_AND_USE_SITE_LEDGER.md`. It is not a complete per-line semantic occurrence transcript.
+- Current navigation links resolve in README (57), GDD Reading Summary (5), Open Questions (19) and Roadmap (1). Known invalid GDD section targets were corrected or explicitly superseded in W7 §193–194.
+- Focused checker PASS: run `53264066711`, job `164949402335`, exact command `python validate_gdd_content_crosswalks.py`, Python 3.12.16, no stderr output reported, exit status 0. Its scope remains 18 Markdown inputs and four Proposed JSON exports, not the complete 63-file prose/endpoints audit.
+- W7.5 remains OPEN; documented design coverage remains 99/100. Exhaustive per-line semantic occurrence classification, exhaustive current-inventory numbered-section endpoint reconciliation and a separate independent reviewer conclusion against W7 §190 remain outstanding.
+- No runtime/gameplay validation, Godot/GDScript execution, balance, geometry, save/load, performance, asset/licensing or release gate was executed. Proposed content remains Proposed; no Canon or MVP boundary changed.
