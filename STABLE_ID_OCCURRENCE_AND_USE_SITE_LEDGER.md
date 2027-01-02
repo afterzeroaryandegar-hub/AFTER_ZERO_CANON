@@ -150,3 +150,19 @@ This is a bounded scenario tranche, not complete world/building/seed semantic cl
 - Updated this register's §4 with the 109/118 presentation-key count and the unassigned production crosswalk boundary.
 - Static checker inspection found item asset status is checked at lines 440–468, but deterministic asset-key shape and mapping to `art.*` are not checked there. Recipe validation lines 500–532 checks IDs/tags/item refs but does not validate icon/localization-key mapping in that portion. Checker execution was not performed in this tranche.
 - **Coverage remains 99/100; W7.5 remains OPEN.** Selected-pattern scan does not close per-occurrence semantic classification. Exhaustive current numbered-section/link endpoint reconciliation, authorized read-only validator execution evidence and independent reviewer sign-off remain open. No Canon, MVP, actual asset status, translation status, save schema, migration or implementation scope changed.
+
+
+## 15. Bounded section-endpoint review of the W7.5 report set — 2027-01-02
+
+- Current verified tree before this entry: HEAD `078f82e12764c49a2db121fecad220631e1b5e79`; 83 blobs (77 Markdown, four Proposed JSON exports, one Python checker and one workflow).
+- A bounded review covered the 14 W7.5 handoff/lexical/semantic reports then present, including the presentation-reference report. No local Markdown link destinations were authored in those reports.
+- The review found six incorrect section-reference expressions:
+  1. Governance/Architecture/MVP report used `W7 §2009–2025`, but 2009–2025 are source line numbers, not section numbers. Corrected to `W7 lines 2009–2025`.
+  2. Art/Audio/Localization report cited nonexistent Content Identity §3.3. Corrected to §3.2.
+  3. Construction report cited project definitions as Crafting §11.1; corrected to §11.2.1.
+  4. Construction report cited module roster as Crafting §11.2; corrected to §11.2.2.
+  5. Construction report cited the 11.2.5 module-definition register as §11.2.8; corrected to §11.2.5.
+  6. Construction report cited station classes as Crafting §11.6; corrected to §7.1.
+- Source headings were inspected for the corrected endpoints. The three correction commits and the prior presentation-key report/contract/register/ledger/progress commits all triggered successful GitHub Actions runs; the latest correction run on HEAD `078f82e12764c49a2db121fecad220631e1b5e79` completed SUCCESS (run `53298588735`).
+- This is a bounded review of the W7.5 report set, not exhaustive reconciliation of every numbered-section expression in all 77 Markdown files. The historical 464-endpoint W7.1 scan remains tied to its original 56-file snapshot and must not be generalized to the current tree.
+- **W7.5 remains OPEN; coverage remains 99/100.** Complete current-tree endpoint/link reconciliation, full semantic occurrence/use-site closure, reproducible validator evidence on the eventual final HEAD and independent reviewer sign-off remain outstanding.
