@@ -7198,3 +7198,12 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 - Preserved identity boundaries: person ID is not player-control identity, faction membership, leadership role, dialogue-node identity, or world instance. No global `CHR_PLAYER_001` or `CHR_LEADER_*` family.
 - This is the second targeted namespace tranche, not complete semantic closure. Remaining ID families, exhaustive current numbered-section endpoint reconciliation, and independent review remain open.
 - Coverage remains **99/100**; W7.5 remains **OPEN**. No game/runtime tests or implementation work performed.
+
+
+### 2027-01-02 — W7.5 semantic occurrence tranche: VEH / CROP / ANM / RCP
+
+- Added `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_VEH_CROP_ANM_RCP_2027-01-02.md`, based on immutable source snapshot HEAD `a26a861da616e951d52d2f53fce26def298d1cbb`.
+- Classified selected occurrences by exact line across 12 owner/consumer/audit documents: three Proposed vehicle archetypes, four Proposed crop definitions, two Proposed group-level animal definitions and nine Proposed recipe definitions.
+- Preserved identity boundaries: vehicle archetype ≠ physical vehicle instance; crop/animal definition ≠ item ID; recipe definition ≠ work order, station, target/output item or module instance.
+- This is a bounded namespace tranche, not full semantic closure. Remaining narrative/dialogue and other ID families, exhaustive current numbered-section endpoint reconciliation and independent review remain open.
+- Coverage remains **99/100**; W7.5 remains **OPEN**. No game/runtime tests or implementation work performed.
