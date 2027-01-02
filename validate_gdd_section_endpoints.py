@@ -266,20 +266,24 @@ def main() -> int:
                 if any(stem_match.start() < end and stem_match.end() > start for start, end in consumed):
                     continue
                 stem = stem_match.group("stem").casefold()
-                candidates = [
+                exact_candidates = [
                     name for name in content
                     if Path(name).stem.casefold() == stem
-                    or Path(name).stem.casefold().startswith(stem + "_")
+                ]
+                candidates = exact_candidates or [
+                    name for name in content
+                    if Path(name).stem.casefold().startswith(stem + "_")
                 ]
                 if len(candidates) == 1:
                     validate(candidates[0], stem_match.group("refs"), source, line_no, "explicit")
+                    consumed.append(stem_match.span())
                 elif len(candidates) > 1:
                     ambiguous_sections.append(f"{source}:{line_no}: ambiguous filename stem {stem_match.group('stem')}")
                     ambiguous_by_file[source] += 1
                     examples = ambiguous_examples.setdefault(source, [])
                     if len(examples) < 5:
                         examples.append(f"{line_no}: {line.strip()[:150]}")
-                consumed.append(stem_match.span())
+                    consumed.append(stem_match.span())
 
             for alias_match in ALIAS_SECTION_RE.finditer(line):
                 section_match = SECTION_AFTER_ALIAS_RE.match(line, alias_match.end())
