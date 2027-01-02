@@ -300,7 +300,7 @@ Rules:
 - Snow is occasional and limited. Snow cover may persist briefly during sustained freezing conditions but does not become a deep-snow survival subsystem.
 - Fog is occasional, most plausible during cool/moist periods; strong wind and severe storms are uncommon events.
 - The baseline excludes tropical cyclones, monsoon seasons, desert climate, extreme blizzards and persistent catastrophic weather.
-- The shared opening state is defined in GDD §13.2 and WORLD_DISTRICT_BIBLE.md §13.1; it is a scenario baseline, not a change to the general climate profile.
+- The shared opening environmental date/time/season/weather state is defined in §7.4 of this document. The starting community and character composition is defined in WORLD_DISTRICT_BIBLE.md §13.1. These are scenario baselines, not a change to the general climate profile; GDD.md has no numbered §13.2 subsection.
 - Environment owns the climate/weather context; Health, Zombie AI, Navigation, Agriculture, Economy and Audio own their respective consequences. No consequence is applied twice.
 
 
