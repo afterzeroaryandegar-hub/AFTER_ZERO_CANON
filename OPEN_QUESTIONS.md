@@ -90,13 +90,15 @@
 4. پس از رسیدن به 100/100 طراحی مستند، بسته نهایی GDD و فهرست تصمیم‌های Proposed برای بازبینی مالک محصول آماده شود.
 
 
-## 6. W7.5 final closeout requirements (2027-01-01)
+## 6. W7.5 final closeout requirements — refreshed 2027-01-02
 
-Current documented coverage is 99/100: W7.1 = 3/3, W4.2 = 3/3, W7.5 = 2/3. W7 §190 and FULL_GAME_DESIGN_COMPLETION_AUDIT.md §186 now assemble the immutable evidence index and the accepted/proposed/open/deferred disposition matrix.
+Current documented coverage remains **99/100**: W7.1 = 3/3, W4.2 = 3/3, W7.5 remains OPEN. W7 §194 records the current 63-Markdown inventory, corrections and evidence.
 
-Two requirements remain before 100/100 can be claimed:
+1. **Stable-ID occurrence/use-site completion — PARTIAL.** `STABLE_ID_OCCURRENCE_AND_USE_SITE_LEDGER.md` consolidates owner, principal consumer, roster bounds, alias/sentinel/history and local-test namespace dispositions. It is not yet a complete per-line semantic classification of every occurrence across all 63 Markdown files and four Proposed JSON exports.
+2. **Current-inventory section-endpoint reconciliation — PARTIAL.** The current-inventory scan fetched all 63 Markdown blobs and corrected known stale GDD targets. The current navigation links resolve: README 57/57, GDD Reading Summary 5/5, this document 19/19, and Roadmap 1/1. This is not yet an exhaustive semantic reconciliation of every numbered-section endpoint across every document. The historic W7.1 464-endpoint result remains scoped to its original 56-file snapshot.
+3. **Focused static checker — PASS.** On validator-tested HEAD `a1908db5219c6b267da470220aea5d7bc1fff672`, GitHub Actions run `53264066711`, job `164949402335`, executed `python validate_gdd_content_crosswalks.py` with Python 3.12.16. Standard error: no output reported. Exit status: 0. Final result: `PASS — selected ID/count/reference crosswalks are internally consistent.` The checker covers 18 Markdown inputs and four Proposed JSON exports only; it is not a gameplay/runtime test.
+4. **Independent reviewer conclusion — NOT DONE.** A reviewer separate from the author must assess the W7 §190 evidence and record PASS/FAIL/deferred findings with immutable refs. The authoring assistant cannot self-certify independence.
 
-1. **Focused documentation validator execution:** run `validate_gdd_content_crosswalks.py` against a complete checkout of the current branch. The script is a read-only static checker over 18 Markdown inputs and four Proposed JSON exports; it does not run Godot, gameplay, simulation, balance, geometry, save/load or performance tests. Preserve the exact command, stdout, stderr and exit code. The script has been inspected but has not been executed. Execution requires a complete checkout in an authorized Python environment.
-2. **Independent reviewer conclusion:** a reviewer separate from the author must evaluate the W7 §190 evidence index and disposition matrix against the explicit W7.5 criteria and record PASS/FAIL/deferred findings with immutable source refs. The authoring assistant cannot self-certify independence.
+The first checker run exposed stale checker expectations and a sentinel-counting defect. The checker now excludes sample-only `DE-000`, validates the Item Catalog §6.15 separation of typed category and functional tags, and checks Crafting §4.2.4's `NORMALIZED_TO_ITEM_CATALOG` unit status. The 50-record Proposed item export was aligned so `tags[]` contains only `functional_tags[]`; no item roster or gameplay design was changed.
 
-These are documentation closeout gates, not a request to run Godot or gameplay tests. P0 historical evidence remains separate from MVP 0.1 acceptance; all MVP-AT cases remain Planned/Not Run. Proposed content and production evidence remain unapproved until their stated owners complete review.
+W7.5 remains OPEN and documented design coverage remains 99/100 until the remaining semantic occurrence/endpoint work and separate independent review are evidenced. Do not run Godot, GDScript, gameplay, simulation, balance, geometry, save/load, playtest or performance tests in this documentation closeout. Proposed content remains Proposed; no Canon or MVP scope changes are authorized by these corrections.
