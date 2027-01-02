@@ -326,7 +326,8 @@ def main() -> int:
     print(f"  root Markdown files: {len(files)}")
     print(f"  local Markdown links checked: {link_count}")
     print(f"  explicit filename-section references checked: {explicit_count}")
-    print(f"  known-alias section references checked: {alias_count}")\n    print(f"  same-document section references inferred from existing headings: {self_inferred_count}")
+    print(f"  known-alias section references checked: {alias_count}")
+    print(f"  same-document section references inferred from existing headings: {self_inferred_count}")
     print(f"  implicit/ambiguous section references requiring semantic review: {len(ambiguous_sections)}")
     print("  ambiguous references by source file (top 20):")
     for name, count in ambiguous_by_file.most_common(20):
