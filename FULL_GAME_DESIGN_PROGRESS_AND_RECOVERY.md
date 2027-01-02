@@ -7333,3 +7333,14 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 - Current tree after adding this report: 84 blobs (78 Markdown, four Proposed JSON, one Python checker, one workflow), pending final branch verification.
 - **Coverage remains 99/100; W7.5 remains OPEN.** Full current-tree endpoint/link reconciliation, complete semantic occurrence classification and independent reviewer sign-off remain outstanding.
 - Next: continue the full-tree endpoint inventory, prioritizing changed source-owner docs and the large Audit/Progress/W7 cross-reference surfaces; do not treat the bounded report-set PASS as package-wide closure.
+
+
+## 2027-01-02 — Current-tree endpoint scan checkpoint
+
+- Added read-only `validate_gdd_section_endpoints.py` to the documentation-only GitHub Actions workflow.
+- Baseline HEAD: `7a4b24b9603f5c38f4eb2dcb65585ce4f339ca96`; inventory: 85 blobs (78 Markdown, four Proposed JSON, two Python documentation checkers, one workflow).
+- Latest scan: 78 Markdown files, 90 local links checked, zero broken links/anchors, 640 explicit filename-section refs, 1,297 known-alias section refs, zero invalid explicit/alias endpoints.
+- 427 bare/implicit references remain for semantic owner review; top source counts are Audit 116, Progress/Recovery 60, Building Catalog 49, W7 42, Crafting 21 and Item Catalog 15.
+- Combined workflow run `53300862666` completed SUCCESS; both the existing content crosswalk checker and new endpoint scanner passed their explicit checks. Scanner reports PARTIAL because the 427 implicit references still need semantic review.
+- **Coverage remains 99/100; W7.5 remains OPEN.** No gameplay implementation, runtime, Godot or product Python tests were run.
+- Next: classify implicit-reference queues beginning with the largest source documents (Completion Audit and Progress/Recovery), then Building Catalog and W7.
