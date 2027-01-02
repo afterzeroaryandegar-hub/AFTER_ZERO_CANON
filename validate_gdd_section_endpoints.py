@@ -20,7 +20,7 @@ NUMBERED_HEADING_RE = re.compile(r"^(\d+(?:\.\d+)*)\b")
 LINK_RE = re.compile(r"(?<!!)\[[^\]]*\]\(([^)]+)\)")
 REF_LINK_RE = re.compile(r"^\s*\[[^\]]+\]:\s*(\S+)")
 EXPLICIT_SECTION_RE = re.compile(
-    r"(?P<file>[A-Za-z0-9_.-]+\.md)(?:\s*[—–:-]\s*)?\s+§{1,2}\s*"
+    r"(?P<file>[A-Za-z0-9_.-]+\.md)(?:\s*[—–:-]\s*)?\s*§{1,2}\s*"
     r"(?P<refs>\d+(?:\.\d+)*(?:\s*[–-]\s*\d+(?:\.\d+)*)?"
     r"(?:\s*,\s*\d+(?:\.\d+)*(?:\s*[–-]\s*\d+(?:\.\d+)*)?)*)",
     re.IGNORECASE,
@@ -122,7 +122,9 @@ ALIASES = {
     "narrative content bible": "NARRATIVE_CONTENT_BIBLE.md",
     "ux": "UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md",
     "construction": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md",
-    "completion audit": "FULL_GAME_DESIGN_COMPLETION_AUDIT.md",\n    "portal audit": "BUILDING_PORTAL_ACCESS_EGRESS_PERSISTENCE_AUDIT.md",\n    "actor": "ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md",
+    "completion audit": "FULL_GAME_DESIGN_COMPLETION_AUDIT.md",
+    "portal audit": "BUILDING_PORTAL_ACCESS_EGRESS_PERSISTENCE_AUDIT.md",
+    "actor": "ACTOR_MOVEMENT_COLLISION_CAMERA_PROFILE_CONTRACT.md",
     "documentation review": "DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md",
     "documentation review and production order": "DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md",
     "mvp vertical slice": "MVP_VERTICAL_SLICE_LEVEL_DESIGN_BRIEF.md",
