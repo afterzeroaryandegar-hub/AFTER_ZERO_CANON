@@ -7225,3 +7225,12 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 - Preserved truth status/provenance and the distinction among `D-*`, `TA-*`, `T-*` and `TR-*`. Concrete CONV/NODE/LINE/CHOICE examples remain illustrative; no production dialogue roster is claimed.
 - This is a bounded tranche, not package-wide semantic closure. Scenario IDs, other governance/architecture/QA families, dotted namespaces, exhaustive current numbered-section endpoint reconciliation and independent review remain open.
 - Coverage remains **99/100**; W7.5 remains **OPEN**. No game/runtime tests or implementation work performed.
+
+
+### 2027-01-02 — W7.5 semantic occurrence tranche: S01 / S02 / S03
+
+- Added `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_SCENARIOS_2027-01-02.md`, based on immutable source snapshot HEAD `987611dba9df7c7e10c30e6503fbe36b78e107cd`.
+- Classified the three Proposed starting-scenario labels across eight owner/consumer/audit documents. World District §13.1 remains the sole start-state authority.
+- Preserved shared city/map/home/opening conditions and scenario-specific external-state variation; scenario labels do not create duplicate world, district, community or character identities.
+- This is a bounded tranche, not full world/building/seed semantic closure. Other owner families, exhaustive current numbered-section endpoint reconciliation and independent review remain open.
+- Coverage remains **99/100**; W7.5 remains **OPEN**. No game/runtime tests or implementation work performed.
