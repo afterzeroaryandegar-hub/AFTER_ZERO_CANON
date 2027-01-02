@@ -149,6 +149,7 @@ def main() -> int:
     merged_sq_ids = set(re.findall(r"(?m)^- (SQ-\d{3})\s*→", merged_sq_section))
     retained_sq_ids = all_sq_ids - merged_sq_ids
     all_de_ids = id_set(r"\bDE-\d{3}\b", docs["events"])
+    all_de_ids.discard("DE-000")  # sample-only sentinel, not an active or alias definition
     merged_de_section = section(docs["roster"], "### 3.2 Dynamic-event aliases", "### 3.3 Building candidate disposition")
     merged_de_ids = set(re.findall(r"(?m)^- (DE-\d{3})\b", merged_de_section))
     active_de_ids = all_de_ids - merged_de_ids
@@ -408,7 +409,7 @@ def main() -> int:
     if assigned_tags != registered_tags or len(registered_tags) != 72:
         errors.append(f"functional tag registry mismatch: assigned={len(assigned_tags)}, registered={len(registered_tags)}, missing={sorted(assigned_tags-registered_tags)}, extra={sorted(registered_tags-assigned_tags)}")
     expected_item_tags: dict[str, list[str]] = {}
-    expected_item_category_tags: dict[str, str] = {}
+    expected_item_categories: dict[str, str] = {}
     for row in item_tag_rows:
         if len(row) > 1:
             tags = [tag.strip() for tag in row[1].split(";")]
@@ -418,21 +419,21 @@ def main() -> int:
                 errors.append(f"item functional tags are not lexicographically sorted: {row[0]}")
             expected_item_tags[row[0]] = tags
         if len(row) > 2:
-            expected_item_category_tags[row[0]] = row[2]
+            expected_item_categories[row[0]] = row[2]
 
     expected_category_counts = {
-        "tag.category.food_drink": 8,
-        "tag.category.medical_care": 4,
-        "tag.category.materials_components": 11,
-        "tag.category.tools_field_equipment": 4,
-        "tag.category.weapons_ammunition": 7,
-        "tag.category.clothing_protection": 6,
-        "tag.category.utility_access_information": 5,
-        "tag.category.agriculture_animal": 5,
+        "food_drink": 8,
+        "medical_care": 4,
+        "materials_components": 11,
+        "tools_field_equipment": 4,
+        "weapons_ammunition": 7,
+        "clothing_protection": 6,
+        "utility_access_information": 5,
+        "agriculture_animal": 5,
     }
     actual_category_counts: dict[str, int] = {}
-    for category_tag in expected_item_category_tags.values():
-        actual_category_counts[category_tag] = actual_category_counts.get(category_tag, 0) + 1
+    for category in expected_item_categories.values():
+        actual_category_counts[category] = actual_category_counts.get(category, 0) + 1
     if actual_category_counts != expected_category_counts:
         errors.append(f"item category-tag distribution mismatch: {actual_category_counts}")
 
@@ -448,12 +449,13 @@ def main() -> int:
             errors.append(f"item JSON version/status mismatch: {item_id}")
         if record.get("functional_tags") != expected_item_tags.get(item_id):
             errors.append(f"item JSON functional_tags mismatch: {item_id}")
-        category_tag = expected_item_category_tags.get(item_id)
-        if record.get("category_tag") != category_tag:
-            errors.append(f"item JSON category_tag mismatch: {item_id}")
-        normalized_tags = sorted(set(([category_tag] if category_tag else []) + expected_item_tags.get(item_id, [])))
-        if record.get("tags") != normalized_tags:
-            errors.append(f"item JSON normalized tags[] mismatch: {item_id}")
+        category = expected_item_categories.get(item_id)
+        if record.get("category") != category:
+            errors.append(f"item JSON category mismatch: {item_id}")
+        if "category_tag" in record:
+            errors.append(f"item JSON must keep typed category separate from functional tags: {item_id}")
+        if record.get("tags") != expected_item_tags.get(item_id, []):
+            errors.append(f"item JSON tags[] must equal functional_tags[] only: {item_id}")
         for field in ("recipe_tags", "trade_tags", "loot_tags", "storage_tags"):
             if not isinstance(record.get(field), list) or record[field]:
                 errors.append(f"item JSON {field} must be an empty optional projection for this release: {item_id}")
@@ -545,7 +547,7 @@ def main() -> int:
                     typed_input_refs.add(item_ref)
                 if not isinstance(quantity.get("value"), (int, float)) or quantity.get("value", 0) <= 0:
                     errors.append(f"recipe JSON typed input quantity invalid: {recipe_id}/{item_ref}")
-                if not quantity.get("unit") or quantity.get("unit_status") != "PROPOSED_SOURCE_WORDING":
+                if not quantity.get("unit") or quantity.get("unit_status") != "NORMALIZED_TO_ITEM_CATALOG":
                     errors.append(f"recipe JSON typed input unit missing/source status invalid: {recipe_id}/{item_ref}")
         if typed_input_refs != set(record.get("input_item_refs", [])):
             errors.append(f"recipe JSON typed input refs mismatch: {recipe_id}")
