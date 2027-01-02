@@ -16,7 +16,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "food_drink",
-      "category_tag": "tag.category.food_drink",
       "display_name_key": "loc.item.food.basic.ration.name",
       "description_key": "loc.item.food.basic.ration.description",
       "base_weight": {
@@ -44,7 +43,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.food_drink",
         "tag.food.consumable",
         "tag.food.shelf_stable",
         "tag.survival.hunger_input"
@@ -60,7 +58,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "food_drink",
-      "category_tag": "tag.category.food_drink",
       "display_name_key": "loc.item.food.preserved.name",
       "description_key": "loc.item.food.preserved.description",
       "base_weight": {
@@ -88,7 +85,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.food_drink",
         "tag.food.consumable",
         "tag.food.shelf_stable",
         "tag.survival.hunger_input"
@@ -104,7 +100,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "food_drink",
-      "category_tag": "tag.category.food_drink",
       "display_name_key": "loc.item.food.fresh.produce.name",
       "description_key": "loc.item.food.fresh.produce.description",
       "base_weight": {
@@ -133,7 +128,6 @@
       "localized_text_status": "UNASSIGNED",
       "tags": [
         "tag.agriculture.harvest_output",
-        "tag.category.food_drink",
         "tag.food.perishable",
         "tag.recipe.input.fresh_produce"
       ],
@@ -148,7 +142,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "food_drink",
-      "category_tag": "tag.category.food_drink",
       "display_name_key": "loc.item.food.raw.ingredient.name",
       "description_key": "loc.item.food.raw.ingredient.description",
       "base_weight": {
@@ -175,7 +168,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.food_drink",
         "tag.food.recipe_only",
         "tag.recipe.input.raw_ingredient"
       ],
@@ -190,7 +182,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "food_drink",
-      "category_tag": "tag.category.food_drink",
       "display_name_key": "loc.item.food.prepared.meal.name",
       "description_key": "loc.item.food.prepared.meal.description",
       "base_weight": {
@@ -218,7 +209,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.food_drink",
         "tag.food.consumable",
         "tag.food.perishable",
         "tag.survival.hunger_input"
@@ -234,7 +224,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "food_drink",
-      "category_tag": "tag.category.food_drink",
       "display_name_key": "loc.item.water.safe.drink.name",
       "description_key": "loc.item.water.safe.drink.description",
       "base_weight": {
@@ -262,7 +251,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.food_drink",
         "tag.recipe.input.safe_water",
         "tag.survival.thirst_input",
         "tag.water.consumable_safe"
@@ -278,7 +266,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "food_drink",
-      "category_tag": "tag.category.food_drink",
       "display_name_key": "loc.item.water.untreated.name",
       "description_key": "loc.item.water.untreated.description",
       "base_weight": {
@@ -305,7 +292,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.food_drink",
         "tag.recipe.input.untreated_water",
         "tag.water.untreated"
       ],
@@ -320,7 +306,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "food_drink",
-      "category_tag": "tag.category.food_drink",
       "display_name_key": "loc.item.water.treated.name",
       "description_key": "loc.item.water.treated.description",
       "base_weight": {
@@ -348,7 +333,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.food_drink",
         "tag.recipe.input.safe_water",
         "tag.survival.thirst_input",
         "tag.water.consumable_safe"
@@ -364,7 +348,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "medical_care",
-      "category_tag": "tag.category.medical_care",
       "display_name_key": "loc.item.medical.dressing.name",
       "description_key": "loc.item.medical.dressing.description",
       "base_weight": {
@@ -390,7 +373,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.medical_care",
         "tag.medical.wound_care"
       ],
       "recipe_tags": [],
@@ -404,7 +386,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "medical_care",
-      "category_tag": "tag.category.medical_care",
       "display_name_key": "loc.item.medical.general.name",
       "description_key": "loc.item.medical.general.description",
       "base_weight": {
@@ -430,7 +411,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.medical_care",
         "tag.medical.general_illness"
       ],
       "recipe_tags": [],
@@ -444,7 +424,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "medical_care",
-      "category_tag": "tag.category.medical_care",
       "display_name_key": "loc.item.medical.special.infection.name",
       "description_key": "loc.item.medical.special.infection.description",
       "base_weight": {
@@ -470,7 +449,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.medical_care",
         "tag.medical.infection_treatment"
       ],
       "recipe_tags": [],
@@ -484,7 +462,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "medical_care",
-      "category_tag": "tag.category.medical_care",
       "display_name_key": "loc.item.tool.medical.kit.name",
       "description_key": "loc.item.tool.medical.kit.description",
       "base_weight": {
@@ -510,7 +487,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.medical_care",
         "tag.medical.caregiver_equipment"
       ],
       "recipe_tags": [],
@@ -524,7 +500,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "materials_components",
-      "category_tag": "tag.category.materials_components",
       "display_name_key": "loc.item.material.wood.raw.name",
       "description_key": "loc.item.material.wood.raw.description",
       "base_weight": {
@@ -550,7 +525,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.materials_components",
         "tag.material.wood.raw"
       ],
       "recipe_tags": [],
@@ -564,7 +538,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "materials_components",
-      "category_tag": "tag.category.materials_components",
       "display_name_key": "loc.item.material.wood.processed.name",
       "description_key": "loc.item.material.wood.processed.description",
       "base_weight": {
@@ -590,7 +563,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.materials_components",
         "tag.material.wood.processed"
       ],
       "recipe_tags": [],
@@ -604,7 +576,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "materials_components",
-      "category_tag": "tag.category.materials_components",
       "display_name_key": "loc.item.material.metal.scrap.name",
       "description_key": "loc.item.material.metal.scrap.description",
       "base_weight": {
@@ -630,7 +601,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.materials_components",
         "tag.material.metal.salvage"
       ],
       "recipe_tags": [],
@@ -644,7 +614,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "materials_components",
-      "category_tag": "tag.category.materials_components",
       "display_name_key": "loc.item.material.metal.component.name",
       "description_key": "loc.item.material.metal.component.description",
       "base_weight": {
@@ -671,7 +640,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.materials_components",
         "tag.material.metal.component",
         "tag.repair.material.metal"
       ],
@@ -686,7 +654,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "materials_components",
-      "category_tag": "tag.category.materials_components",
       "display_name_key": "loc.item.material.fastener.name",
       "description_key": "loc.item.material.fastener.description",
       "base_weight": {
@@ -713,7 +680,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.materials_components",
         "tag.material.fastener",
         "tag.repair.material.fastener"
       ],
@@ -728,7 +694,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "materials_components",
-      "category_tag": "tag.category.materials_components",
       "display_name_key": "loc.item.material.textile.name",
       "description_key": "loc.item.material.textile.description",
       "base_weight": {
@@ -755,7 +720,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.materials_components",
         "tag.material.textile",
         "tag.repair.material.textile"
       ],
@@ -770,7 +734,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "materials_components",
-      "category_tag": "tag.category.materials_components",
       "display_name_key": "loc.item.material.glass.name",
       "description_key": "loc.item.material.glass.description",
       "base_weight": {
@@ -797,7 +760,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.materials_components",
         "tag.material.glass",
         "tag.repair.material.glass"
       ],
@@ -812,7 +774,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "materials_components",
-      "category_tag": "tag.category.materials_components",
       "display_name_key": "loc.item.material.electrical.name",
       "description_key": "loc.item.material.electrical.description",
       "base_weight": {
@@ -839,7 +800,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.materials_components",
         "tag.material.electrical",
         "tag.repair.material.electrical"
       ],
@@ -854,7 +814,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "materials_components",
-      "category_tag": "tag.category.materials_components",
       "display_name_key": "loc.item.material.mechanical.name",
       "description_key": "loc.item.material.mechanical.description",
       "base_weight": {
@@ -881,7 +840,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.materials_components",
         "tag.material.mechanical",
         "tag.repair.material.mechanical"
       ],
@@ -896,7 +854,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "materials_components",
-      "category_tag": "tag.category.materials_components",
       "display_name_key": "loc.item.material.fuel.name",
       "description_key": "loc.item.material.fuel.description",
       "base_weight": {
@@ -923,7 +880,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.materials_components",
         "tag.material.fuel",
         "tag.vehicle.fuel_input"
       ],
@@ -938,7 +894,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "materials_components",
-      "category_tag": "tag.category.materials_components",
       "display_name_key": "loc.item.material.lubricant.name",
       "description_key": "loc.item.material.lubricant.description",
       "base_weight": {
@@ -965,7 +920,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.materials_components",
         "tag.material.lubricant",
         "tag.repair.maintenance_lubricant"
       ],
@@ -980,7 +934,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "tools_field_equipment",
-      "category_tag": "tag.category.tools_field_equipment",
       "display_name_key": "loc.item.tool.hand.general.name",
       "description_key": "loc.item.tool.hand.general.description",
       "base_weight": {
@@ -1007,7 +960,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.tools_field_equipment",
         "tag.tool.capability.general_hand",
         "tag.tool.repair_eligible"
       ],
@@ -1022,7 +974,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "tools_field_equipment",
-      "category_tag": "tag.category.tools_field_equipment",
       "display_name_key": "loc.item.tool.cutting.name",
       "description_key": "loc.item.tool.cutting.description",
       "base_weight": {
@@ -1049,7 +1000,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.tools_field_equipment",
         "tag.tool.capability.cutting",
         "tag.tool.repair_eligible"
       ],
@@ -1064,7 +1014,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "tools_field_equipment",
-      "category_tag": "tag.category.tools_field_equipment",
       "display_name_key": "loc.item.tool.fastening.name",
       "description_key": "loc.item.tool.fastening.description",
       "base_weight": {
@@ -1091,7 +1040,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.tools_field_equipment",
         "tag.tool.capability.fastening",
         "tag.tool.repair_eligible"
       ],
@@ -1106,7 +1054,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "tools_field_equipment",
-      "category_tag": "tag.category.tools_field_equipment",
       "display_name_key": "loc.item.tool.agriculture.name",
       "description_key": "loc.item.tool.agriculture.description",
       "base_weight": {
@@ -1133,7 +1080,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.tools_field_equipment",
         "tag.tool.capability.agriculture",
         "tag.tool.repair_eligible"
       ],
@@ -1148,7 +1094,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "weapons_ammunition",
-      "category_tag": "tag.category.weapons_ammunition",
       "display_name_key": "loc.item.weapon.melee.improvised.name",
       "description_key": "loc.item.weapon.melee.improvised.description",
       "base_weight": {
@@ -1175,7 +1120,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.weapons_ammunition",
         "tag.combat.weapon.melee",
         "tag.combat.weapon.role.improvised"
       ],
@@ -1190,7 +1134,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "weapons_ammunition",
-      "category_tag": "tag.category.weapons_ammunition",
       "display_name_key": "loc.item.weapon.melee.utility.name",
       "description_key": "loc.item.weapon.melee.utility.description",
       "base_weight": {
@@ -1218,7 +1161,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.weapons_ammunition",
         "tag.combat.weapon.melee",
         "tag.combat.weapon.role.utility",
         "tag.tool.capability.dual_use"
@@ -1234,7 +1176,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "weapons_ammunition",
-      "category_tag": "tag.category.weapons_ammunition",
       "display_name_key": "loc.item.weapon.melee.purpose.name",
       "description_key": "loc.item.weapon.melee.purpose.description",
       "base_weight": {
@@ -1261,7 +1202,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.weapons_ammunition",
         "tag.combat.weapon.melee",
         "tag.combat.weapon.role.purpose_built"
       ],
@@ -1276,7 +1216,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "weapons_ammunition",
-      "category_tag": "tag.category.weapons_ammunition",
       "display_name_key": "loc.item.weapon.firearm.compact.name",
       "description_key": "loc.item.weapon.firearm.compact.description",
       "base_weight": {
@@ -1303,7 +1242,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.weapons_ammunition",
         "tag.combat.weapon.firearm",
         "tag.combat.weapon.role.compact"
       ],
@@ -1318,7 +1256,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "weapons_ammunition",
-      "category_tag": "tag.category.weapons_ammunition",
       "display_name_key": "loc.item.weapon.firearm.long.name",
       "description_key": "loc.item.weapon.firearm.long.description",
       "base_weight": {
@@ -1345,7 +1282,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.weapons_ammunition",
         "tag.combat.weapon.firearm",
         "tag.combat.weapon.role.long"
       ],
@@ -1360,7 +1296,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "weapons_ammunition",
-      "category_tag": "tag.category.weapons_ammunition",
       "display_name_key": "loc.item.ammo.compact.name",
       "description_key": "loc.item.ammo.compact.description",
       "base_weight": {
@@ -1387,7 +1322,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.weapons_ammunition",
         "tag.combat.ammunition",
         "tag.combat.ammunition.family.compact"
       ],
@@ -1402,7 +1336,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "weapons_ammunition",
-      "category_tag": "tag.category.weapons_ammunition",
       "display_name_key": "loc.item.ammo.long.name",
       "description_key": "loc.item.ammo.long.description",
       "base_weight": {
@@ -1429,7 +1362,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.weapons_ammunition",
         "tag.combat.ammunition",
         "tag.combat.ammunition.family.long"
       ],
@@ -1444,7 +1376,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "clothing_protection",
-      "category_tag": "tag.category.clothing_protection",
       "display_name_key": "loc.item.gear.clothing.weather.name",
       "description_key": "loc.item.gear.clothing.weather.description",
       "base_weight": {
@@ -1471,7 +1402,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.clothing_protection",
         "tag.equipment.clothing",
         "tag.equipment.thermal_layer"
       ],
@@ -1486,7 +1416,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "clothing_protection",
-      "category_tag": "tag.category.clothing_protection",
       "display_name_key": "loc.item.gear.footwear.name",
       "description_key": "loc.item.gear.footwear.description",
       "base_weight": {
@@ -1512,7 +1441,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.clothing_protection",
         "tag.equipment.footwear"
       ],
       "recipe_tags": [],
@@ -1526,7 +1454,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "clothing_protection",
-      "category_tag": "tag.category.clothing_protection",
       "display_name_key": "loc.item.gear.gloves.name",
       "description_key": "loc.item.gear.gloves.description",
       "base_weight": {
@@ -1552,7 +1479,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.clothing_protection",
         "tag.equipment.gloves"
       ],
       "recipe_tags": [],
@@ -1566,7 +1492,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "clothing_protection",
-      "category_tag": "tag.category.clothing_protection",
       "display_name_key": "loc.item.gear.head.protective.name",
       "description_key": "loc.item.gear.head.protective.description",
       "base_weight": {
@@ -1594,7 +1519,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.clothing_protection",
         "tag.combat.protection.head",
         "tag.equipment.protective_gear",
         "tag.repair.target.gear"
@@ -1610,7 +1534,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "clothing_protection",
-      "category_tag": "tag.category.clothing_protection",
       "display_name_key": "loc.item.gear.body.protective.name",
       "description_key": "loc.item.gear.body.protective.description",
       "base_weight": {
@@ -1638,7 +1561,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.clothing_protection",
         "tag.combat.protection.body",
         "tag.equipment.protective_gear",
         "tag.repair.target.gear"
@@ -1654,7 +1576,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "clothing_protection",
-      "category_tag": "tag.category.clothing_protection",
       "display_name_key": "loc.item.gear.carry.pack.name",
       "description_key": "loc.item.gear.carry.pack.description",
       "base_weight": {
@@ -1680,7 +1601,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.clothing_protection",
         "tag.equipment.carry_capacity"
       ],
       "recipe_tags": [],
@@ -1694,7 +1614,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "utility_access_information",
-      "category_tag": "tag.category.utility_access_information",
       "display_name_key": "loc.item.utility.battery.name",
       "description_key": "loc.item.utility.battery.description",
       "base_weight": {
@@ -1720,7 +1639,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.utility_access_information",
         "tag.utility.power_cell"
       ],
       "recipe_tags": [],
@@ -1734,7 +1652,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "utility_access_information",
-      "category_tag": "tag.category.utility_access_information",
       "display_name_key": "loc.item.utility.light.portable.name",
       "description_key": "loc.item.utility.light.portable.description",
       "base_weight": {
@@ -1761,7 +1678,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.utility_access_information",
         "tag.utility.device.light",
         "tag.utility.repair_target.diagnosed_fault"
       ],
@@ -1776,7 +1692,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "utility_access_information",
-      "category_tag": "tag.category.utility_access_information",
       "display_name_key": "loc.item.utility.communication.local.name",
       "description_key": "loc.item.utility.communication.local.description",
       "base_weight": {
@@ -1803,7 +1718,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.utility_access_information",
         "tag.utility.device.local_communication",
         "tag.utility.repair_target.diagnosed_fault"
       ],
@@ -1818,7 +1732,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "utility_access_information",
-      "category_tag": "tag.category.utility_access_information",
       "display_name_key": "loc.item.utility.key.access.name",
       "description_key": "loc.item.utility.key.access.description",
       "base_weight": {
@@ -1844,8 +1757,7 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.access.physical_key",
-        "tag.category.utility_access_information"
+        "tag.access.physical_key"
       ],
       "recipe_tags": [],
       "trade_tags": [],
@@ -1858,7 +1770,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "utility_access_information",
-      "category_tag": "tag.category.utility_access_information",
       "display_name_key": "loc.item.document.field.record.name",
       "description_key": "loc.item.document.field.record.description",
       "base_weight": {
@@ -1884,7 +1795,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.utility_access_information",
         "tag.information.physical_record"
       ],
       "recipe_tags": [],
@@ -1898,7 +1808,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "agriculture_animal",
-      "category_tag": "tag.category.agriculture_animal",
       "display_name_key": "loc.item.agriculture.seed.batch.name",
       "description_key": "loc.item.agriculture.seed.batch.description",
       "base_weight": {
@@ -1926,8 +1835,7 @@
       "localized_text_status": "UNASSIGNED",
       "tags": [
         "tag.agriculture.planting_input",
-        "tag.agriculture.seed_batch",
-        "tag.category.agriculture_animal"
+        "tag.agriculture.seed_batch"
       ],
       "recipe_tags": [],
       "trade_tags": [],
@@ -1940,7 +1848,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "agriculture_animal",
-      "category_tag": "tag.category.agriculture_animal",
       "display_name_key": "loc.item.agriculture.compost.name",
       "description_key": "loc.item.agriculture.compost.description",
       "base_weight": {
@@ -1966,8 +1873,7 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.agriculture.soil_amendment",
-        "tag.category.agriculture_animal"
+        "tag.agriculture.soil_amendment"
       ],
       "recipe_tags": [],
       "trade_tags": [],
@@ -1980,7 +1886,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "agriculture_animal",
-      "category_tag": "tag.category.agriculture_animal",
       "display_name_key": "loc.item.animal.feed.name",
       "description_key": "loc.item.animal.feed.description",
       "base_weight": {
@@ -2006,7 +1911,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.agriculture_animal",
         "tag.husbandry.feed_input"
       ],
       "recipe_tags": [],
@@ -2020,7 +1924,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "agriculture_animal",
-      "category_tag": "tag.category.agriculture_animal",
       "display_name_key": "loc.item.animal.product.egg.name",
       "description_key": "loc.item.animal.product.egg.description",
       "base_weight": {
@@ -2049,7 +1952,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.agriculture_animal",
         "tag.food.consumable",
         "tag.food.perishable",
         "tag.husbandry.production_output",
@@ -2066,7 +1968,6 @@
       "catalog_revision": "item_catalog.full_game.v1",
       "status": "PROPOSED",
       "category": "agriculture_animal",
-      "category_tag": "tag.category.agriculture_animal",
       "display_name_key": "loc.item.animal.product.milk.name",
       "description_key": "loc.item.animal.product.milk.description",
       "base_weight": {
@@ -2095,7 +1996,6 @@
       "audio_profile_disposition": "N/A unless an owner-authored item-specific sound is required",
       "localized_text_status": "UNASSIGNED",
       "tags": [
-        "tag.category.agriculture_animal",
         "tag.food.consumable",
         "tag.food.perishable",
         "tag.husbandry.production_output",
