@@ -306,17 +306,27 @@ def main() -> int:
             # intentionally reported as ambiguous, not failed automatically.
             bare = list(re.finditer(r"§{1,2}\s*\d+(?:\.\d+)*(?:\s*[–-]\s*\d+(?:\.\d+)*)?", line))
             if bare and not consumed and not ALIAS_SECTION_RE.search(line):
-                ambiguous_sections.append(f"{source}:{line_no}: {line.strip()[:180]}")
-                ambiguous_by_file[source] += 1
-                examples = ambiguous_examples.setdefault(source, [])
-                if len(examples) < 5:
-                    examples.append(f"{line_no}: {line.strip()[:150]}")
+                local_sections = headings[source][0]
+                bare_refs = [
+                    ref for match in bare
+                    for ref in expand_refs(match.group(0).lstrip("§"))
+                ]
+                if bare_refs and all(ref in local_sections for ref in bare_refs):
+                    # Conservative same-document inference: every referenced
+                    # number must be an actual heading in this source file.
+                    self_inferred_count += len(bare)
+                else:
+                    ambiguous_sections.append(f"{source}:{line_no}: {line.strip()[:180]}")
+                    ambiguous_by_file[source] += 1
+                    examples = ambiguous_examples.setdefault(source, [])
+                    if len(examples) < 5:
+                        examples.append(f"{line_no}: {line.strip()[:150]}")
 
     print("AFTER ZERO Markdown section/link endpoint scan")
     print(f"  root Markdown files: {len(files)}")
     print(f"  local Markdown links checked: {link_count}")
     print(f"  explicit filename-section references checked: {explicit_count}")
-    print(f"  known-alias section references checked: {alias_count}")
+    print(f"  known-alias section references checked: {alias_count}")\n    print(f"  same-document section references inferred from existing headings: {self_inferred_count}")
     print(f"  implicit/ambiguous section references requiring semantic review: {len(ambiguous_sections)}")
     print("  ambiguous references by source file (top 20):")
     for name, count in ambiguous_by_file.most_common(20):
