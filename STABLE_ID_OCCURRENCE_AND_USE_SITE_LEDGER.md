@@ -84,3 +84,12 @@ The exports are typed handoff artifacts, not additional authorities. Their exact
 **Identity family ownership and exception policy: reconciled at the register level.** The canonical owners, bounded rosters, primary consumer documents and known alias/sentinel/historical/local-label classes are recorded above.
 
 **W7.5 remains OPEN.** This artifact does not independently prove every exact occurrence and every section endpoint by semantic manual review, does not contain a complete per-line occurrence dump, and does not satisfy the read-only validator execution record or separate independent reviewer sign-off required by W7 §190. Keep documented design coverage at 99/100 until those gates are evidenced. No Canon, MVP, Proposed status, save schema, migration or implementation authorization is changed.
+
+
+## 7. Current-inventory lexical discovery addendum — 2027-01-02
+
+The inventory figures in the header and §5 above describe the historical scan snapshot at the time this ledger was first created; they are not the latest repository inventory. The current branch subsequently reached HEAD `164bfcf47c7815875be1307bebd5df0521316f0a`, with 65 Markdown files, four Proposed JSON exports, one checker and one workflow (71 blobs total).
+
+A separate lexical discovery report, `W7_5_CURRENT_INVENTORY_LEXICAL_ID_DISCOVERY_2027-01-02.md`, records a complete blob-SHA fetch and selected-pattern scan of the preceding immutable snapshot `878c72fba8876eef249436978f190a0475f6a52c`: 64 Markdown + four JSON files, 4,021 raw selected-pattern matches, 53 files with one or more matches. This scan is a discovery index only. It does not provide per-line semantic dispositions and does not close W7.5.
+
+For current semantic closure, extend the candidate set to the report/handoff additions and classify every candidate against its owning source, lifecycle, alias/sentinel/history rules and actual use-site. Do not treat the lexical count as a validated ID count or a completion percentage.
