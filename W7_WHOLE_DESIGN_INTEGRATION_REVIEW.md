@@ -3183,3 +3183,10 @@ This closes only the CHR_NPC tranche. It does not close package-wide semantic cl
 The report `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_VEH_CROP_ANM_RCP_2027-01-02.md` records exact-line classification of the four selected families across 12 current owner/consumer/audit documents at baseline HEAD `a26a861da616e951d52d2f53fce26def298d1cbb`. It preserves the owner map and identity boundaries: three Vehicle archetypes, four Agriculture crop definitions, two group-level animal definitions and nine Crafting recipe definitions. Vehicle archetype identity is distinct from physical instance identity; crop/animal definitions reuse existing item IDs for products; recipe definitions are distinct from work orders, stations, target/output items and module instances.
 
 This closes only these four bounded family tranches. Package-wide semantic classification, current-inventory numbered-section endpoint reconciliation and independent review remain open. W7.5 remains OPEN; coverage remains 99/100.
+
+
+### W7.5 semantic occurrence tranche — MN / MQ / SQ / DE / END (2027-01-02)
+
+The report `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_MN_MQ_SQ_DE_END_2027-01-02.md` records exact-line classification of five narrative families across seven owner/consumer/audit documents at baseline HEAD `a26a861da616e951d52d2f53fce26def298d1cbb`. It preserves the eight-thread MN roster, sixteen MQ cards, five retained/eleven merged SQ dispositions, thirteen active/three merged DE dispositions, sample-only `DE-000`, and exactly four ending families. `END-E/F` remain historical continuation labels; MQ-15/MQ-16 remain succession and open-world continuation states.
+
+This closes only the bounded narrative-family tranche. Other identifier families and consumers, exhaustive current-inventory numbered-section endpoint reconciliation and independent review remain open. W7.5 remains OPEN; coverage remains 99/100.
