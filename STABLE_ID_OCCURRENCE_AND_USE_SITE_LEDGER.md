@@ -166,3 +166,13 @@ This is a bounded scenario tranche, not complete world/building/seed semantic cl
 - Source headings were inspected for the corrected endpoints. The three correction commits and the prior presentation-key report/contract/register/ledger/progress commits all triggered successful GitHub Actions runs; the latest correction run on HEAD `078f82e12764c49a2db121fecad220631e1b5e79` completed SUCCESS (run `53298588735`).
 - This is a bounded review of the W7.5 report set, not exhaustive reconciliation of every numbered-section expression in all 77 Markdown files. The historical 464-endpoint W7.1 scan remains tied to its original 56-file snapshot and must not be generalized to the current tree.
 - **W7.5 remains OPEN; coverage remains 99/100.** Complete current-tree endpoint/link reconciliation, full semantic occurrence/use-site closure, reproducible validator evidence on the eventual final HEAD and independent reviewer sign-off remain outstanding.
+
+
+## 16. Bounded W7.5 report-set endpoint review — 2027-01-02
+
+- Added `W7_5_CURRENT_REPORT_SET_SECTION_ENDPOINT_RECONCILIATION_2027-01-02.md` at baseline `cdcd75f13aa14583033c709a8e36360dc5e63f12`; report commit `0ab1b71f6c0c8fab4b9ee4ecbd2406405a9ef21b`.
+- Reviewed 14 W7.5 handoff/lexical/semantic reports. No local Markdown link targets were present. Concrete section references were checked against owner-document heading inventories; Economy/Crafting line references were checked at their exact source ranges.
+- Six bad references were corrected and are detailed in the endpoint report and W7 §197. The handoff's §... placeholders are not actual endpoints.
+- The endpoint report set is PASS within its 14-document scope only. It does not close current-tree endpoints across the remaining Markdown files.
+- The 464-endpoint W7.1 result remains historical evidence for the 56-file snapshot. The later 82/82 navigation-link result covers README, GDD Reading Summary, Open Questions and Roadmap only.
+- **W7.5 remains OPEN; coverage remains 99/100.** Full current-tree endpoint/link reconciliation, complete per-occurrence semantic classification and independent review remain outstanding.
