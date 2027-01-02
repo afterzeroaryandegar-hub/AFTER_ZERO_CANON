@@ -135,3 +135,18 @@ This is a bounded tranche only. W7.5 remains OPEN; retain 99/100 coverage.
 The sixth semantic tranche is recorded in `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_SCENARIOS_2027-01-02.md`, against immutable baseline HEAD `987611dba9df7c7e10c30e6503fbe36b78e107cd`. It classifies the three Proposed starting-scenario labels across eight owner/consumer/audit documents. `WORLD_DISTRICT_BIBLE.md` §13.1 remains the sole start-state authority; the scenarios share the same fictional city/map/home/opening conditions and differ only in authored external world state and opportunity. Scenario labels do not mint duplicate world, district, community or character identities.
 
 This is a bounded scenario tranche, not complete world/building/seed semantic closure. W7.5 remains OPEN; retain 99/100 coverage.
+
+
+## 14. Current-tree inventory and presentation-reference finding — 2027-01-02
+
+- Immutable inventory baseline: `6e427d6e819475a3ee7b3ba3487f34eb4a10213e`; current branch tree contained 82 blobs: 76 Markdown files, four Proposed JSON exports, one Python checker and one GitHub Actions workflow.
+- The 80 Markdown/JSON content files were fetched and scanned for the currently registered compact ID patterns and known dotted namespace families. This is selected-pattern discovery, not a complete grammar for every token shape and not semantic classification of every occurrence. It is not directly comparable with the older 4,021-match/68-file scan because inventory and selected pattern set have changed.
+- A previously unindexed owner-specific presentation-key convention was found in the Proposed exports:
+  - Item export: 50 item records, 100 unique planned asset-slot keys (50 `asset.icon.<item_id>.v1`, 50 `asset.world.<item_id>.v1`) and 100 unique `loc.<item_id>.name/description` keys.
+  - Recipe export: nine recipe records, nine unique `asset.icon.recipe.<recipe_id>.v1` keys and 18 unique `loc.recipe.<recipe_id>.name/description` keys.
+  - Aggregate: 109 unique planned asset-slot keys and 118 unique localization keys. Item and recipe asset slots remain UNASSIGNED_NOT_SHIP; translated strings remain unassigned.
+- Added `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_PRESENTATION_REFERENCE_KEYS_2027-01-02.md` at baseline `6e427d6e819475a3ee7b3ba3487f34eb4a10213e` (report commit `26f84fb76f14d3cbb6a081022e207c1ab7b294db`).
+- Updated the identity contract §3.2 to record these as owner-scoped presentation references, not global gameplay definition IDs; explicitly separated them from `art.*` production asset identities and retired uppercase `LOC_*` examples.
+- Updated this register's §4 with the 109/118 presentation-key count and the unassigned production crosswalk boundary.
+- Static checker inspection found item asset status is checked at lines 440–468, but deterministic asset-key shape and mapping to `art.*` are not checked there. Recipe validation lines 500–532 checks IDs/tags/item refs but does not validate icon/localization-key mapping in that portion. Checker execution was not performed in this tranche.
+- **Coverage remains 99/100; W7.5 remains OPEN.** Selected-pattern scan does not close per-occurrence semantic classification. Exhaustive current numbered-section/link endpoint reconciliation, authorized read-only validator execution evidence and independent reviewer sign-off remain open. No Canon, MVP, actual asset status, translation status, save schema, migration or implementation scope changed.
