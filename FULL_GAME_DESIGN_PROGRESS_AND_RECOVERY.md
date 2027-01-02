@@ -7298,3 +7298,16 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 - No Canon, MVP, save schema, migration, production asset status or implementation scope changed.
 - **Coverage remains 99/100; W7.5 remains OPEN.** Full per-occurrence inventory, exhaustive section endpoints, final checker evidence and independent review remain outstanding.
 - Next: inventory all remaining unclassified namespaces/families and move from bounded owner tranches to a complete current-tree occurrence/endpoint reconciliation.
+
+
+## 2027-01-02 — W7.5 presentation-reference namespace reconciliation
+
+- Immutable baseline: `6e427d6e819475a3ee7b3ba3487f34eb4a10213e`.
+- Added `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_PRESENTATION_REFERENCE_KEYS_2027-01-02.md`; report commit `26f84fb76f14d3cbb6a081022e207c1ab7b294db`.
+- Current-tree inventory at baseline: 82 blobs (76 Markdown, four Proposed JSON, one Python checker, one workflow); all 80 Markdown/JSON files were fetched for selected-pattern lexical discovery.
+- Identified 109 unique owner-scoped planned asset-slot keys across item and recipe exports (100 item slots + 9 recipe icons), and 118 unique localization keys (100 item + 18 recipe). All asset slots remain UNASSIGNED_NOT_SHIP; translated strings remain unassigned.
+- Clarified in `CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md` §3.2 that `asset.*` and `loc.*` keys are owner-scoped presentation references, not global gameplay definitions. Explicitly kept them separate from `art.*` production identities; no mapping to actual production files was invented.
+- Added the presentation-reference count and production crosswalk boundary to `FULL_GAME_CONTENT_ROSTER_AND_REFERENCE_REGISTER.md` §4.
+- Static checker source inspection found no explicit validation of item/recipe planned asset-key grammar or mapping to `art.*`; the checker was not executed.
+- **Coverage remains 99/100; W7.5 remains OPEN.** Package-wide semantic occurrence closure, exhaustive section/link endpoint reconciliation, validator execution evidence and independent review remain outstanding. No Canon/MVP/production/implementation status changed.
+- Next: reconcile the full current numbered-section and Markdown-link endpoint inventory, then continue closing unclassified occurrence families.
