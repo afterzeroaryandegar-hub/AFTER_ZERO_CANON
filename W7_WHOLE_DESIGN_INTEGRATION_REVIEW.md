@@ -3047,7 +3047,7 @@ Documentation-only source-owner and exact-token review. No Python validator, God
 - Branch: `docs/documentation-organization-2026-12-29`.
 - Starting HEAD for this pass: `379b76640b5d2527f7a390dd06479ecd14bdb707`.
 - Current root tree after documentation corrections: 67 blobs, comprising 62 Markdown documents, four Proposed JSON exports and `validate_gdd_content_crosswalks.py`; recursive tree response returned `truncated=false`.
-- The 67 exact tree blobs were fetched and scanned for registered compact-ID families and known lowercase dotted definition/asset namespaces. This is a current-inventory lexical discovery scan, not a semantic parser or proof of every token's validity.
+- The 67 exact tree blobs were fetched. A broad initial lexical scan was run for selected compact-token patterns and known lowercase dotted definition/asset namespaces; domain-specific grammars (including vehicle, crop, animal and recipe IDs) were then cross-checked against their owner rosters. This is a discovery/reconciliation pass, not a semantic parser or proof that every individual occurrence has been manually classified.
 - Added `STABLE_ID_OCCURRENCE_AND_USE_SITE_LEDGER.md` to consolidate domain owners, bounded rosters, principal consumer documents, alias/sentinel/history/test-local dispositions, JSON export boundaries and scan limitations.
 - The ledger intentionally does not claim a complete per-line manual occurrence dump. It records the owner/use-site matrix and all known exception classes; every remaining occurrence-level ambiguity must be resolved against the named owner source rather than inferred from token shape.
 
@@ -3063,9 +3063,9 @@ Documentation-only source-owner and exact-token review. No Python validator, God
 ### Identity dispositions confirmed for the current package
 
 - Three primary communities remain `FAC_COMM_001`, `FAC_LOG_002`, `FAC_WORK_004`; the medical, security/watch and field/food-production FAC records remain integrated role traces.
-- Seven recurring `CHR_NPC_001`–`CHR_NPC_007) proposals remain distinct person records; they are not guaranteed starting participants.
+- Seven recurring `CHR_NPC_001`–`CHR_NPC_007` proposals remain distinct person records; they are not guaranteed starting participants.
 - The bounded proposed rosters remain: three vehicle archetypes, four crop archetypes, two animal-group archetypes, nine representative recipes, eight narrative threads, sixteen main quests, five retained side-quest templates, thirteen active dynamic-event archetypes, four ending families and three starting scenarios.
-- SQ merged aliases, DE merged aliases, `DE-000) sentinel, `END-E/END-F) historical continuation labels, `RA-001)–`RA-018) descriptive patterns, QA-local IDs and sample dialogue IDs retain their owner-specific non-active/non-global dispositions as detailed in the new ledger.
+- SQ merged aliases, DE merged aliases, `DE-000` sentinel, `END-E/END-F` historical continuation labels, `RA-001`–`RA-018` descriptive patterns, QA-local IDs and sample dialogue IDs retain their owner-specific non-active/non-global dispositions as detailed in the new ledger.
 - Proposed typed exports remain 50 items, 18 building graphs, 12 construction modules and 12 repair profiles; the building graph export contains 20 candidate module-anchor bindings. Export presence does not imply placed-instance evidence or approval.
 
 ### Historical reference correction note
