@@ -3169,3 +3169,10 @@ A targeted semantic classification of selected FAC-token occurrences was complet
 The tranche confirms the owner boundary: `FAC_COMM_001`, `FAC_LOG_002`, and `FAC_WORK_004` are the only primary community definitions; `FAC_MED_003`, `FAC_SEC_005`, and `FAC_FIELD_006` are integrated service/work-role traces. Character and narrative/quest references are consumer associations; W7 and Progress/Recovery references are historical audit evidence, not new definitions. No fourth community or parallel FAC sub-namespace is established.
 
 This closes only the FAC-family tranche. It does not classify all families or all current repository occurrences. W7.5 remains OPEN and coverage remains 99/100. Exhaustive current-inventory endpoint reconciliation and separate independent review also remain outstanding.
+
+
+### W7.5 semantic occurrence tranche — CHR_NPC family (2027-01-02)
+
+The report `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_CHR_2027-01-02.md` records exact-line CHR-family classification across ten owner/consumer/audit documents at baseline HEAD `0fdbc94f45e958cd146bb568bb7a39fc99cf5721`. Character Bible owns seven Proposed recurring person records (`CHR_NPC_001`–`CHR_NPC_007`). Player-control identity remains separate from person identity; no global player CHR ID or leader-specific CHR namespace is authorized. Narrative role labels and leader assignments reference existing person records.
+
+This closes only the CHR_NPC tranche. It does not close package-wide semantic classification, current-inventory endpoint reconciliation, or independent review. W7.5 remains OPEN; coverage remains 99/100.
