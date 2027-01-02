@@ -114,3 +114,10 @@ This is the second targeted family tranche, not package-wide semantic closure. W
 The third semantic tranche is recorded in `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_VEH_CROP_ANM_RCP_2027-01-02.md`, against immutable baseline HEAD `a26a861da616e951d52d2f53fce26def298d1cbb`. It classifies the selected vehicle, crop, animal-group and recipe tokens by exact source lines across 12 owner/consumer/audit documents. The Vehicle owner defines three Proposed archetypes; Agriculture owns four Proposed crop definitions and two Proposed group-level animal definitions; Crafting owns nine Proposed recipe definitions. Archetype IDs are not physical vehicle IDs; crop/animal definitions are not item IDs; recipe definitions are distinct from work orders, stations, target/output items and module instances.
 
 This is a bounded tranche, not package-wide closure. W7.5 remains OPEN; retain 99/100 coverage.
+
+
+## 11. Semantic occurrence tranche — MN / MQ / SQ / DE / END (2027-01-02)
+
+The fourth semantic tranche is recorded in `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_MN_MQ_SQ_DE_END_2027-01-02.md`, against immutable baseline HEAD `a26a861da616e951d52d2f53fce26def298d1cbb`. It classifies selected narrative-family occurrences by exact line across seven owner/consumer/audit documents. The owner map remains: eight MN threads; sixteen MQ cards; sixteen SQ trace IDs with five retained and eleven merged; sixteen DE trace IDs with thirteen active and three merged aliases; exactly four ending families. `DE-000` is sample-only, and `END-E/F` are historical continuation labels, not endings.
+
+This is a bounded family tranche, not complete package-wide semantic closure. W7.5 remains OPEN; retain 99/100 coverage.
