@@ -7,7 +7,7 @@ on:
     paths:
       - "**.md"
       - "*.json"
-      - "validate_gdd_content_crosswalks.py"
+      - "validate_gdd_content_crosswalks.py"\n      - "validate_gdd_section_endpoints.py"
       - ".github/workflows/gdd-static-crosswalk-validation.yml"
   workflow_dispatch:
 
