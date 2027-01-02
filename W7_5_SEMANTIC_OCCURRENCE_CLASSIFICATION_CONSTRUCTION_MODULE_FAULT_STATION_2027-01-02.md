@@ -49,7 +49,7 @@ The 20 module-to-host/graph/anchor bindings were reconciled in the preceding Bui
 
 ## 4. Station-class roster and work-context boundary
 
-Crafting §11.6 lists exactly three station classes:
+Crafting §7.1 lists exactly three station classes:
 - `station.class.general_work_surface.v1`
 - `station.class.workshop_repair_bench.v1`
 - `station.class.food_water_processing_surface.v1`
@@ -61,12 +61,12 @@ The two recurring `work_context.*.v1` values are used as recipe eligibility cont
 ## 5. Semantic occurrence/use-site evidence
 
 Primary owner evidence in `CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md`:
-- §11.1 project roster: lines 612–616.
-- §11.2 module roster and ownership: lines 626–637.
-- §11.2.8 module capability, host and construction profile matrix: lines 679–690.
+- §11.2.1 project roster: lines 606–619.
+- §11.2.2 module roster and ownership: lines 620–640.
+- §11.2.5 module-by-module content-definition register: lines 673–690.
 - §11.2.8 detailed module values: lines 754–765.
 - §11.2.10 repair-profile/fault roster and repair effects: lines 816–827.
-- §11.6 station class roster: lines 433–435.
+- §7.1 station class roster and recipe-to-context crosswalk: lines 427–455.
 - Recipe/station consumer crosswalk: lines 448–455; recipe use-site constraints also appear at lines 129–136.
 - Owner-specific goat-enclosure boundary: line 669; it remains a Building-local anchor inside the existing farmstead, not a new module or building type.
 
