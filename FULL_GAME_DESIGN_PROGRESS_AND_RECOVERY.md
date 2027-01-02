@@ -7244,3 +7244,13 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 - O-002 and O-003 remain Open and are not silently promoted to design blockers or approved decisions. G-006 remains documentation-process authorization only.
 - This is a bounded family tranche, not a package-wide occurrence transcript. QA-FT namespaces, other content families, dotted namespaces, exhaustive current numbered-section endpoint reconciliation and independent review remain open.
 - Coverage remains **99/100**; W7.5 remains **OPEN**. No game/runtime tests or implementation work performed.
+
+
+### 2027-01-02 — W7.5 semantic occurrence tranche: item definition namespace
+
+- Added `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_ITEM_NAMESPACE_2027-01-02.md`, based on immutable source snapshot HEAD `adb2ecead787e0753ad59d26e9839fdbeec971f9`.
+- Classified the `item.<category>.<name>` definition boundary, current roster/JSON roles, legacy merge/map/retirement dispositions, localization/asset/tag/version metadata, and representative Economy/Crafting consumer references.
+- Parsed the Proposed item export: declared 50 records, actual 50 records, 50 unique `item_id` values, zero duplicates. This is export-internal consistency evidence only, not approval or runtime validation.
+- Confirmed that physical item definitions remain distinct from batches/site stock, services, access facts, world objects, asset references, tags, localization keys and schema/catalog versions.
+- Package-wide per-line item consumer classification and the remaining dotted namespaces (building/graph/landmark/POI/room/level brief/construction/station/fault/art/audio/localization/tag) remain open, alongside exhaustive numbered-section endpoint reconciliation and independent review.
+- Coverage remains **99/100**; W7.5 remains **OPEN**. No Canon promotion, MVP expansion, schema migration, code change, or game/runtime tests performed.
