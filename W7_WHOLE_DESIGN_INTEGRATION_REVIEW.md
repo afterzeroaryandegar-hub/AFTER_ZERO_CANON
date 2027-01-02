@@ -3102,6 +3102,8 @@ A branch-scoped GitHub Actions workflow was added to run the existing read-only 
 - Python: 3.12.16.
 - Standard error: no stderr output was reported.
 - Exit status: 0; workflow/job conclusion: SUCCESS.
+- A subsequent run on documentation checkpoint HEAD `116f9ce56d1a9b72ef4b09c1fb36fed777ec2686` also passed: run `53264615717`, job `164951128495`, same command, exit status 0. This confirms the closeout-document updates did not break the focused crosswalk checks.
+- W7 §193's historical instruction to defer checker execution pending authorization is superseded: the requested read-only execution was authorized and completed as recorded here.
 - Final stdout:
 
 ```text
