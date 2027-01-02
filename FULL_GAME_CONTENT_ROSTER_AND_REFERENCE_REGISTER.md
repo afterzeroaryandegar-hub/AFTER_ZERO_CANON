@@ -73,7 +73,7 @@ The controlling city roster remains exactly 18 archetypes. Retired candidates an
 
 ## 4. Cross-document identity and reference rules
 
-- Content definition ID/version, world-scoped instance ID, serialized record-schema version, catalog/manifest revision, generator/world-content revision and game build are distinct compatibility dimensions.
+- Content definition ID/version, world-scoped instance ID, serialized record-schema version, catalog/manifest revision, generator/world-content revision and game build are distinct compatibility dimensions.\n- Item/recipe presentation references: 109 unique planned `asset.*` slot keys (100 item icon/world slots + 9 recipe icon slots) and 118 unique deterministic `loc.*` keys in the current Proposed exports. These are owner-scoped presentation references, not additional gameplay content definitions or proof of produced assets/translations. The mapping from planned asset slots to production `art.*` asset identities remains a separate unassigned production crosswalk.\n
 - Persistent IDs are not derived from translated names, display labels, array positions, timestamps, scene paths, runtime node IDs, spawn order or mutable coordinates/transforms.
 - Deprecated IDs remain resolvable for supported existing records; retired IDs are never reused; required unresolved references fail closed under CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md.
 - A replacement character, vehicle, building, crop or event is not an alias for the retired identity. Replacement must be an explicit new instance with provenance.
