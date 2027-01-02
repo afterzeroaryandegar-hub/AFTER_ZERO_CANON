@@ -7270,3 +7270,17 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 - No Canon, MVP, Proposed status, graph, room archetype, portal, module binding, save schema, migration or implementation scope was changed.
 - **Coverage remains 99/100; W7.5 remains OPEN.** This bounded tranche does not complete all dotted namespaces, per-occurrence coverage across the entire current inventory, exhaustive numbered-section endpoint reconciliation, checker evidence on this HEAD, or independent reviewer sign-off.
 - Next: classify remaining dotted construction/module/repair/fault/station, art/audio/localization/tag namespaces, then reconcile the full current use-site and section-endpoint inventories.
+
+
+## 2027-01-02 — W7.5 construction / module / repair / fault / station tranche
+
+- Immutable baseline: `b3111696b1b5ac73282b897305ac976c90ccf25c`.
+- Added `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_CONSTRUCTION_MODULE_FAULT_STATION_2027-01-02.md`.
+- Report commit: `3618c83a3ba8d924a6daeed8beafaf5d68c21118`.
+- Bounded owner reconciliation: five Proposed construction project definitions; 12 unique Proposed module definitions; 12 unique version-1 repair profiles; 24 unique module-scoped fault IDs; three station/capability classes.
+- `construction_module_catalog_full_game_v1.proposed.json`: declared and actual module record count 12; no duplicate module IDs, repair-profile IDs or fault IDs.
+- Kept `work_context.*.v1` as owner-defined recipe eligibility context values, not silently promoted to global station definitions.
+- Preserved identity boundaries among project definition/instance, module definition/instance, repair profile, fault vocabulary, station class, placed station and job slot.
+- No Canon, MVP, Proposed status, save schema, migration or implementation scope changed.
+- **Coverage remains 99/100; W7.5 remains OPEN.** Full per-occurrence inventory, remaining dotted namespaces, exhaustive section endpoints, final checker evidence and independent review remain outstanding.
+- Next: art/audio/localization/tag namespace classification.
