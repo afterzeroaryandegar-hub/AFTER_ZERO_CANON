@@ -121,3 +121,10 @@ This is a bounded tranche, not package-wide closure. W7.5 remains OPEN; retain 9
 The fourth semantic tranche is recorded in `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_MN_MQ_SQ_DE_END_2027-01-02.md`, against immutable baseline HEAD `a26a861da616e951d52d2f53fce26def298d1cbb`. It classifies selected narrative-family occurrences by exact line across seven owner/consumer/audit documents. The owner map remains: eight MN threads; sixteen MQ cards; sixteen SQ trace IDs with five retained and eleven merged; sixteen DE trace IDs with thirteen active and three merged aliases; exactly four ending families. `DE-000` is sample-only, and `END-E/F` are historical continuation labels, not endings.
 
 This is a bounded family tranche, not complete package-wide semantic closure. W7.5 remains OPEN; retain 99/100 coverage.
+
+
+## 12. Semantic occurrence tranche — TR / Dialogue (2027-01-02)
+
+The fifth semantic tranche is recorded in `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_TR_DIALOGUE_2027-01-02.md`, against immutable baseline HEAD `ffdce301c0489acd04ee1907f54e7b1b8c48c5c2`. It classifies the fifteen `TR-001`–`TR-015` truth records and the proposed Dialogue Bible families/sample tokens across eight owner/consumer/audit documents. Truth status remains eleven Canon, two Unknown and one Canon fictional-city fact plus one Proposed policy (as itemized in the owner ledger); dialogue's concrete CONV/NODE/LINE/CHOICE tokens are illustrative only, with no active production roster claimed. D-/TA-/T-/TR- namespaces remain distinct.
+
+This is a bounded tranche only. W7.5 remains OPEN; retain 99/100 coverage.
