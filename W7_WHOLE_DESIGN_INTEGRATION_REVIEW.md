@@ -3160,3 +3160,12 @@ A complete lexical discovery pass was run against the immediately preceding immu
 The discovery report itself was committed after the scanned snapshot. The resulting current branch HEAD is `164bfcf47c7815875be1307bebd5df0521316f0a`; its tree contains 65 Markdown files, four Proposed JSON exports, one Python checker and one workflow (71 blobs total). The report is therefore an evidence artifact, not an input to its own 4,021-match scan.
 
 W7.5 remains **OPEN** and documented design coverage remains **99/100**. The focused checker was rerun on this checkpoint: GitHub Actions run `53286975898`, job `165022543500`, exact HEAD `5a96d9bebffcdffc2ad3f71f78a3da4d57dfd06f`, job `Validate documented content crosswalks`, result SUCCESS. Earlier sequential documentation commits also passed (runs `53286967826`, `53286973081`, and `53286859518`). These runs verify only the selected static crosswalks. Exhaustive semantic classification, exhaustive numbered-section endpoint reconciliation and independent review remain outstanding. No gameplay/runtime tests or implementation work were performed.
+
+
+### W7.5 semantic occurrence tranche — FAC family (2027-01-02)
+
+A targeted semantic classification of selected FAC-token occurrences was completed against baseline HEAD `0e983bf40d11d85182cb55095ec28b6434fa7a7c`. The report `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_FAC_2027-01-02.md` records exact line locations and owner/use-site roles across ten current Markdown documents.
+
+The tranche confirms the owner boundary: `FAC_COMM_001`, `FAC_LOG_002`, and `FAC_WORK_004` are the only primary community definitions; `FAC_MED_003`, `FAC_SEC_005`, and `FAC_FIELD_006` are integrated service/work-role traces. Character and narrative/quest references are consumer associations; W7 and Progress/Recovery references are historical audit evidence, not new definitions. No fourth community or parallel FAC sub-namespace is established.
+
+This closes only the FAC-family tranche. It does not classify all families or all current repository occurrences. W7.5 remains OPEN and coverage remains 99/100. Exhaustive current-inventory endpoint reconciliation and separate independent review also remain outstanding.
