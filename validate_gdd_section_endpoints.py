@@ -37,7 +37,8 @@ ALIAS_SECTION_RE = re.compile(
     r"Building/Level Design|World District|Faction Dossiers|Character Bible|"
     r"Dialogue(?: Conversation)? Bible|Soundscape Bible|Audio Bible|"
     r"UX/UI(?: Spec)?|Technical Architecture|MVP Acceptance Traceability|"
-    r"QA Strategy|QA|Economy|Vehicle|Agriculture|Main Narrative(?: Outline)?|"
+    r"QA Strategy|QA|Audit|Documentation Review(?: and Production Order)?|MVP Vertical Slice(?: Level Design Brief)?|" 
+    r"Ownership Matrix|Economy|Vehicle|Agriculture|Main Narrative(?: Outline)?|"
     r"Main Quest Catalog|Side Quest(?:/Dynamic Events)? Catalog|"
     r"Full Game Content Roster|Roster Register|Specialist Document Register|"
     r"Specialist Register|Open Questions|P0 Execution Plan|GDD|W7|Matrix|"
@@ -45,7 +46,7 @@ ALIAS_SECTION_RE = re.compile(
     r"Zombie AI|Combat|Actor[- ]Profile(?: Contract)?|Actor Movement(?: Contract)?|Actor Contract|" 
     r"Survival/Health|Survival|Building Access|World Environment|Environment|"
     r"Faction Simulation|Progression|Timeline/Truth Ledger|Narrative Content Bible|"
-    r"UX|Construction|Community(?: Simulation)?|Regional Simulation|"
+    r"UX|Construction|Community(?: Simulation)?|Regional Simulation|World Simulation|"
     r"Narrative & Content Bible|Player Survival|Player Progression|World Timeline|Art|Audio)",
     re.IGNORECASE,
 )
@@ -121,6 +122,13 @@ ALIASES = {
     "narrative content bible": "NARRATIVE_CONTENT_BIBLE.md",
     "ux": "UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md",
     "construction": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md",
+    "audit": "FULL_GAME_DESIGN_COMPLETION_AUDIT.md",
+    "documentation review": "DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md",
+    "documentation review and production order": "DOCUMENTATION_REVIEW_AND_PRODUCTION_ORDER.md",
+    "mvp vertical slice": "MVP_VERTICAL_SLICE_LEVEL_DESIGN_BRIEF.md",
+    "mvp vertical slice level design brief": "MVP_VERTICAL_SLICE_LEVEL_DESIGN_BRIEF.md",
+    "ownership matrix": "CROSS_SYSTEM_STATE_OWNERSHIP_COMPATIBILITY_MATRIX.md",
+    "world simulation": "WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md",
     "community": "FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md",
     "community simulation": "FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md",
     "regional simulation": "WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md",
@@ -225,6 +233,7 @@ def main() -> int:
     invalid_sections: list[str] = []
     ambiguous_sections: list[str] = []
     ambiguous_by_file: Counter[str] = Counter()
+    ambiguous_examples: dict[str, list[str]] = {}
     explicit_count = 0
     alias_count = 0
 
@@ -265,6 +274,12 @@ def main() -> int:
                 elif len(candidates) > 1:
                     ambiguous_sections.append(f"{source}:{line_no}: ambiguous filename stem {stem_match.group('stem')}")
                     ambiguous_by_file[source] += 1
+                examples = ambiguous_examples.setdefault(source, [])
+                if len(examples) < 5:
+                    examples.append(f"{line_no}: {line.strip()[:150]}")
+                    examples = ambiguous_examples.setdefault(source, [])
+                    if len(examples) < 5:
+                        examples.append(f"{line_no}: {line.strip()[:150]}")
                 consumed.append(stem_match.span())
 
             for alias_match in ALIAS_SECTION_RE.finditer(line):
@@ -297,6 +312,8 @@ def main() -> int:
     print("  ambiguous references by source file (top 20):")
     for name, count in ambiguous_by_file.most_common(20):
         print(f"    {name}: {count}")
+        for example in ambiguous_examples.get(name, []):
+            print(f"      REVIEW-EXAMPLE: {example}")
     print(f"  broken local links/anchors: {len(broken_links)}")
     print(f"  invalid explicit/alias section endpoints: {len(invalid_sections)}")
 
