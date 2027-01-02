@@ -7311,3 +7311,14 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 - Static checker source inspection found no explicit validation of item/recipe planned asset-key grammar or mapping to `art.*`; the checker was not executed.
 - **Coverage remains 99/100; W7.5 remains OPEN.** Package-wide semantic occurrence closure, exhaustive section/link endpoint reconciliation, validator execution evidence and independent review remain outstanding. No Canon/MVP/production/implementation status changed.
 - Next: reconcile the full current numbered-section and Markdown-link endpoint inventory, then continue closing unclassified occurrence families.
+
+
+## 2027-01-02 — W7.5 report endpoint corrections and current inventory
+
+- Verified pre-checkpoint HEAD: `078f82e12764c49a2db121fecad220631e1b5e79`; inventory: 83 blobs (77 Markdown, four Proposed JSON, one Python checker, one workflow).
+- Bounded section-reference review covered the 14 W7.5 handoff/lexical/semantic reports then present. No local Markdown links were found in those reports.
+- Corrected six bad references: W7 line numbers mislabeled as section numbers; nonexistent Content Identity §3.3; Construction project definitions §11.1 → §11.2.1; module roster §11.2 → §11.2.2; module register §11.2.8 → §11.2.5; station classes §11.6 → §7.1.
+- Corrected source headings were inspected. Latest Actions run for the final correction HEAD `078f82e12764c49a2db121fecad220631e1b5e79`: run `53298588735`, completed SUCCESS.
+- Refreshed `OPEN_QUESTIONS.md` from the stale 65-Markdown inventory to the verified 77-Markdown + four-Proposed-JSON inventory, and recorded the current tooling constraint: no laptop access at this checkpoint, Termux no longer used, and Claude Code Web cannot receive direct repository access; any later Claude review must be user-mediated.
+- **Coverage remains 99/100; W7.5 remains OPEN.** This bounded report review does not close exhaustive section/link reconciliation across all 77 Markdown files, full per-occurrence semantic classification, final validator evidence or independent review.
+- Next: continue the current-tree section/link endpoint inventory, starting with all newly added/changed report and audit files, then reconcile remaining untouched source-owner docs against the historical 464-endpoint baseline without treating that old count as current.
