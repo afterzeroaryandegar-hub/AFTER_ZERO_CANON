@@ -93,3 +93,10 @@ The inventory figures in the header and §5 above describe the historical scan s
 A separate lexical discovery report, `W7_5_CURRENT_INVENTORY_LEXICAL_ID_DISCOVERY_2027-01-02.md`, records a complete blob-SHA fetch and selected-pattern scan of the preceding immutable snapshot `878c72fba8876eef249436978f190a0475f6a52c`: 64 Markdown + four JSON files, 4,021 raw selected-pattern matches, 53 files with one or more matches. This scan is a discovery index only. It does not provide per-line semantic dispositions and does not close W7.5.
 
 For current semantic closure, extend the candidate set to the report/handoff additions and classify every candidate against its owning source, lifecycle, alias/sentinel/history rules and actual use-site. Do not treat the lexical count as a validated ID count or a completion percentage.
+
+
+## 8. Semantic occurrence tranche — FAC family (2027-01-02)
+
+A first targeted semantic tranche is now recorded in `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_FAC_2027-01-02.md`, against immutable baseline HEAD `0e983bf40d11d85182cb55095ec28b6434fa7a7c`. It classifies selected FAC-token occurrences by exact source line across ten current owner/consumer/audit documents. The owner roster resolves to exactly three primary community IDs (`FAC_COMM_001`, `FAC_LOG_002`, `FAC_WORK_004)); `FAC_MED_003`, `FAC_SEC_005`, and `FAC_FIELD_006` remain integrated service/work-role traces only. Narrative/quest uses and historical W7/Progress occurrences are distinguished from owner definitions. Two inspected documents contain no selected FAC tokens and do not introduce competing IDs.
+
+This is one namespace tranche only. It is not a package-wide semantic transcript and does not classify the remaining ID families or every current Markdown/JSON occurrence. W7.5 remains OPEN; retain 99/100 coverage.
