@@ -3038,3 +3038,46 @@ Documentation-only source-owner and exact-token review. No Python validator, God
 - No Python/Godot/GDScript execution, gameplay test, simulation, build, save/load test, playtest, benchmark, balance validation or geometry validation was performed. No Canon, MVP, Proposed status, save schema, implementation or release authorization changed.
 
 **Disposition:** first-pass current-inventory identity reconnaissance completed; legacy building candidates and the DE-000 sentinel are confirmed non-active examples. This does not close the exhaustive ledger, current citation/endpoint reconciliation or W7.5. W7.5 remains OPEN at 2/3 and documented design coverage remains 99/100.
+
+
+## 193. W7.5 current-inventory identity reconnaissance, reference corrections and closeout boundary (2027-01-02)
+
+### Repository snapshot and work performed
+
+- Branch: `docs/documentation-organization-2026-12-29`.
+- Starting HEAD for this pass: `379b76640b5d2527f7a390dd06479ecd14bdb707`.
+- Current root tree after documentation corrections: 67 blobs, comprising 62 Markdown documents, four Proposed JSON exports and `validate_gdd_content_crosswalks.py`; recursive tree response returned `truncated=false`.
+- The 67 exact tree blobs were fetched and scanned for registered compact-ID families and known lowercase dotted definition/asset namespaces. This is a current-inventory lexical discovery scan, not a semantic parser or proof of every token's validity.
+- Added `STABLE_ID_OCCURRENCE_AND_USE_SITE_LEDGER.md` to consolidate domain owners, bounded rosters, principal consumer documents, alias/sentinel/history/test-local dispositions, JSON export boundaries and scan limitations.
+- The ledger intentionally does not claim a complete per-line manual occurrence dump. It records the owner/use-site matrix and all known exception classes; every remaining occurrence-level ambiguity must be resolved against the named owner source rather than inferred from token shape.
+
+### Corrections committed
+
+- `MAIN_NARRATIVE_OUTLINE.md` §6 no longer cites nonexistent `GDD §13.2` for the shared date/time/season/weather baseline. It now points to Environment §7.4 and World District §13.1 for starting community/character composition.
+- `WORLD_ENVIRONMENT_WEATHER_SEASONAL_SYSTEM_DESIGN.md` now identifies its own §7.4 as the shared opening environmental state and World District §13.1 as starting community/character composition; it explicitly records that GDD has no numbered §13.2 subsection.
+- `OPEN_QUESTIONS.md` §2 now accurately lists the W7.5 package-level identity and endpoint work, validator evidence and independent reviewer gate. It no longer says that only an independent audit remains.
+- `SPECIALIST_DOCUMENT_REGISTER_AND_CONSISTENCY_REVIEW.md` §12 now distinguishes package-level preparation from the two final acceptance gates.
+- This W7 review's earlier skill references to `GDD §17` were corrected to `GDD §5`, the actual six-domain skill section.
+- The Combat source-owner review's `GDD §§19/23` reference was corrected to `GDD §10` and `GDD §19.3.1`; GDD has no §23.
+
+### Identity dispositions confirmed for the current package
+
+- Three primary communities remain `FAC_COMM_001`, `FAC_LOG_002`, `FAC_WORK_004`; the medical, security/watch and field/food-production FAC records remain integrated role traces.
+- Seven recurring `CHR_NPC_001`–`CHR_NPC_007) proposals remain distinct person records; they are not guaranteed starting participants.
+- The bounded proposed rosters remain: three vehicle archetypes, four crop archetypes, two animal-group archetypes, nine representative recipes, eight narrative threads, sixteen main quests, five retained side-quest templates, thirteen active dynamic-event archetypes, four ending families and three starting scenarios.
+- SQ merged aliases, DE merged aliases, `DE-000) sentinel, `END-E/END-F) historical continuation labels, `RA-001)–`RA-018) descriptive patterns, QA-local IDs and sample dialogue IDs retain their owner-specific non-active/non-global dispositions as detailed in the new ledger.
+- Proposed typed exports remain 50 items, 18 building graphs, 12 construction modules and 12 repair profiles; the building graph export contains 20 candidate module-anchor bindings. Export presence does not imply placed-instance evidence or approval.
+
+### Historical reference correction note
+
+W7 §183's earlier statement that the Main Narrative Outline's `GDD §13.2` reference resolved is superseded by this pass. The target does not exist as a numbered subsection in the current GDD. The two current owner-document references have been corrected as listed above; the old review statement is retained as historical evidence, not treated as a valid current endpoint.
+
+### Remaining acceptance gates and limits
+
+- Current-inventory stable-ID owner/roster and exception mapping is consolidated in the new ledger, but a complete per-line semantic classification of every occurrence, including all historical/prose/example/property-key uses, is not claimed complete.
+- Exhaustive current-62-Markdown citation and numbered-section endpoint reconciliation is not yet demonstrated. The historical 464-endpoint result remains scoped to the earlier 56-file snapshot.
+- `validate_gdd_content_crosswalks.py` has not been executed against a complete local checkout; no exact command/stdout/stderr/exit-code record is available. No Godot, GDScript, gameplay, simulation, balance, geometry, save/load, playtest or performance test was run.
+- No separate independent reviewer has signed the W7 §190 acceptance matrix. The authoring assistant cannot self-certify this criterion.
+- Therefore W7.5 remains **OPEN at 2/3** and documented design coverage remains **99/100**. This pass improves the handoff and corrects verified reference defects; it does not satisfy the final independent-review or validator evidence gates and does not promote Proposed content to Canon.
+
+**Commit evidence for this pass:** `46f2f840e4db545c4c4271d11c1dddc797307667`, `67e84e84ca76da31739eeb5389e541c0f1f47df4`, `53fbe0fb6654c5921e534cf4d758c9f1fbb4eb7a`, `e047830d958c4dd12041b85bd95a82c2bfc19f0b`, `ff93e5e5f66759b3e8afd202882826b737060b50`, and `abadd00d80e27497cf2d363399640ccf165624da`.
