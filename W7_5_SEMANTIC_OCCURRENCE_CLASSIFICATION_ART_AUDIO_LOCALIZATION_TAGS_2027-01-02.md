@@ -4,7 +4,7 @@
 - Immutable baseline HEAD: `2e98200e278d5b8b55b551893c6f08853e33414d`
 - Scope: production art and audio asset IDs, localization key conventions, item functional-tag vocabulary and the distinction between presentation references and gameplay identities.
 - Status: **PARTIAL — bounded manifest and tag vocabularies reconciled; W7.5 remains OPEN.**
-- Authority: `CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md` §§3.2–3.3; `ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md` §16.2; `AUDIO_MUSIC_SOUNDscape_BIBLE.md` §15.4; `UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md` §12; `ITEM_RESOURCE_CONTENT_CATALOG.md` §§6.14–6.15.
+- Authority: `CONTENT_IDENTITY_AND_REFERENCE_CONTRACT.md` §3.2; `ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md` §16.2; `AUDIO_MUSIC_SOUNDscape_BIBLE.md` §15.4; `UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md` §12; `ITEM_RESOURCE_CONTENT_CATALOG.md` §§6.14–6.15.
 
 ## 1. Production asset identity namespaces
 
