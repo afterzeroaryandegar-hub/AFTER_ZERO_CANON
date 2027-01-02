@@ -3142,3 +3142,21 @@ These are validator/export contract corrections. The item and recipe catalogs re
 - No Godot/GDScript execution, build, gameplay test, simulation, balance, geometry, save/load, playtest, benchmark, localization, asset/licensing or release validation was run. No Canon, MVP, Proposed status, save schema or implementation authorization changed.
 
 **Commit evidence:** workflow `b90cff9e7469edcee1baca83311ceb950201b6d8`; validator correction `009d3aea03b37b8785b094f26700a065738eb614`; item-export correction `a1908db5219c6b267da470220aea5d7bc1fff672`; historical endpoint corrections `4f6e85c4c3f9ab1ce219417274644cd9169089a9`, `9d80bc3f6b636945b4f56acf999f163d91d1f22b`, and `6cf1346bf5382e2f149179f0370c7a0a9862a0da`.
+
+
+## 196. W7.5 current-inventory lexical ID discovery checkpoint (2027-01-02)
+
+A complete lexical discovery pass was run against the immediately preceding immutable snapshot HEAD `878c72fba8876eef249436978f190a0475f6a52c`, tree `80b47d7ada9690ca50f96b757fbf5529b2430032`. That snapshot contained 64 Markdown files and four Proposed JSON exports. Every one of those 68 content blobs was fetched by its exact Git blob SHA and scanned line-by-line using the selected namespace patterns documented in `W7_5_CURRENT_INVENTORY_LEXICAL_ID_DISCOVERY_2027-01-02.md`.
+
+- Raw selected-pattern matches: **4,021** across the 68 scanned Markdown/JSON files.
+- Files with at least one selected-pattern match: 53/68.
+- The newly added Claude review handoff had zero matches under those selected patterns.
+- The report explicitly records the token families, method, limits and required semantic follow-up.
+
+**Interpretation:** this closes the package-wide *lexical discovery pass* for that immutable snapshot, not the semantic occurrence/use-site gate. A raw match is not automatically an ID definition or valid reference. Every candidate still needs owner/use-site classification; the selected patterns are not every possible identifier grammar. No line-by-line semantic audit, alias resolution, orphan determination, or independent sign-off is claimed.
+
+### Snapshot freshness
+
+The discovery report itself was committed after the scanned snapshot. The resulting current branch HEAD is `164bfcf47c7815875be1307bebd5df0521316f0a`; its tree contains 65 Markdown files, four Proposed JSON exports, one Python checker and one workflow (71 blobs total). The report is therefore an evidence artifact, not an input to its own 4,021-match scan.
+
+W7.5 remains **OPEN** and documented design coverage remains **99/100**. The focused checker remains PASS under its separately documented run evidence; exhaustive semantic classification, exhaustive numbered-section endpoint reconciliation and independent review remain outstanding. No gameplay/runtime tests or implementation work were performed.
