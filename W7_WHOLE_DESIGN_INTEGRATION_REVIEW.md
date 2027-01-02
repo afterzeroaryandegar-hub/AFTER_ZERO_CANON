@@ -26,7 +26,7 @@ This is an incremental W7 dossier. It is not yet a paragraph-by-paragraph audit 
 - The approved visual identity remains Stylized Realistic 3D. Pixel Art, generic low-poly, voxel and 2D are not substitutes for the main identity.
 - Current production platform remains Windows PC. Android, consoles, online services, cloud accounts and microtransactions remain outside the current scope.
 - The world remains one compact, fully fictional city. Real city/country reconstruction and elaborate geographic backstory are not required.
-- The player is an ordinary survivor, not a mandatory pre-established hero or class. The skill design uses the six broad domains already specified in GDD §17; Logistics is included within Social & Organization, and Construction within Crafting, Construction & Repair. Five descriptive proficiency bands remain Proposed.
+- The player is an ordinary survivor, not a mandatory pre-established hero or class. The skill design uses the six broad domains already specified in GDD §5; Logistics is included within Social & Organization, and Construction within Crafting, Construction & Repair. Five descriptive proficiency bands remain Proposed.
 
 **Sources checked:** GDD §§1–4, 19; DECISIONS D-002–D-011 and D-014; GAME_IDENTITY.md; Art/Visual Bible §§1–3; Combat §§2 and 5; World District Bible §§2–4.
 
@@ -174,7 +174,7 @@ No other product-identity, narrative/faction-count, infection-timing or major ow
 
 ### W7 pass 2 correction — skill-domain count (2026-12-30)
 
-The first draft of PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md introduced eight domains, conflicting with GDD §17's six-domain proposal. Corrected the specialist document to retain the six GDD domains and consolidate logistics under Social & Organization and construction under Crafting, Construction & Repair. No new skill domain or feature was added. Five proficiency bands remain Proposed. This is a documentation consistency correction, not Product Owner approval.
+The first draft of PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md introduced eight domains, conflicting with GDD §5's six-domain proposal. Corrected the specialist document to retain the six GDD domains and consolidate logistics under Social & Organization and construction under Crafting, Construction & Repair. No new skill domain or feature was added. Five proficiency bands remain Proposed. This is a documentation consistency correction, not Product Owner approval.
 
 **Correction commit:** 6a70671f36dbc14fa83b6540749d9969d14a8ae8.
 
@@ -2475,7 +2475,7 @@ No correction required. No character identity, named cast, age/gender/history, f
 
 ## 170. Combat, Weapons & Damage System Design source-owner/use-site review (2026-12-31)
 
-Reviewed all 875 lines of `COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md` against GDD §§19/23, Actor Movement/Camera, Zombie AI, Survival/Health/Medical, Item Catalog, Inventory/Condition, Crafting repair, Building/Destruction, Audio, Progression, Save/Load, Technical Architecture, MVP and QA.
+Reviewed all 875 lines of `COMBAT_WEAPONS_DAMAGE_SYSTEM_DESIGN.md` against GDD §10 and §19.3.1, Actor Movement/Camera, Zombie AI, Survival/Health/Medical, Item Catalog, Inventory/Condition, Crafting repair, Building/Destruction, Audio, Progression, Save/Load, Technical Architecture, MVP and QA.
 
 **Disposition:** direct targeting/optional lock, elevated-oblique camera, stealth/escape viability, no stamina pool, one classic zombie identity, five weapon roles/two ammunition families, shared Inventory condition ownership, GDD damage/hit-region/bite baselines, Health-owned injury classification/treatment, once-only bite infection, and owner-committed causal consequences reconcile. Combat resolves attack/hit cause; Health, Inventory, Zombie/AI, World/Building and Audio own their respective durable consequences. The one-writer/idempotency rule and narrow MVP boundary are preserved.
 
