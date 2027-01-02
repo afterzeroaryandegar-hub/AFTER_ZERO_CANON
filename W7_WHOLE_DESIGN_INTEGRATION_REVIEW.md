@@ -3176,3 +3176,10 @@ This closes only the FAC-family tranche. It does not classify all families or al
 The report `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_CHR_2027-01-02.md` records exact-line CHR-family classification across ten owner/consumer/audit documents at baseline HEAD `0fdbc94f45e958cd146bb568bb7a39fc99cf5721`. Character Bible owns seven Proposed recurring person records (`CHR_NPC_001`–`CHR_NPC_007`). Player-control identity remains separate from person identity; no global player CHR ID or leader-specific CHR namespace is authorized. Narrative role labels and leader assignments reference existing person records.
 
 This closes only the CHR_NPC tranche. It does not close package-wide semantic classification, current-inventory endpoint reconciliation, or independent review. W7.5 remains OPEN; coverage remains 99/100.
+
+
+### W7.5 semantic occurrence tranche — VEH / CROP / ANM / RCP (2027-01-02)
+
+The report `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_VEH_CROP_ANM_RCP_2027-01-02.md` records exact-line classification of the four selected families across 12 current owner/consumer/audit documents at baseline HEAD `a26a861da616e951d52d2f53fce26def298d1cbb`. It preserves the owner map and identity boundaries: three Vehicle archetypes, four Agriculture crop definitions, two group-level animal definitions and nine Crafting recipe definitions. Vehicle archetype identity is distinct from physical instance identity; crop/animal definitions reuse existing item IDs for products; recipe definitions are distinct from work orders, stations, target/output items and module instances.
+
+This closes only these four bounded family tranches. Package-wide semantic classification, current-inventory numbered-section endpoint reconciliation and independent review remain open. W7.5 remains OPEN; coverage remains 99/100.
