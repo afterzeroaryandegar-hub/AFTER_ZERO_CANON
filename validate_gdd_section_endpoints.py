@@ -20,10 +20,15 @@ NUMBERED_HEADING_RE = re.compile(r"^(\d+(?:\.\d+)*)\b")
 LINK_RE = re.compile(r"(?<!!)\[[^\]]*\]\(([^)]+)\)")
 REF_LINK_RE = re.compile(r"^\s*\[[^\]]+\]:\s*(\S+)")
 EXPLICIT_SECTION_RE = re.compile(
-    r"(?P<file>[A-Za-z0-9_.-]+\.md)\s+§{1,2}\s*"
+    r"(?P<file>[A-Za-z0-9_.-]+\.md)(?:\s*[—–:-]\s*)?\s+§{1,2}\s*"
     r"(?P<refs>\d+(?:\.\d+)*(?:\s*[–-]\s*\d+(?:\.\d+)*)?"
     r"(?:\s*,\s*\d+(?:\.\d+)*(?:\s*[–-]\s*\d+(?:\.\d+)*)?)*)",
     re.IGNORECASE,
+)
+STEM_SECTION_RE = re.compile(
+    r"(?P<stem>[A-Z][A-Z0-9_]{2,})\s+§{1,2}\s*"
+    r"(?P<refs>\d+(?:\.\d+)*(?:\s*[–-]\s*\d+(?:\.\d+)*)?"
+    r"(?:\s*,\s*\d+(?:\.\d+)*(?:\s*[–-]\s*\d+(?:\.\d+)*)?)*)"
 )
 ALIAS_SECTION_RE = re.compile(
     r"(?P<alias>Full Game Design Completion Audit|Progress/Recovery|"
@@ -40,7 +45,8 @@ ALIAS_SECTION_RE = re.compile(
     r"Zombie AI|Combat|Actor[- ]Profile(?: Contract)?|Actor Movement(?: Contract)?|Actor Contract|" 
     r"Survival/Health|Survival|Building Access|World Environment|Environment|"
     r"Faction Simulation|Progression|Timeline/Truth Ledger|Narrative Content Bible|"
-    r"UX|Construction)",
+    r"UX|Construction|Community(?: Simulation)?|Regional Simulation|"
+    r"Narrative & Content Bible|Player Survival|Player Progression|World Timeline|Art|Audio)",
     re.IGNORECASE,
 )
 SECTION_AFTER_ALIAS_RE = re.compile(
@@ -115,6 +121,15 @@ ALIASES = {
     "narrative content bible": "NARRATIVE_CONTENT_BIBLE.md",
     "ux": "UX_UI_ACCESSIBILITY_LOCALIZATION_SPEC.md",
     "construction": "CRAFTING_CONSTRUCTION_EQUIPMENT_PROGRESSION_DESIGN.md",
+    "community": "FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md",
+    "community simulation": "FACTION_SIMULATION_COMMUNITY_MANAGEMENT_DESIGN.md",
+    "regional simulation": "WORLD_SIMULATION_REGIONAL_ACTIVITY_DESIGN.md",
+    "narrative & content bible": "NARRATIVE_CONTENT_BIBLE.md",
+    "player survival": "PLAYER_SURVIVAL_HEALTH_MEDICAL_SYSTEM_DESIGN.md",
+    "player progression": "PLAYER_PROGRESSION_SKILLS_KNOWLEDGE_DESIGN.md",
+    "world timeline": "WORLD_TIMELINE_TRUTH_LEDGER.md",
+    "art": "ART_VISUAL_ANIMATION_PRODUCTION_BIBLE.md",
+    "audio": "AUDIO_MUSIC_SOUNDscape_BIBLE.md",
 }
 
 def github_slug(text: str) -> str:
@@ -235,6 +250,22 @@ def main() -> int:
                 target = casefold_names.get(match.group("file").casefold(), match.group("file"))
                 validate(target, match.group("refs"), source, line_no, "explicit")
                 consumed.append(match.span())
+
+            for stem_match in STEM_SECTION_RE.finditer(line):
+                if any(stem_match.start() < end and stem_match.end() > start for start, end in consumed):
+                    continue
+                stem = stem_match.group("stem").casefold()
+                candidates = [
+                    name for name in content
+                    if Path(name).stem.casefold() == stem
+                    or Path(name).stem.casefold().startswith(stem + "_")
+                ]
+                if len(candidates) == 1:
+                    validate(candidates[0], stem_match.group("refs"), source, line_no, "explicit")
+                elif len(candidates) > 1:
+                    ambiguous_sections.append(f"{source}:{line_no}: ambiguous filename stem {stem_match.group('stem')}")
+                    ambiguous_by_file[source] += 1
+                consumed.append(stem_match.span())
 
             for alias_match in ALIAS_SECTION_RE.finditer(line):
                 section_match = SECTION_AFTER_ALIAS_RE.match(line, alias_match.end())
