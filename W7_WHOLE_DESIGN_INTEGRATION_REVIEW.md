@@ -3218,3 +3218,26 @@ The new `W7_5_CURRENT_REPORT_SET_SECTION_ENDPOINT_RECONCILIATION_2027-01-02.md` 
 - Current baseline inventory at the report-set check: 83 blobs (77 Markdown, four Proposed JSON exports, one Python checker, one workflow). Adding the report creates the next 78th Markdown document.
 - **W7.5 remains OPEN at 2/3; documented design coverage remains 99/100.** Full current-tree section/link endpoint reconciliation, complete per-occurrence semantic classification and separate independent reviewer sign-off remain outstanding. The focused validator gate is separately PASS on its previously recorded HEAD; no new validator execution is claimed here.
 - No Canon, MVP, Proposed status, save schema, production status or implementation scope changed.
+
+
+## 198. Current-tree automated endpoint scan — explicit endpoints PASS; semantic queue OPEN (2027-01-02)
+
+A new read-only helper, `validate_gdd_section_endpoints.py`, is wired into `.github/workflows/gdd-static-crosswalk-validation.yml` after the existing GDD content crosswalk checker. It scans every root Markdown file, local Markdown links/anchors, explicit filename+section citations and known document aliases. It reports bare/implicit section references separately for human semantic review; it does not treat those as automatically resolved.
+
+Latest verified baseline HEAD: `7a4b24b9603f5c38f4eb2dcb65585ce4f339ca96`.
+
+- Root Markdown files scanned: **78**.
+- Local Markdown links checked: **90**; broken local links/anchors: **0**.
+- Explicit filename-section references checked: **640**.
+- Known-alias section references checked: **1,297**.
+- Invalid explicit/known-alias section endpoints: **0**.
+- Bare/implicit references still requiring semantic owner review: **427**.
+- Existing read-only content crosswalk checker: **PASS**.
+- Endpoint scanner: **PARTIAL** by design because 427 implicit/ambiguous references remain for semantic resolution.
+- Combined GitHub Actions run: `53300862666`, completed **SUCCESS**.
+
+The first scan exposed six active invalid references and several historical mentions; the active Matrix/Vehicle ranges were corrected and historical line/section references were rewritten so they are not misrepresented as live endpoints. The latest scan then returned zero broken local links and zero invalid explicit/known-alias endpoints.
+
+The 427 review items are concentrated in the completion audit (116), Progress/Recovery (60), Building/Level Design Catalog (49), W7 (42), Crafting/Construction (21), Item Catalog (15) and smaller groups elsewhere. These are not 427 confirmed broken links: many are same-document shorthand or historical/context-dependent references. They must be classified, not bulk-rewritten.
+
+**W7.5 remains OPEN; design coverage remains 99/100.** The automated explicit endpoint gate is now PASS, but the semantic review queue, full per-occurrence stable-ID closure and independent read-only reviewer sign-off remain outstanding. This workflow performs documentation-only static checks; no Godot, gameplay, Python product tests, runtime or production validation was run.
