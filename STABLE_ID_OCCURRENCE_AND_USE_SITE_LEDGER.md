@@ -100,3 +100,10 @@ For current semantic closure, extend the candidate set to the report/handoff add
 A first targeted semantic tranche is now recorded in `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_FAC_2027-01-02.md`, against immutable baseline HEAD `0e983bf40d11d85182cb55095ec28b6434fa7a7c`. It classifies selected FAC-token occurrences by exact source line across ten current owner/consumer/audit documents. The owner roster resolves to exactly three primary community IDs (`FAC_COMM_001`, `FAC_LOG_002`, `FAC_WORK_004)); `FAC_MED_003`, `FAC_SEC_005`, and `FAC_FIELD_006` remain integrated service/work-role traces only. Narrative/quest uses and historical W7/Progress occurrences are distinguished from owner definitions. Two inspected documents contain no selected FAC tokens and do not introduce competing IDs.
 
 This is one namespace tranche only. It is not a package-wide semantic transcript and does not classify the remaining ID families or every current Markdown/JSON occurrence. W7.5 remains OPEN; retain 99/100 coverage.
+
+
+## 9. Semantic occurrence tranche — CHR_NPC family (2027-01-02)
+
+The targeted CHR tranche is recorded in `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_CHR_2027-01-02.md`, against immutable baseline HEAD `0fdbc94f45e958cd146bb568bb7a39fc99cf5721`. It classifies selected CHR-token occurrences by exact line across ten current owner/consumer/audit documents. Character Bible owns exactly seven Proposed recurring person IDs (`CHR_NPC_001`–`CHR_NPC_007`). It explicitly separates person identity from player-control identity and rejects global `CHR_PLAYER_001` and parallel `CHR_LEADER_*` families. Narrative roles and community leadership are consumer assignments on existing person records.
+
+This is the second targeted family tranche, not package-wide semantic closure. W7.5 remains OPEN; retain 99/100 coverage.
