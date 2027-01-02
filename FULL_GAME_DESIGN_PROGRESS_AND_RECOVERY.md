@@ -7216,3 +7216,12 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 - Preserved non-active boundaries: `DE-000` is sample-only; `END-E/F` are historical continuation labels; MQ-15/MQ-16 are succession/open-world continuation states, not ending families.
 - This is a bounded family tranche, not package-wide semantic closure. Dialogue/sample IDs, scenario/timeline/dotted namespaces, other owner families, exhaustive current numbered-section endpoint reconciliation and independent review remain open.
 - Coverage remains **99/100**; W7.5 remains **OPEN**. No game/runtime tests or implementation work performed.
+
+
+### 2027-01-02 — W7.5 semantic occurrence tranche: TR / Dialogue
+
+- Added `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_TR_DIALOGUE_2027-01-02.md`, based on immutable source snapshot HEAD `ffdce301c0489acd04ee1907f54e7b1b8c48c5c2`.
+- Classified the fifteen Truth Ledger records and proposed dialogue family/sample tokens across eight owner/consumer/audit documents.
+- Preserved truth status/provenance and the distinction among `D-*`, `TA-*`, `T-*` and `TR-*`. Concrete CONV/NODE/LINE/CHOICE examples remain illustrative; no production dialogue roster is claimed.
+- This is a bounded tranche, not package-wide semantic closure. Scenario IDs, other governance/architecture/QA families, dotted namespaces, exhaustive current numbered-section endpoint reconciliation and independent review remain open.
+- Coverage remains **99/100**; W7.5 remains **OPEN**. No game/runtime tests or implementation work performed.
