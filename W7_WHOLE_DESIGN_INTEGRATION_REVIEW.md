@@ -3190,3 +3190,10 @@ This closes only these four bounded family tranches. Package-wide semantic class
 The report `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_MN_MQ_SQ_DE_END_2027-01-02.md` records exact-line classification of five narrative families across seven owner/consumer/audit documents at baseline HEAD `a26a861da616e951d52d2f53fce26def298d1cbb`. It preserves the eight-thread MN roster, sixteen MQ cards, five retained/eleven merged SQ dispositions, thirteen active/three merged DE dispositions, sample-only `DE-000`, and exactly four ending families. `END-E/F` remain historical continuation labels; MQ-15/MQ-16 remain succession and open-world continuation states.
 
 This closes only the bounded narrative-family tranche. Other identifier families and consumers, exhaustive current-inventory numbered-section endpoint reconciliation and independent review remain open. W7.5 remains OPEN; coverage remains 99/100.
+
+
+### W7.5 semantic occurrence tranche — TR / Dialogue (2027-01-02)
+
+The report `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_TR_DIALOGUE_2027-01-02.md` records exact-line classification of the fifteen Truth Ledger records and proposed dialogue family/sample tokens across eight owner/consumer/audit documents at baseline HEAD `ffdce301c0489acd04ee1907f54e7b1b8c48c5c2`. TR owner statuses remain as defined in the ledger; dialogue's concrete sample IDs remain illustrative and no active production dialogue roster is claimed. Decision, architecture, timeline and truth-record namespaces remain distinct.
+
+This closes only the bounded truth/dialogue tranche. Other identifier families and consumers, exhaustive current-inventory numbered-section endpoint reconciliation and independent review remain open. W7.5 remains OPEN; coverage remains 99/100.
