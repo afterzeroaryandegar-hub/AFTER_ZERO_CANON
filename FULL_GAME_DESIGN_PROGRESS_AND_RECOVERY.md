@@ -7284,3 +7284,17 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 - No Canon, MVP, Proposed status, save schema, migration or implementation scope changed.
 - **Coverage remains 99/100; W7.5 remains OPEN.** Full per-occurrence inventory, remaining dotted namespaces, exhaustive section endpoints, final checker evidence and independent review remain outstanding.
 - Next: art/audio/localization/tag namespace classification.
+
+
+## 2027-01-02 — W7.5 art / audio / localization / functional-tag tranche
+
+- Immutable baseline: `2e98200e278d5b8b55b551893c6f08853e33414d`.
+- Added `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_ART_AUDIO_LOCALIZATION_TAGS_2027-01-02.md`.
+- Report commit: `8cc04dad28d45017a72bdce873be4a4ccbbe1951`.
+- Reconciled `art.*`: 20 unique Proposed production asset IDs (11 animation, 4 VFX, 4 area-kit, 1 interactable-prop); all remain UNASSIGNED_NOT_SHIP pending production and provenance evidence.
+- Reconciled audio manifests: 30 unique Proposed IDs (24 SFX, 4 ambience, 1 UI feedback, 1 music); all remain UNASSIGNED_NOT_SHIP pending source, rights and production evidence.
+- Localization: `loc.<item_id>.name` / `loc.<item_id>.description` are item-specific presentation keys, not item identities. UX/UI requires stable localization keys and Persian RTL/bidi validation; a universal global localization namespace is not yet established.
+- Item Catalog §6.15.1 assigns 72 Proposed `tag.*` strings. Tags are metadata/lookup values, not independent gameplay definitions or behavior authority; consumer subsets and executable compatibility checks remain outstanding.
+- No Canon, MVP, save schema, migration, production asset status or implementation scope changed.
+- **Coverage remains 99/100; W7.5 remains OPEN.** Full per-occurrence inventory, exhaustive section endpoints, final checker evidence and independent review remain outstanding.
+- Next: inventory all remaining unclassified namespaces/families and move from bounded owner tranches to a complete current-tree occurrence/endpoint reconciliation.
