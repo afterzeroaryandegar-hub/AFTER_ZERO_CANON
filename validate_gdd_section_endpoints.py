@@ -20,7 +20,7 @@ NUMBERED_HEADING_RE = re.compile(r"^(\d+(?:\.\d+)*)\b")
 LINK_RE = re.compile(r"(?<!!)\[[^\]]*\]\(([^)]+)\)")
 REF_LINK_RE = re.compile(r"^\s*\[[^\]]+\]:\s*(\S+)")
 EXPLICIT_SECTION_RE = re.compile(
-    r"(?P<file>[A-Za-z0-9_.-]+\.md)(?:\s*[—–:-]\s*)?\s*§{1,2}\s*"
+    r"(?P<file>[A-Za-z0-9_.-]+\.md)`?(?:\s*[—–:-]\s*)?\s*§{1,2}\s*"
     r"(?P<refs>\d+(?:\.\d+)*(?:\s*[–-]\s*\d+(?:\.\d+)*)?"
     r"(?:\s*,\s*\d+(?:\.\d+)*(?:\s*[–-]\s*\d+(?:\.\d+)*)?)*)",
     re.IGNORECASE,
