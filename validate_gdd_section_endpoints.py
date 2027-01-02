@@ -276,9 +276,6 @@ def main() -> int:
                 elif len(candidates) > 1:
                     ambiguous_sections.append(f"{source}:{line_no}: ambiguous filename stem {stem_match.group('stem')}")
                     ambiguous_by_file[source] += 1
-                examples = ambiguous_examples.setdefault(source, [])
-                if len(examples) < 5:
-                    examples.append(f"{line_no}: {line.strip()[:150]}")
                     examples = ambiguous_examples.setdefault(source, [])
                     if len(examples) < 5:
                         examples.append(f"{line_no}: {line.strip()[:150]}")
@@ -297,6 +294,9 @@ def main() -> int:
                 else:
                     ambiguous_sections.append(f"{source}:{line_no}: {alias_match.group('alias')}")
                     ambiguous_by_file[source] += 1
+                    examples = ambiguous_examples.setdefault(source, [])
+                    if len(examples) < 5:
+                        examples.append(f"{line_no}: {line.strip()[:150]}")
 
             # Bare §n expressions without an explicit filename/known alias are
             # intentionally reported as ambiguous, not failed automatically.
@@ -304,6 +304,9 @@ def main() -> int:
             if bare and not consumed and not ALIAS_SECTION_RE.search(line):
                 ambiguous_sections.append(f"{source}:{line_no}: {line.strip()[:180]}")
                 ambiguous_by_file[source] += 1
+                examples = ambiguous_examples.setdefault(source, [])
+                if len(examples) < 5:
+                    examples.append(f"{line_no}: {line.strip()[:150]}")
 
     print("AFTER ZERO Markdown section/link endpoint scan")
     print(f"  root Markdown files: {len(files)}")
