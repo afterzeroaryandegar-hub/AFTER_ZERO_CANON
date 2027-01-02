@@ -157,7 +157,7 @@ This is a bounded scenario tranche, not complete world/building/seed semantic cl
 - Current verified tree before this entry: HEAD `078f82e12764c49a2db121fecad220631e1b5e79`; 83 blobs (77 Markdown, four Proposed JSON exports, one Python checker and one workflow).
 - A bounded review covered the 14 W7.5 handoff/lexical/semantic reports then present, including the presentation-reference report. No local Markdown link destinations were authored in those reports.
 - The review found six incorrect section-reference expressions:
-  1. Governance/Architecture/MVP report used `W7 §2009–2025`, but 2009–2025 are source line numbers, not section numbers. Corrected to `W7 lines 2009–2025`.
+  1. Governance/Architecture/MVP report used `W7 source lines 2009–2025`, but 2009–2025 are source line numbers, not section numbers. Corrected to `W7 lines 2009–2025`.
   2. Art/Audio/Localization report cited nonexistent Content Identity §3.3. Corrected to §3.2.
   3. Construction report cited project definitions as Crafting §11.1; corrected to §11.2.1.
   4. Construction report cited module roster as Crafting §11.2; corrected to §11.2.2.
