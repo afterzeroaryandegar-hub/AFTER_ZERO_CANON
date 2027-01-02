@@ -7,7 +7,8 @@ on:
     paths:
       - "**.md"
       - "*.json"
-      - "validate_gdd_content_crosswalks.py"\n      - "validate_gdd_section_endpoints.py"
+      - "validate_gdd_content_crosswalks.py"
+      - "validate_gdd_section_endpoints.py"
       - ".github/workflows/gdd-static-crosswalk-validation.yml"
   workflow_dispatch:
 
@@ -27,3 +28,5 @@ jobs:
           python-version: "3.12"
       - name: Run read-only GDD content crosswalk checker
         run: python validate_gdd_content_crosswalks.py
+      - name: Scan Markdown links and numbered-section endpoints
+        run: python validate_gdd_section_endpoints.py
