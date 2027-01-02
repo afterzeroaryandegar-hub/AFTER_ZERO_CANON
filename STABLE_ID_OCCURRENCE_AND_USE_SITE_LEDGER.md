@@ -107,3 +107,10 @@ This is one namespace tranche only. It is not a package-wide semantic transcript
 The targeted CHR tranche is recorded in `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_CHR_2027-01-02.md`, against immutable baseline HEAD `0fdbc94f45e958cd146bb568bb7a39fc99cf5721`. It classifies selected CHR-token occurrences by exact line across ten current owner/consumer/audit documents. Character Bible owns exactly seven Proposed recurring person IDs (`CHR_NPC_001`–`CHR_NPC_007`). It explicitly separates person identity from player-control identity and rejects global `CHR_PLAYER_001` and parallel `CHR_LEADER_*` families. Narrative roles and community leadership are consumer assignments on existing person records.
 
 This is the second targeted family tranche, not package-wide semantic closure. W7.5 remains OPEN; retain 99/100 coverage.
+
+
+## 10. Semantic occurrence tranche — VEH / CROP / ANM / RCP (2027-01-02)
+
+The third semantic tranche is recorded in `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_VEH_CROP_ANM_RCP_2027-01-02.md`, against immutable baseline HEAD `a26a861da616e951d52d2f53fce26def298d1cbb`. It classifies the selected vehicle, crop, animal-group and recipe tokens by exact source lines across 12 owner/consumer/audit documents. The Vehicle owner defines three Proposed archetypes; Agriculture owns four Proposed crop definitions and two Proposed group-level animal definitions; Crafting owns nine Proposed recipe definitions. Archetype IDs are not physical vehicle IDs; crop/animal definitions are not item IDs; recipe definitions are distinct from work orders, stations, target/output items and module instances.
+
+This is a bounded tranche, not package-wide closure. W7.5 remains OPEN; retain 99/100 coverage.
