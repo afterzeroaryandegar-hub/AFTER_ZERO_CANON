@@ -7254,3 +7254,19 @@ No runtime test was run. W7.5 remains 2/3; documented design coverage remains 99
 - Confirmed that physical item definitions remain distinct from batches/site stock, services, access facts, world objects, asset references, tags, localization keys and schema/catalog versions.
 - Package-wide per-line item consumer classification and the remaining dotted namespaces (building/graph/landmark/POI/room/level brief/construction/station/fault/art/audio/localization/tag) remain open, alongside exhaustive numbered-section endpoint reconciliation and independent review.
 - Coverage remains **99/100**; W7.5 remains **OPEN**. No Canon promotion, MVP expansion, schema migration, code change, or game/runtime tests performed.
+
+
+## 2027-01-02 — W7.5 building / graph / room semantic occurrence tranche
+
+- Immutable audit baseline: `0ce333d2c6e383c95017ffb6750c2c92450be180`.
+- Added `W7_5_SEMANTIC_OCCURRENCE_CLASSIFICATION_BUILDING_GRAPH_ROOM_2027-01-02.md`.
+- Report commit: `b9da999d9aafd459ef9997d0f6f403c2077c9470`.
+- Scope: bounded owner-package reconciliation of `building.def.*`, `building.graph.*.v1`, `room.*`, `landmark.def/inst.*`, `poi.def/inst.*`, `level_brief.*`, building-local floor/room/portal keys, and module-anchor bindings.
+- Proposed export checks: 18 graph records, 18 unique building definitions, 18 unique graph IDs, all 18 graph-version suffixes agree with positive version 1; 98 room/site nodes, 98 portal edges; 20 declared/actual unique module-anchor bindings, all PROPOSED.
+- Qualified symbolic endpoint check resolves `<stable_unit_key>` consistently to representative `UNIT_A`: no duplicate qualified node/portal keys, missing endpoint expressions, graph-version mismatches, or invalid explicit host/graph refs found. This is static reference integrity only.
+- Owner roster authority remains WORLD_DISTRICT_BIBLE.md §7.4: finite 18 archetypes; older candidate IDs are merged/retired by catalog §§18.1–18.8. Room grammar, landmarks, POIs and level briefs do not expand that roster.
+- Preserved unresolved authoring blockers from the existing blockout audit: municipal utility room role, agricultural shed work node, roadside service node, hardware optional service node, large-shell envelope-versus-room representation, watch-post composition, apartment lower variant mismatch, and isolated farmstead utility candidate.
+- The two polymorphic module-anchor records intentionally resolve through authored perimeter/compatible portal context and do not require a single graph ID.
+- No Canon, MVP, Proposed status, graph, room archetype, portal, module binding, save schema, migration or implementation scope was changed.
+- **Coverage remains 99/100; W7.5 remains OPEN.** This bounded tranche does not complete all dotted namespaces, per-occurrence coverage across the entire current inventory, exhaustive numbered-section endpoint reconciliation, checker evidence on this HEAD, or independent reviewer sign-off.
+- Next: classify remaining dotted construction/module/repair/fault/station, art/audio/localization/tag namespaces, then reconcile the full current use-site and section-endpoint inventories.
